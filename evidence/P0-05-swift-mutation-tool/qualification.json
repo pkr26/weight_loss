@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-14",
+  "task_id": "P0-05-swift-mutation-tool",
+  "status": "blocked_no_qualified_Swift_mutation_score",
+  "native_model_source_sha256": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+  "original_source_unchanged": true,
+  "mutantkit": {
+    "version": "1.3.2",
+    "artifact_checksum_verified": true,
+    "version_probe_passed": true,
+    "actual_baseline_exit_code": 1,
+    "actual_baseline_failure": "XCTest unavailable in selected Command Line Tools environment",
+    "mutants_run": 0,
+    "evidence": "baseline-attempt.txt"
+  },
+  "muter": {
+    "version": "17",
+    "source_commit": "5c854098e61d1a093ef9c4e53a5ebc6de07b3a32",
+    "source_build_exit_code": 0,
+    "copied_CLI_baseline_exit_code": 0,
+    "raw_total": 57,
+    "raw_passed": 57,
+    "raw_score": 0,
+    "raw_report_sha256": "816a2717fc38d8c2457840326a298fcd134af926bc0cfdb8076cec2d86791a6a",
+    "qualified": false,
+    "reason": "All57 tool mutants passed, including inversion of the exact syntheticEnd comparison. Directly applying that same fault to the same source is detected by the actual CLI suite (exit1 with2669 assertion failures). The custom-command run therefore fails the mutation-materialization/integration sentinel and cannot establish a valid score. Exact upstream/integration cause remains undetermined.",
+    "known_fault_operator_point": {
+      "testSuiteOutcome": "passed",
+      "mutationPoint": {
+        "mutationOperatorId": "RelationalOperatorReplacement",
+        "filePath": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/navigation-mutation_mutated/Sources/NavigationState/NavigationState.swift",
+        "position": {
+          "line": 121,
+          "column": 20,
+          "utf8Offset": 4607
+        }
+      },
+      "mutationSnapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      }
+    },
+    "known_fault_evidence": "known-mutant.json",
+    "full_logs_directory": "muter-run-logs"
+  },
+  "accepted_swift_kill_rate": null,
+  "single_sentinel_is_not_a_full_scope_score": true,
+  "phase_gate_passed": false,
+  "next": "Restore compatible native/test frameworks and verify a complete mutation runner with successful unmodified baseline, applied/exercised fault evidence and strict>95% before phase advancement. Do not count baseline/build/runtime/infrastructure failures as assertion kills."
+}

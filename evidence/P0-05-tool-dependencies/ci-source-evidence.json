@@ -1,0 +1,20 @@
+{
+  "source_repository": "actions/runner-images",
+  "inspected_image": "macos-26-arm64/20261112.0504",
+  "image_version": "20261112.0504.1",
+  "os_version": "macOS26.7.2(25G332)",
+  "source_ref": "releases/macos-26-arm64/20261112",
+  "source_commit": "9f64e04519c5a6918e21eeae02c3aba8ecbc960a",
+  "source_commit_api_url": "https://api.github.com/repos/actions/runner-images/commits/releases%2Fmacos-26-arm64%2F20261112",
+  "source_readme_url": "https://github.com/actions/runner-images/blob/9f64e04519c5a6918e21eeae02c3aba8ecbc960a/images/macos/macos-26-arm64-Readme.md",
+  "hosted_label": "macos-26",
+  "status": "source_metadata_inspected_no_CI_execution_or_immutable_hosted_image_lock",
+  "constraints": [
+    "GitHub standard hosted image tools update weekly; action commit pins do not freeze the VM.",
+    "Inspect and guard actual runner image/build/Xcode/SDK versions in job output before any verification claim.",
+    "The inspected macOS26 image lists Xcode26.x; matching historical Xcode27.1 CI compatibility has not been established.",
+    "No iOS18/watchOS11 runtime or physical-device coverage proved.",
+    "No Git remote/Actions workflow run or purchased/custom image provisioned."
+  ],
+  "documentation_source": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners"
+}

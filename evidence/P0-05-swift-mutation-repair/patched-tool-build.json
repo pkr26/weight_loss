@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-14",
+  "authorization": "Root approved exactly minimal AST-cache repair in new external copy only.",
+  "upstream_original_source": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source",
+  "new_external_source": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/cached-AST-fix/source",
+  "upstream_commit": "5c854098e61d1a093ef9c4e53a5ebc6de07b3a32",
+  "patch_path": "evidence/P0-05-swift-mutation-repair/retain-discovery-AST.patch",
+  "patch_sha256": "1266fc885a6e376c39a0570d0590f8ceb61cae855ad5558faf1e5e1ddd8ee703",
+  "changed_source": "Sources/muterCore/MutationSteps/DiscoverMutationPoints.swift",
+  "before_sha256": "520e5b119a9bc28084ffe9a7f03c9d2fd89165d458af09f35742975eac3cdbb9",
+  "after_sha256": "9175cbe8351c5ffc3671d1bdb225c7b69a51818ffe0661730886670735c4df4a",
+  "pinned_original_still_before_sha256": "520e5b119a9bc28084ffe9a7f03c9d2fd89165d458af09f35742975eac3cdbb9",
+  "resolved_dependency_sha256": "4520aa771c58ad370e690eea231777f269a0cb0d2215100bf5da065a87c4189b",
+  "git_status": " M Sources/muterCore/MutationSteps/DiscoverMutationPoints.swift\n",
+  "baseline_original_repository_source_sha256": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+  "no_app_test_operator_changes": true,
+  "build_command": [
+    "/usr/bin/swift",
+    "build",
+    "--package-path",
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/cached-AST-fix/source",
+    "--scratch-path",
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/cached-AST-fix/build",
+    "--disable-automatic-resolution",
+    "-c",
+    "release",
+    "--product",
+    "muter"
+  ],
+  "build_exit_code": 0,
+  "build_evidence": "evidence/P0-05-swift-mutation-repair/patched-tool-build-product.txt",
+  "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/cached-AST-fix/build/out/Products/Release/muter",
+  "binary_sha256": "45e0aacdc09632eedaf44746f413c1c274afe5799da027203b5428f8500fa79f",
+  "version_probe": {
+    "exit_code": 0,
+    "output": "17\n"
+  }
+}

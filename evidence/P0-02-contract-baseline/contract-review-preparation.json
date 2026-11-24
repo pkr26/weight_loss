@@ -1,0 +1,65 @@
+{
+  "task_id": "P0-02-contract-baseline",
+  "date": "2026-11-14",
+  "owner": "contract_baseline / IOS-BACKEND engineering",
+  "review_state": "awaiting_independent_engineering_review",
+  "contract_version": "0.1.0",
+  "scope": "Shared wire-envelope and selected fixture-profile preparation only; no deployed service, native implementation, aggregate-catalog freeze or authorization verification.",
+  "reviewed_together": [
+    "DomainTypes immutable identifiers, instants, revision and provenance boundaries in architecture sections 3-7",
+    "Local writer/outbox versus server accepted-record authority in data-and-sync sections 1-7",
+    "Gateway/live-session/object/generation/consent obligations and error shapes in data-and-sync sections 7-9",
+    "Source-aligned routes and local-only medication-mode behavior in product-and-design section 3",
+    "Negative authorization and erasure obligations in security-and-privacy; fixture-only evidence limitations in quality-and-testing"
+  ],
+  "profile_choices": {
+    "accepted_snapshot_result": [
+      "status",
+      "command_id",
+      "aggregate_id",
+      "server_revision",
+      "commit_seq",
+      "snapshot"
+    ],
+    "conflict_result": [
+      "status",
+      "command_id",
+      "aggregate_id",
+      "reason",
+      "server_revision",
+      "snapshot",
+      "conflicting_record_ids"
+    ],
+    "erased_retry": "Content-free replay/tombstone metadata only; old snapshot/health fields rejected.",
+    "authorization": "Not implemented by schema checking; IDs and syntactically valid receipt fields never authorize any operation.",
+    "payload_scope": "Only fast.end has a closed selected payload schema. Other payloads and result snapshots need owning aggregate schemas before runtime acceptance."
+  },
+  "actual_checks": [
+    {
+      "command": "python3 scripts/validate_contracts.py",
+      "result": "17 synthetic fixtures pass",
+      "evidence": "evidence/P0-02-contract-baseline/fixtures.txt"
+    },
+    {
+      "command": "python3 -m unittest discover -s scripts/tests -p test_validate_contracts.py -v",
+      "result": "38 tests pass",
+      "evidence": "evidence/P0-02-contract-baseline/tests.txt"
+    }
+  ],
+  "not_performed": [
+    "Swift and TypeScript decoding/validation against these fixtures",
+    "Database/RLS/gateway implementation and integration tests",
+    "Native builds or physical-device tests",
+    "Mutation testing (root owns phase runner and will attach actual evidence)",
+    "Qualified clinical/legal/privacy approval"
+  ],
+  "migration_implications": "Additive preparatory fixture profile only; no native store or deployed API exists to migrate.",
+  "next": "Independent engineering review of profile naming and wire constraints, plus remaining P0 package/gate evidence.",
+  "review_remediation": [
+    "Removed local-only medicationMode.setEnabled from the remote wire enum.",
+    "Safe keys and disclosure hashes reject trailing whitespace/newlines with portable end-of-input patterns and exact hash bounds.",
+    "Closed schema subset now rejects unsupported keyword value forms, negative size constraints, complex constants/enums and malformed local-reference targets.",
+    "Schema, manifest and fixture paths require resolved regular-file containment; symlink escapes fail.",
+    "Unique-item tests verify equivalent JSON objects with different key order, covering the initial surviving sort_keys mutation."
+  ]
+}

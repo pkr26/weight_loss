@@ -1,0 +1,23 @@
+$ swift run --package-path Prototypes/Navigation --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/restoration NavigationChecks
+Building for debugging...
+[1 / 11]
+[2 / 12] NavigationState
+[6 / 16] NavigationState
+[10 / 20] StudyPersistence
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: NavigationState: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[16 / 23] StudyPersistence
+[19 / 27] StudyPersistence
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: StudyPersistence: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[25 / 31] NavigationCheckSuite
+[29 / 34] NavigationChecks-product
+[33 / 36] NavigationChecks-product
+[33 / 36] NavigationCheckSuite
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: NavigationCheckSuite: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: NavigationChecks-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: NavigationChecks-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[36 / 37] NavigationChecks-product
+Build complete! (2.25 sec)
+Navigation checks: 43 scenarios passed, 80611 assertions, 0 failures
+Synthetic navigation and UI-dismissal receipt checks only; no SwiftUI/iOS/device/clinical/health-record persistence verification.
+
+exit_code: 0

@@ -1,0 +1,27 @@
+{
+  "tag_name": "v2.118.0",
+  "published_at": "2026-09-25T13:23:43Z",
+  "html_url": "https://github.com/supabase/cli/releases/tag/v2.118.0",
+  "body": "# [2.118.0](https://github.com/supabase/cli/compare/v2.117.0...v2.118.0) (2026-09-25)\n\nThis release introduces new workflow commands (`pull`, `notebooks`, `whoami`), experimental stack management commands, and fixes numerous stability issues across the CLI and stack runtime.\n\n### Highlights\n\n- **New `supabase pull` command** \u2014 orchestrates a complete local setup from your remote project. (#6526)\n- **Experimental stack management commands** \u2014 `stack start`, `stop`, `status`, `list`, `logs`, `prepare`, `restart` for controlling your local development stack. (#6506, #6507, #6508, #6592, #6593, #6601, #6603)\n- **Generate types natively against your selected stack** \u2014 `gen types` runs without Docker setup, using the stack you've configured. (#6652)\n\n### New features\n\n- **New utility commands:** `whoami` for your current account and `notebooks push`/`notebooks pull` for syncing notebooks. (#6552, #6598, #6599)\n- **Storage commands target managed stack** \u2014 local storage operations work directly against your development stack. (#6633)\n- **Compute command overhaul** \u2014 replaced experimental workers with gated `compute new`, `compute build`, etc. (#6554)\n- **Experimental stack via environment** \u2014 set `SUPABASE_EXPERIMENTAL_STACK=true` in `supabase init`. (#6665)\n- **Build context exclusions** \u2014 specify `exclude` patterns to skip files from compute builds. (#6658)\n- **Stack management operations** \u2014 new commands for status, logs, prepare, and destroy workflows. (#6576)\n- **API client updates:** v2 notebook endpoints and pg-delta 1.0.0-alpha.52. (#6595, #6632)\n\n### Improvements\n\n- **Faster stack initialization:** Independent services start concurrently; snapshots copied in one command; PostgreSQL reused for storage helper tasks. (#6809, #6709, #6700, #6760)\n- **Better stack diagnostics:** Service startup failures show recent output; explicit lifecycle states; automatic retry on rate-limited image pulls. (#6791, #6613, #6778)\n- **Realtime networking:** Connections use IPv4 instead of hostname for improved compatibility. (#6777)\n\n### Bug fixes\n\n- **Startup stability:**\n  - macOS CLI no longer hangs during state publication. (#6783)\n  - Docker daemon stalls won't block `db start`. (#6530)\n  - Large SQL blocks no longer stall `db reset`. (#6697)\n\n- **Consent and safety:**\n  - `storage rm` now requires explicit confirmation. (#6683)\n  - Config push and seeding consent properly honored. (#6670, #6647)\n  - Piped `config pull` input handled correctly. (#6589)\n\n- **Configuration and paths:**\n  - Content paths enforced within project root. (#6498)\n  - Explicit `--workdir` no longer climbs to parent projects. (#6497)\n  - Local authentication overrides honored. (#6523)\n  - Environment variable overrides and encrypted secrets resolved. (#6535)\n  - Only verifying SSL modes treated as local TLS demand. (#6664)\n\n- **Docker diagnostics:**\n  - Out-of-memory container kills properly classified from logs. (#6714)\n  - Edge runtime kills reported instead of lost streams. (#6615)\n  - Function serve state accurately reflects container reality. (#6594)\n\n- **API client and HTTP:**\n  - Deep object query parameters expanded into per-key pairs. (#6596)\n  - HTTP resources scoped to client lifetime. (#6627)\n  - `projects create` won't resend on dropped connections. (#6704)\n  - Management API client synced with current spec. (#6519)\n\n- **Functions and compute:**\n  - Function requests no longer cloned unnecessarily. (#6580)\n  - Bodyless function requests retry on worker retirements. (#6759)\n  - Failed `compute new` scaffolds roll back cleanly. (#6805)\n  - Compute logs correctly filtered on subservice attribute. (#6578)\n\n- **Stack services:** Schemas provisioned on `db reset`; service images validated; full resource cleanup; Functions bootstrap config anchored; error reporting accurate. (#6763, #6797, #6701, #6776, #6573, #6623, #6628, #6563, #6801)\n\n---\n\nPlus N internal improvements and dependency updates.\n\n**Full changelog:** https://github.com/supabase/cli/compare/v2.117.0...v2.118.0\n",
+  "source_url": "https://api.github.com/repos/supabase/cli/releases/tags/v2.118.0",
+  "assets": [
+    {
+      "name": "checksums.txt",
+      "digest": "sha256:d65723045d5a172b9dc9f76f6089460b657ed9b0500bd90f480e1810c12e8350",
+      "size": 1414,
+      "browser_download_url": "https://github.com/supabase/cli/releases/download/v2.118.0/checksums.txt"
+    },
+    {
+      "name": "supabase_2.118.0_darwin_arm64.tar.gz",
+      "digest": "sha256:201a4613c60700c0d6fed07528344c27ad6556cd9c50d2c313c1672094f37477",
+      "size": 48620389,
+      "browser_download_url": "https://github.com/supabase/cli/releases/download/v2.118.0/supabase_2.118.0_darwin_arm64.tar.gz"
+    },
+    {
+      "name": "supabase_darwin_arm64.tar.gz",
+      "digest": "sha256:201a4613c60700c0d6fed07528344c27ad6556cd9c50d2c313c1672094f37477",
+      "size": 48620389,
+      "browser_download_url": "https://github.com/supabase/cli/releases/download/v2.118.0/supabase_darwin_arm64.tar.gz"
+    }
+  ]
+}

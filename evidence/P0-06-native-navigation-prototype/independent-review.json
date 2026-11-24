@@ -1,0 +1,226 @@
+{
+  "reviewed_on_local": "2026-11-14",
+  "time_zone": "America/Phoenix",
+  "reviewer": "/root/security_review",
+  "author": "/root/contract_baseline",
+  "task_id": "P0-06-native-navigation-prototype",
+  "work_package_id": "P0-06",
+  "result": "passed_for_bounded_source_and_pure_navigation_model_review",
+  "native_acceptance": "blocked_not_verified",
+  "blocking_source_model_findings": [],
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "swift": "Apple Swift6.4; Swift6 language mode from package manifest; selected CommandLineTools"
+  },
+  "reviewed_source_hashes": {
+    "Prototypes/Navigation/Checks/NavigationCheckRunner/Runner.swift": "b8624cc988ef4e3ed630b9f2bf002d1fb9ad0facca9e4a9122749ad23560c130",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift": "843ba033356e8c3ba52a440053013b776a9072451414fa1a853d11563eac0a97",
+    "Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift": "403547b792cff63ccdf187618a2d2d4928c0b7ef879685fa1fbc2e6bb391d146",
+    "Prototypes/Navigation/Package.swift": "dac8716ec0f8293952ca174d34613605e48accef9515e7f40647a45d3791c1fc",
+    "Prototypes/Navigation/PrototypeApp/NavigationStudyApp.swift": "152807a19755d4f343924f8e0c2a87665bb62819e9ecfdbbd45358e8fd9443ba",
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "34a20fa7b37b5c7e8b143358b0f753233be61d4a1f2ae65ee40b74b470da39d6",
+    "Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift": "22258d8d67179ad29acba161845f52c8fe42991e5152868a138ce6cec8e1c2df"
+  },
+  "reviewed_configuration_hashes": {
+    "Prototypes/Navigation/project.yml": "c6e8648c9c806b7b9a1ec818464695d9145fbc3110b76bb9d0b7c08d736ede19"
+  },
+  "source_manifest_sha256": "367a6e5fb41b4996715604f72fcbd7a9da8c854c2f811c744e29eb245e144c2f",
+  "verification": {
+    "independent_model_run": {
+      "scenarios_passed": 22,
+      "assertions": 80098,
+      "failures": 0,
+      "includes_bounded_request_sequences": 3375,
+      "source_stable_during_execution": true,
+      "verification_level": "actual Foundation-only in-memory model/check harness on macOS; not native UI"
+    },
+    "final_UI_host_UI_test_source_syntax": "parsed successfully; no semantic/native compilation implied",
+    "generated_project_plist_scheme": "syntax and source references inspected; no xcodebuild/native result implied",
+    "commands": [
+      {
+        "command": [
+          "swift",
+          "--version"
+        ],
+        "exit_code": 0,
+        "scope": "Environment/document/syntax inspection only"
+      },
+      {
+        "command": [
+          "swift",
+          "run",
+          "--package-path",
+          "Prototypes/Navigation",
+          "--scratch-path",
+          "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/reviewer-checks",
+          "NavigationChecks"
+        ],
+        "exit_code": 0,
+        "scope": "Pure Swift navigation model execution"
+      },
+      {
+        "command": [
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift",
+          "Prototypes/Navigation/PrototypeApp/NavigationStudyApp.swift",
+          "Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift"
+        ],
+        "exit_code": 0,
+        "scope": "Environment/document/syntax inspection only"
+      },
+      {
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "scripts/validate_plan.py"
+        ],
+        "exit_code": 0,
+        "scope": "Environment/document/syntax inspection only"
+      },
+      {
+        "command": [
+          "swiftc",
+          "-frontend",
+          "-parse",
+          "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift",
+          "Prototypes/Navigation/PrototypeApp/NavigationStudyApp.swift",
+          "Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift"
+        ],
+        "exit_code": 0,
+        "scope": "Environment/document/syntax inspection only"
+      },
+      {
+        "command": [
+          "plutil",
+          "-lint",
+          "Prototypes/Navigation/NavigationStudy.xcodeproj/project.pbxproj",
+          "Prototypes/Navigation/Generated/NavigationStudy-Info.plist"
+        ],
+        "exit_code": 0,
+        "scope": "Environment/document/syntax inspection only"
+      }
+    ],
+    "log": "evidence/P0-06-native-navigation-prototype/reviewer-tests.txt"
+  },
+  "review_observations": [
+    {
+      "area": "Typed ownership and state",
+      "result": "Foundation-only Sendable route/draft/return values; Today/global Add share sample food editing, Explore owns discovery and Me owns history/attempts. MainActor observable SwiftUI session owns UI state; no unchecked sendability or blanket concurrency suppression found."
+    },
+    {
+      "area": "Provisional order",
+      "result": "Both layouts require explicit selection and remain labeled unverified; canonical current order/Meds placement is not claimed or frozen."
+    },
+    {
+      "area": "Draft/return/focus",
+      "result": "Per-root stacks, stable in-memory draft token/text, explicit save/discard/cancel and current-identity return point checks exist. Back bindings can only shorten the selected path. Model regressions cover dirty, saved, pending, multiple-draft and hidden-mode paths; requested native focus targets now have source bindings/visible control choices."
+    },
+    {
+      "area": "Medication boundary",
+      "result": "Initial mode off; hidden route/link returns to explicit Settings without enabling mode or exposing a record. Removal resolves active dirty editors and retained Meds draft separately. No dose/symptom/reminder/estimate/consent/clinical implementation or durable medication record is present."
+    },
+    {
+      "area": "End task",
+      "result": "Synthetic End bypasses pending navigation, retains drafts, selects visible Today target and is available in root/detail/editor/pending alert source. It is explicitly a navigation task and performs no fasting mutation."
+    },
+    {
+      "area": "Links and identity",
+      "result": "Closed unregistered study-only URL parser rejects query/fragment/ports/userinfo/record-ID and mutation-like inputs. Sample identity reset clears typed routes/drafts/pending/mode and source-level pasted link text. No auth/session/generation enforcement is claimed."
+    },
+    {
+      "area": "Honest scope",
+      "result": "Synthetic banner and session-only save wording remain explicit. No networking, account, protected persistence/outbox, real timer, HealthKit, medication model, provider or paid access is added."
+    }
+  ],
+  "resolved_review_findings": [
+    {
+      "id": "NR01",
+      "original": "Pending draft decision prevented synthetic End from executing.",
+      "resolution": "End is handled before pending guard, clears pending intent and preserves editor draft; runnable regression passes."
+    },
+    {
+      "id": "NR02",
+      "original": "Disabling selected Meds overlooked a dirty food editor.",
+      "resolution": "Active dirty editor is resolved first, then retained dirty Meds draft; cancel/save/discard and multiple-draft regressions pass."
+    },
+    {
+      "id": "NR03",
+      "original": "Root/offscreen focus targets had no matching visible source binding.",
+      "resolution": "Root headings receive typed focus bindings; preserved detail stacks use visible toolbar/settings targets; model focus regressions pass. Actual VoiceOver/keyboard delivery stays unverified."
+    },
+    {
+      "id": "NR04",
+      "original": "Blocking draft alert exposed no direct End action.",
+      "resolution": "Alert now includes End sample task retaining drafts; actual native alert accessibility remains unexecuted."
+    },
+    {
+      "id": "NR05",
+      "original": "Sample identity reset retained freeform pasted study-link text in view state.",
+      "resolution": "UI resets linkText when studyIdentity changes; native observation not executed."
+    },
+    {
+      "id": "NR06",
+      "original": "Sequential food/Meds draft prompts did not identify which draft would be resolved.",
+      "resolution": "Final title/message name pending synthetic food versus retained synthetic Meds draft; latest source parses."
+    }
+  ],
+  "unexecuted_or_blocked": [
+    {
+      "criterion": "Semantic SwiftUI/iOS compilation and runnable native target",
+      "evidence": "Author retained SwiftUIMacros/StateMacro and full-Xcode/iOS-SDK failures; independent parser pass is only syntax.",
+      "decision_ids": [
+        "O014"
+      ]
+    },
+    {
+      "criterion": "Swift Testing and XCTest/XCUITest execution",
+      "evidence": "CLT TestingMacros/XCTest failures retained; CLI harness executes actual model without substituting a framework pass.",
+      "decision_ids": [
+        "O014"
+      ]
+    },
+    {
+      "criterion": "Largest text, actual focus/keyboard/VoiceOver, appearance/contrast/motion, cold/warm registered links and device matrix",
+      "evidence": "Native UI/test scaffolds not executed; generator/source review does not prove these results.",
+      "decision_ids": [
+        "O008",
+        "O010",
+        "O011"
+      ]
+    },
+    {
+      "criterion": "Current source-backed base order/conditional Meds insertion",
+      "evidence": "Separate current-navigation packet still leaves exact positions unknown; provisional choices supply no source proof.",
+      "decision_ids": [
+        "O010",
+        "O013"
+      ]
+    },
+    {
+      "criterion": "Ordinary/disrupted/comeback/adaptation/data-status/content tasks and representative participant findings",
+      "evidence": "Full16-case native protocol not executed; source intentionally covers navigation only.",
+      "decision_ids": [
+        "O010"
+      ]
+    },
+    {
+      "criterion": "Actual complete Swift mutation run strictly above95 percent",
+      "evidence": "No verified Swift mutation runner/operator enumeration or native UI baseline; generated/killed/rate remain unclaimed. Python score does not cover Swift.",
+      "decision_ids": [
+        "O014"
+      ]
+    }
+  ],
+  "mutation_assessment": {
+    "state": "not_run_no_verified_Swift_campaign",
+    "kill_rate_percent": null,
+    "phase_gate_satisfied": false,
+    "source_scope_reference": "evidence/P0-06-native-navigation-prototype/mutation-scope.json"
+  },
+  "implementation_verified_requirements": 0,
+  "migration_implications": "No app store/API/domain schema migration; isolated synthetic prototype/model source only.",
+  "next_action": "Preserve bounded model/source evidence; obtain compatible full native toolchain, complete source-order/UI/device/user acceptance and a verified Swift mutation campaign before any P0 phase completion or phase advance."
+}

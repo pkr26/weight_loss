@@ -1,0 +1,442 @@
+{
+  "scope": "New46-scenario check-harness qualification over unchanged five-source136 pure-model/receipt subset only",
+  "same_binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+  "adapter_sha256": "79a8c625fe362aafe1a962d8c28bc680861fd2128b3d9389c6cadedcfc77bc2e",
+  "adapter_code_unchanged_from_initial_campaign": true,
+  "all136_ids_declared_and_emitted": true,
+  "all136_keys_present_in_binary": true,
+  "missing_compiled_keys": [],
+  "runs": [
+    {
+      "mode": "all_off",
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 0,
+      "elapsed_seconds": 2.400576375,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-0.stdout.txt",
+      "output_sha256": "7f68a827cdda2ed59d7fa508f163c2958b09a1a7782d5440939d94947415dbf8",
+      "summary": [
+        "Navigation checks: 46 scenarios passed, 80644 assertions, 0 failures"
+      ],
+      "receipt": null,
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "NavigationState_RelationalOperatorReplacement_121_20_4607",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.080620541,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-1.stdout.txt",
+      "output_sha256": "29232be91f2a91a97355a41d44a68eed34a1e32d3d937b5ad1f4cd8f92854515",
+      "summary": [
+        "Navigation checks: 37 scenarios passed, 79715 assertions, 2670 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.039362084,
+        "assertion_failure_lines": 2670,
+        "summary": [
+          "37",
+          "79715",
+          "2670"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "29232be91f2a91a97355a41d44a68eed34a1e32d3d937b5ad1f4cd8f92854515",
+        "activation_key": "NavigationState_RelationalOperatorReplacement_121_20_4607",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "NavigationState_RelationalOperatorReplacement_254_26_9350",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.599316667,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-2.stdout.txt",
+      "output_sha256": "cb1ccca03f2d9a93e811fe8390f467a8c0ad2711265a76a8b75470c67cc6be18",
+      "summary": [
+        "Navigation checks: 43 scenarios passed, 80644 assertions, 3 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.559135792,
+        "assertion_failure_lines": 3,
+        "summary": [
+          "43",
+          "80644",
+          "3"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "cb1ccca03f2d9a93e811fe8390f467a8c0ad2711265a76a8b75470c67cc6be18",
+        "activation_key": "NavigationState_RelationalOperatorReplacement_254_26_9350",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "NavigationState_RelationalOperatorReplacement_146_23_5519",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.6908822090000006,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-3.stdout.txt",
+      "output_sha256": "3ea9307c28d94228e8c3e68e9ebb41aac79e914cde319cc4a5f2c06b80571a01",
+      "summary": [
+        "Navigation checks: 38 scenarios passed, 97652 assertions, 51 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.653135,
+        "assertion_failure_lines": 51,
+        "summary": [
+          "38",
+          "97652",
+          "51"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "3ea9307c28d94228e8c3e68e9ebb41aac79e914cde319cc4a5f2c06b80571a01",
+        "activation_key": "NavigationState_RelationalOperatorReplacement_146_23_5519",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "StudyDismissalReceipt_RelationalOperatorReplacement_35_51_1164",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.5525483750000006,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-4.stdout.txt",
+      "output_sha256": "aa500fea87ad91a5804c474695734db9d9ff6c46c84c41e441c9c4d49d5f902b",
+      "summary": [
+        "Navigation checks: 38 scenarios passed, 80619 assertions, 12 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.509545667,
+        "assertion_failure_lines": 12,
+        "summary": [
+          "38",
+          "80619",
+          "12"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "aa500fea87ad91a5804c474695734db9d9ff6c46c84c41e441c9c4d49d5f902b",
+        "activation_key": "StudyDismissalReceipt_RelationalOperatorReplacement_35_51_1164",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "StudyFlowState_RelationalOperatorReplacement_218_25_8300",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.641054167,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-5.stdout.txt",
+      "output_sha256": "353a91c9ad7c2116f9e94f714b9988f916282a8cf5a65d899f3b647b6a32483b",
+      "summary": [
+        "Navigation checks: 39 scenarios passed, 80549 assertions, 13 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.599433625,
+        "assertion_failure_lines": 13,
+        "summary": [
+          "39",
+          "80549",
+          "13"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "353a91c9ad7c2116f9e94f714b9988f916282a8cf5a65d899f3b647b6a32483b",
+        "activation_key": "StudyFlowState_RelationalOperatorReplacement_218_25_8300",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "StudyFlowState_RelationalOperatorReplacement_292_22_11989",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.6716391249999987,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-6.stdout.txt",
+      "output_sha256": "4a0b47ec2844a41d8784e9599d1f7353a6d0f9021de7737cff1c56f23f816001",
+      "summary": [
+        "Navigation checks: 45 scenarios passed, 80644 assertions, 2 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.632956708,
+        "assertion_failure_lines": 2,
+        "summary": [
+          "45",
+          "80644",
+          "2"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "4a0b47ec2844a41d8784e9599d1f7353a6d0f9021de7737cff1c56f23f816001",
+        "activation_key": "StudyFlowState_RelationalOperatorReplacement_292_22_11989",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "StudyFlowState_RelationalOperatorReplacement_292_68_12035",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.6453057079999986,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-7.stdout.txt",
+      "output_sha256": "828f8e24e299861adef545d1b124bd9d62e199b2e9a9b39be0318dc92fd40490",
+      "summary": [
+        "Navigation checks: 45 scenarios passed, 80644 assertions, 8 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.601841292,
+        "assertion_failure_lines": 8,
+        "summary": [
+          "45",
+          "80644",
+          "8"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "828f8e24e299861adef545d1b124bd9d62e199b2e9a9b39be0318dc92fd40490",
+        "activation_key": "StudyFlowState_RelationalOperatorReplacement_292_68_12035",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "StudyFlowState_RelationalOperatorReplacement_314_31_12870",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.634227625000001,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-8.stdout.txt",
+      "output_sha256": "58c8f2bec8ce1974de86a9ebfae7456dbef9a326effa3a7174d4989e31c0261d",
+      "summary": [
+        "Navigation checks: 45 scenarios passed, 80644 assertions, 8 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.591816416,
+        "assertion_failure_lines": 8,
+        "summary": [
+          "45",
+          "80644",
+          "8"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "58c8f2bec8ce1974de86a9ebfae7456dbef9a326effa3a7174d4989e31c0261d",
+        "activation_key": "StudyFlowState_RelationalOperatorReplacement_314_31_12870",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "StudyReceiptPresentation_RelationalOperatorReplacement_105_53_4402",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.6198514999999993,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-9.stdout.txt",
+      "output_sha256": "1d44b0152b6b2181f3bff2568b8eb44d6dd72f2d1de700d879db46089d77cb88",
+      "summary": [
+        "Navigation checks: 41 scenarios passed, 80639 assertions, 16 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.581450959,
+        "assertion_failure_lines": 16,
+        "summary": [
+          "41",
+          "80639",
+          "16"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "1d44b0152b6b2181f3bff2568b8eb44d6dd72f2d1de700d879db46089d77cb88",
+        "activation_key": "StudyReceiptPresentation_RelationalOperatorReplacement_105_53_4402",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "StudyReceiptStore_RelationalOperatorReplacement_120_31_5217",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.6164570000000005,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-10.stdout.txt",
+      "output_sha256": "3823864011b5df13b3812dac68496bed8b18423cee25ec44a8278c53e46bc230",
+      "summary": [
+        "Navigation checks: 38 scenarios passed, 80583 assertions, 18 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.575200042,
+        "assertion_failure_lines": 18,
+        "summary": [
+          "38",
+          "80583",
+          "18"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "3823864011b5df13b3812dac68496bed8b18423cee25ec44a8278c53e46bc230",
+        "activation_key": "StudyReceiptStore_RelationalOperatorReplacement_120_31_5217",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "StudyReceiptStore_RelationalOperatorReplacement_61_93_2549",
+      "command": [
+        "/usr/bin/python3",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/current-cli-adapter.py"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 1,
+      "elapsed_seconds": 2.5901745,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-11.stdout.txt",
+      "output_sha256": "96be8cb3f8d20a1cc4d565568f91286a319f497f0cd63ed48b8491ce66cfd4b9",
+      "summary": [
+        "Navigation checks: 45 scenarios passed, 80644 assertions, 1 failures"
+      ],
+      "receipt": {
+        "exit_code": 1,
+        "timed_out": false,
+        "elapsed_seconds": 2.551162375,
+        "assertion_failure_lines": 1,
+        "summary": [
+          "45",
+          "80644",
+          "1"
+        ],
+        "ambiguous_fixture_error": false,
+        "strict_classification": "assertion_killed",
+        "output_sha256": "96be8cb3f8d20a1cc4d565568f91286a319f497f0cd63ed48b8491ce66cfd4b9",
+        "activation_key": "StudyReceiptStore_RelationalOperatorReplacement_61_93_2549",
+        "activation_value": "YES",
+        "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+        "binary_sha256": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_sha256_after_execution": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249",
+        "binary_unchanged_after_execution": true
+      },
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    },
+    {
+      "mode": "all_off",
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/qualification_mutated",
+      "exit_code": 0,
+      "elapsed_seconds": 2.4020186659999965,
+      "output_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/host-check-quality-v1/sentinel-12.stdout.txt",
+      "output_sha256": "7f68a827cdda2ed59d7fa508f163c2958b09a1a7782d5440939d94947415dbf8",
+      "summary": [
+        "Navigation checks: 46 scenarios passed, 80644 assertions, 0 failures"
+      ],
+      "receipt": null,
+      "binary_sha256_before_and_after": "1b6e5a55689bb77d5d476665a09e216310ba8f3fb7b83ab111fd75bd8fbb6249"
+    }
+  ],
+  "all_off_baselines_match": true,
+  "all11_sentinels_assertion_killed": true,
+  "phase_gate_passed": false
+}

@@ -1,0 +1,63 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Fasting app shared service contract subset",
+    "version": "0.1.0",
+    "description": "Proposed P0 wire subset. No running service. Live signed session, account generation, object authorization and disclosure-bound purpose consent are separately mandatory."
+  },
+  "servers": [],
+  "paths": {
+    "/v1/consents": {
+      "post": {
+        "operationId": "recordConsent",
+        "security": [
+          {
+            "userJWT": []
+          }
+        ],
+        "description": "Requires verified JWT and live signed session; binds the exact published disclosure. Payload is never authorization.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./service.schema.json#/$defs/consent_request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authoritative immutable receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./service.schema.json#/$defs/consent_receipt"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied scope or consent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./service.schema.json#/$defs/error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "userJWT": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

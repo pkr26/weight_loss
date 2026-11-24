@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "scope": "toolchain_only",
+  "passed": false,
+  "tools": [
+    {
+      "id": "xcodegen",
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen",
+        "--version"
+      ],
+      "expected": "Version: 2.46.0",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "Version: 2.46.0"
+    },
+    {
+      "id": "swiftlint",
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/swiftlint/0.65.1/unpacked/swiftlint",
+        "version"
+      ],
+      "expected": "0.65.1",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "0.65.1"
+    },
+    {
+      "id": "swiftformat",
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/swiftformat/0.64.7/unpacked/swiftformat",
+        "--version"
+      ],
+      "expected": "0.64.7",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "0.64.7"
+    },
+    {
+      "id": "deno",
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/deno/v2.9.8/unpacked/deno",
+        "--version"
+      ],
+      "expected": "deno 2.9.8 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "deno 2.9.8 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3"
+    }
+  ],
+  "unresolved_locks": [
+    "Full Xcode/iPhone/watch SDKs, native test frameworks/macros and compatible runtime unavailable",
+    "Complete native/dependency/CI compatibility and integrated P1 bootstrap are not established by these four cached probes"
+  ]
+}

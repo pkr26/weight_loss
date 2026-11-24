@@ -1,0 +1,92 @@
+{
+  "review_id": "P0-01/R5",
+  "reviewed_at": "2026-11-14",
+  "reviewer": "contracts_review independent agent",
+  "scope": "Documentation-only consistency review of medication contracts, imported-metric overrides, and retention/replay fences",
+  "status": "passed_documentation_review",
+  "files_reviewed": [
+    "docs/architecture.md",
+    "docs/data-and-sync.md",
+    "docs/security-and-privacy.md",
+    "docs/product-and-design.md",
+    "docs/decisions.md",
+    "docs/implementation-plan.md",
+    "docs/backlog.json",
+    "docs/quality-and-testing.md",
+    "docs/status.json"
+  ],
+  "positive_findings": [
+    "Medication domain and repository preserve pure domain boundaries, user reports, historical course/schedule revisions, distinct units, absent-versus-not-taken states, and no prescribing or causal efficacy claims.",
+    "O015 correctly gates real-user medication flows and live level estimates/guidance; unavailable synthetic UI does not complete mandatory parity.",
+    "Mode-off, retained history, deletion, reminders, explicit export and AI/social/surface exclusion are separately described.",
+    "Imported metric_override schema/commands resolve the missing linked correction contract, including sourceChanged/sourceRemoved and erased-scope handling.",
+    "Compact deleted-record identity fences are now explicitly distinct from expiring 90-day delivery entries, resolving the previous retention ambiguity."
+  ],
+  "findings": [
+    {
+      "id": "R5-01",
+      "severity": "medium",
+      "status": "resolved",
+      "locations": [
+        "docs/data-and-sync.md:136",
+        "docs/data-and-sync.md:140",
+        "docs/data-and-sync.md:142"
+      ],
+      "finding": "Sensitive medication_mode_enabled is assigned to ordinary profile.patch, but the medicationSync transfer boundary explicitly covers medication records and reminder details without stating how the profile flag or mixed profile patches are scoped. Ordinary profile synchronization could reveal medication mode without its separate consent.",
+      "requested_change": "Prefer a separately scoped medication preference aggregate/command or explicitly isolate this field from ordinary profile patches, snapshots, export defaults and bootstrap. Never serialize a medication flag in an appSync profile payload merely because cloud_sync is granted.",
+      "required_evidence": "A canonical contract states default-local preference behavior and field/aggregate routing; Q-MED-06 includes profile/snapshot/export leak cases."
+    },
+    {
+      "id": "R5-02",
+      "severity": "low",
+      "status": "resolved",
+      "locations": [
+        "docs/security-and-privacy.md:176",
+        "docs/security-and-privacy.md:70"
+      ],
+      "finding": "SEC-017 enumerates the previous six consent kinds and omits medication_sync; SEC-001's default list also omits medication sync despite the new boundary section.",
+      "requested_change": "Add medication_sync to the named consent control and default-off list, including its dependency on cloud_sync and continued exclusion from cloud AI.",
+      "required_evidence": "Security control wording matches canonical data-and-sync consent kinds and medication boundary."
+    }
+  ],
+  "limitations": [
+    "No application/backend implementation, execution, physical-device tests, provider access, clinical review, regulatory disposition or production-security approval is established.",
+    "Future P0/P1 machine-readable schemas and qualified O015 approval remain pending."
+  ],
+  "repo_edits": false,
+  "finding_resolution_history": [
+    {
+      "finding_id": "R5-01",
+      "status": "resolved",
+      "rechecked_at": "2026-11-14",
+      "evidence": [
+        "docs/data-and-sync.md:136",
+        "docs/data-and-sync.md:140",
+        "docs/data-and-sync.md:220",
+        "docs/quality-and-testing.md:198",
+        "output/zero-feature-parity.json medication.mode acceptance_criteria"
+      ],
+      "resolution": "Medication mode is now a separate local-only medication_preferences record with medicationMode.setEnabled; server rejects it and ordinary profile/bootstrap/snapshot/cloud export paths cannot carry it. Medication reminder details require independent medication grant and mixed sensitive patches are rejected. Q-MED-06 explicitly exercises these routes."
+    },
+    {
+      "finding_id": "R5-02",
+      "status": "resolved",
+      "rechecked_at": "2026-11-14",
+      "evidence": [
+        "docs/security-and-privacy.md:70",
+        "docs/security-and-privacy.md:176",
+        "docs/data-and-sync.md:76"
+      ],
+      "resolution": "SEC-001 now names medication sync as default-off. SEC-017 lists all seven consent kinds, requires cloud_sync plus medication_sync for medication records/reminder metadata, excludes local mode from sync and disallows AI authorization by medication permission."
+    }
+  ],
+  "conclusion": "No unresolved findings remain within this documentation review scope. The proposed medication, linked metric override and replay-retention contracts are coherent for subsequent bounded implementation; qualified policy/model approval and all native/backend/device verification remain pending.",
+  "verification": [
+    {
+      "command": "python3 scripts/validate_plan.py",
+      "exit_code": 0,
+      "result": "PASS: 91 baseline +18 improvements,60 work packages,11 acyclic phases,125 QA,25 security scenarios,38 controls,16 Markdown documents,73 links,0 implementation requirements verified",
+      "scope": "Planning structure only; no native/backend/security/clinical readiness established"
+    }
+  ]
+}

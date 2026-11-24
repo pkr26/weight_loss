@@ -1,0 +1,22 @@
+{
+  "tool": "Muter",
+  "version": "17",
+  "source_commit": "5c854098e61d1a093ef9c4e53a5ebc6de07b3a32",
+  "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/release/muter",
+  "binary_sha256": "0486edc302d1a9b146c3a9561484de88bddb27d2a904543b83d8732368194918",
+  "license_evidence": "muter-LICENSE.txt",
+  "license_sha256": "73e6ffc16bdcaf145ee121207b10c374378e0a74985d1a48cc34912969196c2f",
+  "resolved_dependencies_sha256": "4520aa771c58ad370e690eea231777f269a0cb0d2215100bf5da065a87c4189b",
+  "copied_package": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/navigation-mutation",
+  "source_scope": "Sources/NavigationState/NavigationState.swift; actual SwiftUI not built or covered",
+  "source_sha256": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+  "baseline_command": [
+    "/usr/bin/swift",
+    "run",
+    "--scratch-path",
+    ".muter-build",
+    "NavigationChecks"
+  ],
+  "operators": "All four default Muter operators; no code/harness mutation exclusions within the one compiled routing source",
+  "score_policy": "Raw Muter runtimeError totals are not accepted as assertion kills without inspecting evidence; build errors/timeouts/infrastructure are separate."
+}

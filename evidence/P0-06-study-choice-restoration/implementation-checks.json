@@ -1,0 +1,54 @@
+{
+  "task": "P0-06-study-choice-restoration",
+  "result": "implemented_with_passing_current_compiled_model_and_file_adapter_checks_independent_review_pending",
+  "baseline": {
+    "scenarios": 43,
+    "assertions": 80611,
+    "failures": 0
+  },
+  "retained_previous_scenarios": 34,
+  "new_receipt_scenarios": 9,
+  "new_receipt_assertions": 102,
+  "actual_file_operations": true,
+  "synthetic_only": true,
+  "stored_keys": [
+    "schemaVersion",
+    "generation",
+    "returnCardDismissed"
+  ],
+  "macOS_observations": [
+    "fresh_store_reload_restores_true_receipt",
+    "exact_three_serialized_fields",
+    "isExcludedFromBackup_true_directory_and_file",
+    "file_mode_0600"
+  ],
+  "critical_cases": [
+    "missing_not_confirmed_false",
+    "invalid_schema_types_uuid_shape",
+    "future_version_and_version0",
+    "oversized_unavailable",
+    "unreadable_directory_nonfile_URL",
+    "pre_write_failure",
+    "post_write_failure_requires_reload",
+    "both_save_reset_orders_on_single_actor",
+    "older_reset_cannot_overwrite_later_generation",
+    "late_load_save_reset_ignored",
+    "new_manual_choice_survives_late_restore",
+    "wrong_generation_or_flag_completion_rejected",
+    "cancel_before_store_write_no_file",
+    "cancel_after_actual_write_unknown_then_fresh_reload"
+  ],
+  "isolation": "Swift6 package; explicit store actor, pure Sendable state, MainActor UI; no unchecked Sendable/concurrency suppression",
+  "native_iOS_process_or_protection_pass": false,
+  "native_protocol_case_state": "not_run",
+  "whole_phase_pass": false,
+  "checks": {
+    "CLI": "pass_43_80611_0",
+    "UI_parse": "pass_syntax_only",
+    "format_lint": "pass_0_of_11_require_formatting",
+    "UI_semantic_typecheck": "blocked_missing_SwiftUIMacros_and_follow_on_diagnostics",
+    "documentation": "see_plan-validation.txt",
+    "independent_review": "pending",
+    "fresh_complete_current_source_mutation": "pending_contract_owner"
+  }
+}

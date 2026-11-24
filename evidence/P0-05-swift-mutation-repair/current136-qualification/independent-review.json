@@ -1,0 +1,157 @@
+{
+  "work_package": "P0-05",
+  "reviewed_at_utc": "2026-11-15T05:47:20.980816+00:00",
+  "reviewer": "independent subagent /root/contract_baseline/muter_activation_audit",
+  "verdict": "accepted_for_bounded_frozen_136_execution_only",
+  "scope": "Qualification and external adapter for the frozen43-scenario five-source synthetic navigation and single-bit receipt subset; not a full mutation result or phase acceptance.",
+  "source_changes_by_reviewer": [],
+  "adapter_sha256": "79a8c625fe362aafe1a962d8c28bc680861fd2128b3d9389c6cadedcfc77bc2e",
+  "qualification_binary_sha256": "c743d0268ed8a7e85cd4a77950afd9ea830f1242af7c83fd0cffb6c079297318",
+  "registry_audit": {
+    "expected_count": 136,
+    "plan_derived_count": 136,
+    "plan_unique_count": 136,
+    "plan_manifest_emission_sets_identical": true,
+    "emitted_count": 136,
+    "emitted_unique_count": 136,
+    "missing_ids": [],
+    "extra_ids": [],
+    "unique_source_stems": 5,
+    "sources": {
+      "Sources/NavigationState/NavigationState.swift": {
+        "emitted_count": 57,
+        "unique_count": 57,
+        "sha256": "14fa1251be9b13d53d061921297d08f55aace974720dfc548b32b47903bc104f",
+        "exact_ids_for_stem": true
+      },
+      "Sources/NavigationState/StudyDismissalReceipt.swift": {
+        "emitted_count": 3,
+        "unique_count": 3,
+        "sha256": "bae0f07d068330e59957252fac45c5141c0e4908871298478190e172f0ff0c50",
+        "exact_ids_for_stem": true
+      },
+      "Sources/NavigationState/StudyFlowState.swift": {
+        "emitted_count": 50,
+        "unique_count": 50,
+        "sha256": "7fb5fe9a2533291057fed4bc4223b11153870bf344d31b865c1a2e3d3dde347b",
+        "exact_ids_for_stem": true
+      },
+      "Sources/StudyPersistence/StudyReceiptPresentation.swift": {
+        "emitted_count": 15,
+        "unique_count": 15,
+        "sha256": "abf922deea4eaeddc7607a147315cf0692a45baf6cd96e7e057740c8d11ccc9a",
+        "exact_ids_for_stem": true
+      },
+      "Sources/StudyPersistence/StudyReceiptStore.swift": {
+        "emitted_count": 11,
+        "unique_count": 11,
+        "sha256": "e3afece75713f25b3100f359903804fc7aa5a5e8dde544e3519630bd5b2d99bd",
+        "exact_ids_for_stem": true
+      }
+    },
+    "operator_counts": {
+      "ChangeLogicalConnector": 11,
+      "RelationalOperatorReplacement": 103,
+      "RemoveSideEffects": 5,
+      "SwapTernary": 17
+    },
+    "all_four_default_operators": true,
+    "source_or_operator_exclusions": []
+  },
+  "adapter_review": {
+    "activation_guard": "Exactly one schema-shaped activation variable, known in expected registry, with value YES; unknown/multiple/nonYES qualification probes each exit70 before executing binary.",
+    "materialization_and_inputs": "Mutant branch verifies complete emitted registry, baseline binary hash and instrumented source hashes; all-off preparation verifies frozen checks/package and rejects missing/extra emitted IDs.",
+    "strict_assertion_rule": "Only completed process exit1 with exactly one final summary, matching positive FAIL-line count, no timeout and no generic fixture-unavailable marker is an assertion kill. Nonzero runtime exits alone do not count.",
+    "conservative_fixture_rule": "The actual generic synthetic fixture and receipt fixture catch messages are excluded from assertion kills even when a summary and other positive assertion failures occur.",
+    "timeout": "Child starts a new POSIX session; communicate timeout30s sends SIGKILL to its process group, drains output and marks timeout as infrastructure/runtime. Reviewed implementation; no independent synthetic timeout execution performed.",
+    "binary_before_after": "Mutant receipt retains binary hash before and after execution; mismatch forces infrastructure/runtime classification.",
+    "receipt_integrity": "All qualification stdout hashes, final summaries and FAIL-line counts independently recomputed; per-sentinel receipts correspond to logs and same compiled binary."
+  },
+  "qualification_audit": {
+    "all_expected_keys_in_actual_binary": 136,
+    "all_off_before_and_after": {
+      "exit_code": 0,
+      "scenarios_passed": 43,
+      "assertions": 80611,
+      "failures": 0
+    },
+    "outer_and_previously_missing_inner_sentinels_assertion_killed": true,
+    "one_sentinel_per_new_source_assertion_killed": true,
+    "former_crash_146": {
+      "exit_code": 1,
+      "assertion_failure_lines": 51,
+      "ambiguous_fixture_error": true,
+      "strict_classification": "infrastructure_or_runtime_error",
+      "denominator_retained": true
+    },
+    "initial_tuple_list_rejection": "Initial adapter/report failure remains preserved as qualification.run.json plus initial-baseline-type-rejected.py. It is not treated as an assertion kill or successful baseline; corrected direct baseline recheck exits intentional75 after a passing43/80611 baseline.",
+    "copied_evidence_matches_external_inputs": true,
+    "frozen_repository_model_harness_package_matches": {
+      "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift": true,
+      "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift": true,
+      "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift": true,
+      "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift": true,
+      "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift": true,
+      "Prototypes/Navigation/Checks/NavigationCheckRunner/Runner.swift": true,
+      "Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift": true,
+      "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyFlowChecks.swift": true,
+      "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyReceiptChecks.swift": true,
+      "Prototypes/Navigation/Package.swift": true,
+      "Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift": true
+    }
+  },
+  "independent_execution": {
+    "command": [
+      "qualification_mutated/.adapter-build/out/Products/Debug/NavigationChecks"
+    ],
+    "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/current-scope-20261115-0540/qualification_mutated",
+    "environment": "Current environment with all schema-shaped activation variables removed.",
+    "timeout_seconds": 30,
+    "exit_code": 0,
+    "stdout": "Navigation checks: 43 scenarios passed, 80611 assertions, 0 failures\nSynthetic navigation and UI-dismissal receipt checks only; no SwiftUI/iOS/device/clinical/health-record persistence verification.\n",
+    "stderr": "",
+    "binary_before_after_identical": true
+  },
+  "limits": [
+    "The full136 run and its strict per-case logs/receipts have not been reviewed by this qualification packet; no mutation score is asserted here.",
+    "Binary string presence corroborates compilation. Same-artifact per-source sentinels establish sampled activation, not independent semantic proof for every operator point.",
+    "No native SwiftUI/iOS build, real-device, VoiceOver, user study, clinical, production persistence, whole-app or whole-phase acceptance is established.",
+    "The locally patched Muter binary is distinct from official unmodified Muter17; prior patch/tool review and preserved old57 evidence remain separate.",
+    "Timeout path is reviewed statically, not fault-injected in this review. The frozen executable itself does not spawn subprocesses.",
+    "Generic fixture-unavailable outcomes remain conservatively uncounted and unexcluded pending future typed error refinement after this frozen run."
+  ],
+  "input_sha256": {
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/baseline.json": "13173f475a2b24dfea330f48e6fa9bc19b80e66842a4cef4140357900b190683",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/current-cli-adapter.initial-baseline-type-rejected.py": "5a81fa2cc2db38de4ae9635faa2f6c8ffe7f284e6661f963052413984f0cc552",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/current-cli-adapter.py": "79a8c625fe362aafe1a962d8c28bc680861fd2128b3d9389c6cadedcfc77bc2e",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/current-qualification.json": "564345aa0cdeb50e5c728a3c16bd98226acefa450f6e22f4be6efa41bc3808c4",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/discovery-plan.json": "8742f0861366bfa65d0c8113b9eec2a07eec121687138b506595cdb0f4c2b055",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/inventory.run.json": "d4d25b6c64cad6f00d26d802c9c21e0133d71a15fc69ac21e38a49533bc5df2d",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/inventory.stdout.txt": "94615f0e7fb7d16472338ed319867f43bf83f8512277779798eed27ba28b859a",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/materialization.json": "b5b18e9de2e7a0f1cf46a490c1b2daf25a37b6fb695047f0f32f014313f8d39f",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/qualification-adapter-recheck.run.json": "e4417229faa2a04fdc130017f02e2e70e6f4cbeb560cba857c1c2446bcb4b709",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/qualification-adapter-recheck.stdout.txt": "9e39a1f2ffb17093f8bd22c074086e17a28465d6fc4546b56ae3e4ec0e8b46ef",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/qualification.run.json": "6df4808e30c56d955467b5540beff363bdd44bebc50c9ed2ea3a06c2a14c6cd0",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/qualification.stdout.txt": "a870fcb5d38ce7d43bd626be24fc5712b1b1bd2644499bfef6b180cbfa1747a3",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/scope.json": "6d6cb18dbb240091f926dda23395b0d43b4d64d73f4c88825cf0cb3307ed408d",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/sentinel-0.stdout.txt": "f1b81a1569e686c212c679f454811e168e884e00b48a94e538259203d8c4571c",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/sentinel-1.stdout.txt": "85f167db8ebd5f84ca7e5b72790fc79e882cfc8d89fb2d8a1cc49325a4a5d58b",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/sentinel-2.stdout.txt": "1ab8b182144dce1328e935fe78f26ef66ac76eada4857c7a3bf785c8648516ff",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/sentinel-3.stdout.txt": "1e08f32cfa32bbe817e5a0d57f7b128c9e0e65db6741f482885cb6078e1a6360",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/sentinel-4.stdout.txt": "63cdfdca1daa8bdbf83107f51c3d9bcdcdeed02c12032adb994be0864dca0c5a",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/sentinel-5.stdout.txt": "8dbca7890e6d31fabc5943625b8997955b2102a7403dd5633fe93b3373cfe31a",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/sentinel-6.stdout.txt": "38fdcea618d08ad9eca3dc4255f8dd176ea4671148551a8a5c5e482d56b25bd9",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/sentinel-7.stdout.txt": "bcf022ad2f54fab9af93fbf775b54fc17d200ffa7631a35370e06960de52e326",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/sentinel-8.stdout.txt": "f1b81a1569e686c212c679f454811e168e884e00b48a94e538259203d8c4571c",
+    "evidence/P0-05-swift-mutation-repair/current136-qualification/source-freeze.json": "53f0ba84493071530ac5f4863cda91a59b509e99034c983874e4180f4da35d7e"
+  },
+  "external_input_sha256": {
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/current-scope-20261115-0540/current-cli-adapter.py": "79a8c625fe362aafe1a962d8c28bc680861fd2128b3d9389c6cadedcfc77bc2e",
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/current-scope-20261115-0540/qualification/adapter-scope.json": "6d6cb18dbb240091f926dda23395b0d43b4d64d73f4c88825cf0cb3307ed408d",
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/current-scope-20261115-0540/qualification_mutated/adapter-scope.json": "6d6cb18dbb240091f926dda23395b0d43b4d64d73f4c88825cf0cb3307ed408d",
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/current-scope-20261115-0540/inventory/muter-mappings.json": "8742f0861366bfa65d0c8113b9eec2a07eec121687138b506595cdb0f4c2b055",
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/current-scope-20261115-0540/qualification_mutated/adapter-materialization.json": "b5b18e9de2e7a0f1cf46a490c1b2daf25a37b6fb695047f0f32f014313f8d39f",
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/current-scope-20261115-0540/qualification_mutated/adapter-baseline.json": "13173f475a2b24dfea330f48e6fa9bc19b80e66842a4cef4140357900b190683",
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/current-scope-20261115-0540/current-qualification.json": "564345aa0cdeb50e5c728a3c16bd98226acefa450f6e22f4be6efa41bc3808c4"
+  }
+}

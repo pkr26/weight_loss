@@ -1,0 +1,36 @@
+{
+  "command": [
+    "colima",
+    "start",
+    "--profile",
+    "weight-loss-p0",
+    "--activate=false",
+    "--template=false",
+    "--ssh-config=false",
+    "--ssh-agent=false",
+    "--mount",
+    "none",
+    "--port-forwarder",
+    "none",
+    "--cpus",
+    "2",
+    "--memory",
+    "3",
+    "--disk",
+    "20",
+    "--root-disk",
+    "20",
+    "--vm-type",
+    "vz",
+    "--runtime",
+    "docker",
+    "--binfmt=false"
+  ],
+  "environment_overrides": {
+    "COLIMA_HOME": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/isolated-colima-p0/colima",
+    "LIMA_HOME": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/isolated-colima-p0/lima",
+    "DOCKER_CONFIG": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/isolated-colima-p0/docker"
+  },
+  "existing_context_not_activated": true,
+  "host_mounts": []
+}

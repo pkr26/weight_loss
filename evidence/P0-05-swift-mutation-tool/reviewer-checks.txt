@@ -1,0 +1,21 @@
+PASS: Frozen original navigation source matches all packet references: e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca
+PASS: Raw Muter report, cached binary, license and resolved dependency hashes match recorded metadata
+PASS: Cached MutantKit1.3.2 archive matches retained official SHA256 digest
+PASS: Muter version probe: 17
+PASS: MutantKit version probe: mutantkit 1.3.2
+commit: 1e345263e36e1658adeed6ae919b7f5875a2601b
+swift-syntax: 604.0.0
+plan schema: 1
+report schema: 2
+PASS: Raw report recomputed:57 points,57 passed,0 kills,score0; four retained operator categories
+PASS: All57 reported points have retained individual logs plus baseline log
+PASS: Sentinel line121/column20 maps to original == at byte4554; reported byte4607 maps to == after53-byte tool comment prefix, whose remaining content exactly matches original
+PASS: Exact sentinel Muter log reports22 scenarios/80098 assertions/0 failures
+PASS: Direct diagnostic copy has only the exact syntheticEnd ==->!= fault; both CLI harness source files match frozen/copy/diagnostic versions
+PASS: Independently repeated direct diagnostic fault:exit1,2669 assertion failures,14 passed scenarios; no build/runtime failure counted as kill
+PASS: Original repository source unchanged after independent review
+PASS: MutantKit baseline stops before compilation due to absent XCTest; zero mutants run
+PASS: No accepted Swift mutation score or phase pass is claimed
+LIMIT: Raw57-passed results fail the diagnostic integration/materialization sentinel; exact tool/custom-command/toolchain cause is undetermined.
+LIMIT: One known-fault rerun is not a complete eligible mutation denominator or trusted kill rate.
+LIMIT: No57-run duplication, native SwiftUI/iOS/XCTest/device/a11y/clinical verification or shared/source/config/Markdown edit was performed.

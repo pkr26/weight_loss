@@ -1,0 +1,567 @@
+{
+  "local_as_of_date": "2026-11-14",
+  "selection_cutoff_utc": "2026-11-15T06:59:59Z",
+  "selection": "Newest non-draft/non-prerelease within fetched source page and before local-date cutoff; Supabase CLI stable resolved separately from official /releases/latest because first page contains prereleases.",
+  "sources": [
+    {
+      "source_url": "https://api.github.com/repos/actions/checkout/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:38.887211+00:00",
+      "releases_examined": [
+        {
+          "tag": "v7.0.1",
+          "published_at": "2026-07-20T15:10:05Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v6.1.0",
+          "published_at": "2026-07-20T15:23:28Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v5.1.0",
+          "published_at": "2026-07-20T15:27:58Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v4.4.0",
+          "published_at": "2026-07-20T15:36:10Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v3.7.0",
+          "published_at": "2026-07-20T15:40:05Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.8.0",
+          "published_at": "2026-07-20T15:43:41Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v7.0.0",
+          "published_at": "2026-06-18T13:53:05Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v6.0.3",
+          "published_at": "2026-06-02T14:35:13Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v6.0.2",
+          "published_at": "2026-01-09T19:53:28Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v6.0.1",
+          "published_at": "2025-12-02T16:38:59Z",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "source_url": "https://api.github.com/repos/denoland/deno/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:36.550478+00:00",
+      "releases_examined": [
+        {
+          "tag": "v2.9.8",
+          "published_at": "2026-10-21T15:28:53Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.9.7",
+          "published_at": "2026-09-17T09:04:55Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.9.6",
+          "published_at": "2026-08-27T17:29:30Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.9.5",
+          "published_at": "2026-08-06T15:05:43Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.9.4",
+          "published_at": "2026-07-23T16:59:31Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.9.3",
+          "published_at": "2026-07-15T15:35:06Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.9.2",
+          "published_at": "2026-07-08T14:36:21Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.9.1",
+          "published_at": "2026-07-01T16:31:16Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.9.0",
+          "published_at": "2026-06-25T15:00:40Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.8.3",
+          "published_at": "2026-06-11T15:57:47Z",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "source_url": "https://api.github.com/repos/actions/runner-images/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:40.905832+00:00",
+      "releases_examined": [
+        {
+          "tag": "win11-vs2026-arm64/20261112.217",
+          "published_at": "2026-11-13T10:47:10Z",
+          "prerelease": true
+        },
+        {
+          "tag": "macos-26-arm64/20261112.0504",
+          "published_at": "2026-11-13T02:12:06Z",
+          "prerelease": true
+        },
+        {
+          "tag": "win25/20261111.331",
+          "published_at": "2026-11-12T18:25:32Z",
+          "prerelease": false
+        },
+        {
+          "tag": "ubuntu22/20261111.360",
+          "published_at": "2026-11-12T09:37:31Z",
+          "prerelease": false
+        },
+        {
+          "tag": "xcode-27-arm64/20261112.0361",
+          "published_at": "2026-11-12T14:36:27Z",
+          "prerelease": true
+        },
+        {
+          "tag": "win22/20261112.366",
+          "published_at": "2026-11-12T17:10:33Z",
+          "prerelease": true
+        },
+        {
+          "tag": "macos-15-arm64/20261112.0539",
+          "published_at": "2026-11-12T21:49:18Z",
+          "prerelease": true
+        },
+        {
+          "tag": "ubuntu26/20261111.196",
+          "published_at": "2026-11-11T23:06:15Z",
+          "prerelease": false
+        },
+        {
+          "tag": "ubuntu26-arm64/20261111.184",
+          "published_at": "2026-11-11T23:05:20Z",
+          "prerelease": false
+        },
+        {
+          "tag": "ubuntu24/20261111.370",
+          "published_at": "2026-11-11T23:04:24Z",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "source_url": "https://api.github.com/repos/denoland/setup-deno/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:39.475568+00:00",
+      "releases_examined": [
+        {
+          "tag": "v2.0.5",
+          "published_at": "2026-07-03T09:28:53Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.0.4",
+          "published_at": "2026-04-07T11:25:26Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.0.3",
+          "published_at": "2025-05-15T21:31:49Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.0.2",
+          "published_at": "2025-01-09T22:04:43Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.5.2",
+          "published_at": "2025-01-09T21:20:25Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.0.1",
+          "published_at": "2025-01-09T21:22:53Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.0.0",
+          "published_at": "2024-10-09T08:41:14Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.5.1",
+          "published_at": "2024-09-13T17:00:28Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.5.0",
+          "published_at": "2024-09-13T15:39:06Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v1.4.1",
+          "published_at": "2024-09-03T08:37:10Z",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "source_url": "https://api.github.com/repos/supabase/cli/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:38.290529+00:00",
+      "releases_examined": [
+        {
+          "tag": "v4.0.0-next.25",
+          "published_at": "2026-11-13T20:30:02Z",
+          "prerelease": true
+        },
+        {
+          "tag": "v4.0.0-next.24",
+          "published_at": "2026-11-13T17:01:18Z",
+          "prerelease": true
+        },
+        {
+          "tag": "v4.0.0-next.23",
+          "published_at": "2026-11-13T13:11:23Z",
+          "prerelease": true
+        },
+        {
+          "tag": "v3.2.0-beta.16",
+          "published_at": "2026-11-13T20:27:04Z",
+          "prerelease": true
+        },
+        {
+          "tag": "v3.2.0-beta.15",
+          "published_at": "2026-11-13T16:58:17Z",
+          "prerelease": true
+        },
+        {
+          "tag": "v3.2.0-beta.14",
+          "published_at": "2026-11-13T12:57:58Z",
+          "prerelease": true
+        },
+        {
+          "tag": "v4.0.0-next.22",
+          "published_at": "2026-11-12T13:52:45Z",
+          "prerelease": true
+        },
+        {
+          "tag": "v4.0.0-next.21",
+          "published_at": "2026-11-12T12:29:28Z",
+          "prerelease": true
+        },
+        {
+          "tag": "v4.0.0-next.20",
+          "published_at": "2026-11-12T11:55:47Z",
+          "prerelease": true
+        },
+        {
+          "tag": "v4.0.0-next.19",
+          "published_at": "2026-11-12T11:27:50Z",
+          "prerelease": true
+        }
+      ]
+    },
+    {
+      "source_url": "https://api.github.com/repos/supabase/supabase-swift/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:37.165523+00:00",
+      "releases_examined": [
+        {
+          "tag": "v2.55.6",
+          "published_at": "2026-10-30T15:08:32Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.55.5",
+          "published_at": "2026-10-26T12:22:31Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.55.4",
+          "published_at": "2026-10-13T12:04:32Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.55.3",
+          "published_at": "2026-09-29T10:29:01Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.55.2",
+          "published_at": "2026-09-09T13:51:45Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.55.1",
+          "published_at": "2026-08-13T09:25:07Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.55.0",
+          "published_at": "2026-08-12T14:22:42Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.54.1",
+          "published_at": "2026-07-29T21:39:22Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.54.0",
+          "published_at": "2026-07-27T18:41:09Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.53.0",
+          "published_at": "2026-07-21T08:55:49Z",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "source_url": "https://api.github.com/repos/nicklockwood/SwiftFormat/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:35.156484+00:00",
+      "releases_examined": [
+        {
+          "tag": "0.64.7",
+          "published_at": "2026-11-14T11:45:11Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.6",
+          "published_at": "2026-11-06T08:39:06Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.5",
+          "published_at": "2026-10-31T16:45:55Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.4",
+          "published_at": "2026-10-27T09:17:41Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.3",
+          "published_at": "2026-10-26T09:15:03Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.2",
+          "published_at": "2026-10-25T20:17:00Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.1",
+          "published_at": "2026-10-22T21:30:47Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.0",
+          "published_at": "2026-10-16T22:27:52Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.63.1",
+          "published_at": "2026-09-30T07:12:56Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.63.0",
+          "published_at": "2026-08-30T19:34:36Z",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "source_url": "https://api.github.com/repos/realm/SwiftLint/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:34.238667+00:00",
+      "releases_examined": [
+        {
+          "tag": "0.65.1",
+          "published_at": "2026-08-21T20:29:47Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.65.0",
+          "published_at": "2026-06-27T07:43:17Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.1",
+          "published_at": "2026-06-23T06:31:24Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.0",
+          "published_at": "2026-06-21T14:42:54Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.63.3",
+          "published_at": "2026-05-27T15:12:03Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.63.2",
+          "published_at": "2026-01-26T21:06:17Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.64.0-rc.1",
+          "published_at": "2026-01-25T11:51:25Z",
+          "prerelease": true
+        },
+        {
+          "tag": "0.63.1",
+          "published_at": "2026-01-15T20:25:03Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.63.0",
+          "published_at": "2026-01-03T14:25:42Z",
+          "prerelease": false
+        },
+        {
+          "tag": "0.63.0-rc.2",
+          "published_at": "2025-12-20T11:45:28Z",
+          "prerelease": true
+        }
+      ]
+    },
+    {
+      "source_url": "https://api.github.com/repos/actions/upload-artifact/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:40.123657+00:00",
+      "releases_examined": [
+        {
+          "tag": "v7.0.2",
+          "published_at": "2026-10-07T10:08:14Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v7.0.1",
+          "published_at": "2026-04-10T17:31:14Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v3.2.2",
+          "published_at": "2026-03-17T12:48:36Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v3.2.2-node20",
+          "published_at": "2026-03-17T12:44:40Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v7.0.0",
+          "published_at": "2026-02-26T18:21:17Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v6.0.0",
+          "published_at": "2025-12-12T18:51:31Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v5.0.0",
+          "published_at": "2025-10-24T18:19:29Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v4.6.2",
+          "published_at": "2025-03-19T17:47:02Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v4.6.1",
+          "published_at": "2025-02-21T19:00:26Z",
+          "prerelease": false
+        },
+        {
+          "tag": "v4.6.0",
+          "published_at": "2025-01-09T15:47:07Z",
+          "prerelease": false
+        }
+      ]
+    },
+    {
+      "source_url": "https://api.github.com/repos/yonaskolb/XcodeGen/releases?per_page=10",
+      "retrieved_at": "2026-11-15T03:58:33.391048+00:00",
+      "releases_examined": [
+        {
+          "tag": "2.46.0",
+          "published_at": "2026-07-16T06:43:31Z",
+          "prerelease": false
+        },
+        {
+          "tag": "2.45.4",
+          "published_at": "2026-04-14T13:23:23Z",
+          "prerelease": false
+        },
+        {
+          "tag": "2.45.3",
+          "published_at": "2026-03-10T13:50:35Z",
+          "prerelease": false
+        },
+        {
+          "tag": "2.45.2",
+          "published_at": "2026-03-05T11:16:15Z",
+          "prerelease": false
+        },
+        {
+          "tag": "2.45.1",
+          "published_at": "2026-03-05T05:50:01Z",
+          "prerelease": false
+        },
+        {
+          "tag": "2.45.0",
+          "published_at": "2026-03-05T03:01:49Z",
+          "prerelease": false
+        },
+        {
+          "tag": "2.44.1",
+          "published_at": "2025-07-22T09:32:17Z",
+          "prerelease": false
+        },
+        {
+          "tag": "2.44.0",
+          "published_at": "2025-07-17T06:01:37Z",
+          "prerelease": false
+        },
+        {
+          "tag": "2.43.0",
+          "published_at": "2025-04-15T12:56:04Z",
+          "prerelease": false
+        },
+        {
+          "tag": "2.42.0",
+          "published_at": "2024-07-11T11:22:47Z",
+          "prerelease": false
+        }
+      ]
+    }
+  ]
+}

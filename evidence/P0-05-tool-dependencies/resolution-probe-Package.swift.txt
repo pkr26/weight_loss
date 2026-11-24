@@ -1,0 +1,8 @@
+// swift-tools-version: 6.0
+import PackageDescription
+let package = Package(
+    name: "DependencyProbe",
+    platforms: [.macOS(.v13), .iOS(.v18), .watchOS(.v11)],
+    dependencies: [.package(url: "https://github.com/supabase/supabase-swift.git", exact: "2.55.6")],
+    targets: [.target(name: "DependencyProbe", dependencies: [.product(name: "Supabase", package: "supabase-swift")])]
+)

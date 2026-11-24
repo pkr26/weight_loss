@@ -1,0 +1,40 @@
+{
+  "reviewer": "/root/security_review",
+  "reviewed_at_utc": "2026-11-15T05:54:47.954605+00:00",
+  "result": "report_integrity_passed_threshold_failed_no_reclassification",
+  "scope": "Independent no-rerun audit of first frozen43-scenario136point five-source host subset only",
+  "recomputed_counts": {
+    "assertion_killed": 100,
+    "infrastructure_or_runtime_error": 32,
+    "survived": 4
+  },
+  "eligible_total": 136,
+  "kill_percent": 73.52941176470588,
+  "strict_above95": false,
+  "all136_scope_raw_materialized_reported_log_receipt_IDs_match": true,
+  "all_log_receipt_hashes_and_activation_keys_valid": true,
+  "actual_compiled_binary_SHA_matches_all_receipts": "54ffaed554dc678223ee34c4053d84c0c1e9c5b6bdaa5b1780929a15389acfcd",
+  "baseline_before_after": "43 scenarios/80611 assertions/0 failures, exit0",
+  "ambiguities_by_source": {
+    "NavigationState.swift": 6,
+    "StudyDismissalReceipt.swift": 2,
+    "StudyFlowState.swift": 6,
+    "StudyReceiptPresentation.swift": 9,
+    "StudyReceiptStore.swift": 9
+  },
+  "survivor_IDs": [
+    "StudyFlowState_RelationalOperatorReplacement_292_22_11989",
+    "StudyFlowState_RelationalOperatorReplacement_292_68_12035",
+    "StudyFlowState_RelationalOperatorReplacement_314_31_12870",
+    "StudyReceiptStore_RelationalOperatorReplacement_61_93_2549"
+  ],
+  "classification": "All32 generic fixture outcomes retained as nonkills even where other assertion failures appear; raw132 kills rejected. No exclusions or reinterpretation.",
+  "followup": "Root released a separately versioned harness-quality task; fix expected pure model output diagnostics and meaningful survivor coverage, then rerun full136. Preserve this failed checkpoint.",
+  "phase_gate_passed": false,
+  "input_sha256": {
+    "evidence/P0-05-swift-mutation-repair/full-current136.strict.json": "4a795247ac0ff7cc2039ea8c2319d7f06adadce96fb5169264d82ed4f12718d3",
+    "evidence/P0-05-swift-mutation-repair/full-current136.scope.json": "6d6cb18dbb240091f926dda23395b0d43b4d64d73f4c88825cf0cb3307ed408d",
+    "evidence/P0-05-swift-mutation-repair/full-current136.materialization.json": "b5b18e9de2e7a0f1cf46a490c1b2daf25a37b6fb695047f0f32f014313f8d39f",
+    "evidence/P0-05-swift-mutation-repair/full-current136.raw.json": "e16d7893bc405aa3fd4ea2c7154f15987564e52e7bacf78f1bc8b92534ec011a"
+  }
+}

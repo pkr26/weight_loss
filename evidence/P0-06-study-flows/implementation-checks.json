@@ -1,0 +1,68 @@
+{
+  "task": "P0-06-study-flows",
+  "result": "implemented_with_passing_pure_state_checks_independent_review_pending",
+  "run_at_utc": "2026-11-15T05:21:25.352745+00:00",
+  "suite": {
+    "passed_scenarios": 34,
+    "assertions": 80509,
+    "failures": 0,
+    "original_navigation_scenarios_retained": 22,
+    "new_flow_scenarios": 12,
+    "new_flow_assertions": 411,
+    "command": "swift run --package-path Prototypes/Navigation --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/study-flows NavigationChecks",
+    "swift_version": "Apple Swift 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "target": "arm64-apple-macosx27.0.0",
+    "swift_language_mode": "6, existing package manifest",
+    "framework_free_checks": true,
+    "concurrency_suppression": false
+  },
+  "other_checks": {
+    "ui_parse": "pass_syntax_only",
+    "pinned_format_lint": "pass_0_of_5_require_formatting",
+    "ui_semantic_typecheck": "blocked_missing_SwiftUIMacros_and_follow_on_state_binding_diagnostics",
+    "native_runtime": "not_run",
+    "participant_accessibility": "not_run",
+    "qualified_current_source_mutation": "not_run",
+    "documentation_validation": "see_plan-validation.txt"
+  },
+  "scenario_coverage": {
+    "P0-NAV-03": [
+      "declaration_start_end_zone_source",
+      "future_effective_day",
+      "edit_cancel_and_invalid_save",
+      "accept_decline",
+      "stale_identity_revision_and_expiry",
+      "no_automatic_accepted_history_rewrite",
+      "consistent_surface_projection"
+    ],
+    "P0-NAV-04": [
+      "optional_small_step",
+      "continued_break",
+      "dismissal_across_in_memory_surfaces",
+      "no_forced_backfill_or_compensation",
+      "voluntary_resumption"
+    ],
+    "P0-NAV-05": [
+      "explicit_pending_sample_card_dirty_draft_review",
+      "cancel_preserves_preference",
+      "confirm_preserves_original_router",
+      "eligibility_separate",
+      "non_fasting_maintenance_prompt_suppression",
+      "End_bypasses_pending_actions",
+      "identity_reset"
+    ],
+    "P0-NAV-06": [
+      "missing_not_known_zero",
+      "draft_local_pending_acknowledged_distinctions",
+      "conflict_review_explanation",
+      "attempt_not_success",
+      "unavailable_not_permission_denial",
+      "export_not_backup_restore_guarantee",
+      "recovery_changes_no_truth"
+    ]
+  },
+  "native_protocol_cases_completed": 0,
+  "product_requirements_verified": 0,
+  "phase_complete": false,
+  "test_development_correction": "Initial new test referenced nonexistent navigation.outcome; corrected to existing notice=endTaskOnly API before the passing run. No router change or compiler suppression."
+}

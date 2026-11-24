@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "/root/contract_baseline",
+  "scope": "Independent isolated developer-engine readiness evidence review only; no VM/container restart or backend implementation",
+  "result": "passed_bounded_engine_start_version_empty_namespace_stop_evidence",
+  "checks": [
+    "Original long-path startup failure and successful short-path retry are both retained.",
+    "Task-specific COLIMA_HOME/LIMA_HOME/DOCKER_CONFIG plus explicit noactivate/notemplate/nosshagent/nosshconfig/nomount flags keep this proof separate from default profiles.",
+    "Actual explicit Unix-host Docker server probe reports Linuxarm64 CommunityEngine29.5.2; empty-container query returns no records.",
+    "Cached image SHA512 independently matches pinned selected-source digest.",
+    "Shutdown trace identifies only colima-wlp0, stops forwarding task socket and recordsVZ stopped.",
+    "Read-only current checks confirm original profiles remain two/Stopped, defaultcontext remainscolima, isolated profile isonewlp0/Stopped."
+  ],
+  "actual_independent_readonly_checks": {
+    "image_sha512": "32242674b046b5057e60c4aba334b51e3665f05412cda89ed081cc2de153ae5c41f6b105b5c442cbe48d78e2cc21e9ba1950e406b6fb4fc2fd1dd2259240abbd",
+    "default_context": "colima",
+    "original_profile_count": 2,
+    "original_profile_states": [
+      "Stopped",
+      "Stopped"
+    ],
+    "isolated_profile": "wlp0",
+    "isolated_final_state": "Stopped",
+    "no_restart_performed": true,
+    "task_colima_config_sha256": "5b410e2adb0d5b059008b1f416551cd794ba726fff427fea555568883413c4b3",
+    "effective_lima_config_sha256": "5b2c5af97e42ab7581d6b591de3feedb0713023460a2f29999f87b4393ed042a"
+  },
+  "findings": [],
+  "limits": [
+    "guest-host-mounts.json returns1with empty output; that command alone is not positive runtime mount enumeration. Nomount flags plus generated mounts:null/templateoff configuration corroborate absence of host-directory mounts; do not describe exit1 itself as a passing command.",
+    "Version/startup proves this task VM can run an engine, not Supabase/Postgres image locks,SQL/RLS/migration/Edge/backend feature tests or a complete bootstrap.",
+    "No complete binary/transitive-license/privacy/vulnerability/CI/native/clinical/phase assurance.",
+    "Original unrelated profile names/paths omitted; no broad filesystem-equivalence audit claimed."
+  ],
+  "phase_gate_passed": false,
+  "input_sha256": {
+    "evidence/P0-05-container-readiness/readiness.json": "643569b92307948952f556f6e215cfa60c1509e6215123038c537e553168a8cb",
+    "evidence/P0-05-container-readiness/startup-command.json": "482697d120acde64dd94217cda88d87bfe39b1f0aa7f365912639a692169616a",
+    "evidence/P0-05-container-readiness/startup-result.json": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027",
+    "evidence/P0-05-container-readiness/startup-retry-command.json": "ad6e600ebb8196bce940b2853f9f7d4a17eb9fd5097ff3b53e4d689e54c824a0",
+    "evidence/P0-05-container-readiness/startup-retry-result.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+    "evidence/P0-05-container-readiness/engine-version.json": "bf4992f82351fb19738255924e8ec72ce742b33d570f75cdcaa67597439a06ff",
+    "evidence/P0-05-container-readiness/containers.json": "1a173be90f2f41887c3f587befeed185f72231be8583d92732f31979adcf5c0d",
+    "evidence/P0-05-container-readiness/guest-host-mounts.json": "60be1efcb33c3f692d8b7b90f70765ade2cf11e57f6abb7cbb3c6e65a9acf34a",
+    "evidence/P0-05-container-readiness/stop-result.json": "61b870e41145e7930844982942f7a7e09ace3d9b12d67f00c1620bfd75d73ad8",
+    "evidence/P0-05-container-readiness/stop.txt": "cf303d7ce4e428dab1389f5ff3cfb1739709778afd99d891fdd5351a8d69220c",
+    "evidence/P0-05-container-readiness/selection.json": "6a392f26b53780817205ac2a398860b3817b045c98be351aa8547600c0b94094"
+  }
+}

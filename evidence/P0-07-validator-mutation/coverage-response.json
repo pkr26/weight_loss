@@ -1,0 +1,352 @@
+{
+  "as_of": "2026-11-14",
+  "work_package_id": "P0-07",
+  "source": "scripts/validate_plan.py",
+  "initial_report": "evidence/P0-07-validator-mutation/initial-20-tests.json",
+  "initial_summary": {
+    "killed": 115,
+    "survived": 45,
+    "invalid": 0,
+    "timeout": 0,
+    "infrastructure_error": 0,
+    "total": 160,
+    "complete": true,
+    "kill_rate": 0.71875,
+    "passed": false
+  },
+  "initial_survivors": [
+    {
+      "index": 490,
+      "line": 57,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 496,
+      "line": 60,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 502,
+      "line": 63,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 506,
+      "line": 64,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 509,
+      "line": 66,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 538,
+      "line": 77,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 735,
+      "line": 226,
+      "operator": "bool",
+      "replacement": "True",
+      "state": "survived"
+    },
+    {
+      "index": 984,
+      "line": 426,
+      "operator": "Not",
+      "replacement": "operand",
+      "state": "survived"
+    },
+    {
+      "index": 1019,
+      "line": 37,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 1133,
+      "line": 84,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 1154,
+      "line": 94,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 1192,
+      "line": 114,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 1314,
+      "line": 180,
+      "operator": "In",
+      "replacement": "NotIn",
+      "state": "survived"
+    },
+    {
+      "index": 1338,
+      "line": 190,
+      "operator": "LtE",
+      "replacement": "Lt",
+      "state": "survived"
+    },
+    {
+      "index": 1380,
+      "line": 216,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 1405,
+      "line": 230,
+      "operator": "Or",
+      "replacement": "And",
+      "state": "survived"
+    },
+    {
+      "index": 1425,
+      "line": 247,
+      "operator": "bool",
+      "replacement": "False",
+      "state": "survived"
+    },
+    {
+      "index": 1469,
+      "line": 274,
+      "operator": "In",
+      "replacement": "NotIn",
+      "state": "survived"
+    },
+    {
+      "index": 1581,
+      "line": 333,
+      "operator": "LtE",
+      "replacement": "Lt",
+      "state": "survived"
+    },
+    {
+      "index": 1634,
+      "line": 361,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 1702,
+      "line": 397,
+      "operator": "Not",
+      "replacement": "operand",
+      "state": "survived"
+    },
+    {
+      "index": 1906,
+      "line": 94,
+      "operator": "LtE",
+      "replacement": "Lt",
+      "state": "survived"
+    },
+    {
+      "index": 1959,
+      "line": 117,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 2002,
+      "line": 140,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 2143,
+      "line": 201,
+      "operator": "In",
+      "replacement": "NotIn",
+      "state": "survived"
+    },
+    {
+      "index": 2156,
+      "line": 206,
+      "operator": "In",
+      "replacement": "NotIn",
+      "state": "survived"
+    },
+    {
+      "index": 2176,
+      "line": 214,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 2202,
+      "line": 230,
+      "operator": "In",
+      "replacement": "NotIn",
+      "state": "survived"
+    },
+    {
+      "index": 2203,
+      "line": 230,
+      "operator": "NotIn",
+      "replacement": "In",
+      "state": "survived"
+    },
+    {
+      "index": 2227,
+      "line": 250,
+      "operator": "In",
+      "replacement": "NotIn",
+      "state": "survived"
+    },
+    {
+      "index": 2309,
+      "line": 287,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 2314,
+      "line": 292,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 2583,
+      "line": 425,
+      "operator": "Div",
+      "replacement": "Mult",
+      "state": "survived"
+    },
+    {
+      "index": 2592,
+      "line": 429,
+      "operator": "bool",
+      "replacement": "False",
+      "state": "survived"
+    },
+    {
+      "index": 2593,
+      "line": 429,
+      "operator": "bool",
+      "replacement": "False",
+      "state": "survived"
+    },
+    {
+      "index": 3125,
+      "line": 287,
+      "operator": "In",
+      "replacement": "NotIn",
+      "state": "survived"
+    },
+    {
+      "index": 3201,
+      "line": 330,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 3218,
+      "line": 338,
+      "operator": "Or",
+      "replacement": "And",
+      "state": "survived"
+    },
+    {
+      "index": 3601,
+      "line": 207,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "state": "survived"
+    },
+    {
+      "index": 3728,
+      "line": 288,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "state": "survived"
+    },
+    {
+      "index": 3804,
+      "line": 338,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "state": "survived"
+    },
+    {
+      "index": 3805,
+      "line": 339,
+      "operator": "And",
+      "replacement": "Or",
+      "state": "survived"
+    },
+    {
+      "index": 3821,
+      "line": 349,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "state": "survived"
+    },
+    {
+      "index": 4166,
+      "line": 339,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "state": "survived"
+    },
+    {
+      "index": 4167,
+      "line": 339,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "state": "survived"
+    }
+  ],
+  "expanded_test_count": 55,
+  "expanded_test_sha256": "2bfed6b9af33e53ae3ea28c64bdfa9068aaa19f05baf18a38c143efda42e5405",
+  "new_acceptance_families": [
+    "Verified requirements require verified mandatory packages and full QA evidence",
+    "Optional NA requires applicability and reason; required QA cannot silently be waived",
+    "Valid passed QA, optional explained NA and complete phase fixtures remain accepted",
+    "Mandatory and optional dependency cycles plus unknown dependencies fail without recursion/crash",
+    "Bidirectional phase/package/requirement/roadmap ownership stays enforced",
+    "Inclusive boundary sets for all known reviewers and QA IDs remain valid",
+    "Empty/wrong-type/absent roadmap metadata produces specific validation failures",
+    "Incomplete claims and empty handoffs cannot imply assignment/completion",
+    "Broken local links and missing/malformed JSON fail",
+    "Report outputs stay within workspace, create nested paths and replace only their requested file"
+  ],
+  "production_source_changed": false,
+  "exclusions_or_reclassifications": [],
+  "final_mutation_state": "pending_full_160_candidate_run_after_metadata_freeze",
+  "scope_note": "Test fixtures that mark records completed are isolated synthetic structural inputs, never actual project/native evidence."
+}

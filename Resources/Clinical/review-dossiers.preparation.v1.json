@@ -1,0 +1,264 @@
+{
+  "preparation_format_version": 1,
+  "as_of": "2026-11-14",
+  "purpose": "Qualified review preparation, not approved clinical guidance",
+  "dossiers": [
+    {
+      "decision_id": "O002",
+      "title": "Adult eligibility, fasting targets and stopping support",
+      "owner_roles": [
+        "CLINICAL"
+      ],
+      "downstream_packages": [
+        "P3-01",
+        "P3-04",
+        "P3-05",
+        "P8-02",
+        "P8-03",
+        "P8-06"
+      ],
+      "candidate_review_inputs": [
+        "Proposed adult audience and minimum-data age-band approach",
+        "Pregnancy/breastfeeding; eating-disorder concerns; diabetes/glucose-lowering medicines; other food-dependent medicines; underweight/malnutrition concerns and other relevant circumstances as screening design topics",
+        "Optional answers, prefer-not-to-answer and unknown result",
+        "Existing active-fast recovery, changed circumstances, policy expiry and re-screening"
+      ],
+      "review_questions": [
+        "Which exact questions and branching rules are justified, and what are the permitted general-wellness uses?",
+        "What conservative target set and custom-target bounds, if any, may be used? All numeric values remain unselected.",
+        "What current assessment expiry and circumstance triggers require reassessment?",
+        "What exact stop/symptom copy and region-aware urgent-support route is appropriate?",
+        "How should voluntary non-fasting preferences suppress guidance independently of medical eligibility?"
+      ],
+      "required_evidence": [
+        "Named human reviewer identity, professional qualification, role and relevant jurisdiction/scope",
+        "Immutable policy/model/copy version, canonical file hashes and signed approval or rejection date",
+        "Population, intended purpose, exclusions, limitations and prohibited claims",
+        "Exact input provenance, missing/contradictory/stale-input handling and approved unavailable outcomes",
+        "Versioned boundary/negative fixtures, expected outcomes and independent validation report",
+        "Release scope, expiry/review date, withdrawal process and accountable maintenance owner",
+        "Signed mapping from screening inputs to eligible/guidance-unavailable/unknown; no checkbox treated as medical clearance",
+        "Approved target configuration with units, provenance and extreme/boundary fixtures",
+        "Reviewed symptom/help copy and direct-End accessibility scenarios"
+      ],
+      "unavailable_behavior": [
+        "No fasting recommendations, fasting plan, fasting reminders or restriction-focused challenges without reviewed eligibility",
+        "Keep non-fasting tools and End for any existing active session available; never pressure continuation"
+      ],
+      "qa_case_ids": [
+        "Q-ONB-03",
+        "Q-ONB-05",
+        "Q-SAFE-01",
+        "Q-SAFE-02",
+        "Q-SAFE-03",
+        "Q-PLAN-01"
+      ],
+      "preparation_format_version": 1,
+      "status": "candidate_review_dossier",
+      "approval": null,
+      "approved_policy": null,
+      "qualified_reviewers": [],
+      "signed_evidence": [],
+      "clinical_rules": null,
+      "formula": null
+    },
+    {
+      "decision_id": "O003",
+      "title": "Nutrition, hydration, weight boundaries and transparent scoring",
+      "owner_roles": [
+        "CLINICAL"
+      ],
+      "downstream_packages": [
+        "P4-01",
+        "P4-02",
+        "P5-04",
+        "P5-05"
+      ],
+      "candidate_review_inputs": [
+        "Optional body inputs only when required for a selected feature",
+        "Canonical quantity units, goal effective dates, user-entered versus imported/estimated values",
+        "Missing nutrition values, incomplete daily coverage and user overrides",
+        "Relevant conditions and circumstances supplied only for a reviewed purpose"
+      ],
+      "review_questions": [
+        "Are general or personalized hydration/protein targets supportable for the intended audience and which exclusions apply?",
+        "Which exact input units/conversions, source references, bounds and target method are approved? None are selected here.",
+        "How may weight goals be displayed without rapid-loss incentives or unsupported predictions?",
+        "How should a daily summary explain partial values and any score?",
+        "Which next-meal statements are appropriate and how are missing inputs or ineligible contexts handled?"
+      ],
+      "required_evidence": [
+        "Named human reviewer identity, professional qualification, role and relevant jurisdiction/scope",
+        "Immutable policy/model/copy version, canonical file hashes and signed approval or rejection date",
+        "Population, intended purpose, exclusions, limitations and prohibited claims",
+        "Exact input provenance, missing/contradictory/stale-input handling and approved unavailable outcomes",
+        "Versioned boundary/negative fixtures, expected outcomes and independent validation report",
+        "Release scope, expiry/review date, withdrawal process and accountable maintenance owner",
+        "Independent deterministic formula fixtures with canonical units and approved rounding/bounds",
+        "Approved missing/partial/unavailable rules; missing nutrient never represented as zero",
+        "Scoring explanation and health-claim register entries, including applicable non-fasting alternatives"
+      ],
+      "unavailable_behavior": [
+        "No personalized target, nutrition score or calculated weight prescription",
+        "Keep factual manual records, sourced nutrient values and transparent partial totals; never manufacture a target"
+      ],
+      "qa_case_ids": [
+        "Q-PROT-01",
+        "Q-PROT-02",
+        "Q-PROT-03",
+        "Q-HAB-01",
+        "Q-SAFE-03"
+      ],
+      "preparation_format_version": 1,
+      "status": "candidate_review_dossier",
+      "approval": null,
+      "approved_policy": null,
+      "qualified_reviewers": [],
+      "signed_evidence": [],
+      "clinical_rules": null,
+      "formula": null
+    },
+    {
+      "decision_id": "O004",
+      "title": "Educational stage equivalent and separately validated metabolic estimate",
+      "owner_roles": [
+        "CLINICAL",
+        "LEAD"
+      ],
+      "downstream_packages": [
+        "P8-05",
+        "P8-06"
+      ],
+      "candidate_review_inputs": [
+        "Observable baseline stage-detail capabilities; no access to a proprietary equation",
+        "Proposed distinction between general education and a personalized estimate",
+        "Available timestamp/profile/activity inputs and their provenance/completeness",
+        "Explicit unsupported claim classes: measured autophagy, fat oxidation or personal physiological certainty"
+      ],
+      "review_questions": [
+        "Can an original personalized timing estimate be supported for the intended population and purpose? A no-go is a valid review result.",
+        "What reference measurement, cohort/design, external validation and subgroup analysis would establish useful accuracy and calibrated uncertainty?",
+        "Which inputs have justified incremental value and what unavailable conditions apply?",
+        "Can general stage education be presented without implied personalized stage boundaries?",
+        "What clinical/regulatory position, claims, limitations and update/revalidation triggers are required?"
+      ],
+      "feasibility": {
+        "state": "undetermined",
+        "assessment": "No independent model, validation dataset or qualified method review exists in the workspace. Timing alone is not treated as a measured biological state.",
+        "possible_dispositions": [
+          "Approve a validated version with supported scope and uncertainty",
+          "Reject the proposed estimator; retain mandatory gap for an explicit LEAD/user scope decision"
+        ],
+        "formula": null,
+        "reference_thresholds": null
+      },
+      "required_evidence": [
+        "Named human reviewer identity, professional qualification, role and relevant jurisdiction/scope",
+        "Immutable policy/model/copy version, canonical file hashes and signed approval or rejection date",
+        "Population, intended purpose, exclusions, limitations and prohibited claims",
+        "Exact input provenance, missing/contradictory/stale-input handling and approved unavailable outcomes",
+        "Versioned boundary/negative fixtures, expected outcomes and independent validation report",
+        "Release scope, expiry/review date, withdrawal process and accountable maintenance owner",
+        "Original method specification and legal provenance; no recreation of a private equation",
+        "Pre-specified intended-use evaluation, independent held-out/external results, calibration and failure/subgroup analysis",
+        "Reviewed educational claims and separation of elapsed clock, general education and personal estimates",
+        "Any activity feedback separately validated against the supported model and displayed uncertainty"
+      ],
+      "unavailable_behavior": [
+        "No personalized stage timeline, estimate or activity feedback",
+        "Elapsed/remaining clock remains factual; show reasoned estimate unavailable without invented thresholds",
+        "Safe unavailable state does not close mandatory parity"
+      ],
+      "qa_case_ids": [
+        "Q-EST-01",
+        "Q-EST-02",
+        "Q-EST-03",
+        "Q-COACH-05",
+        "Q-SAFE-03"
+      ],
+      "preparation_format_version": 1,
+      "status": "candidate_review_dossier",
+      "approval": null,
+      "approved_policy": null,
+      "qualified_reviewers": [],
+      "signed_evidence": [],
+      "clinical_rules": null,
+      "formula": null
+    },
+    {
+      "decision_id": "O015",
+      "title": "Medication recordkeeping, education and separately validated level estimate",
+      "owner_roles": [
+        "CLINICAL",
+        "SECURITY",
+        "LEAD"
+      ],
+      "downstream_packages": [
+        "P4-06",
+        "P4-07",
+        "P8-07",
+        "P8-06"
+      ],
+      "candidate_review_inputs": [
+        "Proposed recordkeeping audience and user-declared prescribed-course entry",
+        "Drug/formulation identifiers, prescribed schedule snapshots, actual user-reported dose facts, units and time zones",
+        "Optional symptom timing as user observations, missing versus explicitly not-taken reports",
+        "Local-by-default storage and cloud_sync plus medication_sync for optional transfer; no general AI authorization"
+      ],
+      "review_questions": [
+        "What intended audience, catalogue/licensing, supported units and schedule-entry validation are appropriate?",
+        "What DST/travel and schedule-change handling can be shown without selecting a dose or giving missed-dose instructions?",
+        "What exact symptom/help routes and educational boundaries are approved?",
+        "Is any drug/formulation-specific level model supportable and what independent validation/reference data are required?",
+        "What regulatory disposition and separate purpose/retention/privacy disclosures apply to each capability?"
+      ],
+      "feasibility": {
+        "state": "undetermined",
+        "assessment": "No approved drug/formulation-specific model, parameters, reference data, catalogue or regulatory disposition exists. A generic half-life curve would invent unsupported behavior.",
+        "possible_dispositions": [
+          "Approve validated recordkeeping and education scope independently of estimation",
+          "Approve a narrowly validated versioned estimate with uncertainty",
+          "Reject estimation; retain mandatory gap for explicit scope decision"
+        ],
+        "formula": null,
+        "drug_parameters": null
+      },
+      "required_evidence": [
+        "Named human reviewer identity, professional qualification, role and relevant jurisdiction/scope",
+        "Immutable policy/model/copy version, canonical file hashes and signed approval or rejection date",
+        "Population, intended purpose, exclusions, limitations and prohibited claims",
+        "Exact input provenance, missing/contradictory/stale-input handling and approved unavailable outcomes",
+        "Versioned boundary/negative fixtures, expected outcomes and independent validation report",
+        "Release scope, expiry/review date, withdrawal process and accountable maintenance owner",
+        "Audience/recordkeeping and symptom-policy signoff before real-user medication flows",
+        "Drug/formulation catalogue provenance, permitted units and rejection fixtures; no guessed unit conversion",
+        "Reviewed schedule/reminder DST/travel/stop behavior and missed-record gaps without inferred adherence",
+        "Drug-specific model/evidence and independent intended-use validation if an estimate is approved",
+        "SECURITY purpose/consent/export/erasure review and named qualified regulatory review for actual intended use"
+      ],
+      "unavailable_behavior": [
+        "No real-user medication flow before O015 review; synthetic fixtures remain visibly synthetic",
+        "No level estimate until exact drug/formulation, model, supported inputs and signed scope are validated",
+        "No dose selection, titration, missed-dose advice, efficacy inference or fasting clearance"
+      ],
+      "qa_case_ids": [
+        "Q-MED-01",
+        "Q-MED-02",
+        "Q-MED-03",
+        "Q-MED-04",
+        "Q-MED-05",
+        "Q-MED-06",
+        "Q-MED-07",
+        "Q-MED-08"
+      ],
+      "preparation_format_version": 1,
+      "status": "candidate_review_dossier",
+      "approval": null,
+      "approved_policy": null,
+      "qualified_reviewers": [],
+      "signed_evidence": [],
+      "clinical_rules": null,
+      "formula": null
+    }
+  ]
+}

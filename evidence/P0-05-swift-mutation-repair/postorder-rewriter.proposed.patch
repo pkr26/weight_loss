@@ -1,0 +1,24 @@
+--- a/Sources/muterCore/Rewriters/MuterRewriter.swift
++++ b/Sources/muterCore/Rewriters/MuterRewriter.swift
+@@ -8,15 +8,15 @@
+     }
+ 
+     override func visit(_ node: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {
+-        guard let mutationSchemata = schemataMappings.schemata(node) else {
+-            return super.visit(node)
++        let mutationSchemata = schemataMappings.schemata(node)
++        let rewrittenChildren = super.visit(node)
++        guard let mutationSchemata else {
++            return rewrittenChildren
+         }
+ 
+-        let newNode = MutationSwitch.apply(
++        return MutationSwitch.apply(
+             mutationSchemata: mutationSchemata,
+-            with: node
++            with: rewrittenChildren
+         )
+-
+-        return super.visit(newNode)
+     }
+ }

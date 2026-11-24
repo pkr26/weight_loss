@@ -1,0 +1,101 @@
+{
+  "task_id": "P0-05-xcode-acquisition",
+  "observed_at_utc": "2026-11-15T06:03:31.716914+00:00",
+  "state": "investigation_complete_no_qualified_noninteractive_acquisition_route_established",
+  "native_toolchain_criterion_resolved": false,
+  "native_build_or_tests_run": false,
+  "whole_phase_passed": false,
+  "facts": {
+    "mas_installed_in_PATH": false,
+    "Xcode_bundle_Spotlight_matches": false,
+    "xcodebuild_exit_code": 1,
+    "disk_space_sufficient_for_investigation_only": true,
+    "App_Store_public_metadata_version": "27.2",
+    "App_Store_public_metadata_build": null,
+    "App_Store_public_metadata_price": 0,
+    "historical_project_candidate": "27.1 build27A9275; not currently installed/selected"
+  },
+  "mas_reference": {
+    "version": "7.0.0",
+    "upstream_commit": "7c70ffdfd9f71a654300a78b3b627782e6abe1b4",
+    "primary_license": "MIT",
+    "binary_downloaded_or_executed": false,
+    "documented_root_required_for_get_install": true,
+    "documented_App_Store_sign_in_required": true,
+    "account_state": "unknown_not_probed",
+    "system_password_or_credentials_requested": false,
+    "download_only_command": "none_documented_or_declared_in_pinned_command_tree",
+    "exact_app_version_selector": "none_in_pinned_install/get_option_groups",
+    "accurate_outdated": "Not a passive account probe: documentation says it initiates and cancels downloads and can show dialogs. Not run."
+  },
+  "routes": [
+    {
+      "route": "Existing Xcode bundle",
+      "current_result": "Not found by selected-directory/Spotlight observation; full-disk absence is not established. Existing user-provided path can still resolve this.",
+      "next_action": "Use a concrete compatible existing bundle path with process-local DEVELOPER_DIR, then verify build/SDK/runtime/terms state."
+    },
+    {
+      "route": "Mac App Store through MAS",
+      "current_result": "Free public Xcode metadata is reachable, but install/get require signed-in App Store account and privileged installation; parent noninteractive sudo probe reports password_required. No account status/entitlement is inferred.",
+      "unexecuted_command_candidates": [
+        [
+          "<verified-pinned-mas-binary>",
+          "install",
+          "497799835"
+        ],
+        [
+          "<verified-pinned-mas-binary>",
+          "get",
+          "497799835"
+        ]
+      ],
+      "command_limits": "install is for an already-gotten entitlement; get changes entitlement/install state. Neither selects historical27.1 or proves the actual27.2 build. These are requirements examples, not approved runnable acquisition commands.",
+      "blocking_conditions": [
+        "No verified MAS executable installed",
+        "No established signed-in account/entitlement",
+        "No current noninteractive privilege route by the tested sudo mechanism",
+        "Exact Xcode build/integrity/terms/native compatibility still unknown"
+      ]
+    },
+    {
+      "route": "Apple developer exact-version archive",
+      "current_result": "Official Apple page requires Apple Account sign-in for older downloads; paid program membership is not required. No authenticated session or exact27.1 archive/build/integrity metadata is available to this task.",
+      "next_action": "An authorized user-provided official archive/bundle or authenticated user-operated download can supply exact artifact, after which verify signature/hash/build and compatible SDKs. No archive URL was guessed or fetched."
+    }
+  ],
+  "no_actions_performed": [
+    "No MAS binary installation",
+    "No MAS get/install/outdated--accurate or entitlement mutation",
+    "No App Store GUI/account interaction",
+    "No browser/keychain/cookie inspection",
+    "No credentials requested or logged",
+    "No sudo/privileged action by this child",
+    "No Xcode/large archive download",
+    "No terms acceptance",
+    "No global developer-directory or application change"
+  ],
+  "evidence": {
+    "local": "evidence/P0-05-xcode-acquisition/local-probes.json",
+    "official_metadata": "evidence/P0-05-xcode-acquisition/official-metadata.json",
+    "pinned_source_tree": "evidence/P0-05-xcode-acquisition/mas-source-tree.json",
+    "pinned_source_files": "evidence/P0-05-xcode-acquisition/mas-source-audit-inputs.json",
+    "tag_resolution": "evidence/P0-05-xcode-acquisition/mas-tag-resolution.json",
+    "parent_privilege_probe": "evidence/P0-continuation-2/noninteractive-admin-readiness.json",
+    "parent_privilege_probe_sha256": "40ea9c7bee3575e43de83a0e4f8ff134f1319433126b2fc6f351535e47fa892e"
+  },
+  "primary_sources": [
+    "https://developer.apple.com/xcode/resources/",
+    "https://developer.apple.com/xcode/system-requirements",
+    "https://apps.apple.com/us/app/xcode/id497799835",
+    "https://itunes.apple.com/lookup?id=497799835&country=us",
+    "https://raw.githubusercontent.com/mas-cli/mas/v7.0.0/README.md",
+    "https://formulae.brew.sh/api/formula/mas.json"
+  ],
+  "migration_implications": "None; investigation metadata only. No application/toolchain/backend schema changed.",
+  "next_eligible_task": "Continue current P0 host verification independently; native P0-05/P0-06 need actual full toolchain availability, native findings and remaining source/participant evidence. P1-P8 stay gated.",
+  "plan_validation": {
+    "exit_code": 0,
+    "evidence": "evidence/P0-05-xcode-acquisition/plan-validation.txt",
+    "native_readiness_established": false
+  }
+}

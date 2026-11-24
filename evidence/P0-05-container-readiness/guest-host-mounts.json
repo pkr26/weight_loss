@@ -1,0 +1,18 @@
+{
+  "command": [
+    "colima",
+    "--profile",
+    "wlp0",
+    "ssh",
+    "--",
+    "findmnt",
+    "-rn",
+    "-t",
+    "virtiofs,9p,fuse.sshfs",
+    "-o",
+    "TARGET,SOURCE"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "time=\"2026-11-14T22:08:25-07:00\" level=fatal msg=\"exit status 1\"\n"
+}

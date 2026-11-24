@@ -1,0 +1,239 @@
+Building for debugging...
+[Planning deferred tasks]
+[1 / 21]
+[3 / 14] NavigationStateTests-product
+[4 / 19]
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/pradeepreddy/Desktop/weight_loss/Prototypes
+    
+[8 / 19] NavigationStateTests-product
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:9:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+  7 | }
+  8 | 
+  9 | @Test func explicitProvisionalConfigurationValidatesOrderAndInsertion() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+ 10 |     for invalid in [[], [.today], [.today, .today, .me], [.today, .explore, .meds], [.today, .explore, .me, .meds]] as [[Destination]] {
+ 11 |         #expect(throws: ProvisionalLayout.Invalid.self) {
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:35:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+ 33 | }
+ 34 | 
+ 35 | @Test func initialStateHasNoMedicationOrInventedProgress() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+ 36 |     let state = try makeState()
+ 37 |     #expect(state.selected == .today)
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:46:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+ 44 | }
+ 45 | 
+ 46 | @Test func stacksPersistAndRouteOwnersStayCanonical() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+ 47 |     var state = try makeState()
+ 48 |     state.request(.open(.plan))
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:71:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+ 69 | }
+ 70 | 
+ 71 | @Test func nativeBackOnlyShortensCurrentStack() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+ 72 |     var state = try makeState()
+ 73 |     state.request(.open(.activeChallenges))
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:87:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+ 85 | }
+ 86 | 
+ 87 | @Test func addFoodReturnsToInitiatingStackAndFocusAndRetainsDraft() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+ 88 |     var state = try makeState()
+ 89 |     state.request(.open(.learning))
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:113:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+111 | }
+112 | 
+113 | @Test func todayFoodReturnsToItsOwnControl() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+114 |     var state = try makeState()
+115 |     state.request(.food)
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:126:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+124 | }
+125 | 
+126 | @Test func pendingNavigationRequiresExplicitResolutionAndCancelPreservesEditor() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+127 |     var state = try makeState()
+128 |     state.request(.food)
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:157:6: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test(_:arguments:)'; plugin for module 'TestingMacros' not found
+155 | 
+156 | @Test(arguments: [DraftResolution.saveForSession, .discard])
+157 | func pendingNavigationSaveOrDiscardCompletesExactlyRequestedRoute(_ resolution: DraftResolution) throws {
+    |      `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test(_:arguments:)'; plugin for module 'TestingMacros' not found
+158 |     var state = try makeState()
+159 |     state.request(.food)
+
+Testing.Test:1:30: note: 'Test(_:arguments:)' declared here
+1 | @attached(peer) public macro Test<C>(_ traits: any Testing.TestTrait..., arguments collection: C) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro") where C : Collection, C : Sendable, C.Element : Sendable
+  |                              `- note: 'Test(_:arguments:)' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:175:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+173 | }
+174 | 
+175 | @Test func sessionSaveAndDiscardNeverLosePreviouslySavedDraft() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+176 |     var state = try makeState()
+177 |     state.request(.food)
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:191:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+189 | }
+190 | 
+191 | @Test func hiddenMedicationNavigationCannotEnableOrRevealPrivateRoute() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+192 |     for request in [NavigationRequest.select(.meds), .open(.medicationSample), .medicationEditor] {
+193 |         var state = try makeState()
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:206:6: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test(_:arguments:)'; plugin for module 'TestingMacros' not found
+204 | 
+205 | @Test(arguments: [DraftResolution.saveForSession, .discard, .cancel])
+206 | func selectedMedicationRemovalResolvesItsDirtyEditor(_ resolution: DraftResolution) throws {
+    |      `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test(_:arguments:)'; plugin for module 'TestingMacros' not found
+207 |     var state = try makeState()
+208 |     state.setMedicationModeFromSettings(true)
+
+Testing.Test:1:30: note: 'Test(_:arguments:)' declared here
+1 | @attached(peer) public macro Test<C>(_ traits: any Testing.TestTrait..., arguments collection: C) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro") where C : Collection, C : Sendable, C.Element : Sendable
+  |                              `- note: 'Test(_:arguments:)' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:237:6: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test(_:arguments:)'; plugin for module 'TestingMacros' not found
+235 | 
+236 | @Test(arguments: [DraftResolution.saveForSession, .discard, .cancel])
+237 | func selectedMedicationRemovalAlsoResolvesDirtyFoodEditor(_ resolution: DraftResolution) throws {
+    |      `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test(_:arguments:)'; plugin for module 'TestingMacros' not found
+238 |     var state = try makeState()
+239 |     state.setMedicationModeFromSettings(true)
+
+Testing.Test:1:30: note: 'Test(_:arguments:)' declared here
+1 | @attached(peer) public macro Test<C>(_ traits: any Testing.TestTrait..., arguments collection: C) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro") where C : Collection, C : Sendable, C.Element : Sendable
+  |                              `- note: 'Test(_:arguments:)' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:259:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+257 | }
+258 | 
+259 | @Test func removalResolvesEachRelevantDraftWithoutSilentlySkippingSecond() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+260 |     var state = try makeState()
+261 |     state.setMedicationModeFromSettings(true)
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:284:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+282 | }
+283 | 
+284 | @Test func modeRemovalFromOtherRootKeepsRootAndPrivateSettingsRoute() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+285 |     var state = try makeState()
+286 |     state.setMedicationModeFromSettings(true)
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:296:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+294 | }
+295 | 
+296 | @Test func endTaskInterruptsEvenPendingResolutionAndPreservesDraft() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+297 |     var state = try makeState()
+298 |     state.setMedicationModeFromSettings(true)
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:315:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+313 | }
+314 | 
+315 | @Test func closedLinksAreNavigationOnlyAndRejectMutationLikeInputs() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+316 |     let allowed = [
+317 |         "today": NavigationRequest.select(.today), "explore": .select(.explore), "me": .select(.me),
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:340:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+338 | }
+339 | 
+340 | @Test func incomingNavigationLinkRespectsDirtyDraftResolution() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+341 |     var state = try makeState()
+342 |     state.request(.food)
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:352:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+350 | }
+351 | 
+352 | @Test func identitySwitchClearsPrivateStateAndPendingActionsWithoutTokenReuse() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+353 |     var state = try makeState()
+354 |     state.setMedicationModeFromSettings(true)
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift:380:12: error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+378 | }
+379 | 
+380 | @Test func draftLimitsPreservePreviousTextAndBounds() throws {
+    |            `- error: external macro implementation type 'TestingMacros.TestDeclarationMacro' could not be found for macro 'Test'; plugin for module 'TestingMacros' not found
+381 |     var state = try makeState()
+382 |     state.updateDraft("not editing")
+
+Testing.Test:1:30: note: 'Test' declared here
+1 | @attached(peer) public macro Test(_ traits: any Testing.TestTrait...) = #externalMacro(module: "TestingMacros", type: "TestDeclarationMacro")
+  |                              `- note: 'Test' declared here
+Failed frontend command:
+/Library/Developer/CommandLineTools/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/DerivedSources/test_entry_point.swift /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift -target arm64-apple-macos14.0 -module-can-import-version Testing 2084 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libObservationMacros.dylib\#\#ObservationMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/Objects-normal/arm64/NavigationStateTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk -I /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Products/Debug -Isystem /Library/Developer/CommandLineTools/Developer/usr/lib -F /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Products/Debug/PackageFrameworks -F /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Products/Debug -F /Library/Developer/CommandLineTools/Library/Developer/Frameworks -F /Library/Developer/CommandLineTools/Developer/Library/Frameworks -module-cache-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/pradeepreddy/Desktop/weight_loss/Prototypes -enable-anonymous-context-mangled-names -file-compilation-dir /Users/pradeepreddy/Desktop/weight_loss/Prototypes -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/SDKStatCaches.noindex/macosx27.0-26A425-a0facfad118c1a7a18f0aad9463f6549ffd68ff603bdaacc80b00cb8898de72d.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Products/Debug/include -Xcc -I/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/DerivedSources/arm64 -Xcc -I/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name NavigationStateTests -package-name navigation -const-gather-protocols-file /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/Objects-normal/arm64/NavigationStateTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Library/Developer/CommandLineTools/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/Objects-normal/arm64/NavigationStateTests.swiftdoc -emit-module-source-info-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/Objects-normal/arm64/NavigationStateTests.swiftsourceinfo -serialize-diagnostics-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/Objects-normal/arm64/NavigationStateTests-primary-emit-module.dia -emit-dependencies-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/Objects-normal/arm64/NavigationStateTests-primary-emit-module.d -parse-as-library -o /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/Objects-normal/arm64/NavigationStateTests.swiftmodule -emit-abi-descriptor-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationStateTests-p.build/Objects-normal/arm64/NavigationStateTests.abi.json
+error: Build failed
+error: fatalError

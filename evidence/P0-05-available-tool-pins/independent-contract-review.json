@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/contract_baseline",
+  "reviewed_at_utc": "2026-11-15T05:37:58.907417+00:00",
+  "verdict": "accepted_for_exact_four_P0_prototype_developer_tool_pins_only",
+  "reviewed_files": {
+    "config/prototype-tools.lock.json": "2a048d487d85f93b0ade33ac70b3e71da25d1c3f740935f957071357cf422934",
+    "evidence/P0-05-available-tool-pins/verification.json": "f1914b2a076e92100950270f74dafe7b31a19aa80c3d582fe4a7ac6fd5cef217",
+    "evidence/P0-05-available-tool-pins/doctor-subset.json": "cb4652a4ac86339996e48917c0352825a9d6ca358f6b188e3704427c8ea045d6",
+    "evidence/P0-05-tool-dependencies/artifact-verification.json": "4df5650562f214778fa1e0111f7090f5b8f134d3aaff4a69e520b6294ea77851"
+  },
+  "independent_probes": [
+    {
+      "id": "xcodegen",
+      "checks": {
+        "portable_path": true,
+        "binary_regular_file": true,
+        "binary_sha256_matches": true,
+        "archive_sha256_matches": true,
+        "prior_official_digest_matches": true,
+        "license_sha256_matches": true,
+        "exact_version_exit_zero": true,
+        "exact_version_output_matches": true,
+        "prior_source_url_matches": true,
+        "prior_binary_path_matches": true
+      },
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Version: 2.46.0\n",
+      "stderr": "",
+      "archive_sha256": "4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806",
+      "binary_sha256": "8774da746668bc18fe74e54cbaf10f2631a1fb05947cd374179aa912f14f99db",
+      "license_sha256": "1e210fcab168d549f41a7495d11a7092836bc38c742baa5e21c0883cd0f1d1a1"
+    },
+    {
+      "id": "swiftlint",
+      "checks": {
+        "portable_path": true,
+        "binary_regular_file": true,
+        "binary_sha256_matches": true,
+        "archive_sha256_matches": true,
+        "prior_official_digest_matches": true,
+        "license_sha256_matches": true,
+        "exact_version_exit_zero": true,
+        "exact_version_output_matches": true,
+        "prior_source_url_matches": true,
+        "prior_binary_path_matches": true
+      },
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/swiftlint/0.65.1/unpacked/swiftlint",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "0.65.1\n",
+      "stderr": "",
+      "archive_sha256": "c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0",
+      "binary_sha256": "52112ece2dfa99c2442a1367f9a365d43784714cf224c3675bf8bc2f18ebd7c8",
+      "license_sha256": "6a4395f3b744b8cd94b6c810bc705440a75f1929689b65d2f557ee3e9895632f"
+    },
+    {
+      "id": "swiftformat",
+      "checks": {
+        "portable_path": true,
+        "binary_regular_file": true,
+        "binary_sha256_matches": true,
+        "archive_sha256_matches": true,
+        "prior_official_digest_matches": true,
+        "license_sha256_matches": true,
+        "exact_version_exit_zero": true,
+        "exact_version_output_matches": true,
+        "prior_source_url_matches": true,
+        "prior_binary_path_matches": true
+      },
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/swiftformat/0.64.7/unpacked/swiftformat",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "0.64.7\n",
+      "stderr": "",
+      "archive_sha256": "e82e224325cbd3403fc7b68caf6c917926dc106de3af875fca4b87e3c4634038",
+      "binary_sha256": "71052676d6c01d850dadec3a30732bf826bca42251d76eccd0d16e5e96b8a366",
+      "license_sha256": "51ebd00705cfea4ad842a44a983c85b61806548dcbb75fb618acc3e793da1cd4"
+    },
+    {
+      "id": "deno",
+      "checks": {
+        "portable_path": true,
+        "binary_regular_file": true,
+        "binary_sha256_matches": true,
+        "archive_sha256_matches": true,
+        "prior_official_digest_matches": true,
+        "license_sha256_matches": true,
+        "exact_version_exit_zero": true,
+        "exact_version_output_matches": true,
+        "prior_source_url_matches": true,
+        "prior_binary_path_matches": true
+      },
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/deno/v2.9.8/unpacked/deno",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "deno 2.9.8 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3\n",
+      "stderr": "",
+      "archive_sha256": "9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e",
+      "binary_sha256": "d1e99265e5e6ee096c5780d88ff7d3e6cfdf33b1953a118b4889cab8ca6980ba",
+      "license_sha256": "f62497fffecc0852960c8d3e6934b9db86d16396e9b604072e923892cae3a588"
+    }
+  ],
+  "doctor_reproduction": {
+    "command": [
+      "python3",
+      "scripts/doctor.py",
+      "--config",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/prototype-tools.doctor.local.json"
+    ],
+    "exit_code": 1,
+    "matches_recorded_report": true,
+    "all_four_version_probes_passed": true,
+    "aggregate_passed": false,
+    "unresolved_locks": [
+      "Full Xcode/iPhone/watch SDKs, native test frameworks/macros and compatible runtime unavailable",
+      "Complete native/dependency/CI compatibility and integrated P1 bootstrap are not established by these four cached probes"
+    ],
+    "stdout_sha256": "cb4652a4ac86339996e48917c0352825a9d6ca358f6b188e3704427c8ea045d6"
+  },
+  "current_selected_developer_directory": {
+    "command": [
+      "xcode-select",
+      "-p"
+    ],
+    "exit_code": 0,
+    "stdout": "/Library/Developer/CommandLineTools\n",
+    "stderr": ""
+  },
+  "findings": [],
+  "review_boundaries": [
+    "Reviewed pin integrity against previously retained official-digest metadata; no new latest-release selection or external network provenance audit.",
+    "Lock paths are relative to user home; local resolved doctor configuration is outside repository.",
+    "SwiftLint compatibility caveat remains explicit: actual lint required a process-local XCODE_DEFAULT_TOOLCHAIN_OVERRIDE; this review only repeats its version command.",
+    "No source, production dependency, PATH, global developer-directory or runtime configuration was changed by this review. Historical no-change assertions rely on the retained task evidence.",
+    "Four exact version probes and artifact/license hashes do not establish native Xcode/SDK/runtime availability, native compilation/test execution, complete transitive-license audit, CI compatibility, production backend compatibility or P1 clean bootstrap.",
+    "The doctor remains aggregate false and full phase acceptance remains blocked."
+  ]
+}

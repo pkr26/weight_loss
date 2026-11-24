@@ -1,0 +1,59 @@
+name: NavigationStudy
+options:
+  minimumXcodeGenVersion: 2.46.0
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  NavigationPrototype:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGNING_ALLOWED: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  NavigationStudy:
+    type: application
+    platform: iOS
+    sources:
+      - path: PrototypeApp
+      - path: Sources/NavigationUI
+    dependencies:
+      - package: NavigationPrototype
+        product: NavigationState
+      - package: NavigationPrototype
+        product: StudyPersistence
+    info:
+      path: Generated/NavigationStudy-Info.plist
+      properties:
+        CFBundleDisplayName: Navigation Study
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.NavigationStudy
+        PRODUCT_NAME: NavigationStudy
+  NavigationStudyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: NativeUITests
+    dependencies:
+      - target: NavigationStudy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.NavigationStudyUITests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  NavigationStudy:
+    build:
+      targets:
+        NavigationStudy: all
+        NavigationStudyUITests: [test]
+    test:
+      targets:
+        - NavigationStudyUITests

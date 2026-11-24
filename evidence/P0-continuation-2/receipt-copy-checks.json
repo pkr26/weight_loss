@@ -1,0 +1,27 @@
+{
+  "change": "Local-record illustration now correctly distinguishes no health-record store/sync from the actual minimal UI receipt store.",
+  "checks": [
+    {
+      "command": [
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/swiftformat/0.64.7/unpacked/swiftformat",
+        "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift",
+        "--lint",
+        "--swiftversion",
+        "6"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": "ee840020c8b01d17b67319cb2f3fb9b701830c5f9d89a40542e7946b45a6e0c1",
+  "model_and_cli_changes": false,
+  "native_semantic_or_runtime_pass": false
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-14",
+  "commands": [
+    {
+      "command": [
+        "supabase",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "2.118.0\nA new version of Supabase CLI is available: v3.1.0 (currently installed v2.118.0)\nWe recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli\n"
+    },
+    {
+      "command": [
+        "swift",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+    },
+    {
+      "command": [
+        "xcode-select",
+        "-p"
+      ],
+      "exit_code": 0,
+      "output": "/Library/Developer/CommandLineTools\n"
+    }
+  ],
+  "scope": "Read-only version/developer-directory observations; no global configuration changes."
+}

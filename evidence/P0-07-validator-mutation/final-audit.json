@@ -1,0 +1,40 @@
+{
+  "as_of": "2026-11-14",
+  "work_package_id": "P0-07",
+  "task_id": "P0-07-validator-mutation",
+  "result": "passed_for_existing_python_validator_component",
+  "report": "evidence/P0-07-validator-mutation/final-55-tests.json",
+  "report_sha256": "509f38fff6f8820913892a510f158778c96a33ed016a61236053f2db8b3d34c0",
+  "baseline_test_count": 55,
+  "candidate_count": 160,
+  "killed": 159,
+  "survived": 1,
+  "kill_rate_percent": 99.375,
+  "strictly_above_95_percent": true,
+  "invalid": 0,
+  "timeouts": 0,
+  "infrastructure_errors": 0,
+  "all_frozen_operator_candidates_exercised": true,
+  "duplicate_candidates": 0,
+  "excluded_or_reclassified_survivors": [],
+  "source_test_plan_input_hash_match": "passed",
+  "frozen_input_file_count": 113,
+  "hash_drift": [],
+  "retained_output_tail_timeout_signal_markers": [],
+  "survivors": [
+    {
+      "index": 735,
+      "operator": "bool",
+      "replacement": "True",
+      "line": 226,
+      "source": "scripts/validate_plan.py",
+      "state": "survived",
+      "exit_code": 0,
+      "output_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 10.513s\n\nOK\n"
+    }
+  ],
+  "survivor_note": "The sole surviving mutation changes check_dag optional default False to True. Work-package traversal already passes explicit optional=True and the current phase graph supplies no optional phase dependencies. It remains classified survived and included in the full160 denominator; no equivalence exclusion is claimed.",
+  "phase_scope_complete": false,
+  "native_backend_clinical_readiness": "not_established; no phase advance",
+  "independent_review": "security_review is separately reviewing the frozen tests and report; no self-verification of the full package is claimed."
+}

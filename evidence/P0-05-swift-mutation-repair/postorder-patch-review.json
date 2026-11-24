@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "/root/contract_baseline/muter_activation_audit",
+  "result": "bounded_accept_external_postorder_experiment_conditional_on_57_ID_and_sentinel_proof",
+  "patch_sha256": "a1e9c921425bc4a830cf95c094741da7a969ed7fb8e3b97ca4fb8ab5649a29da",
+  "state": "root_approved_applied_only_in_new_external_variant_build_and_runtime_qualification_pending",
+  "reason": [
+    "Original mapping captured before traversal preserves syntax identity.",
+    "Children rewritten while still in original tree; parent wraps their rewritten fallback afterward.",
+    "Generated mutation branches are not revisited; one-active-ID runtime contract keeps parent mutation bodies single-fault."
+  ],
+  "required_actual_proofs": [
+    "57 expected runtime IDs emitted with zero missing/extra.",
+    "All-off unchanged22-scenario/80098 baseline compiles and passes.",
+    "Same compiled artifact detects known outer comparator sentinel AND a previously absent inner sentinel.",
+    "Off-again baseline passes; binary hash remains identical."
+  ],
+  "limits": [
+    "Memory tradeoff from prior cache patch remains.",
+    "Multiple simultaneously active IDs are outside this composition contract.",
+    "No full mutation score from static audit/one sentinel."
+  ],
+  "nested_identity_proof": {
+    "compile_command": [
+      "/usr/bin/swiftc",
+      "-I",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release",
+      "-I",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/checkouts/swift-syntax/Sources/_SwiftSyntaxCShims/include",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/Support.swift",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/CurrentRewriter.swift",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/PostorderRewriter.swift",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/MutationSwitch.swift",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/TriviaHelpers.swift",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/main.swift",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftParser.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax509.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax510.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax600.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax601.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/_SwiftSyntaxCShims.o",
+      "-o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/nested-probe"
+    ],
+    "compile_exit_code": 0,
+    "source_hashes": {
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/Support.swift": "12b2b22b60a715a8c02cbfdcf5c966d90fc4107e65a7a9369b8ecc41c89b884c",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/CurrentRewriter.swift": "b84a3b5ce5b7e6666f4a3edf81fc6265453a42dd118f68ea5fab55ece08af38a",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/PostorderRewriter.swift": "a3e63eb32698035ea68875d2d19e732f4b6873ff19fdb7c37431053ab9b02c9b",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/MutationSwitch.swift": "e49441153f0825f92d581b5632568245147006ed36e6d9b5d0585f9a2bdd44d9",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/main.swift": "7518ff5cf2a4e74024db5f48c3bfedddf029300892f2bc2cf8e02bb916785c8f",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/TriviaHelpers.swift": "02169a61c2401536a617701849042b8c13d08c3d3907a5f74fd785744640ef12"
+    },
+    "upstream_MutationSwitch_unchanged": true,
+    "upstream_MuterRewriter_unchanged": true,
+    "run_command": [
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/nested-probe",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/current-emitted.swift.txt",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/nested-rewriter-probe/postorder-emitted.swift.txt"
+    ],
+    "run_exit_code": 0,
+    "run_output": "current_outer_emitted=true\ncurrent_inner_emitted=false\npostorder_outer_emitted=true\npostorder_inner_emitted=true\n"
+  },
+  "actual_external_variant_review": {
+    "reviewer": "/root/contract_baseline/muter_activation_audit",
+    "result": "passed_actual_diff_scope",
+    "external_source": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/cached-AST-plus-postorder/source",
+    "upstream_commit": "5c854098e61d1a093ef9c4e53a5ebc6de07b3a32",
+    "exactly_two_modified_files": true,
+    "both_actual_diffs_match_approved_patch_bytes": true,
+    "discovery_source_sha256": "9175cbe8351c5ffc3671d1bdb225c7b69a51818ffe0661730886670735c4df4a",
+    "rewriter_source_sha256": "24a62362e551ca39bcf692cf69050d7e91a35e2caf02a7837142eeacd91a4475",
+    "original_pinned_tree_clean": true,
+    "dependency_lock_unchanged": true,
+    "copied_prototype_package_model_harness_runner_unchanged": true,
+    "no_app_test_operator_source_exclusions_changed": true
+  }
+}

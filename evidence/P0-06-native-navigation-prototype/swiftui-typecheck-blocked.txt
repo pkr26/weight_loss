@@ -1,0 +1,119 @@
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:21:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 19 | @MainActor
+ 20 | public struct NavigationStudyView: View {
+ 21 |     @State private var session: StudySession?
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 22 |     @State private var layoutError: String?
+ 23 | 
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:22:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 20 | public struct NavigationStudyView: View {
+ 21 |     @State private var session: StudySession?
+ 22 |     @State private var layoutError: String?
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 23 | 
+ 24 |     public init() {}
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:21:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 19 | @MainActor
+ 20 | public struct NavigationStudyView: View {
+ 21 |     @State private var session: StudySession?
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 22 |     @State private var layoutError: String?
+ 23 | 
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:22:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 20 | public struct NavigationStudyView: View {
+ 21 |     @State private var session: StudySession?
+ 22 |     @State private var layoutError: String?
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 23 | 
+ 24 |     public init() {}
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:66:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 64 |     @Bindable var session: StudySession
+ 65 |     @AccessibilityFocusState private var focused: FocusTarget?
+ 66 |     @State private var linkText = "prototype-nav://open/history"
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 67 | 
+ 68 |     var body: some View {
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:66:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 64 |     @Bindable var session: StudySession
+ 65 |     @AccessibilityFocusState private var focused: FocusTarget?
+ 66 |     @State private var linkText = "prototype-nav://open/history"
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 67 | 
+ 68 |     var body: some View {
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:55:13: error: cannot assign to property: 'self' is immutable
+ 51 |     }
+ 52 | 
+ 53 |     private func choose(label: String, order: [Destination], insertion: Int) {
+    |             `- note: mark method 'mutating' to make 'self' mutable
+ 54 |         do {
+ 55 |             session = try StudySession(layout: ProvisionalLayout(label: label, baseOrder: order, medicationInsertionIndex: insertion))
+    |             `- error: cannot assign to property: 'self' is immutable
+ 56 |         } catch {
+ 57 |             layoutError = "The study layout is invalid. Choose another review configuration."
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:57:13: error: cannot assign to property: 'self' is immutable
+ 51 |     }
+ 52 | 
+ 53 |     private func choose(label: String, order: [Destination], insertion: Int) {
+    |             `- note: mark method 'mutating' to make 'self' mutable
+ 54 |         do {
+ 55 |             session = try StudySession(layout: ProvisionalLayout(label: label, baseOrder: order, medicationInsertionIndex: insertion))
+ 56 |         } catch {
+ 57 |             layoutError = "The study layout is invalid. Choose another review configuration."
+    |             `- error: cannot assign to property: 'self' is immutable
+ 58 |         }
+ 59 |     }
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:56:11: warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+ 54 |         do {
+ 55 |             session = try StudySession(layout: ProvisionalLayout(label: label, baseOrder: order, medicationInsertionIndex: insertion))
+ 56 |         } catch {
+    |           `- warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+ 57 |             layoutError = "The study layout is invalid. Choose another review configuration."
+ 58 |         }
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:106:62: error: cannot assign to property: 'self' is immutable
+104 |         .modifier(DraftResolutionPrompt(session: session, inSheet: false))
+105 |         .onChange(of: session.state.focus) { _, target in focused = target }
+106 |         .onChange(of: session.state.studyIdentity) { _, _ in linkText = "prototype-nav://open/history" }
+    |                                                              `- error: cannot assign to property: 'self' is immutable
+107 |         .onOpenURL { session.state.receivePrototypeLink($0.absoluteString) }
+108 |     }
+
+Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:152:51: error: cannot find '$linkText' in scope
+150 |                 Divider()
+151 |                 Text("Study link input · unregistered prototype scheme").font(.headline)
+152 |                 TextField("Prototype link", text: $linkText)
+    |                                                   `- error: cannot find '$linkText' in scope
+153 |                     .textFieldStyle(.roundedBorder)
+154 |                     .accessibilityIdentifier("study.linkInput")

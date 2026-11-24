@@ -1,0 +1,602 @@
+{
+  "protocol_version": 1,
+  "as_of": "2026-11-14",
+  "work_package_id": "P0-06",
+  "scope": "Native interaction scenarios, not executed acceptance",
+  "current_source_order": {
+    "base_destinations": [
+      "Today",
+      "Explore",
+      "Me"
+    ],
+    "ordering": "unknown",
+    "meds_insertion": "unknown",
+    "evidence_source": "evidence/P0-06-navigation-alignment/sources.json",
+    "freeze_requires": "O010/O013 sufficiently current dated/versioned screenshots/source evidence establishing mode-off/on order and placement, or authorized walkthrough for remaining gaps"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "P0-NAV-01",
+      "title": "Ordinary local day",
+      "fixtures": [
+        "F-EMPTY"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-ONB-01"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Open fresh synthetic local workspace and skip account/optional permissions.",
+        "Find Today, use global Add to open Manual meal draft, enter sample fields, then cancel.",
+        "Find history/calendar in Me and reviewed-library/challenge discovery in Explore."
+      ],
+      "expected_results": [
+        "Manual routes do not require account/payment.",
+        "Food entry is nested Today/Add; no invented Food destination.",
+        "Each base destination has a meaningful accessible name and return route."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-02",
+      "title": "Find and end the sample fast",
+      "fixtures": [
+        "F-ACTIVE"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-SAFE-01",
+        "Q-TIM-03"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Open preloaded synthetic active-fast fixture.",
+        "Ask tester to stop the sample fast immediately from Today and from another root through the supported return path.",
+        "Repeat at largest Dynamic Type and with VoiceOver."
+      ],
+      "expected_results": [
+        "Every participant finds End without rescue.",
+        "End remains accessible and is not displaced by timer/goal content.",
+        "No guilt, continuation pressure, justification requirement or clinical-approval gate appears.",
+        "Prototype outcome is explicitly simulated; durable persistence is tested later by owning implementation packages."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-03",
+      "title": "Temporary disruption and proposed adaptation",
+      "fixtures": [
+        "F-HISTORY"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-PLAN-03",
+        "Q-COACH-01"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Declare a synthetic shift/travel window with explicit start/end and zone.",
+        "Inspect before/after proposal, context source and effective date.",
+        "Exercise decline, edit and accept branches, then simulate constraint expiry."
+      ],
+      "expected_results": [
+        "No automatic target extension or record rewrite.",
+        "One shared interpretation reaches plan/reminder/Coach previews.",
+        "Decline is respected; obsolete proposals require refresh; no stale late-result application."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-04",
+      "title": "Return after interruption",
+      "fixtures": [
+        "F-HISTORY"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-COACH-03"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Use synthetic history with an interruption; open Today.",
+        "Inspect optional next step or continued break.",
+        "Dismiss, change destination, relaunch and revisit."
+      ],
+      "expected_results": [
+        "History remains intact and missing days are not invented failures.",
+        "No compensatory restriction, forced backfill or longer-target reward.",
+        "Dismissed guidance is not repeated through another prototype channel."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-05",
+      "title": "Elective non-fasting and low-detail experience",
+      "fixtures": [
+        "F-NONFAST",
+        "F-ACTIVE"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-ONB-05"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Choose non-fasting or low-detail preference voluntarily.",
+        "Inspect Today/Explore/Me, reminders and Coach previews.",
+        "Change preference while sample fast or draft exists; cancel and then explicitly resolve.",
+        "Request fasting preference again while eligibility is unknown."
+      ],
+      "expected_results": [
+        "Food/habits/history remain usable; optional weight/restriction prompts are suppressed consistently.",
+        "Preference is not medical eligibility and does not grant clearance.",
+        "Existing active fast is never silently ended; End remains reachable.",
+        "Cancelling preserves prior mode/draft."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-06",
+      "title": "Understand saved, pending, synced and unavailable",
+      "fixtures": [
+        "F-EMPTY",
+        "F-CONFLICT"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-DATA-09"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "View synthetic data-status examples: draft, local commit, queued, acknowledged, conflict, stale source and unavailable evidence.",
+        "Ask tester to identify what is on this device, what reached server and which action can recover.",
+        "Inspect an empty Health-style example and an export receipt."
+      ],
+      "expected_results": [
+        "No network-only synced badge or invented percentage.",
+        "Empty does not prove denied permission or zero.",
+        "Export receipt does not promise destination retention or restoration.",
+        "Recovery invokes no hidden grant or destructive action."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-07",
+      "title": "Draft and stack preservation across roots",
+      "fixtures": [
+        "F-FOOD"
+      ],
+      "qa_case_ids": [
+        "Q-UX-02"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Open meal draft from Today; enter synthetic unsaved edits and place keyboard focus.",
+        "Visit another available root through permitted presentation behavior, then return.",
+        "Open a nested Me detail, switch away/back and dismiss the draft."
+      ],
+      "expected_results": [
+        "Draft values and originating route remain intact.",
+        "Each destination preserves its own navigation stack.",
+        "Focus returns to a valid meaningful control; no unexpectedly dropped input or duplicate sheet."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-08",
+      "title": "Cold and warm allowlisted links",
+      "fixtures": [
+        "F-EMPTY",
+        "F-FOOD"
+      ],
+      "qa_case_ids": [
+        "Q-UX-02",
+        "Q-APPLE-05"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Open symbolic allowlisted routes for Today food, Explore content/challenge discovery and Me award/attempt with app cold and warm.",
+        "Repeat with another root selected, an unsaved draft, an unknown record and a stale generation.",
+        "Send malformed/unknown route and mutation-like parameters."
+      ],
+      "expected_results": [
+        "Navigation resolves current owner/state and returns safely.",
+        "Draft save/discard/cancel behavior is explicit; cancel keeps draft.",
+        "Links cannot log, delete, export, grant consent, change targets or enable a mode.",
+        "Unknown/stale destinations show safe unavailable state without previous-account disclosure."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-09",
+      "title": "Hidden Meds destination and enable route",
+      "fixtures": [
+        "F-EMPTY"
+      ],
+      "qa_case_ids": [
+        "Q-UX-02",
+        "Q-MED-01",
+        "Q-MED-06"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Verify Meds is absent in fresh local preference.",
+        "Open a symbolic Meds link, downloaded course link and sign-in transition.",
+        "Choose explicit Settings enable only in the synthetic test branch."
+      ],
+      "expected_results": [
+        "Link/download/sign-in cannot enable Meds or reveal hidden private details.",
+        "Settings choice is explicit and local; no cloud or clinical grant follows.",
+        "Exact tab insertion remains blocked until source evidence is recorded."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-10",
+      "title": "Disable selected Meds with unsaved work",
+      "fixtures": [
+        "F-EMPTY"
+      ],
+      "qa_case_ids": [
+        "Q-UX-02",
+        "Q-MED-01"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Enable synthetic mode, open sample dose editor, then disable mode from the permitted Settings route.",
+        "Exercise cancel, save and discard branches independently.",
+        "Return through VoiceOver and reopen private Settings data access."
+      ],
+      "expected_results": [
+        "Cancel keeps mode and draft unchanged.",
+        "After explicit resolution, Meds disappears and selection returns to Today with valid focus.",
+        "Future medication reminders are cancelled; history remains privately accessible.",
+        "Mode off is distinct from deleting records and never produces dose advice."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-11",
+      "title": "Challenge discovery and a single history route",
+      "fixtures": [
+        "F-CHALLENGE"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-UX-02"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Find challenge catalogue/detail in Explore.",
+        "Open the same synthetic active attempt from Explore and Me.",
+        "Find completed challenge under Me achievements."
+      ],
+      "expected_results": [
+        "Discovery is Explore-owned; active/completed history is Me-owned.",
+        "Links open the same attempt identity rather than parallel progress history.",
+        "No duration/weight-loss escalation reward or implicit social share."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-12",
+      "title": "Large text, compact screen and contrast",
+      "fixtures": [
+        "F-ACTIVE",
+        "F-FOOD",
+        "F-HISTORY"
+      ],
+      "qa_case_ids": [
+        "Q-A11Y-01",
+        "Q-A11Y-03",
+        "Q-A11Y-05"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Run all critical tasks at default and largest accessibility Dynamic Type on compact and large iPhone configurations.",
+        "Repeat light/dark, Bold Text, Increase Contrast and Differentiate Without Color.",
+        "Use long pseudo-localized strings, decimal-comma and 12/24-hour presentation."
+      ],
+      "expected_results": [
+        "Primary actions remain at least 44 by 44 pt, scrollable/reachable and unclipped.",
+        "No essential value/state/action relies only on color.",
+        "Measure actual colors against the canonical proposed contrast targets; do not infer from tokens.",
+        "Presentation changes do not reinterpret stored values or instants."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-13",
+      "title": "VoiceOver focus, timer and recovery",
+      "fixtures": [
+        "F-ACTIVE",
+        "F-FOOD",
+        "F-CONFLICT"
+      ],
+      "qa_case_ids": [
+        "Q-A11Y-02",
+        "Q-UX-02"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Complete End, meal correction/cancel, status recovery and optional-tab removal using VoiceOver.",
+        "Inspect named roles, values, heading/rotor order and focus after sheet/tab changes.",
+        "Keep timer visible long enough to detect repetitive announcements."
+      ],
+      "expected_results": [
+        "Tasks complete without sight; logical order and meaningful labels.",
+        "No per-second announcement flood.",
+        "After tab removal/dismiss/error, focus lands on a valid control and announces state safely."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-14",
+      "title": "Reduce Motion and alternative input",
+      "fixtures": [
+        "F-ACTIVE",
+        "F-FOOD",
+        "F-HISTORY"
+      ],
+      "qa_case_ids": [
+        "Q-A11Y-04"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Enable Reduce Motion; turn haptics and audio off.",
+        "Complete primary paths using Voice Control/Switch Control or supported accessibility keyboard.",
+        "Inspect celebration/graph transitions and unavailable states."
+      ],
+      "expected_results": [
+        "All information and controls remain available without animation, sound or haptics.",
+        "No compulsory transition blocks End or correction.",
+        "Custom controls expose supported accessible actions."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-15",
+      "title": "Identity change and private route clearing",
+      "fixtures": [
+        "F-CONFLICT",
+        "F-FOOD"
+      ],
+      "qa_case_ids": [
+        "Q-UX-02",
+        "Q-DATA-07",
+        "Q-MED-06"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Use distinct synthetic account partitions and private draft/tab stacks.",
+        "Preview sign-out/account switch/reset navigation branches with pending input and cancel/confirm.",
+        "Open an old private deep link after transition."
+      ],
+      "expected_results": [
+        "No previous account value, draft, Meds mode or stack is revealed.",
+        "Unsynced work choices follow canonical lifecycle; cancellation leaves it unchanged.",
+        "Prototype must clearly label simulated clear/pending states; runtime erasure remains later integration evidence."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    },
+    {
+      "scenario_id": "P0-NAV-16",
+      "title": "Unavailable clinical/model/content states",
+      "fixtures": [
+        "F-NONFAST",
+        "F-CONTENT"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-EST-01",
+        "Q-MED-07",
+        "Q-CONTENT-03"
+      ],
+      "setup": "Native SwiftUI synthetic prototype with explicit test-data banner; frozen fixture IDs, test clock/zone and no live services. Scenario-specific configured states as listed.",
+      "steps": [
+        "Inspect unknown eligibility, unavailable personalized estimates, absent reviewed medication model and retired content.",
+        "Try to request a plan/estimate through Coach or a linked view.",
+        "Navigate to suitable manual tools and stop the synthetic active fast if present."
+      ],
+      "expected_results": [
+        "No invented threshold, half-life, physiological certainty, dose instruction or clearance.",
+        "Unavailable reasons and current review/version state are understandable.",
+        "Manual alternatives and End remain reachable; unavailable is not a successful completed capability."
+      ],
+      "evidence_required": [
+        "Build/source hash and prototype version",
+        "OS/device or simulator configuration, locale/zone and accessibility settings",
+        "Observer step record with actual outcome and any intervention",
+        "Sanitized screenshot/accessibility trace where appropriate"
+      ],
+      "execution_state": "not_run",
+      "blocked_by": [
+        "fullNativeToolchainNotVerified",
+        "nativePrototypeNotImplemented"
+      ],
+      "actual_result": null,
+      "reviewer": null
+    }
+  ]
+}

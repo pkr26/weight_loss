@@ -1,0 +1,191 @@
+{
+  "task_id": "P0-06-current-navigation-evidence",
+  "as_of_local": "2026-11-14",
+  "time_zone": "America/Phoenix",
+  "method": "Public primary-source web and HTTPS metadata inspection plus visual review of11 linked full-media sources; no authenticated app session",
+  "native_or_participant_tests": 0,
+  "sources": [
+    {
+      "id": "CN01",
+      "url": "https://itunes.apple.com/lookup?id=1168348542&country=us",
+      "publisher": "Apple public metadata for the Zero developer listing",
+      "version": "8.1.0",
+      "current_version_release_date_utc": "2026-11-12T17:49:33Z",
+      "title": "Zero: Fasting & Food Tracker",
+      "screenshot_count": 9,
+      "supports": [
+        "Current metadata reports version8.1.0, released2026-11-12T17:49:33Z.",
+        "Nine iPhone marketing screenshot URLs are provided."
+      ],
+      "limitations": [
+        "Metadata version does not itself date or version each image.",
+        "All nine inspected images omit complete bottom navigation; neither mode state nor order/insertion is observable."
+      ],
+      "snapshot": "apple-lookup.response"
+    },
+    {
+      "id": "CN02",
+      "url": "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542",
+      "publisher": "Zero developer via Apple App Store",
+      "title": "Zero: Fasting & Food Tracker",
+      "displayed_version": "8.1.0",
+      "displayed_relative_release_label": "2d ago in web extraction; exact date taken only from CN01 timestamp",
+      "supports": [
+        "Version8.1.0 release notes explicitly name optional Meds enabled in Settings and related Explore guidance.",
+        "Version8.0.0 notes describe a combined Explore feed and weight views on Today/Me."
+      ],
+      "limitations": [
+        "Release prose lists destinations but no positions.",
+        "No order or Meds insertion inferred from sentence/list order."
+      ],
+      "snapshot": "apple-listing.response"
+    },
+    {
+      "id": "CN03",
+      "url": "https://zerolongevity.com/",
+      "publisher": "Zero Longevity",
+      "title": "Official product homepage",
+      "publication_or_image_build_date": null,
+      "supports": [
+        "Current homepage links official iOS product marketing phone composites and official YouTube channel."
+      ],
+      "limitations": [
+        "The two inspected phone composites omit navigation.",
+        "No Meds/GLP/medication text was found in retrieved homepage HTML; this is a document observation, not proof those capabilities are absent.",
+        "No app version/image date binds the composites to8.1.0; upper-right add artwork may reflect older design."
+      ],
+      "snapshot": "zero-home.response"
+    },
+    {
+      "id": "CN04",
+      "url": "https://zerolongevity.com/blog/",
+      "publisher": "Zero Longevity",
+      "title": "Official latest/blog index",
+      "publication_or_page_update_date": null,
+      "supports": [
+        "Featured product-update link is dated2026-08-10."
+      ],
+      "limitations": [
+        "No adequate8.1 mode-on/mode-off positional image was identified in inspected index.",
+        "Undated current page access is not a claim that each older article image is current."
+      ],
+      "snapshot": "zero-blog-index.response"
+    },
+    {
+      "id": "CN05",
+      "url": "https://zerofasting.zendesk.com/api/v2/help_center/articles/search.json?query=meds",
+      "publisher": "Official Zero Help Center",
+      "title": "Public help search for meds",
+      "supports": [
+        "This exact fetched query returned zero results."
+      ],
+      "limitations": [
+        "A zero search result does not prove no guide exists or that a capability is absent."
+      ],
+      "snapshot": "help-api-meds.response"
+    },
+    {
+      "id": "CN06",
+      "url": "https://zerofasting.zendesk.com/api/v2/help_center/articles/search.json?query=GLP-1",
+      "publisher": "Official Zero Help Center",
+      "title": "Public help search for GLP-1",
+      "supports": [
+        "Fetched results include existing fasting, preset, protein, weight and troubleshooting help.",
+        "The Starting and Ending a Fast body in these results contains no linked image/video source."
+      ],
+      "limitations": [
+        "No current medication-mode navigation capture was identified.",
+        "Existing article update times precede or do not bind current8.1 screenshots; do not infer order from prose."
+      ],
+      "snapshot": "help-api-glp.response"
+    },
+    {
+      "id": "CN07",
+      "url": "https://www.youtube.com/c/zerolongevity/videos",
+      "publisher": "Official channel linked from Zero homepage",
+      "title": "Official video channel investigation",
+      "access_state": "web_fetch_throttled",
+      "supports": [],
+      "limitations": [
+        "Video-channel fetch could not be inspected through the available web tool.",
+        "Targeted official-source queries found no adequate positional evidence; no claim all channel videos were reviewed."
+      ]
+    },
+    {
+      "id": "CN08",
+      "url": "https://zerolongevity.com/blog/wp-json/wp/v2/posts?search=medication&per_page=10",
+      "publisher": "Requested legacy official WordPress API path",
+      "access_state": "HTTPError",
+      "supports": [],
+      "limitations": [
+        "Legacy API path unavailable; current blog index was inspected instead."
+      ]
+    },
+    {
+      "id": "CN09",
+      "url": "https://zerolongevity.com/blog/wp-json/wp/v2/posts?search=GLP-1&per_page=10",
+      "publisher": "Requested legacy official WordPress API path",
+      "access_state": "HTTPError",
+      "supports": [],
+      "limitations": [
+        "Legacy API path unavailable; no negative content inference."
+      ]
+    }
+  ],
+  "search_queries": [
+    {
+      "query": "Zero GLP-1 medication tracker Meds app screenshot",
+      "domains": [
+        "zerolongevity.com",
+        "zerofasting.zendesk.com"
+      ]
+    },
+    {
+      "query": "Zero Meds Today Explore",
+      "domains": [
+        "zerolongevity.com",
+        "apps.apple.com",
+        "zerofasting.zendesk.com"
+      ]
+    },
+    {
+      "query": "Zero GLP-1 Mode Meds video",
+      "domains": [
+        "youtube.com",
+        "zerolongevity.com"
+      ]
+    },
+    {
+      "query": "Zero8.1.0 Meds screenshot",
+      "domains": [
+        "zerolongevity.com",
+        "youtube.com",
+        "zerofasting.zendesk.com"
+      ]
+    }
+  ],
+  "visual_evidence_manifest": "media.json",
+  "review_sheet": "apple-review-sheet.jpg",
+  "relationship_to_prior_packet": "Rechecked NAV-01/NAV-12 current listing/lookup, added homepage media and public help/blog/video investigation; prior NAV-13 historical PDF and old Timer/Coach imagery remain historical, not promoted to current-order evidence.",
+  "conclusion": {
+    "current_version_observed": "8.1.0",
+    "base_destinations_supported": [
+      "Today",
+      "Explore",
+      "Me"
+    ],
+    "current_left_to_right_base_order": null,
+    "optional_meds_exists": true,
+    "meds_enabled_through_settings_supported": true,
+    "current_meds_insertion_position": null,
+    "current_mode_off_order_observed": false,
+    "current_mode_on_order_observed": false,
+    "result": "specific_current_order_and_insertion_evidence_gap_remains",
+    "required_next_evidence": "Adequately current dated/versioned complete iPhone navigation captures for modeoff and modeon, from public official sources where sufficient, or an authorized walkthrough for remaining gaps. Native prototype/user/accessibility evidence is separate."
+  },
+  "no_actions": [
+    "No login/account creation, installation, subscription/purchase, vendor contact, study recruitment, publication or deployment.",
+    "No competitor graphics/content copied into product resources; files here are segregated research evidence only.",
+    "No clinical statements, numeric target recommendations, proprietary formulas or medication guidance adopted from marketing."
+  ]
+}

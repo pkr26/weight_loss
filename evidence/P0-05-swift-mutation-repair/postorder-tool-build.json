@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-14",
+  "variant": "upstream17+retained-AST+postorder (local experimental tool, not official release17)",
+  "upstream_commit": "5c854098e61d1a093ef9c4e53a5ebc6de07b3a32",
+  "new_source": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/cached-AST-plus-postorder/source",
+  "first_variant_preserved": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/cached-AST-fix",
+  "patches": [
+    {
+      "path": "evidence/P0-05-swift-mutation-repair/retain-discovery-AST.patch",
+      "sha256": "1266fc885a6e376c39a0570d0590f8ceb61cae855ad5558faf1e5e1ddd8ee703"
+    },
+    {
+      "path": "evidence/P0-05-swift-mutation-repair/postorder-rewriter.proposed.patch",
+      "sha256": "a1e9c921425bc4a830cf95c094741da7a969ed7fb8e3b97ca4fb8ab5649a29da"
+    }
+  ],
+  "modified_sources": [
+    {
+      "path": "Sources/muterCore/MutationSteps/DiscoverMutationPoints.swift",
+      "pinned_original_sha256": "520e5b119a9bc28084ffe9a7f03c9d2fd89165d458af09f35742975eac3cdbb9",
+      "patched_sha256": "9175cbe8351c5ffc3671d1bdb225c7b69a51818ffe0661730886670735c4df4a"
+    },
+    {
+      "path": "Sources/muterCore/Rewriters/MuterRewriter.swift",
+      "pinned_original_sha256": "b84a3b5ce5b7e6666f4a3edf81fc6265453a42dd118f68ea5fab55ece08af38a",
+      "patched_sha256": "24a62362e551ca39bcf692cf69050d7e91a35e2caf02a7837142eeacd91a4475"
+    }
+  ],
+  "resolved_dependency_sha256": "4520aa771c58ad370e690eea231777f269a0cb0d2215100bf5da065a87c4189b",
+  "baseline_model_sha256": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+  "baseline_harness_sha256": "843ba033356e8c3ba52a440053013b776a9072451414fa1a853d11563eac0a97",
+  "git_diff": " Sources/muterCore/MutationSteps/DiscoverMutationPoints.swift |  7 ++++---\n Sources/muterCore/Rewriters/MuterRewriter.swift              | 12 ++++++------\n 2 files changed, 10 insertions(+), 9 deletions(-)\n",
+  "build_state": "built_explicit_muter_product",
+  "build_exit_code": 0,
+  "build_log": "evidence/P0-05-swift-mutation-repair/postorder-tool-build.txt",
+  "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/cached-AST-plus-postorder/build/out/Products/Release/muter",
+  "binary_sha256": "827faeec184399f33f094582a1ef444e0fce77f5cd58b5aa1a2cf1977b23e722",
+  "version_probe": {
+    "exit_code": 0,
+    "output": "17\n",
+    "qualified_version_label": "upstream17 + local retained-AST/postorder patch SHAs (not official17)"
+  }
+}

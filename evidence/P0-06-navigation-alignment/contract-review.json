@@ -1,0 +1,132 @@
+{
+  "review_id": "P0-06/NAV independent contract review",
+  "reviewed_at": "2026-11-14",
+  "reviewer": "contracts_review independent agent",
+  "status": "passed_documentation_review",
+  "scope": "Read-only review of the final navigation alignment, feature-module ownership, preserved medication privacy, requirement coverage and verification claims",
+  "files_reviewed": [
+    "AGENTS.md",
+    "README.md",
+    "docs/decisions.md",
+    "docs/product-and-design.md",
+    "docs/architecture.md",
+    "docs/implementation-plan.md",
+    "docs/backlog.json",
+    "docs/quality-and-testing.md",
+    "docs/zero-ios-research.md",
+    "docs/sources.md",
+    "docs/status.json",
+    "docs/data-and-sync.md section 4.4b",
+    "docs/security-and-privacy.md medication boundary and SEC-017",
+    "output/zero-feature-parity.json",
+    "docs/tasks/P0-06-navigation-alignment.md",
+    "docs/handoffs/P0-06-navigation-alignment.md",
+    "evidence/P0-06-navigation-alignment/sources.json"
+  ],
+  "findings": [],
+  "checks": [
+    {
+      "topic": "Decision and navigation consistency",
+      "result": "pass",
+      "evidence": [
+        "AGENTS.md:20",
+        "README.md:36",
+        "docs/decisions.md:24",
+        "docs/decisions.md:41",
+        "docs/decisions.md:44",
+        "docs/product-and-design.md:43",
+        "docs/architecture.md:13"
+      ],
+      "details": "D028 explicitly supersedes the earlier fixed four-tab design under the current user choice. Today, Explore and Me are base destinations; Meds is optional. Exact current order and conditional-tab insertion remain unverified rather than being presented as source-established."
+    },
+    {
+      "topic": "Feature-module ownership",
+      "result": "pass",
+      "evidence": [
+        "docs/architecture.md:61",
+        "docs/architecture.md:92",
+        "docs/architecture.md:94",
+        "docs/architecture.md:96",
+        "docs/architecture.md:99",
+        "docs/backlog.json P3-03/P6-01/P6-02/P7-01/P7-02/P7-03/P7-04/P8-01/P8-02/P8-03/P8-04/P4-06/P8-07"
+      ],
+      "details": "TodayFeature, nested FoodFeature, MeFeature, ExploreFeature and conditional MedsFeature replace old presentation ownership. ProgressDomain/GuidanceDomain and domain/schema identifiers remain unchanged. Challenge discovery/join and personal attempt history share one attempt model while routing to distinct owners."
+    },
+    {
+      "topic": "Preserved food, progress and learning capabilities",
+      "result": "pass",
+      "evidence": [
+        "docs/product-and-design.md:52",
+        "docs/product-and-design.md:85",
+        "docs/product-and-design.md:93",
+        "docs/product-and-design.md:99",
+        "docs/product-and-design.md:104",
+        "docs/product-and-design.md:215",
+        "docs/product-and-design.md:243"
+      ],
+      "details": "Food remains available from Today/global Add with full journal/history/saved-meal scope. History/charts/awards remain in Me. Explore learning and challenge discovery preserve access, with Me-owned active/completed challenge routes. No mandatory capability is silently removed by deleting a tab."
+    },
+    {
+      "topic": "Optional Meds lifecycle and privacy",
+      "result": "pass",
+      "evidence": [
+        "docs/product-and-design.md:54",
+        "docs/product-and-design.md:269",
+        "docs/architecture.md:200",
+        "docs/data-and-sync.md:136",
+        "docs/security-and-privacy.md:62",
+        "docs/security-and-privacy.md:176"
+      ],
+      "details": "The existing local-only medication preference controls visibility. Incoming courses, sign-in and links cannot enable Meds. Hidden-tab links show a generic Settings/enable route. Removing selected Meds resolves unsaved work, returns to Today and retains private Settings history. No new consent, schema, dose decision or clinical clearance is introduced."
+    },
+    {
+      "topic": "Required future native verification",
+      "result": "pass_as_documented_obligations_only",
+      "evidence": [
+        "docs/backlog.json P1-03 acceptance",
+        "docs/quality-and-testing.md:193",
+        "docs/quality-and-testing.md:198",
+        "docs/quality-and-testing.md:228",
+        "docs/quality-and-testing.md:231",
+        "docs/quality-and-testing.md:256",
+        "docs/quality-and-testing.md:260",
+        "docs/quality-and-testing.md:261",
+        "docs/quality-and-testing.md:289",
+        "docs/quality-and-testing.md:316"
+      ],
+      "details": "Existing medication, UX, accessibility and Apple entry cases cover optional-tab removal, drafts, focus, shared Add, cold/warm links and privacy. These are planned acceptance cases; no native execution is claimed."
+    },
+    {
+      "topic": "Accurate work state",
+      "result": "pass",
+      "evidence": [
+        "docs/backlog.json P0-06 state",
+        "docs/status.json implementation_verified_requirements",
+        "docs/tasks/P0-06-navigation-alignment.md",
+        "docs/handoffs/P0-06-navigation-alignment.md"
+      ],
+      "details": "P0-06 remains in_progress and zero implementation requirements are verified. The task describes documentation alignment only. Parent prototype/usability/accessibility and ordering criteria remain open."
+    }
+  ],
+  "verification": [
+    {
+      "command": "python3 scripts/validate_plan.py",
+      "exit_code": 0,
+      "result": "PASS: 91 baseline requirements +18 improvements;60 packages across11 acyclic phases;125 QA;25 security scenarios;38 controls;18 Markdown documents/80 local links;0 implementation requirements verified",
+      "scope": "Planning structure only"
+    },
+    {
+      "command": "Read-only legacy route/module scan across AGENTS.md,README.md and all docs Markdown for ProgressFeature,GuideFeature,Use four tabs,four persistent,four-tab shell,four-tab native,All four tabs,Guide arrow routes and Progress arrow routes",
+      "result": "No active legacy module or route matches. Remaining old hierarchy mentions explicitly identify superseded/historical decisions.",
+      "scope": "Text consistency, not runtime behavior"
+    }
+  ],
+  "remaining_gates": [
+    "Current installed-app destination order and Meds insertion remain P0-06/O013 evidence obligations.",
+    "No native prototype, simulator/device execution, usability study or accessibility result was established by this review.",
+    "No clinical/model/regulatory/production-security approval is established; existing O001-O015 gates and medication consent controls remain in force.",
+    "Review approval applies only to the documentation subtask, not completion of P0-06 or any implementation requirement."
+  ],
+  "repo_edits": false,
+  "conclusion": "No unresolved findings within this review scope. The documentation consistently reflects the explicit navigation choice without changing domain schemas, consent boundaries or mandatory feature coverage."
+}

@@ -1,0 +1,37 @@
+{
+  "task": "P0-06-host-check-quality",
+  "frozen_at_utc": "2026-11-15T06:01:57.104316+00:00",
+  "compiled_model_persistence_source_sha256": {
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+    "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift": "495cdf3e4080d6eabfb7173f669863583591d677ddfd2262a380049811ba5c9d",
+    "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift": "e11bdbf3edf59229cf90e5ce711a688c1a7be931f77461583c281b36e823f250",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift": "1686bc8d36f39d4ebaae412370195f2b70710d59b14acb3d376911bc771dfb9f",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift": "e6e6093baf58dc06181f3844e9ca03dcda6987e9501480198e0fbdb665fe918c"
+  },
+  "compiled_cli_check_input_sha256": {
+    "Prototypes/Navigation/Checks/NavigationCheckRunner/Runner.swift": "9a1d79a7f439da62b3f0d4de6594b4663e5f91fbe76bca9b611d519aadeda846",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift": "a2b61d6d9ebcd8ae4bc821a372ffebc076789c4ff162ebdd2b36990cda11de9e",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyFlowChecks.swift": "96c7bcb8318fda76d1550991dce1e4ec24094cd9ca81dce51c8dc7186ae8eb9b",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyReceiptChecks.swift": "cb54a9acfd52bc9701353d1d6ca0dd4741bb51a0feb305320090f0c925e9d83a"
+  },
+  "UI_source_sha256": {
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "aa735477c1031132c6ec1953011a0c1c692f0f923f865652d65f418eb962660a",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift": "ee840020c8b01d17b67319cb2f3fb9b701830c5f9d89a40542e7946b45a6e0c1"
+  },
+  "package_wrapper_sha256": {
+    "Prototypes/Navigation/Package.swift": "f3f4f750f4b4ea77e324318d9abc542fee6c46739fa4c20b3341434f629f4202",
+    "Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift": "349bed0b6e50977b6cdeb819da2db7656b5c31abb6748e349b3a372ad0e5dfc3"
+  },
+  "five_compiled_sources_and_Package_Runner_wrapper_unchanged": true,
+  "UI_change_owner": "Root narrowed local-status copy to health-record-store wording; not a compiled-source mutation change",
+  "baseline": {
+    "scenarios": 46,
+    "assertions": 80644,
+    "failures": 0,
+    "permission_fixture_nonmissing_CocoaError_code": 257
+  },
+  "cli_command": "swift run --package-path Prototypes/Navigation --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality NavigationChecks",
+  "diagnostic_controls": "diagnostic-controls.json",
+  "phase_scope_complete": false,
+  "native_UI_case_execution": "not_run"
+}

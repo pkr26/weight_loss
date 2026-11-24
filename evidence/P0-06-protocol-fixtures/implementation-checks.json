@@ -1,0 +1,24 @@
+{
+  "task": "P0-06-protocol-fixtures",
+  "result": "source_preparation_and_static_checks_passed_independent_review_separate",
+  "protocol_branches": {
+    "P0-NAV-11": "Fixed original identity on existing shared active Me route; source trace retained",
+    "P0-NAV-15": "Two request-review controls; cancel only presentation state; confirm sole explicit button; End clears review without identity reset",
+    "P0-NAV-16": "Static original unreviewed/retired samples, study version, unknown date/no approver and manual/End recovery"
+  },
+  "authored_native_cases": 11,
+  "preserved_prior_cases": 8,
+  "new_cases": 3,
+  "native_cases_executed": 0,
+  "complete_protocol_cases_passed": 0,
+  "parser": "pass_syntax_only",
+  "pinned_format_lint": "pass_0_of_3_require_formatting",
+  "static_checks_passed": 12,
+  "compiled_model_CLI_inputs_unchanged": true,
+  "host_baseline_unchanged": "46 scenarios/80644 assertions/0 failures",
+  "whole_phase_passed": false,
+  "production_domains_added": false,
+  "documentation": "see_plan-validation.txt",
+  "source_manifest": "source-hashes.json",
+  "confirmation_simplification": "Optional explicit-button-only implementation; no demonstrated framework ordering defect claimed."
+}

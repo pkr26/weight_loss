@@ -1,0 +1,264 @@
+{
+  "date": "2026-11-14",
+  "task_id": "P0-05-swift-mutation-repair",
+  "work_package_id": "P0-05",
+  "owner": "/root/contract_baseline",
+  "status": "both_AST_identity_fixes_and_fresh136_strict_assertion_kills_independently_accepted_for_frozen_host_component_only",
+  "pinned_upstream_commit": "5c854098e61d1a093ef9c4e53a5ebc6de07b3a32",
+  "finding": {
+    "cause": "Discovery discards the parsed AST but retains identity-keyed CodeBlockItemListSyntax mutation mappings. Application reparses identical source into a new identity tree; every mapping lookup misses, so no mutation-switch source is emitted. The executable therefore runs unmutated routing logic regardless of per-mutant activation environment.",
+    "code_path_references": [
+      {
+        "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/Sources/muterCore/MutationSteps/DiscoverMutationPoints.swift",
+        "line": 36,
+        "observation": "Returns empty parsed-source cache after discovering mappings; stores syntax node keys from preparation tree.",
+        "sha256": "520e5b119a9bc28084ffe9a7f03c9d2fd89165d458af09f35742975eac3cdbb9"
+      },
+      {
+        "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/Sources/muterCore/MutationSteps/ApplySchemata.swift",
+        "line": 15,
+        "observation": "Reparses when cache is empty, then calls MuterRewriter on the new tree.",
+        "sha256": "08ef972867e820c25b37f79c1215539e18a9fda42e4824fc53685857a422679b"
+      },
+      {
+        "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/Sources/muterCore/MutationSchemata/SchemataMutationMapping.swift",
+        "line": 8,
+        "observation": "Dictionary keys are CodeBlockItemListSyntax nodes; schemata lookup uses direct key identity.",
+        "sha256": "92c5af18f5ba966c18e1286b1872166e5c018dda2b66ee56525737c609d14231"
+      },
+      {
+        "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/Sources/muterCore/Rewriters/MuterRewriter.swift",
+        "line": 10,
+        "observation": "No matching node key falls through to super.visit without injecting switch.",
+        "sha256": "b84a3b5ce5b7e6666f4a3edf81fc6265453a42dd118f68ea5fab55ece08af38a"
+      },
+      {
+        "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/checkouts/swift-syntax/Sources/SwiftSyntax/Syntax.swift",
+        "line": 349,
+        "observation": "Syntax hashes and compares SyntaxIdentifier identity, not structural text/position.",
+        "sha256": "9b296c2501c1c8bde8be921995ad65df68fe3f23fed3a34661877dd5f5a57702"
+      },
+      {
+        "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/Sources/muterCore/MutationTesting/MutationTestingIODelegate.swift",
+        "line": 161,
+        "observation": "Non-baseline test processes set each schemata.id environment key toYES.",
+        "sha256": "44caa0aebfe6235fbd8c85f8bed2a483947f29238ee45d39547cec476c64123c"
+      },
+      {
+        "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/Sources/muterCore/Rewriters/MutationSwitch.swift",
+        "line": 64,
+        "observation": "Injected wrapper would read ProcessInfo.processInfo.environment[id] !=nil, but no wrapper was emitted.",
+        "sha256": "e49441153f0825f92d581b5632568245147006ed36e6d9b5d0585f9a2bdd44d9"
+      },
+      {
+        "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/Sources/muterCore/Configuration/MuterConfiguration.swift",
+        "line": 121,
+        "observation": "swift executable test arguments append --skip-build after configured arguments; in custom swift run product mode it becomes a product argument.",
+        "sha256": "0bbc5385068906573f08719d0196f7438c468c04bfe029d153fd4f20d336c48c"
+      }
+    ],
+    "actual_materialized_source": {
+      "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/navigation-mutation_mutated/Sources/NavigationState/NavigationState.swift",
+      "sha256": "c73a85c0751ed9dda8dc92b6a83e7aa16c8cfcdaa98bcee3f22ca1d68f264c8a",
+      "only_difference_from_original": "53-byte tool formatter/linter comment prefix",
+      "runtime_switch_expression_present": false
+    },
+    "compiled_custom_CLI_artifact": {
+      "path": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/navigation-mutation_mutated/.muter-build/out/Products/Debug/NavigationChecks",
+      "sha256": "84e34e2d65910e0951bab284a9bc1c7adf5e6f9e74b7946e953fe647bd9a6cec",
+      "inspected_with": [
+        "/usr/bin/strings",
+        "-a",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/navigation-mutation_mutated/.muter-build/out/Products/Debug/NavigationChecks"
+      ],
+      "sentinel_activation_key": "NavigationState_RelationalOperatorReplacement_121_20_4607",
+      "sentinel_activation_key_present": false,
+      "limit": "Absence of key is corroborating evidence alongside exact unchanged source and identity reproduction; not a standalone proof of build provenance."
+    }
+  },
+  "identity_reproduction": {
+    "compile_command": [
+      "/usr/bin/swiftc",
+      "-I",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/checkouts/swift-syntax/Sources/_SwiftSyntaxCShims/include",
+      "-I",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/identity-probe/IdentityProbe.swift",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftParser.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax509.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax510.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax600.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax601.o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/_SwiftSyntaxCShims.o",
+      "-o",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/identity-probe/identity-probe"
+    ],
+    "compile_exit_code": 0,
+    "source_sha256": "305ef9ebd6da8a8faf22c5780997755b69f2d0b74196426c4d4ef61388c81cb6",
+    "link_objects": {
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftParser.o": "a3c46237595ba065b875452ea531ce30200b9ceeab4630758302fd1b59f5279c",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax.o": "11c6ca9b0848e13e3451b895a0aa30c3701685fedb61ea381fe2936c772fb560",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax509.o": "36d20aee365d2caa08d75ef6071cabfb8f3e36ed222827d4d59339f8dc2bdffe",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax510.o": "5dcca2a5c1bd41f537f1e6c3e74d93f5208d7957af56705f5af47464507541cf",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax600.o": "8612d6a4a51d0de169e2f317d38a26ab14a9c921bbb01a5c9ed80a378ee5af80",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/SwiftSyntax601.o": "1aa84120f76c2d6d1675e83092c4fa8c18490f2525bb002f4bd02015a57b4d5e",
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/out/Products/Release/_SwiftSyntaxCShims.o": "63f3e7d513bc29cbf870c6c9703ccb049b718b2e992161fdc27489940990cea7"
+    },
+    "run_command": [
+      "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/identity-probe/identity-probe"
+    ],
+    "run_exit_code": 0,
+    "run_output": "identical_source_text=true\nidentical_source_position=true\nsame_syntax_identity=false\nlookup_original_tree=true\nlookup_reparsed_tree=false\nlookup_reparsed_by_position=true\n"
+  },
+  "config_audit": {
+    "original_executable": "/usr/bin/swift",
+    "original_arguments": [
+      "run",
+      "--scratch-path",
+      ".muter-build",
+      "NavigationChecks"
+    ],
+    "derived_mutant_arguments": [
+      "run",
+      "--scratch-path",
+      ".muter-build",
+      "NavigationChecks",
+      "--skip-build"
+    ],
+    "observation": "Configured executable and cwd reach copied package correctly, as prior logs show rebuilt copied targets and22/80098 result. Muter appends --skip-build after product name; the CLI runner ignores product arguments and SwiftPM still rebuilds. This is a separate adapter detail, not the reproduced missing-switch cause.",
+    "environment": "Muter process factory copies parent environment and testProcess adds schemata.id=YES. Correct activation cannot select source branches absent from emitted code."
+  },
+  "proposed_patch": {
+    "state": "root_approved_applied_in_first_external_variant; later_second_variant_qualified_and_old_frozen_scope_run_retained",
+    "files": [
+      "Sources/muterCore/MutationSteps/DiscoverMutationPoints.swift"
+    ],
+    "patch": "--- a/Sources/muterCore/MutationSteps/DiscoverMutationPoints.swift\n+++ b/Sources/muterCore/MutationSteps/DiscoverMutationPoints.swift\n@@ -35,9 +35,8 @@\n \n         return [\n             .mutationMappingsDiscovered(mappings),\n-            // Pass empty dictionary - ApplySchemata will re-parse files on demand\n-            // This prevents memory exhaustion on large codebases (2000+ files)\n-            .sourceCodeParsed([:]),\n+            // Preserve discovery-tree identities for CodeBlockItemListSyntax mapping keys.\n+            .sourceCodeParsed(discovered.sourceCodeByFilePath),\n         ]\n     }\n }\n@@ -95,6 +94,7 @@\n                         if !schemataMappings.isEmpty {\n                             lock.lock()\n                             discoveredFiles.mappings.append(contentsOf: schemataMappings)\n+                            discoveredFiles.sourceCodeByFilePath[path] = sourceCode.source.code\n                             lock.unlock()\n                         }\n                     }\n@@ -144,4 +144,5 @@\n \n private class DiscoveredFiles {\n     var mappings: [SchemataMutationMapping] = []\n+    var sourceCodeByFilePath: [FilePath: SourceFileSyntax] = [:]\n }\n",
+    "callers": [
+      "MutationTestState.sourceCodeByFilePath remains same contract",
+      "ApplySchemata.run uses its existing exact-tree cache branch",
+      "GenerateSwapFilePaths can now see cached source keys as originally designed"
+    ],
+    "tradeoff": "Retains parsed ASTs for files with mutation mappings; may increase memory on very large projects. Qualification first used one frozen routing source; any later expanded scope requires complete declared/emitted-ID and unchanged-baseline evidence. No app/test/operator/source exclusion changes.",
+    "next_proof": "Completed for frozen original scope:57/57 emitted IDs and outer/previously missing-inner same-artifact off/on/off proof, followed by full frozen57 run. Expanded current source scope remains a separate pending qualification/run."
+  },
+  "preservation": {
+    "repository_navigation_source_sha256": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+    "repository_source_unchanged": true,
+    "pinned_upstream_discovery_source_unchanged": "520e5b119a9bc28084ffe9a7f03c9d2fd89165d458af09f35742975eac3cdbb9",
+    "original_raw_57_report_sha256": "816a2717fc38d8c2457840326a298fcd134af926bc0cfdb8076cec2d86791a6a",
+    "no_tool_source_patch_applied": false,
+    "no_full_mutation_rerun": false,
+    "no_frozen_shared_config_or_Markdown_edit": true,
+    "original_pinned_tool_source_unmodified": true,
+    "full_rerun_scope": "Old frozen22-scenario routing model only,57 declared points; no current expanded-scope run in this packet."
+  },
+  "accepted_swift_kill_rate": null,
+  "phase_gate_passed": false,
+  "limitations": [
+    "The locally repaired tool is upstream17 plus two retained local patches, not an official unmodified17 release.",
+    "Old frozen57 run has56 assertion kills andone noncounted runtime crash; no qualified complete-current-model or phase acceptance follows.",
+    "Native SwiftUI/iOS/XCTest/device/accessibility/human gate evidence remains absent.",
+    "Expanded current navigation/flow/persistence source requires its own complete denominator, materialization, baseline, sentinel and full mutation evidence after author freeze."
+  ],
+  "external_patch_evidence": "evidence/P0-05-swift-mutation-repair/patched-tool-build.json",
+  "independent_patch_review": {
+    "reviewer": "/root/contract_baseline/muter_activation_audit",
+    "result": "bounded_accept_for_external_copy_evaluation_conditional_on_sentinel",
+    "details": [
+      "Exact immutable discovery AST nodes restored to existing cache branch.",
+      "Source dictionary update shares existing mapping NSLock; group.wait precedes returned reads.",
+      "Only nonempty mapped files retained; source remains immutable.",
+      "Memory increases; one-file baseline avoids existing basename merge collision risk.",
+      "No app/test/operator/source exclusions changed; require same-artifact off/on/off assertion proof before full57."
+    ]
+  },
+  "first_patch_result": {
+    "runtime_ids_emitted": 48,
+    "declared_original_points": 57,
+    "missing_points": 9,
+    "unexpected_points": 0,
+    "all_off_baseline": "22 scenarios,80098 assertions,0 failures",
+    "same_artifact_sentinel": "off/pass,on/2669 assertion failures,off/pass",
+    "evidence": [
+      "partial-materialization.json",
+      "partial-runtime-switches.json",
+      "partial-baseline.json",
+      "sentinel-off-on-off.json"
+    ],
+    "complete_score_accepted": false
+  },
+  "second_issue": {
+    "cause": "Parent-first MuterRewriter wraps mapped parent into a new syntax tree before traversing its original children; original child identity mappings then miss.",
+    "nine_missing_points_preserved": "partial-materialization.json",
+    "reproduction": "postorder-patch-review.json contains exact current MutationSwitch/current-versus-postorder compiled AST proof.",
+    "proposed_patch": "postorder-rewriter.proposed.patch",
+    "state": "root_approved_applied_in_second_external_variant_and_qualified57_IDs",
+    "callers": [
+      "MuterRewriter.visit(CodeBlockItemListSyntax)",
+      "MutationSwitch.apply uses rewritten original fallback plus original precomputed single-parent mutation bodies"
+    ],
+    "independent_review": "postorder-patch-review.json",
+    "qualification": "postorder-qualification.json"
+  },
+  "final_frozen_scope_run": {
+    "raw_report": "full-frozen57.raw.json",
+    "strict_report": "full-frozen57.strict.json",
+    "assertion_killed": 56,
+    "eligible_total": 57,
+    "runtime_crashes_not_counted_killed": 1,
+    "strict_percent": 98.24561403508771,
+    "raw100_percent_rejected": true,
+    "phase_gate_passed": false,
+    "scope": "Frozen22-scenario original navigation model only; expanded34-scenario StudyFlow/nativeUI excluded from this oldscope claim."
+  },
+  "conclusion": "Both upstream AST-identity bugs were reproduced and repaired only in the external qualified tool. Old57 and initial100/136 campaigns remain separate unchanged historical evidence. After independently reviewed typed harness diagnostics, three behavior regression scenarios and fresh136-ID qualification, the unchanged five model-source hashes produce136/136 strict assertion kills (100percent) with no ambiguity/survivor/crash/timeout or exclusions. Baseline46/80644 passes before and after the same artifact. An actual copied-harness missing-file exception still produces an adapter nonkill; no initial results were reinterpreted. This bounded compiled-source result does not establish UI/native/iOS/device/accessibility/process-relaunch or whole-phase acceptance.",
+  "initial_current_frozen_scope_run": {
+    "qualification": "current136-qualification/current-qualification.json",
+    "independent_qualification": "current136-qualification/independent-review.json",
+    "raw_report": "full-current136.raw.json",
+    "strict_report": "full-current136.strict.json",
+    "all_declared_emitted_reported_logged_receipted_ids_match": true,
+    "assertion_killed": 100,
+    "eligible_total": 136,
+    "ambiguous_fixture_non_kills": 32,
+    "survived": 4,
+    "runtime_crashes": 0,
+    "timeouts": 0,
+    "strict_percent": 73.52941176470588,
+    "same_binary_baselines": "43 scenarios/80611 assertions/0 failures before and after",
+    "source_or_operator_exclusions": [],
+    "threshold_strictly_above95": false,
+    "phase_gate_passed": false,
+    "scope": "Current frozen43-scenario five-source pure-model/receipt subset only; nativeUI/iOS/relaunch/accessibility/device/wholephase excluded."
+  },
+  "quality_frozen_scope_run": {
+    "qualification": "quality136-qualification/quality-qualification.json",
+    "qualification_manifest": "quality136-qualification/qualification-manifest.json",
+    "root_independent_qualification": "quality136-qualification/independent-root-review.json",
+    "raw_report": "full-quality136.raw.json",
+    "strict_report": "full-quality136.strict.json",
+    "all_declared_emitted_reported_logged_receipted_ids_match": true,
+    "five_model_source_hashes_identical_to_initial136": true,
+    "assertion_killed": 136,
+    "eligible_total": 136,
+    "ambiguous_fixture_non_kills": 0,
+    "survived": 0,
+    "runtime_crashes": 0,
+    "timeouts": 0,
+    "strict_percent": 100.0,
+    "same_binary_baselines": "46 scenarios/80644 assertions/0 failures before and after",
+    "source_or_operator_exclusions": [],
+    "adapter_code_unchanged_sha256": "79a8c625fe362aafe1a962d8c28bc680861fd2128b3d9389c6cadedcfc77bc2e",
+    "foreign_IO_actual_adapter_control": "quality136-qualification/adapter-unexpected-IO-control.json",
+    "threshold_strictly_above95": true,
+    "independent_final_review_pending": false,
+    "phase_gate_passed": false,
+    "scope": "Exactly the declared five CLI-compiled pure navigation/receipt sources plus frozen46-scenario harness. New or old UI/native-test/project sources are outside this claim and may evolve independently.",
+    "independent_final_review": "full-quality136.independent-root-review.json",
+    "separate_author_receipt_review_may_follow": true
+  },
+  "bounded_five_source_Swift_kill_rate_percent": 100.0,
+  "whole_phase_mutation_acceptance_established": false
+}

@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-11-14",
+  "task_id": "P0-06-prototype-readiness",
+  "check_type": "inline_documentary_acceptance_cross_check",
+  "environment": {
+    "python": "3.9.6",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "result": "passed_for_protocol_metadata_only",
+  "checks": [
+    "16 unique scenarios have steps, expected results, evidence and blockers",
+    "All scenario QA references exist in canonical registry",
+    "Every native scenario remains not_run with no actual-result/reviewer claim",
+    "UX, voluntary non-fasting, End, status, Meds and all five accessibility families covered",
+    "Current destination order and Meds insertion remain unknown",
+    "Blocker report retains zero native/participant/accessibility executions",
+    "Source freeze accepts adequate current screenshot/source evidence; authorized walkthrough is needed only for remaining gaps, not as a new authenticated-access condition"
+  ],
+  "input_sha256": {
+    "docs/tasks/P0-06-prototype-readiness.md": "f349bb1135beb61bcd24a762e03f80cf569d9ba52ce94599e85f1a893bd5768e",
+    "docs/reviews/P0-06-prototype-protocol.md": "ae414920e6fa8b1146e8f701d070ba69b00fdecc1999988ff1a12125cb9d1069",
+    "evidence/P0-06-prototype-readiness/environment-probe.json": "33218ba17ef58e031ead667a6db175ebae4d6ab4ee95dbeb725fdedaf4b21c62",
+    "evidence/P0-06-prototype-readiness/scenarios.json": "e3592e30d6efc2e8e91cbd6a1c8f97de4374cb51368f019e6e60b0b0e398989b",
+    "evidence/P0-06-prototype-readiness/blocker-assessment.json": "c5f89f456972f19d8086a5ddd5104686f7b0f9d8bac279cc0504ac58a42f243d",
+    "evidence/P0-06-navigation-alignment/sources.json": "91b55fef111a4342ac766c8bb13f1175353ca89def988a87827ae29c98b8298e",
+    "docs/quality-and-testing.md": "af457afef7957ee7f0ef91883e0b65ada87939e5468095ade6aa75793297774e",
+    "docs/product-and-design.md": "471161de5af30be7ae59dab3a732b809e9fb472a3943430e8f2c53b5a08800c3"
+  },
+  "not_proven": [
+    "Native behavior",
+    "Participant completion",
+    "Device/accessibility acceptance",
+    "Clinical/source-order approval",
+    "Mutation kill rate or phase completion"
+  ]
+}

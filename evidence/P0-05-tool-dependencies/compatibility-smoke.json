@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-14",
+  "results": {
+    "swiftlint": {
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/swiftlint/0.65.1/unpacked/swiftlint",
+        "lint",
+        "--strict",
+        "--quiet",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/compatibility-smoke/SyntheticStore.swift"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/compatibility-smoke",
+      "exit_code": -5,
+      "output": "SourceKittenFramework/library_wrapper.swift:63: Fatal error: Loading sourcekitdInProc.framework/Versions/A/sourcekitdInProc failed. Tried:\n  sourcekitdInProc.framework/Versions/A/sourcekitdInProc: dlopen(sourcekitdInProc.framework/Versions/A/sourcekitdInProc, 0x0001): tried: 'sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/System/Volumes/Preboot/Cryptexes/OSsourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/usr/lib/swift/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/private/var/select/developer_dir/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/private/var/select/developer_dir/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/var/db/xcode_select_link/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/var/db/xcode_select_link/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/Applications/Xcode_26.5.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Applications/Xcode_26.5.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/usr/lib/swift/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/private/var/select/developer_dir/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/private/var/select/developer_dir/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/var/db/xcode_select_link/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/var/db/xcode_select_link/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/Applications/Xcode_26.5.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/Applications/Xcode_26.5.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file), '/usr/lib/sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file, not in dyld cache), 'sourcekitdInProc.framework/Versions/A/sourcekitdInProc' (no such file)\n",
+      "scope": "Synthetic developer-tool smoke only; no app/backend feature test."
+    },
+    "swiftformat": {
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/swiftformat/0.64.7/unpacked/swiftformat",
+        "--lint",
+        "--swift-version",
+        "6",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/compatibility-smoke/SyntheticStore.swift"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/compatibility-smoke",
+      "exit_code": 0,
+      "output": "Running SwiftFormat...\n(lint mode - no files will be changed.)\nSwiftFormat completed in 0.01s.\n0/1 files require formatting.\n",
+      "scope": "Synthetic developer-tool smoke only; no app/backend feature test."
+    },
+    "deno_check": {
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/deno/v2.9.8/unpacked/deno",
+        "check",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/compatibility-smoke/smoke.ts"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/compatibility-smoke",
+      "exit_code": 0,
+      "output": "Check smoke.ts\n",
+      "scope": "Synthetic developer-tool smoke only; no app/backend feature test."
+    },
+    "deno_test": {
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/deno/v2.9.8/unpacked/deno",
+        "test",
+        "--no-prompt",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/compatibility-smoke/smoke.ts"
+      ],
+      "cwd": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/compatibility-smoke",
+      "exit_code": 0,
+      "output": "running 1 test from ./smoke.ts\nruntime arithmetic smoke ... ok (325\u00b5s)\n\nok | 1 passed | 0 failed (5ms)\n\n",
+      "scope": "Synthetic developer-tool smoke only; no app/backend feature test."
+    },
+    "swiftlint_explicit_command_line_toolchain": {
+      "command": [
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/swiftlint/0.65.1/unpacked/swiftlint",
+        "lint",
+        "--strict",
+        "--quiet",
+        "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/compatibility-smoke/SyntheticStore.swift"
+      ],
+      "environment_override": {
+        "XCODE_DEFAULT_TOOLCHAIN_OVERRIDE": "/Library/Developer/CommandLineTools"
+      },
+      "exit_code": 0,
+      "output": "",
+      "scope": "Synthetic lint smoke only. Per-process documented override; global developer directory unchanged."
+    }
+  }
+}

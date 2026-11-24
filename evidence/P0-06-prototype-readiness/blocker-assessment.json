@@ -1,0 +1,105 @@
+{
+  "as_of": "2026-11-14",
+  "task_id": "P0-06-prototype-readiness",
+  "work_package_id": "P0-06",
+  "result": "blocked_for_unexecuted_native_acceptance",
+  "native_scenarios_run": 0,
+  "participants_run": 0,
+  "accessibility_walkthroughs_run": 0,
+  "mutation_result": null,
+  "current_destination_order": "unknown",
+  "current_meds_insertion": "unknown",
+  "blockers": [
+    {
+      "id": "P0-PROT-B1",
+      "owner_roles": [
+        "IOS",
+        "BACKEND"
+      ],
+      "decision_ids": [
+        "O014"
+      ],
+      "blocked_criterion": "Build and execute native prototype and accessibility/native tests",
+      "observed_evidence": "environment-probe.json: xcodebuild, simctl and iphoneos SDK commands fail under selected CommandLineTools",
+      "needed_resolution": [
+        "Provide/select full compatible Xcode and required SDKs; record exact toolchain/dependency pins",
+        "Record actual simulator runtimes; clean build/test with the declared generated targets"
+      ],
+      "independent_work_remaining": "Protocol, fixtures and source-evidence preparation can continue without native execution."
+    },
+    {
+      "id": "P0-PROT-B2",
+      "owner_roles": [
+        "IOS",
+        "DESIGN"
+      ],
+      "decision_ids": [
+        "O010"
+      ],
+      "blocked_criterion": "Native ordinary, disrupted, comeback, draft/focus/link and unavailable-state behavior tested",
+      "observed_evidence": "No Apps/, Packages/ or project.yml source exists in this probe; no prototype build/test artifact provided",
+      "needed_resolution": [
+        "Implement native SwiftUI synthetic prototype and route/accessibility test targets within P0-06 scope",
+        "Run all 16 scenarios and configurations; record failures/retests and actual native code/mutation evidence"
+      ],
+      "independent_work_remaining": "Preparation is complete; source implementation is assigned separately by LEAD."
+    },
+    {
+      "id": "P0-PROT-B3",
+      "owner_roles": [
+        "LEAD",
+        "QA"
+      ],
+      "decision_ids": [
+        "O013",
+        "O010"
+      ],
+      "blocked_criterion": "Evidence-backed current destination order and conditional Meds placement",
+      "observed_evidence": "Existing supplied source register explicitly leaves order and Meds insertion unestablished; no adequate additional dated/versioned screenshots/source evidence or gap-resolving walkthrough supplied",
+      "needed_resolution": [
+        "Obtain sufficiently current dated/versioned screenshots/source evidence establishing mode-off/on order/placement, or an authorized iPhone walkthrough for remaining gaps; record known app/OS/date metadata without inventing it",
+        "Confirm order/Add/profile/food/Explore challenge/Me attempt routes; distinguish source observations from original interactions"
+      ],
+      "independent_work_remaining": "Original provisional route hypotheses may be studied if labeled, but cannot close this criterion."
+    },
+    {
+      "id": "P0-PROT-B4",
+      "owner_roles": [
+        "DESIGN",
+        "QA",
+        "LEAD"
+      ],
+      "decision_ids": [
+        "O010"
+      ],
+      "blocked_criterion": "Reviewed representative-user and accessibility findings for P0-06 and Q-UX-01/Q-UX-02",
+      "observed_evidence": "No participant roster/consent/recruitment authorization or native study sessions supplied",
+      "needed_resolution": [
+        "Approve minimized synthetic study protocol and retention/access/withdrawal plan",
+        "Arrange six consenting target participants including accessibility input through an authorized route",
+        "Execute critical tasks: at least 5/6 unassisted per task, zero unable to find End; resolve dangerous misunderstandings and independently review actual findings"
+      ],
+      "independent_work_remaining": "No recruitment/contact is performed by this subtask. Four-week study preparation is available for later appropriate local-device milestone."
+    },
+    {
+      "id": "P0-PROT-B5",
+      "owner_roles": [
+        "IOS",
+        "QA"
+      ],
+      "decision_ids": [
+        "O008",
+        "O011"
+      ],
+      "blocked_criterion": "Any claimed signed-phone/minimum-OS/hardware behavior and suitable accessibility device coverage",
+      "observed_evidence": "No signed native build/device execution evidence provided; physical ownership/account availability not inferred",
+      "needed_resolution": [
+        "Provide actual suitable simulator/device matrix and required signing resources where testing needs them",
+        "Record exact coverage and leave missing real-device/permission/background cases open at their named later gates"
+      ],
+      "independent_work_remaining": "Simulator results may contribute only their stated scope; P3-07/P9/P10 real-device requirements remain separate."
+    }
+  ],
+  "phase_rule": "P0 stays open; protocol preparation does not pass native acceptance or the strictly-above-95-percent phase mutation gate. No later phase is authorized to be counted complete from this packet.",
+  "migration_implications": "None; documentation and synthetic scenario metadata only."
+}

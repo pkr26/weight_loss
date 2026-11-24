@@ -1,0 +1,37 @@
+{
+  "task": "P0-06-study-flows",
+  "status": "blocked_unqualified_fresh_current_source_runner_and_native_baseline",
+  "report": null,
+  "kill_rate": null,
+  "required_kill_rate": "strictly >95 percent",
+  "complete_phase_scope": false,
+  "required_pure_model_sources": [
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift",
+    "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift"
+  ],
+  "required_ui_sources": [
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift"
+  ],
+  "required_check_inputs": [
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyFlowChecks.swift",
+    "Prototypes/Navigation/Checks/NavigationCheckRunner/Runner.swift",
+    "Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift"
+  ],
+  "dependency_inputs": [
+    "Prototypes/Navigation/Package.swift",
+    "Prototypes/Navigation/project.yml"
+  ],
+  "frozen_hash_manifest": "source-hashes.json",
+  "known_partial_evidence_not_applicable": [
+    "Python AST component campaigns",
+    "older22-scenario copied navigation package mutation activation probes"
+  ],
+  "gate": "No P0 phase advance until actual complete phase tests, independent reviews and required current-source mutation gate pass. This score is unknown, not zero or a pass.",
+  "limits": [
+    "Foundation CLI test baseline passes",
+    "SwiftUI semantic/native/test-runtime baseline cannot pass with current selected CLT",
+    "Source parse/format and agent review cannot establish UI mutant activation or participant outcomes"
+  ]
+}

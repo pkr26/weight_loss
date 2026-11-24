@@ -1,0 +1,40 @@
+$ swift run --package-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/foreign --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/foreign-build NavigationChecks
+Building for debugging...
+[Planning deferred tasks]
+[35 / 66]
+[36 / 67] NavigationState
+[47 / 123]
+[54 / 123]
+[56 / 123]
+[60 / 123]
+[63 / 123]
+[68 / 123]
+[69 / 123]
+[70 / 123]
+[71 / 123]
+[78 / 123]
+[79 / 123]
+[83 / 123]
+[84 / 123]
+[86 / 123]
+[88 / 123]
+[92 / 123] NavigationState
+[99 / 124] StudyPersistence
+[109 / 128] NavigationCheckSuite
+[113 / 132] NavigationCheckSuite
+[122 / 133] NavigationCheckSuite
+[123 / 133] NavigationChecks-product
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/foreign/Package.swift: NavigationState: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/foreign/Package.swift: StudyPersistence: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[130 / 135] NavigationCheckSuite
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/foreign/Package.swift: NavigationCheckSuite: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/foreign/Package.swift: NavigationChecks-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/foreign/Package.swift: NavigationChecks-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[133 / 135] NavigationChecks-product
+Build complete! (17.13 sec)
+Receipt permission fixture observed nonmissing CocoaError code 257
+FAIL: testForeignIOControl: required synthetic fixture unavailable
+Navigation checks: 46 scenarios passed, 80644 assertions, 1 failures
+Synthetic navigation and UI-dismissal receipt checks only; no SwiftUI/iOS/device/clinical/health-record persistence verification.
+
+exit_code: 1

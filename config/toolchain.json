@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "incomplete_observed_environment_not_a_complete_lock",
+  "observed_on": "2026-11-14",
+  "tools": [
+    {"id": "xcode", "command": ["xcodebuild", "-version"], "expected": null},
+    {"id": "swift", "command": ["swift", "--version"], "expected": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"},
+    {"id": "ios_sdk", "command": ["xcrun", "--sdk", "iphoneos", "--show-sdk-version"], "expected": null},
+    {"id": "watch_sdk", "command": ["xcrun", "--sdk", "watchos", "--show-sdk-version"], "expected": null},
+    {"id": "simulator", "command": ["xcrun", "simctl", "list", "runtimes", "--json"], "expected": null},
+    {"id": "xcodegen", "command": ["xcodegen", "--version"], "expected": null},
+    {"id": "swiftlint", "command": ["swiftlint", "version"], "expected": null},
+    {"id": "swiftformat", "command": ["swiftformat", "--version"], "expected": null},
+    {"id": "deno", "command": ["deno", "--version"], "expected": null},
+    {"id": "supabase", "command": ["supabase", "--version"], "expected": "2.118.0"},
+    {"id": "docker_cli", "command": ["docker", "--version"], "expected": "Docker version 29.8.1, build 4a63305"},
+    {"id": "docker_engine", "command": ["docker", "info", "--format", "{{.ServerVersion}}"], "expected": null}
+  ],
+  "unresolved_locks": [
+    "Xcode build, SDKs and supported simulator runtime identifiers",
+    "XcodeGen, SwiftLint, SwiftFormat and Deno versions, checksums and licenses",
+    "Supabase Swift exact version and resolved dependency graph",
+    "PostgreSQL image digest and Supabase local backend image digests",
+    "Immutable CI actions and runner image; clean bootstrap and license audit"
+  ]
+}

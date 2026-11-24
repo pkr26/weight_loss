@@ -1,0 +1,51 @@
+{
+  "review_id": "P0-06/NAV-QA",
+  "reviewed_on": "2026-11-14",
+  "reviewer": "/root/coverage_qa_review (independent QA documentation review)",
+  "result": "passed_documentation_subtask_only",
+  "scope": "Read-only audit of canonical navigation documentation, source mapping, module ownership, verification registry and supersession; no native/clinical/device verification",
+  "checks": [
+    "D028 accepted user navigation clarification consistently governs AGENTS,README,product,architecture,plan,backlog,research and QA.",
+    "Base destinations are Today,Explore,Me with Settings-enabled conditional Meds;exact current order/insertion remain expressly unverified.",
+    "Food capture/journal/review remains available through Today and shared global Add;FoodFeature is a nested module,not a base tab.",
+    "Explore owns combined learning/challenge discovery and join;Me owns active/completed attempts,history and achievements;one attempt identity is retained.",
+    "G01 screen register now describes the combined topic/search/feed root;Coach and weekly review are subordinate enhancements.",
+    "P01 screen register explicitly includes Profile,awards and active/completed challenge entrypoints.",
+    "Research scope matrix matches current food and challenge routing.",
+    "D028 renders in the decision table;D016 and earlier four-tab assumptions are explicitly superseded;historical handoffs carry supersession notes.",
+    "Every Feature path in package owned_areas is declared in architecture;P4-06 includes AccountFeature for Settings toggle/private history.",
+    "Medication mode remains local-only;links,sign-in and downloaded courses cannot enable Meds or bypass consent;draft resolution/cancellation and return to Today are explicit.",
+    "Existing UX,a11y,Apple-entry and medication cases cover destination discovery,draft/focus/return behavior and conditional-tab removal.",
+    "13 unique primary-source navigation records distinguish current text claims,older conflicting screenshots and failed/historical screenshot evidence.",
+    "Independent source rechecks support Today/global Add,optional Settings-enabled Meds,new Explore feed,and source uncertainty;no exact order inferred.",
+    "91 baseline+18 improvements,60 packages,125 QA,25 security cases and38 controls remain unchanged.",
+    "All109 implementation requirements remain not_started;all125QA/25security cases remain not_run;38controls remain not_implemented;status verified count0.",
+    "P0-06 parent remains in_progress with unresolved current-order/native/user/a11y prototype evidence."
+  ],
+  "validator": {
+    "command": "python3 scripts/validate_plan.py",
+    "exit_code": 0,
+    "result": "PASS;18 Markdown documents,80 local links;0 implementation requirements verified"
+  },
+  "findings": [],
+  "resolved_findings": [
+    {
+      "path": "docs/product-and-design.md",
+      "screen_id": "G01",
+      "resolution": "Replaced former Guide-like root contents with source-aligned combined content/challenge feed and nested enhancements."
+    },
+    {
+      "path": "docs/decisions.md",
+      "decision_id": "D028",
+      "resolution": "Removed blank line that detached the row from its decision table."
+    }
+  ],
+  "status_recommendation": {
+    "P0-06-navigation-alignment": "Documentation subtask may be completed after recording this review and final actual validator result in handoff/status.",
+    "P0-06": "Remain in_progress;documentation/source review does not satisfy full native interaction,user research,a11y or current-order acceptance.",
+    "implementation_requirements": "All109 remain not_started;native verification remains0;no phase gate can pass from this subtask.",
+    "O013": "Remain unresolved for current order,Meds placement and current unexposed interaction details."
+  },
+  "closeout": "Root finalizes pending handoff/status review wording and records final validation;no remaining documentation-alignment finding.",
+  "repo_files_changed_by_reviewer": []
+}

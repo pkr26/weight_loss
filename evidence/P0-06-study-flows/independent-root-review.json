@@ -1,0 +1,46 @@
+{
+  "reviewer": "/root",
+  "date_local": "2026-11-14",
+  "state": "passed_for_synthetic_source_and_host_checks_only",
+  "source_task_ids": [
+    "P0-06-study-flows",
+    "P0-06-study-choice-restoration"
+  ],
+  "scope": "Independent code/spec review of fixed study flows, minimal receipt schema, store isolation/CAS, presentation token lifecycle, MainActor integration and actual CLI harness; no native/UI or production requirement acceptance.",
+  "reviewed_invariants": [
+    "Disruption previews require declared fixture and explicit future acceptance; edit/cancel/stale/expiry do not silently rewrite choices/history.",
+    "Voluntary experience preferences never grant eligibility; End bypasses pending sample decisions and retains drafts.",
+    "Source/draft/local/queued/ack/conflict/stale/missing/known-zero fixtures remain explicitly synthetic and separate.",
+    "Receipt encodes exactly version, opaque UUID generation and dismissal Boolean; no health/draft/plan/account fields.",
+    "Store actor has no suspension inside compare/write; single actor per private URL boundary explicit; old revisions/new generations fence queued writes.",
+    "Atomic write/protection/backup operation failures report unavailable rather than confirmed success; reload can resolve an uncertain post-write result.",
+    "UI tokens reject late, cancelled, wrong-purpose/wrong-generation or old-identity completions; ordinary navigation and End do not await receipt IO.",
+    "Original router hash preserved; index guard retains exact layout expectation and avoids treating crash as assertion kill."
+  ],
+  "findings": [],
+  "independent_execution": {
+    "command": "swift run --package-path Prototypes/Navigation --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/root-restoration-review NavigationChecks",
+    "exit_code": 0,
+    "scenarios": 43,
+    "assertions": 80611,
+    "failures": 0,
+    "evidence": "evidence/P0-continuation-2/navigation-checks.txt"
+  },
+  "limits": [
+    "All16 native protocol scenarios and representative user/a11y findings remain not_run.",
+    "No iOS semantic/framework/process/file-protection/backup runtime result; selected CLT lacks full native resources.",
+    "Not a health-record/outbox/domain/sync implementation.",
+    "Single actor per URL only; no cross-process filesystem lock or atomic multi-writer CAS claim.",
+    "Fresh full current-source Swift mutation report is pending; prior router-only/Python scores do not cover this source.",
+    "A bounded file read returns unavailable for oversized files; in-app reset cannot inspect/replace such unavailable storage. No unknown data is automatically erased."
+  ],
+  "native_product_requirements_verified": 0,
+  "whole_phase_accepted": false,
+  "source_input_sha256": {
+    "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift": "e11bdbf3edf59229cf90e5ce711a688c1a7be931f77461583c281b36e823f250",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyFlowChecks.swift": "14aab4282076d5325cdea7df3f0be2f54798607f88039bba7f95fc75b2542f7a",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "aa735477c1031132c6ec1953011a0c1c692f0f923f865652d65f418eb962660a",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift": "a5be499f03a95535a229e78e1761341b4cdccd634fbb64ec93725feea2119f9b"
+  },
+  "historical_freeze_notice": "Prior34-scenario flow checkpoint remains historical; this independent review covers current43-scenario source including the receipt integration."
+}

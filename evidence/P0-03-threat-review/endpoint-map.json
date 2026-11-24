@@ -1,0 +1,202 @@
+{
+  "review_date": "2026-11-14",
+  "scope": "proposed_v1_design_routes_only",
+  "source": "docs/data-and-sync.md#8-https-api-v1",
+  "register": "docs/reviews/P0-03-data-flows.md",
+  "private_route_invariants": [
+    "verified_subject",
+    "live_signed_session",
+    "current_account_state",
+    "current_generation",
+    "object_ownership",
+    "purpose_consent",
+    "erasure_suppression"
+  ],
+  "exceptions": {
+    "GET /v1/catalog/manifest": "public reviewed immutable metadata only; no private personalization",
+    "GET /v1/account/operations/{id}": "normal owner-authenticated access or narrow OperationReceipt for one content-free deletion operation only"
+  },
+  "routes": [
+    {
+      "route": "GET /v1/bootstrap",
+      "flow_ids": [
+        "F06",
+        "F08",
+        "F09"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/devices",
+      "flow_ids": [
+        "F06",
+        "F24"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/consents",
+      "flow_ids": [
+        "F08",
+        "F18"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/sync/push",
+      "flow_ids": [
+        "F09",
+        "F10",
+        "F12",
+        "F14",
+        "F20"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/sync/pull",
+      "flow_ids": [
+        "F09",
+        "F10",
+        "F12",
+        "F14",
+        "F20"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/sync/snapshot",
+      "flow_ids": [
+        "F09",
+        "F10",
+        "F12",
+        "F14",
+        "F20"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/media/uploads",
+      "flow_ids": [
+        "F16",
+        "F18"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/media/{id}/complete",
+      "flow_ids": [
+        "F16",
+        "F18"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "DELETE /v1/media/{id}",
+      "flow_ids": [
+        "F16",
+        "F18",
+        "F27"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/ai/meal-estimates",
+      "flow_ids": [
+        "F16",
+        "F17",
+        "F18"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/ai/meal-corrections",
+      "flow_ids": [
+        "F17",
+        "F18"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/ai/coach-replies",
+      "flow_ids": [
+        "F17",
+        "F18"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "GET /v1/jobs/{id}",
+      "flow_ids": [
+        "F18"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "DELETE /v1/jobs/{id}",
+      "flow_ids": [
+        "F18",
+        "F27"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "GET /v1/catalog/manifest",
+      "flow_ids": [
+        "F21"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/challenges/{id}/invites",
+      "flow_ids": [
+        "F22"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/challenge-invites/{token}/accept",
+      "flow_ids": [
+        "F22"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "GET /v1/challenges/{id}/participants",
+      "flow_ids": [
+        "F22"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/exports",
+      "flow_ids": [
+        "F23"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "POST /v1/account/reset",
+      "flow_ids": [
+        "F27"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "DELETE /v1/account",
+      "flow_ids": [
+        "F07",
+        "F27"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    },
+    {
+      "route": "GET /v1/account/operations/{id}",
+      "flow_ids": [
+        "F07",
+        "F27"
+      ],
+      "runtime_evidence": "not_run_no_backend"
+    }
+  ]
+}

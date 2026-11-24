@@ -1,0 +1,34 @@
+{
+  "task": "P0-06-study-choice-restoration",
+  "status": "fresh_campaign_required_current_source_frozen",
+  "strict_required_rate": "greater_than95_percent",
+  "current_score": null,
+  "compiled_subset_sources": [
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift",
+    "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift",
+    "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift"
+  ],
+  "checks_and_hashes": "source-hashes.json",
+  "actual_baseline": {
+    "scenarios": 43,
+    "assertions": 80611,
+    "failures": 0
+  },
+  "all_native_UI_source_covered": false,
+  "whole_phase_scope_complete": false,
+  "old_diagnostic": {
+    "source": "evidence/P0-05-swift-mutation-repair/full-frozen57.strict.json",
+    "sha256": "ef98f55d19883db806e9b4a6b486dda77e0b180cf6ec8c9323b06d90a6436e45",
+    "total": 57,
+    "assertion_killed": 56,
+    "runtime_crash_not_counted": 1,
+    "assertion_kill_rate_percent": 98.24561403508773,
+    "raw100_rejected": true,
+    "reusable_for_current_changed_source_or_harness": false
+  },
+  "harness_fix": "Exact destinations count and Meds insertion expectation retained; indices.contains guard prevents out-of-range assertion runtime. Production NavigationState unchanged.",
+  "next_owner": "contract_baseline expanded current compiled subset; root independent review",
+  "phase_advance": false
+}

@@ -1,0 +1,29 @@
+{
+  "task": "P0-06-host-check-quality",
+  "result": "implemented_frozen_baseline_and_external_diagnostic_controls_passed",
+  "baseline": {
+    "scenarios": 46,
+    "assertions": 80644,
+    "failures": 0,
+    "permission_fixture_nonmissing_CocoaError_code": 257
+  },
+  "previous_scenarios_preserved": 43,
+  "new_behavior_scenarios": 3,
+  "specific_error_taxonomy": [
+    "Expected pure-model optional records one assertion then sentinel",
+    "Only expected-valid ProvisionalLayout.Invalid becomes recorded semantic failure",
+    "Typed unavailable where readable revision is required records semantic failure",
+    "Pure presentation pending output absence records semantic failure",
+    "Actual foreign URL/JSON/Data/OS throws and unknown errors remain generic ambiguous nonkills"
+  ],
+  "actual_permission_denial_code": 257,
+  "diagnostic_controls": "diagnostic-controls.json",
+  "source_manifest": "source-hashes.json",
+  "model_package_runner_wrapper_unchanged": true,
+  "first136_retained_score": 73.52941176470588,
+  "first136_reclassified": false,
+  "fresh136_score": null,
+  "source_operator_exclusions": [],
+  "native_protocol_or_product_cases_passed": 0,
+  "phase_gate_passed": false
+}

@@ -1,0 +1,269 @@
+{
+  "task": "P0-06/NAV",
+  "accessed_on": "2026-11-14",
+  "workspace_edits": false,
+  "no_installed_or_signed_in_app_walkthrough": true,
+  "conclusion": {
+    "high_confidence_current_destinations": [
+      "Today",
+      "Explore",
+      "Me"
+    ],
+    "conditional_destination": "Meds, explicitly named in v8.1 release notes and off until enabled in Settings",
+    "global_action": "Add (+) opens logging from any root; it is not a Food content tab",
+    "current_destination_order": "Not independently established from current public screenshots; keep O013 open",
+    "current_meds_insertion_position": "Unknown",
+    "food_primary_tab": "No supporting current primary-source evidence found; put food logging under Today/global Add for the close-navigation implementation"
+  },
+  "recommended_mapping": [
+    {
+      "existing": "Today",
+      "replace_with": "Today",
+      "behavior": "Timer, daily habit cards, meal/weight entry and dated timeline; plan remains a route."
+    },
+    {
+      "existing": "Food",
+      "replace_with": "Today meal/nutrition routes and global Add",
+      "behavior": "Preserve meal journal/history, saved meals, entry and correction capability without a separate primary Food tab."
+    },
+    {
+      "existing": "Progress",
+      "replace_with": "Me",
+      "behavior": "Profile summary, calendar, history/charts, awards and active/completed challenge progress."
+    },
+    {
+      "existing": "Guide",
+      "replace_with": "Explore",
+      "behavior": "Combined reviewed content and challenge-discovery feed with topic filters/search/bookmarks; optional original coaching remains subordinate, not a new base tab."
+    },
+    {
+      "existing": "Medication sheet on Today",
+      "replace_with": "Conditional Meds destination",
+      "behavior": "Enable through Settings; preserve private records, reviewed unavailable estimate states and appropriate Explore learning."
+    },
+    {
+      "existing": "Global avatar entry",
+      "replace_with": "Me profile route and upper-right Settings gear",
+      "behavior": "Photo/pencil edit route is older evidence; verify exact current control in O013."
+    }
+  ],
+  "order_recommendation": "Use Today/Explore/Me as a provisional base sequence if an explicit design sequence is needed; label it our implementation choice pending current walkthrough, not verified current Zero order. Keep Meds insertion separately provisional and consistent across deep links.",
+  "sources": [
+    {
+      "id": "NAV-01",
+      "url": "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542",
+      "title": "Current App Store listing and release notes",
+      "date_observed": "8.1.0: 2d ago; 8.0.0: Nov 5; exact dates not inferred",
+      "supports": [
+        "v8.1 names an optional Meds tab, enabled in Settings; related learning stays in Explore.",
+        "v8.0 describes a combined Explore feed for articles, video and challenges, with topic filtering and search.",
+        "Weight views are named on Today and Me; earlier notes describe nav-bar global logging."
+      ],
+      "does_not_establish": [
+        "Exact current destination order, Meds insertion position, full tab visibility with mode disabled or profile-edit placement."
+      ],
+      "retrieval": "web open/find, full relevant release section reviewed"
+    },
+    {
+      "id": "NAV-02",
+      "url": "https://zerofasting.zendesk.com/hc/en-us/articles/360041323933-Me-Tab-Tracking-Your-Progress",
+      "title": "Me Tab: Tracking Your Progress",
+      "updated_display": "January 10, 2026 07:34",
+      "supports": [
+        "Me hosts profile summary, achievements/streak, calendar, record graphs and Trends."
+      ],
+      "limitations": [
+        "Attached graph screenshot predates current navigation: it visibly labels Timer, Coach, Explore, Me. Article update date does not make every illustration current."
+      ],
+      "retrieval": "web article; linked screenshot visually inspected"
+    },
+    {
+      "id": "NAV-03",
+      "url": "https://zerofasting.zendesk.com/hc/en-us/articles/1500000458301-Challenges",
+      "title": "Challenges",
+      "updated_display": "March 24, 2026 14:40",
+      "supports": [
+        "Discovery/join is in Explore, historically through its Challenges section.",
+        "Active progress route is Me, Profile, Challenges.",
+        "Completed challenges route is Me, Achievements, Completed Challenges."
+      ],
+      "limitations": [
+        "v8.0 newer listing replaces old separate Explore sections with a combined feed; preserve the parent destination while reviewing exact subroute."
+      ],
+      "retrieval": "web article"
+    },
+    {
+      "id": "NAV-04",
+      "url": "https://zerofasting.zendesk.com/hc/en-us/articles/360047514954-Learn-Content-Search-and-Bookmarks",
+      "title": "Learn: Content, Search, and Bookmarks",
+      "updated_display": "September 18, 2026 23:37",
+      "supports": [
+        "Explore contains Learn and challenge content, search and bookmarks."
+      ],
+      "limitations": [
+        "v8.0 store release is newer and describes combined feed/topic filters; old Learn segmented-tab layout may be stale."
+      ],
+      "retrieval": "web article"
+    },
+    {
+      "id": "NAV-05",
+      "url": "https://zerofasting.zendesk.com/hc/en-us/articles/360060774353-Achievements",
+      "title": "Achievements",
+      "updated_display": "February 06, 2024 15:53",
+      "supports": [
+        "Me profile card opens achievements through badges or their label; completed challenges are inside the collection."
+      ],
+      "limitations": [
+        "Old source and cropped images do not prove current bottom-tab order."
+      ],
+      "retrieval": "web article; both linked achievement images visually inspected"
+    },
+    {
+      "id": "NAV-06",
+      "url": "https://zerofasting.zendesk.com/hc/en-us/articles/4402710756763-How-Do-I-Edit-My-Profile-Details",
+      "title": "How Do I Edit My Profile Details?",
+      "updated_display": "December 19, 2023 17:06",
+      "supports": [
+        "Profile edit starts in Me, using its upper-left pencil or profile photo."
+      ],
+      "limitations": [
+        "Current exact profile-entry control/placement needs O013; this older guide does not justify a global avatar on every root."
+      ],
+      "retrieval": "web article"
+    },
+    {
+      "id": "NAV-07",
+      "url": "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing",
+      "title": "Meal Logging and Editing",
+      "updated_display": "August 31, 2026 17:53",
+      "supports": [
+        "Meal entry starts from Today, Add to your day, Add a Meal.",
+        "Photo/text, Quick Picks, saved meals and barcode are within the logging/review flow; app-icon shortcut is another entry."
+      ],
+      "limitations": [
+        "No separate Food primary destination is established by the article. Its absence here is not proof no version ever had such a tab."
+      ],
+      "retrieval": "web article"
+    },
+    {
+      "id": "NAV-08",
+      "url": "https://zerofasting.zendesk.com/hc/en-us/articles/56043520326171-Starting-and-Ending-a-Fast",
+      "title": "Starting and Ending a Fast",
+      "updated_display": "September 18, 2026 20:19",
+      "supports": [
+        "The lower-right plus action starts a fast from anywhere; Today has the timer and end action."
+      ],
+      "limitations": [
+        "The plus is an action, not evidence of another content destination."
+      ],
+      "retrieval": "web article"
+    },
+    {
+      "id": "NAV-09",
+      "url": "https://zerofasting.zendesk.com/hc/en-us/articles/360017437594-Creating-a-Zero-Account",
+      "title": "Creating a Zero Account",
+      "updated_display": "September 24, 2026 23:27",
+      "supports": [
+        "Current account help directs users through Me, upper-right Settings gear, then Help Center."
+      ],
+      "limitations": [
+        "Supports settings placement, not current profile editing UI."
+      ],
+      "retrieval": "web article"
+    },
+    {
+      "id": "NAV-10",
+      "url": "https://zerofasting.zendesk.com/hc/en-us/articles/360047782774-Connecting-to-Apple-Health-and-Google-Fit",
+      "title": "Connecting to Apple Health and Google Fit",
+      "updated_display": "September 25, 2026 00:14",
+      "supports": [
+        "Me opens profile and graphs; upper-right gear opens Settings and Connected Apps."
+      ],
+      "limitations": [
+        "The article also retains older Today upper-right add wording; current lower-right/global plus sources should govern the close-navigation design."
+      ],
+      "retrieval": "web article"
+    },
+    {
+      "id": "NAV-11",
+      "url": "https://zerolongevity.com/blog/whats-new-in-zero-accurate-calorie-counts-updated-apple-watch-app-and-three-free-meals/",
+      "title": "August product update",
+      "publication_date": "2026-08-10",
+      "supports": [
+        "Global plus follows users across the app and opens a logging sheet/menu.",
+        "Illustration places close/add control at lower right and lists fast, meal, weight, activity, sleep, mood, mindfulness and connected-app actions."
+      ],
+      "limitations": [
+        "Image obscures content navigation; it cannot establish destination order."
+      ],
+      "retrieval": "web article plus three official illustration images visually inspected"
+    },
+    {
+      "id": "NAV-12",
+      "url": "https://itunes.apple.com/lookup?id=1168348542&country=us",
+      "title": "Public Apple lookup metadata",
+      "supports": [
+        "Lookup reports version8.1.0 and nine iPhone screenshot URLs."
+      ],
+      "limitations": [
+        "All nine inspected panels crop away the current bottom navigation. No exact tab-order claim follows from this set."
+      ],
+      "retrieval": "public HTTPS JSON; all nine linked Apple CDN screenshots inspected as contact sheet"
+    },
+    {
+      "id": "NAV-13",
+      "url": "https://zerolongevity.com/blog/wp-content/uploads/The-Complete-Guide-to-FB.pdf",
+      "title": "Historical official guide",
+      "publication_date": null,
+      "supports": [],
+      "limitations": [
+        "Search extraction depicts Today/Explore/Me historically, but publication date and current applicability are unverified. PDF screenshot request timed out; do not use as definitive current-order evidence."
+      ],
+      "retrieval": "web text open; screenshot attempted, unavailable; not relied upon for recommendation"
+    }
+  ],
+  "visual_assets": {
+    "old_conflicting_graph_screenshot": "https://zerofasting.zendesk.com/hc/article_attachments/4407712013339",
+    "achievement_collection": "https://zerofasting.zendesk.com/hc/article_attachments/22698687232923",
+    "completed_challenges": "https://zerofasting.zendesk.com/hc/article_attachments/22698687258651",
+    "global_add": "https://zerolongevity.com/blog/wp-content/uploads/ULS-update-1024x576.png",
+    "cropped_current_water": "https://zerofasting.zendesk.com/hc/article_attachments/47094891749403",
+    "cropped_current_protein": "https://zerofasting.zendesk.com/hc/article_attachments/47093902059803"
+  },
+  "o013_remaining": [
+    "Capture authorized current iPhone screenshots with medication mode disabled and enabled.",
+    "Verify primary destination order and where Meds appears; confirm Add action placement and all labels.",
+    "Inspect current Me profile-edit and Settings entry controls.",
+    "Confirm v8 Explore feed challenge discovery, active-progress and completed-challenge routes.",
+    "Confirm meal journal/history access from Today/Add and document any additional current Food destination if observed."
+  ],
+  "scope_counts": "No requirement change; retain91 baseline plus18 improvements.",
+  "challenge_routes": {
+    "source_url": "https://zerofasting.zendesk.com/hc/en-us/articles/1500000458301-Challenges",
+    "source_updated_display": "March 24, 2026 14:40",
+    "discovery": [
+      "Explore",
+      "Challenges",
+      "Challenge detail",
+      "Join"
+    ],
+    "active_progress": [
+      "Me",
+      "Profile",
+      "Challenges",
+      "Active challenge"
+    ],
+    "completed_history": [
+      "Me",
+      "Achievements",
+      "Completed Challenges"
+    ],
+    "newer_evidence": {
+      "url": "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542",
+      "version": "8.0.0",
+      "displayed_release_label": "Nov 5",
+      "scope": "Combined Explore content/challenge discovery feed with challenges near top; no stated relocation of active/completed history."
+    },
+    "our_recommended_ownership": "Explore owns discovery/catalog; Me owns active and completed progress/history; share one attempt domain model and deep-link to it from Explore."
+  }
+}

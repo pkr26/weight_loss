@@ -1,0 +1,125 @@
+{
+  "mas_formula": {
+    "url": "https://formulae.brew.sh/api/formula/mas.json",
+    "http_status": 200,
+    "bytes": 5736,
+    "sha256": "216364ca140a198e0f1adb0d131b49882ec6ef2b0d2c5655e28534fa454d0855",
+    "selected_fields": {
+      "name": "mas",
+      "license": "MIT",
+      "versions": {
+        "stable": "7.0.0",
+        "head": "HEAD",
+        "bottle": true
+      },
+      "urls": {
+        "stable": {
+          "url": "https://github.com/mas-cli/mas.git",
+          "tag": "v7.0.0",
+          "revision": "7c70ffdfd9f71a654300a78b3b627782e6abe1b4",
+          "using": null,
+          "checksum": null
+        },
+        "head": {
+          "url": "https://github.com/mas-cli/mas.git",
+          "branch": "main",
+          "using": null
+        }
+      },
+      "bottle": {
+        "stable": {
+          "rebuild": 0,
+          "root_url": "https://ghcr.io/v2/homebrew/core",
+          "files": {
+            "arm64_golden_gate": {
+              "cellar": ":any_skip_relocation",
+              "url": "https://ghcr.io/v2/homebrew/core/mas/blobs/sha256:641455eac9e2dfeaa0cff4238d4d644f6c2b91d25492e95c1ebc4461967eab97",
+              "sha256": "641455eac9e2dfeaa0cff4238d4d644f6c2b91d25492e95c1ebc4461967eab97"
+            },
+            "arm64_tahoe": {
+              "cellar": ":any_skip_relocation",
+              "url": "https://ghcr.io/v2/homebrew/core/mas/blobs/sha256:294b2bb9fa19e6b395129d792fc5880b326906268d4ad023259e9aa9dee85a93",
+              "sha256": "294b2bb9fa19e6b395129d792fc5880b326906268d4ad023259e9aa9dee85a93"
+            },
+            "arm64_sequoia": {
+              "cellar": ":any_skip_relocation",
+              "url": "https://ghcr.io/v2/homebrew/core/mas/blobs/sha256:8e1586d7240b2e3bfada5528fc18da035adbafdda2a55d4b69a00a272eedf88c",
+              "sha256": "8e1586d7240b2e3bfada5528fc18da035adbafdda2a55d4b69a00a272eedf88c"
+            },
+            "arm64_sonoma": {
+              "cellar": ":any",
+              "url": "https://ghcr.io/v2/homebrew/core/mas/blobs/sha256:3a7a9c6e7042ac3db18357200989a9ee89f730b067593445ec4d556e425a3eca",
+              "sha256": "3a7a9c6e7042ac3db18357200989a9ee89f730b067593445ec4d556e425a3eca"
+            },
+            "sonoma": {
+              "cellar": ":any",
+              "url": "https://ghcr.io/v2/homebrew/core/mas/blobs/sha256:53be6dd8eb7dcb6f930653f901c48ceea0602aa4584681faf92ffa35679bd1db",
+              "sha256": "53be6dd8eb7dcb6f930653f901c48ceea0602aa4584681faf92ffa35679bd1db"
+            }
+          }
+        }
+      },
+      "revision": 0
+    }
+  },
+  "mas_tag": {
+    "url": "https://api.github.com/repos/mas-cli/mas/git/ref/tags/v7.0.0",
+    "http_status": 200,
+    "bytes": 325,
+    "sha256": "d61477873ec1368442073c21a060567c30280913b4a37ec37a758ca9954e15d4",
+    "selected_fields": {
+      "ref": "refs/tags/v7.0.0",
+      "node_id": "MDM6UmVmNDAwOTIyMzI6cmVmcy90YWdzL3Y3LjAuMA==",
+      "url": "https://api.github.com/repos/mas-cli/mas/git/refs/tags/v7.0.0",
+      "object": {
+        "sha": "8f5d7c8e4aedbecc31cec90e73fb15d5160fb3b2",
+        "type": "tag",
+        "url": "https://api.github.com/repos/mas-cli/mas/git/tags/8f5d7c8e4aedbecc31cec90e73fb15d5160fb3b2"
+      }
+    }
+  },
+  "mas_readme": {
+    "url": "https://raw.githubusercontent.com/mas-cli/mas/v7.0.0/README.md",
+    "http_status": 200,
+    "bytes": 22697,
+    "sha256": "17f95a8dbbcb48adcd32cc59911a678cc42e71a13db3952024a9260d35b2c768",
+    "source_inspected_in_memory": true,
+    "documented_flags": {
+      "root_privileges_required": true,
+      "signed_in_account_required": true,
+      "account_command_documented": false,
+      "version_selection_option_documented": false
+    },
+    "normalization_note": "Readme line wrapping normalized for phrase detection; raw bytes hash retained."
+  },
+  "mas_license": {
+    "url": "https://raw.githubusercontent.com/mas-cli/mas/v7.0.0/LICENSE",
+    "http_status": 200,
+    "bytes": 1095,
+    "sha256": "926b52ce77b2a26ac5cb7be146678a965d3a0d420187677368e6169cf3587f4d",
+    "source_inspected_in_memory": true
+  },
+  "xcode_lookup": {
+    "url": "https://itunes.apple.com/lookup?id=497799835&country=us",
+    "http_status": 200,
+    "bytes": 4898,
+    "sha256": "c79b051302c397740a6daefcbc0906400c10f935742266b889c84e25298ad94d",
+    "selected_fields": {
+      "resultCount": 1,
+      "results": [
+        {
+          "trackId": 497799835,
+          "bundleId": "com.apple.dt.Xcode",
+          "trackName": "Xcode",
+          "version": "27.2",
+          "price": 0.0,
+          "currency": "USD",
+          "minimumOsVersion": "26.6",
+          "currentVersionReleaseDate": "2026-10-30T00:02:26Z",
+          "trackViewUrl": "https://apps.apple.com/us/app/xcode/id497799835?mt=12&uo=4",
+          "fileSizeBytes": "3119586528"
+        }
+      ]
+    }
+  }
+}

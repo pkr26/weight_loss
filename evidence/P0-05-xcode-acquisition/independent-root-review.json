@@ -1,0 +1,56 @@
+{
+  "reviewer": "/root",
+  "state": "passed_bounded_acquisition_route_investigation_only",
+  "source_rehash": [
+    {
+      "path": "Sources/mas/Commands/MAS.swift",
+      "immutable_source_url": "https://raw.githubusercontent.com/mas-cli/mas/7c70ffdfd9f71a654300a78b3b627782e6abe1b4/Sources/mas/Commands/MAS.swift",
+      "sha256": "ae683141c9c81a29b17578ab04ddf0720f0bf4a33e849fe68936ebd1163f48a1",
+      "matches": true
+    },
+    {
+      "path": "Sources/mas/Commands/MAS.Install.swift",
+      "immutable_source_url": "https://raw.githubusercontent.com/mas-cli/mas/7c70ffdfd9f71a654300a78b3b627782e6abe1b4/Sources/mas/Commands/MAS.Install.swift",
+      "sha256": "bd5fdc5dd10ae4224a58ff738252f741e2899d8627cd442d78186baacb9ea083",
+      "matches": true
+    },
+    {
+      "path": "Sources/mas/Commands/MAS.Get.swift",
+      "immutable_source_url": "https://raw.githubusercontent.com/mas-cli/mas/7c70ffdfd9f71a654300a78b3b627782e6abe1b4/Sources/mas/Commands/MAS.Get.swift",
+      "sha256": "8e61147dd43c504076ea5da01808810ff5aa92edf3cf17bfb6cf24c488d7ae47",
+      "matches": true
+    },
+    {
+      "path": "Sources/mas/Commands/MAS.Outdated.swift",
+      "immutable_source_url": "https://raw.githubusercontent.com/mas-cli/mas/7c70ffdfd9f71a654300a78b3b627782e6abe1b4/Sources/mas/Commands/MAS.Outdated.swift",
+      "sha256": "e60bb6203bfa8743445c8975f8b1caf1f83311e6b6a6581fa947435fa27a7e75",
+      "matches": true
+    },
+    {
+      "path": "Sources/mas/Commands/OptionGroups/CatalogAppIDsOptionGroup.swift",
+      "immutable_source_url": "https://raw.githubusercontent.com/mas-cli/mas/7c70ffdfd9f71a654300a78b3b627782e6abe1b4/Sources/mas/Commands/OptionGroups/CatalogAppIDsOptionGroup.swift",
+      "sha256": "0a3b3a4e50e323700146d19be320f0fd463dfe3143d2ac85183ae17edfd9efee",
+      "matches": true
+    }
+  ],
+  "verified_primary_docs": [
+    "https://developer.apple.com/xcode/resources/",
+    "https://raw.githubusercontent.com/mas-cli/mas/7c70ffdfd9f71a654300a78b3b627782e6abe1b4/README.md"
+  ],
+  "checks": [
+    "Apple documented exact/older download account requirement and MAS root/account prerequisites independently read from primary sources.",
+    "All5 relevant MAS command/option files independently fetched at immutablecommit and rehashed; source/tree conclusions bounded to pinned7.0.0 interface.",
+    "Root actual sudo-n noop reports password_required; no password or account identifier retained.",
+    "Missing Xcode/MAS/currentCLT observations do not imply exhaustive disk absence, signed-out account or lack of adminmembership.",
+    "Current public27.2 version/price metadata is an observation, not newly selected compatible exact-build pin.",
+    "No unexecuted command is claimed available/approved; no installation/entitlement/terms/account/global change occurred."
+  ],
+  "findings": [],
+  "limits": [
+    "Actual account/entitlement/terms availability remains unknown.",
+    "Other user-operated acquisition or concrete existing Xcode path can still resolve tool availability.",
+    "No native semantic/runtime compatibility or phase acceptance."
+  ],
+  "phase_gate_passed": false,
+  "reviewed_assessment_sha256": "255c85cb945b7a4d47efa191c92f1a4e7f77778b622d97db519c44d8b71b970f"
+}

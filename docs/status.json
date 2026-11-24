@@ -1,0 +1,639 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-14",
+  "project_state": "phase_0_blocked_after_reviewed_tools_and_synthetic_study_components",
+  "active_phase": "P0",
+  "next_action": "Continue P0-05/P0-06: make full compatible Xcode, SDKs and runtime available, verify native compatibility, execute the 11 authored native tests and 16 protocol scenarios, obtain actual accessibility and participant findings and current mode-off/mode-on navigation evidence, then qualify the complete phase mutation scope. The CLI result is 136/136 with 46 scenarios and 80,644 assertions; P1-P8 remain not started.",
+  "native_application_exists": false,
+  "backend_deployed": false,
+  "implementation_verified_requirements": 0,
+  "phase_gates": [
+    {
+      "phase_id": "P0",
+      "state": "blocked",
+      "required_work_packages": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05",
+        "P0-06",
+        "P0-07"
+      ],
+      "evidence": [
+        "evidence/P0-07-product-roadmap/product-review.json",
+        "evidence/P0-07-product-roadmap/contract-review.json",
+        "evidence/P0-07-product-roadmap/qa-review.json",
+        "evidence/P0-05-toolchain/doctor.json",
+        "evidence/P0-05-toolchain/mutations.json",
+        "evidence/P0-05-toolchain/phase-gate.json",
+        "evidence/P0-05-toolchain/independent-review.json",
+        "evidence/P0-05-tool-dependencies/independent-root-review.json",
+        "evidence/P0-06-prototype-readiness/blocker-assessment.json",
+        "evidence/P0-06-native-navigation-prototype/independent-review.json",
+        "evidence/P0-06-current-navigation-evidence/independent-root-review.json",
+        "evidence/P0-07-validator-mutation/independent-review.json",
+        "evidence/P0-05-swift-mutation-tool/independent-review.json",
+        "evidence/P0-05-container-readiness/independent-contract-review.json",
+        "evidence/P0-05-platform-coverage/independent-contract-review.json",
+        "evidence/P0-05-available-tool-pins/independent-contract-review.json",
+        "evidence/P0-06-study-flows/independent-root-review.json",
+        "evidence/P0-06-study-choice-restoration/independent-root-review.json",
+        "evidence/P0-06-prototype-project-refresh/independent-review.json",
+        "evidence/P0-05-container-readiness/independent-review.json",
+        "evidence/P0-05-platform-coverage/independent-review.json",
+        "evidence/P0-06-study-choice-restoration/D034-decision-review.json",
+        "evidence/P0-05-swift-mutation-repair/full-quality136.strict.json",
+        "evidence/P0-05-swift-mutation-repair/full-quality136.independent-root-review.json",
+        "evidence/P0-05-xcode-acquisition/independent-root-review.json",
+        "evidence/P0-06-host-check-quality/independent-root-review.json",
+        "evidence/P0-06-native-flow-checks/independent-root-review.json",
+        "evidence/P0-06-protocol-fixtures/independent-contract-review.json",
+        "evidence/P0-06-protocol-fixtures/independent-root-review.json",
+        "evidence/P0-05-swift-mutation-repair/full-quality136.independent-review.json",
+        "evidence/P0-06-public-navigation-followup/independent-root-review.json"
+      ],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P1",
+      "state": "not_started",
+      "required_work_packages": [
+        "P1-01",
+        "P1-02",
+        "P1-03",
+        "P1-04",
+        "P1-05",
+        "P1-06"
+      ],
+      "evidence": [],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P2",
+      "state": "not_started",
+      "required_work_packages": [
+        "P2-01",
+        "P2-02",
+        "P2-03",
+        "P2-04",
+        "P2-05"
+      ],
+      "evidence": [],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P3",
+      "state": "not_started",
+      "required_work_packages": [
+        "P3-01",
+        "P3-02",
+        "P3-03",
+        "P3-04",
+        "P3-05",
+        "P3-06",
+        "P3-07"
+      ],
+      "evidence": [],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P4",
+      "state": "not_started",
+      "required_work_packages": [
+        "P4-01",
+        "P4-02",
+        "P4-03",
+        "P4-04",
+        "P4-05",
+        "P4-06",
+        "P4-07"
+      ],
+      "evidence": [],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P5",
+      "state": "not_started",
+      "required_work_packages": [
+        "P5-01",
+        "P5-02",
+        "P5-03",
+        "P5-04",
+        "P5-05"
+      ],
+      "evidence": [],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P6",
+      "state": "not_started",
+      "required_work_packages": [
+        "P6-01",
+        "P6-02",
+        "P6-03",
+        "P6-04"
+      ],
+      "evidence": [],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P7",
+      "state": "not_started",
+      "required_work_packages": [
+        "P7-01",
+        "P7-02",
+        "P7-03",
+        "P7-04",
+        "P7-05"
+      ],
+      "evidence": [],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P8",
+      "state": "not_started",
+      "required_work_packages": [
+        "P8-01",
+        "P8-02",
+        "P8-03",
+        "P8-04",
+        "P8-05",
+        "P8-06",
+        "P8-07"
+      ],
+      "evidence": [],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P9",
+      "state": "not_started",
+      "required_work_packages": [
+        "P9-01",
+        "P9-02",
+        "P9-03",
+        "P9-05"
+      ],
+      "evidence": [],
+      "reviewer": null
+    },
+    {
+      "phase_id": "P10",
+      "state": "not_started",
+      "required_work_packages": [
+        "P10-01",
+        "P10-02",
+        "P10-03",
+        "P10-04",
+        "P10-05"
+      ],
+      "evidence": [],
+      "reviewer": null
+    }
+  ],
+  "active_claims": [],
+  "external_dependencies": [
+    {
+      "decision_id": "O001",
+      "state": "unresolved",
+      "evidence": []
+    },
+    {
+      "decision_id": "O002",
+      "state": "unresolved",
+      "evidence": [
+        "Resources/Clinical/review-dossiers.preparation.v1.json"
+      ]
+    },
+    {
+      "decision_id": "O003",
+      "state": "unresolved",
+      "evidence": [
+        "Resources/Clinical/review-dossiers.preparation.v1.json"
+      ]
+    },
+    {
+      "decision_id": "O004",
+      "state": "unresolved",
+      "evidence": [
+        "Resources/Clinical/review-dossiers.preparation.v1.json"
+      ]
+    },
+    {
+      "decision_id": "O005",
+      "state": "unresolved",
+      "evidence": []
+    },
+    {
+      "decision_id": "O006",
+      "state": "unresolved",
+      "evidence": []
+    },
+    {
+      "decision_id": "O007",
+      "state": "unresolved",
+      "evidence": []
+    },
+    {
+      "decision_id": "O008",
+      "state": "unresolved",
+      "evidence": []
+    },
+    {
+      "decision_id": "O009",
+      "state": "unresolved",
+      "evidence": [
+        "Resources/Content/inventory.preparation.v1.json"
+      ]
+    },
+    {
+      "decision_id": "O010",
+      "state": "unresolved",
+      "evidence": [
+        "evidence/P0-06-prototype-readiness/blocker-assessment.json",
+        "evidence/P0-06-current-navigation-evidence/independent-root-review.json",
+        "evidence/P0-06-native-navigation-prototype/independent-review.json",
+        "evidence/P0-06-public-navigation-followup/independent-root-review.json"
+      ]
+    },
+    {
+      "decision_id": "O011",
+      "state": "unresolved",
+      "evidence": []
+    },
+    {
+      "decision_id": "O012",
+      "state": "unresolved",
+      "evidence": []
+    },
+    {
+      "decision_id": "O013",
+      "state": "unresolved",
+      "evidence": [
+        "evidence/P0-06-prototype-readiness/blocker-assessment.json",
+        "evidence/P0-06-current-navigation-evidence/independent-root-review.json",
+        "evidence/P0-06-native-navigation-prototype/independent-review.json",
+        "evidence/P0-06-public-navigation-followup/independent-root-review.json"
+      ]
+    },
+    {
+      "decision_id": "O014",
+      "state": "unresolved",
+      "evidence": [
+        "evidence/P0-05-toolchain/doctor.json",
+        "evidence/P0-05-tool-dependencies/independent-root-review.json",
+        "evidence/P0-05-swift-mutation-tool/qualification.json",
+        "evidence/P0-05-swift-mutation-tool/independent-review.json",
+        "evidence/P0-05-xcode-acquisition/independent-root-review.json",
+        "evidence/P0-05-swift-mutation-repair/full-quality136.independent-review.json",
+        "evidence/P0-05-platform-coverage/independent-review.json"
+      ]
+    },
+    {
+      "decision_id": "O015",
+      "state": "unresolved",
+      "evidence": [
+        "Resources/Clinical/review-dossiers.preparation.v1.json"
+      ]
+    }
+  ],
+  "planning_artifacts": [
+    "README.md",
+    "AGENTS.md",
+    "docs/implementation-plan.md",
+    "docs/agent-workflow.md",
+    "docs/architecture.md",
+    "docs/data-and-sync.md",
+    "docs/security-and-privacy.md",
+    "docs/product-and-design.md",
+    "docs/quality-and-testing.md",
+    "docs/decisions.md",
+    "docs/sources.md",
+    "docs/backlog.json",
+    "docs/templates/task-brief.md",
+    "docs/templates/handoff.md",
+    "scripts/validate_plan.py",
+    "docs/zero-ios-research.md",
+    "docs/tasks/P0-01-research-refresh.md",
+    "docs/handoffs/P0-01-research-refresh.md",
+    "docs/tasks/P0-06-navigation-alignment.md",
+    "docs/handoffs/P0-06-navigation-alignment.md",
+    "docs/product-roadmap.md",
+    "docs/tasks/P0-07-product-roadmap.md",
+    "scripts/tests/test_validate_plan.py",
+    "docs/handoffs/P0-07-product-roadmap.md",
+    "docs/phase-execution.md",
+    "docs/tasks/P0-02-contract-baseline.md",
+    "docs/tasks/P0-03-threat-review.md",
+    "docs/tasks/P0-04-policy-preparation.md",
+    "docs/tasks/P0-05-toolchain.md",
+    "docs/tasks/P0-05-tool-dependencies.md",
+    "docs/tasks/P0-06-prototype-readiness.md",
+    "docs/reviews/P0-03-data-flows.md",
+    "docs/reviews/P0-06-prototype-protocol.md",
+    "docs/handoffs/P0-02-contract-baseline.md",
+    "docs/handoffs/P0-03-threat-review.md",
+    "docs/handoffs/P0-04-policy-preparation.md",
+    "docs/handoffs/P0-05-toolchain.md",
+    "docs/handoffs/P0-05-tool-dependencies.md",
+    "docs/handoffs/P0-06-prototype-readiness.md",
+    "Contracts/README.md",
+    "Resources/README.md",
+    "config/toolchain.json",
+    "config/dependency-candidates.json",
+    "config/mutation-plan.P0.json",
+    "scripts/doctor.py",
+    "scripts/mutation_test.py",
+    "scripts/phase_gate.py",
+    "scripts/validate_contracts.py",
+    "docs/tasks/P0-05-swift-mutation-tool.md",
+    "docs/handoffs/P0-05-swift-mutation-tool.md",
+    "docs/handoffs/P0-execution.md",
+    "docs/tasks/P0-06-current-navigation-evidence.md",
+    "docs/handoffs/P0-06-current-navigation-evidence.md",
+    "docs/tasks/P0-06-native-navigation-prototype.md",
+    "docs/handoffs/P0-06-native-navigation-prototype.md",
+    "docs/tasks/P0-07-validator-mutation.md",
+    "docs/handoffs/P0-07-validator-mutation.md",
+    "Prototypes/Navigation/README.md",
+    "Prototypes/Navigation/Package.swift",
+    "Prototypes/Navigation/project.yml",
+    "config/prototype-tools.lock.json",
+    "docs/tasks/P0-06-study-choice-restoration.md",
+    "docs/handoffs/P0-06-study-choice-restoration.md",
+    "docs/reviews/P0-05-platform-coverage.md"
+  ],
+  "validation": {
+    "plan_structure": {
+      "state": "passed",
+      "checked_as_of": "2026-11-14",
+      "evidence": "evidence/P0-continuation-2/final-plan-validation.txt",
+      "checks": [
+        "JSON validity and unique IDs",
+        "All 91 baseline and 18 improvement requirements assigned",
+        "12 roadmap items separated into seven existing-scope upgrades and five candidate extensions",
+        "Acyclic package/phase dependencies and local versus cross-device fasting split",
+        "Mandatory pre-release dependency barrier",
+        "133 QA scenarios, 25 security scenarios and 38 controls assigned",
+        "Bidirectional requirement and verification links",
+        "Evidence/handoff requirements for implemented and verified packages",
+        "Markdown links, fences and gate namespaces"
+      ]
+    },
+    "native_tests": "not_run_full_Xcode_iOS_SDK_framework_runtime_absent;11_prepared_UI_tests_0_executions",
+    "backend_tests": "not_run_no_backend_schema_or_container_stack; isolated_empty_engine_readiness_verified_then_stopped",
+    "security_controls": "planned_not_implemented",
+    "clinical_review": "not_completed_including_medication_policy_and_models",
+    "planning_validator_regressions": {
+      "state": "passed",
+      "test_count": 55,
+      "evidence": "evidence/P0-continuation-2/script-tests.txt",
+      "scope": "55 planning-validator tests within134 current Python script tests; no native/backend acceptance"
+    },
+    "p0_new_executable_tooling": {
+      "state": "passed_component_scope_only",
+      "script_tests": 99,
+      "resource_tests": 14,
+      "contract_fixtures": 17,
+      "mutation_killed": 288,
+      "mutation_total": 289,
+      "mutation_kill_rate": 0.9965397923875432,
+      "mutation_evidence": "evidence/P0-05-toolchain/mutations.json",
+      "review_evidence": "evidence/P0-05-toolchain/independent-review.json",
+      "phase_gate": "blocked",
+      "phase_evidence": "evidence/P0-05-toolchain/phase-gate.json",
+      "limits": "Four new Python tools only; source plan explicitly incomplete for full phase. No native/backend product functionality."
+    },
+    "p0_dependency_candidates": {
+      "state": "bounded_evidence_review_passed_full_toolchain_incomplete",
+      "evidence": "evidence/P0-05-tool-dependencies/independent-root-review.json",
+      "verified_cached_binaries": 4,
+      "resolved_sdk_packages": 8,
+      "native_build": "not_run"
+    },
+    "p0_navigation_model": {
+      "state": "passed_reviewed_model_and_UI_receipt_CLI_scope_only",
+      "named_scenarios": 46,
+      "assertions": 80644,
+      "failures": 0,
+      "evidence": "evidence/P0-continuation-2/navigation-checks-current46.txt",
+      "review": "evidence/P0-06-host-check-quality/independent-root-review.json",
+      "native_ui_ios_device_participant": "not_run",
+      "complete_qa_cases_passed": 0,
+      "swift_mutation_acceptance": "passed_frozen_five_source_supported_host_component_only"
+    },
+    "p0_existing_validator_mutation": {
+      "scope": "All160 existing validator candidates with55-test baseline, no full-phase acceptance",
+      "report": "evidence/P0-07-validator-mutation/final-55-tests.json",
+      "handoff": "docs/handoffs/P0-07-validator-mutation.md",
+      "result_authority": "Read exact complete report and reviewed hashes; no final score is predeclared here.",
+      "state": "passed_for_archived_component_checkpoint",
+      "test_count": 55,
+      "killed": 159,
+      "total": 160,
+      "kill_rate": 0.99375,
+      "invalid": 0,
+      "timeouts": 0,
+      "infrastructure_errors": 0,
+      "review": "evidence/P0-07-validator-mutation/independent-review.json",
+      "frozen_inputs_archive": "evidence/P0-07-validator-mutation/frozen-inputs.zip",
+      "freshness_limit": "The113-input test checkpoint is archived; final work-ledger claim/evidence bookkeeping follows it. Source/test code is unchanged. Refresh applicable complete-phase evidence before any advancement."
+    },
+    "p0_swift_mutation_tool": {
+      "state": "passed_current_supported_host_component_only",
+      "tool": "Upstream Muter 17 at the pinned commit, with two exact reviewed patches in an isolated external copy; not an official release.",
+      "scope": "Five frozen Foundation model and receipt files with the 46-scenario harness; all four default operators and all 136 candidates, no exclusions.",
+      "assertion_killed": 136,
+      "total": 136,
+      "kill_rate": 1.0,
+      "survived": 0,
+      "ambiguous": 0,
+      "crashes": 0,
+      "timeouts": 0,
+      "evidence": "evidence/P0-05-swift-mutation-repair/full-quality136.strict.json",
+      "review": "evidence/P0-05-swift-mutation-repair/full-quality136.independent-root-review.json",
+      "initial_failed_run": "evidence/P0-05-swift-mutation-repair/full-current136.strict.json",
+      "original_unqualified_attempts": "evidence/P0-05-swift-mutation-tool/qualification.json",
+      "limits": "The result covers only the five compiled files and frozen harness. UI, native tests and project source may evolve independently. Actual iOS protection, process behavior, accessibility, participants and complete phase mutation acceptance remain unverified. Failed reports are preserved.",
+      "phase_gate_passed": false
+    },
+    "p0_final_component_checks": {
+      "python_script_tests": 134,
+      "resource_tests": 14,
+      "synthetic_contract_fixtures": 17,
+      "python_mutants_killed": 447,
+      "python_mutants_total": 449,
+      "python_combined_kill_rate": 0.9955456570155902,
+      "limits": "Disjoint Python component scopes only. Earlier validator report is an archived tested-input checkpoint. Swift/UI/device/participant/complete-phase gates are not passed.",
+      "execution_report": "evidence/P0-execution/execution-report.json"
+    },
+    "p0_available_developer_pins": {
+      "state": "verified_bounded_component",
+      "tools": 4,
+      "lock": "config/prototype-tools.lock.json",
+      "review": "evidence/P0-05-available-tool-pins/independent-contract-review.json",
+      "aggregate_readiness": false
+    },
+    "p0_platform_coverage_plan": {
+      "state": "verified_plan_only",
+      "configurations": 10,
+      "actual_execution": "planned_not_run",
+      "evidence": "evidence/P0-05-platform-coverage/coverage-plan.json",
+      "review": "evidence/P0-05-platform-coverage/independent-contract-review.json"
+    },
+    "p0_isolated_container_readiness": {
+      "state": "verified_then_stopped",
+      "engine_version": "29.5.2",
+      "containers": 0,
+      "backend_tests_run": false,
+      "evidence": "evidence/P0-05-container-readiness/readiness.json",
+      "review": "evidence/P0-05-container-readiness/independent-contract-review.json"
+    },
+    "p0_current_component_checks": {
+      "python_script_tests": 134,
+      "resource_tests": 14,
+      "synthetic_contract_fixtures": 17,
+      "host_navigation_scenarios": 46,
+      "host_navigation_assertions": 80644,
+      "failures": 0,
+      "evidence_directory": "evidence/P0-continuation-2/",
+      "whole_phase_accepted": false,
+      "swift_mutants_killed": 136,
+      "swift_mutants_total": 136,
+      "swift_supported_component_kill_rate": 1.0,
+      "swift_full_phase_scope": false,
+      "execution_report": "evidence/P0-continuation-2/execution-report.json",
+      "final_repository_checks": "evidence/P0-continuation-2/final-script-tests.txt",
+      "phase_gate_evidence": "evidence/P0-continuation-2/final-phase-gate.json"
+    },
+    "p0_xcode_acquisition": {
+      "state": "no_qualified_unattended_route_established",
+      "evidence": "evidence/P0-05-xcode-acquisition/route-assessment.json",
+      "review": "evidence/P0-05-xcode-acquisition/independent-root-review.json",
+      "account_or_entitlement": "unknown_not_probed",
+      "native_install_or_compatibility": false
+    },
+    "p0_protocol_UI_preparation": {
+      "state": "verified_source_preparation_only",
+      "authored_native_cases": 11,
+      "native_executed": 0,
+      "full_protocol_cases_passed": 0,
+      "full_protocol_cases_not_run": 16,
+      "evidence": "evidence/P0-06-protocol-fixtures/source-hashes.json",
+      "review": "evidence/P0-06-protocol-fixtures/independent-contract-review.json",
+      "membership_review": "evidence/P0-06-prototype-project-refresh/protocol-fixtures/project-membership.json",
+      "full_phase_acceptance": false
+    },
+    "p0_public_navigation_followup": {
+      "state": "reviewed_bounded_evidence_current_order_still_unknown",
+      "additional_media": 3,
+      "root_visually_verified_full_navigation_image": true,
+      "current_Meds_or_order_accepted": false,
+      "evidence": "evidence/P0-06-public-navigation-followup/independent-root-review.json"
+    }
+  },
+  "notes": [
+    "HTML concept QA does not satisfy native app or backend gates.",
+    "No production project, provider purchase, external messages, deployment or App Store submission was performed.",
+    "Requirements and controls remain unverified until implementation evidence and review exist.",
+    "November 14 execution began at P0; contract/threat/policy preparation has independent engineering review. No native/product requirements have implementation evidence.",
+    "The current mutation plan covers four new Python tools, explicitly declares incomplete phase scope, and cannot advance P0 regardless of its score.",
+    "The synthetic SwiftUI navigation study has source and real Foundation CLI invariant evidence; semantic iOS/SwiftUI/test-framework execution is blocked. No product functionality or phase completion is claimed.",
+    "After the frozen planning-validator checkpoint, completed task claims were released and evidence metadata finalized. The exact tested113-input snapshot is archived; no phase gate was passed and complete-phase verification must be refreshed before advancement.",
+    "Early continuation2 checkpoint adds fixed study flows and only a three-field UI dismissal receipt. Host43-scenario checks pass; no native process/protection/a11y/participant or production persistence acceptance. P0 OS/Watch requirement is a concrete plan, not prematurely required P9 physical execution.",
+    "Current46-scenario host freeze and all136 defaultoperator points pass independent bounded review. Five model/persistence source files unchanged; initial100/136 failed report retained. This cannot pass UI/iOS/participant/source-order/completephase gates.",
+    "Continuation 2 work is handed off with no active path claims. Final checks: 134 script tests, 14 resource tests and 17 fixtures pass; 46 CLI scenarios and 136/136 supported mutations pass. Native execution and the full phase gate remain blocked; the P8 objective is unfinished."
+  ],
+  "review_summary": {
+    "state": "completed_for_documentation",
+    "as_of": "2026-11-14",
+    "scope": "November14 research/navigation documentation plus user-requested product roadmap, canonical contract clarifications, local fasting task separation and independent documentation/tooling review",
+    "resolved_items": [
+      "Current iPhone-first build sequence and full-parity release distinction",
+      "Original 83 IDs retained; seven medication requirements and daily recap added",
+      "Named MedicationDomain, protected local records and separate medication sync consent",
+      "Medication mode remains local-only; ordinary profile and reminder paths cannot leak it",
+      "Explicit imported-metric override relationship and lifecycle",
+      "Expiring sync delivery receipts distinguished from generation-scoped identity fences",
+      "Fasting-share preview and content feedback QA obligations sharpened",
+      "Fresh evidence records preserve relative source dates and current Xcode limitation",
+      "User-selected Zero navigation alignment under D028; current routes/modules/QA updated and independently reviewed, with exact order still open.",
+      "Twelve audit recommendations specified with seven existing-scope upgrades and five separately gated candidate workflows",
+      "Canonical export includes permitted consent receipts and derived summaries with guest/cached/excluded-category semantics",
+      "P3-06/P3-07 separate local correction/device proof from P3-03/P3-05 complete synchronization verification without weakening release dependencies",
+      "Eight current-scope QA cases, separate candidate scenarios, multiweek study protocol and free-AI operating-envelope requirements",
+      "Implemented/verified evidence/handoff checks, bidirectional roadmap coverage and20 passing validator regression tests",
+      "Independent review fixed remote-audio purpose consent, report invalidation/erasure, exact requirement mappings and local-export milestone wording"
+    ],
+    "remaining_items": [
+      "O001 through O015 remain unresolved at their named gates",
+      "No paid/signed-in competitor walkthrough",
+      "No native/backend/device tests or qualified clinical/legal approval",
+      "Planning validator verifies structure; reviewers still inspect substantive evidence",
+      "Five new candidate workflows require promotion; actual import formats, optional protected archives, speech/OCR routes, translation scope and research/operating results remain unverified."
+    ],
+    "implementation_evidence": "none; all 109 implementation requirements remain not_started and implementation_verified_requirements is 0"
+  },
+  "research_refresh": {
+    "as_of": "2026-11-14",
+    "state": "public_source_and_documentation_review_completed",
+    "baseline_requirements": 91,
+    "evidence": "evidence/planning/2026-11-14-zero-research.json",
+    "no_authenticated_walkthrough": true,
+    "implementation_evidence": "none",
+    "review_evidence": [
+      "evidence/planning/2026-11-14-contract-review.json",
+      "evidence/planning/2026-11-14-qa-review.json"
+    ]
+  },
+  "current_environment": {
+    "as_of": "2026-11-14",
+    "native_build_available": false,
+    "reason": "Active developer directory is CommandLineTools; xcodebuild fails. Historical Xcode observation must be re-established in P0-05.",
+    "evidence": "evidence/planning/2026-11-14-zero-research.json"
+  },
+  "navigation_alignment": {
+    "as_of": "2026-11-14",
+    "user_choice": "Match features and closely follow Zero\u2019s navigation",
+    "decision_id": "D028",
+    "base_destinations": [
+      "Today",
+      "Explore",
+      "Me"
+    ],
+    "conditional_destination": "Meds",
+    "mode_controls": "local-only explicit Settings preference",
+    "source_evidence": "evidence/P0-06-navigation-alignment/sources.json",
+    "state": "documentation_review_completed_native_unverified",
+    "remaining_evidence": [
+      "Current exact tab order and Meds insertion",
+      "Native routing, draft/focus handling and accessibility/user prototype review"
+    ],
+    "review_evidence": [
+      "evidence/P0-06-navigation-alignment/contract-review.json",
+      "evidence/P0-06-navigation-alignment/qa-review.json"
+    ]
+  },
+  "product_roadmap": {
+    "as_of": "2026-11-14",
+    "decision_ids": [
+      "D029",
+      "D030",
+      "D031"
+    ],
+    "definition": "docs/product-roadmap.md",
+    "state": "documentation_review_completed_native_unverified",
+    "implementation_evidence": "none; all 109 implementation requirements remain not_started",
+    "review_evidence": [
+      "evidence/P0-07-product-roadmap/product-review.json",
+      "evidence/P0-07-product-roadmap/contract-review.json",
+      "evidence/P0-07-product-roadmap/qa-review.json"
+    ],
+    "candidate_policy": "New workflows remain separately specified candidates, not mandatory release requirements or implemented features.",
+    "existing_scope_upgrades": 7,
+    "candidate_extensions": 5,
+    "acceptance_definitions": 48
+  },
+  "native_prototype_source_exists": true,
+  "native_prototype_ios_verified": false
+}

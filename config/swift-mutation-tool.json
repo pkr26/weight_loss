@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scope": "Swift mutation-tool candidate and host probe, no iOS build or phase acceptance",
+  "date": "2026-11-14",
+  "tool": "MutantKit",
+  "version": "1.3.2",
+  "release_url": "https://github.com/juntaki/mutantkit/releases/tag/v1.3.2",
+  "source_commit": "1e345263e36e1658adeed6ae919b7f5875a2601b",
+  "asset_url": "https://github.com/juntaki/mutantkit/releases/download/v1.3.2/mutantkit-macos-arm64.tar.gz",
+  "asset_sha256": "a17b35e25ddf01b275f6824f28aace364d67f2f989cf43ed894d435f7dd5a159",
+  "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/unpacked/mutantkit-macos-arm64/mutantkit",
+  "binary_sha256": "b838653c3eb201e012127d945a236dddfd991c6f034eab69aca792d77ba08be3",
+  "license": "Apache-2.0",
+  "license_evidence": "evidence/P0-05-swift-mutation-tool/LICENSE.txt",
+  "version_command": [
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/unpacked/mutantkit-macos-arm64/mutantkit",
+    "--version"
+  ],
+  "version_exit_code": 0,
+  "version_output": "mutantkit 1.3.2\ncommit: 1e345263e36e1658adeed6ae919b7f5875a2601b\nswift-syntax: 604.0.0\nplan schema: 1\nreport schema: 2\n",
+  "mutation_result": "not_run_unmodified_framework_baseline_failed_XCTest_unavailable",
+  "baseline_command": [
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/unpacked/mutantkit-macos-arm64/mutantkit",
+    "dry-run",
+    "--project-root",
+    "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/navigation-readiness"
+  ],
+  "baseline_exit_code": 1,
+  "baseline_evidence": "evidence/P0-05-swift-mutation-tool/baseline-attempt.txt",
+  "alternate_runner": {
+    "tool": "Muter",
+    "source_commit": "5c854098e61d1a093ef9c4e53a5ebc6de07b3a32",
+    "evidence_directory": "evidence/P0-05-swift-mutation-tool/",
+    "result_authority": "Read retained source-build and any per-mutant evidence; no successful score predeclared."
+  }
+}

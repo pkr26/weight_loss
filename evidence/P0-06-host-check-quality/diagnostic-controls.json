@@ -1,0 +1,43 @@
+{
+  "task": "P0-06-host-check-quality",
+  "qualification": "passed_recorded_model_invariant_and_foreign_IO_separation",
+  "scope": "External copied package diagnostic controls only; no original source or mutation campaign reclassification",
+  "rows": [
+    {
+      "kind": "model",
+      "exit_code": 1,
+      "summary": [
+        "38",
+        "97652",
+        "51"
+      ],
+      "FAIL_lines": 51,
+      "generic_fixture_marker": false,
+      "classification": "assertion_failure_candidate",
+      "changed_external_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Sources/NavigationState/NavigationState.swift",
+      "changed_external_file_sha256": "f539947fbcdd533f6466ac8dc40893cd29299fb6d64aa54ae5b025d63a5dc40d",
+      "log": "evidence/P0-06-host-check-quality/diagnostic-model-fault.txt",
+      "log_sha256": "edba6ebe78e3a7e8bd50523d67ef5125d4de5fd853b9876bf1dd89bda984fbaf",
+      "cause": "Actual copied model Settings-enable guard fault"
+    },
+    {
+      "kind": "foreign",
+      "exit_code": 1,
+      "summary": [
+        "46",
+        "80644",
+        "1"
+      ],
+      "FAIL_lines": 1,
+      "generic_fixture_marker": true,
+      "classification": "infrastructure_or_runtime_error",
+      "changed_external_file": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/foreign/Checks/NavigationCheckSuite/NavigationCheckSuite.swift",
+      "changed_external_file_sha256": "e86e615348efeba25a2a3bce1f88bce7b1772a6bbda9d0be5617764e5262b876",
+      "log": "evidence/P0-06-host-check-quality/diagnostic-foreign-fault.txt",
+      "log_sha256": "2809d8f09b38d90d89fceef68336b4ab0bdf99232da07f7dfb9de3762f0b4c71",
+      "cause": "Actual Data(contentsOf:) exception on task-owned nonexistent file; not a fabricated model failure"
+    }
+  ],
+  "production_switches_added": false,
+  "phase_gate_passed": false
+}

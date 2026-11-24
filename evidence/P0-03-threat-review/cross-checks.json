@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-14",
+  "command": "python3 inline canonical-reference, flow, endpoint and control cross-check (documentary only)",
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-27.0.1-arm64-arm-64bit"
+  },
+  "result": "passed",
+  "checks": [
+    {
+      "name": "all documented v1 endpoints mapped exactly once",
+      "count": 22,
+      "result": "passed"
+    },
+    {
+      "name": "flow identifiers unique, contiguous and referenced only when present",
+      "count": 29,
+      "result": "passed"
+    },
+    {
+      "name": "canonical security control and scenario namespace consistency",
+      "controls": 38,
+      "scenarios": 25,
+      "result": "passed"
+    },
+    {
+      "name": "P0-03 control assignment and no prerequisites retained",
+      "result": "passed"
+    }
+  ],
+  "input_sha256": {
+    "README.md": "035290f4be61b339a88495a3880010657990213670afae6cc333e6a50e3c39a3",
+    "docs/decisions.md": "17a2462ad18f4af57ab1b97f8bebb88d3a91c8dae3310a93b64fc1dfe7428bd3",
+    "docs/implementation-plan.md": "6c39a930f51797e72e38b618a64bdf70759452ec0311f52be690f5725f529222",
+    "docs/agent-workflow.md": "7679c07d74506726fdb37aa285d6b89235c27299df1cc207dae4d708260a0e40",
+    "docs/architecture.md": "9585d6fa13f17e8a847c4a5821e4497dd44e07e9f8ff15f721c7f6b03c148dff",
+    "docs/data-and-sync.md": "086de324d1d020b3b46678ccd15070b4983d69d955ed614f6cd5c1f4d1009124",
+    "docs/security-and-privacy.md": "852a3bac0d4646bd44f8e5f4dc279fb0ef437f77f8b42d4c32b4289341501399",
+    "docs/product-and-design.md": "471161de5af30be7ae59dab3a732b809e9fb472a3943430e8f2c53b5a08800c3",
+    "docs/quality-and-testing.md": "aaff4f02cb6969be2cf134e4d3e8a418be3d286ad4b1a8231ec4f50172410d7f"
+  },
+  "limits": [
+    "Checks inspect documentation; they execute no client, server, database, native UI, cryptography, device or provider behavior.",
+    "No mutation score is claimed for this document-only review; phase mutation tooling is owned by LEAD.",
+    "Canonical document hashes bind this review to the inspected versions; later changes require focused re-review."
+  ]
+}

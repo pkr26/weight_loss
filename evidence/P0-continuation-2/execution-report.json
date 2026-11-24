@@ -1,0 +1,223 @@
+{
+  "date_local": "2026-11-14",
+  "generated_at_utc": "2026-11-15T06:38:27.739297+00:00",
+  "state": "current_component_work_complete_P0_blocked_on_remaining_acceptance",
+  "objective": "Implement through P8 in order; test each phase and require a mutation kill rate strictly above 95% before advancing.",
+  "objective_achieved": false,
+  "active_phase": "P0",
+  "phase_gate_passed": false,
+  "phases_P1_through_P8": "not_started",
+  "native_product_requirements_verified": 0,
+  "native_product_app_exists": false,
+  "backend_deployed": false,
+  "current_work": [
+    "Qualified the locally patched Swift mutation integration and independently reviewed its complete supported source scope.",
+    "Added fixed disruption, comeback, experience and data-status study flows, plus a minimal three-field UI dismissal receipt with actor, revision and lifecycle checks.",
+    "Added failure checks for expiry, repeated preferences and file permissions; separated recorded model assertions from foreign fixture or I/O exceptions.",
+    "Prepared and reviewed the NAV11, NAV15 and NAV16 UI branches and eleven native tests; none of the native tests has executed.",
+    "Selected four verified developer tool pins, inspected an isolated empty Docker engine and stopped it, and completed a concrete plan for ten platform configurations.",
+    "Investigated official Xcode acquisition and additional official navigation images without account access, purchases, terms acceptance or global changes."
+  ],
+  "changed_paths_or_areas": [
+    "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift",
+    "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift",
+    "Prototypes/Navigation/Sources/StudyPersistence/",
+    "Prototypes/Navigation/Sources/NavigationUI/",
+    "Prototypes/Navigation/Checks/",
+    "Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift",
+    "Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift",
+    "Prototypes/Navigation/Package.swift",
+    "Prototypes/Navigation/project.yml",
+    "Prototypes/Navigation/NavigationStudy.xcodeproj/",
+    "Prototypes/Navigation/README.md",
+    "config/prototype-tools.lock.json",
+    "README.md",
+    "docs/status.json",
+    "docs/backlog.json",
+    "docs/decisions.md D034",
+    "docs/tasks/ and docs/handoffs/ boundedP0 taskpackets",
+    "docs/reviews/P0-05-platform-coverage.md",
+    "evidence/P0-05-swift-mutation-repair/",
+    "evidence/P0-05-container-readiness/",
+    "evidence/P0-05-platform-coverage/",
+    "evidence/P0-05-available-tool-pins/",
+    "evidence/P0-05-xcode-acquisition/",
+    "evidence/P0-06-study-flows/",
+    "evidence/P0-06-study-choice-restoration/",
+    "evidence/P0-06-host-check-quality/",
+    "evidence/P0-06-native-flow-checks/",
+    "evidence/P0-06-protocol-fixtures/",
+    "evidence/P0-06-prototype-project-refresh/",
+    "evidence/P0-06-public-navigation-followup/",
+    "evidence/P0-continuation-2/"
+  ],
+  "traceability": [
+    "P0-05",
+    "P0-06",
+    "P0-NAV-03/04/05/06/11/15/16",
+    "Q-UX-01/02 preparation only",
+    "Q-DATA-09/Q-ONB-05/Q-COACH-03 preparation only"
+  ],
+  "verification": {
+    "host_Swift": {
+      "scenarios": 46,
+      "assertions": 80644,
+      "failures": 0,
+      "evidence": "evidence/P0-continuation-2/navigation-checks-current46.txt",
+      "review": "evidence/P0-06-host-check-quality/independent-root-review.json"
+    },
+    "Swift_mutation": {
+      "supported_source_files": 5,
+      "default_operators": 4,
+      "candidates": 136,
+      "strict_assertion_killed": 136,
+      "survived": 0,
+      "ambiguous": 0,
+      "invalid": 0,
+      "crashes": 0,
+      "timeouts": 0,
+      "exclusions": [],
+      "kill_rate": 1.0,
+      "evidence": "evidence/P0-05-swift-mutation-repair/full-quality136.strict.json",
+      "reviews": [
+        "evidence/P0-05-swift-mutation-repair/full-quality136.independent-root-review.json",
+        "evidence/P0-05-swift-mutation-repair/full-quality136.independent-review.json"
+      ],
+      "initial_failed_run": {
+        "strict_killed": 100,
+        "ambiguous_nonkills": 32,
+        "survived": 4,
+        "total": 136,
+        "kill_rate": 0.7352941176470589,
+        "evidence": "evidence/P0-05-swift-mutation-repair/full-current136.strict.json",
+        "retroactively_reclassified": false
+      },
+      "full_phase_scope": false,
+      "limits": "Five frozen Foundation model and receipt files, the 46-scenario harness and four default operators only. UI, native tests and project source are outside this result. Actual iOS protection, process lifecycle, accessibility and participant behavior remain unverified."
+    },
+    "Python_mutation_prior_component_checkpoints": {
+      "newtools_killed": 288,
+      "newtools_total": 289,
+      "existingvalidator_killed": 159,
+      "existingvalidator_total": 160,
+      "combined_disjoint_killed": 447,
+      "combined_disjoint_total": 449,
+      "combined_kill_rate": 0.9955456570155902,
+      "source_code_changed_this_continuation": false,
+      "complete_phase_scope": false,
+      "freshness": "The existing validator checkpoint with 113 inputs is archived. Source code is unchanged, while documentation and work records have evolved. This is no proof of complete current phase acceptance.",
+      "evidence": [
+        "evidence/P0-05-toolchain/mutations.json",
+        "evidence/P0-07-validator-mutation/final-55-tests.json"
+      ]
+    },
+    "native_UI": {
+      "authored_cases": 11,
+      "executed_cases": 0,
+      "full_protocol_cases_not_run": 16,
+      "evidence": "evidence/P0-06-protocol-fixtures/source-hashes.json",
+      "review": "evidence/P0-06-protocol-fixtures/independent-contract-review.json",
+      "source_parse_format": "passed",
+      "semantic_or_runtime": "Not run: full Xcode, iOS frameworks and runtime are unavailable."
+    },
+    "project_membership": {
+      "state": "passed_static_only",
+      "generation_inputs_outputs_unchanged_after_UI_only_batch": true,
+      "evidence": "evidence/P0-06-prototype-project-refresh/protocol-fixtures/project-membership.json"
+    },
+    "final_repository_checks": {
+      "script_tests": {
+        "count": 134,
+        "exit_code": 0,
+        "evidence": "evidence/P0-continuation-2/final-script-tests.txt"
+      },
+      "resource_tests": {
+        "count": 14,
+        "exit_code": 0,
+        "evidence": "evidence/P0-continuation-2/final-resource-tests.txt"
+      },
+      "synthetic_contract_fixtures": {
+        "count": 17,
+        "exit_code": 0,
+        "evidence": "evidence/P0-continuation-2/final-contract-fixtures.txt"
+      },
+      "plan_validation": {
+        "exit_code": 0,
+        "evidence": "evidence/P0-continuation-2/final-plan-validation.txt",
+        "scope": "Planning structure only; zero product requirements verified."
+      },
+      "phase_gate": {
+        "exit_code": 1,
+        "passed": false,
+        "evidence": "evidence/P0-continuation-2/final-phase-gate.json",
+        "blockers": [
+          "mutation plan does not cover complete phase scope",
+          "package not verified: P0-05",
+          "package not verified: P0-06"
+        ]
+      }
+    }
+  },
+  "blocked_acceptance": [
+    {
+      "package": "P0-05",
+      "criterion": "Exact native toolchain, dependency and CI compatibility and license evidence.",
+      "observed": "Command Line Tools is selected; full Xcode, iOS SDKs, frameworks and runtime are unavailable by current probes. Four developer tool pins and a qualified CLI mutation tool are bounded evidence. The tested unattended privilege route requires a password; App Store account, entitlement and terms status remain unknown.",
+      "unblock": "Supply a concrete compatible Xcode path or complete an authorized official installation, then verify actual versions, SDKs, runtime, build and licenses. P1 owns the complete product bootstrap and CI execution."
+    },
+    {
+      "package": "P0-06",
+      "criterion": "Native interaction, accessibility and representative-user findings.",
+      "observed": "Eleven native tests are authored and none has executed. All sixteen full protocol scenarios remain not run. There is no actual iOS semantic build, rendered interface, VoiceOver, largest-text, appearance, process-relaunch or participant evidence.",
+      "unblock": "Execute the actual native protocol in a compatible environment and obtain genuine independent accessibility and participant findings."
+    },
+    {
+      "package": "P0-06",
+      "criterion": "Current tab order, optional Meds placement and Add position.",
+      "observed": "The additional official illustration visibly shows Today, Explore and Me, but its capture date, app version and medication-mode setting are unknown. It cannot verify current version 8.1 or Meds insertion.",
+      "unblock": "Obtain adequately current public visuals for mode off and mode on, or authorized observation of the unresolved details. Authentication and purchase are not arbitrarily required."
+    },
+    {
+      "package": "P0",
+      "criterion": "Complete phase tests, independent acceptance and mutation rate strictly above 95%.",
+      "observed": "The bounded CLI components pass. The UI and native targets cannot compile or run here. The mutation plan declares incomplete phase scope and mandatory P0-05 and P0-06 remain blocked.",
+      "unblock": "Finish actual P0 acceptance and qualify the complete applicable mutation scope before selecting P1."
+    }
+  ],
+  "clarifications": [
+    "The P0 OS and Watch criterion requires a concrete coverage plan and is met. Physical Watch, HealthKit and signing execution remain at their documented later gates.",
+    "All sixteen protocol branches were audited; the identified source-preparation gaps now have independent review. No further concrete required source behavior gap was identified by that bounded audit.",
+    "No clinical approval, physiological formula, product health database, outbox, AI, backend, sync, reminder or Watch integration is claimed.",
+    "No purchase, deployment, publication, external message, private account inspection or terms acceptance occurred. The isolated Docker profile is stopped; existing profiles and the global context were preserved."
+  ],
+  "migration_implications": "Only the prototype UI receipt has a new version 1 schema: schema version, opaque UUID generation and dismissal Boolean. No product database, domain or API migration exists. Receipt reset distinguishes pending, confirmed and unknown outcomes. The existing partial wire fixtures are unchanged.",
+  "next_eligible_task": "Complete P0-05 and P0-06 native environment, protocol, navigation-source and participant acceptance; pass the complete phase gate before starting P1.",
+  "prior_execution_checkpoint": "evidence/P0-execution/execution-report.json",
+  "prior_checkpoint_preserved": true,
+  "finalized_at_utc": "2026-11-15T06:41:08.991347+00:00",
+  "public_navigation_followup": {
+    "additional_media": 3,
+    "agent_focused_queries": 4,
+    "root_additional_explicit_domain_queries": 2,
+    "review": "evidence/P0-06-public-navigation-followup/independent-root-review.json",
+    "current_order_or_Meds_insertion_proven": false,
+    "source_assets_adopted_by_product": false
+  },
+  "checks_not_run": [
+    "Semantic iOS/SwiftUI build and eleven native tests: compatible full Xcode, SDKs and runtime are unavailable.",
+    "All sixteen full interaction/accessibility/participant scenarios: no native execution or genuine participant findings.",
+    "Complete phase mutation scope: UI/native targets cannot execute here, so passing component scores do not pass the phase.",
+    "Product/backend/device/clinical implementation tests for P1-P8: those phases have not started."
+  ],
+  "verification_artifact_sha256": {
+    "evidence/P0-continuation-2/final-script-tests.txt": "b1c5766405a704925bc850e0bbf1482d00835fbd4b9a29cc5fee8eb25b664c6b",
+    "evidence/P0-continuation-2/final-resource-tests.txt": "de45d39c208494a68c74122deedcfe1c09317fff9a284c218ae3aa63735c42b4",
+    "evidence/P0-continuation-2/final-contract-fixtures.txt": "57aa5f2265f093ff928e648f1ec5b5b99b51ac24e7ffc3fb9b0104d3cd76b388",
+    "evidence/P0-continuation-2/final-plan-validation.txt": "466ac8f4d3833f290a8c90aa071a1abbbc9af669212ccd7ef11b2077eaee1a00",
+    "evidence/P0-continuation-2/final-phase-gate.json": "d3876c5ea0e8659358ab7e2629b3536999dcaa135147af2508519512fbab2e5d",
+    "evidence/P0-continuation-2/navigation-checks-current46.txt": "395a2b5356ce1839ef26cbe1e9194b67f10c9dde1373cd537f48d9ab511a9ff9"
+  },
+  "handoff": "docs/handoffs/P0-execution.md",
+  "all_delegated_tasks_handed_off": true,
+  "required_work_remaining": true
+}

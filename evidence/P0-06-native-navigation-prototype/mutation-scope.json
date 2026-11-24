@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-14",
+  "state": "blocked_no_verified_swift_mutation_runner_and_no_native_UI_baseline",
+  "source_scope": [
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift",
+    "Prototypes/Navigation/PrototypeApp/NavigationStudyApp.swift"
+  ],
+  "pure_state_baseline": {
+    "command": "swift run --package-path Prototypes/Navigation --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/cli-checks NavigationChecks",
+    "result": "22 scenarios, 80098 assertions, 0 failures"
+  },
+  "native_UI_baseline": "blocked_missing_full_Xcode_iOS_SDK_SwiftUI_macro_plugin",
+  "mutants_generated": null,
+  "mutants_killed": null,
+  "kill_rate_percent": null,
+  "required_gate": "Actual complete eligible Swift mutation run strictly above95 percent; all invalid/timeout/surviving mutants retained and not counted killed. UI behavior additionally requires executable native test baseline.",
+  "candidate_operator_scope": [
+    "comparison boundary/inversion",
+    "boolean connective/inversion",
+    "guard/early-return behavior",
+    "enum-route destinations and visibility",
+    "draft save/discard/reset effects"
+  ],
+  "exclusions_policy": "No mutation tool/operator plan has been verified; do not infer coverage/denominator from a Python runner. Test/CLI-harness source is test infrastructure, not production navigation mutation target.",
+  "next_action": "Select and checksum-pin a compatible Swift mutation tool, establish baseline/tool proof and enumerate all eligible mutants; run actual native sources with full Xcode before claiming phase mutation gate."
+}

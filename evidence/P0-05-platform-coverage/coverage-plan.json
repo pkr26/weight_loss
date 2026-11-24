@@ -1,0 +1,268 @@
+{
+  "date": "2026-11-14",
+  "work_package_id": "P0-05",
+  "acceptance_criterion": 2,
+  "scope": "Concrete platform testing-gap plan only; no device run or phase acceptance",
+  "minimum_deployment": {
+    "iOS": "18",
+    "watchOS": "11"
+  },
+  "open_decisions": [
+    "O008",
+    "O011"
+  ],
+  "inventory_evidence": "evidence/P0-06-prototype-readiness/environment-probe.json",
+  "matrix": [
+    {
+      "id": "PC-MIN",
+      "owner_roles": [
+        "IOS",
+        "QA"
+      ],
+      "applicable_phases": [
+        "P1",
+        "P3",
+        "P4",
+        "P5",
+        "P10"
+      ],
+      "qa_case_ids": [
+        "Q-ONB-01",
+        "Q-ONB-04",
+        "Q-A11Y-01",
+        "Q-AI-01"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    },
+    {
+      "id": "PC-COMPACT",
+      "owner_roles": [
+        "DESIGN",
+        "QA"
+      ],
+      "applicable_phases": [
+        "P0",
+        "P1",
+        "P10"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-UX-02",
+        "Q-A11Y-01",
+        "Q-A11Y-02"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    },
+    {
+      "id": "PC-INTERMEDIATE",
+      "owner_roles": [
+        "IOS",
+        "QA"
+      ],
+      "applicable_phases": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P10"
+      ],
+      "qa_case_ids": [
+        "Q-DATA-08",
+        "Q-ONB-04",
+        "Q-AI-01"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    },
+    {
+      "id": "PC-CURRENT",
+      "owner_roles": [
+        "IOS",
+        "QA"
+      ],
+      "applicable_phases": [
+        "P0",
+        "P1",
+        "P10"
+      ],
+      "qa_case_ids": [
+        "Q-UX-01",
+        "Q-A11Y-01",
+        "Q-A11Y-02"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    },
+    {
+      "id": "PC-AI-UNSUPPORTED",
+      "owner_roles": [
+        "IOS",
+        "QA"
+      ],
+      "applicable_phases": [
+        "P5",
+        "P8"
+      ],
+      "qa_case_ids": [
+        "Q-AI-01",
+        "Q-AI-02",
+        "Q-AI-09"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    },
+    {
+      "id": "PC-AI-STATES",
+      "owner_roles": [
+        "IOS",
+        "QA"
+      ],
+      "applicable_phases": [
+        "P5",
+        "P8"
+      ],
+      "qa_case_ids": [
+        "Q-AI-01",
+        "Q-AI-02",
+        "Q-AI-03",
+        "Q-AI-08"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    },
+    {
+      "id": "PC-PHONE-DEVICE",
+      "owner_roles": [
+        "IOS",
+        "QA",
+        "SECURITY"
+      ],
+      "applicable_phases": [
+        "P3",
+        "P4",
+        "P5",
+        "P9",
+        "P10"
+      ],
+      "qa_case_ids": [
+        "Q-TIM-02",
+        "Q-TIM-10",
+        "Q-NOT-01",
+        "Q-HEALTH-01",
+        "Q-FOOD-01"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    },
+    {
+      "id": "PC-WATCH-MIN",
+      "owner_roles": [
+        "IOS",
+        "QA"
+      ],
+      "applicable_phases": [
+        "P9",
+        "P10"
+      ],
+      "qa_case_ids": [
+        "Q-APPLE-01",
+        "Q-APPLE-02",
+        "Q-APPLE-04",
+        "Q-APPLE-07"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    },
+    {
+      "id": "PC-WATCH-CURRENT",
+      "owner_roles": [
+        "IOS",
+        "QA"
+      ],
+      "applicable_phases": [
+        "P9",
+        "P10"
+      ],
+      "qa_case_ids": [
+        "Q-APPLE-01",
+        "Q-APPLE-02",
+        "Q-APPLE-04",
+        "Q-APPLE-07"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    },
+    {
+      "id": "PC-ACCESS-LOCALE",
+      "owner_roles": [
+        "DESIGN",
+        "QA"
+      ],
+      "applicable_phases": [
+        "P0",
+        "P1",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "qa_case_ids": [
+        "Q-A11Y-01",
+        "Q-A11Y-02",
+        "Q-A11Y-03",
+        "Q-A11Y-04",
+        "Q-A11Y-05"
+      ],
+      "state": "planned_not_run",
+      "actual_hardware": null,
+      "actual_os_build": null,
+      "source_build": null,
+      "execution_evidence": [],
+      "actual_operator": null
+    }
+  ],
+  "physical_device_gate_placement": "Actual device/Watch evidence stays at its canonical owning package/phase; P0-05 AC2 is planning, not a completed P9/P10 matrix. P0-06 native/a11y/participant acceptance is not waived."
+}

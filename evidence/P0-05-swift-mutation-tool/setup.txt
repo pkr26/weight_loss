@@ -1,0 +1,30 @@
+Detecting /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/navigation-readiness
+
+Detected: swiftPackageMacOS — Package.swift declares ios, macos, which includes a host platform, so `swift test` can run it.
+Detected test target(s): NavigationStateTests
+Mutation scope: resolved live from SwiftPM's build graph on every `plan` (sources.include applies no additional narrowing).
+
+Checking readiness…
+
+✓ MutantKit              1.3.2 (plan schema 1)
+✓ macOS                  27.0.1
+✓ Swift                  Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+! Xcode                  not found
+  └─ Needed for Xcode projects, workspaces and non-macOS Swift packages. Install Xcode and run `xcode-select --switch`.
+✓ Project                swiftPackageMacOS — mutantkit.yml sets project.kind to swiftPackageMacOS.
+✓ Schemata execution     available for this swiftPackageMacOS project
+✓ Per-test coverage selection available — execution.selectCoveringTests: true narrows each mutant to its covering tests
+  └─ First run only: measuring this runs every test once in isolation, which on a large suite can exceed the mutant run itself. It is cached and reused while the source tree, test suite and toolchain are unchanged.
+! Test batching          not available for this project's resolved test adapter
+  └─ execution.testBatchSize would have no effect on this project.
+! Trial build            skipped (--skip-build)
+  └─ Run without --skip-build to confirm the project actually builds for testing.
+✓ Disk space             692.1 GB available
+✓ Available memory       25.2 GB available
+✓ System load            11.72, 13.76, 16.00 (1m, 5m, 15m) on 18 cores
+! Booted simulators      could not be determined
+  └─ `xcrun simctl list devices booted` failed; proceeding without this signal.
+
+Wrote /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/navigation-readiness/mutantkit.yml
+
+Ready. Next: `mutantkit dry-run` to verify the baseline builds and tests once, then `mutantkit plan` and `mutantkit run --fail-on-survivors` for a CI-meaningful run.

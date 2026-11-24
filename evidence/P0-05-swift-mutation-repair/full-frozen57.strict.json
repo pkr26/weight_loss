@@ -1,0 +1,1307 @@
+{
+  "date": "2026-11-14",
+  "scope": "Frozen original22-scenario routing model e431 only; expanded34-scenario StudyFlow and all native SwiftUI source outside this run.",
+  "status": "complete_all57_run_audited_one_runtime_crash_not_counted",
+  "tool_version": "Upstream17 + retained-AST/postorder local patches; not official17",
+  "raw_report": {
+    "path": "evidence/P0-05-swift-mutation-repair/full-frozen57.raw.json",
+    "sha256": "e5b87ccb197c6c05fdab2b1ae06a3ddaf43212d547740b7c191ca0042f315d03",
+    "raw_total": 57,
+    "raw_kills": 57,
+    "raw_score": 100,
+    "raw_100_percent_not_accepted": "Tool counts runtimeError as killed; strict audit requires actual completed assertion-failure receipt."
+  },
+  "all_four_default_operators": true,
+  "operator_counts": {
+    "ChangeLogicalConnector": 2,
+    "RelationalOperatorReplacement": 42,
+    "RemoveSideEffects": 1,
+    "SwapTernary": 12
+  },
+  "operator_exclusions": [],
+  "expected_and_emitted_and_run_ids_exact57": true,
+  "missing_or_extra_ids": [],
+  "all_receipt_binary_hashes_identical": "97ab96caf00816a4b8637d0bbac4a89bacad81e4ffb48b567c7a057f2fc0a038",
+  "all57_receipt_stdout_hashes_match_retained_actual_logs": true,
+  "baseline_before_after_exit0_22_scenarios_80098_assertions": true,
+  "strict_counts": {
+    "eligible_total": 57,
+    "assertion_killed": 56,
+    "survived": 0,
+    "runtime_or_infrastructure_not_counted_killed": 1,
+    "timeouts": 0,
+    "build_errors": 0
+  },
+  "strict_assertion_kill_rate_percent": 98.24561403508773,
+  "strict_numeric_above95": true,
+  "all_mutant_outcomes_clean_assertions_or_survivors": false,
+  "noncounted_runtime": {
+    "id": "NavigationState_RelationalOperatorReplacement_146_23_5519",
+    "exit_code": -5,
+    "output": "Swift/ContiguousArrayBuffer.swift:695: Fatal error: Index out of range",
+    "source_reason": "Mutant prevents Meds enablement; frozen configuration test indexes destinations[insertion] before checking count. This is retained as runtime crash, not assertion kill.",
+    "suggested_separate_followup": "Make the fixture assert/count-check index availability before subscripting; preserve expectations and old run, then rerun under a new frozen harness version."
+  },
+  "phase_gate_passed": false,
+  "limitations": [
+    "98.2456 percent is a strict count over all57, not raw100 percent. One runtime crash remains unresolved and is not counted killed or excluded.",
+    "No full-phase or expanded-source coverage/native build/accessibility/device/human/clinical verification follows.",
+    "All original app/test/operator sources stayed frozen during this run; only external tool+adapter changed."
+  ],
+  "results": [
+    {
+      "id": "NavigationState_ChangeLogicalConnector_261_68_9678",
+      "operator": "ChangeLogicalConnector",
+      "position": {
+        "utf8Offset": 9678,
+        "line": 261,
+        "column": 68
+      },
+      "snapshot": {
+        "after": "||",
+        "description": "changed && to ||",
+        "before": "&&"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 8,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_ChangeLogicalConnector_261_68_9678.log",
+      "log_sha256": "a6c069b844567adddcd10ba60ce9f15b1376619438e8998384c149dbf86da1f0",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_ChangeLogicalConnector_261_68_9678.json"
+    },
+    {
+      "id": "NavigationState_ChangeLogicalConnector_302_73_11481",
+      "operator": "ChangeLogicalConnector",
+      "position": {
+        "line": 302,
+        "utf8Offset": 11481,
+        "column": 73
+      },
+      "snapshot": {
+        "after": "||",
+        "description": "changed && to ||",
+        "before": "&&"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 2,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_ChangeLogicalConnector_302_73_11481.log",
+      "log_sha256": "47cca40f920fa1d1ec6eefb521b8ae19413fe18c7cc067101a9df6b2132f09f9",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_ChangeLogicalConnector_302_73_11481.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_121_20_4607",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 4607,
+        "line": 121,
+        "column": 20
+      },
+      "snapshot": {
+        "before": "==",
+        "description": "changed == to !=",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 2669,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_121_20_4607.log",
+      "log_sha256": "35d935439ac2babffc8c3a7702f1b31895e2e156a5e08767fdae61fd691c26ad",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_121_20_4607.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_128_23_4795",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 4795,
+        "line": 128,
+        "column": 23
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "after": "!=",
+        "before": "=="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 99,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_128_23_4795.log",
+      "log_sha256": "a6f0a0e7db8c665c829d1e0d50812106dea4d4667627a9169f9bfd926617f75f",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_128_23_4795.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_129_48_4865",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 129,
+        "utf8Offset": 4865,
+        "column": 48
+      },
+      "snapshot": {
+        "after": "!=",
+        "description": "changed == to !=",
+        "before": "=="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 5,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_129_48_4865.log",
+      "log_sha256": "7eccbaaf90afef46d245604507f8e30faa6e73afd132d45f7d6ee88d35893a2c",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_129_48_4865.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_130_55_4943",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 130,
+        "utf8Offset": 4943,
+        "column": 55
+      },
+      "snapshot": {
+        "after": "!=",
+        "before": "==",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 14,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_130_55_4943.log",
+      "log_sha256": "0886630b68691e5df4b82872ebe7bbe0334499fa47365d4a8e2c647903243a66",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_130_55_4943.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_131_50_5013",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 131,
+        "utf8Offset": 5013,
+        "column": 50
+      },
+      "snapshot": {
+        "before": "==",
+        "description": "changed == to !=",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 27,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_131_50_5013.log",
+      "log_sha256": "0b4a8e675a07f3c0269492f1e3a9728088ff6436c38bae702543fcba152ca5c6",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_131_50_5013.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_133_55_5113",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "column": 55,
+        "line": 133,
+        "utf8Offset": 5113
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "before": "==",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 21,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_133_55_5113.log",
+      "log_sha256": "0433907439898b565fcdd7b9f2fc267e63380deb259bfb89d47d40e9cdf87af9",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_133_55_5113.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_146_23_5519",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 146,
+        "utf8Offset": 5519,
+        "column": 23
+      },
+      "snapshot": {
+        "after": "!=",
+        "before": "==",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "infrastructure_or_runtime_error",
+      "assertion_kill_counted": false,
+      "exit_code": -5,
+      "assertion_failure_count": 0,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_146_23_5519.log",
+      "log_sha256": "a7b956fbb4fc7e24844bb086945f269e0d1c77b305cab3e4f939255384071ba3",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_146_23_5519.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_157_23_5817",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 157,
+        "column": 23,
+        "utf8Offset": 5817
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 53,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_157_23_5817.log",
+      "log_sha256": "0ac373fc245c3aad231a5c69d1121ad4c87939245b62e2ec79ab92b1883911f8",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_157_23_5817.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_158_26_5889",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 5889,
+        "column": 26,
+        "line": 158
+      },
+      "snapshot": {
+        "before": "<=",
+        "after": ">=",
+        "description": "changed <= to >="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 53,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_158_26_5889.log",
+      "log_sha256": "af7b4d9454d853513ef1c785d750aa1f66f34a7676bfcea94401e183bb460cc8",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_158_26_5889.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_164_23_6073",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 164,
+        "utf8Offset": 6073,
+        "column": 23
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "after": "!=",
+        "before": "=="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 1,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_164_23_6073.log",
+      "log_sha256": "ba1fa824f48c28ebc55706fb7f8dbb9295050e295d4ba9396c91b04945ab5b24",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_164_23_6073.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_169_23_6260",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "column": 23,
+        "line": 169,
+        "utf8Offset": 6260
+      },
+      "snapshot": {
+        "after": "!=",
+        "description": "changed == to !=",
+        "before": "=="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 1638,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_169_23_6260.log",
+      "log_sha256": "6ef258ce6a3cf167173efdb69d1ad6693f07d3abb972b09ba2ed0fb3936ac5c9",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_169_23_6260.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_178_23_6568",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "column": 23,
+        "utf8Offset": 6568,
+        "line": 178
+      },
+      "snapshot": {
+        "after": "!=",
+        "description": "changed == to !=",
+        "before": "=="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 7,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_178_23_6568.log",
+      "log_sha256": "dc6080d4161fd8e14c5b64da05165920c18bfdb269bca775cb3ca8b6ceafd1b6",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_178_23_6568.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_17_31_743",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 17,
+        "utf8Offset": 743,
+        "column": 31
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "before": "==",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 22,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_17_31_743.log",
+      "log_sha256": "3ee5e82ead4cf7c08ede5ae7e4fad4d3ccdbbcd67a809f3dbfad3652f6d092e0",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_17_31_743.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_17_52_764",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 764,
+        "column": 52,
+        "line": 17
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "before": "==",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 24,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_17_52_764.log",
+      "log_sha256": "0a47dc294ad9106931e410056bd31df0365df0f663fa6f72674086d1dcfb4b00",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_17_52_764.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_185_23_6767",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 6767,
+        "line": 185,
+        "column": 23
+      },
+      "snapshot": {
+        "before": "==",
+        "description": "changed == to !=",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 5,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_185_23_6767.log",
+      "log_sha256": "c571506795db56d121e72419f817d2b950e20981f9af04356b42e65f3a1ecdce",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_185_23_6767.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_197_33_7173",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 7173,
+        "column": 33,
+        "line": 197
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "after": "!=",
+        "before": "=="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 1,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_197_33_7173.log",
+      "log_sha256": "a7f67976b74b977337d0edf8f9504da84b59f250cc45afdc47fef9fc6695f23f",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_197_33_7173.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_208_23_7593",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "column": 23,
+        "utf8Offset": 7593,
+        "line": 208
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 3,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_208_23_7593.log",
+      "log_sha256": "9b87f1becc9d60794cd8c278dc76dbdbca8631b7c69871f3dc46859531a47bfc",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_208_23_7593.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_208_44_7614",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 208,
+        "column": 44,
+        "utf8Offset": 7614
+      },
+      "snapshot": {
+        "after": "!=",
+        "before": "==",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 3,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_208_44_7614.log",
+      "log_sha256": "9b87f1becc9d60794cd8c278dc76dbdbca8631b7c69871f3dc46859531a47bfc",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_208_44_7614.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_208_64_7634",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 7634,
+        "column": 64,
+        "line": 208
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 3,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_208_64_7634.log",
+      "log_sha256": "9b87f1becc9d60794cd8c278dc76dbdbca8631b7c69871f3dc46859531a47bfc",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_208_64_7634.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_209_31_7677",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 209,
+        "utf8Offset": 7677,
+        "column": 31
+      },
+      "snapshot": {
+        "description": "changed <= to >=",
+        "before": "<=",
+        "after": ">="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 3,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_209_31_7677.log",
+      "log_sha256": "9b87f1becc9d60794cd8c278dc76dbdbca8631b7c69871f3dc46859531a47bfc",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_209_31_7677.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_210_69_7778",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 210,
+        "utf8Offset": 7778,
+        "column": 69
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "before": "==",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 4,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_210_69_7778.log",
+      "log_sha256": "65780908b2b1c189b674297cbaaef0c652d924a054cd9e748f5e1fff0e25a6ca",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_210_69_7778.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_254_26_9350",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 254,
+        "column": 26,
+        "utf8Offset": 9350
+      },
+      "snapshot": {
+        "after": "!=",
+        "before": "==",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 3,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_254_26_9350.log",
+      "log_sha256": "5def69df2ac437162b8116f5a483a38dcfe50d69c7668257ac7a879f396d9032",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_254_26_9350.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_256_28_9434",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 9434,
+        "column": 28,
+        "line": 256
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 8,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_256_28_9434.log",
+      "log_sha256": "8e2f9cfa95caec0434049a3d0fa703f0b0c7d37f173ff58916324ea0e1564760",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_256_28_9434.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_260_36_9578",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 9578,
+        "column": 36,
+        "line": 260
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "before": "==",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 5,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_260_36_9578.log",
+      "log_sha256": "35c0c353eba73524e6932d9f2ff81a2935fd9e6e316db1d5cc53682001e24a52",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_260_36_9578.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_261_59_9669",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "column": 59,
+        "line": 261,
+        "utf8Offset": 9669
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 4,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_261_59_9669.log",
+      "log_sha256": "0361f74a891f5a30d555c5d094708472efee2acaaaa1e84159eb06b90d711deb",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_261_59_9669.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_263_42_9802",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 9802,
+        "column": 42,
+        "line": 263
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "before": "==",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 3,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_263_42_9802.log",
+      "log_sha256": "78f41c5f5062cb82a34a83eceb37dda171372f66745f03484d4b22dbbcd75bb2",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_263_42_9802.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_264_29_9871",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 264,
+        "column": 29,
+        "utf8Offset": 9871
+      },
+      "snapshot": {
+        "before": "==",
+        "description": "changed == to !=",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 6,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_264_29_9871.log",
+      "log_sha256": "3033ae51de32d2f2e959fa9723ffa54130b43a96ec494729600f62780a0bf54b",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_264_29_9871.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_268_25_10031",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 268,
+        "column": 25,
+        "utf8Offset": 10031
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 51,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_268_25_10031.log",
+      "log_sha256": "972be91dc0f03f5e5cff72de67393d223e17e066a6e3ab2d5bf7c7aa27b8a793",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_268_25_10031.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_281_28_10458",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 281,
+        "column": 28,
+        "utf8Offset": 10458
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 51,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_281_28_10458.log",
+      "log_sha256": "5607502d8e08387278522aa58d1fc380bc02f7b970175c3280dc5c7482a4934a",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_281_28_10458.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_287_28_10702",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 10702,
+        "line": 287,
+        "column": 28
+      },
+      "snapshot": {
+        "after": "!=",
+        "before": "==",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 118,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_287_28_10702.log",
+      "log_sha256": "1335e8419768c695cb6f7646558465bf965c84164d41df981db2b3c9ded07167",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_287_28_10702.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_297_27_11226",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "column": 27,
+        "utf8Offset": 11226,
+        "line": 297
+      },
+      "snapshot": {
+        "after": "!=",
+        "before": "==",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 2,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_297_27_11226.log",
+      "log_sha256": "fea5fc808b9f49a4cba2200165ec3749c8317f5e05dd0edc1b937b069faeb788",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_297_27_11226.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_302_63_11471",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "column": 63,
+        "line": 302,
+        "utf8Offset": 11471
+      },
+      "snapshot": {
+        "before": "==",
+        "description": "changed == to !=",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 2,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_302_63_11471.log",
+      "log_sha256": "8ee107767ba5623b5dc0afbfeb3a5b11490eca0df455d3fb6f594d8cb592e940",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_302_63_11471.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_310_25_11927",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 11927,
+        "column": 25,
+        "line": 310
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "after": "!=",
+        "before": "=="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 72,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_310_25_11927.log",
+      "log_sha256": "006cfb9f4f4515f3df99cd7d761862920469682a2e8b4508bcff0ed78e6241b9",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_310_25_11927.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_334_33_12692",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 334,
+        "column": 33,
+        "utf8Offset": 12692
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "before": "==",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 17,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_334_33_12692.log",
+      "log_sha256": "b8627cf1384d0ef6c9871f8c9875c624ad1b4ff24891b6183b6a23edd178dd0f",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_334_33_12692.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_334_69_12728",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "column": 69,
+        "line": 334,
+        "utf8Offset": 12728
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "after": "!=",
+        "before": "=="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 17,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_334_69_12728.log",
+      "log_sha256": "b8627cf1384d0ef6c9871f8c9875c624ad1b4ff24891b6183b6a23edd178dd0f",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_334_69_12728.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_335_31_12769",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 12769,
+        "line": 335,
+        "column": 31
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 17,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_335_31_12769.log",
+      "log_sha256": "b8627cf1384d0ef6c9871f8c9875c624ad1b4ff24891b6183b6a23edd178dd0f",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_335_31_12769.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_335_59_12797",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 12797,
+        "column": 59,
+        "line": 335
+      },
+      "snapshot": {
+        "description": "changed == to !=",
+        "before": "==",
+        "after": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 16,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_335_59_12797.log",
+      "log_sha256": "bb63fe381f7533e4cfdb57caa491163187519c3a576cc08764ee0cddd228ecaa",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_335_59_12797.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_335_83_12821",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 12821,
+        "line": 335,
+        "column": 83
+      },
+      "snapshot": {
+        "after": "!=",
+        "before": "==",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 17,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_335_83_12821.log",
+      "log_sha256": "b8627cf1384d0ef6c9871f8c9875c624ad1b4ff24891b6183b6a23edd178dd0f",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_335_83_12821.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_336_32_12860",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 336,
+        "utf8Offset": 12860,
+        "column": 32
+      },
+      "snapshot": {
+        "after": "!=",
+        "description": "changed == to !=",
+        "before": "=="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 21,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_336_32_12860.log",
+      "log_sha256": "e0958def5d3bddee07c48657a7279e2753817bc393ac89048674e6b8734d75c7",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_336_32_12860.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_336_60_12888",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 12888,
+        "line": 336,
+        "column": 60
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 18,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_336_60_12888.log",
+      "log_sha256": "5e4510b0e60a08742d331702e104df319bb39d500fe670dbc158a2a6e4bd26cd",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_336_60_12888.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_337_45_12940",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "line": 337,
+        "column": 45,
+        "utf8Offset": 12940
+      },
+      "snapshot": {
+        "before": "==",
+        "after": "!=",
+        "description": "changed == to !="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 17,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_337_45_12940.log",
+      "log_sha256": "b8627cf1384d0ef6c9871f8c9875c624ad1b4ff24891b6183b6a23edd178dd0f",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_337_45_12940.json"
+    },
+    {
+      "id": "NavigationState_RelationalOperatorReplacement_60_14_2372",
+      "operator": "RelationalOperatorReplacement",
+      "position": {
+        "utf8Offset": 2372,
+        "column": 14,
+        "line": 60
+      },
+      "snapshot": {
+        "after": "==",
+        "description": "changed != to ==",
+        "before": "!="
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 52,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RelationalOperatorReplacement_60_14_2372.log",
+      "log_sha256": "921148299c4b4f47e6334e4f69322cc62d68c19cc0203028ce3f8b331d68765b",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RelationalOperatorReplacement_60_14_2372.json"
+    },
+    {
+      "id": "NavigationState_RemoveSideEffects_304_76_11645",
+      "operator": "RemoveSideEffects",
+      "position": {
+        "line": 304,
+        "utf8Offset": 11645,
+        "column": 76
+      },
+      "snapshot": {
+        "after": "removed line",
+        "before": "showHiddenMedicationSettings();",
+        "description": "removed line"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 4,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_RemoveSideEffects_304_76_11645.log",
+      "log_sha256": "cc46304448a1d7aedc40f3f7087612f02ea427f8a93b0a7c0240a9e18b70813a",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_RemoveSideEffects_304_76_11645.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_130_74_4962",
+      "operator": "SwapTernary",
+      "position": {
+        "utf8Offset": 4962,
+        "column": 74,
+        "line": 130
+      },
+      "snapshot": {
+        "after": "drafts[$0]?.isDirty == true  ? nil :  $0",
+        "before": "drafts[$0]?.isDirty == true ? $0 : nil",
+        "description": "swapped ternary operator"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 14,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_130_74_4962.log",
+      "log_sha256": "0886630b68691e5df4b82872ebe7bbe0334499fa47365d4a8e2c647903243a66",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_130_74_4962.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_131_77_5040",
+      "operator": "SwapTernary",
+      "position": {
+        "line": 131,
+        "column": 77,
+        "utf8Offset": 5040
+      },
+      "snapshot": {
+        "after": "drafts[.medication]?.isDirty == true  ? nil :  .medication",
+        "description": "swapped ternary operator",
+        "before": "drafts[.medication]?.isDirty == true ? .medication : nil"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 27,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_131_77_5040.log",
+      "log_sha256": "0b4a8e675a07f3c0269492f1e3a9728088ff6436c38bae702543fcba152ca5c6",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_131_77_5040.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_133_74_5132",
+      "operator": "SwapTernary",
+      "position": {
+        "utf8Offset": 5132,
+        "column": 74,
+        "line": 133
+      },
+      "snapshot": {
+        "after": "drafts[$0]?.isDirty == true  ? nil :  $0",
+        "description": "swapped ternary operator",
+        "before": "drafts[$0]?.isDirty == true ? $0 : nil"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 21,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_133_74_5132.log",
+      "log_sha256": "0433907439898b565fcdd7b9f2fc267e63380deb259bfb89d47d40e9cdf87af9",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_133_74_5132.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_197_83_7223",
+      "operator": "SwapTernary",
+      "position": {
+        "utf8Offset": 7223,
+        "column": 83,
+        "line": 197
+      },
+      "snapshot": {
+        "description": "swapped ternary operator",
+        "before": "focus = editingKind == nil ? visibleFocus(for: selected) : .draftInput",
+        "after": "focus = editingKind == nil  ? .draftInput :  visibleFocus(for: selected)"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 1,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_197_83_7223.log",
+      "log_sha256": "a7f67976b74b977337d0edf8f9504da84b59f250cc45afdc47fef9fc6695f23f",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_197_83_7223.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_254_72_9396",
+      "operator": "SwapTernary",
+      "position": {
+        "column": 72,
+        "line": 254,
+        "utf8Offset": 9396
+      },
+      "snapshot": {
+        "description": "swapped ternary operator",
+        "before": "route == .settings ? .medicationSetting : .globalAdd",
+        "after": "route == .settings  ? .globalAdd :  .medicationSetting"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 3,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_254_72_9396.log",
+      "log_sha256": "5def69df2ac437162b8116f5a483a38dcfe50d69c7668257ac7a879f396d9032",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_254_72_9396.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_256_70_9476",
+      "operator": "SwapTernary",
+      "position": {
+        "column": 70,
+        "utf8Offset": 9476,
+        "line": 256
+      },
+      "snapshot": {
+        "after": "destination == .today  ? .root(destination) :  .todayEnd",
+        "description": "swapped ternary operator",
+        "before": "destination == .today ? .todayEnd : .root(destination)"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 8,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_256_70_9476.log",
+      "log_sha256": "8e2f9cfa95caec0434049a3d0fa703f0b0c7d37f173ff58916324ea0e1564760",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_256_70_9476.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_261_119_9729",
+      "operator": "SwapTernary",
+      "position": {
+        "utf8Offset": 9729,
+        "column": 119,
+        "line": 261
+      },
+      "snapshot": {
+        "before": "origin.destination == .meds && !medicationEnabled ? .today : origin.destination",
+        "description": "swapped ternary operator",
+        "after": "origin.destination == .meds && !medicationEnabled  ? origin.destination :  .today"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 8,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_261_119_9729.log",
+      "log_sha256": "a6c069b844567adddcd10ba60ce9f15b1376619438e8998384c149dbf86da1f0",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_261_119_9729.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_263_82_9842",
+      "operator": "SwapTernary",
+      "position": {
+        "line": 263,
+        "utf8Offset": 9842,
+        "column": 82
+      },
+      "snapshot": {
+        "after": "paths[destination] = destination == origin.destination  ? [] :  origin.path",
+        "before": "paths[destination] = destination == origin.destination ? origin.path : []",
+        "description": "swapped ternary operator"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 3,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_263_82_9842.log",
+      "log_sha256": "78f41c5f5062cb82a34a83eceb37dda171372f66745f03484d4b22dbbcd75bb2",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_263_82_9842.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_264_77_9919",
+      "operator": "SwapTernary",
+      "position": {
+        "utf8Offset": 9919,
+        "line": 264,
+        "column": 77
+      },
+      "snapshot": {
+        "before": "focus = destination == origin.destination ? origin.focus : .todayEnd",
+        "description": "swapped ternary operator",
+        "after": "focus = destination == origin.destination  ? .todayEnd :  origin.focus"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 6,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_264_77_9919.log",
+      "log_sha256": "3033ae51de32d2f2e959fa9723ffa54130b43a96ec494729600f62780a0bf54b",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_264_77_9919.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_297_73_11272",
+      "operator": "SwapTernary",
+      "position": {
+        "utf8Offset": 11272,
+        "line": 297,
+        "column": 73
+      },
+      "snapshot": {
+        "before": "focus = route == .settings ? .medicationSetting : .globalAdd",
+        "after": "focus = route == .settings  ? .globalAdd :  .medicationSetting",
+        "description": "swapped ternary operator"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 2,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_297_73_11272.log",
+      "log_sha256": "fea5fc808b9f49a4cba2200165ec3749c8317f5e05dd0edc1b937b069faeb788",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_297_73_11272.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_302_127_11535",
+      "operator": "SwapTernary",
+      "position": {
+        "column": 127,
+        "utf8Offset": 11535,
+        "line": 302
+      },
+      "snapshot": {
+        "description": "swapped ternary operator",
+        "before": "selected == .today && path(for: .today).isEmpty ? .todayFood : .globalAdd",
+        "after": "selected == .today && path(for: .today).isEmpty  ? .globalAdd :  .todayFood"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 3,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_302_127_11535.log",
+      "log_sha256": "ac296f87df658f6090c7186e8a99ef0410017a49a2299d2b7cf9656717c51753",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_302_127_11535.json"
+    },
+    {
+      "id": "NavigationState_SwapTernary_306_117_11799",
+      "operator": "SwapTernary",
+      "position": {
+        "line": 306,
+        "utf8Offset": 11799,
+        "column": 117
+      },
+      "snapshot": {
+        "before": "path(for: .meds).isEmpty ? .medicationEditor : .globalAdd",
+        "after": "path(for: .meds).isEmpty  ? .globalAdd :  .medicationEditor",
+        "description": "swapped ternary operator"
+      },
+      "raw_outcome": "runtimeError",
+      "strict_classification": "assertion_killed",
+      "assertion_kill_counted": true,
+      "exit_code": 1,
+      "assertion_failure_count": 1,
+      "log": "evidence/P0-05-swift-mutation-repair/full-frozen57.logs/NavigationState_SwapTernary_306_117_11799.log",
+      "log_sha256": "6ecafc918bdce6375e9b65854cc2256a4fe40f770554679056950b2bc31e42b3",
+      "receipt": "evidence/P0-05-swift-mutation-repair/full-frozen57.receipts/NavigationState_SwapTernary_306_117_11799.json"
+    }
+  ]
+}

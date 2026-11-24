@@ -1,0 +1,44 @@
+{
+  "reviewer": "/root/security_review",
+  "scope": "Read-only generated-project/source membership and settings review only",
+  "result": "passed_static_project_integration_only",
+  "checks": {
+    "pbx_parses_as_plist": true,
+    "both_library_products_in_app": true,
+    "both_library_products_linked": true,
+    "every_current_UI_file_is_app_source": true,
+    "UI_source_files_exactly_once": true,
+    "host_source_in_app": true,
+    "UI_imports_StudyPersistence": true,
+    "YAML_references_receipt_product": true,
+    "all_generation_input_output_hashes_current": true,
+    "no_health_or_URL_scheme_in_info": true,
+    "Swift6_strict_iOS18_signing_disabled": true
+  },
+  "app_sources": [
+    "NavigationStudyApp.swift",
+    "NavigationStudyView.swift",
+    "StudyFlowView.swift"
+  ],
+  "package_products": [
+    "NavigationState",
+    "StudyPersistence"
+  ],
+  "input_sha256": {
+    "Prototypes/Navigation/project.yml": "0e09e14266598c9bd9bd560633c8f9bf59e9496e1289cf407529d45084fa3001",
+    "Prototypes/Navigation/NavigationStudy.xcodeproj/project.pbxproj": "8ebe6dda1e78a52f4f717cc633f213f3f4cb32634479a5f83b3deedbcf9b105e",
+    "Prototypes/Navigation/Generated/NavigationStudy-Info.plist": "bd24b79818f6f437896da6986aa7fee0c13c66b25dbfdbe02e386e2d83a01b40",
+    "evidence/P0-06-prototype-project-refresh/generation.json": "744174e3e2fb4ce8db6bbf8537aafa1ed3fe2d684f831c8d2d6df7eef125423a",
+    "Prototypes/Navigation/Package.swift": "f3f4f750f4b4ea77e324318d9abc542fee6c46739fa4c20b3341434f629f4202",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift": "a5be499f03a95535a229e78e1761341b4cdccd634fbb64ec93725feea2119f9b",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "aa735477c1031132c6ec1953011a0c1c692f0f923f865652d65f418eb962660a"
+  },
+  "native_semantic_build_or_runtime_pass": false,
+  "phase_gate_passed": false,
+  "findings": [],
+  "limits": [
+    "No iOS semantic build, simulator/device/UI/VoiceOver or participant test was executed.",
+    "The full current-source SwiftUI semantic typecheck remains blocked by missing SwiftUIMacros; structural membership is not framework compatibility.",
+    "Package model/check files are linked through local products rather than duplicate direct app source memberships."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "task_id": "P0-04-policy-preparation",
+  "work_package_id": "P0-04",
+  "as_of": "2026-11-14",
+  "preparation_scope": "Candidate policy/claim review and original content production preparation only",
+  "owner": "/root/policy_preparation",
+  "independent_review": {
+    "reviewer": "/root/security_review",
+    "result": "passed_for_preparation_scope",
+    "evidence": "evidence/P0-03-threat-review/P0-04-independent-review.json",
+    "test_evidence": "evidence/P0-03-threat-review/P0-04-independent-tests.txt",
+    "scope_limit": "Independent engineering preparation only, no clinical/legal qualification or runtime assurance."
+  },
+  "baseline": "evidence/P0-execution/baseline.json",
+  "command": "python3 -m unittest discover -s Resources/Review -p 'test_*.py' -v",
+  "environment": {
+    "python": "3.9.6",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "test_result": {
+    "state": "passed",
+    "test_count": 14,
+    "artifact": "evidence/P0-04-policy-preparation/resource-tests.txt"
+  },
+  "artifacts": [
+    {
+      "path": "Resources/Clinical/approval-evidence.template.v1.json",
+      "sha256": "3e0c91189fe9ed441aca58f0fd4149ef90e82a9efaf8d7a236c7bd824fb22614"
+    },
+    {
+      "path": "Resources/Clinical/availability.preparation.v1.json",
+      "sha256": "f3d86a5c59b199cd40e944b43db45db389211d35bc38e58cfae7886df048d167"
+    },
+    {
+      "path": "Resources/Clinical/review-dossiers.preparation.v1.json",
+      "sha256": "fe45d3a83eba4269bde6d9815a4da9a5056515ff7c5680233585a999fbc75e9c"
+    },
+    {
+      "path": "Resources/Content/inventory.preparation.v1.json",
+      "sha256": "1ed71a815513b2636a003a00c3cdb1e0f56b5627b33ba05483fff72756e32661"
+    },
+    {
+      "path": "Resources/Content/production-checklist.md",
+      "sha256": "f555a373cc537635003f7a8318bcf9717d1e140e6b2db8a86b993398ad59ac20"
+    },
+    {
+      "path": "Resources/README.md",
+      "sha256": "68b382a3bdf0cf5426cdcfc2157cdbcfc3ec67cbb6ea4fb8a00fba866d395ce6"
+    },
+    {
+      "path": "Resources/Review/test_preparation.py",
+      "sha256": "1b85bcf5127062436275b48142b44e329e4cbe8f9301984b1a99200c3df04337"
+    }
+  ],
+  "not_established": [
+    "Clinical or legal approval",
+    "Native unavailable-state UI or policy-loader behavior",
+    "Runtime consent enforcement",
+    "Validated metabolic/medication estimate",
+    "Final educational content, rights or media accessibility",
+    "A phase mutation score or phase completion"
+  ],
+  "downstream_unresolved": [
+    {
+      "decision_id": "O002",
+      "owner_roles": [
+        "CLINICAL"
+      ],
+      "missing": "Named qualified review and signed eligibility/target/stop/symptom policy fixtures"
+    },
+    {
+      "decision_id": "O003",
+      "owner_roles": [
+        "CLINICAL"
+      ],
+      "missing": "Approved nutrition/hydration/weight/score methods and independent boundary fixtures"
+    },
+    {
+      "decision_id": "O004",
+      "owner_roles": [
+        "CLINICAL",
+        "LEAD"
+      ],
+      "missing": "Intended-use determination, independent original model/evidence/uncertainty or explicit scope decision"
+    },
+    {
+      "decision_id": "O009",
+      "owner_roles": [
+        "CONTENT",
+        "CLINICAL"
+      ],
+      "missing": "Final authored/source-checked/rights-cleared content, media/transcripts, review dates and maintenance owner"
+    },
+    {
+      "decision_id": "O015",
+      "owner_roles": [
+        "CLINICAL",
+        "SECURITY",
+        "LEAD"
+      ],
+      "missing": "Audience/tracking/symptom/regulatory review plus separate drug-specific model validation if estimation is pursued"
+    }
+  ],
+  "mutation_scope_note": "No runtime implementation is added. The Python file is a resource-acceptance test suite; JSON/Markdown preparation artifacts contain no executable policy algorithm. Root runs mutation tests for executable P0 tooling and records artifact scope separately."
+}

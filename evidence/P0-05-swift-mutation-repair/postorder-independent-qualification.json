@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "/root/contract_baseline/muter_activation_audit",
+  "result": "passed_bounded_tool_self_qualification_only",
+  "actual_expected57_ids_reconstructed_and_emitted_exactly": true,
+  "actual_source_expressions_and_metadata_match": true,
+  "independently_repeated_same_binary_off_outer_on_off_inner_on_off": true,
+  "repeated_actual_results": {
+    "before_off": "22 scenarios,80098 assertions,0failures;exit0",
+    "outer_on": "14 scenarios,79169 assertions,2669failures;exit1",
+    "middle_off": "22 scenarios,80098 assertions,0failures;exit0",
+    "previously_missing_inner_on": "19 scenarios,80098 assertions,3failures;exit1",
+    "after_off": "22 scenarios,80098 assertions,0failures;exit0"
+  },
+  "same_binary_sha256": "dc4c51fbf9e7f30f9c79cef77e69584ec09886482d3e62cd468a9b1827393d59",
+  "adapter_multiple_unknown_ID_and_nonassertion_classifications_reviewed": true,
+  "full_mutation_score_claimed": false,
+  "phase_gate_passed": false,
+  "evidence_reviewed": [
+    "postorder-qualification.json",
+    "postorder-adapter-materialization.json",
+    "postorder-adapter-baseline.json"
+  ],
+  "qualification_sha256": "90b3f362641522ef8211a5ca618bf7c8ec0b42e232acfeff1106848cb95a2f02"
+}

@@ -1,0 +1,36 @@
+{
+  "task": "P0-06-study-choice-restoration",
+  "version": 1,
+  "persisted_exact_fields": {
+    "schemaVersion": "integer1",
+    "generation": "opaque UUID",
+    "returnCardDismissed": "Boolean"
+  },
+  "excluded_payload": [
+    "draft_text",
+    "history",
+    "experience",
+    "eligibility",
+    "plans",
+    "timers",
+    "links",
+    "accounts",
+    "health_text",
+    "consent"
+  ],
+  "actor_boundary": "One actor owns the private URL per process; synchronous file port prevents await/reentrancy during read/compare/atomic_write. No cross_actor_or_process_CAS_lock.",
+  "late_write_rule": "Expected bytes must still match, except explicit reset may absorb only its captured prior generation. Another new generation never matches the old reset/save.",
+  "UI_rule": "Purpose+token+identity+expected_generation must match current request before a result can change presentation. No saved/reset confirmation before storage returns saved.",
+  "cancellation_rule": "Cancel stops waiting/invalidates token. If write already executed, outcome remains unknown until reload; no rollback claim.",
+  "file_rules": [
+    "bounded4096bytes_plus_one_sentinel_read",
+    "regular_file_only",
+    "file_URL_only",
+    "atomic_replacement_and_file_synchronize",
+    "backup_excluded_parent_and_file",
+    "private_POSIX_directory_file_modes",
+    "iOS_complete_file_protection_requested_but_unverified"
+  ],
+  "recovery": "Explicit study-only reset can replace bounded malformed/future receipt; unreadable/oversized data stays unavailable and reset unconfirmed.",
+  "migration": "No production migration; unsupported versions never silently adopted."
+}

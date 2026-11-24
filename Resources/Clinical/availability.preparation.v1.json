@@ -1,0 +1,75 @@
+{
+  "preparation_format_version": 1,
+  "resource_id": "clinical-availability.preparation.v1",
+  "as_of": "2026-11-14",
+  "status": "preparation_only_not_runtime_policy",
+  "approval_status": "unreviewed",
+  "approval": null,
+  "eligibility_default": "unknownIncomplete",
+  "clinical_policy_version": null,
+  "clinical_rules": null,
+  "target_formulas": null,
+  "estimate_models": null,
+  "decision_gates": {
+    "O002": {
+      "state": "unresolved",
+      "blocks": [
+        "fastingRecommendations",
+        "fastingPlanIssuance",
+        "fastingReminderEligibility",
+        "restrictionFocusedChallenges"
+      ]
+    },
+    "O003": {
+      "state": "unresolved",
+      "blocks": [
+        "personalizedHydrationTargets",
+        "personalizedProteinTargets",
+        "nutritionScoring",
+        "weightGoalBoundaries"
+      ]
+    },
+    "O004": {
+      "state": "unresolved",
+      "blocks": [
+        "personalizedMetabolicEstimate",
+        "metabolicActivityFeedback",
+        "timeBasedPhysiologicalStageClaims"
+      ]
+    },
+    "O009": {
+      "state": "unresolved",
+      "blocks": [
+        "publishHealthEducation",
+        "publishClinicalHelpCopy"
+      ]
+    },
+    "O015": {
+      "state": "unresolved",
+      "blocks": [
+        "realUserMedicationTracking",
+        "medicationScheduleReminderPolicy",
+        "medicationGuidance",
+        "medicationLevelEstimate"
+      ]
+    }
+  },
+  "unavailable_result": {
+    "kind": "unavailable",
+    "reason_code": "qualified_review_required",
+    "model_version": null,
+    "estimated_value": null,
+    "uncertainty": null
+  },
+  "recovery_invariants": [
+    "endingExistingFastNeverRequiresClinicalApproval",
+    "nonFastingManualToolsRemainAvailable",
+    "unknownIsNotEligible",
+    "noNumericFallback",
+    "noInferredMedicationAdherence",
+    "noAutomaticConsent",
+    "unavailableDoesNotCompleteParity"
+  ],
+  "synthetic_fixture_restriction": "Synthetic development fixtures must be visibly tagged and cannot be loaded as production approval.",
+  "runtime_integration": "Not integrated. Future consumers require a reviewed loader, exact approved artifact/hash/scope and revocation checks. This JSON is not authorization."
+}

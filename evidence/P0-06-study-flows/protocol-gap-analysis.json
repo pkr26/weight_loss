@@ -1,0 +1,27 @@
+{
+  "task": "P0-06-study-flows",
+  "source": "evidence/P0-06-prototype-readiness/scenarios.json",
+  "source_sha256": "e3592e30d6efc2e8e91cbd6a1c8f97de4374cb51368f019e6e60b0b0e398989b",
+  "scenario": "P0-NAV-04",
+  "step_index_zero_based": 2,
+  "exact_step": "Dismiss, change destination, relaunch and revisit.",
+  "expected_result_index_zero_based": 2,
+  "exact_expected_result": "Dismissed guidance is not repeated through another prototype channel.",
+  "data_category": "Synthetic UI study return-card dismissal and study identity, not production health history/plan/timer/record/outbox.",
+  "implemented": "One in-memory StudyFlowState supplies Today/reminder/Coach and retained tab views; choice is not reoffered except explicit new synthetic identity.",
+  "not_implemented": "Process termination and relaunch restoration. StudySession is process-memory only; no persistent dismissal fixture exists.",
+  "full_scenario_execution_state": "not_run",
+  "related_P0_06_acceptance": [
+    "Ordinary, disrupted and comeback flows have reviewed interaction findings.",
+    "Native prototype tests discoverable adaptation, voluntary non-fasting, return and understandable data states without guessing current Zero ordering."
+  ],
+  "scope_decision_owner": "LEAD /root",
+  "next_action": "Review whether a separately scoped study-state restoration is required and compatible, implement with synthetic-only privacy/reset/identity boundaries if so; do not pretend existing fixture persists or infer P2 protected record implementation is required in P0.",
+  "no_scope_waiver": true,
+  "other_external_acceptance": [
+    "Actual native build/UI/VoiceOver/large-text/dark/contrast/motion tests",
+    "Independent DESIGN/QA and actual participant findings",
+    "Current source-backed destination order and conditional Meds placement",
+    "Complete qualified current-source Swift mutation >95 percent"
+  ]
+}

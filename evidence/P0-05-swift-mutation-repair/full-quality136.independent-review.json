@@ -1,0 +1,61 @@
+{
+  "reviewer": "/root/security_review",
+  "reviewed_at_utc": "2026-11-15T06:28:30.419530+00:00",
+  "result": "passed_independent_supported_operator_host_subset_mutation_audit",
+  "scope": "Five frozen CLI-compilable model/persistence sources with46-scenario80644-assertion harness; no native/UI/whole-phase acceptance",
+  "eligible_total": 136,
+  "strict_assertion_killed": 136,
+  "survived": 0,
+  "ambiguous_or_infrastructure": 0,
+  "invalid_or_build_errors": 0,
+  "runtime_crashes": 0,
+  "timeouts": 0,
+  "strict_kill_rate_percent": 100.0,
+  "strict_above95": true,
+  "source_or_operator_exclusions": [],
+  "recomputed_operator_counts": {
+    "ChangeLogicalConnector": 11,
+    "RelationalOperatorReplacement": 103,
+    "RemoveSideEffects": 5,
+    "SwapTernary": 17
+  },
+  "recomputed_per_source": {
+    "NavigationState.swift": 57,
+    "StudyDismissalReceipt.swift": 3,
+    "StudyFlowState.swift": 50,
+    "StudyReceiptPresentation.swift": 15,
+    "StudyReceiptStore.swift": 11
+  },
+  "independent_checks": [
+    "All136 declared/materialized/raw/report/log/receipt IDs exactly match and are unique.",
+    "Every receipt names exactly its expected activation keyYES, exit1, completed assertion-failure summary and no generic fixture marker.",
+    "All136 retained raw output and receipt SHA256 values match report; actual FAIL counts and summary counts agree.",
+    "All136 pre/post execution binary hashes match the actual retained compiled binary.",
+    "Before/after inactive baselines match raw output SHA and46/80644/0 exit0.",
+    "Current5model/CLI/Package/wrapper hashes match frozen campaign inputs.",
+    "All4 default operator families retained with no exclusions/filter.",
+    "Actual unchanged-adapter foreign-IO control remains infrastructure/nonkill despite exit1 and1FAIL.",
+    "Original100/32/4 first136 report/raw/materialization/scope hashes remain unchanged; no reinterpretation."
+  ],
+  "actual_binary_sha256": "cdaf2e40c06a137b06a85badcf0b9a42a9bfda9b77335058f3e123892a8fa3a8",
+  "adapter_sha256": "79a8c625fe362aafe1a962d8c28bc680861fd2128b3d9389c6cadedcfc77bc2e",
+  "input_sha256": {
+    "evidence/P0-05-swift-mutation-repair/full-quality136.strict.json": "b04e567a3a4e026fcb24be79d06425596270d96252f49b053fe5bc1c06d3b081",
+    "evidence/P0-05-swift-mutation-repair/full-quality136.scope.json": "eae232804615f391ab81849db6013fe97d8ce14667e852de637b321b3abb724b",
+    "evidence/P0-05-swift-mutation-repair/full-quality136.materialization.json": "b5b18e9de2e7a0f1cf46a490c1b2daf25a37b6fb695047f0f32f014313f8d39f",
+    "evidence/P0-05-swift-mutation-repair/full-quality136.raw.json": "e7248ef5473ed233876decea32587bb66999027cf739761d9cd7176eede08fec",
+    "evidence/P0-05-swift-mutation-repair/full-quality136.before-baseline.txt": "7f68a827cdda2ed59d7fa508f163c2958b09a1a7782d5440939d94947415dbf8",
+    "evidence/P0-05-swift-mutation-repair/full-quality136.after-baseline.txt": "7f68a827cdda2ed59d7fa508f163c2958b09a1a7782d5440939d94947415dbf8"
+  },
+  "limits": [
+    "This is patched Muter upstream17+retained-AST/postorder patches, not an unmodified official release.",
+    "100percent covers supported operators in declared compiled subset; not every possible fault and not native SwiftUI/UI tests/iOS-only file protection.",
+    "UI-only protocol fixture source changed after host freeze; its new source/tests are explicitly outside this host campaign and remain native-not_run.",
+    "All16 native protocol cases, now11 authored UI methods, actual process/accessibility/participant/source-order acceptance remain open.",
+    "P0 and full product throughP8 remain incomplete; this report cannot alone advance a phase."
+  ],
+  "native_tests_executed_by_this_review": 0,
+  "mutation_or_baseline_rerun_by_this_review": false,
+  "whole_phase_scope_complete": false,
+  "phase_gate_passed": false
+}

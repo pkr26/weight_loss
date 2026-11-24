@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "/root",
+  "author": "/root/contract_baseline",
+  "scope": "Dependency candidate/source/checksum/version/manifest evidence only; no native or hosted CI compatibility approval",
+  "result": "passed_for_bounded_candidate_evidence",
+  "checks": [
+    {
+      "id": "xcodegen",
+      "archive_sha256_recomputed": true,
+      "binary_sha256_recomputed": true,
+      "version_exit_code": 0,
+      "version_output": "Version: 2.46.0\n"
+    },
+    {
+      "id": "swiftlint",
+      "archive_sha256_recomputed": true,
+      "binary_sha256_recomputed": true,
+      "version_exit_code": 0,
+      "version_output": "0.65.1\n"
+    },
+    {
+      "id": "swiftformat",
+      "archive_sha256_recomputed": true,
+      "binary_sha256_recomputed": true,
+      "version_exit_code": 0,
+      "version_output": "0.64.7\n"
+    },
+    {
+      "id": "deno",
+      "archive_sha256_recomputed": true,
+      "binary_sha256_recomputed": true,
+      "version_exit_code": 0,
+      "version_output": "deno 2.9.8 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3\n"
+    }
+  ],
+  "primary_license_files_checked": 9,
+  "exact_resolved_packages": 8,
+  "config_sha256": "de0549998f2c1c7c44b42618abf87ad0c461deae749854086c185ab6693d6bb8",
+  "not_verified": [
+    "Native/project generation/build",
+    "Integrated clean bootstrap",
+    "Complete transitive binary dependency/SBOM/vulnerability/privacy review",
+    "Docker/Postgres/Edge integration",
+    "Hosted immutable or equivalently guarded CI and supported OS/device coverage"
+  ],
+  "phase_gate_passed": false
+}

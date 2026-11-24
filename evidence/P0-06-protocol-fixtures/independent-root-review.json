@@ -1,0 +1,35 @@
+{
+  "reviewer": "/root",
+  "state": "passed_synthetic_UI_source_preparation_review_only",
+  "native_test_cases_authored": 11,
+  "native_test_cases_executed": 0,
+  "whole_protocol_cases_passed": 0,
+  "scope": "Read-only current UI/callback/test-source and exact frozen-router review; parser/static preparation, not semantic/native/participant acceptance",
+  "checks": [
+    "Both reset controls request the same review; Cancel callback only changes presentation state and requests no receipt/domain reset.",
+    "Explicit Confirm button is sole caller of existing memory+receipt reset; durable success still follows receipt storage.",
+    "End action is present inside review and uses existing End bridge without identity reset.",
+    "Shared original STUDY-ATTEMPT-A is on the existing Me active route; actual e431 route prepends Profile, matching Profile then Me Back sequence.",
+    "Retired/unreviewed examples use studyversion, unknownreview/noapprover and unavailablemodel truth, with manualdraft/End recovery; no live lesson/media/clinicalmodel supplied.",
+    "All literal11-test source identifiers resolve; all native cases remain unexecuted.",
+    "All5 compiled model/persistence/CLI/Package/Runner/wrapper hashes unchanged from verified136-point scope; UI is outside that score."
+  ],
+  "findings": [],
+  "review_reconciliation": [
+    "Root suspected dialog presentation-order issue; Apple documentation says actions run before automatic dismissal. No framework defect/fix claim; optional sole-button simplification retained.",
+    "Root initially assumed generic routeappend; actual immutable perform(.open) explicitly prepends Profile. Restored original preparedtest sequence is correct against source; no navigationbugfix claim."
+  ],
+  "primary_API_reference": "https://developer.apple.com/documentation/swiftui/view/confirmationDialog%28_%3AisPresented%3AtitleVisibility%3Aactions%3Amessage%3A%29",
+  "input_manifest_sha256": "84803d302d6fa3cf949a33efbf02413a02d41b814421c52117ed4435667dae31",
+  "current_UI_source_sha256": {
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "c08fdafedc87c1cbd3325d17c6c4b72d42a10e7e8ba4db3527950414a6fcc952",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift": "1bff688533bf7eaf346ba74d4444e9d665a78d89d42f3d34d16e4c730971f739",
+    "Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift": "35b55ea90afa42bd1d7aaddfd551b810d93269124248b1963eb92d6a9c37a527"
+  },
+  "limits": [
+    "No semantic SwiftUI/XCTest framework build or UI/dialog/selector/Back/scroll/focus/runtime execution.",
+    "No iOS process/file-protection, large-text/VoiceOver/appearance/participant result.",
+    "Full16 protocol scenarios remain not_run; current sourceorder/Meds placement evidence remains unknown."
+  ],
+  "phase_gate_passed": false
+}

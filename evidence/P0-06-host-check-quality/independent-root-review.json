@@ -1,0 +1,49 @@
+{
+  "reviewer": "/root",
+  "date_local": "2026-11-14",
+  "state": "passed_harness_diagnostics_and_behavior_checks_only",
+  "scope": "Independent code/input/log review and actual current host CLI rerun; no native or whole-phase acceptance",
+  "checks": [
+    "Private recorded sentinel can only be thrown after expect(false); both loops recognize only that exact sentinel, preserving all other generic fixture/IO errors.",
+    "Only expected-valid navigation constructors catch typed ProvisionalLayout.Invalid into an explicit assertion; invalid-input tests still exercise initializer/error contracts directly.",
+    "Pure model optionals and expected-readable revision now assert their required semantic state; actual URL/JSON/Data/OS exceptions retain generic markers.",
+    "New expiry check observes accepted clean preview review-state transition exactly once and no-disruption/same-day boundaries.",
+    "Repeated unchanged preference selections preserve card/draft without redundant review; a real detail change still reviews and cancellation preserves it.",
+    "Permission test first observes actual nonmissing CocoaError under denied owned fixture; unsupported denial setup stays a foreign fixture failure, never a pass.",
+    "All five model/persistence source hashes unchanged; original136 run remains100/32/4 without reclassification.",
+    "Copied-package known actual model fault yields explicit failures; injected actual Data IO exception retains generic marker.",
+    "UI-only copy corrects misleading no-durable-store claim; current parser/format evidence is separate from native execution."
+  ],
+  "findings": [],
+  "execution": {
+    "command": "swift run --package-path Prototypes/Navigation --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/root-restoration-review NavigationChecks",
+    "exit_code": 0,
+    "scenarios": 46,
+    "assertions": 80644,
+    "failures": 0,
+    "observed_permission_error_code": 257,
+    "evidence": "evidence/P0-continuation-2/navigation-checks-current46.txt"
+  },
+  "input_sha256": {
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+    "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift": "495cdf3e4080d6eabfb7173f669863583591d677ddfd2262a380049811ba5c9d",
+    "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift": "e11bdbf3edf59229cf90e5ce711a688c1a7be931f77461583c281b36e823f250",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift": "1686bc8d36f39d4ebaae412370195f2b70710d59b14acb3d376911bc771dfb9f",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift": "e6e6093baf58dc06181f3844e9ca03dcda6987e9501480198e0fbdb665fe918c",
+    "Prototypes/Navigation/Checks/NavigationCheckRunner/Runner.swift": "9a1d79a7f439da62b3f0d4de6594b4663e5f91fbe76bca9b611d519aadeda846",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift": "a2b61d6d9ebcd8ae4bc821a372ffebc076789c4ff162ebdd2b36990cda11de9e",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyFlowChecks.swift": "96c7bcb8318fda76d1550991dce1e4ec24094cd9ca81dce51c8dc7186ae8eb9b",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyReceiptChecks.swift": "cb54a9acfd52bc9701353d1d6ca0dd4741bb51a0feb305320090f0c925e9d83a",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "aa735477c1031132c6ec1953011a0c1c692f0f923f865652d65f418eb962660a",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift": "ee840020c8b01d17b67319cb2f3fb9b701830c5f9d89a40542e7946b45a6e0c1",
+    "Prototypes/Navigation/Package.swift": "f3f4f750f4b4ea77e324318d9abc542fee6c46739fa4c20b3341434f629f4202",
+    "Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift": "349bed0b6e50977b6cdeb819da2db7656b5c31abb6748e349b3a372ad0e5dfc3"
+  },
+  "diagnostic_control_report_sha256": "9fedc4bcaf5a4e274bd6bd6105964ce8a04c7f5f3d2a25b7823064c388a3ccf7",
+  "limits": [
+    "Fresh all136-point mutation rerun still pending; no repaired score is inferred from diagnostic probes.",
+    "Known model expected-result failure is distinguished from thrown foreign setup/IO exceptions under this controlled fixture environment; not a general OS failure detector.",
+    "No actual iOS/native/UI/a11y/process-protection/participant test has run."
+  ],
+  "whole_phase_accepted": false
+}

@@ -1,0 +1,11 @@
+Project: swiftPackageMacOS — mutantkit.yml sets project.kind to swiftPackageMacOS.
+Local packages: none outside the project
+10.75/13.28/15.72 load, 9681 MB free
+Sandbox workspace: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/navigation-readiness/.mutantkit/dry-run/sbx_ec3b90fbd31b07db5082
+Building baseline…
+Dry run build failed: The build exited with 1 before compilation; the build tool reported:
+
+error: ~/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/navigation-readiness/.mutantkit/dry-run/sbx_ec3b90fbd31b07db5082/Tests/NavigationStateTests/NavigationStateTests.swift:3:8 unable to resolve module dependency: 'XCTest'
+
+The failure cannot be attributed to the mutated source.
+/usr/bin/xcrun swift build --build-tests

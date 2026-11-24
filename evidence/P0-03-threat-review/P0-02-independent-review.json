@@ -1,0 +1,85 @@
+{
+  "reviewed_on": "2026-11-14",
+  "reviewer": "/root/security_review",
+  "author": "/root/contract_baseline",
+  "scope": "Independent engineering/security review of P0-02 offline fixture profile and validator only",
+  "result": "passed_for_bounded_fixture_profile",
+  "source_sha256": "a673faed530c8a5fd3168bf8d2bfe2fcb03fd741a60dbf9fb84f706c239fde64",
+  "checks": [
+    {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/validate_contracts.py"
+      ],
+      "exit_code": 0,
+      "output": "PASS: 17 synthetic contract fixtures; no runtime authorization verified\n"
+    },
+    {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_validate_contracts.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_accepted_requires_positive_int64_and_snapshot (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_all_identity_fields_required_and_typed (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_all_synthetic_fixtures_pass (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_canonical_revision_and_local_dependency_pass (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_client_owner_or_scope_not_authorization (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_conflict_bounds_and_duplicate_related_ids (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_consent_shape_binding_and_no_boolean_grant (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_disclosure_hash_and_safe_keys_reject_trailing_newlines (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_erased_retry_contains_only_replay_facts (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_exact_utc_milliseconds_and_real_calendar_date (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_invalid_precondition_union_and_nested_fields (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_local_only_medication_mode_cannot_enter_wire_envelope (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_payload_closed_and_required (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_per_command_partial_business_results (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_revision_int64_boundaries (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_safe_error_rejects_raw_exception_and_bool_type (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_schema_version_never_coerces_future_or_bool (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_unknown_command_and_aggregate_rejected (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_uuid_version_variant_and_encoding (test_validate_contracts.ContractBoundaryTests) ... ok\ntest_bad_fixture_reports_only_safe_path_and_keyword (test_validate_contracts.ContractSuiteTests) ... ok\ntest_contained_regular_symlink_is_allowed (test_validate_contracts.ContractSuiteTests) ... ok\ntest_empty_and_duplicate_manifest_fixtures_rejected (test_validate_contracts.ContractSuiteTests) ... ok\ntest_main_failure_never_prints_raw_values_or_paths (test_validate_contracts.ContractSuiteTests) ... ok\ntest_main_success_output_and_exit (test_validate_contracts.ContractSuiteTests) ... ok\ntest_mutated_identical_retry_bytes_rejected (test_validate_contracts.ContractSuiteTests) ... ok\ntest_schema_and_manifest_symlink_escape_rejected (test_validate_contracts.ContractSuiteTests) ... ok\ntest_symlink_escape_and_directory_cannot_be_fixture (test_validate_contracts.ContractSuiteTests) ... ok\ntest_unsafe_manifest_paths_rejected (test_validate_contracts.ContractSuiteTests) ... ok\ntest_collection_bounds_and_paths (test_validate_contracts.SchemaSubsetTests) ... ok\ntest_format_parser_and_safe_diagnostics (test_validate_contracts.SchemaSubsetTests) ... ok\ntest_json_types_do_not_coerce (test_validate_contracts.SchemaSubsetTests) ... ok\ntest_negative_size_constraints_and_malformed_nested_shapes_rejected (test_validate_contracts.SchemaSubsetTests) ... ok\ntest_oneof_exactly_one_and_sibling_constraints (test_validate_contracts.SchemaSubsetTests) ... ok\ntest_reference_target_must_be_schema_object (test_validate_contracts.SchemaSubsetTests) ... ok\ntest_references_must_be_known_local_definitions (test_validate_contracts.SchemaSubsetTests) ... ok\ntest_schema_rejects_unknown_keywords_types_and_formats (test_validate_contracts.SchemaSubsetTests) ... ok\ntest_string_bounds_and_numeric_limits (test_validate_contracts.SchemaSubsetTests) ... ok\ntest_supported_keywords_require_supported_value_forms (test_validate_contracts.SchemaSubsetTests) ... ok\n\n----------------------------------------------------------------------\nRan 38 tests in 0.138s\n\nOK\n"
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "CR01",
+      "finding": "Local-only medicationMode.setEnabled was permitted by service command enum.",
+      "result": "removed; independent validation probe now rejects it"
+    },
+    {
+      "id": "CR02",
+      "finding": "Trailing newlines were accepted in safe key and consent disclosure hash.",
+      "result": "portable exact-end patterns and hash length constraints; independent probes reject both"
+    },
+    {
+      "id": "CR03",
+      "finding": "Unsupported additionalProperties schema and malformed keyword forms could bypass intended restrictions.",
+      "result": "closed scalar/schema-form checks reject unsupported/negative/complex forms; independent probes reject them"
+    },
+    {
+      "id": "CR04",
+      "finding": "Fixture/schema/manifest symlink paths could escape suite.",
+      "result": "resolved contained regular-file checks; independent escape probe rejects outside symlink"
+    }
+  ],
+  "remaining_limits": [
+    "Proposed 0.1.0 profile, not complete domain/API freeze; other command payloads and aggregate snapshots deliberately remain unvalidated placeholders",
+    "No native Swift, TypeScript, SQL, API, identity, ownership, purpose authorization or idempotency/erasure behavior executed",
+    "No clinical/provider/legal approval or deployment; phase completion and >95-percent mutation evidence remain LEAD obligations"
+  ],
+  "input_sha256": {
+    "Contracts/README.md": "5a1d80875a0a3e55b65e572f659f969fcec5b104c359bdf9a8524e8fbbcb3cd9",
+    "Contracts/v1/fixtures/accepted.json": "82c14e6405798149130c8b494bd87c89e5c53466ad1721000bb46df119559c77",
+    "Contracts/v1/fixtures/account-unavailable.json": "0f0ec2f67b6869f48cc271c5913218fab95216dd465c14ee661465dfe0fe667d",
+    "Contracts/v1/fixtures/already-applied.json": "ad6fcb30fc794b7c330f875b2a5f0d7e0130aa5389fd343163cac33becf8b9a0",
+    "Contracts/v1/fixtures/blocked-dependency.json": "f67b3938972fcd88c4a6bdaf219cc6a2f22e7132c7750e13ac2752f7154d014e",
+    "Contracts/v1/fixtures/conflict.json": "df7673d2fc60827f2110f4b54bbe260453a8f47ebf4745b7a87df2e6d1f75602",
+    "Contracts/v1/fixtures/consent-grant.json": "f02e27a8a72920f4f7b1059bd836de7171254654aff4d25492f4e75bed28d0b1",
+    "Contracts/v1/fixtures/consent-receipt.json": "0bcaae3612843c5c826505bfbaf49b0c38d4384b39c8fb523a0d10ba4036f8e0",
+    "Contracts/v1/fixtures/consent-required.json": "dd1bf5492449219b8ea081691b1134be656b2fa05e19763da092ad52f8501261",
+    "Contracts/v1/fixtures/consent-revoke.json": "032647b87f8abacf1303acbe586fbf358e0bfde441a42112ee43e000ed1cd952",
+    "Contracts/v1/fixtures/erased-retry.json": "297b39a88eaa50b72d2ea6c517faf110efeeb1dc767ae615c1b2640e5a93066e",
+    "Contracts/v1/fixtures/fast-end-identical-retry.json": "dfe0bba8749f41b54c6b6bbb0248fe61b5744ae871f4c6fcc0c0c433f7b2bd0a",
+    "Contracts/v1/fixtures/fast-end-local-dependency.json": "0f505ac4efc021cf35044609a20d45a2c883c714f6c25e4bd04c192b2a60ce1c",
+    "Contracts/v1/fixtures/fast-end.json": "dfe0bba8749f41b54c6b6bbb0248fe61b5744ae871f4c6fcc0c0c433f7b2bd0a",
+    "Contracts/v1/fixtures/generation-mismatch.json": "1cc1a06ec4e84877e869ab2d29e9b6f7233b988fac7467f1c96613d95e0c81e6",
+    "Contracts/v1/fixtures/invalid.json": "fe69cd2eef3dca682f768c5b7022a3e563e29a0fac87d704e9b92fc7c1ccb7f0",
+    "Contracts/v1/fixtures/safe-denied-error.json": "2762f237598faa83970cf0ab2ac1a08a5276727c40269f138c0d13a355680732",
+    "Contracts/v1/fixtures/safe-retryable-error.json": "e2eede87704814db62181312c64d1e60bb6e9815f979eb2668f8056abf0762e2",
+    "Contracts/v1/manifest.json": "744f55fb735cac947a53197901b8b90302f78c9875b9a27cee00164cc4a97e27",
+    "Contracts/v1/openapi.json": "31e302bf3f5805c3acd4985465c73639d71e9a9bb48223ad1779a9799ffad81c",
+    "Contracts/v1/service.schema.json": "6b49598a47e6bb8e2d5f8f0b43a8bb18bc32e8196fd950962f8f7db9139a9db0",
+    "scripts/tests/test_validate_contracts.py": "1fd3f0aaa9bf7ebebeaa78ed7f871f9d815ddef1f16b7f74ea37c40fb63780ca",
+    "scripts/validate_contracts.py": "a673faed530c8a5fd3168bf8d2bfe2fcb03fd741a60dbf9fb84f706c239fde64"
+  }
+}

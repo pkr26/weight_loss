@@ -1,0 +1,330 @@
+{
+  "audit_id": "P0-continuation-2-acceptance-followup",
+  "reviewer": "/root/security_review",
+  "reviewed_at_utc": "2026-11-15T06:16:33.566286+00:00",
+  "scope": "Bounded read-only latest-evidence/canonical-criteria and all16 source/protocol review; only this audit file written, no tests/source research/environment or shared-source changes",
+  "goal_status_updated": false,
+  "objective_through_P8_complete": false,
+  "latest_actual_component_evidence": {
+    "host_baseline": {
+      "scenarios": 46,
+      "assertions": 80644,
+      "failures": 0
+    },
+    "prepared_native_test_methods": 8,
+    "executed_native_tests": 0,
+    "complete_protocol_cases_passed": 0,
+    "complete_protocol_cases_not_run": 16,
+    "fresh_full136_score": null,
+    "fresh_full136_state": "qualification_review_and_rerun_in_progress_no_score_inferred",
+    "historical_first136": "100 assertion kills/136 =73.52941176470588%;32 ambiguous nonkills and4 survivors retained without reclassification",
+    "native_or_product_requirements_verified": 0,
+    "phase_scope_complete": false,
+    "registry_lag": "Some shared narrative/component references still43/80611; current46/80644 manifest and independent run govern the actual host result. This lag is metadata to reconcile, not another implemented capability."
+  },
+  "literal_acceptance": {
+    "P0-05_AC2": {
+      "criterion": "Minimum OS and Watch testing gaps have a concrete coverage plan.",
+      "state": "met_for_planning_only",
+      "evidence": "Ten planned configurations, role/gate/acquisition routes and QA references independently reviewed; no execution claims.",
+      "not_required_for_this_P0_criterion": [
+        "Completed P9/P10 physical Watch/device matrix",
+        "Apple signing/TestFlight acquisition merely to run an unsigned simulator prototype"
+      ]
+    },
+    "P0-05_AC1": {
+      "criterion": "Exact tool, dependency and CI image versions are recorded with compatibility and license checks.",
+      "state": "partially_met_native_compatibility_and_complete_selected_environment_unresolved",
+      "met": "Four exact developer pins/hash/version/license checks; exact SDK graph/source candidate records; isolated engine startup/version/empty namespace/stop proof.",
+      "remaining": "Compatible full Xcode/SDK/test-framework/runtime selection and actual prototype compatibility proof; reconcile exact selected native/dependency/CI choices and license evidence without pretending a hosted label freezes an image.",
+      "boundary": "P1 owns full product bootstrap, local backend schema/RLS/Edge harness and repository CI/fresh-checkout execution. These cannot be invented as P0 prerequisite implementations. Native toolchain proposal/compatibility choice remains a real P0 obligation."
+    },
+    "P0-06": {
+      "state": "blocked_actual_native_source_order_and_participant_evidence_plus_bounded_UI_source_gaps",
+      "required": "Reviewed ordinary/disrupted/comeback findings; native accessibility/unavailable baseline; source-backed order/Meds placement; native draft/focus/link behavior and specified study flows.",
+      "host_is_not_native": true
+    }
+  },
+  "all16_source_branch_assessment": [
+    {
+      "scenario_id": "P0-NAV-01",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_routes_native_not_run",
+      "existing_source": "Today/global Add open a synthetic manual draft without account/payment; per-root navigation and Me history/Explore learning-challenge entry routes exist.",
+      "remaining_or_boundary": "Calendar/library/product records remain unavailable study destinations; this audit does not demand P6/P8 production data in P0."
+    },
+    {
+      "scenario_id": "P0-NAV-02",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_simulated_End_native_human_not_run",
+      "existing_source": "Sample End exists on Today/detail/editor/pending decision and bypasses pending synthetic choices while preserving drafts.",
+      "remaining_or_boundary": "Actual reachability/largest-text/VoiceOver and every participant finding End remain unexecuted; no real fast/timer is implemented."
+    },
+    {
+      "scenario_id": "P0-NAV-03",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_synthetic_flow_native_not_run",
+      "existing_source": "Fixed declared start/end/zone/source, future-day review/edit/accept/decline, staleness/expiry and common Today/reminder/Coach projections exist and have host invariants.",
+      "remaining_or_boundary": "Actual native interaction findings and participant understanding are still absent; this is not a P8 production planner."
+    },
+    {
+      "scenario_id": "P0-NAV-04",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_real_UI_receipt_adapter_native_process_not_run",
+      "existing_source": "Optional step/break/dismissal and exact three-field receipt have real-file fresh-store reload, cancellation/reset/generation guards. Authored UI case uses terminate/launch.",
+      "remaining_or_boundary": "No actual iOS process relaunch ran; other study choices/drafts remain ephemeral and receipt is not health-record persistence."
+    },
+    {
+      "scenario_id": "P0-NAV-05",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_synthetic_preferences_native_not_run",
+      "existing_source": "Explicit preference review/cancel/confirm retains sample card/drafts/history; eligibility is separate and unknown/unavailable does not grant prompts.",
+      "remaining_or_boundary": "Actual native control/focus and human interpretation remain unrun; no clinical eligibility or target rule is supplied."
+    },
+    {
+      "scenario_id": "P0-NAV-06",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_status_examples_native_human_not_run",
+      "existing_source": "Ten source-selected examples distinguish draft/local/queued/ack/conflict/stale/missing/known-zero/unavailable/export receipt and explanation-only recovery.",
+      "remaining_or_boundary": "No real Health permission/source/import/export/backend operation is implemented or inferred; tester interpretation remains to observe."
+    },
+    {
+      "scenario_id": "P0-NAV-07",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_typed_navigation_native_keyboard_focus_not_run",
+      "existing_source": "Per-root stacks, editor return points, retained draft/token and focus targets exist; permitted sheet minimization avoids an impossible simultaneous sheet/tab action.",
+      "remaining_or_boundary": "Actual keyboard/sheet/native focus behavior needs executable native runtime; CLI route state is not that result."
+    },
+    {
+      "scenario_id": "P0-NAV-08",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_symbolic_parser_native_lifecycle_not_run",
+      "existing_source": "Closed symbolic route input and parser reject unknown/private-ID/query/fragment/mutation-like inputs and preserve explicit draft resolution.",
+      "remaining_or_boundary": "Prototype scheme is deliberately unregistered; no final system URL contract or production record lookup is offered. Cold/warm symbolic navigation and actual native lifecycle remain to execute; do not invent a P0 account/database/system-URL implementation."
+    },
+    {
+      "scenario_id": "P0-NAV-09",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_optional_mode_route_source_order_external",
+      "existing_source": "Meds defaults off, symbolic hidden link resolves explicit Settings without enabling; only local Settings turns it on. Same navigation boundary cannot acquire a cloud/clinical grant.",
+      "remaining_or_boundary": "Real course download/sign-in consumers do not exist in P0 and must not be faked; their later integration must retain this contract. Exact insertion remains an external observation gap."
+    },
+    {
+      "scenario_id": "P0-NAV-10",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "prepared_mode_removal_native_VoiceOver_not_run",
+      "existing_source": "Selected removal resolves active and retained dirty drafts with separate save/discard/cancel; private Settings data route remains and focus resolves visibly in model.",
+      "remaining_or_boundary": "No actual medication reminders/history exist to claim cancellation/retention tests. Those real P4 behaviors and actual VoiceOver remain later/external evidence, not a demand to build production reminders in P0."
+    },
+    {
+      "scenario_id": "P0-NAV-11",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "small_identity_observability_gap_for_root_triage",
+      "existing_source": "Explore discovery and Me profile/achievement paths resolve the same typed active/completed Me route.",
+      "remaining_or_boundary": "NAV11 step2/expected2 asks comparison of the same synthetic active attempt identity; current route has no visible sample attempt ID/card. A static original sample identity on the shared route can make this observable without P7 progress/counting/social models."
+    },
+    {
+      "scenario_id": "P0-NAV-12",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "native_configuration_execution_gap",
+      "existing_source": "SwiftUI semantic controls and scroll containers are source-prepared.",
+      "remaining_or_boundary": "Actual compact/largest-text/light-dark/contrast/Bold Text/locale/pseudo-localization/time-format/44pt/contrast measurements need native runtime; no source token or parser result proves them. Fix concrete runtime defects when observed, rather than inventing cosmetic variants now."
+    },
+    {
+      "scenario_id": "P0-NAV-13",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "native_accessibility_execution_gap",
+      "existing_source": "Explicit focus bindings, labels and sample End/recovery paths are prepared without a per-second timer loop.",
+      "remaining_or_boundary": "Actual VoiceOver roles/rotor/focus/announcements need assistive-technology execution and input. Real timestamp timer behavior belongs P3; no real timer is claimed here."
+    },
+    {
+      "scenario_id": "P0-NAV-14",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "native_alternative_input_execution_gap",
+      "existing_source": "No compulsory custom animation/audio/haptic transition exists and unavailable/manual navigation routes are source-prepared.",
+      "remaining_or_boundary": "Actual Reduce Motion/Voice Control/Switch Control/keyboard checks remain unrun. Production charts/celebrations are unavailable; do not build P6/P7 behavior merely to fill this prototype."
+    },
+    {
+      "scenario_id": "P0-NAV-15",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "confirmed_missing_cancellable_identity_preview",
+      "existing_source": "Immediate synthetic clear resets routing/drafts/mode/receipt generation and rejects stale completions, but the visible clear button invokes it immediately.",
+      "remaining_or_boundary": "NAV15 step2/expected2 explicitly requests pending-input cancel/confirm preview. No current confirmation/cancel branch can preserve pre-clear draft/mode/stack. A UI-only explicit study clear review can reuse existing confirm effect and leave cancel unchanged; no production sign-out/outbox/reset semantics should be invented."
+    },
+    {
+      "scenario_id": "P0-NAV-16",
+      "protocol_execution_state": "not_run",
+      "source_assessment": "confirmed_missing_retired_review_version_fixture",
+      "existing_source": "Unknown eligibility and generic plan/Coach/Meds unavailable copy exist; manual routes and End are available.",
+      "remaining_or_boundary": "NAV16 step1/expected2 explicitly requests retired content and understandable current review/version state. Generic unavailable detail has no retired/unreviewed sample, study version, unknown review date or no-approver explanation. A static original fixture can close source preparation without P8 content/clinical models."
+    }
+  ],
+  "currently_actionable_P0_work": [
+    {
+      "id": "P0-UI-NAV16",
+      "kind": "confirmed_required_source_preparation",
+      "protocol_step": "P0-NAV-16 step1",
+      "expected_assertion": "P0-NAV-16 expected2, plus expected1/3",
+      "smallest_change": "Static synthetic original unreviewed/retired sample, explicit study version, unknown review date/no approver; no media/live advice; buttons to existing manual food and sample End.",
+      "not_authorized_as_product": "No content delivery, qualified approval, personalized estimate or medical model.",
+      "root_triage": "Requested; no implementation in this read-only task."
+    },
+    {
+      "id": "P0-UI-NAV15",
+      "kind": "confirmed_required_source_preparation",
+      "protocol_step": "P0-NAV-15 step2",
+      "expected_assertion": "P0-NAV-15 expected2/3",
+      "smallest_change": "Explicit UI-only pending study clear/switch/reset scope review with cancel preserving current sample state; confirm reuses existing clear/receipt operation. Keep End reachable and pending/unconfirmed receipt truth.",
+      "not_authorized_as_product": "No actual authentication, protected record erasure, domain outbox or production lifecycle substitute.",
+      "root_triage": "Requested; no implementation in this read-only task."
+    },
+    {
+      "id": "P0-UI-NAV11",
+      "kind": "small_observability_gap_root_triage",
+      "protocol_step": "P0-NAV-11 step2",
+      "expected_assertion": "P0-NAV-11 expected2",
+      "smallest_change": "Display one fixed original synthetic attempt ID/card on already-shared Me active route reached through Explore and Me.",
+      "not_authorized_as_product": "No P7 counting/progress/award/social join/share state.",
+      "root_triage": "Requested; route ownership is already correct, no new domain model needed."
+    },
+    {
+      "id": "P0-HOST-MUTATION",
+      "kind": "already_in_progress",
+      "work": "Finish actual unchanged136-point fresh campaign, preserve all outcomes, independently audit exact source/test/operator/activation/log/receipt/baseline hashes. Correct genuine surviving/misclassified behavior if demonstrated; no threshold reduction or exclusions.",
+      "score_now": null
+    }
+  ],
+  "after_these_bounded_tasks": {
+    "additional_concrete_independent_P0_implementation_identified": "None beyond the listed UI-source items and defects actually discovered by the pending campaign/native execution in this bounded review.",
+    "condition": "Root must first triage/complete listed protocol source gaps and finish fresh host verification; do not claim all meaningful work exhausted while they remain.",
+    "avoid": [
+      "Endless cosmetic variants or re-running unchanged passing host tests",
+      "Building P1 bootstrap/CI or P4/P6/P7/P8 domain systems under a P0 label",
+      "Treating source-prepared/native-not_run as a pass",
+      "Requiring P9 physical execution to satisfy the literal P0 coverage-plan criterion"
+    ],
+    "external_dependency_impasse_after_condition": "Once these concrete tasks are completed and no new actual defect is identified, further acceptance needs external native/artifact/source/participant availability. Root applies its repeated-blocker rule; this audit does not alter goal state."
+  },
+  "external_unblock_routes": [
+    {
+      "gate": "O014/native toolchain",
+      "current_fact": "Selected CLT lacks full Xcode/iPhone/watch SDK/test macros/frameworks/runtime; official acquisition investigation found no qualified noninteractive route. Existing-bundle Spotlight result is not proof of full-disk absence. MAS account/entitlement unknown and tested noninteractive privilege route unavailable.",
+      "concrete_input": "Usable compatible official Xcode bundle path or official authenticated user-operated archive/install with any required terms/component setup completed; do not ask for credentials or guess archive URLs. A paid developer membership is not required merely for official older download or unsigned simulator source tests.",
+      "next_steps": [
+        "Use process-local DEVELOPER_DIR for the supplied compatible bundle, verify exact Xcode/build/SDK/runtime/signature/integrity/terms state; no global switch is needed.",
+        "Record/select compatible exact pins and CI candidate/guard metadata; run doctor/generation and actual unsigned prototype native build/test scheme on an explicitly recorded supported runtime.",
+        "Resolve actual compile/UI defects, run8 authored checks and16 manual/native/a11y protocol cases, refresh current-source mutation/independent evidence."
+      ]
+    },
+    {
+      "gate": "O010/O013 navigation observation",
+      "current_fact": "Inspected current official public media do not show complete base order or mode-off/mode-on Meds insertion. Prose and provisional arrays cannot fill positional evidence.",
+      "concrete_input": "Adequate dated/versioned current official/public screenshots/video showing full destinations and relevant mode state, or an authorized observation/walkthrough for only the missing facts.",
+      "next_steps": [
+        "Record URL/date/version/mode/observations/limits and original assets only.",
+        "Freeze actual order/Meds placement only after evidence and independent design review; no mandatory login/purchase is inferred if adequate public media exists."
+      ]
+    },
+    {
+      "gate": "O010 actual native/participant/accessibility findings",
+      "current_fact": "No native participant or actual assistive-technology study ran; agents/synthetic personas cannot manufacture this evidence.",
+      "concrete_input": "Executable prototype plus explicitly authorized consenting adult study access/review/privacy arrangements and actual DESIGN/QA/accessibility input.",
+      "next_steps": [
+        "Use the existing short-task protocol and minimized synthetic fixtures; actual contact/recruitment needs its authorization.",
+        "Preserve all denominators/failures/withdrawals; at least5 of6 per critical task without rescue and no participant unable to find End; direct assistive-technology input as specified.",
+        "Record actual native configurations/findings/retest/independent review, separate from the optional later multiweek study."
+      ]
+    }
+  ],
+  "phase_advancement": {
+    "may_advance_to_P1_now": false,
+    "P1_through_P8": "not_started_and_gated_by_D033",
+    "why": [
+      "P0-05/P0-06 mandatory acceptance remains blocked.",
+      "Current host plan explicitly incomplete native/whole-phase scope and fresh136 score remains unknown.",
+      "Native/source-order/participant acceptance cannot be replaced with CLI score, generated project or source review."
+    ],
+    "ready_packages": [],
+    "no_backlog_bypass": true
+  },
+  "scope_reconciliation_note": {
+    "artifact": "config/dependency-candidates.json remaining_P0_05_acceptance",
+    "finding": "Historical candidate text includes full integrated repository/backend/CI and executed physical matrix as remaining P0 obligations. Current canonical backlog/phase plan and reviewed coverage clarify those P1/P9/P10 boundaries. Preserve candidate evidence as a historical partial packet; do not overblock P0 or use its wording to bypass phase order.",
+    "new_implementation_required_by_this_note": false
+  },
+  "input_sha256": {
+    "README.md": "4d115584cf6b2b563f1cb45180994a5229804243c483c75aaf116cb542eab534",
+    "docs/status.json": "de8d8a362155764a8ae2226c8c9af94208dbc650e817d5d2d9f0ae7743304624",
+    "docs/decisions.md": "35211abda1b009b6d672ef3494290a5127dddb483f04981f2518d8b75ed65a7b",
+    "docs/implementation-plan.md": "4422d9ec14e0ec12faa17a4c8c15da070da078762bbdaf6da0801e3b7c24895d",
+    "docs/backlog.json": "d78e5c3b2dbee1ca64e7c2859219ebce72d4c0334c110eb0dada231ee442848d",
+    "docs/agent-workflow.md": "7679c07d74506726fdb37aa285d6b89235c27299df1cc207dae4d708260a0e40",
+    "docs/phase-execution.md": "fda121df78233f7c0e30e43108397bf4c25810a8868c7bb697a9c91e4b06f4c6",
+    "docs/reviews/P0-06-prototype-protocol.md": "ae414920e6fa8b1146e8f701d070ba69b00fdecc1999988ff1a12125cb9d1069",
+    "evidence/P0-06-prototype-readiness/scenarios.json": "e3592e30d6efc2e8e91cbd6a1c8f97de4374cb51368f019e6e60b0b0e398989b",
+    "evidence/P0-06-host-check-quality/source-hashes.json": "fb51af926e3254c5948e318ec184f1d7e2054df192c1931b16123c5e4e066ea1",
+    "evidence/P0-06-host-check-quality/implementation-checks.json": "0098bc5c5b425c06abbd95dfd88efe9837959c386fce0fd48c7c3b1b6b3a4eb8",
+    "evidence/P0-06-host-check-quality/independent-root-review.json": "56fc62d0a56eaab5489f8c3423442bfe88df5e1bbdfe98a345d53208c5f65362",
+    "evidence/P0-06-study-choice-restoration/independent-root-review.json": "ba26c27358a6f1690bb36b25abc02acb32da7a20242d041703c3192380884f52",
+    "evidence/P0-06-native-flow-checks/prepared-cases.json": "18a1dd569135a34b6845a11c151ec2938aeac7489d4d5ac25cd5e18f542ec218",
+    "evidence/P0-06-native-flow-checks/independent-root-review.json": "7641eaf54a83c22d194957165674a39c956f41e5335700725b7cef74d5369eaa",
+    "evidence/P0-06-current-navigation-evidence/independent-root-review.json": "f79900ab453a91f0ec26c51a77178b9d1178e7ea003229e18d57391acf1ad3b7",
+    "evidence/P0-05-xcode-acquisition/route-assessment.json": "255c85cb945b7a4d47efa191c92f1a4e7f77778b622d97db519c44d8b71b970f",
+    "config/prototype-tools.lock.json": "2a048d487d85f93b0ade33ac70b3e71da25d1c3f740935f957071357cf422934",
+    "config/dependency-candidates.json": "de0549998f2c1c7c44b42618abf87ad0c461deae749854086c185ab6693d6bb8",
+    "config/toolchain.json": "f637d18ba32eb9a0d6d270177f78982d0062e0cb7f2e6dd1abd371d1c32cf51b",
+    "evidence/P0-05-available-tool-pins/independent-contract-review.json": "18d413c580e3ec910197201fd8531ffa972eeccc72d7fd5067b7a7e78953d668",
+    "evidence/P0-05-container-readiness/readiness.json": "643569b92307948952f556f6e215cfa60c1509e6215123038c537e553168a8cb",
+    "evidence/P0-05-container-readiness/independent-review.json": "5951e65e5246a833eb8422eb4f64a374c9c3f11bc731fad699b1b11e242dd457",
+    "evidence/P0-05-platform-coverage/coverage-plan.json": "022ee6d70e742c5b5ed3283960a4ffdb5652c6326cc4539fa0f3eb647da0df98",
+    "evidence/P0-05-platform-coverage/independent-review.json": "aabf619e1156a856851b29a053fd308b815662b7785a2c6d247965d8de7d5146",
+    "Prototypes/Navigation/PrototypeApp/NavigationStudyApp.swift": "152807a19755d4f343924f8e0c2a87665bb62819e9ecfdbbd45358e8fd9443ba",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "aa735477c1031132c6ec1953011a0c1c692f0f923f865652d65f418eb962660a",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift": "ee840020c8b01d17b67319cb2f3fb9b701830c5f9d89a40542e7946b45a6e0c1",
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca"
+  },
+  "migration_implications": "None; audit output only.",
+  "snapshot_note": "Original fields retain the earlier read-only snapshot, including pending fresh-score and UI-prep findings. completion_supplement supersedes those action/score facts after actual reports and reviewed source became available; original evidence and conclusions are not retroactively rewritten.",
+  "completion_supplement": {
+    "reviewed_at_utc": "2026-11-15T06:33:19.057900+00:00",
+    "actual_host_result": {
+      "scenarios": 46,
+      "assertions": 80644,
+      "failures": 0,
+      "supported_mutation_points": 136,
+      "strict_assertion_kills": 136,
+      "kill_rate_percent": 100.0,
+      "survivors_ambiguities_runtime_timeouts_invalid": 0,
+      "no_exclusions_or_reclassification": true,
+      "scope": "Five CLI-compilable sources only; complete native/phase scope false"
+    },
+    "source_prep_findings_followup": {
+      "P0-UI-NAV11": "Reviewed static same original STUDY-ATTEMPT-A on existing shared active route; actual Profile\u2192Me back trace matches e431.",
+      "P0-UI-NAV15": "Reviewed both explicit clear-review controls, cancel/confirm and in-dialog End; no production lifecycle implementation.",
+      "P0-UI-NAV16": "Reviewed original unreviewed/retired sample, explicit study version/unknown review date/no approver, manual/End recovery."
+    },
+    "native_preparation": {
+      "authored_test_cases": 11,
+      "executed_native_cases": 0,
+      "complete_protocol_cases_not_run": 16
+    },
+    "no_additional_concrete_independent_P0_implementation_identified": "After reviewed UI-only batch and audited full host rerun, this bounded all16 scan identifies no other required source behavior to implement independently before obtaining the actual native/source/participant inputs. Future observed compile/runtime/security defects remain actionable; this is not a guarantee of absence of defects.",
+    "remaining_external_acceptance": [
+      "Usable compatible full official Xcode bundle/SDK/test frameworks/runtime and actual prototype/native compatibility; exact selected environment/CI/dependency/license reconciliation, without importing P1 production bootstrap/backend/CI or P9 execution into P0.",
+      "Adequate current dated/versioned destination-order and Meds-mode positional observations; provisional layouts/prose do not suffice.",
+      "Actual native16-case/a11y/participant findings and complete current-phase verification/mutation coverage; CLI100percent is not a substitute."
+    ],
+    "literal_OS_Watch_plan_criterion": "Met for planning only; actual physical matrix remains at owning later gates.",
+    "phase_advancement_allowed": false,
+    "goal_status_updated": false,
+    "audit_only_no_new_tests_or_source_changes": true,
+    "input_sha256": {
+      "evidence/P0-05-swift-mutation-repair/full-quality136.independent-review.json": "7605b467153cf6adbd70239cf80925a7796ae5c4407f00a26287c145ba0c437f",
+      "evidence/P0-06-protocol-fixtures/independent-contract-review.json": "af38fd0ebc59b4590d3eef2a6bf4b63e06f7ef907fd12c91993c78be4afc1d7d",
+      "evidence/P0-06-protocol-fixtures/source-hashes.json": "23a293875d03d85e6d9604d9ddd8c1676d1047c35e4dc7032e387f2f7ef7fe3e",
+      "evidence/P0-06-protocol-fixtures/navigation-trace.json": "429ed3951f02aa05c918ed468f267aa505c7cdbfa13589041bd1895759548711",
+      "evidence/P0-06-protocol-fixtures/implementation-checks.json": "71edad8a4031f0b7de10c43ed05534863c1ae2ebb0345986285281560844c411",
+      "evidence/P0-05-xcode-acquisition/route-assessment.json": "255c85cb945b7a4d47efa191c92f1a4e7f77778b622d97db519c44d8b71b970f"
+    }
+  }
+}

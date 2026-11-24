@@ -1,0 +1,42 @@
+{
+  "reviewer": "/root/security_review",
+  "reviewed_at_utc": "2026-11-15T05:44:34.366841+00:00",
+  "result": "passed_isolated_engine_readiness_evidence_only",
+  "scope": "Read-only retained command/output and isolation/provenance cross-check; no VM restart, repeated image digest or live environment query",
+  "checks": {
+    "failed_first_attempt_retained": true,
+    "successful_retry_retained": true,
+    "explicit_task_paths": true,
+    "no_activation_template_sshagent_sshconfig": true,
+    "nomount_requested": true,
+    "server_actual_linux_arm64": true,
+    "explicit_task_socket": true,
+    "empty_container_query_passed": true,
+    "stop_only_task_profile": true,
+    "default_and_old_profiles_preserved_in_retained_evidence": true,
+    "guest_mount_probe_not_counted_as_pass": true
+  },
+  "findings": [],
+  "limits": [
+    "findmnt returned1 with empty stdout, so it is not an independently passing positive runtime mount enumeration. No-mount command/configuration and the other independent review corroborate requested isolation.",
+    "Selection/startup_not_yet_run and original profile name are historical first-attempt metadata; short-path retry/readiness provide the actual bounded result.",
+    "Image bytes were independently checked by contract_baseline; this review checks retained metadata and does not claim another digest execution.",
+    "No Supabase/Postgres migrations/SQL/RLS/Edge/backend/production/native/clinical or complete bootstrap/phase acceptance is established.",
+    "Original profile/default-context preservation is checked in retained evidence, not a new live filesystem/profile-equivalence audit."
+  ],
+  "input_sha256": {
+    "evidence/P0-05-container-readiness/readiness.json": "643569b92307948952f556f6e215cfa60c1509e6215123038c537e553168a8cb",
+    "evidence/P0-05-container-readiness/selection.json": "6a392f26b53780817205ac2a398860b3817b045c98be351aa8547600c0b94094",
+    "evidence/P0-05-container-readiness/startup-retry-command.json": "ad6e600ebb8196bce940b2853f9f7d4a17eb9fd5097ff3b53e4d689e54c824a0",
+    "evidence/P0-05-container-readiness/startup-result.json": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027",
+    "evidence/P0-05-container-readiness/startup-retry-result.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+    "evidence/P0-05-container-readiness/engine-version.json": "bf4992f82351fb19738255924e8ec72ce742b33d570f75cdcaa67597439a06ff",
+    "evidence/P0-05-container-readiness/containers.json": "1a173be90f2f41887c3f587befeed185f72231be8583d92732f31979adcf5c0d",
+    "evidence/P0-05-container-readiness/stop-result.json": "61b870e41145e7930844982942f7a7e09ace3d9b12d67f00c1620bfd75d73ad8",
+    "evidence/P0-05-container-readiness/guest-host-mounts.json": "60be1efcb33c3f692d8b7b90f70765ade2cf11e57f6abb7cbb3c6e65a9acf34a",
+    "evidence/P0-05-container-readiness/original-profiles.json": "4cb09fc05b5ee89664804cd2b94ec6691d7fa2530b1589961588590e61f18bb3",
+    "evidence/P0-05-container-readiness/default-context.json": "ce2397ee9f1b987a8ae3472c3c5a349d420bb5f0cecd54774170ce23914a0811",
+    "evidence/P0-05-container-readiness/independent-contract-review.json": "d30c164c4e061d9a2ce827c77d191e8261053a44df2163503a1083d3c81fea7e"
+  },
+  "phase_gate_passed": false
+}

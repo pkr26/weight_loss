@@ -1,0 +1,123 @@
+{
+  "reviewed_on_local": "2026-11-14",
+  "time_zone": "America/Phoenix",
+  "task_id": "P0-07-validator-mutation",
+  "work_package_id": "P0-07",
+  "reviewer": "/root/security_review",
+  "author": "/root/policy_preparation",
+  "result": "passed_for_existing_validator_test_and_mutation_component",
+  "blocking_findings": [],
+  "scope": "Independent engineering review of unchanged planning-validator source, expanded55-case structural regression suite and full160 python-ast-v1 campaign only; no complete P0/native/backend/clinical verification",
+  "source_sha256": {
+    "scripts/validate_plan.py": "c1f9b224f73a7ec485cbec7f75d2cdbf86fa85b280bd4ebc8dd4fa0646802202"
+  },
+  "test_sha256": {
+    "scripts/tests/test_validate_plan.py": "2bfed6b9af33e53ae3ea28c64bdfa9068aaa19f05baf18a38c143efda42e5405"
+  },
+  "plan_sha256": "f97933630e4badd639a4c9b3ee6ea93690bd450b0a4d99c2045c796cc76af9e1",
+  "report_sha256": "509f38fff6f8820913892a510f158778c96a33ed016a61236053f2db8b3d34c0",
+  "frozen_start_manifest_sha256": "e9fd0b9ee3bd1946a8a0b8f85f01a8ca6b9bc513f2a7ceb11c54f59a03c782a4",
+  "source_unchanged_from_initial_campaign": true,
+  "independent_tests": {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/tests",
+      "-p",
+      "test_validate_plan.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "test_count": 55,
+    "tested_inputs_stayed_current": true,
+    "evidence": "evidence/P0-07-validator-mutation/reviewer-tests.txt"
+  },
+  "test_intent_review": [
+    "Negative fixtures reject unsupported roadmap promotion, blank/wrong-type metadata, missing/empty evidence and handoffs, broken links and malformed/missing JSON.",
+    "Cycle/unknown dependency tests exercise actual CLI failures without recursion/traceback; bidirectional phase/package/requirement/roadmap ownership and mandatory release dependency barriers remain enforced.",
+    "Verified-claim fixtures exercise mandatory package/QA dependencies and required versus optional explained not-applicable cases; synthetic completion is isolated structural test input, never actual app/qualified evidence.",
+    "Valid whole-set role/QA boundaries ensure inclusive subset rules remain valid; report path tests cover inside-workspace nested replacement and outside-workspace rejection.",
+    "Focused primitive tests import the actual validator from the isolated/current source rather than duplicating validation logic; CLI tests execute copied mutated source with isolated planning documents."
+  ],
+  "mutation_audit": {
+    "profile": "python-ast-v1",
+    "expected_unique_candidates": 160,
+    "actual_unique_candidates": 160,
+    "all_expected_identities_exercised": true,
+    "baseline_test_count": 55,
+    "baseline_exit_code": 0,
+    "all_result_exit_codes_consistent": true,
+    "source_test_plan_hashes_current": true,
+    "frozen_dependency_input_count": 113,
+    "input_hash_drift": [],
+    "killed": 159,
+    "survived": 1,
+    "invalid": 0,
+    "timeout": 0,
+    "infrastructure_error": 0,
+    "unknown_result_states": 0,
+    "total_in_denominator": 160,
+    "kill_rate_percent": 99.375,
+    "strictly_above_95_percent": true,
+    "survivors_excluded_or_reclassified": 0,
+    "survivors": [
+      {
+        "index": 735,
+        "operator": "bool",
+        "replacement": "True",
+        "line": 226,
+        "source": "scripts/validate_plan.py",
+        "state": "survived",
+        "exit_code": 0,
+        "output_tail": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 10.513s\n\nOK\n"
+      }
+    ],
+    "survivor_assessment": "Line226/index735 inverts check_dag optional default False to True; current work traversal explicitly passes True and current phase graph has no optional phase edges. It remains survived in the full denominator; no equivalence exclusion claimed.",
+    "initial_diagnostic": {
+      "report": "evidence/P0-07-validator-mutation/initial-20-tests.json",
+      "tests": 20,
+      "killed": 115,
+      "survived": 45,
+      "total": 160,
+      "kill_rate_percent": 71.875,
+      "result": "failed_diagnostic_retained"
+    },
+    "production_source_or_operator_scope_reduced": false
+  },
+  "phase_gate_check": {
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "scripts/phase_gate.py",
+      "--phase",
+      "P0",
+      "--plan",
+      "config/mutation-plan.P0-existing-validator.json",
+      "--mutations",
+      "evidence/P0-07-validator-mutation/final-55-tests.json"
+    ],
+    "exit_code": 1,
+    "result": {
+      "phase": "P0",
+      "passed": false,
+      "blockers": [
+        "mutation plan does not cover complete phase scope",
+        "package not verified: P0-05",
+        "package not verified: P0-06"
+      ]
+    },
+    "phase_scope_complete": false,
+    "meaning": "Component campaign passes its threshold; full P0 correctly remains blocked."
+  },
+  "remaining_limits": [
+    "No duplicate full mutation run was performed; independent review reran55 tests and recomputed complete report/identity/hash/score checks.",
+    "The runner profile does not mutate numeric/string literals or statements and supplies no Swift/TypeScript/native coverage.",
+    "File hashes and internally consistent evidence are not cryptographic execution attestation; review remains bounded to recorded commands/fixtures/results.",
+    "Structural acceptance of synthetic completed fixtures proves validator behavior, not substantive review quality, clinical validity, native runtime, authorization or security readiness.",
+    "P0-05 toolchain and P0-06 source/native/user/accessibility/Swift mutation criteria remain incomplete; no later phase may be counted complete from this result."
+  ],
+  "migration_implications": "None; production validator unchanged, test/evidence extension only.",
+  "implementation_verified_requirements": 0
+}

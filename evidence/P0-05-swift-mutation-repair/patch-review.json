@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "/root/contract_baseline/muter_activation_audit",
+  "role": "Independent read-only patched-tool scope audit",
+  "result": "passed_for_bounded_external_copy_evaluation",
+  "pinned_commit": "5c854098e61d1a093ef9c4e53a5ebc6de07b3a32",
+  "actual_patch_matches_approved_three_hunks": true,
+  "only_modified_source": "Sources/muterCore/MutationSteps/DiscoverMutationPoints.swift",
+  "patch_sha256": "1266fc885a6e376c39a0570d0590f8ceb61cae855ad5558faf1e5e1ddd8ee703",
+  "patched_source_sha256": "9175cbe8351c5ffc3671d1bdb225c7b69a51818ffe0661730886670735c4df4a",
+  "original_pinned_tree_clean": true,
+  "resolved_dependencies_unchanged": true,
+  "findings": [],
+  "limits": [
+    "Memory retention increases; only one mutated file in diagnostic baseline.",
+    "Existing mergeByFileName basename behavior has not been generalized or repaired.",
+    "No build, emitted-schema, off/on/off sentinel or complete mutation score established by this audit."
+  ]
+}

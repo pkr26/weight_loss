@@ -1,0 +1,91 @@
+$ swift run --package-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model-build NavigationChecks
+Building for debugging...
+[Planning deferred tasks]
+[35 / 66]
+[36 / 67] NavigationState
+[47 / 123]
+[52 / 123]
+[56 / 123]
+[60 / 123]
+[63 / 123]
+[68 / 123]
+[69 / 123]
+[70 / 123]
+[71 / 123]
+[78 / 123]
+[79 / 123]
+[83 / 123]
+[84 / 123]
+[86 / 123]
+[88 / 123]
+[92 / 123] NavigationState
+[99 / 124] StudyPersistence
+[109 / 128] NavigationCheckSuite
+[113 / 132] NavigationCheckSuite
+[122 / 133] NavigationCheckSuite
+[122 / 133] NavigationChecks-product
+[125 / 135] NavigationChecks-product
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Package.swift: NavigationState: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Package.swift: StudyPersistence: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[130 / 135] NavigationCheckSuite
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Package.swift: NavigationCheckSuite: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Package.swift: NavigationChecks-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Package.swift: NavigationChecks-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[133 / 135] NavigationChecks-product
+Build complete! (18.50 sec)
+Receipt permission fixture observed nonmissing CocoaError code 257
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:164: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:165: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:164: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:165: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:164: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:165: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:164: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:165: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:283: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:352: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:353: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:362: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:363: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:367: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:352: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:353: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:362: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:363: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:352: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:353: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:356: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:357: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:359: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:386: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:395: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:396: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:397: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:386: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:395: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:396: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:397: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:386: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:389: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:390: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:411: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:413: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:414: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:415: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:416: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:418: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:419: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:423: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:445: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:454: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:455: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:505: Expected model result was absent
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:565: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:569: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:571: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:573: Navigation invariant failed
+FAIL: /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality-probes/548861de-aaf8-44de-a1a6-52463a19747a/model/Checks/NavigationCheckSuite/NavigationCheckSuite.swift:575: Navigation invariant failed
+Navigation checks: 38 scenarios passed, 97652 assertions, 51 failures
+Synthetic navigation and UI-dismissal receipt checks only; no SwiftUI/iOS/device/clinical/health-record persistence verification.
+
+exit_code: 1

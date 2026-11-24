@@ -1,0 +1,188 @@
+{
+  "audit_id": "P0-continuation-2-acceptance-audit",
+  "reviewed_on_local": "2026-11-14",
+  "time_zone": "America/Phoenix",
+  "reviewer": "/root/security_review",
+  "scope": "Read-only current P0 acceptance/dependency and meaningful remaining work audit; no source research, code/spec/status changes or duplicated test execution",
+  "objective": "Implement product throughP8, verifying each phase and strictly>95percent complete mutation rate before advancing",
+  "objective_achieved": false,
+  "current_snapshot": {
+    "active_phase": "P0",
+    "phase_gate_state": "blocked",
+    "P0_package_states": {
+      "P0-01": "verified",
+      "P0-02": "verified",
+      "P0-03": "verified",
+      "P0-04": "verified",
+      "P0-05": "blocked",
+      "P0-06": "blocked",
+      "P0-07": "verified"
+    },
+    "ready_packages": [],
+    "later_packages_with_all_dependencies_verified": [],
+    "P1_through_P8": "not_started",
+    "native_product_requirements_verified": 0,
+    "verified_product_app_exists": false,
+    "backend_deployed": false,
+    "current_components": "Partial reviewed contracts/preparation, tested Python tools, tested in-memory navigation study model and unexecuted SwiftUI host. These do not implement the PhaseP1-P8 product."
+  },
+  "advance_assessment": {
+    "may_start_later_phase_as_implemented_work": false,
+    "reasons": [
+      "D033/current user instruction requires completed phase acceptance, tests and complete mutation gate before advancing.",
+      "P0-05/P0-06 are mandatory and blocked; no later package currently has all prerequisite packages verified even under the backlog graph alone.",
+      "Python component scores and22 pure navigation scenarios cannot replace native/user/accessibility/complete-Swift evidence."
+    ],
+    "allowed_current_work": "Claim bounded remaining P0-05/P0-06 subtasks, retain parent blocked criteria, implement and independently verify the portions possible here. Do not relabel production P1/P3/P8 work as P0 to bypass the user."
+  },
+  "criterion_audit": [
+    {
+      "package": "P0-05",
+      "criterion": "Exact tool, dependency and CI image versions are recorded with compatibility and license checks.",
+      "current_evidence": "Four checksum-verified cached developer binaries, eight-package exact SDK resolution, primary licence/CI-source candidate records and a failing native doctor; complete selected native environment/compatibility remains unverified.",
+      "truly_external_or_environment_required": [
+        "Full compatible Xcode/iPhone/watch SDKs and required SwiftUI/test macro/framework/runtime resources must become available to execute native compatibility/build checks. Current evidence demonstrates selected CLT cannot do this.",
+        "An actual chosen CI execution environment/account is required for actual remote CI results, but a production CI run is not a substitute P0 task and must not be invented."
+      ],
+      "independently_actionable": [
+        "Finish the current Swift runner activation/materialization/known-fault investigation on a copied Foundation-only package; current failed integration qualification does not prove all CLI mutation routes require Xcode. Root already owns this investigation.",
+        "Select and record verified available-tool pins/explicit cached paths and reproducible prototype-only bootstrap/version/checksum checks where still missing; keep unknown native locks unavailable. This is preparatory work, not an early P1 make/bootstrap implementation.",
+        "Resolve remaining candidate/lock/license/compatibility matrix inconsistencies from existing evidence and prepare CI guards/proposals without claiming an actual CI run."
+      ],
+      "boundary": "P1-06 owns full application CI/fresh-checkout/bootstrap execution. Do not create a circular P0 requirement to finish the not-yet-implemented P1 production foundation. P0 still needs its actual native toolchain/prototype compatibility proof."
+    },
+    {
+      "package": "P0-05",
+      "criterion": "Minimum OS and Watch testing gaps have a concrete coverage plan.",
+      "current_evidence": "Quality\u00a73 and P0-06 protocol already define minimum/latest/intermediate OS, compact/large display, AI capability and paired Watch coverage categories; concrete availability/assignment details can be completed in a coverage plan.",
+      "truly_external_or_environment_required": [
+        "Actual future hardware/signing/runtime coverage ultimately requires devices and platform resources at the named P3/P9/P10 gates."
+      ],
+      "independently_actionable": [
+        "Close any remaining planning detail by mapping configuration category, case family, owner, acquisition/execution route and later gate; distinguish planned versus available resources."
+      ],
+      "boundary": "This literal P0 acceptance asks for a concrete coverage PLAN. It does not require completed signed physical Watch/HealthKit/permission/background testing in P0. O008/O011 cannot be used to overblock an unsigned simulator navigation study unnecessarily."
+    },
+    {
+      "package": "P0-06",
+      "criterion": "Ordinary, disrupted and comeback flows have reviewed interaction findings.",
+      "current_evidence": "Current source and its handoff explicitly implement navigation only; disrupted/comeback/adaptation/data-status/content flows remain unavailable. No native/user session has run.",
+      "truly_external_or_environment_required": [
+        "Actual native interaction findings require executable native environment and independent DESIGN/QA review. Required representative-user observations require real consenting people and appropriate authorized study arrangements. Agents/synthetic personas cannot fabricate those findings."
+      ],
+      "independently_actionable": [
+        "Implement clearly synthetic disrupted-day and comeback prototype state/cards and sample accept/edit/decline/expiry/dismiss branches; add Foundation-only invariant/failure checks before native execution. Use fixed study fixtures, no clinical policy or production planner."
+      ],
+      "boundary": "Do not claim P3/P8 production adaptation, durable plans or qualified advice. These are P0 interaction-study previews only."
+    },
+    {
+      "package": "P0-06",
+      "criterion": "The native design baseline includes large text, VoiceOver, dark mode and unavailable states.",
+      "current_evidence": "SwiftUI source has typed focus bindings, semantic controls and unavailable copy; CLI model/focus expectations pass. Parser/generator checks do not establish rendered large-text, dark/contrast, VoiceOver or actual keyboard focus.",
+      "truly_external_or_environment_required": [
+        "Semantic native build plus rendered/assistive-technology execution needs compatible Xcode/SDK/runtime or a real supported device. Accessibility participant/specialist evidence requires the relevant independent human input."
+      ],
+      "independently_actionable": [
+        "Complete source-level synthetic unavailable/experience/data-status screens and preview configurations relevant to the protocol, with clear unverified labels. Prepare exact UI assertions/focus/contrast/motion cases; no visual/a11y pass before execution."
+      ],
+      "boundary": "Native source preparation is still useful, but more parser/CLI green results cannot close this criterion."
+    },
+    {
+      "package": "P0-06",
+      "criterion": "Current Zero-aligned destination order, conditional Meds placement and global Add routes have evidence; native drafts/focus/deep-link behavior is tested.",
+      "current_evidence": "Current official8.1 listing metadata and11 inspected official media confirm the positional source gap; optional Meds/Today/Explore/Me/global Add relationships have prose evidence. Native router is tested in memory; actual cold/warm link and focus behaviour unexecuted.",
+      "truly_external_or_environment_required": [
+        "Current base order and conditional Meds insertion require adequate external observation, not an invented array order. Public evidence may suffice if available; otherwise an authorized walkthrough fills the gaps.",
+        "Actual native draft/focus/link execution requires the native environment."
+      ],
+      "independently_actionable": [
+        "Keep provisional layouts explicit and continue only bounded public-source work when a concrete new source/availability path exists; no login/purchase requirement is implied. No new source research performed in this audit.",
+        "Prepare/extend actual native UI checks against the typed router; preserve the current no-mutation/no-auto-enable link boundary."
+      ],
+      "boundary": "O013 private-catalog gaps can remain at their named later gate; that does not waive the specific P0-06 current-order criterion. Authentication is not automatically required when sufficient public media exists."
+    },
+    {
+      "package": "P0-06",
+      "criterion": "Historical HTML tabs are labeled superseded; native prototype tests discoverable adaptation, voluntary non-fasting, return and understandable data states without guessing current Zero ordering.",
+      "current_evidence": "Historical HTML is labeled superseded; pure navigation study is original. Required native protocol scenarios03-06 cannot execute their study workflows from current source because adaptation/comeback/voluntary-experience/data-status views remain absent or placeholders.",
+      "truly_external_or_environment_required": [
+        "Full16 native scenarios and participant/accessibility acceptance require native execution and actual reviewers/participants."
+      ],
+      "independently_actionable": [
+        "Add P0-NAV03 temporary-disruption preview with before/after/effective-date sample, accept/edit/decline and stale/expiry states.",
+        "Add P0-NAV04 voluntary return/continued-break and cross-route dismissal/return retention within study memory.",
+        "Add P0-NAV05 elective non-fasting/low-detail preference preview with explicit active-sample/draft resolution and unknown-eligibility unavailable state.",
+        "Add P0-NAV06 explicit draft/local/queued/acknowledged/conflict/stale/unavailable/export-receipt study examples with recovery routes and no fabricated percentage/zero/backup guarantee.",
+        "Compile/run the new Foundation study-state cases, review source, and include new Swift source in a qualified mutation campaign when available; native acceptance stays blocked."
+      ],
+      "boundary": "Keep these isolated under Prototypes/Navigation with synthetic identifiers and no actual health/domain persistence, account, clinical algorithm or backend; they are required prototype acceptance preparation, not a phase skip."
+    }
+  ],
+  "substantive_remaining_P0_work_priorities": [
+    {
+      "priority": 1,
+      "task": "P0-05 qualify Swift mutation command/materialization on copied real router package",
+      "owner": "Root currently executing",
+      "why_meaningful": "A directly detected fault passed the earlier alternate-tool run. Baseline success alone is insufficient; actual applied-and-exercised mutant activation still needs a trustworthy integration.",
+      "can_progress_without_Xcode": "Yes for the Foundation-only model if the CLI integration can be corrected; UI mutation baseline remains blocked."
+    },
+    {
+      "priority": 2,
+      "task": "P0-06 synthetic study flows for NAV03-06",
+      "owner": "LEAD can claim a new bounded prototype subtask",
+      "why_meaningful": "These are explicit existing P0-06 acceptance flows missing in current source, not optional polish. Completing them reduces actual unimplemented acceptance even while execution resources remain missing.",
+      "can_progress_without_Xcode": "Source and pure-state CLI behavior yes; semantic SwiftUI, user/a11y results no."
+    },
+    {
+      "priority": 3,
+      "task": "P0-05 available-tool reproducibility and exact coverage-plan reconciliation",
+      "owner": "IOS/BACKEND/QA through LEAD",
+      "why_meaningful": "Current config still uses PATH probes/unset pins while reviewed cache candidates exist; choose and document actual preparatory pins/probe routes and planning assignments without weakening native checks.",
+      "can_progress_without_Xcode": "Available-tool and documentation portions yes; full native compatibility no."
+    }
+  ],
+  "gates_not_required_to_fabricate_or_close_in_P0": [
+    "Qualified O002/O003/O004/O009/O015 approvals can remain open after their current candidate-policy/content preparation; they gate later live recommendations/targets/medication/content, not synthetic P0 navigation.",
+    "Production deployment, paid services, App Store publication, remote account creation or contacting participants are not authorized by this audit.",
+    "Physical Watch transport, complete real HealthKit/backup/permission tests and full production CI are later implementation gates; P0 must plan them accurately without pretending they ran."
+  ],
+  "goal_impasse_assessment": {
+    "same_external_conditions_recur": true,
+    "all_meaningful_P0_work_exhausted": false,
+    "recommend_goal_status_now": "active_while_substantive_identified_P0_work_is_performed",
+    "reason": "Current Swift runner qualification and unimplemented required prototype study flows provide concrete independent progress; recurring full-Xcode/native/source/participant blockers still prevent phase exit but do not yet establish an overall impasse.",
+    "future_blocked_condition": "After required independently implementable P0 work is completed or specifically demonstrated unavailable, apply the root goal repeated-blocker rule if the same external conditions recur and no meaningful progress remains. Do not keep active indefinitely for cosmetic/duplicative work."
+  },
+  "verification_performed": "Read current canonical files, source and actual evidence; computed current ready/dependency states and hashed inspected inputs. No repeated test run, environment probe or new source research was needed for this documentary audit.",
+  "current_parallel_work_limit": "Root may produce newer Swift activation evidence after this snapshot. Its result supersedes the current qualification finding only for that bounded component; it cannot resolve Xcode/native/participant evidence by implication.",
+  "input_sha256": {
+    "README.md": "31f074d8fe20d73bbe03d4602b679068d2ab1fcb73d1a3bf5c14fb34c3ceba90",
+    "docs/status.json": "5ed5cb9fd10ea27018a59c912386fceedb21ab16a1baee8b6aa491555a2d6b0d",
+    "docs/decisions.md": "edaef06c6fb8b76db11c80c3aae6de757754e7963359c327f76f55d357b2485b",
+    "docs/implementation-plan.md": "4422d9ec14e0ec12faa17a4c8c15da070da078762bbdaf6da0801e3b7c24895d",
+    "docs/backlog.json": "21ae41169bd730f86d4d83d65cf712b1f154226726e3bae1ae5afc5a008c42f5",
+    "docs/agent-workflow.md": "7679c07d74506726fdb37aa285d6b89235c27299df1cc207dae4d708260a0e40",
+    "docs/phase-execution.md": "fda121df78233f7c0e30e43108397bf4c25810a8868c7bb697a9c91e4b06f4c6",
+    "docs/product-and-design.md": "471161de5af30be7ae59dab3a732b809e9fb472a3943430e8f2c53b5a08800c3",
+    "docs/quality-and-testing.md": "5f6c98fc9ee9e24e92b8e06de37eb4c85c115155fe26ded1ab853ce9287b5550",
+    "docs/reviews/P0-06-prototype-protocol.md": "ae414920e6fa8b1146e8f701d070ba69b00fdecc1999988ff1a12125cb9d1069",
+    "Prototypes/Navigation/README.md": "674bdecb274f26f4efbcb6f5e5457c15c7ba9f129c9b1833c0f20d55f52ff485",
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "34a20fa7b37b5c7e8b143358b0f753233be61d4a1f2ae65ee40b74b470da39d6",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift": "843ba033356e8c3ba52a440053013b776a9072451414fa1a853d11563eac0a97",
+    "config/toolchain.json": "f637d18ba32eb9a0d6d270177f78982d0062e0cb7f2e6dd1abd371d1c32cf51b",
+    "config/dependency-candidates.json": "de0549998f2c1c7c44b42618abf87ad0c461deae749854086c185ab6693d6bb8",
+    "evidence/P0-05-toolchain/doctor.json": "0b71a2c3a605144e2523fecf2cfeb98ff0216b1e7f9ea7f5be83e5fd0c320f47",
+    "evidence/P0-05-tool-dependencies/independent-root-review.json": "f338267db017b44ebe43845ae2db4db2daa2c7e91528cb55526d717906069ab0",
+    "evidence/P0-05-swift-mutation-tool/qualification.json": "1976679c81ca27e889a10dc10b7b9b4d27ad96ddf202f51eea6673c128bfef7d",
+    "evidence/P0-05-swift-mutation-tool/independent-review.json": "40a2c589c358566a18ac57b43e4267ba044fc270eba1263429ee290ecb424a51",
+    "evidence/P0-06-current-navigation-evidence/independent-root-review.json": "f79900ab453a91f0ec26c51a77178b9d1178e7ea003229e18d57391acf1ad3b7",
+    "evidence/P0-06-native-navigation-prototype/independent-review.json": "01467e30b82f571989abc2cbb5306f87a5bc7af7faa68c06f62467633da29123",
+    "evidence/P0-06-native-navigation-prototype/mutation-scope.json": "531879e7d13a25a1dd2bb632adf4576af51fe6b3ef81d66257d3b9065e86271d",
+    "evidence/P0-06-prototype-readiness/scenarios.json": "e3592e30d6efc2e8e91cbd6a1c8f97de4374cb51368f019e6e60b0b0e398989b",
+    "evidence/P0-06-prototype-readiness/blocker-assessment.json": "c5f89f456972f19d8086a5ddd5104686f7b0f9d8bac279cc0504ac58a42f243d",
+    "evidence/P0-execution/execution-report.json": "1f26d4eac145582ceb322c235ce67e809a3ed14627e6bdeb7ce24e97c3a1161a"
+  },
+  "migration_implications": "None; read-only audit output only.",
+  "next_eligible_work": "Bounded P0-05 runner qualification and P0-06 required synthetic study-flow source/CLI tasks. P1-P8 remain gated."
+}

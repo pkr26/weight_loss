@@ -1,0 +1,2319 @@
+{
+  "schema_version": "1.1.0",
+  "as_of": "2026-11-14",
+  "artifact_type": "Independent iOS product requirements and public feature parity checklist",
+  "scope": {
+    "platform": "iOS first, including documented Apple Watch and iOS extension surfaces",
+    "launch_access": "Free public app with all planned functionality available without subscriptions or paywalls",
+    "coverage": "All documented functional Zero Core and Zero Plus groups identified in the public-source audit; this is not a claim of a complete private feature catalog",
+    "independence": "Build an original equivalent with original interface, badge art, content, implementation and documented algorithms; do not copy branding, private assets or proprietary models",
+    "not_requirements": [
+      "Zero subscriptions, trial offers, purchase flows or paywalls",
+      "Identical proprietary metabolic or protein-scoring equations",
+      "Copied Zero editorial content, badge artwork or private catalog",
+      "Extreme fasting duration defaults",
+      "Health outcome guarantees"
+    ],
+    "delivery_order": "Build and verify iPhone flows first; the Watch companion follows stable phone commands. Full ecosystem parity still requires every mandatory package.",
+    "navigation": "User explicitly chose to closely follow Zero navigation on November 14: Today/Explore/Me base destinations, conditional Meds, global Add; exact current tab order awaits evidence."
+  },
+  "evidence_limitations": [
+    "No signed-in, subscribed or paid-session testing was performed; no account was created and no purchase was made.",
+    "Behavior was derived from official public website, help articles, App Store release notes and public screenshot attachments.",
+    "Public sources vary in age and conflict on some entitlements and surface details; conflicts remain explicit in feature records.",
+    "Current exact algorithms, complete badge and challenge catalogs, threshold tables, private content, backend behavior and full onboarding are not publicly recoverable.",
+    "Acceptance criteria describe an independently implemented equivalent and do not assert that any feature is built or validated.",
+    "The source product free/Plus labels are research metadata only; they do not introduce paid restrictions into our launch requirements.",
+    "November 14 refresh includes the public iOS 8.1.0 listing; medication-level methods and medication screens have no authenticated verification. Relative release dates remain relative."
+  ],
+  "zero_tier_values": "Human-readable source entitlement; Both, Plus, mixed, conflict or unknown are retained where evidence warrants.",
+  "groups": [
+    {
+      "id": "fasting",
+      "title": "Fasting timer and history",
+      "features": [
+        {
+          "id": "fasting.start",
+          "behavior": "Start a fast from the Today timer or global add action.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/56043520326171-Starting-and-Ending-a-Fast",
+            "https://zerolongevity.com/blog/whats-new-in-zero-accurate-calorie-counts-updated-apple-watch-app-and-three-free-meals/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "A single primary action starts exactly one active fast and displays its recorded start time.",
+            "The timer is reachable from the main screen and global logging menu."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-01",
+              "ZS-39"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.timer_display",
+          "behavior": "Display elapsed or remaining time with a progress ring.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/21216678252187-Fat-Burning-Mode",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360055406133-Adding-Zero-Widget-on-iOS-Devices"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can choose elapsed or remaining time and the choice persists.",
+            "Displayed duration derives from timestamps and remains accurate after suspension and relaunch."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-02",
+              "ZS-03"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.target_selection",
+          "behavior": "Select a fasting duration goal that persists for future fasts.",
+          "zero_tier": "Both; some presets free",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025665374-Choosing-a-Fast-Goal",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55193563343003-Is-Zero-still-free-Understanding-the-free-experience-and-Zero-Plus"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "The current complete preset catalog and exact free-preset entitlement are not published."
+          ],
+          "acceptance_criteria": [
+            "Users can choose a conservative preset or an allowed custom target.",
+            "Each preset has an understandable description and can be changed later."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-04",
+              "ZS-38"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.target_change",
+          "behavior": "Change the target before or during an active fast.",
+          "zero_tier": "Both for available goals; custom entitlement unclear",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025665374-Choosing-a-Fast-Goal"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Changing a target preserves the actual start time and logged elapsed duration.",
+            "The revised target and expected end time immediately agree."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-04"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.end",
+          "behavior": "End a fast manually, including before the selected goal.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/56043520326171-Starting-and-Ending-a-Fast",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55998568549019-Fasting-Safely-Who-Should-Not-Fast-and-How-to-Fast-Responsibly"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "End is always accessible during an active fast.",
+            "Ending early saves the actual fast without shame, a penalty, or a prompt to continue."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-01",
+              "ZS-05"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.summary",
+          "behavior": "Show completed duration, timestamps and goal completion summary.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/56043520326171-Starting-and-Ending-a-Fast"
+          ],
+          "evidence_conflicts": [
+            "Starting/Ending help describes a one-hour in-app recap and 15-minute widget/Watch recap; widget help separately describes 10 minutes. Our independently chosen recent-summary duration remains 15 minutes on every surface."
+          ],
+          "unknowns": [
+            "Exact summary persistence differs across surfaces in official documentation."
+          ],
+          "acceptance_criteria": [
+            "Summary displays actual duration and editable start/end timestamps.",
+            "Goal attainment is communicated with accessible text as well as visual treatment."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-01"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.edit_active_start",
+          "behavior": "Correct the start date/time of an active fast.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360006280674-Adding-and-Editing-a-Fast"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can edit a valid past start time without creating a second fast.",
+            "All surfaces recalculate duration from the corrected record."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-06"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.backfill",
+          "behavior": "Add a completed fast retroactively.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360006280674-Adding-and-Editing-a-Fast"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can add a past start/end interval from history.",
+            "The new record appears in charts, calendar and consistency calculations."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-06"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.edit_completed",
+          "behavior": "Edit completed fast timestamps and reject invalid overlaps.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360006280674-Adding-and-Editing-a-Fast",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/56043520326171-Starting-and-Ending-a-Fast"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can edit or delete a completed fast.",
+            "End must follow start and must not be in the future; overlapping intervals produce a clear correction path."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-06",
+              "ZS-01"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.saved_presets",
+          "behavior": "Create, name, color, edit and delete custom fasting presets.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360046081114-Creating-and-Saving-a-Fast-Preset"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Maximum preset count is not published.",
+            "Zero duration bounds are evidence of its behavior, not required product defaults for this app."
+          ],
+          "acceptance_criteria": [
+            "Users can save and reuse named presets within independently defined safe bounds.",
+            "Names and colors are accessible and editable; deleting a preset does not delete history."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-07"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.compact_layout",
+          "behavior": "Choose full or compact timer presentation.",
+          "zero_tier": "Not stated in release notes",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can choose an expanded or compact timer layout.",
+            "Both layouts expose the active fast and an accessible route to ending it."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "fasting.share_summary",
+          "behavior": "Share a completed-fast summary through native sharing.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/56043520326171-Starting-and-Ending-a-Fast"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users preview a branded original share card before invoking the iOS share sheet.",
+            "Sensitive data is omitted unless explicitly chosen."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-01"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fasting_estimates",
+      "title": "Educational fasting zones and estimates",
+      "features": [
+        {
+          "id": "zones.education",
+          "behavior": "Show educational stages of a fast and stage explanations.",
+          "zero_tier": "Advanced zones Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/21216678252187-Fat-Burning-Mode",
+            "https://zerolongevity.com/blog/whats-new-in-zero-accurate-calorie-counts-updated-apple-watch-app-and-three-free-meals/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Full current expanded-stage text and catalog are not public."
+          ],
+          "acceptance_criteria": [
+            "Stage content is independently authored and reviewed.",
+            "Every stage is described as variable across people; timing is not represented as a measured biological switch."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-02",
+              "ZS-39"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "zones.personalized_estimate",
+          "behavior": "Estimate fasting-stage timing using profile and daily inputs.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/21216678252187-Fat-Burning-Mode"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero equation, weights, calibration, uncertainty and clinical validation performance are undisclosed."
+          ],
+          "acceptance_criteria": [
+            "Any estimate uses an independently documented model and is visibly labeled an estimate.",
+            "The app never claims to reproduce Zero proprietary equations or measure fat oxidation."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-02"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "zones.progress_view",
+          "behavior": "Display estimated stage progress alongside elapsed/remaining time.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/21216678252187-Fat-Burning-Mode"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can view educational stage progress separately from the authoritative clock.",
+            "Estimated-stage time is never described as calories or fat lost."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-02"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "zones.activity_feedback",
+          "behavior": "Provide feedback when activity changes the estimate.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/21216678252187-Fat-Burning-Mode"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact activity eligibility, timing adjustments and animation thresholds are proprietary or unpublished."
+          ],
+          "acceptance_criteria": [
+            "Activity feedback celebrates healthy movement and explains the input used.",
+            "Feedback does not pressure users to extend a fast or exercise through symptoms."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-02"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Meal logging and nutrition",
+      "features": [
+        {
+          "id": "food.photo",
+          "behavior": "Estimate meal nutrition from a photo.",
+          "zero_tier": "Plus; three initial logs for eligible new users",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing",
+            "https://zerolongevity.com/blog/whats-new-in-zero-accurate-calorie-counts-updated-apple-watch-app-and-three-free-meals/",
+            "https://zerolongevity.com/blog/quick-update-were-hard-at-work-on-zero-plus-improvements/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Independent accuracy and portion-error rates are unknown."
+          ],
+          "acceptance_criteria": [
+            "Users can capture or select a photo and review an editable estimate before relying on it.",
+            "Uncertain portions and hidden ingredients can be corrected; upload failure preserves the draft.",
+            "Photo capture supports an optional typed ingredient/exclusion clarification and a usable flash control where hardware permits."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12",
+              "ZS-39",
+              "ZS-19"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "food.text",
+          "behavior": "Log food using short or detailed natural-language text.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "A meal description yields editable food components and estimated nutrients.",
+            "The original description remains available for correction."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "food.barcode",
+          "behavior": "Scan a packaged-food barcode.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing",
+            "https://zerolongevity.com/blog/quick-update-whats-new-in-zero/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero food-database vendor, geographic coverage and licensing are not public."
+          ],
+          "acceptance_criteria": [
+            "A recognized barcode loads serving and nutrient information for user confirmation.",
+            "An unrecognized barcode has a manual or text-entry fallback."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12",
+              "ZS-13"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "food.quick_picks",
+          "behavior": "Automatically surface frequently logged meals or ingredients.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing",
+            "https://zerolongevity.com/blog/quick-update-were-hard-at-work-on-zero-plus-improvements/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact ranking, recency and frequency thresholds are not published."
+          ],
+          "acceptance_criteria": [
+            "Frequent user foods appear as reusable suggestions.",
+            "A suggestion never overwrites user corrections without confirmation.",
+            "An independently specified deterministic ranking considers frequency and recency; the public competitor ranking equation is unknown."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12",
+              "ZS-19"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "food.saved_meals",
+          "behavior": "Save a logged meal and reuse it later.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing",
+            "https://zerolongevity.com/blog/quick-update-whats-new-in-zero/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can save, name, edit, delete and relog their own meal templates.",
+            "Relogging creates a new dated record while preserving the template."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12",
+              "ZS-13"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "food.components",
+          "behavior": "Show a scannable component-level meal breakdown.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerolongevity.com/blog/quick-update-whats-new-in-zero/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Depth of ingredient detail can vary; complete recipe reconstruction is not documented."
+          ],
+          "acceptance_criteria": [
+            "Meal details separate recognizable components and their estimated portions.",
+            "Users can correct a component without recreating the whole meal."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-13"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "food.nutrients",
+          "behavior": "Show protein, calories and other estimated macronutrients.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Complete supported nutrient and micronutrient catalog is not published."
+          ],
+          "acceptance_criteria": [
+            "Units and servings are explicit and totals reconcile with the displayed components.",
+            "Estimated values are distinguished from verified packaged-food label values."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "food.manual_nutrient_edit",
+          "behavior": "Edit nutrient values directly.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can edit supported nutrient values and serving amounts.",
+            "Saved corrections update the meal, daily totals and derived feedback consistently."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "food.natural_language_correction",
+          "behavior": "Correct portions, ingredients or nutrient values with a sentence.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing",
+            "https://zerolongevity.com/blog/whats-new-in-zero-accurate-calorie-counts-updated-apple-watch-app-and-three-free-meals/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can request additions, removals and portion changes, then review the result.",
+            "A correction preserves an undo path and updates affected totals once."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12",
+              "ZS-39"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "food.share_meal",
+          "behavior": "Share a logged meal with native sharing.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerolongevity.com/blog/quick-update-whats-new-in-zero/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users preview an independently designed meal share card.",
+            "The user controls whether nutrition and personal goals appear on the card."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-13"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "protein",
+      "title": "Protein targets and daily feedback",
+      "features": [
+        {
+          "id": "protein.personal_target",
+          "behavior": "Calculate a personalized protein target and allow adjustment.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerolongevity.com/blog/meet-the-new-zero-plus/",
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542",
+            "https://zerolongevity.com/blog/quick-update-whats-new-in-zero/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero exact target equation and demographic or medical exceptions are undisclosed."
+          ],
+          "acceptance_criteria": [
+            "An independently sourced, reviewable target method uses appropriate profile inputs.",
+            "Users can view the rationale and adjust the target within reviewed constraints."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-14",
+              "ZS-37",
+              "ZS-13"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "protein.daily_score",
+          "behavior": "Provide a personalized daily nutrition/protein summary.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerolongevity.com/blog/meet-the-new-zero-plus/",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45241450249115-Protein-Score"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero scoring weights, scaling, ceiling and incomplete-day handling are undisclosed."
+          ],
+          "acceptance_criteria": [
+            "Our original summary has a documented formula and understandable contributing factors.",
+            "It is not presented as identical to the Zero Protein Score or as a clinical measurement."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-14",
+              "ZS-15"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "protein.real_time_update",
+          "behavior": "Update daily protein totals and feedback after every logged or corrected meal.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45241450249115-Protein-Score"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Creating, editing or deleting a meal recalculates daily protein totals.",
+            "Daily rollover respects the user calendar and does not destroy meal history."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12",
+              "ZS-15"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "protein.next_meal_guidance",
+          "behavior": "Offer specific guidance for remaining meals.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerolongevity.com/blog/meet-the-new-zero-plus/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Guidance reflects remaining needs, dietary preferences and logged food.",
+            "Users receive realistic food options without labels that moralize food or encourage compensatory restriction."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-14"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "habits",
+      "title": "Daily pillars, hydration and timeline",
+      "features": [
+        {
+          "id": "habits.select_pillars",
+          "behavior": "Select among fasting, protein, water, activity, sleep and restoration pillars.",
+          "zero_tier": "Mixed; nutrition and hydration require Plus",
+          "sources": [
+            "https://zerolongevity.com/blog/quick-update-whats-new-in-zero/",
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can show, hide and reorder the pillars relevant to them.",
+            "Unselected pillars do not count against daily progress."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-13",
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "habits.daily_goals",
+          "behavior": "Adjust daily protein, water, activity and sleep goals.",
+          "zero_tier": "Mixed; exact per-pillar entitlement unclear",
+          "sources": [
+            "https://zerolongevity.com/blog/quick-update-whats-new-in-zero/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can edit each selected goal from Today and settings.",
+            "Changes state when they take effect and preserve the historical interpretation of prior days."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-13"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "habits.timeline",
+          "behavior": "Combine meals, activity, sleep, mindfulness, mood and weight in a daily timeline.",
+          "zero_tier": "Mixed",
+          "sources": [
+            "https://zerolongevity.com/blog/whats-new-in-zero-accurate-calorie-counts-updated-apple-watch-app-and-three-free-meals/",
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "A chronological timeline supports clear source labels and detail navigation.",
+            "Manual and synced records do not create duplicate visual entries."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-39",
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "habits.water_log",
+          "behavior": "Log water with quick increments, sliding adjustment or an exact daily total.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/47036746293019-Water-Logging"
+          ],
+          "evidence_conflicts": [
+            "May 6, 2026 product blog says fixed increments are gone; August 31, 2026 Water Logging help still describes fixed increments alongside slider/exact-total input. Keep all useful documented controls; current device behavior is unverified."
+          ],
+          "unknowns": [
+            "Zero currently documents current-day-only water entry; retrospective support is an independent product decision."
+          ],
+          "acceptance_criteria": [
+            "Users can log a quantity using their preferred units and correct an accidental entry.",
+            "The displayed total and goal progress reconcile after every change."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-16"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "habits.water_goal",
+          "behavior": "Suggest a hydration goal from onboarding and let users adjust it.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/47036746293019-Water-Logging"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero exact suggested-goal formula is not public."
+          ],
+          "acceptance_criteria": [
+            "A suggested goal has an understandable rationale and is user-adjustable.",
+            "Guidance handles individual constraints through reviewed rules rather than assuming one amount fits everyone."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-16"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "habits.mood_restoration",
+          "behavior": "Log mood, journal entries or mindful minutes as restoration-related habits.",
+          "zero_tier": "Conflict: comparison lists basic mood journal; current listing says Plus",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542",
+            "https://zerofasting.zendesk.com/hc/article_attachments/45537590609691",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360006280674-Adding-and-Editing-a-Fast"
+          ],
+          "evidence_conflicts": [
+            "The official comparison image lists mood journal among core tools for both tiers; current App Store description assigns mood journal and daily habit insights to Plus."
+          ],
+          "unknowns": [
+            "Current mood-state catalog, restoration threshold and full journal schema are not established."
+          ],
+          "acceptance_criteria": [
+            "Users can record an optional mood and note or mindful activity.",
+            "Private reflections can be edited, deleted and excluded from sharing."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37",
+              "ZS-17",
+              "ZS-06"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "habits.daily_recap",
+          "behavior": "Optional recap of selected daily pillars.",
+          "zero_tier": "Current iOS release notes; exact entitlement unverified",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact recap artwork and hidden-pillar qualification behavior were not observed."
+          ],
+          "acceptance_criteria": [
+            "Summarize actual selected-pillar values with the effective goal versions and missing-data state.",
+            "Celebration is optional, accessible and dismissible; no extra credit for target overconsumption, fasting extension or rapid weight loss.",
+            "Sharing uses original artwork, an explicit selected-field preview and a cancellable native share sheet."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "title": "Calendar, statistics and weight",
+      "features": [
+        {
+          "id": "progress.calendar",
+          "behavior": "Show daily pillar indicators in a calendar.",
+          "zero_tier": "Both; one-week history restriction in free help",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360041323933-Me-Tab-Tracking-Your-Progress",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55193563343003-Is-Zero-still-free-Understanding-the-free-experience-and-Zero-Plus"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can inspect any recorded day and open its logs.",
+            "Color has a text or symbol equivalent and incomplete data is distinguishable from an unmet goal."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-21",
+              "ZS-38"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "progress.recent_fasts",
+          "behavior": "Display recent fasts as a graph and detailed ledger.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360041323933-Me-Tab-Tracking-Your-Progress",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360006280674-Adding-and-Editing-a-Fast"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "A chart and accessible list show duration, goal and timestamps.",
+            "History supports backfilling and correction without losing record identity.",
+            "Show total-fast count and goal-relevant weekly summaries with the underlying records and coverage available."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-21",
+              "ZS-06"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "progress.protein_water_charts",
+          "behavior": "Display daily protein and water totals against goals.",
+          "zero_tier": "Plus for logging; weekly trends described in listing",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360041323933-Me-Tab-Tracking-Your-Progress",
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Charts display selected-period totals and the applicable goals.",
+            "Users can inspect the underlying daily entries."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-21",
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "progress.biometric_trends",
+          "behavior": "Graph sleep, weight, resting heart rate, activity, calories, glucose and ketones.",
+          "zero_tier": "Core logging both; long ranges Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/4402552785691-What-are-the-Benefits-of-Zero-Plus",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360041323933-Me-Tab-Tracking-Your-Progress"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact current graph inventory and defaults vary between older help and the current listing."
+          ],
+          "acceptance_criteria": [
+            "Supported metrics have correct units, timestamps and source provenance.",
+            "Missing measurements remain missing rather than being treated as zero."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-22",
+              "ZS-21"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "progress.weight_tools",
+          "behavior": "Manually log weight, edit or delete entries and set or remove a weight goal.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360017679133-Logging-Weight-with-Zero",
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can choose weight units and record a valid dated measurement.",
+            "Goals are optional, editable and removable; the app does not promise a fixed weight-loss outcome.",
+            "Provide an optional Today trend glance linking to the complete weight ledger; sparse history remains explicit."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-23",
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "progress.correlation_charts",
+          "behavior": "Overlay fasting history with health-metric trends over longer periods.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360048177093-Correlation-Graphs-and-Advanced-Statistics",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/4402552785691-What-are-the-Benefits-of-Zero-Plus"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero statistical correlation method, smoothing and missing-data handling are not documented."
+          ],
+          "acceptance_criteria": [
+            "Users can compare supported time series over week, month and year views.",
+            "Every interpretation states that observed association does not establish causation."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-24",
+              "ZS-22"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "progress.chart_customization",
+          "behavior": "Reorder, show/hide charts and toggle fasting overlays.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360041323933-Me-Tab-Tracking-Your-Progress"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can customize visible charts and preserve their arrangement.",
+            "Turning off an overlay never deletes the underlying records."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-21"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "motivation",
+      "title": "Streaks, achievements and challenges",
+      "features": [
+        {
+          "id": "motivation.streaks",
+          "behavior": "Show current and longest fasting streaks.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360018083413-Fasting-Streaks"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero uses a less-than-24-hour interval rule; copying that exact rule is not required for the independent equivalent."
+          ],
+          "acceptance_criteria": [
+            "The app documents its independently chosen consistency rule.",
+            "Planned rest and safe early stopping remain compatible with motivation; missed days have a constructive recovery path."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-25"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "motivation.milestone_badges",
+          "behavior": "Award milestone badges for consistent behavior.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360018083413-Fasting-Streaks",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360060774353-Achievements"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "The complete current Zero badge catalog and numerical thresholds are unpublished."
+          ],
+          "acceptance_criteria": [
+            "Original badge art celebrates reviewed healthy behaviors and visible milestones.",
+            "Users can see why a badge was awarded; no badge requires progressively longer fasting."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-25",
+              "ZS-26"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "motivation.achievement_gallery",
+          "behavior": "Display previously earned badges and completed challenges.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360060774353-Achievements"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "The gallery shows earned awards, dates and the underlying accomplishments.",
+            "Locked awards explain achievable criteria without shaming the user."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-26"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "motivation.achievement_integrity",
+          "behavior": "Retain earned achievements after they have been awarded.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55737899483803-Can-I-Remove-or-Reset-an-Achievement"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero individual badges cannot be reset; our independent product may provide a less destructive display-hiding choice."
+          ],
+          "acceptance_criteria": [
+            "Award records retain the rule version and supporting event identifiers.",
+            "Data deletion or correction has an explicit, understandable effect on the user achievement history."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-27"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "challenge.timed",
+          "behavior": "Offer challenges with a defined start and end.",
+          "zero_tier": "Both; some exclusive Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/1500000458301-Challenges"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Original challenges show eligibility, dates, healthy actions and completion rules before joining.",
+            "Time boundaries and timezone interpretation are explicit."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-28"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "challenge.rolling",
+          "behavior": "Offer challenges that can be joined at any time and repeated.",
+          "zero_tier": "Both; some exclusive Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/1500000458301-Challenges"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can start an available rolling challenge and see its personal deadline.",
+            "Repeat attempts retain prior completed attempts."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-28"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "challenge.progress",
+          "behavior": "Track qualifying actions after a user joins a challenge.",
+          "zero_tier": "Both; some exclusive Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/1500000458301-Challenges"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Current full challenge catalog and per-challenge thresholds are not publicly recoverable."
+          ],
+          "acceptance_criteria": [
+            "The challenge explains which actions count and when counting starts.",
+            "Edits and duplicate synced records do not double-count progress."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-28"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "challenge.multiple_leave",
+          "behavior": "Join multiple challenges and leave an active challenge.",
+          "zero_tier": "Both; some exclusive Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/1500000458301-Challenges"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can inspect all active challenges and deliberately leave one.",
+            "Leaving a challenge does not remove the original health logs."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-28"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "challenge.friends",
+          "behavior": "Invite friends to a challenge and view participating-friend progress.",
+          "zero_tier": "Both; depends on challenge",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/1500000458301-Challenges"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact current cheering interactions, friend limits and social visibility defaults are not documented."
+          ],
+          "acceptance_criteria": [
+            "Users share an invitation link through the native share sheet.",
+            "Progress visibility requires explicit opt-in and supports withdrawal."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-28"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "challenge.completion_share",
+          "behavior": "Review and share a completed challenge.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/1500000458301-Challenges",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360060774353-Achievements"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Completed challenge cards show the original accomplishment and date.",
+            "Sharing requires preview and confirmation and reveals only selected information."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-28",
+              "ZS-26"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "title": "Reminders and notification preferences",
+      "features": [
+        {
+          "id": "notifications.fasting_schedule",
+          "behavior": "Set fasting-start reminders by weekday and time, including multiple reminders.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025805213-Notifications-Reminders"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can add, edit, disable and delete day/time reminders.",
+            "Reminders respect notification permissions, local timezone and quiet hours."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-08"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "notifications.timer_milestones",
+          "behavior": "Notify at one hour remaining and when the fasting goal is reached.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025805213-Notifications-Reminders"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Each milestone can be enabled or disabled.",
+            "Editing or ending a fast cancels obsolete scheduled notifications."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-08"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "notifications.nutrition",
+          "behavior": "Offer meal and water logging reminders.",
+          "zero_tier": "Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025805213-Notifications-Reminders"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Nutrition reminders are optional and individually configurable.",
+            "A logged action suppresses redundant reminders for the same planned action."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-08"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "notifications.guidance",
+          "behavior": "Offer mood, challenge, weight, fasting-tip and estimated-zone notifications.",
+          "zero_tier": "Mixed; tips and estimated zone Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025805213-Notifications-Reminders"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can control each guidance category independently.",
+            "Messaging celebrates consistency and recovery rather than increased restriction."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-08"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "notifications.preferences",
+          "behavior": "Separate content/news notifications from personal reminders.",
+          "zero_tier": "Both with some Plus content",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025805213-Notifications-Reminders"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can decline marketing and news while retaining chosen personal reminders.",
+            "Disabled settings persist across relaunch and sync.",
+            "Weight reminder weekday/time rules can be enabled, edited and removed without enabling marketing."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-08"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "title": "Original educational library",
+      "features": [
+        {
+          "id": "education.multimedia",
+          "behavior": "Offer articles, audio and video in an educational library.",
+          "zero_tier": "Selected free; premium library Plus",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360047514954-Learn-Content-Search-and-Bookmarks",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55193563343003-Is-Zero-still-free-Understanding-the-free-experience-and-Zero-Plus"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero private content catalog, licensed media and full editorial text are inaccessible from this audit."
+          ],
+          "acceptance_criteria": [
+            "The library uses original, commissioned or appropriately licensed content.",
+            "Medical and nutrition claims have dated sources and review metadata; no Zero content is copied."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-29",
+              "ZS-38"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "education.search",
+          "behavior": "Filter by media type and search the library by keyword.",
+          "zero_tier": "Library access depends on tier",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360047514954-Learn-Content-Search-and-Bookmarks",
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can filter articles, audio and video and search available content.",
+            "Search supports empty and no-result states with a clear recovery path.",
+            "Search and topic/media filters keep learning and relevant challenge discovery reachable without losing the query."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-29",
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "education.bookmarks",
+          "behavior": "Bookmark educational content and find saved items.",
+          "zero_tier": "Library access depends on tier",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360047514954-Learn-Content-Search-and-Bookmarks"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can save and remove bookmarks.",
+            "Saved content remains linked to the current reviewed version."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-29"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "education.feedback_downloads",
+          "behavior": "Use content feedback to personalize suggestions and allow selected content offline.",
+          "zero_tier": "Plus library; exact download entitlement unknown",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360047514954-Learn-Content-Search-and-Bookmarks",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55737777257115-Using-Zero-Without-an-Internet-Connection"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero recommendation algorithm and download UI, size limits and availability are not documented."
+          ],
+          "acceptance_criteria": [
+            "Users can give feedback and understand its effect on recommendations.",
+            "Downloadable owned content clearly shows availability and removal controls.",
+            "Thumbs-up/down feedback can be changed or removed and visibly influences reviewed recommendations without altering clinical eligibility."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-29",
+              "ZS-09"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ios_integrations",
+      "title": "iOS surfaces, wearables and health integrations",
+      "features": [
+        {
+          "id": "integration.apple_health",
+          "behavior": "Read supported weight, sleep, resting heart rate, workouts, calories and glucose from Apple Health.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360047782774-Connecting-to-Apple-Health-and-Google-Fit",
+            "https://zerofasting.zendesk.com/hc/article_attachments/45537590609691"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users grant only selected HealthKit permissions with a clear explanation.",
+            "Imported measurements retain source, unit and timestamp; denied categories degrade gracefully."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-30",
+              "ZS-17"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "integration.partner_sources",
+          "behavior": "Connect to Fitbit and Oura when partner access permits.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025913574-Connecting-to-Fitbit-and-Oura"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Future API access, commercial approval and partner terms are external dependencies.",
+            "Oura lowest overnight heart rate must not be silently relabeled as a directly measured resting heart rate."
+          ],
+          "acceptance_criteria": [
+            "Authorized partner connections import only supported metrics and can be disconnected.",
+            "Unavailable partner access has a clearly disclosed fallback through supported health integrations or manual entry."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-31"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "integration.resync_deduplicate",
+          "behavior": "Resync connected data and avoid duplicates from overlapping sources.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360047782774-Connecting-to-Apple-Health-and-Google-Fit",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025913574-Connecting-to-Fitbit-and-Oura"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero publicly documents resync of the last 60 days; our history policy must be independently specified."
+          ],
+          "acceptance_criteria": [
+            "A repeat import is idempotent and preserves source identifiers.",
+            "Source edits/deletions and overlapping recordings have documented reconciliation rules."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-30",
+              "ZS-31"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "integration.manual_fallback",
+          "behavior": "Support manual health-metric entry without a connected device.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/4402552785691-What-are-the-Benefits-of-Zero-Plus",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360025913574-Connecting-to-Fitbit-and-Oura"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can log supported metrics when integrations are unavailable.",
+            "Manual corrections do not silently overwrite a distinct external source record."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-22",
+              "ZS-31"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "ios.watch_timer",
+          "behavior": "Use Apple Watch to start, end, change goals, edit start and delete accidental fasts.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerolongevity.com/blog/whats-new-in-zero-accurate-calorie-counts-updated-apple-watch-app-and-three-free-meals/",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360008775614-Using-Zero-with-Apple-Watch"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero Watch requires a synced iPhone and has no offline mode; our disconnected behavior must be specified and tested."
+          ],
+          "acceptance_criteria": [
+            "The companion app supports the documented fasting actions with clear sync state.",
+            "Phone and Watch converge on one active fast after actions on either device."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-39",
+              "ZS-10"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "ios.watch_complications",
+          "behavior": "Show fasting progress in Watch complications.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360008775614-Using-Zero-with-Apple-Watch",
+            "https://zerolongevity.com/blog/whats-new-in-zero-accurate-calorie-counts-updated-apple-watch-app-and-three-free-meals/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Supported complications show elapsed or remaining progress and open the relevant fast.",
+            "Ending or editing a fast updates the complication within platform refresh constraints."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-10",
+              "ZS-39"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "ios.home_widgets",
+          "behavior": "Show fasting status in Home Screen or Today widgets.",
+          "zero_tier": "Basic widget both; exact advanced entitlement unknown",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360055406133-Adding-Zero-Widget-on-iOS-Devices"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "At least compact and expanded widget families show current fasting state.",
+            "Widgets use a shared timestamp-based source of truth and do not keep showing an ended fast."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-03"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "ios.lock_screen_widgets",
+          "behavior": "Show Lock Screen fasting progress and time since last fast.",
+          "zero_tier": "Basic status both; zone entitlement unclear",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360055406133-Adding-Zero-Widget-on-iOS-Devices",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/56043520326171-Starting-and-Ending-a-Fast"
+          ],
+          "evidence_conflicts": [
+            "Widget help describes a 10-minute checkmark; start/end help describes a 15-minute widget/Watch summary."
+          ],
+          "unknowns": [
+            "Official guides conflict on 10 versus 15 minutes of completion-summary persistence."
+          ],
+          "acceptance_criteria": [
+            "Supported Lock Screen families show active-fast or completed/idle state clearly.",
+            "Widget summaries use independently chosen documented timing consistent across surfaces."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-03",
+              "ZS-01"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "ios.siri_shortcuts",
+          "behavior": "Start, end or check a fast using Siri or Shortcuts.",
+          "zero_tier": "Not stated in latest release notes",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360053621754-Siri-How-to-Start-and-End-Fasts"
+          ],
+          "evidence_conflicts": [
+            "Older Siri help requires manual shortcut setup; latest release notes say commands work automatically."
+          ],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "App Intents expose start, end and current-status actions.",
+            "Commands handle no active fast, duplicate start and permission limitations clearly."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37",
+              "ZS-11"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "ios.quick_logging_controls",
+          "behavior": "Open meal logging from app-icon shortcut, Lock Screen, Control Center or Action button.",
+          "zero_tier": "Meal logging Plus in Zero; controls entitlement unstated",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing",
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Supported iOS quick actions deep-link directly to an editable meal draft.",
+            "Unsupported OS versions keep an in-app route to the same functionality."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-12",
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "account_data",
+      "title": "Accounts, portability and shared access",
+      "features": [
+        {
+          "id": "account.authentication",
+          "behavior": "Offer Apple, Google or email/password account access with cloud history.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360017437594-Creating-a-Zero-Account"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero requires an account; optional local-first access is an independent enhancement."
+          ],
+          "acceptance_criteria": [
+            "Users can use an authorized sign-in method to restore their own account.",
+            "The product supports local-first use before optional sync where technically appropriate; no paywall is required."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-32"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "account.profile",
+          "behavior": "Edit profile image, name, email and appropriate body/profile inputs.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/4402710756763-How-Do-I-Edit-My-Profile-Details"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Older Zero help requires support to change an already-set birth date; that limitation need not be copied."
+          ],
+          "acceptance_criteria": [
+            "Users can inspect and correct collected profile data.",
+            "Only inputs needed for chosen features are requested and their purpose is explained."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-33"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "account.cloud_sync",
+          "behavior": "Restore history on another authorized device while preserving basic offline timer use.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360017437594-Creating-a-Zero-Account",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55737777257115-Using-Zero-Without-an-Internet-Connection"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero says only basic timer actions work offline; broader offline support is our independent improvement."
+          ],
+          "acceptance_criteria": [
+            "Basic timer and local logs survive loss of connectivity and app relaunch.",
+            "Queued changes reconcile after reconnect with visible conflict handling and no duplicate fasts."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-32",
+              "ZS-09"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "account.export",
+          "behavior": "Export full user history in a machine-readable format.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/360005514053-Download-My-Data"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero export is an emailed password/link to a ZIP of JSON files; its complete schema is not public."
+          ],
+          "acceptance_criteria": [
+            "Users can export profile, logs, goals and achievements without payment.",
+            "Export contains documented JSON or CSV structures and a clear timezone/unit schema."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-34"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "account.reset_data",
+          "behavior": "Reset accrued data separately from deleting the account.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55737899483803-Can-I-Remove-or-Reset-an-Achievement"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users see exactly what a reset removes and can export first.",
+            "Reset requires explicit confirmation and does not accidentally remove the account."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-27"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "account.delete",
+          "behavior": "Delete the account and associated app data.",
+          "zero_tier": "Both",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/4402526167067-Deleting-Your-Data-Your-Rights-and-How-to-Make-a-Request"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Users can request account/data deletion from the app and see completion status.",
+            "The app explains that externally stored Health data is managed separately."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-35"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "account.household_access",
+          "behavior": "Support independent household-member use equivalent to the benefit of Family Sharing.",
+          "zero_tier": "Plus Family Sharing in Zero",
+          "sources": [
+            "https://zerolongevity.com/blog/whats-new-in-zero-accurate-calorie-counts-updated-apple-watch-app-and-three-free-meals/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero announced sharing with up to five family members; a free app has no paid entitlement to share."
+          ],
+          "acceptance_criteria": [
+            "Every household member can use all launch functionality free with a separate private profile.",
+            "No subscription entitlement, purchase flow or paywall is required; household progress is shared only by choice."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-39"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "account.language_preferences",
+          "behavior": "Provide English initially with an architecture that permits later localization.",
+          "zero_tier": "Both; Zero English only",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55737841966619-Is-Zero-available-in-other-languages"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Zero has no published localization roadmap."
+          ],
+          "acceptance_criteria": [
+            "English labels, content and notifications are consistent and accessible.",
+            "Dates, units and number formatting respect user locale, and strings are localizable."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-36"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Health eligibility and responsible equivalents",
+      "features": [
+        {
+          "id": "safety.eligibility",
+          "behavior": "Explain who should seek medical supervision before fasting.",
+          "zero_tier": "Public guidance; onboarding behavior unverified",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55998568549019-Fasting-Safely-Who-Should-Not-Fast-and-How-to-Fast-Responsibly"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact Zero onboarding screening questions and enforcement were not tested."
+          ],
+          "acceptance_criteria": [
+            "Onboarding includes clinician-reviewed eligibility rules for minors, pregnancy, disordered eating, medications and relevant conditions.",
+            "Users for whom fasting is unsuitable can access appropriate non-fasting habit tools without being pushed into a fasting plan."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-05"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "safety.stop_support",
+          "behavior": "Support stopping a fast when symptoms or concerns arise.",
+          "zero_tier": "Public guidance",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55998568549019-Fasting-Safely-Who-Should-Not-Fast-and-How-to-Fast-Responsibly"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "A user can end immediately without losing earned healthy-habit credit.",
+            "Reviewed symptom messaging directs users to appropriate help and avoids reassurance to continue through concerning symptoms."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-05"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "safety.independent_claims",
+          "behavior": "Keep fasting and food feedback within documented wellness evidence.",
+          "zero_tier": "Public guidance and proprietary feature descriptions",
+          "sources": [
+            "https://zerofasting.zendesk.com/hc/en-us/articles/55998568549019-Fasting-Safely-Who-Should-Not-Fast-and-How-to-Fast-Responsibly",
+            "https://zerofasting.zendesk.com/hc/en-us/articles/21216678252187-Fat-Burning-Mode",
+            "https://zerolongevity.com/blog/meet-the-new-zero-plus/"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [],
+          "acceptance_criteria": [
+            "Original content, algorithms and designs are used throughout.",
+            "The app makes no claim of identical proprietary models, measured autophagy, measured fat burning, guaranteed weight loss or medical diagnosis.",
+            "Conservative default targets and any allowed duration bounds require explicit product and clinical review; extreme durations are not default requirements."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-05",
+              "ZS-02",
+              "ZS-14"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "medication",
+      "title": "Optional prescribed-medication tracking and reviewed education",
+      "features": [
+        {
+          "id": "medication.mode",
+          "behavior": "Optional medication mode, disabled initially.",
+          "zero_tier": "Plus; public iOS 8.1.0 release description",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact screens, supported drug catalog and full interaction behavior were not verified in a signed-in session."
+          ],
+          "acceptance_criteria": [
+            "Mode is an explicit local preference; disabling it cancels future medication reminders and hides optional cards while retaining history.",
+            "Existing fasting eligibility remains independent; selecting this mode never grants fasting clearance.",
+            "The mode preference is local-only and cannot leak through ordinary profile, reminder, bootstrap, snapshot or cloud export paths.",
+            "Only explicit Settings selection enables Meds; disabling resolves any active editor before removing the tab and preserves private history. Links and incoming records never enable it."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "medication.dose_log",
+          "behavior": "Record prescribed medication doses.",
+          "zero_tier": "Plus; public iOS 8.1.0 release description",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact screens, supported drug catalog and full interaction behavior were not verified in a signed-in session."
+          ],
+          "acceptance_criteria": [
+            "Allow user-declared medication/course and actual dose records with time, explicit unit and source; never calculate a prescribed dose.",
+            "Validate positive dimension-specific quantities, revisions and duplicate command IDs; distinguish unlogged from explicitly not taken."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "medication.reminders",
+          "behavior": "Medication schedule reminders.",
+          "zero_tier": "Plus; public iOS 8.1.0 release description",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact screens, supported drug catalog and full interaction behavior were not verified in a signed-in session."
+          ],
+          "acceptance_criteria": [
+            "Schedule only user-confirmed prescribed instructions with explicit time-zone/DST behavior and opt-in alerts.",
+            "A missed alert or absent dose record never generates catch-up, doubling, stopping or titration instructions."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "medication.side_effects",
+          "behavior": "Record symptoms for clinical discussion.",
+          "zero_tier": "Plus; public iOS 8.1.0 release description",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact screens, supported drug catalog and full interaction behavior were not verified in a signed-in session."
+          ],
+          "acceptance_criteria": [
+            "Support optional dated symptom observations without asserting medication causality or diagnosis.",
+            "Reviewed concern/escalation copy and ordinary End fast remain accessible; symptom details never enter social projections."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "medication.history_weight",
+          "behavior": "Review medication and weight history together.",
+          "zero_tier": "Plus; public iOS 8.1.0 release description",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact screens, supported drug catalog and full interaction behavior were not verified in a signed-in session."
+          ],
+          "acceptance_criteria": [
+            "Present source-labeled recorded doses and optional weight points with honest gaps and accessible ledgers.",
+            "No causal efficacy claim, fabricated medication adherence, or invented missing weight point follows from the overlay."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "medication.level_estimate",
+          "behavior": "Display an explicitly estimated medication level.",
+          "zero_tier": "Plus; public iOS 8.1.0 release description",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact screens, supported drug catalog and full interaction behavior were not verified in a signed-in session.",
+            "The public listing does not disclose the medication-level algorithm, input validation or clinical validation."
+          ],
+          "acceptance_criteria": [
+            "O015 must approve drug-specific model, validation, uncertainty, contraindications and regulatory disposition before live output.",
+            "Use a safe unavailable state until approval; never invent a half-life, concentration, equivalence or personalized dose recommendation."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        },
+        {
+          "id": "medication.education",
+          "behavior": "Medication-related educational guidance.",
+          "zero_tier": "Plus; public iOS 8.1.0 release description",
+          "sources": [
+            "https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542"
+          ],
+          "evidence_conflicts": [],
+          "unknowns": [
+            "Exact screens, supported drug catalog and full interaction behavior were not verified in a signed-in session."
+          ],
+          "acceptance_criteria": [
+            "Offer original qualified-reviewed topic content through Explore with dates, sources and retirement behavior.",
+            "No content/AI can prescribe, titrate or advise a missed-dose action; current treatment questions route to the appropriate professional."
+          ],
+          "status": "planned",
+          "public_source_review": {
+            "accessed_on": "2026-11-14",
+            "evidence_ids": [
+              "ZS-37"
+            ],
+            "method": "official public source description; not authenticated device verification"
+          }
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "groups": 13,
+    "features": 91,
+    "planned": 91
+  },
+  "previous_baseline": {
+    "as_of": "2026-10-20",
+    "features": 83,
+    "groups": 12
+  },
+  "research_evidence": "evidence/planning/2026-11-14-zero-research.json"
+}

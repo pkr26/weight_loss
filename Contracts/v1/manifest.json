@@ -1,0 +1,94 @@
+{
+  "contract_version": "0.1.0",
+  "state": "proposed_pending_independent_review",
+  "schema": "service.schema.json",
+  "fixtures": [
+    {
+      "name": "fast-end",
+      "schema_definition": "fast_end_command",
+      "path": "fixtures/fast-end.json"
+    },
+    {
+      "name": "fast-end-identical-retry",
+      "schema_definition": "fast_end_command",
+      "path": "fixtures/fast-end-identical-retry.json"
+    },
+    {
+      "name": "fast-end-local-dependency",
+      "schema_definition": "fast_end_command",
+      "path": "fixtures/fast-end-local-dependency.json"
+    },
+    {
+      "name": "accepted",
+      "schema_definition": "push_result",
+      "path": "fixtures/accepted.json"
+    },
+    {
+      "name": "already-applied",
+      "schema_definition": "push_result",
+      "path": "fixtures/already-applied.json"
+    },
+    {
+      "name": "conflict",
+      "schema_definition": "push_result",
+      "path": "fixtures/conflict.json"
+    },
+    {
+      "name": "erased-retry",
+      "schema_definition": "push_result",
+      "path": "fixtures/erased-retry.json"
+    },
+    {
+      "name": "generation-mismatch",
+      "schema_definition": "push_result",
+      "path": "fixtures/generation-mismatch.json"
+    },
+    {
+      "name": "blocked-dependency",
+      "schema_definition": "push_result",
+      "path": "fixtures/blocked-dependency.json"
+    },
+    {
+      "name": "consent-required",
+      "schema_definition": "push_result",
+      "path": "fixtures/consent-required.json"
+    },
+    {
+      "name": "invalid",
+      "schema_definition": "push_result",
+      "path": "fixtures/invalid.json"
+    },
+    {
+      "name": "account-unavailable",
+      "schema_definition": "push_result",
+      "path": "fixtures/account-unavailable.json"
+    },
+    {
+      "name": "consent-grant",
+      "schema_definition": "consent_request",
+      "path": "fixtures/consent-grant.json"
+    },
+    {
+      "name": "consent-receipt",
+      "schema_definition": "consent_receipt",
+      "path": "fixtures/consent-receipt.json"
+    },
+    {
+      "name": "consent-revoke",
+      "schema_definition": "consent_request",
+      "path": "fixtures/consent-revoke.json"
+    },
+    {
+      "name": "safe-retryable-error",
+      "schema_definition": "error",
+      "path": "fixtures/safe-retryable-error.json"
+    },
+    {
+      "name": "safe-denied-error",
+      "schema_definition": "error",
+      "path": "fixtures/safe-denied-error.json"
+    }
+  ],
+  "authorization": "Schema validation grants no identity, session, owner, generation or purpose permission.",
+  "scope": "Envelope and selected fast.end payload, selected push-result shapes, errors and consent. Other aggregate payloads and complete batch/read APIs remain unimplemented."
+}

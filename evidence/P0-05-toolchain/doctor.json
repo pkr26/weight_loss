@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "scope": "toolchain_only",
+  "passed": false,
+  "tools": [
+    {
+      "id": "xcode",
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "id": "swift",
+      "command": [
+        "swift",
+        "--version"
+      ],
+      "expected": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+    },
+    {
+      "id": "ios_sdk",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "id": "watch_sdk",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "watchos",
+        "--show-sdk-version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": 1,
+      "output": ""
+    },
+    {
+      "id": "simulator",
+      "command": [
+        "xcrun",
+        "simctl",
+        "list",
+        "runtimes",
+        "--json"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": 72,
+      "output": ""
+    },
+    {
+      "id": "xcodegen",
+      "command": [
+        "xcodegen",
+        "--version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "swiftlint",
+      "command": [
+        "swiftlint",
+        "version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "swiftformat",
+      "command": [
+        "swiftformat",
+        "--version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "deno",
+      "command": [
+        "deno",
+        "--version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "supabase",
+      "command": [
+        "supabase",
+        "--version"
+      ],
+      "expected": "2.118.0",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "2.118.0"
+    },
+    {
+      "id": "docker_cli",
+      "command": [
+        "docker",
+        "--version"
+      ],
+      "expected": "Docker version 29.8.1, build 4a63305",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "Docker version 29.8.1, build 4a63305"
+    },
+    {
+      "id": "docker_engine",
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{{.ServerVersion}}"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": 1,
+      "output": ""
+    }
+  ],
+  "unresolved_locks": [
+    "Xcode build, SDKs and supported simulator runtime identifiers",
+    "XcodeGen, SwiftLint, SwiftFormat and Deno versions, checksums and licenses",
+    "Supabase Swift exact version and resolved dependency graph",
+    "PostgreSQL image digest and Supabase local backend image digests",
+    "Immutable CI actions and runner image; clean bootstrap and license audit"
+  ]
+}

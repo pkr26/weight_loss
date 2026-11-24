@@ -1,0 +1,14 @@
+{
+  "command": [
+    "docker",
+    "--host",
+    "unix:///Users/pradeepreddy/.cache/wlp0-toolchain/c/wlp0/docker.sock",
+    "ps",
+    "--all",
+    "--format",
+    "{{.ID}}"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

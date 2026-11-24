@@ -1,0 +1,163 @@
+COMMAND: /Library/Developer/CommandLineTools/usr/bin/python3 -m unittest discover -s scripts/tests -v
+EXIT: 0
+test_absent_pin_never_passes (test_doctor.DoctorTests) ... ok
+test_empty_partial_and_unresolved_environment_fail (test_doctor.DoctorTests) ... ok
+test_exact_version_passes (test_doctor.DoctorTests) ... ok
+test_failed_probe_precedes_version_and_pin_checks (test_doctor.DoctorTests) ... ok
+test_main_persists_report_and_returns_actual_status (test_doctor.DoctorTests) ... ok
+test_main_rejects_missing_malformed_or_incomplete_config (test_doctor.DoctorTests) ... ok
+test_partial_version_is_not_a_pin (test_doctor.DoctorTests) ... ok
+test_probe_failure_categories (test_doctor.DoctorTests) ... ok
+test_real_safe_probe_and_output_limit (test_doctor.DoctorTests) ... ok
+test_baseline_failure_aborts_and_empty_plan_fails (test_mutation_test.MutationRunnerTests) ... ok
+test_chained_comparison_has_one_mutant_per_slot (test_mutation_test.MutationRunnerTests) ... ok
+test_clone_omits_caches_and_preserves_inputs (test_mutation_test.MutationRunnerTests) ... ok
+test_each_operator_changes_one_occurrence_only (test_mutation_test.MutationRunnerTests) ... ok
+test_execute_and_main_evidence (test_mutation_test.MutationRunnerTests) ... ok
+test_known_kill_survivor_and_original_untouched (test_mutation_test.MutationRunnerTests) ... ok
+test_later_baseline_failure_does_not_pass_after_earlier_kills (test_mutation_test.MutationRunnerTests) ... ok
+test_missing_cli_arguments_are_parser_errors (test_mutation_test.MutationRunnerTests) ... ok
+test_plan_paths_sources_and_commands_are_validated_before_execution (test_mutation_test.MutationRunnerTests) ... ok
+test_sha256_is_of_actual_bytes (test_mutation_test.MutationRunnerTests) ... ok
+test_strict_threshold_and_invalid_counts (test_mutation_test.MutationRunnerTests) ... ok
+test_subprocess_states_include_failure_timeout_and_signal (test_mutation_test.MutationRunnerTests) ... ok
+test_component_only_plan_cannot_complete_a_phase (test_phase_gate.PhaseGateTests) ... ok
+test_dependencies_are_hashed_and_stale_inputs_rejected (test_phase_gate.PhaseGateTests) ... ok
+test_empty_plan_and_tests_fail (test_phase_gate.PhaseGateTests) ... ok
+test_evidence_and_handoff_must_exist (test_phase_gate.PhaseGateTests) ... ok
+test_fresh_complete_run_passes (test_phase_gate.PhaseGateTests) ... ok
+test_input_hash_sets_must_be_complete (test_phase_gate.PhaseGateTests) ... ok
+test_main_fails_closed_for_bad_input (test_phase_gate.PhaseGateTests) ... ok
+test_main_status_and_report (test_phase_gate.PhaseGateTests) ... ok
+test_mandatory_packages_and_prior_phase (test_phase_gate.PhaseGateTests) ... ok
+test_missing_cli_arguments_are_parser_errors (test_phase_gate.PhaseGateTests) ... ok
+test_missing_duplicate_or_failed_baseline_fails (test_phase_gate.PhaseGateTests) ... ok
+test_mutant_set_cannot_be_sampled_duplicated_or_invented (test_phase_gate.PhaseGateTests) ... ok
+test_mutation_errors_cannot_count_as_kills (test_phase_gate.PhaseGateTests) ... ok
+test_package_selection_does_not_check_other_phases_or_optional_work (test_phase_gate.PhaseGateTests) ... ok
+test_phase_and_plan_mismatch_fail (test_phase_gate.PhaseGateTests) ... ok
+test_prior_phase_evidence_review_and_packages_cannot_be_skipped (test_phase_gate.PhaseGateTests) ... ok
+test_report_profile_and_exit_codes_must_be_consistent (test_phase_gate.PhaseGateTests) ... ok
+test_stale_source_and_test_fail (test_phase_gate.PhaseGateTests) ... ok
+test_strict_threshold_ignores_claimed_score (test_phase_gate.PhaseGateTests) ... ok
+test_unexpected_report_paths_never_reach_the_filesystem (test_phase_gate.PhaseGateTests) ... ok
+test_accepted_requires_positive_int64_and_snapshot (test_validate_contracts.ContractBoundaryTests) ... ok
+test_all_identity_fields_required_and_typed (test_validate_contracts.ContractBoundaryTests) ... ok
+test_all_synthetic_fixtures_pass (test_validate_contracts.ContractBoundaryTests) ... ok
+test_canonical_revision_and_local_dependency_pass (test_validate_contracts.ContractBoundaryTests) ... ok
+test_client_owner_or_scope_not_authorization (test_validate_contracts.ContractBoundaryTests) ... ok
+test_conflict_bounds_and_duplicate_related_ids (test_validate_contracts.ContractBoundaryTests) ... ok
+test_consent_shape_binding_and_no_boolean_grant (test_validate_contracts.ContractBoundaryTests) ... ok
+test_disclosure_hash_and_safe_keys_reject_trailing_newlines (test_validate_contracts.ContractBoundaryTests) ... ok
+test_erased_retry_contains_only_replay_facts (test_validate_contracts.ContractBoundaryTests) ... ok
+test_exact_utc_milliseconds_and_real_calendar_date (test_validate_contracts.ContractBoundaryTests) ... ok
+test_invalid_precondition_union_and_nested_fields (test_validate_contracts.ContractBoundaryTests) ... ok
+test_local_only_medication_mode_cannot_enter_wire_envelope (test_validate_contracts.ContractBoundaryTests) ... ok
+test_payload_closed_and_required (test_validate_contracts.ContractBoundaryTests) ... ok
+test_per_command_partial_business_results (test_validate_contracts.ContractBoundaryTests) ... ok
+test_revision_int64_boundaries (test_validate_contracts.ContractBoundaryTests) ... ok
+test_safe_error_rejects_raw_exception_and_bool_type (test_validate_contracts.ContractBoundaryTests) ... ok
+test_schema_version_never_coerces_future_or_bool (test_validate_contracts.ContractBoundaryTests) ... ok
+test_unknown_command_and_aggregate_rejected (test_validate_contracts.ContractBoundaryTests) ... ok
+test_uuid_version_variant_and_encoding (test_validate_contracts.ContractBoundaryTests) ... ok
+test_bad_fixture_reports_only_safe_path_and_keyword (test_validate_contracts.ContractSuiteTests) ... ok
+test_contained_regular_symlink_is_allowed (test_validate_contracts.ContractSuiteTests) ... ok
+test_empty_and_duplicate_manifest_fixtures_rejected (test_validate_contracts.ContractSuiteTests) ... ok
+test_main_failure_never_prints_raw_values_or_paths (test_validate_contracts.ContractSuiteTests) ... ok
+test_main_success_output_and_exit (test_validate_contracts.ContractSuiteTests) ... ok
+test_mutated_identical_retry_bytes_rejected (test_validate_contracts.ContractSuiteTests) ... ok
+test_schema_and_manifest_symlink_escape_rejected (test_validate_contracts.ContractSuiteTests) ... ok
+test_symlink_escape_and_directory_cannot_be_fixture (test_validate_contracts.ContractSuiteTests) ... ok
+test_unsafe_manifest_paths_rejected (test_validate_contracts.ContractSuiteTests) ... ok
+test_collection_bounds_and_paths (test_validate_contracts.SchemaSubsetTests) ... ok
+test_format_parser_and_safe_diagnostics (test_validate_contracts.SchemaSubsetTests) ... ok
+test_json_types_do_not_coerce (test_validate_contracts.SchemaSubsetTests) ... ok
+test_negative_size_constraints_and_malformed_nested_shapes_rejected (test_validate_contracts.SchemaSubsetTests) ... ok
+test_oneof_exactly_one_and_sibling_constraints (test_validate_contracts.SchemaSubsetTests) ... ok
+test_reference_target_must_be_schema_object (test_validate_contracts.SchemaSubsetTests) ... ok
+test_references_must_be_known_local_definitions (test_validate_contracts.SchemaSubsetTests) ... ok
+test_schema_rejects_unknown_keywords_types_and_formats (test_validate_contracts.SchemaSubsetTests) ... ok
+test_string_bounds_and_numeric_limits (test_validate_contracts.SchemaSubsetTests) ... ok
+test_supported_keywords_require_supported_value_forms (test_validate_contracts.SchemaSubsetTests) ... ok
+test_acceptance_definition_cannot_be_empty (test_validate_plan.PlanningValidatorTests) ... ok
+test_acceptance_must_have_a_real_definition (test_validate_plan.PlanningValidatorTests) ... ok
+test_candidate_acceptance_cannot_expand_existing_requirement (test_validate_plan.PlanningValidatorTests) ... ok
+test_candidate_cannot_be_launch_mandatory (test_validate_plan.PlanningValidatorTests) ... ok
+test_current_documentation_baseline_passes (test_validate_plan.PlanningValidatorTests) ... ok
+test_existing_scope_cannot_silently_become_optional (test_validate_plan.PlanningValidatorTests) ... ok
+test_implemented_with_missing_evidence_file_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_implemented_with_missing_handoff_file_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_implemented_without_evidence_and_handoff_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_promotion_gate_cannot_be_blank (test_validate_plan.PlanningValidatorTests) ... ok
+test_release_cannot_bypass_mandatory_packages (test_validate_plan.PlanningValidatorTests) ... ok
+test_roadmap_cannot_claim_native_implementation (test_validate_plan.PlanningValidatorTests) ... ok
+test_roadmap_classification_must_be_known (test_validate_plan.PlanningValidatorTests) ... ok
+test_roadmap_counts_must_match_actual_items (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_requirement_acceptance_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_roadmap_decision_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_roadmap_package_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_roadmap_requirement_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_upgrade_cannot_lose_reverse_requirement_coverage (test_validate_plan.PlanningValidatorTests) ... ok
+test_verified_documentation_with_missing_handoff_fails (test_validate_plan.PlanningValidatorTests) ... ok
+
+----------------------------------------------------------------------
+Ran 99 tests in 5.624s
+
+OK
+
+
+COMMAND: /Library/Developer/CommandLineTools/usr/bin/python3 -m unittest discover -s Resources/Review -p test_*.py -v
+EXIT: 0
+test_all_required_decision_gates_stay_unresolved (test_preparation.PreparationResourceTests) ... ok
+test_approval_template_cannot_be_mistaken_for_signed_evidence (test_preparation.PreparationResourceTests) ... ok
+test_content_review_accessibility_maintenance_are_required (test_preparation.PreparationResourceTests) ... ok
+test_dossier_packages_and_qa_cases_exist_in_canonical_registry (test_preparation.PreparationResourceTests) ... ok
+test_each_clinical_decision_has_a_review_dossier (test_preparation.PreparationResourceTests) ... ok
+test_every_inventory_item_has_explicit_work_remaining (test_preparation.PreparationResourceTests) ... ok
+test_every_json_preparation_resource_parses (test_preparation.PreparationResourceTests) ... ok
+test_inventory_is_original_plan_and_not_published_content (test_preparation.PreparationResourceTests) ... ok
+test_inventory_traceability_uses_existing_requirement_and_roadmap_ids (test_preparation.PreparationResourceTests) ... ok
+test_model_feasibility_is_undetermined_for_both_estimate_gates (test_preparation.PreparationResourceTests) ... ok
+test_no_dossier_claims_review_or_contains_a_formula (test_preparation.PreparationResourceTests) ... ok
+test_no_resource_implies_a_runtime_approval (test_preparation.PreparationResourceTests) ... ok
+test_stopping_and_non_fasting_recovery_are_not_approval_gated (test_preparation.PreparationResourceTests) ... ok
+test_unavailable_result_has_no_fabricated_value (test_preparation.PreparationResourceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.003s
+
+OK
+
+
+COMMAND: /Library/Developer/CommandLineTools/usr/bin/python3 scripts/validate_contracts.py
+EXIT: 0
+PASS: 17 synthetic contract fixtures; no runtime authorization verified
+
+
+COMMAND: /Library/Developer/CommandLineTools/usr/bin/python3 scripts/validate_plan.py
+EXIT: 0
+PASS: implementation playbook structure
+- 91 baseline requirements and 18 improvements mapped
+- 63 work packages across 11 acyclic phases
+- 133 QA scenarios assigned
+- 25 security scenarios and 38 controls assigned
+- 34 Markdown documents and 159 local links checked
+- Mandatory release dependency barrier and optional enhancement separation valid
+- 12 roadmap items with defined acceptance and scope references checked
+- Implemented/verified package evidence and handoff files checked
+- 0 implementation requirements currently verified
+This validates planning structure only. Native/backend/security/clinical readiness is not established.
+
+
+COMMAND: /Library/Developer/CommandLineTools/usr/bin/python3 scripts/phase_gate.py --phase P0 --plan config/mutation-plan.P0.json --mutations evidence/P0-05-toolchain/mutations.json
+EXPECTED EXIT: 1 (blocked)
+ACTUAL EXIT: 1
+{
+  "phase": "P0",
+  "passed": false,
+  "blockers": [
+    "mutation plan does not cover complete phase scope",
+    "package not verified: P0-05",
+    "package not verified: P0-06"
+  ]
+}

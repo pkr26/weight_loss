@@ -1,0 +1,27 @@
+{
+  "reviewer": "/root/security_review",
+  "reviewed_at_utc": "2026-11-15T05:44:34.366841+00:00",
+  "scope": "Independent review of root-authored D034 against actual receipt source and phase boundaries; implementation author does not self-approve native/security readiness",
+  "result": "consistent_with_bounded_implementation",
+  "decision": "D034",
+  "checks": [
+    "Exact three persisted fields and synthetic purpose match immutable DTO/encoder and real-file checks.",
+    "One actor per file, serialized compare/atomic replacement and generation fencing accurately exclude multi-writer/process CAS guarantees.",
+    "Typed unavailable/corrupt/future versus missing and presentation operation tokens match implementation.",
+    "Explicit reset changes only the stored receipt and ephemeral study identity; no production record/outbox schema is added.",
+    "No automatic migration, clinical rule, native protection/process/UI result or phase advancement is claimed.",
+    "D033 retains strict>95 and complete-phase/native/independent evidence requirements; current component result cannot pass P0."
+  ],
+  "findings": [],
+  "limits": [
+    "iOS protection/backup/process/UI/accessibility/participant execution remain not_run.",
+    "Opaque UI receipt is not P2 protected transactional records/outbox or full phase coverage."
+  ],
+  "input_sha256": {
+    "docs/decisions.md": "35211abda1b009b6d672ef3494290a5127dddb483f04981f2518d8b75ed65a7b",
+    "evidence/P0-06-study-choice-restoration/record-contract.json": "2619239f2d4370d425566a61900482a8d540923a83fe694a007fbfce07fb4a6a",
+    "evidence/P0-06-study-choice-restoration/source-hashes.json": "53f0ba84493071530ac5f4863cda91a59b509e99034c983874e4180f4da35d7e",
+    "evidence/P0-06-study-choice-restoration/independent-root-review.json": "ba26c27358a6f1690bb36b25abc02acb32da7a20242d041703c3192380884f52"
+  },
+  "phase_gate_passed": false
+}

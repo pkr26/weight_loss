@@ -1,0 +1,54 @@
+{
+  "reviewer": "/root",
+  "date_local": "2026-11-14",
+  "state": "passed_for_synthetic_source_and_host_checks_only",
+  "source_task_ids": [
+    "P0-06-study-flows",
+    "P0-06-study-choice-restoration"
+  ],
+  "scope": "Independent code/spec review of fixed study flows, minimal receipt schema, store isolation/CAS, presentation token lifecycle, MainActor integration and actual CLI harness; no native/UI or production requirement acceptance.",
+  "reviewed_invariants": [
+    "Disruption previews require declared fixture and explicit future acceptance; edit/cancel/stale/expiry do not silently rewrite choices/history.",
+    "Voluntary experience preferences never grant eligibility; End bypasses pending sample decisions and retains drafts.",
+    "Source/draft/local/queued/ack/conflict/stale/missing/known-zero fixtures remain explicitly synthetic and separate.",
+    "Receipt encodes exactly version, opaque UUID generation and dismissal Boolean; no health/draft/plan/account fields.",
+    "Store actor has no suspension inside compare/write; single actor per private URL boundary explicit; old revisions/new generations fence queued writes.",
+    "Atomic write/protection/backup operation failures report unavailable rather than confirmed success; reload can resolve an uncertain post-write result.",
+    "UI tokens reject late, cancelled, wrong-purpose/wrong-generation or old-identity completions; ordinary navigation and End do not await receipt IO.",
+    "Original router hash preserved; index guard retains exact layout expectation and avoids treating crash as assertion kill."
+  ],
+  "findings": [],
+  "independent_execution": {
+    "command": "swift run --package-path Prototypes/Navigation --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/root-restoration-review NavigationChecks",
+    "exit_code": 0,
+    "scenarios": 43,
+    "assertions": 80611,
+    "failures": 0,
+    "evidence": "evidence/P0-continuation-2/navigation-checks.txt"
+  },
+  "limits": [
+    "All16 native protocol scenarios and representative user/a11y findings remain not_run.",
+    "No iOS semantic/framework/process/file-protection/backup runtime result; selected CLT lacks full native resources.",
+    "Not a health-record/outbox/domain/sync implementation.",
+    "Single actor per URL only; no cross-process filesystem lock or atomic multi-writer CAS claim.",
+    "Fresh full current-source Swift mutation report is pending; prior router-only/Python scores do not cover this source.",
+    "A bounded file read returns unavailable for oversized files; in-app reset cannot inspect/replace such unavailable storage. No unknown data is automatically erased."
+  ],
+  "source_input_sha256": {
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+    "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift": "495cdf3e4080d6eabfb7173f669863583591d677ddfd2262a380049811ba5c9d",
+    "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift": "e11bdbf3edf59229cf90e5ce711a688c1a7be931f77461583c281b36e823f250",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift": "1686bc8d36f39d4ebaae412370195f2b70710d59b14acb3d376911bc771dfb9f",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift": "e6e6093baf58dc06181f3844e9ca03dcda6987e9501480198e0fbdb665fe918c",
+    "Prototypes/Navigation/Checks/NavigationCheckRunner/Runner.swift": "9a1d79a7f439da62b3f0d4de6594b4663e5f91fbe76bca9b611d519aadeda846",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift": "13d5e429b78e19ad6e5d61c297ba4f9fd04230016309e33949587bc3c4ed9241",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyFlowChecks.swift": "14aab4282076d5325cdea7df3f0be2f54798607f88039bba7f95fc75b2542f7a",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyReceiptChecks.swift": "4c7e27448bb5554ffbe7f17fc23d497ff1b10864a4a9b889e63c43f7a549a85e",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "aa735477c1031132c6ec1953011a0c1c692f0f923f865652d65f418eb962660a",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift": "a5be499f03a95535a229e78e1761341b4cdccd634fbb64ec93725feea2119f9b",
+    "Prototypes/Navigation/Package.swift": "f3f4f750f4b4ea77e324318d9abc542fee6c46739fa4c20b3341434f629f4202",
+    "Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift": "349bed0b6e50977b6cdeb819da2db7656b5c31abb6748e349b3a372ad0e5dfc3"
+  },
+  "native_product_requirements_verified": 0,
+  "whole_phase_accepted": false
+}

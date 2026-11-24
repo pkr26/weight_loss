@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-14",
+  "scope": "Same compiled artifact activation qualification for one exact sentinel only; not a complete mutation score.",
+  "binary": "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter-repair/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/cached-AST-fix/navigation-baseline_mutated/.adapter-build/out/Products/Debug/NavigationChecks",
+  "binary_sha256_before_after_identical": "7a54047e6df2db7adfd9092345a9a1399afe8006b1a74602b739bbe4697575ca",
+  "model_original_sha256": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+  "materialized_source_sha256": "baf05b3782a2729d244326eda29e0402206e99ad24a90044cad4b4a6040d0b47",
+  "materialized_runtime_id_count": 48,
+  "sentinel_emitted_and_activated": true,
+  "baseline_no_flags_passed": true,
+  "same_artifact_off_on_off_pass_fail_pass": true,
+  "results": [
+    {
+      "mode": "before_off",
+      "activation_key": null,
+      "exit_code": 0,
+      "assertion_failures": 0,
+      "summary": [
+        "Navigation checks: 22 scenarios passed, 80098 assertions, 0 failures"
+      ],
+      "elapsed_seconds": 2.266896958,
+      "output_sha256": "ef6163a3f302622cf513b7f39a6979f109f507e4e19ff938d66b2334cc14f22d"
+    },
+    {
+      "mode": "sentinel_on",
+      "activation_key": "NavigationState_RelationalOperatorReplacement_121_20_4607",
+      "exit_code": 1,
+      "assertion_failures": 2669,
+      "summary": [
+        "Navigation checks: 14 scenarios passed, 79169 assertions, 2669 failures"
+      ],
+      "elapsed_seconds": 1.9466582090000002,
+      "output_sha256": "7aaf1f596f7ba24d0f68ea11f48650e891cf0743f293d0fa700db4df7f93c422"
+    },
+    {
+      "mode": "after_off",
+      "activation_key": null,
+      "exit_code": 0,
+      "assertion_failures": 0,
+      "summary": [
+        "Navigation checks: 22 scenarios passed, 80098 assertions, 0 failures"
+      ],
+      "elapsed_seconds": 2.361182458,
+      "output_sha256": "ef6163a3f302622cf513b7f39a6979f109f507e4e19ff938d66b2334cc14f22d"
+    }
+  ],
+  "accepted_complete_Swift_kill_rate": null,
+  "phase_gate_passed": false,
+  "remaining_materialization_gap": "Nine of57 declared original points absent from emitted switch IDs; no full57 run or score allowed yet."
+}

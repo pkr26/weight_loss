@@ -1,0 +1,40 @@
+$ swift run --package-path Prototypes/Navigation --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/host-check-quality NavigationChecks
+Building for debugging...
+[Planning deferred tasks]
+[1 / 11]
+[2 / 12] NavigationState
+[13 / 68]
+[18 / 68]
+[21 / 68]
+[22 / 68]
+[26 / 68]
+[29 / 68]
+[31 / 68]
+[34 / 68]
+[36 / 68]
+[37 / 68]
+[44 / 68]
+[45 / 68]
+[49 / 68]
+[50 / 68]
+[52 / 68]
+[54 / 68]
+[58 / 68] NavigationState
+[62 / 72] NavigationState
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: NavigationState: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[69 / 75] StudyPersistence
+[71 / 79] StudyPersistence
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: StudyPersistence: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[77 / 83] NavigationCheckSuite
+[82 / 87] NavigationChecks-product
+[86 / 89] NavigationCheckSuite
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: NavigationCheckSuite: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: NavigationChecks-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/usr/lib' not found
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: NavigationChecks-product: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[89 / 90] NavigationChecks-product
+Build complete! (17.85 sec)
+Receipt permission fixture observed nonmissing CocoaError code 257
+Navigation checks: 46 scenarios passed, 80644 assertions, 0 failures
+Synthetic navigation and UI-dismissal receipt checks only; no SwiftUI/iOS/device/clinical/health-record persistence verification.
+
+exit_code: 0

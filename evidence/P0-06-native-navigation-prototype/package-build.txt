@@ -1,0 +1,115 @@
+warning: 'navigation': Source files for target NavigationStateTests should be located under 'Tests/NavigationStateTests', 'Tests', or a custom sources path can be set with the 'path' property in Package.swift
+warning: 'navigation': Source files for target NavigationStateTests should be located under 'Tests/NavigationStateTests', 'Tests', or a custom sources path can be set with the 'path' property in Package.swift
+Building for debugging...
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+[26 / 44]
+[27 / 45] NavigationState
+[38 / 99]
+[43 / 99]
+[46 / 99]
+[47 / 99]
+[51 / 99]
+[54 / 99]
+[59 / 99]
+[61 / 99]
+[62 / 99]
+[69 / 99]
+[70 / 99]
+[74 / 99]
+[75 / 99]
+[77 / 99]
+[79 / 99]
+[81 / 99] NavigationState
+[88 / 100] NavigationUI
+[108 / 159]
+[117 / 159]
+[122 / 159]
+[125 / 159]
+[132 / 159]
+[135 / 159]
+[138 / 159]
+[140 / 159] NavigationState
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Package.swift: NavigationState: ld: warning: search path '/Library/Developer/CommandLineTools/Developer/Library/Frameworks' not found
+[143 / 159]
+[145 / 159]
+[146 / 159]
+[147 / 159]
+[148 / 159]
+error: SwiftCompile normal arm64 failed with a nonzero exit code. Command line:     cd /Users/pradeepreddy/Desktop/weight_loss/Prototypes
+    
+[150 / 159] NavigationUI
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:16:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 14 | @MainActor
+ 15 | public struct NavigationStudyView: View {
+ 16 |     @State private var session: StudySession?
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 17 |     @State private var layoutError: String?
+ 18 | 
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:17:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 15 | public struct NavigationStudyView: View {
+ 16 |     @State private var session: StudySession?
+ 17 |     @State private var layoutError: String?
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 18 | 
+ 19 |     public init() {}
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:16:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 14 | @MainActor
+ 15 | public struct NavigationStudyView: View {
+ 16 |     @State private var session: StudySession?
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 17 |     @State private var layoutError: String?
+ 18 | 
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:17:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 15 | public struct NavigationStudyView: View {
+ 16 |     @State private var session: StudySession?
+ 17 |     @State private var layoutError: String?
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 18 | 
+ 19 |     public init() {}
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:61:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 59 |     @Bindable var session: StudySession
+ 60 |     @AccessibilityFocusState private var focused: FocusTarget?
+ 61 |     @State private var linkText = "prototype-nav://open/history"
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 62 | 
+ 63 |     var body: some View {
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+
+/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift:61:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 59 |     @Bindable var session: StudySession
+ 60 |     @AccessibilityFocusState private var focused: FocusTarget?
+ 61 |     @State private var linkText = "prototype-nav://open/history"
+    |                        `- error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+ 62 | 
+ 63 |     var body: some View {
+
+SwiftUI.State:1:145: note: 'State()' declared here
+1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+  |                                                                                                                                                 `- note: 'State()' declared here
+Failed frontend command:
+/Library/Developer/CommandLineTools/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift -target arm64-apple-macos14.0 -disable-cross-import-overlay-search -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libObservationMacros.dylib\#\#ObservationMacros -load-resolved-plugin /Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#\#SwiftMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/Objects-normal/arm64/NavigationUI-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk -I /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Products/Debug -Isystem /Library/Developer/CommandLineTools/Developer/usr/lib -F /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Products/Debug/PackageFrameworks -F /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Products/Debug -F /Library/Developer/CommandLineTools/Library/Developer/Frameworks -F /Library/Developer/CommandLineTools/Developer/Library/Frameworks -module-cache-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/pradeepreddy/Desktop/weight_loss/Prototypes -enable-anonymous-context-mangled-names -file-compilation-dir /Users/pradeepreddy/Desktop/weight_loss/Prototypes -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/SDKStatCaches.noindex/macosx27.0-26A425-a0facfad118c1a7a18f0aad9463f6549ffd68ff603bdaacc80b00cb8898de72d.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Products/Debug/include -Xcc -I/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/DerivedSources/arm64 -Xcc -I/Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name NavigationUI -package-name navigation -const-gather-protocols-file /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/Objects-normal/arm64/NavigationUI_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Library/Developer/CommandLineTools/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/Objects-normal/arm64/NavigationUI.swiftdoc -emit-module-source-info-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/Objects-normal/arm64/NavigationUI.swiftsourceinfo -emit-objc-header-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/Objects-normal/arm64/NavigationUI-Swift.h -serialize-diagnostics-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/Objects-normal/arm64/NavigationUI-primary-emit-module.dia -emit-dependencies-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/Objects-normal/arm64/NavigationUI-primary-emit-module.d -parse-as-library -o /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/Objects-normal/arm64/NavigationUI.swiftmodule -emit-abi-descriptor-path /Users/pradeepreddy/Desktop/weight_loss/Prototypes/Navigation/.build/out/Intermediates.noindex/NavigationPrototype.build/Debug/NavigationUI-t.build/Objects-normal/arm64/NavigationUI.abi.json
+error: Build failed

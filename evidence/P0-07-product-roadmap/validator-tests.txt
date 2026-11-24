@@ -1,0 +1,28 @@
+Command: python3 -m unittest discover -s scripts/tests -v
+Scope: planning-validator regression tests only; no iOS/backend/security/clinical tests.
+
+test_acceptance_definition_cannot_be_empty (test_validate_plan.PlanningValidatorTests) ... ok
+test_acceptance_must_have_a_real_definition (test_validate_plan.PlanningValidatorTests) ... ok
+test_candidate_acceptance_cannot_expand_existing_requirement (test_validate_plan.PlanningValidatorTests) ... ok
+test_candidate_cannot_be_launch_mandatory (test_validate_plan.PlanningValidatorTests) ... ok
+test_current_documentation_baseline_passes (test_validate_plan.PlanningValidatorTests) ... ok
+test_existing_scope_cannot_silently_become_optional (test_validate_plan.PlanningValidatorTests) ... ok
+test_implemented_with_missing_evidence_file_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_implemented_with_missing_handoff_file_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_implemented_without_evidence_and_handoff_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_promotion_gate_cannot_be_blank (test_validate_plan.PlanningValidatorTests) ... ok
+test_release_cannot_bypass_mandatory_packages (test_validate_plan.PlanningValidatorTests) ... ok
+test_roadmap_cannot_claim_native_implementation (test_validate_plan.PlanningValidatorTests) ... ok
+test_roadmap_classification_must_be_known (test_validate_plan.PlanningValidatorTests) ... ok
+test_roadmap_counts_must_match_actual_items (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_requirement_acceptance_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_roadmap_decision_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_roadmap_package_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_roadmap_requirement_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_upgrade_cannot_lose_reverse_requirement_coverage (test_validate_plan.PlanningValidatorTests) ... ok
+test_verified_documentation_with_missing_handoff_fails (test_validate_plan.PlanningValidatorTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.859s
+
+OK

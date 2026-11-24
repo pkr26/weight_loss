@@ -1,0 +1,202 @@
+<div id="fasting-ios-concepts" class="viz-carousel viz-dotted-background" aria-label="iPhone design concepts with illustrative data">
+  <section data-variant="Quiet focus" aria-label="Quiet focus design">
+    <div class="fc-stage"><div class="fc-phone" data-layout="quiet" aria-label="Quiet focus iPhone app concept"></div></div>
+  </section>
+  <section data-variant="Guided day" aria-label="Guided day design" hidden>
+    <div class="fc-stage"><div class="fc-phone" data-layout="guided" aria-label="Guided day iPhone app concept"></div></div>
+  </section>
+</div>
+<style>
+#fasting-ios-concepts { padding: 28px 12px 8px; }
+#fasting-ios-concepts .fc-stage { min-height: 950px; display: flex; justify-content: center; align-items: flex-start; }
+#fasting-ios-concepts .fc-phone {
+  --fc-bg: light-dark(#f4f5ee, #14201a);
+  --fc-surface: light-dark(#ffffff, #1f2d25);
+  --fc-ink: light-dark(#213c2d, #edf3e9);
+  --fc-muted: light-dark(#596b5f, #b3c3b5);
+  --fc-line: light-dark(#dce4d8, #3a4a3d);
+  --fc-green: light-dark(#285b40, #c6e2ab);
+  --fc-on-green: light-dark(#ffffff, #19321f);
+  --fc-soft: light-dark(#e5eddb, #2c432e);
+  --fc-bronze: light-dark(#9c592d, #e4a777);
+  --fc-gold: light-dark(#f4d492, #8c6836);
+  --fc-medal: light-dark(#fff1ce, #513e24);
+  --fc-shadow: light-dark(#18332118, #00000040);
+  box-sizing: border-box; width: 100%; max-width: 390px; min-height: 810px;
+  background: var(--fc-bg); color: var(--fc-ink); border: 1px solid var(--fc-line);
+  border-radius: 34px; box-shadow: 0 18px 44px var(--fc-shadow); overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.45;
+  display: flex; flex-direction: column;
+}
+#fasting-ios-concepts .fc-phone * { box-sizing: border-box; }
+#fasting-ios-concepts .fc-status { display:flex; justify-content:space-between; padding:16px 25px 0; font-weight:500; font-size:12px; }
+#fasting-ios-concepts .fc-status span:last-child { color: var(--fc-muted); font-size: 11px; }
+#fasting-ios-concepts .fc-header { display:flex; align-items:center; justify-content:space-between; padding:25px 24px 13px; gap:12px; }
+#fasting-ios-concepts .fc-eyebrow { color:var(--fc-muted); font-size:11px; letter-spacing:1.7px; font-weight:500; text-transform:uppercase; }
+#fasting-ios-concepts .fc-title { font-size:28px; letter-spacing:-1.2px; font-weight:500; margin:3px 0 0; }
+#fasting-ios-concepts .fc-avatar { width:41px; height:41px; border-radius:50%; display:grid; place-items:center; background:var(--fc-soft); color:var(--fc-green); font-size:14px; font-weight:500; flex:none; }
+#fasting-ios-concepts .fc-main { padding:0 24px 20px; flex:1; }
+#fasting-ios-concepts .fc-week { display:flex; justify-content:space-between; margin:9px 0 17px; color:var(--fc-muted); font-size:11px; }
+#fasting-ios-concepts .fc-day { display:flex; align-items:center; flex-direction:column; gap:7px; }
+#fasting-ios-concepts .fc-day b { display:grid; place-items:center; width:30px; height:30px; font-weight:400; border-radius:50%; }
+#fasting-ios-concepts .fc-day.done b { color:var(--fc-on-green); background:var(--fc-green); }
+#fasting-ios-concepts .fc-day.current b { border:1px solid var(--fc-green); color:var(--fc-green); font-weight:500; }
+#fasting-ios-concepts .fc-day svg { width:13px; height:13px; }
+#fasting-ios-concepts .fc-ring { position:relative; margin:0 auto; width:252px; height:252px; display:grid; place-items:center; }
+#fasting-ios-concepts .fc-ring > svg { width:100%; height:100%; position:absolute; inset:0; transform:rotate(-90deg); }
+#fasting-ios-concepts .fc-ring .fc-track { fill:none; stroke:var(--fc-soft); stroke-width:9; }
+#fasting-ios-concepts .fc-ring .fc-arc { fill:none; stroke:var(--fc-green); stroke-width:9; stroke-linecap:round; stroke-dasharray:603.19; stroke-dashoffset:99; }
+#fasting-ios-concepts .fc-ring-copy { text-align:center; position:relative; }
+#fasting-ios-concepts .fc-elapsed { font-size:43px; line-height:1.15; letter-spacing:-2px; font-weight:400; font-variant-numeric:tabular-nums; margin:9px 0 5px; }
+#fasting-ios-concepts .fc-elapsed small { font-size:19px; letter-spacing:-.5px; }
+#fasting-ios-concepts .fc-secondary { color:var(--fc-muted); font-size:12px; }
+#fasting-ios-concepts .fc-plan-tag { display:inline-flex; align-items:center; gap:5px; color:var(--fc-green); font-size:12px; }
+#fasting-ios-concepts button { font:inherit; }
+#fasting-ios-concepts .fc-action { width:100%; min-height:48px; border:0; border-radius:17px; background:var(--fc-green); color:var(--fc-on-green); font-size:14px; font-weight:500; padding:12px 16px; margin:11px 0 0; }
+#fasting-ios-concepts .fc-times { display:flex; justify-content:space-between; margin:8px 4px 0; font-size:11px; color:var(--fc-muted); }
+#fasting-ios-concepts .fc-panel { background:var(--fc-surface); border-radius:20px; padding:16px; margin-top:16px; }
+#fasting-ios-concepts .fc-panel-heading { display:flex; align-items:center; gap:8px; font-weight:500; font-size:13px; }
+#fasting-ios-concepts .fc-panel-heading svg { width:16px; height:16px; color:var(--fc-green); }
+#fasting-ios-concepts .fc-panel p { font-size:12px; color:var(--fc-muted); margin:8px 0 0; }
+#fasting-ios-concepts .fc-chips { display:flex; gap:8px; margin-top:13px; }
+#fasting-ios-concepts .fc-chip { min-height:42px; flex:1; border:1px solid var(--fc-line); border-radius:12px; color:var(--fc-ink); background:var(--fc-surface); padding:9px 6px; font-size:12px; }
+#fasting-ios-concepts .fc-chip[aria-pressed="true"] { background:var(--fc-soft); border-color:var(--fc-green); }
+#fasting-ios-concepts .fc-mini-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:15px; color:var(--fc-muted); font-size:12px; }
+#fasting-ios-concepts .fc-mini-row strong { font-weight:500; color:var(--fc-ink); }
+#fasting-ios-concepts .fc-progress { height:5px; background:var(--fc-soft); border-radius:5px; margin-top:10px; overflow:hidden; }
+#fasting-ios-concepts .fc-progress span { height:100%; display:block; background:var(--fc-green); border-radius:5px; }
+#fasting-ios-concepts .fc-nav { display:flex; justify-content:space-around; gap:4px; padding:13px 12px 18px; border-top:1px solid var(--fc-line); background:var(--fc-surface); }
+#fasting-ios-concepts .fc-nav button { flex:1; display:flex; align-items:center; flex-direction:column; gap:5px; min-height:48px; border:0; background:transparent; color:var(--fc-muted); font-size:11px; }
+#fasting-ios-concepts .fc-nav button[aria-current="page"] { color:var(--fc-green); font-weight:500; }
+#fasting-ios-concepts .fc-nav svg { width:20px; height:20px; }
+#fasting-ios-concepts .fc-guide-card { padding:22px 20px; background:var(--fc-green); color:var(--fc-on-green); border-radius:24px; margin:12px 0 15px; }
+#fasting-ios-concepts .fc-guide-card .fc-eyebrow, #fasting-ios-concepts .fc-guide-card .fc-secondary { color:var(--fc-on-green); opacity:.85; }
+#fasting-ios-concepts .fc-guide-card h3 { font-size:28px; font-weight:400; letter-spacing:-1px; line-height:1.13; margin:14px 0; }
+#fasting-ios-concepts .fc-guide-card .fc-elapsed { font-size:36px; margin:18px 0 8px; }
+#fasting-ios-concepts .fc-guide-card .fc-progress { background:color-mix(in srgb,var(--fc-on-green) 20%,transparent); margin-top:20px; }
+#fasting-ios-concepts .fc-guide-card .fc-progress span { background:var(--fc-on-green); }
+#fasting-ios-concepts .fc-guide-card .fc-action { background:var(--fc-on-green); color:var(--fc-green); margin-top:21px; }
+#fasting-ios-concepts .fc-guide-card .fc-times { color:var(--fc-on-green); opacity:.85; margin:12px 0 0; }
+#fasting-ios-concepts .fc-journey { display:flex; justify-content:space-between; align-items:center; padding:13px 0 0; gap:12px; }
+#fasting-ios-concepts .fc-journey svg { width:22px; height:22px; color:var(--fc-bronze); }
+#fasting-ios-concepts .fc-journey div { flex:1; font-size:12px; }
+#fasting-ios-concepts .fc-journey strong { display:block; font-weight:500; margin-bottom:2px; }
+#fasting-ios-concepts .fc-text-button { color:var(--fc-green); background:transparent; border:0; padding:10px 0; font-size:12px; min-height:44px; }
+#fasting-ios-concepts .fc-section-label { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:20px 0 12px; font-size:14px; font-weight:500; }
+#fasting-ios-concepts .fc-section-label span { font-size:11px; color:var(--fc-muted); font-weight:400; }
+#fasting-ios-concepts .fc-award-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#fasting-ios-concepts .fc-award { background:var(--fc-surface); color:var(--fc-ink); border:0; border-radius:20px; padding:15px 8px; text-align:center; min-height:142px; }
+#fasting-ios-concepts .fc-medal { width:57px; height:62px; margin:0 auto 9px; display:grid; place-items:center; background:linear-gradient(140deg,var(--fc-medal),var(--fc-gold)); color:var(--fc-bronze); clip-path:polygon(50% 0,94% 22%,94% 71%,50% 100%,6% 71%,6% 22%); }
+#fasting-ios-concepts .fc-medal svg { width:25px; height:25px; }
+#fasting-ios-concepts .fc-award strong { display:block; font-weight:500; font-size:12px; }
+#fasting-ios-concepts .fc-award small { display:block; color:var(--fc-muted); font-size:11px; margin-top:3px; }
+#fasting-ios-concepts .fc-award.locked .fc-medal { background:var(--fc-soft); color:var(--fc-muted); }
+#fasting-ios-concepts .fc-award-hero { padding:14px 0 4px; text-align:center; }
+#fasting-ios-concepts .fc-award-hero .fc-medal { width:88px; height:96px; }
+#fasting-ios-concepts .fc-award-hero .fc-medal svg { width:38px; height:38px; }
+#fasting-ios-concepts .fc-award-hero h3 { margin:15px 0 6px; font-size:24px; font-weight:500; letter-spacing:-.6px; }
+#fasting-ios-concepts .fc-award-hero p { color:var(--fc-muted); font-size:13px; }
+#fasting-ios-concepts .fc-food-methods { display:flex; gap:8px; margin:19px 0; }
+#fasting-ios-concepts .fc-food-methods button { flex:1; min-height:69px; border:0; border-radius:17px; background:var(--fc-surface); color:var(--fc-ink); font-size:11px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+#fasting-ios-concepts .fc-food-methods svg { width:20px; height:20px; color:var(--fc-green); }
+#fasting-ios-concepts .fc-food-row { display:flex; gap:12px; align-items:center; padding:15px 0; border-bottom:1px solid var(--fc-line); }
+#fasting-ios-concepts .fc-food-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:15px; background:var(--fc-soft); color:var(--fc-green); flex:none; }
+#fasting-ios-concepts .fc-food-icon svg { width:21px; height:21px; }
+#fasting-ios-concepts .fc-food-row .fc-food-copy { flex:1; min-width:0; font-size:12px; }
+#fasting-ios-concepts .fc-food-copy strong { display:block; font-weight:500; }
+#fasting-ios-concepts .fc-food-copy small { display:block; color:var(--fc-muted); margin-top:4px; font-size:11px; }
+#fasting-ios-concepts .fc-food-row button { min-width:44px; min-height:44px; border:0; border-radius:12px; background:var(--fc-surface); color:var(--fc-green); font-size:12px; padding:8px; }
+#fasting-ios-concepts .fc-label { display:block; font-size:12px; margin:15px 0 7px; }
+#fasting-ios-concepts textarea { width:100%; min-height:91px; background:var(--fc-surface); border:1px solid var(--fc-line); border-radius:15px; padding:12px; font:inherit; font-size:16px; color:var(--fc-ink); resize:vertical; }
+#fasting-ios-concepts .fc-note { margin:15px 0 0; color:var(--fc-muted); font-size:11px; }
+#fasting-ios-concepts .fc-feedback { padding:12px 14px; margin-top:13px; background:var(--fc-soft); border-radius:14px; font-size:12px; }
+#fasting-ios-concepts .fc-phone [hidden] { display:none !important; }
+@media(max-width:390px) { #fasting-ios-concepts { padding-left:0; padding-right:0; } #fasting-ios-concepts .fc-stage { min-height:1040px; } #fasting-ios-concepts .fc-phone { border-radius:25px; } #fasting-ios-concepts .fc-main { padding-left:18px; padding-right:18px; } #fasting-ios-concepts .fc-header { padding-left:18px; padding-right:18px; } }
+@media(prefers-reduced-motion:no-preference) { #fasting-ios-concepts .fc-award:hover .fc-medal { transform:translateY(-3px); transition:transform .18s ease; } }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('fasting-ios-concepts');
+  const saved = window.openai?.widgetState?.privateContent;
+  const initial = saved && typeof saved === 'object' ? saved : {};
+  const configs = {};
+  const awards = [
+    {name:'First chapter',icon:'sprout',sub:'10 days of showing up',detail:'You tracked your routine on 10 different days. Every new day is another chance to learn what works.',earned:true},
+    {name:'Welcome back',icon:'sunrise',sub:'A fresh beginning',detail:'You returned after a break and chose a next step. Your past progress stays with you.',earned:true},
+    {name:'Meal rhythm',icon:'utensils',sub:'3 meals made easier',detail:'You saved three meals you enjoy, making future food logging a little easier.',earned:true},
+    {name:'Curious mind',icon:'book-open',sub:'5 lessons explored',detail:'You completed five short lessons about building a sustainable eating routine.',earned:true},
+    {name:'Steady month',icon:'mountain',sub:'3 of 4 planned weeks',detail:'Follow your chosen weekly routine in four weeks. Planned rest days count as following your plan.',earned:false},
+    {name:'Your own pace',icon:'compass',sub:'2 of 3 weekly reviews',detail:'Complete three weekly reviews and choose an adjustment that fits your life.',earned:false}
+  ];
+  const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
+  const persist = () => {
+    const privateContent = Object.fromEntries(Object.entries(configs).map(([k,v]) => [k,{tab:v.tab,tone:v.tone,ended:v.ended,feeling:v.feeling}]));
+    if (window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{concept:'iPhone fasting and food app',preferences:Object.fromEntries(Object.entries(configs).map(([k,v])=>[k,{tone:v.tone}]))},privateContent}).catch(()=>{});
+  };
+  function paint(phone, state) {
+    const title = state.tab === 'today' ? 'A little more you.' : state.tab === 'food' ? 'Food, made simple.' : 'Your small victories.';
+    const eyebrow = state.tab === 'today' ? 'Tuesday, October 20' : state.tab === 'food' ? 'Your food journal' : 'The achievement collection';
+    const week = `<div class="fc-week" aria-label="Sample week: Monday complete, Tuesday in progress"><div class="fc-day done">M<b>${icon('check')}</b></div><div class="fc-day current">T<b>20</b></div><div class="fc-day">W<b>21</b></div><div class="fc-day">T<b>22</b></div><div class="fc-day">F<b>23</b></div><div class="fc-day">S<b>24</b></div><div class="fc-day">S<b>25</b></div></div>`;
+    let content = '';
+    if (state.tab === 'today') {
+      const status = state.ended ? 'Fast saved' : 'Your 14-hour plan';
+      const elapsed = '11<small>h</small> 42<small>m</small>';
+      if (phone.dataset.layout === 'quiet') {
+        content = `${week}<div class="fc-ring"><svg viewBox="0 0 220 220" role="img" aria-label="Sample fasting progress: 11 hours 42 minutes of a 14-hour plan"><circle class="fc-track" cx="110" cy="110" r="96"></circle><circle class="fc-arc" cx="110" cy="110" r="96"></circle></svg><div class="fc-ring-copy"><div class="fc-plan-tag">${state.ended?'A moment for you':status}</div><div class="fc-elapsed">${elapsed}</div><div class="fc-secondary">${state.ended?'Saved to your history':'2h 18m until your goal'}</div></div></div><div class="fc-times"><span>Started · 9:18 PM</span><span>Planned end · 11:18 AM</span></div><button type="button" class="fc-action cursor-interaction" data-end>${state.ended?'Plan your next day':'End fast'}</button>`;
+      } else {
+        content = `<div class="fc-guide-card"><div class="fc-eyebrow">${status}</div><h3>${state.ended?'Make room for<br>your next chapter.':'A routine that<br>leaves room for life.'}</h3><div class="fc-elapsed">${elapsed}</div><div class="fc-secondary">${state.ended?'Saved to your history':'2h 18m until your goal'}</div><div class="fc-progress" role="progressbar" aria-label="Fasting plan" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"><span style="width:84%"></span></div><div class="fc-times"><span>9:18 PM</span><span>11:18 AM</span></div><button type="button" class="fc-action cursor-interaction" data-end>${state.ended?'Plan your next day':'End fast'}</button></div>`;
+      }
+      const toneText = {Calm:'How is your energy this morning?',Direct:'Check in with your energy before deciding what comes next.',Playful:'A quick energy check. How are you doing?'};
+      content += `<div class="fc-panel"><div class="fc-panel-heading">${icon('heart')}A moment to check in</div><p>${toneText[state.tone]}</p><div class="fc-chips"><button type="button" class="fc-chip cursor-interaction" data-feeling="good" aria-pressed="${state.feeling==='good'}">Feeling good</button><button type="button" class="fc-chip cursor-interaction" data-feeling="low" aria-pressed="${state.feeling==='low'}">Low energy</button></div>${state.feeling?`<p role="status">${state.feeling==='low'?'You can end your fast whenever you need to. How you feel matters.':'Thanks for checking in. Your plan stays flexible.'}</p>`:''}</div><div class="fc-journey">${icon('award')}<div><strong>Steady month</strong><span class="fc-secondary">3 of 4 planned weeks</span></div><button type="button" class="fc-text-button cursor-interaction" data-tab="awards">View</button></div>`;
+    }
+    if (state.tab === 'awards') {
+      if (state.detail !== null) {
+        const a=awards[state.detail];
+        content = `<button type="button" class="fc-text-button cursor-interaction" data-back>← All achievements</button><div class="fc-award-hero"><div class="fc-medal">${icon(a.icon)}</div><div class="fc-eyebrow">${a.earned?'Achievement earned':'Your next chapter'}</div><h3>${a.name}</h3><p>${a.detail}</p></div><div class="fc-panel"><div class="fc-panel-heading">${icon(a.earned?'check':'compass')}${a.sub}</div><p>${a.earned?'This milestone stays in your collection.':'Progress follows your chosen plan, including its planned breaks.'}</p></div><button type="button" class="fc-action cursor-interaction" data-back>Back to collection</button>`;
+      } else {
+        content = `<div class="fc-panel"><div class="fc-panel-heading">${icon('sparkles')}Every chapter counts</div><p>Your collection grows as you learn, return, and build a routine that fits.</p></div><div class="fc-section-label">Milestones<span>4 earned · 2 in progress</span></div><div class="fc-award-grid">${awards.map((a,i)=>`<button type="button" class="fc-award cursor-interaction ${a.earned?'':'locked'}" data-award="${i}" aria-label="${a.name}: ${a.sub}. ${a.earned?'Earned':'In progress'}"><div class="fc-medal">${icon(a.icon)}</div><strong>${a.name}</strong><small>${a.sub}</small></button>`).join('')}</div>`;
+      }
+    }
+    if (state.tab === 'food') {
+      content = `<div class="fc-food-methods"><button type="button" class="cursor-interaction" data-method="Photo">${icon('camera')}Photo</button><button type="button" class="cursor-interaction" data-method="Describe">${icon('text-cursor-input')}Describe</button><button type="button" class="cursor-interaction" data-method="Barcode">${icon('scan-line')}Barcode</button></div><div class="fc-panel"><div class="fc-panel-heading">${icon('bookmark')}Your familiar favorites</div><p>Meals and portions that feel like you. Ready when you are.</p></div><div class="fc-section-label">Saved meals<span>3 favorites</span></div>${[{name:'Eggs & toast',detail:'Your usual · 2 eggs, 1 slice',icon:'utensils'},{name:'Yogurt bowl',detail:'Yogurt, berries & seeds',icon:'cherry'},{name:'Rice & lentils',detail:'Your recipe · 1 bowl',icon:'cooking-pot'}].map(a=>`<div class="fc-food-row"><div class="fc-food-icon">${icon(a.icon)}</div><div class="fc-food-copy"><strong>${a.name}</strong><small>${a.detail}</small></div><button type="button" class="cursor-interaction" data-favorite="${a.name}">View</button></div>`).join('')}<div class="fc-panel"><div class="fc-panel-heading">${icon('sliders-horizontal')}Your level of detail</div><p>Keep a simple meal journal, or show nutrition when it is useful to you.</p></div><div class="fc-feedback" role="status" ${state.foodMessage?'':'hidden'}>${state.foodMessage||''}</div>`;
+    }
+    phone.innerHTML = `<div class="fc-status"><span>9:00</span><span>Illustrative data</span></div><header class="fc-header"><div><div class="fc-eyebrow">${eyebrow}</div><h2 class="fc-title">${title}</h2></div><div class="fc-avatar" aria-label="Sample profile">P</div></header><main class="fc-main">${content}</main><nav class="fc-nav" aria-label="App concept navigation">${[{id:'today',name:'Today',icon:'circle-dot'},{id:'food',name:'Food',icon:'utensils'},{id:'awards',name:'Achievements',icon:'award'}].map(t=>`<button type="button" class="cursor-interaction" data-tab="${t.id}" ${state.tab===t.id?'aria-current="page"':''}>${icon(t.icon)}${t.name}</button>`).join('')}</nav>`;
+    if (globalThis.lucide) lucide.createIcons({attrs:{width:16,height:16}});
+  }
+  root.querySelectorAll('.fc-phone').forEach(phone => {
+    const key=phone.dataset.layout;
+    const prev=initial[key]||{};
+    const state=configs[key]={tab:['today','food','awards'].includes(prev.tab)?prev.tab:'today',tone:['Calm','Direct','Playful'].includes(prev.tone)?prev.tone:'Calm',ended:prev.ended===true,feeling:['good','low'].includes(prev.feeling)?prev.feeling:null,detail:null,foodMessage:''};
+    paint(phone,state);
+    phone.addEventListener('click',e=>{
+      const button=e.target.closest('button');
+      if(!button || !phone.contains(button))return;
+      if(button.dataset.tab){state.tab=button.dataset.tab;state.detail=null;}
+      if(button.hasAttribute('data-end')){if(state.ended){state.ended=false;state.feeling=null;}else state.ended=true;}
+      if(button.dataset.feeling)state.feeling=button.dataset.feeling;
+      if(button.dataset.award!==undefined)state.detail=Number(button.dataset.award);
+      if(button.hasAttribute('data-back'))state.detail=null;
+      if(button.dataset.method)state.foodMessage=button.dataset.method==='Photo'?'Photo flow: identify the meal, confirm portions, then review the estimate.':button.dataset.method==='Barcode'?'Barcode flow: scan a package, review the matched food, then confirm the serving.':'Description flow: describe your meal, review the foods and portions, then confirm.';
+      if(button.dataset.favorite)state.foodMessage=`${button.dataset.favorite}: your saved portions and ingredient corrections would appear here.`;
+      const focusSelector = button.dataset.tab ? `.fc-nav [data-tab="${state.tab}"]` : button.dataset.feeling ? `[data-feeling="${state.feeling}"]` : button.hasAttribute('data-end') ? '[data-end]' : button.dataset.award !== undefined ? '[data-back]' : button.hasAttribute('data-back') ? '[data-award]' : button.dataset.method ? `[data-method="${button.dataset.method}"]` : button.dataset.favorite ? `[data-favorite="${button.dataset.favorite}"]` : null;
+      paint(phone,state);persist();
+      if(focusSelector)phone.querySelector(focusSelector)?.focus({preventScroll:true});
+    });
+    if(globalThis.Tweak){const tweak=new Tweak({container:phone,onChange:()=>paint(phone,state)});tweak.addSelect(state,'tone',{label:'Coaching tone',options:['Calm','Direct','Playful']});}
+  });
+  window.addEventListener('openai:set_globals',event=>{
+    const next=event.detail?.globals?.widgetState?.privateContent;
+    if(!next || typeof next !== 'object')return;
+    root.querySelectorAll('.fc-phone').forEach(phone=>{
+      const value=next[phone.dataset.layout];
+      if(!value || typeof value !== 'object')return;
+      const state=configs[phone.dataset.layout];
+      if(['today','food','awards'].includes(value.tab))state.tab=value.tab;
+      if(['Calm','Direct','Playful'].includes(value.tone))state.tone=value.tone;
+      if(typeof value.ended==='boolean')state.ended=value.ended;
+      if(['good','low',null].includes(value.feeling))state.feeling=value.feeling;
+      paint(phone,state);
+    });
+  });
+})();
+</script>

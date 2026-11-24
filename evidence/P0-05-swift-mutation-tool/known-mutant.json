@@ -1,0 +1,20 @@
+{
+  "scope": "One diagnostic sentinel only, not a complete mutation score",
+  "command": [
+    "/usr/bin/swift",
+    "run",
+    "--scratch-path",
+    ".probe-build",
+    "NavigationChecks"
+  ],
+  "source_original_sha256": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+  "source_mutated_sha256": "e0e37568b5c74a0704b097179ed6c10fe5c0f4ef498c6ef14f6777b3f8852d16",
+  "change": {
+    "before": "if request == .syntheticEnd {",
+    "after": "if request != .syntheticEnd {"
+  },
+  "exit_code": 1,
+  "assertion_failure_detected": true,
+  "baseline_reference": "muter-cli-baseline.txt",
+  "phase_gate_passed": false
+}

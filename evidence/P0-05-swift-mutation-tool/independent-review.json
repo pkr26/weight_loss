@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-14",
+  "reviewer": "/root/contract_baseline",
+  "implementation_owner": "/root",
+  "work_package_id": "P0-05",
+  "task_id": "P0-05-swift-mutation-tool",
+  "scope": "Independent evidence/qualification review only; no frozen/shared/source/config/Markdown changes.",
+  "result": "accepted_bounded_rejection_decision_Swift_mutation_acceptance_remains_blocked",
+  "findings": [],
+  "checks_evidence": "evidence/P0-05-swift-mutation-tool/reviewer-checks.txt",
+  "actual_independent_checks": {
+    "original_source_sha256": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+    "raw_mutants": 57,
+    "raw_passed": 57,
+    "raw_reported_kills": 0,
+    "raw_score": 0,
+    "retained_logs_including_baseline": 58,
+    "operator_counts": {
+      "ChangeLogicalConnector": 2,
+      "RelationalOperatorReplacement": 42,
+      "RemoveSideEffects": 1,
+      "SwapTernary": 12
+    },
+    "version_probes": [
+      {
+        "tool": "Muter",
+        "command": [
+          "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/muter/5c854098e61d1a093ef9c4e53a5ebc6de07b3a32/source/.build/release/muter",
+          "--version"
+        ],
+        "exit_code": 0,
+        "output": "17"
+      },
+      {
+        "tool": "MutantKit",
+        "command": [
+          "/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/unpacked/mutantkit-macos-arm64/mutantkit",
+          "--version"
+        ],
+        "exit_code": 0,
+        "output": "mutantkit 1.3.2\ncommit: 1e345263e36e1658adeed6ae919b7f5875a2601b\nswift-syntax: 604.0.0\nplan schema: 1\nreport schema: 2"
+      }
+    ],
+    "sentinel_position": {
+      "line": 121,
+      "column": 20,
+      "original_utf8_offset": 4554,
+      "tool_materialized_utf8_offset": 4607,
+      "tool_prefix_bytes": 53,
+      "tool_prefix_note": "Two formatter/linter-disable comments and blank line are tool-added, not repository source changes; removing them exactly reproduces frozen source."
+    },
+    "known_fault_original_harness_source_matches": true,
+    "independent_direct_fault_exit_code": 1,
+    "independent_direct_fault_assertion_failures": 2669,
+    "original_source_unchanged": true,
+    "MutantKit_baseline_infrastructure_failure_not_counted_killed": true
+  },
+  "conclusion": "The retained Muter run marks the exact syntheticEnd comparison inversion passed while the same isolated fault in the same frozen routing source/harness is detected by the CLI suite. This contradicts the diagnostic sentinel needed to trust the integration; no valid Swift kill score or test-quality conclusion follows. Exact cause remains unproven. MutantKit did not pass its framework baseline or run a mutant.",
+  "accepted_swift_kill_rate": null,
+  "phase_gate_passed": false,
+  "strict_policy": "Baseline/build/runtime/infrastructure failures,invalid mutants and timeouts are not assertion kills; a single diagnostic fault is not a full-scope score.",
+  "limits": [
+    "Complete57-mutant run not duplicated; all retained point/log correspondences inspected and only one diagnostic fault independently rerun.",
+    "Raw source scope is one compiled navigation file; SwiftUI/host/native tests remain unbuilt/uncovered.",
+    "No iOS/UI/device/accessibility/clinical or production security readiness established."
+  ],
+  "input_sha256": {
+    "qualification.json": "1976679c81ca27e889a10dc10b7b9b4d27ad96ddf202f51eea6673c128bfef7d",
+    "muter-candidate.json": "3d5e03c026202fe9c6eac618f2fff150a8f7177680c2c9c52b57a83965b49a03",
+    "muter-navigation.initial.json": "816a2717fc38d8c2457840326a298fcd134af926bc0cfdb8076cec2d86791a6a",
+    "known-mutant.json": "e682726a0a5bb632bcddfdef5a709214de694fe77a3710c1e8041359f1b0eeb8",
+    "known-mutant.txt": "3eca8d819c52067cc9b471ab36b075206eaaa9d53f9b1a44543751e3771e6d4e",
+    "muter-cli.conf.yml": "6782fd4a43ebc7137b3e3c6666b750b43a53e67512324ceb610c3975ac1df278",
+    "baseline-attempt.txt": "b6055f9b39be1c88c69974ddfb905fc75ee3d4ab9a6f4954b8d835d89d3fb0fd",
+    "muter-cli-baseline.txt": "16c4af9112e6b0d0c5986e928245473578fdaef1e9212eb22d01a7a4ac39b3cf",
+    "muter-LICENSE.txt": "73e6ffc16bdcaf145ee121207b10c374378e0a74985d1a48cc34912969196c2f",
+    "muter-Package.resolved.json": "4520aa771c58ad370e690eea231777f269a0cb0d2215100bf5da065a87c4189b",
+    "release-metadata.json": "ad963f2095fc5814a20796486d85cedb140194885e7778aafa433fad989b15c6"
+  }
+}

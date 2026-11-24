@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-14",
+  "status": "selected_for_P0_prototype_developer_tools_only",
+  "tools": [
+    {
+      "id": "xcodegen",
+      "version": "2.46.0",
+      "source_commit": "8445e778451c7e44237b90281bde622d764b0084",
+      "release_url": "https://github.com/yonaskolb/XcodeGen/releases/tag/2.46.0",
+      "asset_url": "https://github.com/yonaskolb/XcodeGen/releases/download/2.46.0/xcodegen.zip",
+      "artifact_sha256": "4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806",
+      "binary_relative_to_user_home": "Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen",
+      "primary_license": "MIT",
+      "license_evidence": "evidence/P0-05-tool-dependencies/licenses/xcodegen.txt",
+      "license_sha256": "1e210fcab168d549f41a7495d11a7092836bc38c742baa5e21c0883cd0f1d1a1",
+      "binary_sha256": "8774da746668bc18fe74e54cbaf10f2631a1fb05947cd374179aa912f14f99db",
+      "version_arguments": [
+        "--version"
+      ],
+      "expected_version_output": "Version: 2.46.0",
+      "compatibility_scope": "Version probe passes on local macOS27 arm64; no project generation/native build compatibility claimed."
+    },
+    {
+      "id": "swiftlint",
+      "version": "0.65.1",
+      "source_commit": "6aba03e3d8302b33f106e0f922210f35ca4b52cf",
+      "release_url": "https://github.com/realm/SwiftLint/releases/tag/0.65.1",
+      "asset_url": "https://github.com/realm/SwiftLint/releases/download/0.65.1/portable_swiftlint.zip",
+      "artifact_sha256": "c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0",
+      "binary_relative_to_user_home": "Library/Caches/weight-loss-dev-tools/swiftlint/0.65.1/unpacked/swiftlint",
+      "primary_license": "MIT",
+      "license_evidence": "evidence/P0-05-tool-dependencies/licenses/swiftlint.txt",
+      "license_sha256": "6a4395f3b744b8cd94b6c810bc705440a75f1929689b65d2f557ee3e9895632f",
+      "binary_sha256": "52112ece2dfa99c2442a1367f9a365d43784714cf224c3675bf8bc2f18ebd7c8",
+      "version_arguments": [
+        "version"
+      ],
+      "expected_version_output": "0.65.1",
+      "compatibility_scope": "Actual synthetic strict lint succeeds only with process-local XCODE_DEFAULT_TOOLCHAIN_OVERRIDE=/Library/Developer/CommandLineTools in this environment; default discovery fails. No global developer directory was changed."
+    },
+    {
+      "id": "swiftformat",
+      "version": "0.64.7",
+      "source_commit": "d5ca3e440886ea8b3d5b405928b1dae5e80d7ce2",
+      "release_url": "https://github.com/nicklockwood/SwiftFormat/releases/tag/0.64.7",
+      "asset_url": "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.7/swiftformat.zip",
+      "artifact_sha256": "e82e224325cbd3403fc7b68caf6c917926dc106de3af875fca4b87e3c4634038",
+      "binary_relative_to_user_home": "Library/Caches/weight-loss-dev-tools/swiftformat/0.64.7/unpacked/swiftformat",
+      "primary_license": "MIT",
+      "license_evidence": "evidence/P0-05-tool-dependencies/licenses/swiftformat.txt",
+      "license_sha256": "51ebd00705cfea4ad842a44a983c85b61806548dcbb75fb618acc3e793da1cd4",
+      "binary_sha256": "71052676d6c01d850dadec3a30732bf826bca42251d76eccd0d16e5e96b8a366",
+      "version_arguments": [
+        "--version"
+      ],
+      "expected_version_output": "0.64.7",
+      "compatibility_scope": "Synthetic Swift6 formatting lint passes; native source/build suite absent."
+    },
+    {
+      "id": "deno",
+      "version": "v2.9.8",
+      "source_commit": "fe7ed012d92c642fd8e5607ac5a45d517538b5c5",
+      "release_url": "https://github.com/denoland/deno/releases/tag/v2.9.8",
+      "asset_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-apple-darwin.zip",
+      "artifact_sha256": "9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e",
+      "binary_relative_to_user_home": "Library/Caches/weight-loss-dev-tools/deno/v2.9.8/unpacked/deno",
+      "primary_license": "MIT",
+      "license_evidence": "evidence/P0-05-tool-dependencies/licenses/deno.txt",
+      "license_sha256": "f62497fffecc0852960c8d3e6934b9db86d16396e9b604072e923892cae3a588",
+      "binary_sha256": "d1e99265e5e6ee096c5780d88ff7d3e6cfdf33b1953a118b4889cab8ca6980ba",
+      "version_arguments": [
+        "--version"
+      ],
+      "expected_version_output": "deno 2.9.8 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3",
+      "compatibility_scope": "Synthetic TypeScript check and one Deno test pass; no Supabase Edge runtime/database integration tested."
+    }
+  ],
+  "full_toolchain_complete": false,
+  "not_selected_by_this_lock": [
+    "Xcode/SDK/runtime/test-framework build",
+    "Production Supabase SDK/CLI/backend/image stack",
+    "CI execution image and P1 clean repository bootstrap"
+  ],
+  "scope": "Exact four cached developer tool pins; native compatibility and full phase acceptance are not established."
+}

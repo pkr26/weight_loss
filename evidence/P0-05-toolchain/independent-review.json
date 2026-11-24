@@ -1,0 +1,198 @@
+{
+  "reviewed_on": "2026-11-14",
+  "reviewer": "/root/security_review",
+  "author": "/root",
+  "review_scope": "Independent engineering/security review of P0-05 component tooling only: read-only doctor, mutation runner and phase gate; not a verified native toolchain or phase completion",
+  "result": "passed_for_component_tooling",
+  "blocking_findings": [],
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-27.0.1-arm64-arm-64bit"
+  },
+  "reviewed_input_sha256": {
+    "config/mutation-plan.P0.json": "94e769bad3aa371b7074425ce84ca47c00b1dcd37c89efed6c9acaa14e67bbe4",
+    "config/toolchain.json": "f637d18ba32eb9a0d6d270177f78982d0062e0cb7f2e6dd1abd371d1c32cf51b",
+    "scripts/doctor.py": "0abe6664726421af84a1ba044ceea6239b01dbdc1f41cd9606e385ab8cec0b8b",
+    "scripts/mutation_test.py": "afc7f6f33b727e5acc16a5368e534a7ea2db0b6e27d19ec090309414b55d06ea",
+    "scripts/phase_gate.py": "0c8ce5057bca2b428f948eb550fc0bc1af8d1b6aef0c807959a5395f35cabf90",
+    "scripts/tests/test_doctor.py": "4362fffe1b3b463c15f1e20f4db80baa5a2031d2e1548001a618724d9cb27794",
+    "scripts/tests/test_mutation_test.py": "6d799de9c348d19c163bd98260965cfe5cecdc166abd0f523b7e848e6b25a79d",
+    "scripts/tests/test_phase_gate.py": "93cc91c2b86f37ec50f1b53249ad90e46f7edca7049d70a2204280936c558aea",
+    "scripts/tests/test_validate_contracts.py": "1fd3f0aaa9bf7ebebeaa78ed7f871f9d815ddef1f16b7f74ea37c40fb63780ca",
+    "scripts/tests/test_validate_plan.py": "dd8f68e1f7acb1681f31f4799d82a6425f65f7e07ee57ab6619442d86b32e08e",
+    "scripts/validate_contracts.py": "a673faed530c8a5fd3168bf8d2bfe2fcb03fd741a60dbf9fb84f706c239fde64",
+    "scripts/validate_plan.py": "c1f9b224f73a7ec485cbec7f75d2cdbf86fa85b280bd4ebc8dd4fa0646802202"
+  },
+  "mutation_report_sha256": "45a782d46453a11d212f04d743537a6235aff16aab8ac93f46b5f3980b935bad",
+  "mutation_plan_sha256": "94e769bad3aa371b7074425ce84ca47c00b1dcd37c89efed6c9acaa14e67bbe4",
+  "commands_and_results": [
+    {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 99 tests in 5.624s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Resources/Review",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 14 tests in 0.003s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/validate_contracts.py"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "PASS: 17 synthetic contract fixtures; no runtime authorization verified"
+      ]
+    },
+    {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/validate_plan.py"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "- 12 roadmap items with defined acceptance and scope references checked",
+        "- Implemented/verified package evidence and handoff files checked",
+        "- 0 implementation requirements currently verified",
+        "This validates planning structure only. Native/backend/security/clinical readiness is not established."
+      ]
+    },
+    {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "scripts/phase_gate.py",
+        "--phase",
+        "P0",
+        "--plan",
+        "config/mutation-plan.P0.json",
+        "--mutations",
+        "evidence/P0-05-toolchain/mutations.json"
+      ],
+      "exit_code": 1,
+      "expected": "blocked because scope is component-only and P0-05/P0-06 lack acceptance evidence",
+      "gate_result": {
+        "phase": "P0",
+        "passed": false,
+        "blockers": [
+          "mutation plan does not cover complete phase scope",
+          "package not verified: P0-05",
+          "package not verified: P0-06"
+        ]
+      }
+    }
+  ],
+  "mutation_assessment": {
+    "profile": "python-ast-v1",
+    "source_groups": 4,
+    "all_expected_mutants_present": true,
+    "all_input_source_test_and_declared_dependency_hashes_fresh": true,
+    "baseline_groups_passed": 4,
+    "killed": 288,
+    "survived": 1,
+    "total": 289,
+    "kill_rate": 0.9965397923875432,
+    "kill_rate_percent": 99.65397923875433,
+    "strictly_above_95_percent": true,
+    "invalid": 0,
+    "timeout": 0,
+    "infrastructure_error": 0,
+    "survivor_exclusions": 0,
+    "survivors": [
+      {
+        "index": 1450,
+        "operator": "bool",
+        "replacement": "False",
+        "line": 205,
+        "source": "scripts/mutation_test.py",
+        "state": "survived",
+        "exit_code": 0,
+        "output_tail": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.857s\n\nOK\n"
+      }
+    ],
+    "phase_scope_complete": false,
+    "scope_limit": "Four new executable P0 Python tools only; prior P0-07 validator and native/backend feature phases are not covered. Full P0 cannot pass from this score."
+  },
+  "resolved_findings": [
+    {
+      "id": "TR01",
+      "finding": "Unvalidated absolute/traversal/symlink source inputs and duplicate aliases",
+      "resolution": "Validate all plan inputs before execution; require contained regular files and resolved-unique Python sources; rejection tests pass."
+    },
+    {
+      "id": "TR02",
+      "finding": "Fixture/config dependencies omitted from report freshness",
+      "resolution": "Plan declares dependency inputs; runner hashes them; gate checks exact source/test/input sets, current hashes and plan digest."
+    },
+    {
+      "id": "TR03",
+      "finding": "Contradictory baseline/mutant states and exit codes or forged operator labels accepted",
+      "resolution": "Gate requires exact operator profile/identity and integer status-consistent exit codes; recomputes complete >95 score; invalid/timeout/infrastructure never become kills."
+    },
+    {
+      "id": "TR04",
+      "finding": "Prior phase state used package vocabulary verified",
+      "resolution": "Prior gates require passed plus reviewer/evidence/required-package reconciliation and verified current/prior mandatory packages."
+    },
+    {
+      "id": "TR05",
+      "finding": "Subprocess output captured unbounded in memory",
+      "resolution": "File-backed output with bounded retained tail; timeout remains an invocation-level limit, not a descendant-process sandbox promise."
+    },
+    {
+      "id": "TR06",
+      "finding": "Narrow new-tooling plan could be mistaken for complete phase coverage",
+      "resolution": "Current plan explicitly phase_scope_complete=false and phase gate rejects it regardless of high component score."
+    },
+    {
+      "id": "TR07",
+      "finding": "Unexpected report hash keys could still be read outside the workspace",
+      "resolution": "Hash loop now reads only expected validated plan paths; unsafe unexpected report keys are rejected without digesting those paths."
+    }
+  ],
+  "verification_details": [
+    "99 scripts tests passed independently; 14 resource preparation tests passed independently.",
+    "17 synthetic contract fixtures and the structural plan validator passed independently.",
+    "Reviewed first-order AST replacement code and operator/one-occurrence/chained comparison tests; all eligible mutations in the declared profile are counted.",
+    "Manually reproduced initial inconsistent-result, path, consent/key/schema findings; independently verified their corrected failure cases.",
+    "Tested source/test/config hashes stayed stable through independent command runs and final report inspection."
+  ],
+  "remaining_limits": [
+    "P0-05 remains blocked for actual full Xcode/SDK/runtime/dependency/CI compatibility, complete pins/licenses and clean bootstrap evidence.",
+    "P0-06 remains blocked for actual source-order/native/user/accessibility acceptance; phase CLI correctly returns nonzero.",
+    "Trusted commands execute in temporary working copies with inherited environment/network/absolute-path access; this is not an OS sandbox.",
+    "File-backed output limits memory capture; temporary disk use is bounded only by runtime/workload and subprocess timeout does not terminate arbitrary descendants.",
+    "v1 mutation operators exclude string/numeric literal mutation and statement deletion; no language other than Python is tested. No survivor is silently excluded.",
+    "Report/file presence and state consistency do not cryptographically prove execution or qualified review; reviewers inspect actual bounded evidence.",
+    "No native app/backend/device/clinical/legal/provider readiness or whole-phase verification is supplied."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/contract_baseline",
+  "reviewed_at_utc": "2026-11-15T06:32:28.243106+00:00",
+  "verdict": "accepted_as_bounded_original_synthetic_UI_source_preparation_only",
+  "scope": "Independent read-only final-source/protocol/evidence review. Only this JSON written. No host/native/parser/formatter/test/mutation run repeated.",
+  "findings": [],
+  "criteria": {
+    "P0-NAV-11_step2_expected2": {
+      "result": "source_prepared_native_not_run",
+      "observations": [
+        "Explore catalogue and Me entry both request the existing .activeChallenges route owned by Me.",
+        "The single route renders one fixed original STUDY-ATTEMPT-A label and explicitly disclaims a challenge record, join, progress, counts, rewards and social share.",
+        "Current frozen router line292 sets Me path to [.profile,.activeChallenges]. Prepared test Profile then Me back steps match that source path; actual native back-button labeling remains unexecuted."
+      ]
+    },
+    "P0-NAV-15_step2_expected2_3": {
+      "result": "source_prepared_native_not_run",
+      "observations": [
+        "Both visible identity-reset controls only request a UI review; neither clears state when opening it.",
+        "Cancel directly changes only the presentation flag; it does not reset drafts/mode/stacks or cancel pending receipt work.",
+        "The explicit Confirm button is the sole callsite of confirmIdentityClear; it invokes the existing synthetic clear and token/generation-protected receipt reset, with pending/unconfirmed storage copy.",
+        "End is an action inside the review; send(.syntheticEnd) clears the review then calls the existing End bridge without requesting identity/receipt reset.",
+        "No actual sign-out, account switch, health erasure, domain generation reset or outbox action is represented as implemented.",
+        "Presentation-Boolean guard omission is an optional button-only simplification. No framework-ordering defect, native failure or runtime fix is inferred."
+      ]
+    },
+    "P0-NAV-16_step1_expected1_2_3": {
+      "result": "source_prepared_native_not_run",
+      "observations": [
+        "Learning renders original static unreviewed and retired unavailable examples with study version NAV16-v1, review date unknown and approver none.",
+        "Retired status explicitly asserts no prior publication/approval history. No lesson/media, clinical clearance, dose instruction, target, formula or personalized estimate is added.",
+        "Existing manual-food draft and synthetic End request paths remain wired from the unavailable examples; manual editor retains its initiating learning route at source level."
+      ]
+    }
+  },
+  "native_test_source": {
+    "prepared_methods": 11,
+    "retained_prior_methods": [
+      "testExplicitLayoutAndSyntheticEndAreDiscoverable",
+      "testGlobalAddPreservesDraftAcrossSupportedTabReturn",
+      "testHiddenMedicationLinkDoesNotEnableTab",
+      "testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline",
+      "testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview",
+      "testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch",
+      "testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts",
+      "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment"
+    ],
+    "added_methods": [
+      "testExploreAndMeShowTheSameOriginalStudyAttempt",
+      "testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack",
+      "testUnavailableLearningShowsReviewTruthAndManualEndRecovery"
+    ],
+    "all_execution_states": "not_run",
+    "actual_executions": 0,
+    "reset_helper": "Visible explicit review then Confirm; waits for receipt reset confirmed. No app launch switch or external lifecycle backdoor added.",
+    "limit": "Selectors, native back labels, dialog presentation, scroll behavior, focus, accessibility and process execution need native build/runtime proof."
+  },
+  "observed_author_evidence": {
+    "parser": {
+      "artifact": "parse.txt",
+      "recorded_exit_code": 0,
+      "scope": "Syntax only, not semantic/native/UI verification"
+    },
+    "format_lint": {
+      "artifact": "format-lint.txt",
+      "recorded_version": "SwiftFormat0.64.7",
+      "recorded_exit_code": 0,
+      "recorded_result": "0/3 files require formatting"
+    },
+    "static_checks": {
+      "artifact": "source-hashes.json",
+      "recorded_count": 12,
+      "review": "Inspected referenced wiring and recomputed final file/frozen-input identities; static checks do not establish UI behavior."
+    },
+    "plan_validation": {
+      "artifact": "plan-validation.txt",
+      "recorded_exit_code": 0,
+      "scope": "Planning structure only;0 implementation requirements verified"
+    }
+  },
+  "frozen_host_scope_preserved": {
+    "five_compiled_model_source_hashes_match": true,
+    "four_CLI_inputs_Package_wrapper_hashes_match": true,
+    "matched_files": {
+      "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+      "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift": "495cdf3e4080d6eabfb7173f669863583591d677ddfd2262a380049811ba5c9d",
+      "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift": "e11bdbf3edf59229cf90e5ce711a688c1a7be931f77461583c281b36e823f250",
+      "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift": "1686bc8d36f39d4ebaae412370195f2b70710d59b14acb3d376911bc771dfb9f",
+      "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift": "e6e6093baf58dc06181f3844e9ca03dcda6987e9501480198e0fbdb665fe918c",
+      "Prototypes/Navigation/Checks/NavigationCheckRunner/Runner.swift": "9a1d79a7f439da62b3f0d4de6594b4663e5f91fbe76bca9b611d519aadeda846",
+      "Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift": "a2b61d6d9ebcd8ae4bc821a372ffebc076789c4ff162ebdd2b36990cda11de9e",
+      "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyFlowChecks.swift": "96c7bcb8318fda76d1550991dce1e4ec24094cd9ca81dce51c8dc7186ae8eb9b",
+      "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyReceiptChecks.swift": "cb54a9acfd52bc9701353d1d6ca0dd4741bb51a0feb305320090f0c925e9d83a",
+      "Prototypes/Navigation/Package.swift": "f3f4f750f4b4ea77e324318d9abc542fee6c46739fa4c20b3341434f629f4202",
+      "Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift": "349bed0b6e50977b6cdeb819da2db7656b5c31abb6748e349b3a372ad0e5dfc3"
+    },
+    "full_quality136_scope_manifest_matches": true,
+    "baseline_reference": "46 scenarios/80644 assertions/0 failures",
+    "mutation_report": "evidence/P0-05-swift-mutation-repair/full-quality136.strict.json",
+    "new_UI_or_native_tests_covered_by_host_mutation_score": false,
+    "host_tests_rerun_by_this_review": false
+  },
+  "all16_protocol_boundary": {
+    "reviewed_audit": "evidence/P0-continuation-2/acceptance-followup.json",
+    "audit_is_historical_preparation_gap_inventory": true,
+    "rows": 16,
+    "these_source_gaps_addressed": [
+      "P0-NAV-11_step2_identity_observability",
+      "P0-NAV-15_step2_explicit_cancel_confirm_preview",
+      "P0-NAV-16_step1_review_version_retired_unreviewed_examples"
+    ],
+    "complete_protocol_cases_passed": 0,
+    "all16_execution_states": "not_run"
+  },
+  "remaining_gates": [
+    "Actual compatible full-Xcode/iOS semantic build and native11-test execution.",
+    "Native sixteen-scenario/device/largest-text/VoiceOver/alternative-input/process and participant evidence.",
+    "Current source-backed base-tab order and Meds insertion; existing choices remain provisional.",
+    "Qualified clinical/content/provider approvals and later real feature/domain integration."
+  ],
+  "migration_implications": "None; existing UI-only sample flow and receipt interface reused; no schema/API/domain contract change.",
+  "reviewed_file_sha256": {
+    "Prototypes/Navigation/Checks/NavigationCheckRunner/Runner.swift": "9a1d79a7f439da62b3f0d4de6594b4663e5f91fbe76bca9b611d519aadeda846",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift": "a2b61d6d9ebcd8ae4bc821a372ffebc076789c4ff162ebdd2b36990cda11de9e",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyFlowChecks.swift": "96c7bcb8318fda76d1550991dce1e4ec24094cd9ca81dce51c8dc7186ae8eb9b",
+    "Prototypes/Navigation/Checks/NavigationCheckSuite/StudyReceiptChecks.swift": "cb54a9acfd52bc9701353d1d6ca0dd4741bb51a0feb305320090f0c925e9d83a",
+    "Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift": "35b55ea90afa42bd1d7aaddfd551b810d93269124248b1963eb92d6a9c37a527",
+    "Prototypes/Navigation/Package.swift": "f3f4f750f4b4ea77e324318d9abc542fee6c46739fa4c20b3341434f629f4202",
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift": "e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca",
+    "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift": "495cdf3e4080d6eabfb7173f669863583591d677ddfd2262a380049811ba5c9d",
+    "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift": "e11bdbf3edf59229cf90e5ce711a688c1a7be931f77461583c281b36e823f250",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift": "c08fdafedc87c1cbd3325d17c6c4b72d42a10e7e8ba4db3527950414a6fcc952",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift": "1bff688533bf7eaf346ba74d4444e9d665a78d89d42f3d34d16e4c730971f739",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift": "1686bc8d36f39d4ebaae412370195f2b70710d59b14acb3d376911bc771dfb9f",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift": "e6e6093baf58dc06181f3844e9ca03dcda6987e9501480198e0fbdb665fe918c",
+    "Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift": "349bed0b6e50977b6cdeb819da2db7656b5c31abb6748e349b3a372ad0e5dfc3",
+    "docs/architecture.md": "9585d6fa13f17e8a847c4a5821e4497dd44e07e9f8ff15f721c7f6b03c148dff",
+    "docs/handoffs/P0-06-protocol-fixtures.md": "a52146ba8708b2c883cd02baaa6c5f1be1a347ed1f548ed15de147c62b9f29f0",
+    "docs/product-and-design.md": "471161de5af30be7ae59dab3a732b809e9fb472a3943430e8f2c53b5a08800c3",
+    "docs/reviews/P0-06-prototype-protocol.md": "ae414920e6fa8b1146e8f701d070ba69b00fdecc1999988ff1a12125cb9d1069",
+    "docs/tasks/P0-06-protocol-fixtures.md": "6a55b12ee1cdd71156f7833da5b4c607dea45974fef1db039e51676eda7082cc",
+    "evidence/P0-05-swift-mutation-repair/full-quality136.scope.json": "eae232804615f391ab81849db6013fe97d8ce14667e852de637b321b3abb724b",
+    "evidence/P0-05-swift-mutation-repair/full-quality136.strict.json": "b04e567a3a4e026fcb24be79d06425596270d96252f49b053fe5bc1c06d3b081",
+    "evidence/P0-05-swift-mutation-repair/quality136-qualification/source-freeze.json": "fb51af926e3254c5948e318ec184f1d7e2054df192c1931b16123c5e4e066ea1",
+    "evidence/P0-06-protocol-fixtures/format-lint.txt": "8efa6d738731cdbd54e58e85ba1dc98bf1cf09255d31e862199e19169278b840",
+    "evidence/P0-06-protocol-fixtures/implementation-checks.json": "71edad8a4031f0b7de10c43ed05534863c1ae2ebb0345986285281560844c411",
+    "evidence/P0-06-protocol-fixtures/navigation-trace.json": "429ed3951f02aa05c918ed468f267aa505c7cdbfa13589041bd1895759548711",
+    "evidence/P0-06-protocol-fixtures/parse.txt": "7c0af70a53b93bf4deeccd49acb6b24fc4bf54855c0599a771ba7694ae09f2e1",
+    "evidence/P0-06-protocol-fixtures/plan-validation.txt": "dc9154701b4446347c9954ec147217d608a1997f544cd925c3fd3ccec93b6847",
+    "evidence/P0-06-protocol-fixtures/source-hashes.json": "23a293875d03d85e6d9604d9ddd8c1676d1047c35e4dc7032e387f2f7ef7fe3e",
+    "evidence/P0-06-prototype-readiness/scenarios.json": "e3592e30d6efc2e8e91cbd6a1c8f97de4374cb51368f019e6e60b0b0e398989b",
+    "evidence/P0-continuation-2/acceptance-followup.json": "40cbebd3a5848f673bb0dfadf4ecf76a6dff687162b2f66f16bfe9335c939879"
+  },
+  "native_semantic_UI_pass_claimed": false,
+  "whole_phase_accepted": false,
+  "phase_advancement_authorized": false
+}

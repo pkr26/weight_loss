@@ -1,0 +1,52 @@
+{
+  "as_of": "2026-11-14",
+  "scope": "Native prototype availability only; no build or device execution",
+  "commands": [
+    {
+      "command": [
+        "xcode-select",
+        "-p"
+      ],
+      "exit_code": 0,
+      "output": "/Library/Developer/CommandLineTools"
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exit_code": 1,
+      "output": "xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance"
+    },
+    {
+      "command": [
+        "xcrun",
+        "--find",
+        "simctl"
+      ],
+      "exit_code": 72,
+      "output": "xcrun: error: unable to find utility \"simctl\", not a developer tool or in PATH"
+    },
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-path"
+      ],
+      "exit_code": 1,
+      "output": "xcrun: error: SDK \"iphoneos\" cannot be located\nxcrun: error: SDK \"iphoneos\" cannot be located\nxcrun: error: unable to lookup item 'Path' in SDK 'iphoneos'"
+    }
+  ],
+  "source_paths": {
+    "Apps": false,
+    "Packages": false,
+    "project.yml": false
+  },
+  "not_inferred": [
+    "Developer account ownership",
+    "Physical device ownership",
+    "Competitor account access",
+    "Participant availability"
+  ]
+}
