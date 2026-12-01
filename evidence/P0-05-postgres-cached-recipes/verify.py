@@ -8,6 +8,7 @@ import gzip
 from hashlib import sha256
 import json
 import lzma
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -18,6 +19,7 @@ DISCOVERY = "2d16048f45b7688dac86caaf8e4727d989f1d2b55360950296e5e82ec5950104"
 DISCOVERY_TOOL = "af8a449c4ad586b3b9148894c97ec9e3df0a7aae8aead56aaca7e14f89e2a271"
 COORD_TOOL = "0b11aba262c2d22250a6e13e4c7556c64d0e0cd602803092ad62d0f41af381a0"
 NAR_TOOL = "74b1f324e3a6df8bb91ebd4ba9ee6365d312c9ec5228495f58e74733235e9409"
+SIGNATURE_TOOL = "f4b35293c8695cc883b393f726c24d98b71b699f82787579fc786884974ce4ae"
 CACHE_ORIGIN = "https://cache.nixos.org"
 CACHE_KEY_ID = "cache.nixos.org-1"
 CACHE_PUBLIC_KEY = "6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
@@ -25,6 +27,8 @@ NIX32 = "0123456789abcdfghijklmnpqrsvwxyz"
 STORE = "/nix/store/"
 MAX_COMPRESSED = 1024 * 1024
 MAX_NAR = 2 * MAX_COMPRESSED
+MAX_RECEIPT = 36 * MAX_COMPRESSED
+RESPONSE_HEADERS = {"version", "content_type", "content_encoding", "content_length", "transfer_encoding", "content_range"}
 
 
 def require(condition, message):
@@ -108,12 +112,17 @@ def recipe_inventory(evidence, transport):
 
 
 def verified_signatures(candidates, proof):
+    source = proof.read_bytes()
+    require(sha256(source).hexdigest() == SIGNATURE_TOOL, "Changed reviewed CryptoKit source")
     requests = [{"id": spec["store_path"], "message": b64encode(spec["fingerprint"].encode("ascii")).decode("ascii"),
                  "signature": spec["signature"]} for spec in candidates.values()]
-    with tempfile.TemporaryDirectory() as modules:
-        result = subprocess.run(["/usr/bin/swift", "-module-cache-path", modules, str(proof)],
+    with tempfile.TemporaryDirectory() as scratch:
+        root = Path(scratch)
+        snapshot = root / "check-signatures.swift"
+        snapshot.write_bytes(source)
+        result = subprocess.run(["/usr/bin/swift", "-module-cache-path", str(root / "modules"), str(snapshot)],
                                 input=json.dumps({"publicKey": CACHE_PUBLIC_KEY, "requests": requests}).encode(),
-                                capture_output=True, check=False, timeout=90)
+                                capture_output=True, check=False, timeout=90, env={"LC_ALL": "C"})
     require(result.returncode == 0, "CryptoKit cache signature verifier failed")
     verdicts = json.loads(result.stdout)
     require(verdicts == [{"id": spec["store_path"], "valid": True} for spec in candidates.values()]
@@ -171,8 +180,27 @@ def extract_recipe(compressed, spec, nar_reader):
     return recipe
 
 
+def complete_download(record, spec, transport):
+    headers = record.get("headers")
+    stamp = record.get("observed_at_utc")
+    size = spec["file_size"]
+    if (record.get("url") != spec["url"] or type(record.get("curl_exit")) is not int or record["curl_exit"] != 0
+            or type(record.get("http_status")) is not int or record["http_status"] != 200
+            or type(record.get("transfer_bytes")) is not int or record["transfer_bytes"] != size
+            or not isinstance(stamp, str) or not isinstance(headers, dict) or headers.keys() != RESPONSE_HEADERS
+            or not all(value is None or isinstance(value, str) and re.fullmatch(r"[ -~]{0,256}", value) for value in headers.values())
+            or headers["content_type"] != "application/x-nix-nar" or "compressed_base64" not in record):
+        return False
+    try:
+        timestamp = datetime.fromisoformat(stamp)
+    except ValueError:
+        return False
+    return timestamp.tzinfo == timezone.utc and transport["supported_framing"](headers, size)
+
+
 def verify_results(candidates, downloads, transport, reader, nar_reader):
-    version = re.fullmatch(r"([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})", downloads["curl_version"])
+    recorded_version = downloads.get("curl_version")
+    version = re.fullmatch(r"([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})", recorded_version) if isinstance(recorded_version, str) else None
     require(downloads["discovery_sha256"] == DISCOVERY and version is not None and tuple(map(int, version.groups())) >= (8, 4, 0),
             "Unexpected recipe download scope")
     observations = {row["store_path"]: row for row in downloads["observations"]}
@@ -181,20 +209,13 @@ def verify_results(candidates, downloads, transport, reader, nar_reader):
     results = {}
     for path, spec in sorted(candidates.items()):
         fetch_record = observations[path]
-        timestamp = datetime.fromisoformat(fetch_record["observed_at_utc"])
-        require(fetch_record["url"] == spec["url"] and timestamp.tzinfo == timezone.utc, "Recipe download URL or UTC timestamp differs")
         row = {"owners": spec["owners"], "descriptor_body_sha256": spec["descriptor_body_sha256"], "signer": CACHE_KEY_ID,
                "signed_fingerprint_sha256": sha256(spec["fingerprint"].encode("ascii")).hexdigest(),
                "file_sha256": spec["file_sha256"], "file_size": spec["file_size"], "nar_sha256": spec["nar_sha256"],
                "nar_size": spec["nar_size"], "text_address": spec["text_address"], "references": spec["references"],
-               "http_status": fetch_record["http_status"], "curl_exit": fetch_record["curl_exit"]}
+               "http_status": fetch_record.get("http_status"), "curl_exit": fetch_record.get("curl_exit")}
         results[path] = row
-        if (type(fetch_record["curl_exit"]) is not int or fetch_record["curl_exit"] != 0
-                or type(fetch_record["http_status"]) is not int or fetch_record["http_status"] != 200
-                or type(fetch_record["transfer_bytes"]) is not int or fetch_record["transfer_bytes"] != spec["file_size"]
-                or fetch_record["headers"] is None or not transport["supported_framing"](fetch_record["headers"], spec["file_size"])
-                or fetch_record["headers"]["content_type"] != "application/x-nix-nar"
-                or "compressed_base64" not in fetch_record):
+        if not complete_download(fetch_record, spec, transport):
             row["state"] = "download_unconfirmed"
             continue
         try:
@@ -233,14 +254,19 @@ def main():
         candidates = recipe_inventory(evidence, transport)
         verified_signatures(candidates, here / "check-signatures.swift")
         if args.download is not None:
-            with args.download.open("x", encoding="utf-8") as output:
+            require(not os.path.lexists(args.download), "Recipe download receipt already exists")
+            with tempfile.NamedTemporaryFile(dir=args.download.parent) as pending:
                 receipt = acquisition(candidates, transport)
                 raw = (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode("utf-8")
-                output.write(raw.decode("utf-8"))
+                pending.write(raw)
+                pending.flush()
+                os.fsync(pending.fileno())
+                os.link(pending.name, args.download)
         else:
-            raw = args.responses.read_bytes()
-            if args.responses.suffix == ".gz":
-                raw = gzip.decompress(raw)
+            opener = gzip.open if args.responses.suffix == ".gz" else open
+            with opener(args.responses, "rb") as replay:
+                raw = replay.read(MAX_RECEIPT + 1)
+            require(len(raw) <= MAX_RECEIPT, "Recipe response receipt exceeds its bound")
             receipt = json.loads(raw)
         rows = verify_results(candidates, receipt, transport, reader, nar["NarReader"])
         count = sum(row["state"] == "recipe_verified" for row in rows.values())
@@ -251,7 +277,7 @@ def main():
         print(json.dumps(result, indent=2, sort_keys=True))
         if count != len(candidates):
             parser.exit(2, "Some cached recipes remain unverified\n")
-    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
+    except (OSError, EOFError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"{error}\n")
 
 

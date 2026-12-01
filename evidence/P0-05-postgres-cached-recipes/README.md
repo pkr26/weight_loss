@@ -21,7 +21,7 @@ downloaded bytes to those signed fields. The 31 recipes that returned
 404 on both caches remain in the survey. Source license attribution for
 the recovered recipes and OCI publisher authentication remain open.
 [Download receipt](downloads.json.gz)
-· [Nix signature fingerprint](https://github.com/NixOS/nix/blob/2.34.6/src/libstore/path-info.cc#L39-L46)
+· [Nix signature fingerprint](https://github.com/NixOS/nix/blob/2.34.6/src/libstore/path-info.cc#L43-L54)
 · [Text store path](https://github.com/NixOS/nix/blob/2.34.6/src/libstore/store-dir-config.cc#L72-L147)
 
 Replay from the repository root on the selected macOS Swift toolchain.
