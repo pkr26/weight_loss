@@ -1,0 +1,28 @@
+{
+  "viewer_error_without_assertion": {
+    "state": "infrastructure_error",
+    "checks": 1,
+    "failures": [],
+    "viewerErrors": [
+      {
+        "name": "Error",
+        "message": "Uncaught Error: test viewer fault"
+      }
+    ]
+  },
+  "syntax_error": {
+    "state": "invalid",
+    "checks": 1,
+    "failures": [],
+    "viewerErrors": [
+      {
+        "name": "SyntaxError",
+        "message": "Uncaught SyntaxError: Unexpected token ';'"
+      }
+    ]
+  },
+  "missing_browser": {
+    "state": "infrastructure_error",
+    "reason": "FileNotFoundError"
+  }
+}
