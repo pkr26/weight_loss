@@ -13,7 +13,7 @@ import re
 import sqlite3
 import tarfile
 import tempfile
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 
 NAR_TOOL = "ac1da667e6b06ede063b16c1b406ee037aa93f7b8f9f3ad620fe95801978a4a2"
@@ -22,6 +22,8 @@ SCANNER = "8ef627dba2cb57a04b3a7a6aeee568f4d46249e4dc5026bde41df3c39e5614fa"
 DATABASE = ("nix", "var", "nix", "db", "db.sqlite")
 STORE_ANCESTORS = {(), ("nix",), ("nix", "store"), ("nix", "var"), ("nix", "var", "nix"), ("nix", "var", "nix", "db")}
 STORE_PATH = re.compile(r"/nix/store/[0-9abcdfghijklmnpqrsvwxyz]{32}-[A-Za-z0-9+._?=-]+")
+HOST_LABEL = re.compile(r"[A-Za-z0-9](?:[-A-Za-z0-9]{0,61}[A-Za-z0-9])?")
+URI_PATH = re.compile(r"/(?:[A-Za-z0-9._~!$&'()*+,;=:@/-]|%[0-9A-Fa-f]{2})*")
 
 
 def require(condition, message):
@@ -115,9 +117,15 @@ def owner_rows(normalized, index, registry):
             continue
         row = scanner[original["id"]]
         purl = urlsplit(row["purl"])
+        qualifiers = parse_qs(purl.query, keep_blank_values=True, strict_parsing=True)
+        package_path = "nix/" + row["name"] + ("@" + row["version"] if row["version"] else "")
+        deriver = entry["deriver"]
+        drv_qualifier = [deriver.rsplit("/", 1)[-1]] if deriver else None
         require(original["id"] not in owners and original["name"] == row["name"] and original["version"] == row["version"]
-                and parse_qs(purl.query).get("outputhash") == [entry["nar_hash"]]
-                and registry[path] == (entry["nar_hash"], entry["nar_size"], entry["deriver"]),
+                and purl.scheme == "pkg" and not purl.netloc and not purl.fragment
+                and unquote(purl.path, errors="strict") == package_path
+                and qualifiers.get("outputhash") == [entry["nar_hash"]] and qualifiers.get("drvpath") == drv_qualifier
+                and registry[path] == (entry["nar_hash"], entry["nar_size"], deriver),
                 "Nix scanner owner differs from the actual image registry")
         owners[original["id"]] = {**row, "store_path": path, "active_profile": entry["active_profile"],
                                   "deriver": entry["deriver"], "registered_nar_hash": entry["nar_hash"]}
@@ -159,10 +167,13 @@ def usable_origin(url):
     try:
         value = urlsplit(url)
         host = value.hostname or ""
-        return (value.scheme in {"https", "mirror"} and re.fullmatch(r"[A-Za-z0-9][-A-Za-z0-9.]*", host)
-                and bool(value.path) and "\\" not in url
-                and (value.port is None or value.port > 0)
-                and value.username is None and value.password is None and not value.query and not value.fragment)
+        if value.scheme not in {"https", "mirror"} or len(host) > 253 or not all(HOST_LABEL.fullmatch(x) for x in host.split(".")):
+            return False
+        if value.netloc.endswith(":") or (value.port is not None and (value.scheme == "mirror" or value.port == 0)):
+            return False
+        if value.username is not None or value.password is not None or "?" in url or "#" in url:
+            return False
+        return URI_PATH.fullmatch(value.path) is not None and not re.search(r"[\x00-\x20\x7f<>\\%]", unquote(value.path, errors="strict"))
     except ValueError:
         return False
 
@@ -177,7 +188,7 @@ def fixed_source(output, env):
     hash_input = attrs.get("outputHash")
     mode_input = attrs.get("outputHashMode")
     allowed_modes = (None, "flat") if wanted == "flat" else (None, "recursive", "nar")
-    if mode_input not in allowed_modes:
+    if mode_input not in allowed_modes or attrs.get("outputHashAlgo") not in (None, "", "sha256"):
         return {"state": "fixed_hash_metadata_unresolved"}
     if hash_input not in (digest, "sha256:" + digest, digest_sri):
         return {"state": "fixed_hash_metadata_unresolved"}
@@ -210,7 +221,8 @@ def parse_recipe(content, prior_reader):
             and string_list(sources) and string_list(args), "Unsupported derivation platform or builder")
     require(isinstance(outputs, list) and all(isinstance(row, tuple) and len(row) == 4 and string_list(list(row)) for row in outputs)
             and isinstance(deps, list) and all(isinstance(row, tuple) and len(row) == 2 and isinstance(row[0], str)
-                                               and string_list(row[1]) for row in deps)
+                                               and STORE_PATH.fullmatch(row[0]) and row[0].endswith(".drv")
+                                               and string_list(row[1]) and len(set(row[1])) == len(row[1]) for row in deps)
             and isinstance(env, list) and all(isinstance(row, tuple) and len(row) == 2 and string_list(list(row)) for row in env),
             "Unexpected derivation fields")
     spec_pairs = prior_reader["spec_pairs"]
@@ -256,17 +268,24 @@ def source_inventory(owners, derivations, store_paths, parser):
             entry["state"] = "no_declared_source"
             continue
         candidates = {}
+        unresolved = []
         for dependency, labels in dependencies.items():
             parsed = load(dependency)
-            if parsed is None:
+            if parsed is None or any(label not in parsed[0] or not STORE_PATH.fullmatch(parsed[0][label][0]) for label in labels):
+                unresolved.append(dependency)
                 continue
             for label in labels:
-                value = parsed[0].get(label)
-                if value and value[0] in paths:
+                value = parsed[0][label]
+                if value[0] in paths:
                     candidates.setdefault(value[0], []).append((dependency, label, value, parsed[2], parsed[3]))
+        if unresolved:
+            entry["uninspected_dependencies"] = sorted(unresolved)
         for path in paths:
             matches = candidates.get(path, [])
             presence = {"path": path, "present_in_copy_layer": path in store_paths}
+            if unresolved:
+                entry["sources"].append({**presence, "state": "source_dependencies_unresolved"})
+                continue
             if len(matches) != 1:
                 entry["sources"].append({**presence, "state": "source_derivation_absent_or_ambiguous"})
                 continue
