@@ -1,0 +1,30 @@
+{
+  "phase": "P0",
+  "scope": "Interactive implementation-map JavaScript control decisions",
+  "operator_set": "browser-map-v1",
+  "source": "output/ios-implementation-map.html",
+  "test": "scripts/tests/fixtures/implementation-map-browser.js",
+  "browser": "Google Chrome 158.0.8127.89",
+  "mutations": [
+    {"id": "state-labels", "original": "stateLabels[state] || state", "replacement": "stateLabels[state] && state"},
+    {"id": "package-name-fallback", "original": "return record ? id + \" · \" + record.title : id;", "replacement": "return record ? id : id + \" · \" + record.title;"},
+    {"id": "package-dependencies", "original": "if (item.dependencies.length)", "replacement": "if (!item.dependencies.length)"},
+    {"id": "package-blocker", "original": "if (item.blocker)", "replacement": "if (!item.blocker)"},
+    {"id": "package-requirements", "original": "if (item.requirements.length)", "replacement": "if (!item.requirements.length)"},
+    {"id": "package-qa", "original": "if (item.qa.length)", "replacement": "if (!item.qa.length)"},
+    {"id": "package-security-tests", "original": "if (item.tests.length)", "replacement": "if (!item.tests.length)"},
+    {"id": "package-security-controls", "original": "if (item.controls.length)", "replacement": "if (!item.controls.length)"},
+    {"id": "package-evidence", "original": "if (item.evidence.length)", "replacement": "if (!item.evidence.length)"},
+    {"id": "package-optional-label", "original": "item.mandatory ? \"\" : \" · Optional\"", "replacement": "item.mandatory ? \" · Optional\" : \"\""},
+    {"id": "phase-selection", "original": "entry.id === id", "replacement": "entry.id !== id"},
+    {"id": "phase-pressed", "original": "String(key === id)", "replacement": "String(key !== id)"},
+    {"id": "phase-verified-count", "original": ".state === \"verified\"", "replacement": ".state !== \"verified\""},
+    {"id": "phase-dependencies", "original": "if (phase.dependencies.length)", "replacement": "if (!phase.dependencies.length)"},
+    {"id": "security-evidence-label", "original": "? \"Control\" : \"Passing evidence\"", "replacement": "? \"Passing evidence\" : \"Control\""},
+    {"id": "view-pressed", "original": "String(item === button)", "replacement": "String(item !== button)"},
+    {"id": "view-visibility", "original": "panel.dataset.panel !== active", "replacement": "panel.dataset.panel === active"},
+    {"id": "security-filter-connector", "original": "!id.startsWith(\"SEC-\") && !id.startsWith(\"ST-\")", "replacement": "!id.startsWith(\"SEC-\") || !id.startsWith(\"ST-\")"},
+    {"id": "security-filter-control", "original": "!id.startsWith(\"SEC-\") && !id.startsWith(\"ST-\")", "replacement": "id.startsWith(\"SEC-\") && !id.startsWith(\"ST-\")"},
+    {"id": "security-filter-test", "original": "!id.startsWith(\"SEC-\") && !id.startsWith(\"ST-\")", "replacement": "!id.startsWith(\"SEC-\") && id.startsWith(\"ST-\")"}
+  ]
+}
