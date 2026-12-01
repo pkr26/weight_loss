@@ -10,8 +10,9 @@ Verify the macOS arm64 release archive digests and extracted executable hashes
 before launching any tool. Check the guest archive's SHA-256 and SHA-512.
 Start a fresh short-profile Colima VZ guest in private, task-owned Colima,
 Lima and Docker configuration paths. Disable mounts, automatic host port
-forwarding, SSH agent and config generation, template loading and context
-activation. Keep the host's existing Docker context and VM profiles.
+forwarding, SSH-agent forwarding, changes to host `~/.ssh/config`, template
+loading and context activation. The guest still has task-local SSH configuration
+and a loopback transport. Keep the host's existing Docker context and VM profiles.
 
 Address the Docker engine using its exact task-owned Unix socket. Verify the
 actual client and guest engine versions, guest architecture, default networks,
@@ -34,11 +35,12 @@ Lima's generated `colima-wlp0dev` instance in that private root.
 # Run in a task shell after setting p0_vm to the fresh private root.
 : "${p0_vm:?Set p0_vm to the fresh private task directory}"
 test -d "$p0_vm" && test ! -e "$p0_vm/l/colima-wlp0dev" && test ! -e "$p0_vm/c/wlp0dev" || exit 1
+test -x "$p0_vm/tools/bin/colima" && test -x "$p0_vm/tools/bin/limactl" && test -x "$p0_vm/tools/bin/docker" || exit 1
 unset DOCKER_CONTEXT DOCKER_HOST COLIMA_PROFILE
 export COLIMA_HOME="$p0_vm/c" LIMA_HOME="$p0_vm/l"
 export DOCKER_CONFIG="$p0_vm/d" XDG_CONFIG_HOME="$p0_vm/x"
 export PATH="$p0_vm/tools/bin:$PATH"
-colima start --profile wlp0dev --activate=false --template=false \
+"$p0_vm/tools/bin/colima" start --profile wlp0dev --activate=false --template=false \
   --ssh-config=false --ssh-agent=false --mount none --port-forwarder none \
   --cpus 2 --memory 3 --disk 20 --root-disk 20 --vm-type vz --runtime docker \
   --binfmt=false --disk-image "$p0_vm/downloads/guest"
