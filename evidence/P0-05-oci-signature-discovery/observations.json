@@ -1,6 +1,6 @@
 {
   "registry": "https://public.ecr.aws",
-  "observed_at": "2026-12-01T21:33:26+00:00",
+  "observed_at": "2026-12-01T21:39:57+00:00",
   "lock_sha256": {
     "toolchain.P0-supabase-images.json": "5cc4d0f46508d682729c50b356ba8c6061c0432864b5f7925d9ab7887fe316b3",
     "toolchain.P0-image-license-inventory.json": "35ce22610ead3e18b8ddcb9a0d1e473b923352b67e1063ee62ad266697b93f89"
@@ -54,6 +54,7 @@
             "path": "/v2/supabase/postgres/manifests/sha256-658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9.sig",
             "status": 404,
             "attempt_statuses": [
+              429,
               404
             ],
             "content_type": "application/json",
@@ -166,6 +167,7 @@
             "path": "/v2/supabase/edge-runtime/manifests/sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
             "status": 200,
             "attempt_statuses": [
+              429,
               200
             ],
             "content_type": "application/vnd.oci.image.index.v1+json",
@@ -257,7 +259,6 @@
             "path": "/v2/supabase/edge-runtime/manifests/sha256-3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2.sig",
             "status": 404,
             "attempt_statuses": [
-              429,
               404
             ],
             "content_type": "application/json",

@@ -21,6 +21,8 @@ INDEX_TYPES = {INDEX, "application/vnd.docker.distribution.manifest.list.v2+json
 MEDIA_TYPES = INDEX_TYPES | {MANIFEST, "application/vnd.docker.distribution.manifest.v2+json"}
 MAX_BODY = 1024 * 1024
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
+MEDIA_NAME = r"[A-Za-z0-9][A-Za-z0-9!#$&^_.+\-]{0,126}"
+MEDIA_NAME_PAIR = re.compile(f"{MEDIA_NAME}/{MEDIA_NAME}")
 LOCKS = {
     "toolchain.P0-supabase-images.json": "5cc4d0f46508d682729c50b356ba8c6061c0432864b5f7925d9ab7887fe316b3",
     "toolchain.P0-image-license-inventory.json": "35ce22610ead3e18b8ddcb9a0d1e473b923352b67e1063ee62ad266697b93f89",
@@ -43,6 +45,27 @@ class NoRedirect(HTTPRedirectHandler):
 OPENER = build_opener(NoRedirect)
 
 
+def read_chunked(stream):
+    """Read the plain chunked framing used by ECR, including its final CRLF."""
+    body = bytearray()
+    for _ in range(4096):
+        line = stream.readline(17)
+        if not re.fullmatch(rb"[0-9A-Fa-f]{1,14}\r\n", line):
+            return b"", "invalid_chunked_response"
+        size = int(line[:-2], 16)
+        if size == 0:
+            if stream.readline(3) != b"\r\n":
+                return b"", "invalid_chunked_response"
+            return bytes(body), None
+        if len(body) + size > MAX_BODY:
+            return b"", "response_too_large"
+        chunk = stream.read(size)
+        if len(chunk) != size or stream.read(2) != b"\r\n":
+            return b"", "invalid_chunked_response"
+        body.extend(chunk)
+    return b"", "too_many_chunks"
+
+
 def download(path, headers):
     request = Request(ORIGIN + path, headers=headers, method="GET")
     try:
@@ -51,23 +74,35 @@ def download(path, headers):
         except HTTPError as error:
             response = error
         with response:
-            single_headers = ("content-type", "docker-content-digest", "retry-after", "content-length", "content-encoding")
+            if response.headers.defects:
+                return Reply(response.code, {}, b"", "invalid_response_headers")
+            single_headers = ("content-type", "docker-content-digest", "retry-after", "content-length",
+                              "content-encoding", "transfer-encoding")
             if any(len(response.headers.get_all(name, [])) > 1 for name in single_headers):
                 return Reply(response.code, {}, b"", "ambiguous_response_headers")
             received_length = response.headers.get("content-length")
-            if received_length is not None:
-                if (not re.fullmatch(r"[0-9]{1,10}", received_length)
-                        or response.headers.get("transfer-encoding") is not None):
-                    return Reply(response.code, {}, b"", "invalid_response_length")
-                if int(received_length) > MAX_BODY:
-                    return Reply(response.code, {}, b"", "response_too_large")
+            transfer = response.headers.get("transfer-encoding")
             if response.headers.get("content-encoding", "identity").lower() != "identity":
                 return Reply(response.code, {}, b"", "unexpected_content_encoding")
-            body = response.read(MAX_BODY + 1)
-            if len(body) > MAX_BODY:
-                return Reply(response.code, {}, b"", "response_too_large")
-            if received_length is not None and len(body) != int(received_length):
-                return Reply(response.code, {}, b"", "incomplete_response_body")
+            if received_length is not None:
+                if not re.fullmatch(r"[0-9]{1,10}", received_length) or transfer is not None:
+                    return Reply(response.code, {}, b"", "invalid_response_length")
+                length = int(received_length)
+                if length > MAX_BODY:
+                    return Reply(response.code, {}, b"", "response_too_large")
+                body = response.read(length)
+                if len(body) != length:
+                    return Reply(response.code, {}, b"", "incomplete_response_body")
+            elif transfer is not None and transfer.lower() == "chunked":
+                # The stdlib chunk decoder tolerates a missing final trailer boundary.
+                raw_response = response.fp if isinstance(response, HTTPError) else response
+                if raw_response.fp is None:
+                    return Reply(response.code, {}, b"", "invalid_chunked_response")
+                body, problem = read_chunked(raw_response.fp)
+                if problem:
+                    return Reply(response.code, {}, b"", problem)
+            else:
+                return Reply(response.code, {}, b"", "unsupported_response_framing")
             return Reply(response.code, {name.lower(): value for name, value in response.headers.items()}, body)
     except (HTTPException, OSError, URLError):
         return Reply(None, {}, b"", "transport_error")
@@ -103,7 +138,7 @@ def parse_object(body):
         raise ValueError(f"Unsupported JSON number {value}")
 
     try:
-        result = json.loads(body, object_pairs_hook=unique_keys, parse_constant=reject_constant)
+        result = json.loads(body.decode("utf-8"), object_pairs_hook=unique_keys, parse_constant=reject_constant)
     except (RecursionError, UnicodeError, ValueError):
         return {}
     return result if isinstance(result, dict) else {}
@@ -154,10 +189,15 @@ def manifest(response, media_type, digest=None):
     return result
 
 
+def valid_media_name(value):
+    return isinstance(value, str) and MEDIA_NAME_PAIR.fullmatch(value) is not None
+
+
 def valid_descriptor(item):
     return (isinstance(item, dict) and isinstance(item.get("digest"), str) and DIGEST.fullmatch(item["digest"])
-            and type(item.get("size")) is int and item["size"] >= 0
-            and isinstance(item.get("mediaType"), str) and bool(item["mediaType"]))
+            and type(item.get("size")) is int and 0 <= item["size"] < 2**63
+            and valid_media_name(item.get("mediaType"))
+            and ("artifactType" not in item or valid_media_name(item["artifactType"])))
 
 
 def descriptors(index):
@@ -166,8 +206,7 @@ def descriptors(index):
         return None
     rows = []
     for item in items:
-        if (not valid_descriptor(item) or item["size"] == 0
-                or not isinstance(item.get("artifactType", ""), str)):
+        if not valid_descriptor(item) or item["size"] == 0:
             return None
         rows.append({key: item[key] for key in ("digest", "size", "mediaType", "artifactType") if key in item})
     return rows if len({item["digest"] for item in rows}) == len(rows) else None
@@ -207,7 +246,7 @@ def known_provenance(prefix, row, expected, locked_manifest, subject_size, token
     valid = (row["mediaType"] == MANIFEST and len(reply.body) == row["size"] and isinstance(config, dict)
              and config.get("mediaType") == "application/vnd.oci.empty.v1+json"
              and config.get("size") == 2 and config.get("digest") == expected_empty
-             and isinstance(subject, dict) and subject.get("digest") == locked_manifest
+             and valid_descriptor(subject) and subject.get("digest") == locked_manifest
              and subject.get("size") == subject_size and subject.get("mediaType") == MANIFEST
              and isinstance(layers, list) and len(layers) == 1 and isinstance(layers[0], dict))
     if valid:
@@ -218,13 +257,13 @@ def known_provenance(prefix, row, expected, locked_manifest, subject_size, token
     return {"request": evidence, "expected_provenance_layer": expected["statement"], "matched_known_provenance": valid}
 
 
-def omit_token(value, token):
+def omit_tokens(value, pattern):
     if isinstance(value, str):
-        return value.replace(token, "[redacted]")
+        return pattern.sub("[…]", value)
     if isinstance(value, list):
-        return [omit_token(item, token) for item in value]
+        return [omit_tokens(item, pattern) for item in value]
     if isinstance(value, dict):
-        return {key: omit_token(item, token) for key, item in value.items()}
+        return {key: omit_tokens(item, pattern) for key, item in value.items()}
     return value
 
 
@@ -247,7 +286,7 @@ def check_locked_subjects(prefix, image, token, send, sleep):
     return reports, {"index": linked_platform, "manifest": bound_config}
 
 
-def scan_image(image, provenance, send, sleep):
+def scan_image(image, provenance, send, sleep, tokens):
     repo = image["repository"]
     prefix = f"/v2/{repo}"
     query = urlencode({"service": "public.ecr.aws", "scope": f"repository:{repo}:pull"})
@@ -262,6 +301,7 @@ def scan_image(image, provenance, send, sleep):
         for record in subjects.values():
             record["reason"] = "anonymous_token_unavailable"
         return report
+    tokens.add(token)
     anchors, verified = check_locked_subjects(prefix, image, token, send, sleep)
     for kind, record in subjects.items():
         digest = record["digest"]
@@ -289,7 +329,7 @@ def scan_image(image, provenance, send, sleep):
             record["signature_discovery"] = "candidate_or_unresolved_attachment"
         elif complete and missing_manifest(legacy):
             record["signature_discovery"] = "none_observed_in_checked_locations"
-    return omit_token(report, token)
+    return report
 
 
 def verify(root, send=download, sleep=time.sleep):
@@ -300,14 +340,19 @@ def verify(root, send=download, sleep=time.sleep):
             raise ValueError(f"Unexpected locked input {name}")
         records[name] = json.loads(body)
     images, inventory = records.values()
-    return {
+    tokens = set()
+    report = {
         "registry": ORIGIN,
         "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "lock_sha256": LOCKS,
-        "images": {name: scan_image(image, inventory["provenance"][name], send, sleep)
+        "images": {name: scan_image(image, inventory["provenance"][name], send, sleep, tokens)
                    for name, image in images["images"].items()},
         "publisher_signature_verified": False,
     }
+    if tokens:
+        pattern = re.compile("|".join(map(re.escape, sorted(tokens, key=len, reverse=True))))
+        return omit_tokens(report, pattern)
+    return report
 
 
 if __name__ == "__main__":
