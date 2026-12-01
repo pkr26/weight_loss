@@ -1,0 +1,8 @@
+{
+  "revision": "494384023624c58aa5b070e0458ade9adacfb99b",
+  "reviewer": "/root/execution_review",
+  "verdict": "RED",
+  "scanner_sha256": "99a7600479e875ff36dd2a62a2caa037732da8373d26c46aef70fe9243a9b779",
+  "finding": "Bash disables errexit inside a checksum subshell used as the left side of an OR list. A failed change into the wheel directory could fall through to checksum files in the caller's directory.",
+  "other_checks": "The DWARF 5 correction, gzip status checks and preserved initial receipts passed static review."
+}
