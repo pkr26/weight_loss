@@ -29,4 +29,8 @@ replay capture against previously retained clean 29-method evidence.
 Use distinct pristine and profiled products in the fixture. Reject
 pre-baseline, incomplete, aliased and unconfirmed inputs. Recompute
 the exact plan from the launcher's detached source copy so a plan with
-a different full configuration hash cannot pass.
+a different full configuration hash cannot pass. Require the exact
+reviewed YAML bytes after replacing the single simulator UUID token.
+Compare the detached source to both the frozen archive and its recorded
+Git tree. Derive the expected method roster from the exact XCTest source
+and compare it with the declared and executed methods.

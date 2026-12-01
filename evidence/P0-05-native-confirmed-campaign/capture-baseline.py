@@ -23,6 +23,8 @@ XCTESTRUN = "NavigationStudy_iphonesimulator27.2-arm64.xctestrun"
 BASELINE_SANDBOX = "sbx_" + hashlib.sha256(b"baseline").hexdigest()[:20]
 CLEAN_PRODUCTS = "prd_" + hashlib.sha256(b"baseline-control").hexdigest()[:20]
 TOOL_PIN = Path(__file__).resolve().parents[2] / "config" / "swift-mutation-tool.json"
+CONFIRMATION_TEMPLATE = TOOL_PIN.with_name("mutation-plan.P0-native.yml")
+SEED_TOKEN = b"__P0_SIMULATOR_UDID__"
 
 
 def require(condition, message):
@@ -142,25 +144,50 @@ def completed_paths(run, count):
     return workspace, baseline, original_xctestrun, products
 
 
-def verify_plan(run, original, mutantkit, staging):
-    pin = json.loads(TOOL_PIN.read_text())
-    require(digest(direct_file(mutantkit)) == pin["binary_sha256"], "Expected the pinned MutantKit executable")
-    sources = list(run.glob("verified-source.*"))
-    require(len(sources) == 1, "Expected one detached source comparison from the launcher")
-    source_hashes = tree_files(sources[0])
-    frozen_hashes = {}
-    with tarfile.open(run / "native-source.tar", "r:") as archive:
+def archive_hashes(path):
+    files = {}
+    with tarfile.open(path, "r:") as archive:
         for member in archive:
             if member.isdir():
                 continue
-            require(member.isfile() and member.name in source_hashes and member.name not in frozen_hashes,
-                    "The frozen archive has an unexpected source member")
+            require(member.isfile() and member.name not in files, "The frozen archive has an unexpected source member")
             with archive.extractfile(member) as stream:
-                frozen_hashes[member.name] = digest_stream(stream)
-    require(frozen_hashes == source_hashes, "The detached source differs from the frozen archive")
+                files[member.name] = digest_stream(stream)
+    return files
+
+
+def verify_frozen_source(run, staging, expected_methods):
+    sources = list(run.glob("verified-source.*"))
+    require(len(sources) == 1, "Expected one detached source comparison from the launcher")
+    source = sources[0]
+    source_hashes = tree_files(source)
+    require(archive_hashes(run / "native-source.tar") == source_hashes, "The detached source differs from the frozen archive")
+    repository = Path((run / "repository.txt").read_text().strip())
+    revision = (run / "revision.txt").read_text().strip()
+    require(repository.is_absolute() and repository == repository.resolve(strict=True)
+            and re.fullmatch(r"[0-9a-f]{40}", revision), "Expected an exact Git repository and revision")
+    tree_ref = f"{revision}:Prototypes/Navigation"
+    git = ["git", "-C", str(repository)]
+    tree = subprocess.check_output(git + ["rev-parse", tree_ref], text=True, timeout=15).strip()
+    require(tree == (run / "source-tree.txt").read_text().strip(), "The recorded native tree differs from Git")
+    reproduction = staging / "replayed-source.tar"
+    with reproduction.open("wb") as stream:
+        subprocess.run(git + ["archive", tree_ref], stdout=stream, check=True, timeout=15)
+    require(archive_hashes(reproduction) == source_hashes, "The frozen archive differs from the recorded Git revision")
+    test_source = (source / "NativeUITests" / "NavigationStudyUITests.swift").read_text()
+    names = re.findall(r"^[ \t]*func (test\w+)\(\)", test_source, re.MULTILINE | re.ASCII)
+    methods = {TARGET_PREFIX + TARGET_PREFIX + name for name in names}
+    require(len(names) == len(expected_methods) and methods == expected_methods,
+            "The declared method roster differs from the frozen XCTest source")
+    return source, source_hashes
+
+
+def verify_plan(run, original, mutantkit, staging, source):
+    pin = json.loads(TOOL_PIN.read_text())
+    require(digest(direct_file(mutantkit)) == pin["binary_sha256"], "Expected the pinned MutantKit executable")
     path = staging / "replayed-plan.json"
     subprocess.check_output(
-        [str(mutantkit), "plan", "--project-root", str(sources[0]),
+        [str(mutantkit), "plan", "--project-root", str(source),
          "--config", str(run / "mutantkit.yml"), "--output", str(path)], timeout=30,
     )
     replay = json.loads(path.read_text())
@@ -168,8 +195,6 @@ def verify_plan(run, original, mutantkit, staging):
     frozen = {key: value for key, value in original.items() if key not in omitted}
     reproduced = {key: value for key, value in replay.items() if key not in omitted}
     require(frozen == reproduced and not original["skipped"], "The frozen plan differs from the full configuration replay")
-    require(source_hashes == tree_files(sources[0]), "The detached source changed during replay")
-    return source_hashes
 
 
 def capture(run, output, mutantkit):
@@ -180,18 +205,21 @@ def capture(run, output, mutantkit):
     expected = declared_methods(run)
     workspace, bundle, origin_xctestrun, products = completed_paths(run, len(expected))
     campaign_files = ("plan.json", "mutantkit.yml", "native-source.tar", "declared-debug-tests.txt",
-                      "runtime.json", "seed-device.txt")
+                      "runtime.json", "seed-device.txt", "repository.txt", "revision.txt", "source-tree.txt")
     inputs = {name: digest(direct_file(run / name)) for name in campaign_files}
-    config = (run / "mutantkit.yml").read_text()
-    require("\n  retestKilledMutants: true\n" in config, "Expected the resolved confirmation configuration")
-    seed = (run / "seed-device.txt").read_text().strip()
-    require(f'\n  destination: "platform=iOS Simulator,id={seed}"\n' in config,
-            "The confirmation destination differs from the owned seed")
+    seed = (run / "seed-device.txt").read_bytes().strip()
+    require(re.fullmatch(rb"[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}", seed),
+            "Expected a simulator seed UUID")
+    template = CONFIRMATION_TEMPLATE.read_bytes()
+    resolved = template.replace(SEED_TOKEN, seed)
+    require(template.count(SEED_TOKEN) == 1 and (run / "mutantkit.yml").read_bytes() == resolved,
+            "The configuration differs from the reviewed confirmation template and seed")
     plan = json.loads((run / "plan.json").read_text())
     runtime = json.loads((run / "runtime.json").read_text())
     with tempfile.TemporaryDirectory(prefix="baseline-capture.", dir=output.parent) as staging:
         staging = Path(staging)
-        source_hashes = verify_plan(run, plan, mutantkit, staging)
+        source, source_hashes = verify_frozen_source(run, staging, expected)
+        verify_plan(run, plan, mutantkit, staging, source)
         snapshot = staging / "retained"
         snapshot.mkdir()
         copied = snapshot / bundle.name
@@ -202,6 +230,7 @@ def capture(run, output, mutantkit):
         device = verify_destination(summary, run, runtime)
         require(inputs == {name: digest(direct_file(run / name)) for name in campaign_files},
                 "Campaign inputs changed during capture")
+        require(tree_files(source) == source_hashes, "The detached source changed during capture")
         completed_paths(run, len(expected))
         receipt = {
             "plan_id": plan["planID"],

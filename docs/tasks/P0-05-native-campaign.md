@@ -36,8 +36,9 @@ is unverified. Confirm allocation using the console and distinct
 simulator destinations in the actual run evidence. Retain a single-lane
 fallback as observed if the runner cannot create the pool.
 
-Set `repository` to the repository root, `revision` to its reviewed commit,
-`device` to the seed UDID and `mutantkit` to the pinned 1.3.2 binary.
+Set `repository` to the repository root, `revision` to its reviewed commit
+and `device` to the seed UDID. Use the pinned 1.3.2 binary at the
+launcher's cache path.
 Run the blocks in a dedicated Bash script, preserving the variables between
 steps. Use a new scratch directory for each attempt. The example checks the
 MutantKit SHA-256 against the pin and requires a clean clone list.
@@ -45,6 +46,7 @@ MutantKit SHA-256 against the pin and requires a clean clone list.
 
 ```sh
 set -euo pipefail
+mutantkit="$HOME/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/unpacked/mutantkit-macos-arm64/mutantkit"
 [[ "$device" =~ ^[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12}$ ]] || {
   printf '%s\n' 'A simulator UDID is required.' >&2
   exit 1
@@ -112,8 +114,9 @@ cp "$repository/evidence/P0-05-native-current-preflight/approved-launcher.sh" "$
 bash "$campaign/launch.sh" "$campaign"
 ```
 
-From a second shell, after the console shows its first per-test coverage
-counter, run the capture against the current runner directory. This
+From a second shell in the repository, set `campaign` to the absolute
+directory printed by the launcher. After `campaign.log` shows its first
+per-test coverage counter, run the capture. This
 opens the completed baseline result and pre-test product clone.
 Keep the capture alongside the campaign. Check its original workspace,
 result and xctestrun paths and the retained input hashes against the
@@ -122,6 +125,9 @@ retained clean copy before admitting the baseline.
 [Capture task](P0-05-native-confirmed-campaign.md)
 
 ```sh
+: "${campaign:?Set the campaign directory printed by the launcher}"
+repository=$(git rev-parse --show-toplevel)
+mutantkit="$HOME/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/unpacked/mutantkit-macos-arm64/mutantkit"
 python3 -B "$repository/evidence/P0-05-native-confirmed-campaign/capture-baseline.py" \
   --run "$campaign" --output "$campaign/baseline-retained" --mutantkit "$mutantkit"
 ```
