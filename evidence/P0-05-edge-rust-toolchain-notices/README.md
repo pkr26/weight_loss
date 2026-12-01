@@ -3,8 +3,8 @@
 The Rust 1.82.0 release manifest, detached checksums, source archive and
 archive commit markers agree on the selected distribution. The verifier
 checks the compressed source archive SHA-256 before reading its members.
-The detached signatures were retrieved and retained. Cryptographic
-verification of those signatures remains open.
+It also checks the retained detached checksum and signature file bytes.
+Cryptographic verification of those signatures remains open.
 [Release receipts](release-artifacts.json)
 · [Official source archive](https://static.rust-lang.org/dist/2024-10-17/rust-src-1.82.0.tar.xz)
 · [Release announcement](https://blog.rust-lang.org/2024/10/17/Rust-1.82.0/)
@@ -16,6 +16,7 @@ approved library witness groups. It binds seven Cargo manifests and
 11 notice files to their exact Git blobs. All seven source manifests
 declare MIT or Apache 2.0. The compressed report preserves six distinct
 notice byte sequences and lists five extra notice paths in the archive.
+Each recorded address interval is inside the executable's file-backed text.
 [Git source packet](source-git-packet.json.gz) · [Verification report](verification.json.gz)
 · [Verifier](verify-rust-source.py)
 · [Pinned Rust notices](https://github.com/rust-lang/rust/blob/f6e511eec7342f59a25f7c0534f1dbea00d01b14/COPYRIGHT)

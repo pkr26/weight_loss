@@ -1,0 +1,9 @@
+{
+  "revision": "2a43f7ee20e88f1ae9f2f8069b8835e04cf11903",
+  "reviewer": "/root/execution_review",
+  "verdict": "RED",
+  "verifier_sha256": "39fbda6cf7e0aecdaaec98b9f7ae2005c8750a89ce557db8c19970b4dd284235",
+  "finding": "The verifier copied positive witness address ranges into its report without requiring them to be entirely inside file-backed executable text. The six recorded ranges met that requirement.",
+  "independent_test_finding": "The exact documented replay did not check the archived release receipt and detached signature bytes. A changed sidecar could leave the report unchanged.",
+  "retained_capture": "Both detached checksums match the official bytes. All three raw source commits, 24 Git tree identities, six source witnesses and 11 notice rows reconcile. Signature authentication remains open."
+}
