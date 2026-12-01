@@ -1,6 +1,7 @@
 import AVFAudio
 import CoreHaptics
 import Foundation
+import SwiftUI
 import UIKit
 
 // This observer is installed only in the archived simulator test build.

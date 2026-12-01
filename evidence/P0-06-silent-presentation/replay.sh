@@ -65,10 +65,21 @@ set_audio() {
     xcrun devicectl device settings audio --device "$device" --volume "$level" --timeout 8 \
         --json-output "$run/$name.json" > "$run/$name.log" 2>&1
 }
+expect_audio() {
+    local name=$1 expected=$2 actual
+    if ! actual=$(report_audio "$name"); then
+        printf 'Cannot verify %s for simulator %s\n' "$name" "$device" >&2
+        return 1
+    fi
+    if [[ "$actual" != "$expected" ]]; then
+        printf 'Expected %s volume %s; simulator %s reported %s\n' "$name" "$expected" "$device" "$actual" >&2
+        return 1
+    fi
+}
 clean_up() {
-    local original_exit=$? failed=0 restored=''
+    local original_exit=$? failed=0
     if [[ "$restore_volume" == true ]]; then
-        if ! set_audio "$stock_volume" volume-restore-command || ! restored=$(report_audio volume-restored) || [[ "$restored" != "$stock_volume" ]]; then
+        if ! set_audio "$stock_volume" volume-restore-command || ! expect_audio volume-restored "$stock_volume"; then
             failed=1
         fi
     fi
@@ -85,8 +96,10 @@ device=$(xcrun simctl create 'Weight Loss P0 Silent Presentation' \
     com.apple.CoreSimulator.SimDeviceType.iPhone-17e com.apple.CoreSimulator.SimRuntime.iOS-27-2)
 printf '%s\n' "$device" > "$run/device.txt"
 xcrun simctl bootstatus "$device" -b > "$run/boot.log" 2>&1
-stock_volume=$(report_audio volume-stock)
-(( stock_volume > 0 ))
+if ! stock_volume=$(report_audio volume-stock) || (( stock_volume <= 0 )); then
+    printf 'Simulator %s must report a positive stock volume\n' "$device" >&2
+    exit 1
+fi
 expected_volume=$stock_volume
 reduced=false
 if [[ "$mode" == muted ]]; then
@@ -101,8 +114,7 @@ xcodebuild -project "$run/source/NavigationStudy.xcodeproj" -scheme NavigationSt
     -derivedDataPath "$run/DerivedData" ONLY_ACTIVE_ARCH=YES build-for-testing > "$run/build.log" 2>&1
 xctestrun=$(find "$run/DerivedData/Build/Products" -maxdepth 1 -name '*.xctestrun' -print)
 test -f "$xctestrun"
-volume_before=$(report_audio volume-before-study)
-[[ "$volume_before" == "$expected_volume" ]]
+expect_audio volume-before-study "$expected_volume" || exit 1
 case_exit=0
 xcodebuild test-without-building -xctestrun "$xctestrun" \
     -destination "platform=iOS Simulator,id=$device" -resultBundlePath "$run/result.xcresult" \
@@ -112,8 +124,7 @@ xcodebuild test-without-building -xctestrun "$xctestrun" \
 printf '%s\n' "$case_exit" > "$run/exit.txt"
 xcrun xcresulttool get test-results summary --path "$run/result.xcresult" > "$run/summary.json"
 xcrun xcresulttool export attachments --path "$run/result.xcresult" --output-path "$run/attachments" > "$run/attachment-export.log"
-volume_after=$(report_audio volume-after-study)
-[[ "$volume_after" == "$expected_volume" ]]
+expect_audio volume-after-study "$expected_volume" || exit 1
 if (( case_exit == 0 )); then
     container=$(xcrun simctl get_app_container "$device" dev.local.NavigationStudy data)
     cp "$container/Library/Caches/p0-silent-presentation.json" "$run/app-observation.json"
@@ -122,7 +133,7 @@ if (( case_exit == 0 )); then
         .reduceMotionUIKit == $reduced and .reduceMotionSwiftUI == $reduced and
         (.guestAudioSessionVolume | type == "number" and . >= 0 and . <= 1) and
         (.locale | type == "string" and length > 0) and (.timeZone | type == "string" and length > 0)
-    ' "$run/app-observation.json" > "$run/app-observation-validation.txt"
+    ' "$run/app-observation.json" > "$run/app-observation-validation.txt" || exit 1
 fi
 tail -18 "$run/test.log"
 exit "$case_exit"
