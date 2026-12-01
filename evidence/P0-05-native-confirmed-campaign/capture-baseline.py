@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tarfile
 import tempfile
 
 
@@ -18,6 +19,10 @@ BINARIES = (
 )
 TARGET_PREFIX = "NavigationStudyUITests/"
 TEST_URL_PREFIX = "test://com.apple.xcode/NavigationStudy/"
+XCTESTRUN = "NavigationStudy_iphonesimulator27.2-arm64.xctestrun"
+BASELINE_SANDBOX = "sbx_" + hashlib.sha256(b"baseline").hexdigest()[:20]
+CLEAN_PRODUCTS = "prd_" + hashlib.sha256(b"baseline-control").hexdigest()[:20]
+TOOL_PIN = Path(__file__).resolve().parents[2] / "config" / "swift-mutation-tool.json"
 
 
 def require(condition, message):
@@ -25,12 +30,16 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def digest(path):
+def digest_stream(stream):
     result = hashlib.sha256()
-    with path.open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            result.update(block)
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+        result.update(block)
     return result.hexdigest()
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return digest_stream(stream)
 
 
 def direct_file(path):
@@ -38,15 +47,22 @@ def direct_file(path):
     return path
 
 
-def bundle_files(bundle):
-    require(bundle.is_dir() and bundle == bundle.resolve(strict=True), "Expected direct baseline result bundle")
+def tree_files(root):
+    require(root.is_dir() and root == root.resolve(strict=True), f"Expected direct evidence directory: {root}")
     files = {}
-    for path in sorted(bundle.rglob("*")):
-        require(not path.is_symlink(), f"Unexpected link in result bundle: {path}")
+    for path in sorted(root.rglob("*")):
+        require(not path.is_symlink(), f"Unexpected link in evidence: {path}")
         if not path.is_dir():
-            files[str(path.relative_to(bundle))] = digest(direct_file(path))
-    require(bool(files), "The baseline result bundle is empty")
+            files[str(path.relative_to(root))] = digest(direct_file(path))
+    require(bool(files), f"The evidence directory is empty: {root}")
     return files
+
+
+def retain_tree(source, destination):
+    before = tree_files(source)
+    shutil.copytree(source, destination, symlinks=True)
+    require(before == tree_files(destination) == tree_files(source), f"Evidence changed during capture: {source}")
+    return before
 
 
 def declared_methods(run):
@@ -81,6 +97,22 @@ def verify_roster(summary, tests, expected):
     return sorted(passed)
 
 
+def verify_destination(summary, run, runtime):
+    devices = summary["devicesAndConfigurations"]
+    require(len(devices) == 1, "Expected one baseline simulator destination")
+    device = devices[0]["device"]
+    seed = direct_file(run / "seed-device.txt").read_text().strip()
+    require(runtime["identifier"] == "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+            and runtime["version"] == device["osVersion"] == "27.2"
+            and runtime["buildversion"] == device["osBuildNumber"] == "24B8117"
+            and runtime["isAvailable"] is True
+            and device["deviceId"].casefold() == seed.casefold()
+            and device["modelName"] == "iPhone 17e"
+            and device["architecture"] == "arm64" and device["platform"] == "iOS Simulator",
+            "The baseline destination differs from the pinned seed and runtime")
+    return device
+
+
 def export_tests(bundle, folder):
     exports = []
     for kind in ("summary", "tests"):
@@ -92,59 +124,99 @@ def export_tests(bundle, folder):
 
 
 def completed_paths(run, count):
-    require(not (run / "exited-at.txt").exists(), "Use this capture before the campaign teardown")
+    terminal = [run / name for name in ("results.json", "exit.txt", "exited-at.txt", "cleanup-exit.txt")]
+    require(not any(path.exists() or path.is_symlink() for path in terminal),
+            "Use this capture before the campaign teardown")
     log = direct_file(run / "campaign.log").read_text()
     marker = re.search(rf"^per-test coverage \[([1-9]\d*)/{count}\] ", log, re.MULTILINE)
     require(marker is not None and int(marker[1]) <= count, "The completed baseline has no coverage progress receipt")
     retained = run / "Navigation" / ".mutantkit" / "sandboxes"
-    candidates = list(retained.glob("sbx_*/.mutantkit/Results/baseline.xcresult"))
-    require(len(candidates) == 1, "Expected one retained baseline result")
-    bundle = candidates[0]
-    products = bundle.parents[1] / "DerivedData" / "Build" / "Products"
-    test_runs = list(products.glob("NavigationStudy_iphonesimulator*-arm64.xctestrun"))
-    require(len(test_runs) == 1, "Expected one native ARM64 baseline xctestrun")
-    return bundle, [direct_file(test_runs[0]), *(direct_file(products / "Debug-iphonesimulator" / path)
-                                                 for path in BINARIES)]
+    workspace = retained / BASELINE_SANDBOX
+    baseline = workspace / ".mutantkit" / "Results" / "baseline.xcresult"
+    original_xctestrun = workspace / ".mutantkit" / "DerivedData" / "Build" / "Products" / XCTESTRUN
+    direct_file(original_xctestrun)
+    products = retained / CLEAN_PRODUCTS
+    direct_file(products / XCTESTRUN)
+    for path in BINARIES:
+        direct_file(products / "Debug-iphonesimulator" / path)
+    return workspace, baseline, original_xctestrun, products
 
 
-def capture(run, output):
+def verify_plan(run, original, mutantkit, staging):
+    pin = json.loads(TOOL_PIN.read_text())
+    require(digest(direct_file(mutantkit)) == pin["binary_sha256"], "Expected the pinned MutantKit executable")
+    sources = list(run.glob("verified-source.*"))
+    require(len(sources) == 1, "Expected one detached source comparison from the launcher")
+    source_hashes = tree_files(sources[0])
+    frozen_hashes = {}
+    with tarfile.open(run / "native-source.tar", "r:") as archive:
+        for member in archive:
+            if member.isdir():
+                continue
+            require(member.isfile() and member.name in source_hashes and member.name not in frozen_hashes,
+                    "The frozen archive has an unexpected source member")
+            with archive.extractfile(member) as stream:
+                frozen_hashes[member.name] = digest_stream(stream)
+    require(frozen_hashes == source_hashes, "The detached source differs from the frozen archive")
+    path = staging / "replayed-plan.json"
+    subprocess.check_output(
+        [str(mutantkit), "plan", "--project-root", str(sources[0]),
+         "--config", str(run / "mutantkit.yml"), "--output", str(path)], timeout=30,
+    )
+    replay = json.loads(path.read_text())
+    omitted = {"createdAt", "projectRoot"}
+    frozen = {key: value for key, value in original.items() if key not in omitted}
+    reproduced = {key: value for key, value in replay.items() if key not in omitted}
+    require(frozen == reproduced and not original["skipped"], "The frozen plan differs from the full configuration replay")
+    require(source_hashes == tree_files(sources[0]), "The detached source changed during replay")
+    return source_hashes
+
+
+def capture(run, output, mutantkit):
     require(run.is_dir() and run == run.resolve(strict=True), "Use a direct campaign directory")
     require(output.parent.is_dir() and output.parent == output.parent.resolve(strict=True)
             and not output.exists() and not output.is_symlink()
             and not output.is_relative_to(run / "Navigation"), "Use a new output directory outside the build tree")
     expected = declared_methods(run)
-    bundle, products = completed_paths(run, len(expected))
-    before = bundle_files(bundle)
-    product_digests = {str(item.relative_to(run)): digest(item) for item in products}
-    campaign_files = ("plan.json", "mutantkit.yml", "native-source.tar", "declared-debug-tests.txt")
+    workspace, bundle, origin_xctestrun, products = completed_paths(run, len(expected))
+    campaign_files = ("plan.json", "mutantkit.yml", "native-source.tar", "declared-debug-tests.txt",
+                      "runtime.json", "seed-device.txt")
     inputs = {name: digest(direct_file(run / name)) for name in campaign_files}
     config = (run / "mutantkit.yml").read_text()
     require("\n  retestKilledMutants: true\n" in config, "Expected the resolved confirmation configuration")
+    seed = (run / "seed-device.txt").read_text().strip()
+    require(f'\n  destination: "platform=iOS Simulator,id={seed}"\n' in config,
+            "The confirmation destination differs from the owned seed")
     plan = json.loads((run / "plan.json").read_text())
+    runtime = json.loads((run / "runtime.json").read_text())
     with tempfile.TemporaryDirectory(prefix="baseline-capture.", dir=output.parent) as staging:
-        snapshot = Path(staging) / "retained"
+        staging = Path(staging)
+        source_hashes = verify_plan(run, plan, mutantkit, staging)
+        snapshot = staging / "retained"
         snapshot.mkdir()
         copied = snapshot / bundle.name
-        shutil.copytree(bundle, copied, symlinks=True)
-        require(before == bundle_files(copied) == bundle_files(bundle), "Baseline result changed during capture")
-        for source in products:
-            relative = str(source.relative_to(run))
-            destination = snapshot / relative
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, destination)
-            require(product_digests[relative] == digest(destination) == digest(direct_file(source)),
-                    "Baseline product changed during capture")
+        bundle_digests = retain_tree(bundle, copied)
+        product_digests = retain_tree(products, snapshot / "clean-products")
         summary, tests = export_tests(copied, snapshot)
         methods = verify_roster(summary, tests, expected)
+        device = verify_destination(summary, run, runtime)
+        require(inputs == {name: digest(direct_file(run / name)) for name in campaign_files},
+                "Campaign inputs changed during capture")
+        completed_paths(run, len(expected))
         receipt = {
             "plan_id": plan["planID"],
             "configuration_hash": plan["configurationHash"],
             "input_sha256": inputs,
+            "detached_source_files_sha256": source_hashes,
+            "original_workspace_path": str(workspace),
             "original_xcresult_path": str(bundle.relative_to(run)),
-            "bundle_file_sha256": before,
-            "original_product_paths_sha256": product_digests,
+            "original_xctestrun_path": str(origin_xctestrun.relative_to(run)),
+            "clean_products_clone_path": str(products.relative_to(run)),
+            "clean_product_files_sha256": product_digests,
+            "bundle_file_sha256": bundle_digests,
             "export_sha256": {f"{kind}.json": digest(snapshot / f"{kind}.json") for kind in ("summary", "tests")},
             "passed_method_ids": methods,
+            "device": device,
             "campaign_result_binding_pending": True,
         }
         (snapshot / "capture.json").write_text(json.dumps(receipt, indent=2) + "\n")
@@ -160,13 +232,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--mutantkit", required=True, type=Path)
     args = parser.parse_args()
     try:
-        require(not args.run.is_symlink(), "The campaign directory cannot be a symlink")
-        run = args.run.resolve(strict=True)
-        output = args.output.parent.resolve(strict=True) / args.output.name
-        capture(run, output)
-    except (KeyError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+        capture(args.run.absolute(), args.output.absolute(), args.mutantkit.absolute())
+    except (KeyError, OSError, RuntimeError, ValueError, subprocess.SubprocessError, tarfile.TarError) as error:
         parser.error(str(error))
 
 

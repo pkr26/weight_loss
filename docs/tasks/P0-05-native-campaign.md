@@ -60,11 +60,18 @@ xcrun simctl list devices -j |
   jq -e '[.devices[][] | select(.name | startswith("mutantkit-clone-"))] | length == 0'
 
 campaign=$(mktemp -d "${TMPDIR:-/tmp}/p0-native-campaign.XXXXXXXX")
-git -C "$repository" archive "${revision}:Prototypes/Navigation" > "$campaign/source.tar"
+campaign=$(CDPATH= cd -P -- "$campaign" && pwd -P)
+git -C "$repository" archive "${revision}:Prototypes/Navigation" > "$campaign/native-source.tar"
 mkdir "$campaign/Navigation"
-tar -xf "$campaign/source.tar" -C "$campaign/Navigation"
+tar -xf "$campaign/native-source.tar" -C "$campaign/Navigation"
 git -C "$repository" show "${revision}:config/mutation-plan.P0-native.yml" > "$campaign/template.yml"
 sed "s/__P0_SIMULATOR_UDID__/$device/" "$campaign/template.yml" > "$campaign/mutantkit.yml"
+sed -n 's|^[[:space:]]*func \(test[[:alnum:]_]*\)().*|NavigationStudyUITests/NavigationStudyUITests/\1|p' \
+  "$campaign/Navigation/NativeUITests/NavigationStudyUITests.swift" |
+  LC_ALL=C sort > "$campaign/declared-debug-tests.txt"
+xcrun simctl list runtimes -j |
+  jq -e '.runtimes[] | select(.identifier == "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+    and .buildversion == "24B8117" and .isAvailable)' > "$campaign/runtime.json"
 
 "$mutantkit" config --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" --json > "$campaign/config-validation.json"
@@ -93,42 +100,30 @@ simulator at invocation. Keep unrelated processes and simulators outside the
 campaign cleanup.
 
 ```sh
-expected_config_sha=$(git -C "$repository" show "${revision}:config/mutation-plan.P0-native.yml" |
-  sed "s/__P0_SIMULATOR_UDID__/$device/" | shasum -a 256 | cut -d ' ' -f 1)
-actual_config_sha=$(shasum -a 256 "$campaign/mutantkit.yml" | cut -d ' ' -f 1)
-[[ "$actual_config_sha" == "$expected_config_sha" ]] || {
-  printf '%s\n' 'The launch configuration differs from the reviewed template and simulator.' >&2
-  exit 1
-}
-
-"$mutantkit" verify --project-root "$campaign/Navigation" \
-  --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" --json > "$campaign/pre-run-verification.json"
-jq -e --arg plan_id "$(jq -er '.planID' "$campaign/plan.json")" \
-  '.valid == true and .compatibility == "match" and .planID == $plan_id' \
-  "$campaign/pre-run-verification.json"
-xcrun simctl bootstatus "$device" -b
-verified_source=$(mktemp -d "$campaign/verified-source.XXXXXXXX")
-tar -xf "$campaign/source.tar" -C "$verified_source"
-test -z "$(find "$campaign/Navigation" -type l -print)"
-diff -rq "$verified_source" "$campaign/Navigation"
-xcrun simctl list devices -j |
-  jq -e '[.devices[][] | select(.name | startswith("mutantkit-clone-"))] | length == 0'
-"$mutantkit" run --project-root "$campaign/Navigation" \
-  --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" \
-  --output "$campaign/results.json" --no-resume --require-healthy-host
+printf '%s\n' "$repository" > "$campaign/repository.txt"
+printf '%s\n' "$revision" > "$campaign/revision.txt"
+printf '%s\n' "$device" > "$campaign/seed-device.txt"
+printf '%s\n' "$expected_tool_sha" > "$campaign/tool-sha256.txt"
+git -C "$repository" rev-parse "${revision}:Prototypes/Navigation" > "$campaign/source-tree.txt"
+xcodebuild -version > "$campaign/xcode-version.txt"
+shasum -a 256 "$campaign/"{native-source.tar,mutantkit.yml,plan.json,declared-debug-tests.txt,runtime.json} \
+  > "$campaign/input-sha256.txt"
+cp "$repository/evidence/P0-05-native-current-preflight/approved-launcher.sh" "$campaign/launch.sh"
+bash "$campaign/launch.sh" "$campaign"
 ```
 
 From a second shell, after the console shows its first per-test coverage
 counter, run the capture against the current runner directory. This
-opens the completed baseline result and baseline build files only.
-Keep the capture alongside the campaign. Check its retained original
-paths, plan and input hashes against the terminal report before
-admitting any result.
+opens the completed baseline result and pre-test product clone.
+Keep the capture alongside the campaign. Check its original workspace,
+result and xctestrun paths and the retained input hashes against the
+terminal report. Replay the engine's product digest using the
+retained clean copy before admitting the baseline.
 [Capture task](P0-05-native-confirmed-campaign.md)
 
 ```sh
 python3 -B "$repository/evidence/P0-05-native-confirmed-campaign/capture-baseline.py" \
-  --run "$campaign" --output "$campaign/baseline-retained"
+  --run "$campaign" --output "$campaign/baseline-retained" --mutantkit "$mutantkit"
 ```
 
 Retain the exact revision, source archive, resolved config, runtime and tool
