@@ -136,7 +136,7 @@ Use [the handoff template](templates/handoff.md). Place completed handoffs at `d
 
 The reviewer checks the requirement and failure cases before implementation details. For security-sensitive code, review caller identity, ownership, data generation, consent, revocation, storage policy and logs. For clinical behavior, verify the policy version and reviewer evidence. For UI, review actual native states, not just the happy-path screenshot.
 
-After independent review and testing, update the package state and evidence references. Record partial and failed phase evidence in status with its actual scope and result. Mark the phase passed after every mandatory nonphysical criterion and the complete phase mutation gate pass. A handoff identifies the next eligible work and the authorization or external evidence still due.
+After independent review and testing, update the package state and evidence references. Record partial and failed phase evidence in status with its actual scope and result. Mark a phase from P0 through P9 passed after every mandatory nonphysical criterion and the complete phase mutation gate pass. P10 also requires the actual P10-03 physical-device results and their independent verification. A handoff identifies the next eligible work and the authorization or external evidence still due.
 
 ## Pauses and context recovery
 
