@@ -3,7 +3,8 @@
 All seven original generic scanner rows refer to eight regular
 ARM64 ELF files in eight active Nix outputs. The source location
 records match layer 4, its compressed digest and its uncompressed
-DiffID. The report retains both scanner identities, original license
+DiffID. The primary Nix scanner locations bind the exact registry
+database in the same layer. The report retains scanner identities, original license
 fields, each file's SHA-256 and size, and the owning initial and final
 NAR values. Ownership leaves the open license terms with each Nix
 output.

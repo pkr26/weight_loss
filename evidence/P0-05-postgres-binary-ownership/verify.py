@@ -17,6 +17,7 @@ SCANNER_SHA = "8ef627dba2cb57a04b3a7a6aeee568f4d46249e4dc5026bde41df3c39e5614fa"
 NAR_SHA = "87e578cc786cf12ce4ed6a96bc5386e47726196a399522e69d18919f768f08ad"
 LAYER = "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b"
 DIFF_ID = "sha256:39fbae7f30f264f0d330cf9c12184cfdafb73ea1bd2704881ac2d4f0c66a5196"
+NIX_DATABASE = ("nix", "var", "nix", "db", "db.sqlite")
 ALIASES = {("bash", "5.2.26"): ("bash", "5.2p26"), ("krb5", "1.21.2"): ("libkrb5", "1.21.2")}
 
 
@@ -44,6 +45,9 @@ def scanner_paths(raw, normal, index, nar, tools):
             and nar["config"] == tools["CONFIG"] and nar["verified_layers"] == 29,
             "NAR evidence describes another image")
     path_parts = tools["path_parts"]
+    database_path = "/" + "/".join(NIX_DATABASE)
+    primary_location = {"path": database_path, "accessPath": database_path, "layerID": DIFF_ID,
+                        "annotations": {"evidence": "primary"}}
     changes = [absolute_parts(change["path"], path_parts) for change in nar["store_additions"]]
     records = {}
     row_count = 0
@@ -76,6 +80,7 @@ def scanner_paths(raw, normal, index, nar, tools):
             expected_name, expected_version = ALIASES.get(observed, observed)
             owner_purl = urlsplit(owner["purl"])
             owner_locations = [entry for entry in raw_owner["locations"] if entry["path"] == store_path]
+            primary_locations = [entry for entry in raw_owner["locations"] if entry["annotations"]["evidence"] == "primary"]
             qualifiers = {"outputhash": [registered["nar_hash"]]}
             if "output" in owner_metadata:
                 qualifiers["output"] = [owner_metadata["output"]]
@@ -89,6 +94,7 @@ def scanner_paths(raw, normal, index, nar, tools):
                     and owner_purl.scheme == "pkg" and not owner_purl.netloc and not owner_purl.fragment
                     and owner_purl.path == f"nix/{expected_name}@{expected_version}"
                     and parse_qs(owner_purl.query, strict_parsing=True, keep_blank_values=True) == qualifiers
+                    and primary_locations == [primary_location]
                     and len(owner_locations) == 1 and owner_locations[0]["accessPath"] == store_path
                     and owner_locations[0]["annotations"]["evidence"] == "supporting",
                     "Generic binary has an incompatible Nix scanner owner")
@@ -133,7 +139,7 @@ def file_record(data):
             "executable_load_segments": executable_segments}
 
 
-def extract_files(archive_path, needles, tools):
+def extract_files(archive_path, needles, database, tools):
     with tempfile.TemporaryFile() as snapshot, tempfile.TemporaryFile() as raw_layer:
         with archive_path.open("rb") as source:
             require(tools["read_digest"](source, snapshot) == tools["ARCHIVE_HASH"], "Unexpected PostgreSQL archive bytes")
@@ -158,7 +164,16 @@ def extract_files(archive_path, needles, tools):
         with tarfile.open(fileobj=raw_layer, mode="r:") as tree:
             entries = tools["store_members"](tree)
             tools["child_index"](entries)
+            bind_database(tree, database, tools)
             return verify_files(tree, entries, needles)
+
+
+def bind_database(tree, database, tools):
+    members = [member for member in tree.getmembers() if tools["path_parts"](member.name) == NIX_DATABASE]
+    require(len(members) == 1 and members[0].isfile() and members[0].sparse is None
+            and members[0].size == database["size"], "Nix scanner database member differs")
+    with tree.extractfile(members[0]) as contents:
+        require(tools["read_digest"](contents) == database["sha256"], "Nix scanner database digest differs")
 
 
 def verify_files(tree, entries, needles):
@@ -182,14 +197,19 @@ def verify(archive, scanner_syft, evidence):
     exec(compile(source, str(tool), "exec"), tools)
     raw = tools["locked_json"](scanner_syft, SYFT_SHA)
     normal = tools["locked_json"](evidence / "P0-05-supabase-image-license-inventory" / "postgres-package-licenses.json", SCANNER_SHA)
-    index = tools["locked_json"](evidence / "P0-05-postgres-nix-closure" / "store-index.json", tools["STORE_INDEX"])
+    closure = evidence / "P0-05-postgres-nix-closure"
+    index = tools["locked_json"](closure / "store-index.json", tools["STORE_INDEX"])
+    binding = tools["locked_json"](closure / "binding.json", tools["BINDING"])
+    databases = [row for row in binding["image_evidence_members"]
+                 if row["path"] == "/".join(NIX_DATABASE) and row["layer"] == tools["NIX_LAYER"]]
+    require(len(databases) == 1 and databases[0]["kind"] == "0", "Nix database baseline binding differs")
     nar = gzip.decompress((tool.parent / "verification.json.gz").read_bytes())
     require(sha256(nar).hexdigest() == NAR_SHA, "Changed reviewed NAR replay report")
     reconciled = scanner_paths(raw, normal, index, json.loads(nar), tools)
-    files = extract_files(archive, reconciled, tools)
+    files = extract_files(archive, reconciled, databases[0], tools)
     return {"archive_sha256": tools["ARCHIVE_HASH"], "manifest": tools["MANIFEST"], "config": tools["CONFIG"],
             "image_layer": LAYER, "diff_id": DIFF_ID, "raw_syft_sha256": SYFT_SHA, "nar_report_sha256": NAR_SHA,
-            "generic_rows": 7, "nix_owner_rows": 8, "elf_paths": 8,
+            "nix_scanner_database": databases[0], "generic_rows": 7, "nix_owner_rows": 8, "elf_paths": 8,
             "files": {"/" + "/".join(path): {**row, **files[path]} for path, row in reconciled.items()}}
 
 
