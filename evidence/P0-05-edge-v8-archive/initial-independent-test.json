@@ -1,0 +1,187 @@
+{
+  "alteredPinsAndNewOffsetControl": [
+    {
+      "case": "executable",
+      "exit": 2,
+      "rejectedByPin": true
+    },
+    {
+      "case": "archive",
+      "exit": 2,
+      "rejectedByPin": true
+    }
+  ],
+  "comparatorSHA256": "8ce433bcc941f50d1257fcfd90fbe3c2e6ab9230e30253755f6ad8a7bee1794e",
+  "documentedReplayExit": 0,
+  "documentedReplaySHA256": "b6fce696995efee57438662792217fed822ce66407021a12c67dae04a3e1a8c1",
+  "finding": "The report lacks linked file offsets and `.text` file origin required by the task brief, despite allowing re-derivation from ELF metadata.",
+  "gitRevision": "45fc91465d340cb765933f49af984db431dd8ef0",
+  "independentBytesAndMetadata": {
+    "acceptedRowHasLinkedFileOffset": false,
+    "allAcceptedCodeRangesComparedIndependently": 4779,
+    "ambiguousRejected": {
+      "accepted": false,
+      "archiveDefinitions": [
+        {
+          "archiveOffset": 12585304,
+          "definitions": [
+            [
+              1398,
+              0,
+              40
+            ]
+          ],
+          "object": "binding.o"
+        },
+        {
+          "archiveOffset": 13728568,
+          "definitions": [
+            [
+              62,
+              0,
+              40
+            ]
+          ],
+          "object": "default-platform.o"
+        }
+      ],
+      "linkedDefinition": [
+        56366692,
+        40
+      ],
+      "symbol": "_ZN2v88Platform28CurrentClockTimeMillisecondsEv"
+    },
+    "linkedText": {
+      "addr": 4452352,
+      "entsize": 0,
+      "fileBackedSegment": {
+        "address": 0,
+        "fileSize": 121612344,
+        "flags": 5,
+        "offset": 0
+      },
+      "flags": 6,
+      "index": 13,
+      "info": 0,
+      "link": 0,
+      "name": ".text",
+      "offset": 4452352,
+      "size": 74099356,
+      "type": 1
+    },
+    "observedArchivedObjectCount": 1811,
+    "originalInputHashes": {
+      "linkedELF": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9",
+      "publishedGzip": "f18ba92a45b2167f2867e45b13372281d830bc8463cc4e465bb3929e69086075",
+      "rawGNUArchive": "f3e1817c3085e8760d24b5d53275b27e6ab16b5b196ad284a46bd751a1bcab9f"
+    },
+    "release": {
+      "assetId": 264618668,
+      "compressedBytes": 28366080,
+      "edgeCargoMirror": "https://github.com/supabase/rusty_v8/releases/download",
+      "gitlink": "44f1318d97f3588f3e5900b4896765cb51d4d757",
+      "immutable": false,
+      "manual": true,
+      "officialResponseSHA256": "10b5fb6bddec512bd518545d7e57df2d1a8e41831adfa6c0edb718c21b08948a",
+      "releaseId": 225724507,
+      "uncompressedBytes": 139633896,
+      "v8Version": "13.0.245.12"
+    },
+    "relocationRejected": {
+      "accepted": false,
+      "archiveOffset": 12585304,
+      "linkedDefinition": [
+        56359804,
+        172
+      ],
+      "object": "binding.o",
+      "objectSection": ".text",
+      "objectSize": 172,
+      "relocationSection": ".rela.text",
+      "relocations": [
+        {
+          "sectionOffset": 48,
+          "type": 283
+        },
+        {
+          "sectionOffset": 76,
+          "type": 283
+        },
+        {
+          "sectionOffset": 92,
+          "type": 283
+        }
+      ],
+      "symbol": "DeserializeInternalFields"
+    },
+    "results": {
+      "ambiguous_archive_name": 3028,
+      "exact_bytes": 4779,
+      "object_section_has_relocations": 43418,
+      "short_function": 10549
+    },
+    "samples": [
+      {
+        "archiveByteOffset": 137265204,
+        "length": 36,
+        "linkedAddress": 64425312,
+        "linkedFileOffset": 64425312,
+        "object": "embedded.o",
+        "objectArchiveOffset": 136983252,
+        "objectELFFileOffset": 281952,
+        "sha256": "c97076176f8a08575f95364a02a3579372c209db79f2eca26e0ca2d587b7bbff",
+        "symbol": "Builtins_Abort"
+      },
+      {
+        "archiveByteOffset": 137990100,
+        "length": 1044,
+        "linkedAddress": 65150208,
+        "linkedFileOffset": 65150208,
+        "object": "embedded.o",
+        "objectArchiveOffset": 136983252,
+        "objectELFFileOffset": 1006848,
+        "sha256": "5f21d5260aa58c162c3654a1b17c7abf622fb8246fd16a3165a050f77a00e3cd",
+        "symbol": "Builtins_BigIntAddNoThrow"
+      },
+      {
+        "archiveByteOffset": 137586964,
+        "length": 176,
+        "linkedAddress": 64747072,
+        "linkedFileOffset": 64747072,
+        "object": "embedded.o",
+        "objectArchiveOffset": 136983252,
+        "objectELFFileOffset": 603712,
+        "sha256": "29359e5027efc3e25fe3ac44854961435e3c20cd4bf9cf1cfdb2411971b21a8a",
+        "symbol": "Builtins_SetPrototypeGetSize"
+      },
+      {
+        "archiveByteOffset": 47236952,
+        "length": 232,
+        "linkedAddress": 67350836,
+        "linkedFileOffset": 67350836,
+        "object": "regexp-compiler.o",
+        "objectArchiveOffset": 47227108,
+        "objectELFFileOffset": 9844,
+        "sha256": "64bf03d8db329dca0c3c4766968b8d75878f53d18013221a56ffa06b01693e4e",
+        "symbol": "_ZN2v88internal14LoopChoiceNode24EatsAtLeastFromLoopEntryEv"
+      },
+      {
+        "archiveByteOffset": 12596344,
+        "length": 120,
+        "linkedAddress": 56362532,
+        "linkedFileOffset": 56362532,
+        "object": "binding.o",
+        "objectArchiveOffset": 12585304,
+        "objectELFFileOffset": 11040,
+        "sha256": "f50dfd25068121a7aea6e2a2eefe7f6d3bbbff4d51b290263e9175b14d0afd48",
+        "symbol": "v8_inspector__V8Inspector__exceptionThrown"
+      }
+    ]
+  },
+  "niceness": 15,
+  "reportByteIdentical": true,
+  "reportSHA256": "9b39a805f95dc51e2d4124fd85c43473b34b8e1568c015c811ffd0b13618bb1d",
+  "scope": "Positive correspondence for accepted ELF code ranges. Complete attribution, native inventory, manual publisher build invocation, licenses/source and signature verification remain outside this result. No containers, devices or active campaign artifacts used.",
+  "verdict": "RED",
+  "verifiedWheel": "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738  pyelftools-0.32-py3-none-any.whl"
+}
