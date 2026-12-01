@@ -87,6 +87,71 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertEqual(field.value as? String, "synthetic navigation text")
     }
 
+    func testGlobalAddRespondsAcrossIts44PointTarget() throws {
+        let app = try launchFreshStudy()
+        defer { app.terminate() }
+        let window = app.windows.firstMatch
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        let addButton = app.buttons["global.add"]
+        let chooser = app.buttons["add.food"]
+        let sheetNotice = node(app, "sheet.notice")
+        let layout = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@", "study.layout")).firstMatch
+        let radius: CGFloat = 22
+        let offsets = [
+            CGVector(dx: -radius, dy: 0), CGVector(dx: radius, dy: 0),
+            CGVector(dx: 0, dy: -radius), CGVector(dx: 0, dy: radius),
+        ]
+        XCTAssertTrue(layout.waitForExistence(timeout: 5))
+        let layoutID = layout.identifier
+
+        for title in ["Today", "Explore", "Me", "Meds"] {
+            if title == "Meds" {
+                try tap(app.buttons["me.settings"], in: app)
+                try tapMedicationMode(in: app)
+            }
+            let tab = app.tabBars.buttons[title]
+            try tap(tab, in: app)
+            let navigationBar = app.navigationBars[title]
+            XCTAssertTrue(navigationBar.waitForExistence(timeout: 5))
+            XCTAssertTrue(tab.isSelected)
+            guard addButton.waitForExistence(timeout: 5) else {
+                try reportUnavailable(addButton, in: app)
+                return
+            }
+            XCTAssertTrue(addButton.isHittable)
+            XCTAssertEqual(addButton.label, "Add")
+            let frame = addButton.frame
+            let viewport = window.frame
+            let target = CGRect(x: frame.midX - radius, y: frame.midY - radius, width: radius * 2, height: radius * 2)
+            XCTAssertTrue(viewport.contains(target), "\(title) Add hit area must fit in \(viewport)")
+            let geometry = XCTAttachment(string: """
+                Layout: \(layoutID)
+                \(title) Add frame: \(frame)
+                Window: \(viewport)
+                Tap center offsets: \(offsets)
+                """)
+            geometry.name = "\(title) Add target in screen points"
+            geometry.lifetime = .keepAlways
+            add(geometry)
+
+            for offset in offsets {
+                XCTAssertFalse(sheetNotice.exists)
+                origin.withOffset(CGVector(
+                    dx: frame.midX - viewport.minX + offset.dx,
+                    dy: frame.midY - viewport.minY + offset.dy
+                )).tap()
+                let opened = chooser.exists || chooser.waitForExistence(timeout: 3)
+                XCTAssertTrue(opened, "\(title) Add at offset \(offset) should open the chooser from \(frame)")
+                if opened {
+                    try tap(app.buttons["Cancel"], in: app)
+                    XCTAssertTrue(!sheetNotice.exists || sheetNotice.waitForNonExistence(timeout: 5))
+                }
+                XCTAssertTrue(tab.isSelected)
+                XCTAssertTrue(navigationBar.exists)
+            }
+        }
+    }
+
     func testFoodAndMedicationEditorsIdentifyTheirDrafts() throws {
         let app = try launchFreshStudy()
         defer { finishStudy(app) }
