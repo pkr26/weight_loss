@@ -84,6 +84,26 @@
     "terminal_outcomes": null,
     "checkpoint_reuse": false,
     "latest_observation": {
+      "observed_at": "2026-12-01T16:47:27Z",
+      "state": "mutant execution",
+      "per_test_profiling_completed": 29,
+      "coverage_completeness": "pending terminal evidence",
+      "finalized_baseline_roster": "pending",
+      "receipt": "coverage-complete.log",
+      "observed_workers": [
+        {
+          "test_pid": 4464,
+          "planned_mutation": "mut_02753abeb94e1c22",
+          "device": "BF8C9A4F-26AD-4CF2-BADC-517B31AD979D"
+        },
+        {
+          "test_pid": 4473,
+          "planned_mutation": "mut_066a38e9a3cb3c62",
+          "device": "D2D25C50-FDE3-4FF6-BA41-DD56DD8AB385"
+        }
+      ]
+    },
+    "coverage_start_observation": {
       "observed_at": "2026-12-01T16:19:57Z",
       "state": "uncached per-test coverage",
       "baseline_gate": "engine advanced",
