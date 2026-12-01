@@ -1,0 +1,186 @@
+{
+  "coldBundleSHA256Listing": "d40ddededce49cd5c6f9fbaf2ec1c0e40b6978b3d6a3f809d6536064bef554a8",
+  "copiedColdBundle": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-postrun-independent.LESETrlY/cold-artifacts/mut_02753abeb94e1c22/mut_02753abeb94e1c22.xcresult",
+  "exactHelperSHA256s": {
+    "collect-native-assertions.py": "e6fa07ae19b248245bc076590799c213e4c0700994e3c15b79ced34178f2522d",
+    "reconcile-sealed-native.py": "fbfee3282a073cb24eb9728c620a87d326fe2a7c9a16fe0c7a3af9eed258d9fd"
+  },
+  "fixtureDriverSHA256": "25ef626949450fc5e2ce4809915d579cbd9e73f2536c938e35aa55c66ea95c52",
+  "rawPlanSHA256": "b174259030a3381e76b2d6037afd5615c2372528b502a67adce845c5b19f7ccc",
+  "rawReportSHA256": "c36742eb6aa08754e3c0ecede0459267f7eb313eece80d36b3d0176b2481085b",
+  "rawVerificationSHA256": "9f335251187d8cda93f6fc4d1fab5d03cbc14e0e937472f99efe98fddcd33d44",
+  "results": [
+    {
+      "case": "historical-interrupted-reconcile",
+      "exit": 1,
+      "missing": 51,
+      "outputSHA256": "5adec84f544b1b11fc8ab73b7d675971c97c26bd8fb415eb37a31e248b3ae5fb",
+      "planned": 66,
+      "rawOutcomes": {
+        "killedByAssertion": 11,
+        "survived": 4
+      },
+      "received": 15,
+      "status": "PASS"
+    },
+    {
+      "assertions": {
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ]
+      },
+      "belongsTo": "NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()",
+      "case": "collector-cold-actual-bundle",
+      "detailsSHA256": "043f1d8243d75d9417295999e6078bc9a89496dfe9ace9acdde7f5c0e91b9ec8",
+      "exit": 0,
+      "result": "Failed",
+      "retainedCandidate": "mut_02753abeb94e1c22",
+      "reviewIndexSHA256": "b8f702924baf1a5ec06d94d2ec728d0b72ab091e585166998c7e49c94eb91102",
+      "status": "PASS",
+      "summarySHA256": "fcf3eebc26fa3439e288d887a2fbbc5fe4aa43f27e5769f10cc84436c48e67bb",
+      "testsSHA256": "3c917880b9e31547c25bb18cf9ad05d596fe8f8762e4cfe193efdb2e65b0c2df"
+    },
+    {
+      "case": "reconciler-missing-terminal",
+      "cleanErrorMessage": true,
+      "exit": 2,
+      "status": "PASS",
+      "unopenedEvidenceFIFO": true
+    },
+    {
+      "case": "reconciler-invalid-terminal",
+      "cleanErrorMessage": true,
+      "exit": 2,
+      "status": "PASS",
+      "unopenedEvidenceFIFO": true
+    },
+    {
+      "case": "collector-missing-terminal",
+      "cleanErrorMessage": false,
+      "exit": 1,
+      "status": "PASS",
+      "unopenedEvidenceFIFO": true
+    },
+    {
+      "case": "collector-invalid-terminal",
+      "cleanErrorMessage": false,
+      "exit": 1,
+      "status": "PASS",
+      "unopenedEvidenceFIFO": true
+    },
+    {
+      "case": "reconciler-raw-missing",
+      "exit": 1,
+      "outputSHA256": "a3d54cb0f825977540267bf95d95c65d6bbb57ed4dba3015fbbb89b6284bff02",
+      "specificPathError": true,
+      "status": "PASS"
+    },
+    {
+      "case": "reconciler-raw-changed",
+      "exit": 1,
+      "outputSHA256": "a3d54cb0f825977540267bf95d95c65d6bbb57ed4dba3015fbbb89b6284bff02",
+      "specificPathError": true,
+      "status": "PASS"
+    },
+    {
+      "case": "reconciler-raw-symlink",
+      "exit": 1,
+      "outputSHA256": "a3d54cb0f825977540267bf95d95c65d6bbb57ed4dba3015fbbb89b6284bff02",
+      "specificPathError": true,
+      "status": "PASS"
+    },
+    {
+      "case": "reconciler-raw-escape",
+      "exit": 1,
+      "outputSHA256": "813023b28f63c0629cfd38f52128ea52ec8f1ab5ad6fbc428ab24b43d04bcaab",
+      "specificPathError": true,
+      "status": "PASS"
+    },
+    {
+      "case": "reconciler-raw-parent-symlink",
+      "exit": 1,
+      "outputSHA256": "5adec84f544b1b11fc8ab73b7d675971c97c26bd8fb415eb37a31e248b3ae5fb",
+      "specificPathError": false,
+      "status": "FINDING"
+    },
+    {
+      "case": "collector-bundle-missing-path",
+      "exit": 0,
+      "recordPresent": true,
+      "reviewQuestions": [
+        "retained XCResult bundle is missing"
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "collector-bundle-missing-key",
+      "exit": 0,
+      "recordPresent": true,
+      "reviewQuestions": [
+        "'resultArtifact'"
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "collector-bundle-absolute",
+      "exit": 0,
+      "recordPresent": true,
+      "reviewQuestions": [
+        "result bundle reference escapes the retained artifacts"
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "collector-bundle-traversal",
+      "exit": 0,
+      "recordPresent": true,
+      "reviewQuestions": [
+        "result bundle reference escapes the retained artifacts"
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "collector-bundle-outside-symlink",
+      "exit": 0,
+      "recordPresent": true,
+      "reviewQuestions": [
+        "result bundle reference escapes the retained artifacts"
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "collector-bundle-self-symlink",
+      "error": "RuntimeError: Symlink loop from '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-postrun-independent.LESETrlY/collector-bundle-self-symlink/artifacts/loop.xcresult'",
+      "exit": 1,
+      "recordPresent": false,
+      "status": "FINDING"
+    },
+    {
+      "case": "collector-bundle-bad-suffix",
+      "exit": 0,
+      "recordPresent": true,
+      "reviewQuestions": [
+        "retained XCResult bundle is missing"
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "collector-bundle-null-reference",
+      "error": "TypeError: expected str, bytes or os.PathLike object, not NoneType",
+      "exit": 1,
+      "recordPresent": false,
+      "status": "FINDING"
+    },
+    {
+      "case": "collector-bundle-array-reference",
+      "error": "TypeError: expected str, bytes or os.PathLike object, not list",
+      "exit": 1,
+      "recordPresent": false,
+      "status": "FINDING"
+    }
+  ],
+  "scope": "sealed interrupted history and inert scratch fixtures only. Historical raw outcomes have no admission or phase score.",
+  "sourceRun": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs",
+  "sourceRunTerminalExit": 7,
+  "verdict": "RED"
+}

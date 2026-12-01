@@ -126,9 +126,12 @@ the raw XCTest bundles only after the runner has finished writing them. Set
 `archive` to the completed report's evidence archive directory.
 
 ```sh
+verify_exit=0
 "$mutantkit" verify-run --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" "$campaign/results.json" \
-  --plan "$campaign/plan.json" --evidence "$archive" --json
+  --plan "$campaign/plan.json" --evidence "$archive" --json \
+  > "$campaign/terminal-verification.json" || verify_exit=$?
+printf '%s\n' "$verify_exit" > "$campaign/terminal-verification-exit.txt"
 ```
 
 Reconcile candidate IDs across the plan, terminal result and sealed archive
@@ -139,6 +142,25 @@ test details to identify the named product assertion, confirm the same test
 passed on the clean build, and bind the failure to the applied source bytes
 and test build. An engine outcome or exit code alone supplies no assertion
 evidence.
+
+The [reviewed terminal controls](../../evidence/P0-05-native-current-preflight/terminal-tools/independent-review.json)
+derive their input paths from the finished launcher directory. The
+reconciler records incomplete archive and verifier checks. The collector
+exports the retained XCTest assertions for independent inspection and
+keeps malformed or mismatched bundles unavailable. Their reports leave
+all rows unadmitted and the phase score empty.
+
+```sh
+controls="$repository/evidence/P0-05-native-current-preflight/terminal-tools"
+expected_methods=$(wc -l < "$campaign/declared-debug-tests.txt")
+reconcile_exit=0
+python3 "$controls/reconcile-sealed-native.py" --run "$campaign" \
+  --expected-baseline-tests "$expected_methods" \
+  > "$campaign/terminal-reconciliation.json" || reconcile_exit=$?
+printf '%s\n' "$reconcile_exit" > "$campaign/terminal-reconciliation-exit.txt"
+python3 "$controls/collect-native-assertions.py" --run "$campaign" \
+  --output "$campaign/assertion-audit"
+```
 
 Run every uncovered or still unproven candidate explicitly against the full
 frozen suite, with no test selectors and a properly isolated build and test

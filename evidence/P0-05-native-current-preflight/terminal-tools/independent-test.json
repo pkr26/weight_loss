@@ -1,0 +1,183 @@
+{
+  "driverSHA256": "74b06b2f9b92c758211b3700c214376b63627931b2444714aff6a6a9be6f9bef",
+  "fixtureSHA256List": "e4ba4f83f4176bb000466976a2ad451976448a6d874cf6f0c6bc4a218a0e750c",
+  "historicalPlanID": "plan_84852195274eb36f",
+  "historicalTerminalExit": 7,
+  "outcomes": [
+    {
+      "case": "historical-interrupted",
+      "missing": 51,
+      "observed": 15,
+      "outputSHA256": "91ba0632dc863222b805248402f7cf9ac282b2e4f94205e660c4dd6a4d081295",
+      "planID": "plan_84852195274eb36f",
+      "planned": 66,
+      "rawOutcomes": {
+        "killedByAssertion": 11,
+        "survived": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "bundlePath": "mut_02753abeb94e1c22/mut_02753abeb94e1c22.xcresult",
+      "candidate": "mut_02753abeb94e1c22",
+      "case": "historical-cold-export",
+      "exportHashes": {
+        "mut_02753abeb94e1c22/summary.json": "fcf3eebc26fa3439e288d887a2fbbc5fe4aa43f27e5769f10cc84436c48e67bb",
+        "mut_02753abeb94e1c22/test-details-1.json": "043f1d8243d75d9417295999e6078bc9a89496dfe9ace9acdde7f5c0e91b9ec8",
+        "mut_02753abeb94e1c22/tests.json": "3c917880b9e31547c25bb18cf9ad05d596fe8f8762e4cfe193efdb2e65b0c2df",
+        "review-index.json": "810272e02ad59133f05d1678ca83bf7cd423aa82477ed661682fa114487209d2"
+      },
+      "failedTest": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview",
+      "failureSummary": "failed - Expected hittable identity review action: study.identity.confirm",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-verifier-run-id",
+      "positiveProjectionExit": 0,
+      "soleIssue": "Tier B does not substantiate every planned observation",
+      "status": "PASS",
+      "wrongRunIDExit": 1
+    },
+    {
+      "case": "terminal-marker-unrelated-argument",
+      "error": "unrecognized arguments",
+      "rejectedBeforeReport": true,
+      "status": "PASS"
+    },
+    {
+      "case": "terminal-marker-missing",
+      "error": "exit.txt",
+      "rejectedBeforeReport": true,
+      "status": "PASS"
+    },
+    {
+      "case": "terminal-marker-symlink",
+      "error": "Expected a direct retained file",
+      "rejectedBeforeReport": true,
+      "status": "PASS"
+    },
+    {
+      "case": "terminal-marker-invalid",
+      "error": "invalid literal for int()",
+      "rejectedBeforeReport": true,
+      "status": "PASS"
+    },
+    {
+      "case": "terminal-marker-missing-cleanup",
+      "error": "cleanup-exit.txt",
+      "rejectedBeforeReport": true,
+      "status": "PASS"
+    },
+    {
+      "case": "raw-swapped-identity-rehashed",
+      "collectorIssue": "Raw observation differs from its sealed run and mutation",
+      "reconcilerIssue": "Unresolved raw observation for mut_02753abeb94e1c22: Raw observation differs from its sealed run and mutation",
+      "status": "PASS"
+    },
+    {
+      "case": "raw-parent-symlink",
+      "collectorIssue": "Expected a direct retained file: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-postrun-independent.FzaAkAyy/raw-parent-symlink/run/Navigation/.mutantkit/evidence/654f6886-3351-41ca-8ad7-0ea48b0822a7/observations/881cba7529e0d7fe8aeb5c76a95b938f.json",
+      "reconcilerIssue": "Unresolved raw observation for mut_02753abeb94e1c22: Expected a direct retained file: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-postrun-independent.FzaAkAyy/raw-parent-symlink/run/Navigation/.mutantkit/evidence/654f6886-3351-41ca-8ad7-0ea48b0822a7/observations/881cba7529e0d7fe8aeb5c76a95b938f.json",
+      "status": "PASS"
+    },
+    {
+      "case": "raw-missing",
+      "collectorIssue": "[Errno 2] No such file or directory: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-postrun-independent.FzaAkAyy/raw-missing/run/Navigation/.mutantkit/evidence/654f6886-3351-41ca-8ad7-0ea48b0822a7/observations/881cba7529e0d7fe8aeb5c76a95b938f.json'",
+      "reconcilerIssue": "Unresolved raw observation for mut_02753abeb94e1c22: [Errno 2] No such file or directory: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-postrun-independent.FzaAkAyy/raw-missing/run/Navigation/.mutantkit/evidence/654f6886-3351-41ca-8ad7-0ea48b0822a7/observations/881cba7529e0d7fe8aeb5c76a95b938f.json'",
+      "status": "PASS"
+    },
+    {
+      "case": "raw-contents-changed",
+      "collectorIssue": "Raw observation differs from its sealed run and mutation",
+      "reconcilerIssue": "Unresolved raw observation for mut_02753abeb94e1c22: Raw observation differs from its sealed run and mutation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-null",
+      "collectorIssue": "Report resultArtifact differs from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-array",
+      "collectorIssue": "Report resultArtifact differs from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-wrong-parent",
+      "collectorIssue": "Report resultArtifact differs from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-wrong-basename",
+      "collectorIssue": "Report resultArtifact differs from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-loop",
+      "collectorIssue": "Invalid retained path: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-postrun-independent.FzaAkAyy/bundle-loop/run/Navigation/.mutantkit/artifacts/mut_02753abeb94e1c22/mut_02753abeb94e1c22.xcresult",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-parent-symlink",
+      "collectorIssue": "Expected a direct retained directory: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-postrun-independent.FzaAkAyy/bundle-parent-symlink/run/Navigation/.mutantkit/artifacts/mut_02753abeb94e1c22/mut_02753abeb94e1c22.xcresult",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-missing",
+      "collectorIssue": "[Errno 2] No such file or directory: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-postrun-independent.FzaAkAyy/bundle-missing/run/Navigation/.mutantkit/artifacts/mut_02753abeb94e1c22/mut_02753abeb94e1c22.xcresult'",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-missing-key",
+      "collectorIssue": "'resultArtifact'",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-absolute",
+      "collectorIssue": "Report resultArtifact differs from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-traversal",
+      "collectorIssue": "Report resultArtifact differs from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-nested-symlink",
+      "collectorIssue": "Retained XCResult contains a symlink",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-source-before-hash",
+      "collectorIssue": "Report sourceBeforeHash differs from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-source-after-hash",
+      "collectorIssue": "Report sourceAfterHash differs from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-build-hash",
+      "collectorIssue": "Report buildProductHash differs from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-failing-test",
+      "collectorIssue": "Report's failed tests differ from the sealed observation",
+      "status": "PASS"
+    },
+    {
+      "case": "bundle-terminal-test-status",
+      "collectorIssue": "Report's failed tests differ from the sealed observation",
+      "status": "PASS"
+    }
+  ],
+  "scope": "exact private helper revision, cold historical archive and inert scratch controls only, no device or active evidence reads",
+  "testedHelpersSHA256": {
+    "collect-native-assertions.py": "4784aadff07791901d167a4a2c38deab3bf9afaac16d2e992d3709f1c95b535b",
+    "native_terminal_inputs.py": "4ebd93b40608ef12eeafd1ea64d915043b0e8e66d25dec45bfba9ba36f80ff0a",
+    "reconcile-sealed-native.py": "83601e1f7943474302326fc248bee05e669d9eb674dccd57474a7f186a10f94f"
+  },
+  "verdict": "GREEN"
+}

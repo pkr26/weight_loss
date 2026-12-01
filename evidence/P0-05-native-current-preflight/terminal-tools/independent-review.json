@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root/execution_review",
+  "verdict": "GREEN",
+  "component": "Read-only P0-05 native terminal audit controls",
+  "exact_sha256": {
+    "native_terminal_inputs.py": "4ebd93b40608ef12eeafd1ea64d915043b0e8e66d25dec45bfba9ba36f80ff0a",
+    "reconcile-sealed-native.py": "83601e1f7943474302326fc248bee05e669d9eb674dccd57474a7f186a10f94f",
+    "collect-native-assertions.py": "4784aadff07791901d167a4a2c38deab3bf9afaac16d2e992d3709f1c95b535b"
+  },
+  "verified": [
+    "Terminal and cleanup receipts, writer checks and time binding within one campaign",
+    "Exact manifest, raw observation and verifier identities",
+    "Sealed result path, source and build hashes and named failed tests",
+    "Nested symlink rejection and explicit unavailable rows",
+    "No automatic kill admission or score"
+  ],
+  "earlier_red": [
+    "The initial controls could accept an unrelated terminal receipt or a malformed bundle value.",
+    "The first bound collector could open an alternate bundle in the same mutation directory."
+  ],
+  "current_live_campaign_result_opened": false,
+  "phase_score": null
+}

@@ -40,3 +40,12 @@ baseline roster, complete outcomes, assertion provenance and phase
 score remain pending. The current package check still lists P0-05 and
 P0-06 as mandatory blockers.
 [Independent launcher review](../../evidence/P0-05-native-current-preflight/independent-review.json) · [Independent launcher tests](../../evidence/P0-05-native-current-preflight/independent-launcher-fixtures.json) · [Live launch receipt](../../evidence/P0-05-native-current-preflight/launch-console-prefix.log) · [Coverage start](../../evidence/P0-05-native-current-preflight/coverage-start.log) · [Coverage completion](../../evidence/P0-05-native-current-preflight/coverage-complete.log) · [First engine counter](../../evidence/P0-05-native-current-preflight/first-engine-outcome.log) · [Owned simulators](../../evidence/P0-05-native-current-preflight/observed-owned-devices.json) · [Package check](../../evidence/P0-05-native-current-preflight/phase-package-check.json) · [Fresh runbook](../tasks/P0-05-native-campaign.md)
+
+Independent code review and all 28 independent tests passed for the
+exact terminal audit helpers. Their cold historical control accounted
+for 15 observed and 51 missing points out of 66, and reproduced one
+archived XCTest export. Invalid terminal receipts, mismatched sealed
+identities, alternate bundle paths and symlinks were rejected. The
+helpers opened no evidence from the active campaign and admitted zero
+outcomes during their controls.
+[Terminal review](../../evidence/P0-05-native-current-preflight/terminal-tools/independent-review.json) · [Terminal tests](../../evidence/P0-05-native-current-preflight/terminal-tools/independent-test.json) · [Historical incomplete control](../../evidence/P0-05-native-current-preflight/terminal-tools/historical-incomplete-control.json)
