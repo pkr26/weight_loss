@@ -24,6 +24,16 @@ review, Explore and Me shared attempt, Meds preference and data status
 navigation tests. Record exact XCTest methods, results, configuration and
 any failures. Stop only the task simulator.
 
+The compact standard-text run showed the keyboard covering the Meds
+settings disclosure. The test gesture now dismisses the keyboard before
+opening that control. Keep the existing draft resolution and focus
+assertions and include their affected tests in the retest.
+
+The largest-text receipt setup exhausted the old 16-gesture reveal bound
+while traversing content more than 4,200 points high. Allow a larger bounded
+traversal while retaining the on-screen and hittability checks and all route
+assertions. Retain the original failures alongside the retest.
+
 This scope contributes system text-size and key-route evidence. Additional
 appearance, localization, assistive input and moderated study cases remain
 separate. All physical-device cases are due at P10-03.

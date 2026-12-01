@@ -670,13 +670,13 @@ final class NavigationStudyUITests: XCTestCase {
     }
 
     private func requestMedicationRemoval(_ app: XCUIApplication) throws -> XCUIElement {
-        try tap(disclosure(app, id: "editor.modeSettings", title: "Settings · optional Meds mode"), in: app)
         let editorScroll = app.scrollViews.containing(.any, identifier: "editor.text").firstMatch
         XCTAssertTrue(editorScroll.exists)
         let start = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.48))
         let end = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.25))
         start.press(forDuration: 0.05, thenDragTo: end)
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+        try tap(disclosure(app, id: "editor.modeSettings", title: "Settings · optional Meds mode"), in: app)
         try tap(app.switches["settings.medsMode"], in: app)
         return app.alerts["Resolve synthetic Meds draft"].firstMatch
     }
@@ -781,7 +781,8 @@ final class NavigationStudyUITests: XCTestCase {
             try reportUnavailable(element, in: app)
             return
         }
-        for _ in 0 ..< 16 {
+        // The largest text setting can span more than twenty visible pages.
+        for _ in 0 ..< 36 {
             if !requireScrollInterior, element.isHittable { return }
             guard let scroll = app.scrollViews.allElementsBoundByIndex.first(where: \.isHittable) else {
                 break
