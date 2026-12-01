@@ -1,0 +1,35 @@
+{
+  "sha": "db47af5264be7a6e649d9488cc4f3f0da16ff875",
+  "node_id": "C_kwDOIvirPNoAKGRiNDdhZjUyNjRiZTdhNmU2NDlkOTQ4OGNjNGYzZjBkYTE2ZmY4NzU",
+  "url": "https://api.github.com/repos/supabase/edge-runtime/git/commits/db47af5264be7a6e649d9488cc4f3f0da16ff875",
+  "html_url": "https://github.com/supabase/edge-runtime/commit/db47af5264be7a6e649d9488cc4f3f0da16ff875",
+  "author": {
+    "name": "Daisuke Iuchi",
+    "email": "42408108+da1suk8@users.noreply.github.com",
+    "date": "2026-09-02T11:52:57Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-09-02T11:52:57Z"
+  },
+  "tree": {
+    "sha": "9091dae98476c241ee383ad283a75542bb75f4ea",
+    "url": "https://api.github.com/repos/supabase/edge-runtime/git/trees/9091dae98476c241ee383ad283a75542bb75f4ea"
+  },
+  "message": "fix(fs): eliminate check-then-create race on tests/.env in build script (#730)\n\nThe build script checked env_path.exists() and then called\nFile::create_new(env_path).unwrap(). When two builds ran the script\nconcurrently (e.g. rust-analyzer checking the crate from its own target\ndir while cargo builds in a terminal), both could observe the file as\nmissing and the loser of the race panicked with AlreadyExists, failing\nthe whole build.\n\nReplace the check-then-create pair with a single File::create_new and\nbranch on its result: created means no dotenv, AlreadyExists means the\nfile is there so set cfg(dotenv), anything else still fails the build\n(now with the path in the message). Creation is atomic, so there is no\nwindow left to race through.\n\nCo-authored-by: Claude Fable 5 <noreply@anthropic.com>",
+  "parents": [
+    {
+      "sha": "ea4130371038f39bc8f176740677f12140fc27d6",
+      "url": "https://api.github.com/repos/supabase/edge-runtime/git/commits/ea4130371038f39bc8f176740677f12140fc27d6",
+      "html_url": "https://github.com/supabase/edge-runtime/commit/ea4130371038f39bc8f176740677f12140fc27d6"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJqmA4ZCRC1aQ7uu5UhlAAANfcQAEv5lmfFIF8XaVe11NqkP+Uj\nPHJZdu5KeqvbZx5vruXOcbOYBRW1iP4igFK+KUkuL/TNdGWLd7a7WSg989wMyj3K\n77p8ydjNkK+93Ir3MlStv13csr72ufBbObSYlc39GP/kBGSXUSIJFJTwbKYrGGgb\nfa1i7QfclXL1O98o1Y0rERWqkHDOdBZMQtkMQt5rs4h89x+FeK1Xk7atPqErU3SM\nRgTYmhYQOSRFsrI7AT+SkzY2hbkB6lI5OBJ95ABToad4+dD/rB29GvyWsxcbY1MB\nKyD+rIk1euUqTqeQQjj/53s+l7wrdnAcaLytumEoVI/dZnSwh69zNgT2gnTKMhAA\nOa+/BxL9gZrwAwQq0x5KyzF2TAD7QFPaLuAZnR9Wx9UUWGCYo/HaLwbCuSfNa6d4\nkQtTaqAtVD++JDFPwHBQQhv4Pk32XkCixMbRKhB/jdIi6ZrlLQFd3V642yt0nmYM\nx7CAMabjclddU1D7uUWSfkH654Ao6eWW1jRB28v+hLSde8CZOHEnj3icNwjN/ZqZ\n2+EB3PQ9FAj2e17scZlg5HB2cFs3DS/+YWwhKoSEE2buzwnSBscerSeD5uHK9dJD\nrg2w74sgf+mHnLVjsBgTc5UaifwQ1CwOa/TJzzi1t3ju/qzzGbBpAHbuHNOBL8Rv\nSHaEZTpPtlgTtSPCzqBk\n=7LfX\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 9091dae98476c241ee383ad283a75542bb75f4ea\nparent ea4130371038f39bc8f176740677f12140fc27d6\nauthor Daisuke Iuchi <42408108+da1suk8@users.noreply.github.com> 1788349977 +0900\ncommitter GitHub <noreply@github.com> 1788349977 +0900\n\nfix(fs): eliminate check-then-create race on tests/.env in build script (#730)\n\nThe build script checked env_path.exists() and then called\nFile::create_new(env_path).unwrap(). When two builds ran the script\nconcurrently (e.g. rust-analyzer checking the crate from its own target\ndir while cargo builds in a terminal), both could observe the file as\nmissing and the loser of the race panicked with AlreadyExists, failing\nthe whole build.\n\nReplace the check-then-create pair with a single File::create_new and\nbranch on its result: created means no dotenv, AlreadyExists means the\nfile is there so set cfg(dotenv), anything else still fails the build\n(now with the path in the message). Creation is atomic, so there is no\nwindow left to race through.\n\nCo-authored-by: Claude Fable 5 <noreply@anthropic.com>",
+    "verified_at": "2026-09-02T11:52:57Z"
+  }
+}
