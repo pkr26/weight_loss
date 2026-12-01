@@ -1,0 +1,83 @@
+{
+  "byte_identical_offline_replay": true,
+  "initial_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-binary-ownership-review.9t0mq5z6/independent-code-review.json",
+  "negative_control_count": 11,
+  "negative_controls": {
+    "database length differs": "Nix scanner database member differs",
+    "duplicate database with normalized spelling": "Nix scanner database member differs",
+    "duplicate primary": "Generic binary has an incompatible Nix scanner owner",
+    "missing database": "Nix scanner database member differs",
+    "missing primary": "Generic binary has an incompatible Nix scanner owner",
+    "primary accessPath differs": "Generic binary has an incompatible Nix scanner owner",
+    "primary annotation differs": "Generic binary has an incompatible Nix scanner owner",
+    "primary belongs to a different layer": "Generic binary has an incompatible Nix scanner owner",
+    "primary path differs": "Generic binary has an incompatible Nix scanner owner",
+    "same path as symlink": "Nix scanner database member differs",
+    "same-length body hash differs": "Nix scanner database digest differs"
+  },
+  "passing": {
+    "actual_database_registry_rows": {
+      "/nix/store/9igc4mjxby5fdrgi5rj4ziiwdqd18k5c-zstd-1.5.7-bin": {
+        "deriver": "/nix/store/52k9wxfj4zf90rk2nwpp1c6ga17i9is2-zstd-1.5.7.drv",
+        "hash": "sha256:c8de4b3fecd03437923946d61b2f7f722590ed9b398a18b31ea2f91dc3f715d9",
+        "size": 389472
+      },
+      "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6": {
+        "deriver": "/nix/store/q9i9a4b4y5a125lwfr6mnx8szy96rjj3-postgresql-17.6.drv",
+        "hash": "sha256:eacc9611396aea31f124995df257b0230144d246a61262d19c2a3d41c67fe3c1",
+        "size": 29325544
+      },
+      "/nix/store/jjlds4xk8r6d79gq19pma3f2d0l7c07b-krb5-1.22.1-lib": {
+        "deriver": "/nix/store/lwfpa406990w8s2r4d5plxf3hyp3zsf8-krb5-1.22.1.drv",
+        "hash": "sha256:a8c6969d164455aa7c9514d0a6ef61017bfe6ae399444e202b208f5a75457462",
+        "size": 3400840
+      },
+      "/nix/store/pqr04imyirfjh3w8blyd9mw03afv8hc0-krb5-1.22.1-lib": {
+        "deriver": null,
+        "hash": "sha256:7b07198ea361e20d59a452fbf434f975b374e6f6a8f3346c23d2a210959d8a7c",
+        "size": 3401024
+      },
+      "/nix/store/q36009ll4v7ay3xv4na856w715nfrbn8-bash-5.2p26": {
+        "deriver": null,
+        "hash": "sha256:7280ec02fa3497cc3e4bfb09f16054efdc601b5f9324e850efcfe50086484791",
+        "size": 3586864
+      },
+      "/nix/store/snvrlxnzmc3y4xwzpmq1jdqwkzxkb67c-openssl-3.6.0-bin": {
+        "deriver": "/nix/store/x9wm93ymj2jk0ipdj9cdbp86fhpa0vg0-openssl-3.6.0.drv",
+        "hash": "sha256:3b0ab600a9eb9f24f8510edd07310d83dfa125b29fe825b7a12ffcd064f234e4",
+        "size": 1371640
+      },
+      "/nix/store/vaz0prypndg3y6zxmdcpabinwg9dmmq9-libkrb5-1.21.2": {
+        "deriver": null,
+        "hash": "sha256:07d1a3d20fb0420f56c7bec345c18f354f9150cd165b4eaa96d86c71a0dd767d",
+        "size": 2657184
+      },
+      "/nix/store/vslb1xrl1vkjf27hp1g4nrk9bzlb6g6j-busybox-1.36.1": {
+        "deriver": null,
+        "hash": "sha256:85f6ceaff4843679ea96ebe42843cb45225cf3351224f3a6df4d74f738cb53c7",
+        "size": 324352
+      }
+    },
+    "actual_locked_database_bytes": 6377472,
+    "actual_unique_registry_member": true,
+    "old_exact_candidate_accepted_primary_layer_decoy": true,
+    "owner_primary_location_count": 8,
+    "unchanged_previous_report_except_new_database_record": true
+  },
+  "prior_review": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-binary-ownership-final-review.msoTYiVr/independent-code-review.json",
+  "recorded_utc": "2026-12-01T22:27:55.264562+00:00",
+  "registry_binding": {
+    "kind": "0",
+    "layer": 4,
+    "path": "nix/var/nix/db/db.sqlite",
+    "sha256": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+    "size": 6377472
+  },
+  "report_sha256": "075f029e68b37a0adb5c19a398508391b5a951f8a6a4d2bd6e587b99cfec4b67",
+  "revision": "e2b0615dc1ef218db20719b3bbd7a0a039878bd7",
+  "role": "independent code review",
+  "scope": "Eight owner registrations and exact static files in the archived ARM64 image. No image program was executed. No license, release or phase conclusion.",
+  "tree": "ca1adeb04323b91f8a1448eb1e01402844793b16",
+  "verdict": "GREEN",
+  "verifier_sha256": "425a14c9073036e7ff6e21fce894476b63ed161d405a3652806fcfe50481a9e2"
+}

@@ -1,0 +1,110 @@
+{
+  "controls": {
+    "elapsed_total": 45,
+    "findings": [
+      {
+        "matched": false,
+        "name": "wrong-nix-primary-database-location-layer",
+        "outcome": "accepted"
+      }
+    ],
+    "matched": 44
+  },
+  "image_code_executed": false,
+  "phase_gate_or_license_admission": false,
+  "readme_replay_byte_identical": true,
+  "records": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/readme-replay.sh",
+      "sha256": "0faf744d38ad58197d3112868f5f2f99a8cc63f30f56e8666e856a3122fa3ab2"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/readme-command-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/readme-replay.trace",
+      "sha256": "2d53488926ff7ad041d89a4eb36fd9de870c47b2db6e1f1365975f54961838a5"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/replayed-verification.json",
+      "sha256": "45041146cdb1b7bdd098f165b054bca2ec68599c64fc4b7d9dccae03f877d272"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/independent.py",
+      "sha256": "152185c88d0368ece5bdc3c3c6b73fcbfd626e0812016f77df0d99eaf18907a5"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/independent-verification.json",
+      "sha256": "6d0b4962b28b9fcf8489708f9bdfd4364110c66d978257eccb704b2b2e96f462"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/controls.py",
+      "sha256": "4d05640dd8f682064b59a6b4762b84c135d283a0b1c9e9d9b1a5aa8d003c8748"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/controls.json",
+      "sha256": "007bbe420183160a989e5a561bf730c74fe8f8a34fb6cb12114f42f79ff746ea"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/input-sha256.txt",
+      "sha256": "4f742eff3a4e2520639358453e83bb6d6d98443dd8964fd8176dc9fca833a06f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/frozen/evidence/P0-05-postgres-binary-ownership/verify.py",
+      "sha256": "d6d7c92e3690a5a3df1b99ceee37208cca66702a9410f670e24f792229003a2c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/frozen/evidence/P0-05-postgres-binary-ownership/README.md",
+      "sha256": "da7e4b718a7fa2cf98f080f23bbea1f2ad3ea8be75e2380c0edf8fc975f0bc30"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-elf-independent-ecf3af9.0efYI0Ow/frozen/evidence/P0-05-postgres-binary-ownership/verification.json",
+      "sha256": "45041146cdb1b7bdd098f165b054bca2ec68599c64fc4b7d9dccae03f877d272"
+    }
+  ],
+  "repository_changed": false,
+  "revision": "ecf3af9a6b1ed8b4ef347335f306b86875bd66ab",
+  "scope": "P0-05 PostgreSQL generic ELF scanner ownership static component",
+  "static_independent_comparison": {
+    "acquired_compressed_layer_digest": "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b",
+    "actual_regular_elf_files": 8,
+    "aliases": [
+      [
+        "bash",
+        "5.2.26",
+        "bash",
+        "5.2p26"
+      ],
+      [
+        "krb5",
+        "1.21.2",
+        "libkrb5",
+        "1.21.2"
+      ]
+    ],
+    "archive_layer_namespaces_checked": 29,
+    "distinct_registered_nix_owner_ids": 8,
+    "distinct_same_version_kerberos": [
+      [
+        "ffbf8502d2907349",
+        "46cc1332837db0985ffc1fe35ac1d8c6315c88c28222886644b9dba1cd2242ea"
+      ],
+      [
+        "c6bbc26e28abd468",
+        "744de3cef29e3cdf434e9069d4b9b6bf3ac027eee196d5c1c956b17a84fe9e3b"
+      ]
+    ],
+    "generic_scanner_ids": 7,
+    "independent_uncompressed_diff_id": "sha256:39fbae7f30f264f0d330cf9c12184cfdafb73ea1bd2704881ac2d4f0c66a5196",
+    "only_owning_tree_overlay": [
+      {
+        "layer": 9,
+        "path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/share/postgresql/timezonesets/timezonesets",
+        "target": "/usr/lib/postgresql/share/postgresql/timezonesets",
+        "type": "symlink"
+      }
+    ]
+  },
+  "verdict": "RED"
+}

@@ -1,0 +1,111 @@
+{
+  "byte_identical_offline_replay": true,
+  "independently_recomputed_file_backed_executable_segments": {
+    "/nix/store/9igc4mjxby5fdrgi5rj4ziiwdqd18k5c-zstd-1.5.7-bin/bin/zstd": [
+      {
+        "address": 0,
+        "memory_size": 185468,
+        "offset": 0,
+        "size": 185468
+      }
+    ],
+    "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/bin/postgres": [
+      {
+        "address": 0,
+        "memory_size": 9981436,
+        "offset": 0,
+        "size": 9981436
+      }
+    ],
+    "/nix/store/jjlds4xk8r6d79gq19pma3f2d0l7c07b-krb5-1.22.1-lib/lib/libkrb5.so.3.3": [
+      {
+        "address": 0,
+        "memory_size": 854884,
+        "offset": 0,
+        "size": 854884
+      }
+    ],
+    "/nix/store/pqr04imyirfjh3w8blyd9mw03afv8hc0-krb5-1.22.1-lib/lib/libkrb5.so.3.3": [
+      {
+        "address": 0,
+        "memory_size": 862516,
+        "offset": 0,
+        "size": 862516
+      }
+    ],
+    "/nix/store/q36009ll4v7ay3xv4na856w715nfrbn8-bash-5.2p26/bin/bash": [
+      {
+        "address": 4194304,
+        "memory_size": 860792,
+        "offset": 0,
+        "size": 860792
+      }
+    ],
+    "/nix/store/snvrlxnzmc3y4xwzpmq1jdqwkzxkb67c-openssl-3.6.0-bin/bin/openssl": [
+      {
+        "address": 0,
+        "memory_size": 1002832,
+        "offset": 0,
+        "size": 1002832
+      }
+    ],
+    "/nix/store/vaz0prypndg3y6zxmdcpabinwg9dmmq9-libkrb5-1.21.2/lib/libkrb5.so.3.3": [
+      {
+        "address": 0,
+        "memory_size": 804696,
+        "offset": 0,
+        "size": 804696
+      }
+    ],
+    "/nix/store/vslb1xrl1vkjf27hp1g4nrk9bzlb6g6j-busybox-1.36.1/bin/busybox": [
+      {
+        "address": 4194304,
+        "memory_size": 226608,
+        "offset": 0,
+        "size": 226608
+      }
+    ]
+  },
+  "negative_control_count": 28,
+  "negative_controls": {
+    "PT_LOAD alignment not power of two": "ELF load segment exceeds file, memory or alignment bounds",
+    "PT_LOAD incongruent address and offset": "ELF load segment exceeds file, memory or alignment bounds",
+    "PT_LOAD overshoots file": "ELF load segment exceeds file, memory or alignment bounds",
+    "PT_LOAD overshoots file and memory": "ELF load segment exceeds file, memory or alignment bounds",
+    "PT_LOAD overshoots memory": "ELF load segment exceeds file, memory or alignment bounds",
+    "PT_NULL only": "ELF has no file-backed executable load segment",
+    "coordinated owner PURL duplicate qualifier": "Generic binary has an incompatible Nix scanner owner",
+    "coordinated owner PURL foreign derivation": "Generic binary has an incompatible Nix scanner owner",
+    "coordinated owner PURL foreign output": "Generic binary has an incompatible Nix scanner owner",
+    "coordinated owner PURL scope authority": "Generic binary has an incompatible Nix scanner owner",
+    "coordinated owner PURL scope fragment": "Generic binary has an incompatible Nix scanner owner",
+    "coordinated owner PURL unmodeled empty qualifier": "Generic binary has an incompatible Nix scanner owner",
+    "different raw classifier": "Binary classifier witnesses differ",
+    "different raw classifier location": "Binary classifier witnesses differ",
+    "different raw license for 5a2165f86dedb6d6": "Generic scanner row differs",
+    "different raw license for ffbf8502d2907349": "Generic binary has an incompatible Nix scanner owner",
+    "different registered owner NAR": "Generic binary has an incompatible Nix scanner owner",
+    "foreign generic layer": "Invalid or duplicated scanner binary location",
+    "missing Nix supporting location": "Generic binary has an incompatible Nix scanner owner",
+    "noncanonical scanner path": "Unsafe tar member name",
+    "one Kerberos witness omitted": "Binary classifier witnesses differ",
+    "only non-executable segment": "ELF has no file-backed executable load segment",
+    "only zero-byte executable segment": "ELF has no file-backed executable load segment",
+    "post-copy symlink matches ancestor directory": "A post-copy image entry affects a binary path",
+    "post-copy symlink matches descendant": "A post-copy image entry affects a binary path",
+    "post-copy symlink matches same file": "A post-copy image entry affects a binary path",
+    "program table overruns file": "ELF program header table is invalid",
+    "x86_64 header": "Unexpected ELF platform, kind or version"
+  },
+  "previous_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-binary-ownership-review.9t0mq5z6/independent-code-review.json",
+  "primary_elf_format_reference": "https://gabi.xinuos.com/elf/07-pheader.html",
+  "recorded_utc": "2026-12-01T22:25:27.546494+00:00",
+  "report_sha256": "45041146cdb1b7bdd098f165b054bca2ec68599c64fc4b7d9dccae03f877d272",
+  "reviewed_scope": "Seven scanner records, eight paths and eight Nix owner records in the exact image. The symlink comparison covers paths of recorded additions. No executable image code ran. Nix owner attribution does not close source, license, or release requirements.",
+  "revision": "ecf3af9a6b1ed8b4ef347335f306b86875bd66ab",
+  "role": "independent code review",
+  "same_evidence_as_initial_except_classifier_and_segment_counts": true,
+  "tree": "1ff8066910d3047ac49716cb1c3674204096cccf",
+  "verdict": "GREEN",
+  "verifier_sha256": "d6d7c92e3690a5a3df1b99ceee37208cca66702a9410f670e24f792229003a2c"
+}

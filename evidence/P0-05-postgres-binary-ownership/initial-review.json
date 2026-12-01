@@ -1,0 +1,114 @@
+{
+  "actual_calculated_and_distinct_elf_sha256s": [
+    "1a53a6fe629a35d380342abe710cf783fd365b14344a1f18b3af6186e7361825",
+    "2a1e3dc47cea14459962eb459309d51292a3fc38073f35f929f8ce6f75d58100",
+    "45a9667fd08db8de4baea4b8e70c6b86a3c433162f949837644dcf2096c1f036",
+    "46cc1332837db0985ffc1fe35ac1d8c6315c88c28222886644b9dba1cd2242ea",
+    "6f98444580bf4e24ca9582c8867a80df419eb19011f1b5557fed0d76a2242aa8",
+    "744de3cef29e3cdf434e9069d4b9b6bf3ac027eee196d5c1c956b17a84fe9e3b",
+    "9c91669d4e68c47d65870b040309aafc915aa70ba8fcc36b1e520ecb2f6a3caf",
+    "c6f1950a6ba2c4079fb7ffdd3d2ffaaf71540007c52de28167fd248a561117ab"
+  ],
+  "byte_identical_actual_archive_replay": true,
+  "false_accepts": {
+    "Ignored contradictory generic raw license field": true,
+    "Ignored raw classifier location conflict": true,
+    "No PT_LOAD": {
+      "elf_machine": 183,
+      "elf_type": 2,
+      "sha256": "97db7c873757a81688d2e5b691b23a22a6677ea6824fce37d41515814527f86a",
+      "size": 120
+    },
+    "PT_LOAD out of file and filesz greater than memsz": {
+      "elf_machine": 183,
+      "elf_type": 2,
+      "sha256": "dab8429f7bc29a8899b582a09f16a1dd1e374dff924b2777b3acb580e5271fc4",
+      "size": 120
+    },
+    "Unverified coordinated PURL output and derivation": "pkg:nix/krb5@1.22.1?drvpath=elsewhere.drv&output=dev&outputhash=sha256%3Aa8c6969d164455aa7c9514d0a6ef61017bfe6ae399444e202b208f5a75457462"
+  },
+  "independently_scanned_actual_ancestor_directory_entries": [
+    {
+      "attributes": {
+        "gid": 0,
+        "mode": "0o755",
+        "mtime": 1788817070,
+        "pax": {},
+        "type": "5",
+        "uid": 0
+      },
+      "layer": 9,
+      "path": "/nix",
+      "same_as_layer_4": true
+    },
+    {
+      "attributes": {
+        "gid": 30000,
+        "mode": "0o1775",
+        "mtime": 1789181515,
+        "pax": {},
+        "type": "5",
+        "uid": 0
+      },
+      "layer": 9,
+      "path": "/nix/store",
+      "same_as_layer_4": true
+    },
+    {
+      "attributes": {
+        "gid": 0,
+        "mode": "0o555",
+        "mtime": 1,
+        "pax": {},
+        "type": "5",
+        "uid": 0
+      },
+      "layer": 9,
+      "path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+      "same_as_layer_4": true
+    },
+    {
+      "attributes": {
+        "gid": 0,
+        "mode": "0o755",
+        "mtime": 1788817070,
+        "pax": {},
+        "type": "5",
+        "uid": 0
+      },
+      "layer": 29,
+      "path": "/nix",
+      "same_as_layer_4": true
+    },
+    {
+      "attributes": {
+        "gid": 30000,
+        "mode": "0o1775",
+        "mtime": 1789181515,
+        "pax": {},
+        "type": "5",
+        "uid": 0
+      },
+      "layer": 29,
+      "path": "/nix/store",
+      "same_as_layer_4": true
+    }
+  ],
+  "passing_negative_cases": {
+    "later link touching /nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/bin": "A post-copy image entry affects a binary path",
+    "later link touching /nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/bin/postgres": "A post-copy image entry affects a binary path",
+    "later link touching /nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/bin/postgres/unexpected-child": "A post-copy image entry affects a binary path",
+    "noncanonical scanner pathname": "Unsafe tar member name",
+    "short header": "Expected a 64-bit little-endian ELF",
+    "wrong generic scan layer": "Invalid or duplicated scanner binary location",
+    "wrong owner NAR": "Generic binary has an incompatible Nix scanner owner",
+    "x86_64 executable metadata": "Unexpected ELF platform, kind or version"
+  },
+  "report_sha256": "0c8ecfed39ae2e3325f7e0090027b34cdc5d98e5352f5505bbe0fb929b08c0d3",
+  "revision": "4186acfdea0409452469e0eb0282776a654bceb3",
+  "role": "independent code review",
+  "scope": "Pinned image ownership of eight files, static inspection only, no image licenses or release conclusions.",
+  "tree": "ec62589610c2f685480fc3d562bfcfa12111a744",
+  "verdict": "RED",
+  "verifier_sha256": "8d1ea7c6e025ae8dc496a24cec3f9904936291f73cba9be24e0504cfd79edbe5"
+}

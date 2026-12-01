@@ -24,10 +24,11 @@ libraries are outside Debian package ownership.
 
 The gosu follow-up binds the three Go module rows to their source license
 and patent files. The separate Nix notice evidence preserves 13 exact
-in-image files. The original scanner declarations remain part of the
-inventory.
+in-image files. The generic ELF follow-up binds seven scanner rows to
+eight registered Nix owners and retains each original declaration.
 [Go source evidence](P0-05-postgres-go-source.md)
 · [Nix notice evidence](P0-05-postgres-shipped-notices.md)
+· [Generic ELF ownership](P0-05-postgres-binary-ownership.md)
 
 The official NuGet package's published checksum matches its downloaded
 bytes. Its ARM64 ONNX library was byte-identical to all three paths
