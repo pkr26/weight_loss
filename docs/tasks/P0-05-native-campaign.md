@@ -78,6 +78,16 @@ The revised navigation view requires freshly resolved points. Start the run
 after the inventory review and successful plan verification.
 Compare the resolved YAML with the exact reviewed template and seed. The
 runner's plan compatibility check can omit settings such as test targets.
+After the seed boots, compare the complete working build tree with a second
+extraction of the frozen source archive. Include the XCTest sources, generated
+project and scheme, and linked state and persistence packages. Check for
+preexisting MutantKit clones again immediately before invocation. Preserve a
+host-health refusal as a pre-baseline attempt, then retry from fresh inputs
+when the owned seed has settled and the host can pass the same gate. Finish
+independent stock execution and release its owned simulator before invoking
+the mutation campaign. The pinned health guard requires a single booted
+simulator at invocation. Keep unrelated processes and simulators outside the
+campaign cleanup.
 
 ```sh
 expected_config_sha=$(git -C "$repository" show "${revision}:config/mutation-plan.P0-native.yml" |
@@ -93,6 +103,11 @@ actual_config_sha=$(shasum -a 256 "$campaign/mutantkit.yml" | cut -d ' ' -f 1)
 jq -e --arg plan_id "$(jq -er '.planID' "$campaign/plan.json")" \
   '.valid == true and .compatibility == "match" and .planID == $plan_id' \
   "$campaign/pre-run-verification.json"
+xcrun simctl bootstatus "$device" -b
+verified_source=$(mktemp -d "$campaign/verified-source.XXXXXXXX")
+tar -xf "$campaign/source.tar" -C "$verified_source"
+test -z "$(find "$campaign/Navigation" -type l -print)"
+diff -rq "$verified_source" "$campaign/Navigation"
 xcrun simctl list devices -j |
   jq -e '[.devices[][] | select(.name | startswith("mutantkit-clone-"))] | length == 0'
 "$mutantkit" run --project-root "$campaign/Navigation" \
@@ -116,8 +131,19 @@ the raw XCTest bundles only after the runner has finished writing them. Set
   --plan "$campaign/plan.json" --evidence "$archive" --json
 ```
 
+Reconcile candidate IDs across the plan, terminal result and sealed archive
+manifest. Require each raw observation to reverify against its planned point.
+Preserve any mismatch, missing observation, partial verification or archive
+integrity error. For a proposed kill, use the retained XCResult summary and
+test details to identify the named product assertion, confirm the same test
+passed on the clean build, and bind the failure to the applied source bytes
+and test build. An engine outcome or exit code alone supplies no assertion
+evidence.
+
 Run every uncovered or still unproven candidate explicitly against the full
-suite, with no test selectors and a properly isolated build and test install.
-Keep that fallback record beside the original runner report. A failed launch,
-invalid result bundle, compile error, crash or timeout remains unresolved
-until a qualified rerun. Preserve every survivor and its outcome.
+frozen suite, with no test selectors and a properly isolated build and test
+install. Reconcile the candidate once in the normalized inventory after the
+fallback, retaining both raw records.
+A failed launch, invalid result bundle, compile error, crash or timeout
+remains unresolved until a qualified rerun. Preserve every survivor and its
+outcome.
