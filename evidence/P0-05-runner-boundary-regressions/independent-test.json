@@ -1,0 +1,109 @@
+{
+  "commit": "11b01e1e7d3973d15149661b22b3d94b94f98244",
+  "prior_report_sha256": "5627917476d8c777012abe9cc846ba8b02e224a85173231de8e9fa4a29fdf109",
+  "raw_report_sha256": "33979b8a3eeadf7684b87e5cbad5725d2db39ab97bc25b44cbad4b47c8a109b5",
+  "baseline": {
+    "ran": 27,
+    "skipped": 0,
+    "summary": "OK",
+    "fixture_failure": false
+  },
+  "complete_results": true,
+  "counts": {
+    "killed": 100,
+    "survived": 1
+  },
+  "exact_score": "100/101",
+  "prior_survivors": [
+    {
+      "key": [
+        "scripts/mutation_test.py",
+        499,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 43,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 27,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..........................\n======================================================================\nFAIL: test_globs_reject_absolute_paths_and_parent_traversal (test_mutation_test.MutationRunnerTests) (pattern='/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/tmp3czzty2k/*.py')\n----------------------------------------------------------------------\nValueError: mutation input glob includes a symlinked directory\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-t98dgzej/project/scripts/tests/test_mutation_test.py\", line 108, in test_globs_reject_absolute_paths_and_parent_traversal\n    mutation.validate_plan(self.root, self.plan)\nAssertionError: \"input globs must stay in the workspace\" does not match \"mutation input glob includes a symlinked directory\"\n\n======================================================================\nFAIL: test_globs_reject_absolute_paths_and_parent_traversal (test_mutation_test.MutationRunnerTests) (pattern='../*.py')\n----------------------------------------------------------------------\nValueError: mutation input glob includes a symlinked directory\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-t98dgzej/project/scripts/tests/test_mutation_test.py\", line 108, in test_globs_reject_absolute_paths_and_parent_traversal\n    mutation.validate_plan(self.root, self.plan)\nAssertionError: \"input globs must stay in the workspace\" does not match \"mutation input glob includes a symlinked directory\"\n\n----------------------------------------------------------------------\nRan 27 tests in 7.540s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "key": [
+        "scripts/mutation_test.py",
+        622,
+        0,
+        "Eq",
+        "NotEq"
+      ],
+      "line": 151,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 27,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..................F.......F\n======================================================================\nFAIL: test_unittest_admits_survivor_when_the_suite_runs_unchanged (test_mutation_test.MutationRunnerTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-8s9sj1qg/project/scripts/tests/test_mutation_test.py\", line 359, in test_unittest_admits_survivor_when_the_suite_runs_unchanged\n    self.assertEqual(outcome[\"state\"], \"survived\")\nAssertionError: 'infrastructure_error' != 'survived'\n- infrastructure_error\n+ survived\n\n\n======================================================================\nFAIL: test_unittest_rejects_mutant_that_removes_a_test_without_skipping_it (test_mutation_test.MutationRunnerTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-8s9sj1qg/project/scripts/tests/test_mutation_test.py\", line 382, in test_unittest_rejects_mutant_that_removes_a_test_without_skipping_it\n    self.assertEqual(outcome[\"state\"], \"infrastructure_error\")\nAssertionError: 'survived' != 'infrastructure_error'\n- survived\n+ infrastructure_error\n\n\n----------------------------------------------------------------------\nRan 27 tests in 3.070s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "key": [
+        "scripts/mutation_test.py",
+        936,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 38,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 27,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..........................\n======================================================================\nERROR: test_glob_items_require_nonempty_strings (test_mutation_test.MutationRunnerTests) (value=17)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-cf1l1_f_/project/scripts/tests/test_mutation_test.py\", line 101, in test_glob_items_require_nonempty_strings\n    mutation.validate_plan(self.root, self.plan)\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-cf1l1_f_/project/scripts/mutation_test.py\", line 64, in validate_plan\n    for relative in [source] + group['tests'] + input_paths(root, group):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-cf1l1_f_/project/scripts/mutation_test.py\", line 31, in input_paths\n    path = Path(pattern)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1072, in __new__\n    self = cls._from_parts(args, init=False)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 697, in _from_parts\n    drv, root, parts = self._parse_args(args)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 681, in _parse_args\n    a = os.fspath(a)\nTypeError: expected str, bytes or os.PathLike object, not int\n\n======================================================================\nFAIL: test_glob_items_require_nonempty_strings (test_mutation_test.MutationRunnerTests) (value='')\n----------------------------------------------------------------------\nValueError: Unacceptable pattern: ''\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-cf1l1_f_/project/scripts/tests/test_mutation_test.py\", line 101, in test_glob_items_require_nonempty_strings\n    mutation.validate_plan(self.root, self.plan)\nAssertionError: \"input globs must be nonempty strings\" does not match \"Unacceptable pattern: ''\"\n\n----------------------------------------------------------------------\nRan 27 tests in 3.165s\n\nFAILED (failures=1, errors=1)\n"
+    },
+    {
+      "key": [
+        "scripts/mutation_test.py",
+        1911,
+        null,
+        "bool",
+        "False"
+      ],
+      "line": 278,
+      "prior": "survived",
+      "new": "survived",
+      "observed": {
+        "ran": 27,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      },
+      "output_excerpt": "...........................\n----------------------------------------------------------------------\nRan 27 tests in 2.786s\n\nOK\n"
+    }
+  ],
+  "remaining_survivors": [
+    {
+      "key": [
+        "scripts/mutation_test.py",
+        1911,
+        null,
+        "bool",
+        "False"
+      ],
+      "line": 278
+    }
+  ],
+  "inconclusive_results": [],
+  "component_gate_issues": []
+}

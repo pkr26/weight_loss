@@ -1,0 +1,27 @@
+{
+  "phase": "P0",
+  "phase_scope_complete": false,
+  "scope": "Independent full mutation_test.py group only",
+  "groups": [
+    {
+      "source": "scripts/mutation_test.py",
+      "tests": [
+        "scripts/tests/test_mutation_test.py",
+        "scripts/tests/cli_subject.py"
+      ],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_mutation_test.py"
+      ],
+      "inputs": [
+        "scripts/mutation_unittest.py"
+      ]
+    }
+  ]
+}
