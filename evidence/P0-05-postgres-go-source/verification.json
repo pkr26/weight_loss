@@ -72,6 +72,7 @@
   },
   "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
   "diff_id": "sha256:4af0562b86fe5ff759e1394543a77d6c3a43dc11fa19448894bff5a51534d9d2",
+  "download_receipt_sha256": "95b060b77037cb887c339b99c81a33febcb1f331f57121e828d78b79c4a91dac",
   "go_reader_sha256": "e22f7267b6aa79b1d460e509eff04806401b84e11c2cd772d967c93fc7bb556f",
   "gosu_path": "/usr/local/bin/gosu",
   "gosu_sha256": "17a3f6771d1f2b79d355d36610087bac353cb8da4ba3328782836e3a450739e9",
@@ -93,7 +94,13 @@
       "scanner_id": "d1e0d8a1f6afff10",
       "scanner_licenses": [],
       "source_file_count": 7,
-      "source_vcs_revision": "c0711cde08c8fa33857a2c28721659267f49b5e2",
+      "source_origin": {
+        "Hash": "c0711cde08c8fa33857a2c28721659267f49b5e2",
+        "Ref": "refs/tags/user/v0.1.0",
+        "Subdir": "user",
+        "URL": "https://github.com/moby/sys",
+        "VCS": "git"
+      },
       "version": "v0.1.0",
       "zip_sha256": "85178932dc13b1c404c32e1b9f68fe88bf0b43e57dda39f24c45113e0bcf00ee"
     },
@@ -111,7 +118,11 @@
       "scanner_id": "026e95cd6a2de04b",
       "scanner_licenses": [],
       "source_file_count": 22,
-      "source_vcs_revision": "6456aaa0f3c854d199d0f037f068eb97515b7513",
+      "source_origin": {
+        "Hash": "6456aaa0f3c854d199d0f037f068eb97515b7513",
+        "URL": "https://github.com/tianon/gosu",
+        "VCS": "git"
+      },
       "version": "v0.0.0-20250923190938-6456aaa0f3c8",
       "zip_sha256": "b7d2124c326cc8f2c891044b708483ce2f10c360b0b254a0ddfce345f97b6e19"
     },
@@ -134,7 +145,12 @@
       "scanner_id": "a9022c71990dad52",
       "scanner_licenses": [],
       "source_file_count": 506,
-      "source_vcs_revision": "95e765b1cc43ac521bd4fd501e00774e34401449",
+      "source_origin": {
+        "Hash": "95e765b1cc43ac521bd4fd501e00774e34401449",
+        "Ref": "refs/tags/v0.1.0",
+        "URL": "https://go.googlesource.com/sys",
+        "VCS": "git"
+      },
       "version": "v0.1.0",
       "zip_sha256": "e7cbe58ed3745ba63d482fe82603119bd635f9a5dd914ed95a4c1826fdcf54a7"
     }

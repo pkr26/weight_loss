@@ -17,6 +17,7 @@ import zipfile
 
 NAR_TOOL = "ac1da667e6b06ede063b16c1b406ee037aa93f7b8f9f3ad620fe95801978a4a2"
 SCANNER = "8ef627dba2cb57a04b3a7a6aeee568f4d46249e4dc5026bde41df3c39e5614fa"
+DOWNLOAD_RECEIPT = "95b060b77037cb887c339b99c81a33febcb1f331f57121e828d78b79c4a91dac"
 GO_BINARY = "e22f7267b6aa79b1d460e509eff04806401b84e11c2cd772d967c93fc7bb556f"
 GO_VERSION = "go1.26.1"
 GOSU_BINARY = "17a3f6771d1f2b79d355d36610087bac353cb8da4ba3328782836e3a450739e9"
@@ -72,13 +73,16 @@ def scan_gosu(layer, path_parts):
             opaque = name == ".wh..wh..opq" and parent == GOSU_PATH[:len(parent)]
             require(not (opaque or hidden == GOSU_PATH[:len(hidden)]), "Gosu or its parent is hidden by a whiteout")
         elif path == GOSU_PATH:
-            require(result is None and member.isfile() and member.sparse is None and member.size == 1769634,
+            require(result is None and member.isfile() and member.sparse is None and member.size == 1769634
+                    and stat.S_IMODE(member.mode) == 0o755,
                     "Gosu path is duplicate or is not the expected regular file")
             with layer.extractfile(member) as source:
                 result = source.read()
             require(sha256(result).hexdigest() == GOSU_BINARY, "Gosu file digest mismatch")
         elif path == GOSU_PATH[:len(path)]:
             require(member.isdir(), "Gosu parent path is not a directory")
+        elif path[:len(GOSU_PATH)] == GOSU_PATH:
+            raise ValueError("Unexpected descendants of the gosu executable")
     return result
 
 
@@ -159,7 +163,7 @@ def hash1(members):
     return "h1:" + b64encode(listed.digest()).decode("ascii")
 
 
-def verify_module(cache, evidence, name, spec, path_parts):
+def verify_module(cache, evidence, name, spec, origin, path_parts):
     version = spec["version"]
     prefix = f"{name}@{version}/"
     module_dir = cache / name / "@v"
@@ -179,7 +183,7 @@ def verify_module(cache, evidence, name, spec, path_parts):
     require(hash1({"go.mod": mod}) == spec["mod_h1"] and members[prefix + "go.mod"] == mod,
             f"Go module manifest checksum mismatch for {name}")
     info = json.loads((module_dir / f"{version}.info").read_bytes())
-    require(info["Version"] == version and info["Origin"]["Hash"] == spec["vcs_revision"]
+    require(info["Version"] == version and info["Origin"] == origin
             and (name != GOSU or info["Time"] == spec["vcs_time"]), f"Go proxy revision metadata differs for {name}")
     notices = {}
     for source, label in spec["notices"].items():
@@ -188,7 +192,23 @@ def verify_module(cache, evidence, name, spec, path_parts):
         notices[source] = {"file": "notices/" + label, "sha256": sha256(data).hexdigest(), "size": len(data)}
     go_sum = members.get(prefix + "go.sum", b"").decode("utf-8").splitlines() if name == GOSU else []
     return {"zip_sha256": spec["zip_sha256"], "h1": spec["h1"], "mod_h1": spec["mod_h1"],
-            "source_vcs_revision": spec["vcs_revision"], "source_file_count": len(members), "notices": notices}, go_sum
+            "source_origin": origin, "source_file_count": len(members), "notices": notices}, go_sum
+
+
+def source_records(receipt):
+    expected = {"go_version": GO_VERSION + " darwin/arm64", "GOPROXY": "https://proxy.golang.org",
+                "GOSUMDB": "sum.golang.org", "GONOSUMDB": "none", "GOPRIVATE": "",
+                "initial_cache": "owned_empty", "exit": 0}
+    require(all(receipt[key] == value for key, value in expected.items()), "Unqualified Go download receipt")
+    rows = {row["Path"]: row for row in receipt["modules"]}
+    require(len(rows) == len(receipt["modules"]) == len(MODULES) and rows.keys() == MODULES.keys(),
+            "Go download receipt inventory mismatch")
+    for name, spec in MODULES.items():
+        row = rows[name]
+        require(row["Version"] == spec["version"] and row["Sum"] == spec["h1"] and row["GoModSum"] == spec["mod_h1"]
+                and row["Origin"]["VCS"] == "git" and row["Origin"]["Hash"] == spec["vcs_revision"],
+                "Go source observation differs from pinned checksums or revision")
+    return rows
 
 
 def verify(archive, go, cache, evidence):
@@ -197,6 +217,7 @@ def verify(archive, go, cache, evidence):
     require(sha256(source).hexdigest() == NAR_TOOL, "Changed reviewed OCI helper")
     tools = {"__name__": "p0_reviewed_nar", "__file__": str(tool)}
     exec(compile(source, str(tool), "exec"), tools)
+    sources = source_records(tools["locked_json"](evidence / "module-download-receipt.json", DOWNLOAD_RECEIPT))
     scanner_file = evidence.parent / "P0-05-supabase-image-license-inventory" / "postgres-package-licenses.json"
     scanner_rows = tools["locked_json"](scanner_file, SCANNER)
     scanner = {row["id"]: row for row in scanner_rows}
@@ -209,7 +230,7 @@ def verify(archive, go, cache, evidence):
         row = scanner[spec["scanner_id"]]
         require(row["name"] == name and row["version"] == spec["version"] and row["type"] == "go-module"
                 and row["purl"] == f'pkg:golang/{name}@{spec["version"]}', "Scanner module identity mismatch")
-        observed, go_sum = verify_module(cache, evidence, name, spec, tools["path_parts"])
+        observed, go_sum = verify_module(cache, evidence, name, spec, sources[name]["Origin"], tools["path_parts"])
         if name == GOSU:
             for dependency, details in MODULES.items():
                 if dependency != GOSU:
@@ -220,7 +241,8 @@ def verify(archive, go, cache, evidence):
                          "embedded_h1": embedded[name].get("Sum"), **observed}
     return {"archive_sha256": tools["ARCHIVE_HASH"], "manifest": tools["MANIFEST"], "config": tools["CONFIG"],
             "layer_number": LAYER_NUMBER, "layer": LAYER, "diff_id": DIFF_ID, "gosu_path": "/" + "/".join(GOSU_PATH),
-            "gosu_sha256": GOSU_BINARY, "go_reader_sha256": GO_BINARY, "buildinfo": build, "modules": modules}
+            "gosu_sha256": GOSU_BINARY, "go_reader_sha256": GO_BINARY, "download_receipt_sha256": DOWNLOAD_RECEIPT,
+            "buildinfo": build, "modules": modules}
 
 
 def main():

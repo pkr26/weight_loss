@@ -13,7 +13,8 @@ tag `1.19`, the tag named by the pinned Supabase Dockerfile. The main
 checksum is absent in the ELF. Both dependency checksums match the
 embedded checksums, the authenticating Go module download, the
 recomputed source archive hashes and the original gosu go.sum. The
-scanner's original license declarations remain empty in the report.
+offline replay checks the pinned download receipt and full module origin
+records. The scanner's original license declarations remain empty.
 Linked ELF reproducibility remains open.
 [Pinned Supabase recipe](https://github.com/supabase/postgres/blob/18464f5d928cc2bfb2f9d5b018894d808f5c705f/Dockerfile-17#L49-L68)
 · [Go module download receipt](module-download-receipt.json)
