@@ -333,6 +333,7 @@ private struct StudyTabs: View {
                 .frame(minWidth: 44, minHeight: 44)
         }
         .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.roundedRectangle(radius: 16))
         .tint(Color(red: 191.0 / 255, green: 31.0 / 255, blue: 51.0 / 255))
         .accessibilityIdentifier("today.endSample")
         .accessibilityFocused($focused, equals: .todayEnd)

@@ -10,8 +10,9 @@ Also combine the largest text size and doubled labels on the 375 × 667 point
 iPhone SE (3rd generation) simulator. The stock investigation exposed a
 clipped End label and the vertical-sizing variant showed a single ellipsized
 line. Both exposed the complete semantic label. Examine the actual button
-pixels, its frame and the visible viewport. Verify the shorter study banner
-leaves room for the full End action and retains the complete accessibility
+pixels, its frame and the visible viewport. The red fill must sit behind the
+entire label, including the first and last lines. The shorter study banner
+must leave room for the full End action and retain the complete accessibility
 disclosure. Activate End and verify its one outcome is reachable. Use the
 standard and larger simulator layouts to check the ordinary routes.
 [Study UI](../../Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift) · [Apple adaptive layout](https://developer.apple.com/documentation/swiftui/viewthatfits)
