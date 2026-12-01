@@ -47,7 +47,7 @@ def run(*arguments):
 def compile_hasher(staging):
     object_file = staging / "Hashing.o"
     driver = staging / "replay-product-digest"
-    swiftc = ("/usr/bin/xcrun", "swiftc")
+    swiftc = ("/usr/bin/xcrun", "--toolchain", "XcodeDefault", "--sdk", "macosx", "swiftc")
     run(*swiftc, "-parse-as-library", "-emit-object", "-emit-module", "-module-name", "MutationModel",
         "-emit-module-path", staging / "MutationModel.swiftmodule", staging / "Hashing.swift", "-o", object_file)
     run(*swiftc, "-I", staging, staging / "MachOCodeHash.swift", staging / "TestProductHasher.swift",
@@ -63,8 +63,9 @@ def replay(capture, source_archive, expected):
     capture_file = direct_file(capture / "capture.json")
     capture_hash = digest(capture_file)
     snapshot = json.loads(capture_file.read_text())
-    workspace = snapshot["original_workspace_path"]
-    require(Path(workspace).is_absolute() and str(Path(workspace)) == workspace
+    require(isinstance(snapshot, dict), "Expected a baseline capture object")
+    workspace = snapshot.get("original_workspace_path")
+    require(isinstance(workspace, str) and Path(workspace).is_absolute() and str(Path(workspace)) == workspace
             and ".." not in Path(workspace).parts, "Expected the original absolute build workspace")
     require(snapshot["mutantkit_sha256"] == support["MUTANTKIT_SHA256"], "Captured MutantKit pin differs")
     products = capture / "clean-products"

@@ -29,6 +29,8 @@ python3 -B evidence/P0-05-native-product-digest/replay-product-digest.py \
 ```
 
 A digest mismatch retains the computed value and returns exit 1.
-Malformed or changed inputs return exit 2 and publish no report.
+Use a fresh output path. Malformed or changed inputs return exit 2
+with an error on standard error. The shell redirect can leave an
+empty result file.
 The `--expected` input can be omitted for a cold fixture. That
 report records a null match verdict.
