@@ -25,10 +25,11 @@ the uncovered receipt-path candidate as a survivor. P1 through P3 retain their b
 components, including the app shell, protected local storage and standalone
 fasting views. [Native baseline](evidence/P0-05-native-fresh-attempt/xcode-baseline-summary.json) · [Receipt fallback](docs/handoffs/P0-05-native-receipt-fallback.md) · [Display matrix](docs/handoffs/P0-06-simulator-display-matrix.md) · [Execution order](docs/phase-execution.md)
 
-All 12 reference Mac toolchain probes passed. The selected developer tools
-matched their checksums and primary license records. Actual hosted-runner
-verification and container/image compatibility remain open. Production
-bootstrap and CI belong to P1. [Reference Mac checks](docs/handoffs/P0-05-reference-mac-toolchain.md)
+All 12 reference Mac toolchain probes passed. The isolated Docker engine,
+locked PostgreSQL executable and synthetic Supabase Edge request passed
+independent checks. Hosted-runner execution and remaining bundled image
+license attribution are open. Production bootstrap and CI belong to P1.
+[Reference Mac checks](docs/handoffs/P0-05-reference-mac-toolchain.md) · [Container results](docs/handoffs/P0-05-supabase-image-compatibility.md) · [License inventory](docs/handoffs/P0-05-supabase-image-license-inventory.md)
 
 The playbook assigns 91 baseline requirements and 18 improvements to 63 work packages across 11 phases. Its verification registry contains 133 QA scenarios, 25 security test cases and 38 security controls. Full product requirements are still pending. The November 14 source refresh and product-roadmap documentation review are separate from implementation evidence.
 
@@ -78,7 +79,7 @@ The approved provisional order is **Today → Explore → Me**, with optional **
 
 The selected stack is Swift 6, SwiftUI, Swift Charts, protected local SwiftData, HealthKit, WidgetKit, App Intents, a SwiftUI watchOS companion, and an optional Supabase backend using Postgres and TypeScript Deno Edge Functions. XcodeGen generates Xcode projects around local Swift packages. Cloud AI runs behind a first-party gateway with explicit consent and validated responses.
 
-Deployment targets are iOS 18 and watchOS 11. Newer AI features require runtime availability checks. The reference host has full Xcode 27.2 (27B52), iOS/watchOS 27.2 SDKs and the iOS 27.2 simulator. P0-05 still needs the hosted-runner and image checks and a reviewed whole-phase mutation result. [Toolchain observation](evidence/P0-06-native-execution/toolchain.txt)
+Deployment targets are iOS 18 and watchOS 11. Newer AI features require runtime availability checks. The reference host has full Xcode 27.2 (27B52), iOS/watchOS 27.2 SDKs and the iOS 27.2 simulator. P0-05 still needs hosted-runner execution, remaining image license evidence and a reviewed whole-phase mutation result. [Toolchain observation](evidence/P0-06-native-execution/toolchain.txt)
 
 ## Validate the playbook
 

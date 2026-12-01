@@ -1,0 +1,40 @@
+{
+  "frozen_revision": "acf864087ccf324ea63a004d959a704cd20e08d4",
+  "component_admission_on_frozen_inputs": "passed",
+  "independent_report_check": "/root/p0_audit",
+  "scope_note": "Two completed Python components. Changes to inputs require refresh. Full validator and native campaign remain separate.",
+  "reports": {
+    "map": {
+      "sha256": "781a768061d19e9d4e24f8f9b8d8ef2c4588dd43a8a729e7282ea8bd27490383",
+      "plan_sha256": "7c3d8d496963506166e9226785ef279fb5742248639f13d173f9a2409d3f76a0",
+      "exit": 0,
+      "summary": {
+        "killed": 21,
+        "survived": 0,
+        "invalid": 0,
+        "timeout": 0,
+        "infrastructure_error": 0,
+        "total": 21,
+        "complete": true,
+        "kill_rate": 1.0,
+        "passed": true
+      }
+    },
+    "prerequisites": {
+      "sha256": "0d9840757949502d1f34e6aa09e93bcee1cae1996fcc87733042a903193fac18",
+      "plan_sha256": "747cf19f692bb3f3832642650ecaec9a245fe7e2510696f0083c15db8340c6c6",
+      "exit": 0,
+      "summary": {
+        "killed": 586,
+        "survived": 18,
+        "invalid": 0,
+        "timeout": 0,
+        "infrastructure_error": 0,
+        "total": 604,
+        "complete": true,
+        "kill_rate": 0.9701986754966887,
+        "passed": true
+      }
+    }
+  }
+}

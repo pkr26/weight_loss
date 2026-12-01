@@ -4202,7 +4202,7 @@
       "acceptance_criteria": [
         "Exact tool, dependency and CI image versions are recorded with compatibility and license checks.",
         "Minimum OS and Watch testing gaps have a concrete coverage plan.",
-        "A reviewed whole-phase gate reconciles fresh Python and Swift reports against the complete P0 inventory, preserving the D033 threshold and keeping component evidence distinct from full phase evidence."
+        "A reviewed whole-phase gate reconciles fresh Python, Swift and browser reports against the complete P0 inventory, preserving the D033 threshold and keeping component evidence distinct from full phase evidence."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -4262,13 +4262,18 @@
         "evidence/P0-05-editor-title-mutant/independent-review.md",
         "evidence/P0-05-editor-title-mutant/independent-test.md",
         "evidence/P0-05-editor-title-condition/independent-review.md",
-        "evidence/P0-05-editor-title-condition/independent-test.md"
+        "evidence/P0-05-editor-title-condition/independent-test.md",
+        "evidence/P0-05-native-receipt-fallback/independent-test.json",
+        "evidence/P0-05-reference-container-engine/independent-test.json",
+        "evidence/P0-05-supabase-image-compatibility/independent-test.json",
+        "evidence/P0-05-supabase-image-license-inventory/independent-test.json",
+        "evidence/P0-05-python-after-repairs/completed-components.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The archived native report recorded 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. Fresh native execution and a reviewed combined result are pending. The reference Mac passed 12 probes. Hosted Apple CI and container/image compatibility and license evidence remain open.",
+      "blocker": "The archived native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. The fresh campaign and reviewed combined result are pending. The exact receipt-path fallback recorded a survivor. The reference Mac engine, PostgreSQL version and synthetic Edge request passed separate independent checks. Hosted Apple CI and the remaining bundled PostgreSQL and Edge license attribution are open.",
       "component_reviews": [
         {
           "task_id": "P0-05-toolchain",
