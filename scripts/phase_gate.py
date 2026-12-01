@@ -304,6 +304,14 @@ def check_approved_evidence(root: Path, status: dict, phase: str, plan: dict,
         component["operator_set"] for component in plan["components"].values()
     }:
         return ["phase mutation operator sets differ from the required inventory"]
+    required_sources = policy.get("required_sources")
+    if (required is not None or "required_sources" in policy) and (
+        not isinstance(required_sources, list)
+        or not required_sources
+        or len(set(required_sources)) != len(required_sources)
+        or set(required_sources) != set(plan["sources"])
+    ):
+        return ["phase mutation source paths differ from the required inventory"]
     approvals = json.loads(workspace_file(root, policy["approval_file"]).read_text())
     if approvals["approved_plan_sha256"] is None or approvals["approved_report_sha256"] is None:
         return ["phase mutation plan or report is awaiting independent approval"]

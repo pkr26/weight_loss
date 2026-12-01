@@ -18,6 +18,25 @@
           "python-ast-v1",
           "swift-assertion-v1",
           "browser-map-v1"
+        ],
+        "required_sources": [
+          "scripts/adapt_swift_host_evidence.py",
+          "scripts/doctor.py",
+          "scripts/mutation_test.py",
+          "scripts/mutation_unittest.py",
+          "scripts/phase_gate.py",
+          "scripts/render_implementation_map.py",
+          "scripts/validate_contracts.py",
+          "scripts/validate_plan.py",
+          "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift",
+          "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift",
+          "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift",
+          "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift",
+          "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift",
+          "Prototypes/Navigation/PrototypeApp/NavigationStudyApp.swift",
+          "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift",
+          "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift",
+          "output/ios-implementation-map.html"
         ]
       },
       "required_work_packages": [

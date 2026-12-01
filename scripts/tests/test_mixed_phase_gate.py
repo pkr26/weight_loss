@@ -256,8 +256,27 @@ class MixedPhaseGateTests(unittest.TestCase):
         self.gate_policy["mutation_evidence"]["required_operator_sets"] = [
             "python-ast-v1", "swift-assertion-v1", "browser-map-v1",
         ]
+        self.gate_policy["mutation_evidence"]["required_sources"] = self.plan["sources"] + ["map.html"]
         self.assert_blocked("phase mutation operator sets differ", approve_evidence=True)
         self.attach_browser_map()
+        self.assertTrue(self.run_gate(approve_evidence=True)["passed"])
+
+    def test_required_phase_scope_cannot_omit_native_sources(self):
+        self.attach_browser_map()
+        self.configure_approval()
+        policy = self.gate_policy["mutation_evidence"]
+        sources = self.plan["sources"].copy()
+        policy["required_operator_sets"] = ["python-ast-v1", "swift-assertion-v1", "browser-map-v1"]
+        self.assert_blocked("phase mutation source paths differ", approve_evidence=True)
+        policy["required_sources"] = None
+        self.assert_blocked("phase mutation source paths differ", approve_evidence=True)
+        policy["required_sources"] = sources + ["NativeStudyView.swift"]
+        self.assert_blocked("phase mutation source paths differ", approve_evidence=True)
+        policy["required_sources"] = sources + sources[:1]
+        self.assert_blocked("phase mutation source paths differ", approve_evidence=True)
+        policy["required_sources"] = []
+        self.assert_blocked("phase mutation source paths differ", approve_evidence=True)
+        policy["required_sources"] = sources
         self.assertTrue(self.run_gate(approve_evidence=True)["passed"])
 
     def test_rejects_partial_or_wrong_phase_reports(self):
