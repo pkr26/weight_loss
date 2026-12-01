@@ -72,8 +72,11 @@ The revised navigation view requires freshly resolved points. Start the run
 after the inventory review and successful plan verification.
 
 ```sh
+"$mutantkit" verify --project-root "$campaign/Navigation" \
+  --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" --json > "$campaign/pre-run-verification.json"
 jq -e --arg plan_id "$(jq -er '.planID' "$campaign/plan.json")" \
-  '.valid == true and .planID == $plan_id' "$campaign/plan-verification.json"
+  '.valid == true and .compatibility == "match" and .planID == $plan_id' \
+  "$campaign/pre-run-verification.json"
 "$mutantkit" run --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" \
   --output "$campaign/results.json" --no-resume --require-healthy-host
