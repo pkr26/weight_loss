@@ -36,6 +36,9 @@ assertions. Retain the original failures alongside the retest.
 Once reset became reachable, the pinned End obscured the start of the
 reverse scroll. Constrain both gesture endpoints to the visible content
 between navigation, the pinned action, keyboard and tab bar.
+The oversized identity clear label also needs a tap within its visible
+44-point region. Keep confirmation and receipt reset assertions after that
+tap.
 
 This scope contributes system text-size and key-route evidence. Additional
 appearance, localization, assistive input and moderated study cases remain

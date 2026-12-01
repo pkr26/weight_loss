@@ -527,7 +527,7 @@ final class NavigationStudyUITests: XCTestCase {
         try tap(field, in: app)
         field.typeText("synthetic clear-review draft")
         try tap(app.buttons["editor.keep"], in: app)
-        try tap(app.buttons["study.clearIdentity"], in: app)
+        try tapStudyIdentityClear(in: app)
         try tapIdentityAction("study.identity.cancel", in: app)
         XCTAssertTrue(app.tabBars.buttons["Meds"].exists)
         try tap(app.buttons["today.food"], in: app, requireScrollInterior: true)
@@ -563,7 +563,7 @@ final class NavigationStudyUITests: XCTestCase {
         field.typeText("synthetic before clear")
         try tap(app.buttons["editor.keep"], in: app)
 
-        try tap(app.buttons["study.clearIdentity"], in: app)
+        try tapStudyIdentityClear(in: app)
         try tapIdentityAction("study.identity.confirm", in: app)
         try openStudyURL("history")
         XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5),
@@ -575,7 +575,7 @@ final class NavigationStudyUITests: XCTestCase {
         try reveal(field, in: app)
         XCTAssertNotEqual(field.value as? String, "synthetic before clear", "The cleared draft must not return")
         try tap(app.buttons["editor.keep"], in: app)
-        try tap(app.buttons["study.clearIdentity"], in: app)
+        try tapStudyIdentityClear(in: app)
         try tapIdentityAction("study.identity.cancel", in: app)
     }
 
@@ -623,7 +623,7 @@ final class NavigationStudyUITests: XCTestCase {
             try tap(disclosure(app, id: "study.comeback", title: "Return or continue a sample break"), in: app)
             XCTAssertTrue(receiptStatus.waitForNonExistence(timeout: 5))
         }
-        try tap(app.buttons["study.clearIdentity"], in: app)
+        try tapStudyIdentityClear(in: app)
         try tapIdentityAction("study.identity.confirm", in: app)
         try openSection(app, id: "study.comeback", title: "Return or continue a sample break", anchor: "study.receipt.status")
         try expectLabel(receiptStatus, contains: "reset confirmed", in: app)
@@ -692,6 +692,24 @@ final class NavigationStudyUITests: XCTestCase {
         }
         action.tap()
         XCTAssertTrue(review.waitForNonExistence(timeout: 5), "Identity review must close after its action")
+    }
+
+    private func tapStudyIdentityClear(in app: XCUIApplication) throws {
+        let identifier = "study.clearIdentity"
+        let button = app.buttons[identifier]
+        try reveal(button, in: app, minimumVisibleHeight: 44)
+        let scroll = app.scrollViews.containing(.button, identifier: identifier).firstMatch
+        let target = button.frame
+        let visible = target.intersection(scrollGestureViewport(scroll.frame, in: app))
+        guard visible.width >= 44, visible.height >= 44 else {
+            try reportUnavailable(button, in: app)
+            return
+        }
+        // At the largest size the label can be taller than the viewport.
+        // Tap the part actually exposed between the two bars.
+        let position = CGVector(dx: (visible.midX - target.minX) / target.width,
+                                dy: (visible.midY - target.minY) / target.height)
+        button.coordinate(withNormalizedOffset: position).tap()
     }
 
     private func disclosure(_ app: XCUIApplication, id: String, title: String) -> XCUIElement {
@@ -776,14 +794,14 @@ final class NavigationStudyUITests: XCTestCase {
     }
 
     private func reveal(_ element: XCUIElement, in app: XCUIApplication,
-                        requireScrollInterior: Bool = false) throws {
+                        requireScrollInterior: Bool = false, minimumVisibleHeight: CGFloat? = nil) throws {
         guard element.exists || element.waitForExistence(timeout: 5) else {
             try reportUnavailable(element, in: app)
             return
         }
         // The largest text setting can span more than twenty visible pages.
         for _ in 0 ..< 36 {
-            if !requireScrollInterior, element.isHittable { return }
+            if !requireScrollInterior, minimumVisibleHeight == nil, element.isHittable { return }
             guard let scroll = app.scrollViews.allElementsBoundByIndex.first(where: \.isHittable) else {
                 break
             }
@@ -792,7 +810,14 @@ final class NavigationStudyUITests: XCTestCase {
             let viewport = scrollGestureViewport(scrollFrame, in: app)
             guard !viewport.isEmpty else { break }
             let target = element.frame
-            if element.isHittable, viewport.contains(CGPoint(x: target.midX, y: target.midY)) { return }
+            if element.isHittable {
+                if let minimumVisibleHeight {
+                    let visible = viewport.intersection(target)
+                    if visible.width >= 44, visible.height >= minimumVisibleHeight { return }
+                } else if viewport.contains(CGPoint(x: target.midX, y: target.midY)) {
+                    return
+                }
+            }
             let upward = target.midY > viewport.midY
             let upper = (viewport.minY + viewport.height * 0.15 - scrollFrame.minY) / scrollFrame.height
             let lower = (viewport.maxY - viewport.height * 0.15 - scrollFrame.minY) / scrollFrame.height
