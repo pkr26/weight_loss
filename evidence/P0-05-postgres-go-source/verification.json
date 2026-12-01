@@ -1,0 +1,142 @@
+{
+  "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "buildinfo": {
+    "Deps": [
+      {
+        "Path": "github.com/moby/sys/user",
+        "Sum": "h1:WmZ93f5Ux6het5iituh9x2zAG7NFY9Aqi49jjE1PaQg=",
+        "Version": "v0.1.0"
+      },
+      {
+        "Path": "golang.org/x/sys",
+        "Sum": "h1:kunALQeHf1/185U1i0GOB/fy1IPRDDpuoOOqRReG57U=",
+        "Version": "v0.1.0"
+      }
+    ],
+    "GoVersion": "go1.26.1",
+    "Main": {
+      "Path": "github.com/tianon/gosu",
+      "Version": "v0.0.0-20250923190938-6456aaa0f3c8"
+    },
+    "Path": "github.com/tianon/gosu",
+    "Settings": [
+      {
+        "Key": "-buildmode",
+        "Value": "exe"
+      },
+      {
+        "Key": "-compiler",
+        "Value": "gc"
+      },
+      {
+        "Key": "-ldflags",
+        "Value": "-s -w"
+      },
+      {
+        "Key": "DefaultGODEBUG",
+        "Value": "asynctimerchan=1,containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,gotestjsonbuildtext=1,gotypesalias=0,httpcookiemaxnum=0,httplaxcontentlength=1,httpmuxgo121=1,httpservecontentkeepheaders=1,multipathtcp=0,panicnil=1,randseednop=0,rsa1024min=0,tls10server=1,tls3des=1,tlsmlkem=0,tlsrsakex=1,tlssecpmlkem=0,tlssha1=1,tlsunsafeekm=1,updatemaxprocs=0,urlmaxqueryparams=0,urlstrictcolons=0,winreadlinkvolume=0,winsymlink=0,x509keypairleaf=0,x509negativeserial=1,x509rsacrt=0,x509sha256skid=0,x509usepolicies=0"
+      },
+      {
+        "Key": "CGO_ENABLED",
+        "Value": "0"
+      },
+      {
+        "Key": "GOARCH",
+        "Value": "arm64"
+      },
+      {
+        "Key": "GOOS",
+        "Value": "linux"
+      },
+      {
+        "Key": "GOARM64",
+        "Value": "v8.0"
+      },
+      {
+        "Key": "vcs",
+        "Value": "git"
+      },
+      {
+        "Key": "vcs.revision",
+        "Value": "6456aaa0f3c854d199d0f037f068eb97515b7513"
+      },
+      {
+        "Key": "vcs.time",
+        "Value": "2025-09-23T19:09:38Z"
+      },
+      {
+        "Key": "vcs.modified",
+        "Value": "false"
+      }
+    ]
+  },
+  "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+  "diff_id": "sha256:4af0562b86fe5ff759e1394543a77d6c3a43dc11fa19448894bff5a51534d9d2",
+  "go_reader_sha256": "e22f7267b6aa79b1d460e509eff04806401b84e11c2cd772d967c93fc7bb556f",
+  "gosu_path": "/usr/local/bin/gosu",
+  "gosu_sha256": "17a3f6771d1f2b79d355d36610087bac353cb8da4ba3328782836e3a450739e9",
+  "layer": "sha256:c516406ea4b16b11c38ade72c073a13d6d1ce7c245a0e41b1165a2b385130d9d",
+  "layer_number": 6,
+  "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+  "modules": {
+    "github.com/moby/sys/user": {
+      "embedded_h1": "h1:WmZ93f5Ux6het5iituh9x2zAG7NFY9Aqi49jjE1PaQg=",
+      "h1": "h1:WmZ93f5Ux6het5iituh9x2zAG7NFY9Aqi49jjE1PaQg=",
+      "mod_h1": "h1:fKJhFOnsCN6xZ5gSfbM6zaHGgDJMrqt9/reuj4T7MmU=",
+      "notices": {
+        "LICENSE": {
+          "file": "notices/moby-sys-user-LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size": 11358
+        }
+      },
+      "scanner_id": "d1e0d8a1f6afff10",
+      "scanner_licenses": [],
+      "source_file_count": 7,
+      "source_vcs_revision": "c0711cde08c8fa33857a2c28721659267f49b5e2",
+      "version": "v0.1.0",
+      "zip_sha256": "85178932dc13b1c404c32e1b9f68fe88bf0b43e57dda39f24c45113e0bcf00ee"
+    },
+    "github.com/tianon/gosu": {
+      "embedded_h1": null,
+      "h1": "h1:HIpXk5mGBQGfOqcaBbRT4Vnss8NPICnMGlD5xTlPBdQ=",
+      "mod_h1": "h1:SwhRwWsO6iqXZN9CpIaU9CnOrUqpWDINW16KaaSqnrU=",
+      "notices": {
+        "LICENSE": {
+          "file": "notices/gosu-LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size": 11358
+        }
+      },
+      "scanner_id": "026e95cd6a2de04b",
+      "scanner_licenses": [],
+      "source_file_count": 22,
+      "source_vcs_revision": "6456aaa0f3c854d199d0f037f068eb97515b7513",
+      "version": "v0.0.0-20250923190938-6456aaa0f3c8",
+      "zip_sha256": "b7d2124c326cc8f2c891044b708483ce2f10c360b0b254a0ddfce345f97b6e19"
+    },
+    "golang.org/x/sys": {
+      "embedded_h1": "h1:kunALQeHf1/185U1i0GOB/fy1IPRDDpuoOOqRReG57U=",
+      "h1": "h1:kunALQeHf1/185U1i0GOB/fy1IPRDDpuoOOqRReG57U=",
+      "mod_h1": "h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=",
+      "notices": {
+        "LICENSE": {
+          "file": "notices/x-sys-LICENSE.txt",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
+          "size": 1479
+        },
+        "PATENTS": {
+          "file": "notices/x-sys-PATENTS.txt",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "size": 1303
+        }
+      },
+      "scanner_id": "a9022c71990dad52",
+      "scanner_licenses": [],
+      "source_file_count": 506,
+      "source_vcs_revision": "95e765b1cc43ac521bd4fd501e00774e34401449",
+      "version": "v0.1.0",
+      "zip_sha256": "e7cbe58ed3745ba63d482fe82603119bd635f9a5dd914ed95a4c1826fdcf54a7"
+    }
+  }
+}
