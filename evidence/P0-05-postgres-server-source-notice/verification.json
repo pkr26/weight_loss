@@ -1,0 +1,99 @@
+{
+  "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "checksum_sha256": "474a998f11a9c0f0ea98b7e4c116b0fb80f5032d4ee05e3d4827687ef18a6211",
+  "derivations": {
+    "/nix/store/0faxgidchb85r35asyjmr7zqdlk4jp6v-locale-binary-path.patch.drv": "24f727edd7fb36c63848f970fc230ddf267101bfe2690dfa7b9c069de85ca96b",
+    "/nix/store/filvfakcxf0i7gwy9hrmm999ngjya43h-postgresql-17.6.tar.bz2.drv": "87bac19386846230c1d4809f6843e6a8b1905bc593aead05ad0a0fcc7661814e",
+    "/nix/store/q9i9a4b4y5a125lwfr6mnx8szy96rjj3-postgresql-17.6.drv": "b8090121c6cf52004da08d3b5c95e572bc608be78371b6161c428455b4c1e30a"
+  },
+  "image_layer": "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b",
+  "locale_patch_derivation": "/nix/store/0faxgidchb85r35asyjmr7zqdlk4jp6v-locale-binary-path.patch.drv",
+  "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+  "notice_files": {
+    "COPYRIGHT": {
+      "path": "notices/COPYRIGHT.txt",
+      "sha256": "5ed3ce5c9373dff7f98b1fae7a6c7ccd98df7d734d46d24c1bcebf1240be8307",
+      "size": 1198
+    },
+    "doc/src/sgml/legal.sgml": {
+      "path": "notices/legal.sgml",
+      "sha256": "e82c36102dc9226c18f5312cfc33775b641b30190e4989e31f59a7c0568143d2",
+      "size": 1629
+    }
+  },
+  "owner_elf_sha256": "c6f1950a6ba2c4079fb7ffdd3d2ffaaf71540007c52de28167fd248a561117ab",
+  "owner_store_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+  "owning_scanner_row": "8e02e7ffd67ba6a9",
+  "package_derivation": "/nix/store/q9i9a4b4y5a125lwfr6mnx8szy96rjj3-postgresql-17.6.drv",
+  "recipe": {
+    "locale_template": {
+      "build_phase_sha256": "19ea35076f04b24ca69a7fb3d3252b6c8063fdc54e3e77c8270bb9cb7255b33e",
+      "path": "/nix/store/d8qd0qlvgq7fl5lay6vdz73v5bnjj3r5-locale-binary-path.patch",
+      "replacement": "/nix/store/js3xsm649ghc28r1hvrmrwjjghgrs8s5-glibc-2.40-66-bin/bin/locale",
+      "sha256": "55073f6bc9ae4f29880669ea3f322be63e65eb8a2d853f5662d3af8b14152e8d",
+      "size": 443
+    },
+    "patches": [
+      {
+        "origin": "regular_image_file",
+        "path": "/nix/store/2hippmr9naclnhlk1w0ddz4prhk1ggih-relative-to-symlinks-16+.patch",
+        "sha256": "7c52a99c0d045a293955b3f606126b0dc9b5e9067f7e478a14727e7f1477bde9",
+        "size": 298,
+        "target": "src/common/exec.c"
+      },
+      {
+        "origin": "regular_image_file",
+        "path": "/nix/store/dzx9iq7nnh3r66kn76cwjq49kzgvvssf-less-is-more.patch",
+        "sha256": "a8a7ce142fa22202671dce7265e5fee619ad2141c4deac25fb0f341693cdfaea",
+        "size": 274,
+        "target": "src/include/fe_utils/print.h"
+      },
+      {
+        "origin": "regular_image_file",
+        "path": "/nix/store/ifwqjz1y50p92h4hpr3qcqg99ics3kn9-paths-for-split-outputs.patch",
+        "sha256": "9f129ea6baf0ab4e488ef9b9787d6ae79db54236f931cba36c95d64a6deaf1fa",
+        "size": 338,
+        "target": "src/common/config_info.c"
+      },
+      {
+        "origin": "regular_image_file",
+        "path": "/nix/store/0w31amnx11bkgf9kwvjppiskg5sad5yc-specify_pkglibdir_at_runtime.patch",
+        "sha256": "b1f4bbb7f79d46fffba96e7badc49814bb28ea2528e1a04397bee8353a94761f",
+        "size": 831,
+        "target": "src/port/path.c"
+      },
+      {
+        "origin": "regular_image_file",
+        "path": "/nix/store/zp3wdx74ahiqyx97djx285im92sg881q-paths-with-postgresql-suffix.patch",
+        "sha256": "cddbd15c0a96169f8899b25c571a669206dc986e449822ca2d56b5f9a2260cb3",
+        "size": 1386,
+        "target": "src/Makefile.global.in"
+      },
+      {
+        "origin": "literal_substitution_from_image_template",
+        "path": "/nix/store/r601gpsx8cd1plvsc8lx2fpp9vigw2nx-locale-binary-path.patch",
+        "sha256": "14f6e1341cef06a42cb228010698555b222cc3060e0006053ccbaa541d8dd6f7",
+        "size": 507,
+        "target": "src/backend/commands/collationcmds.c"
+      },
+      {
+        "origin": "regular_image_file",
+        "path": "/nix/store/5103krcj82l78xz6dkqw8scwf510wfz3-socketdir-in-run-13+.patch",
+        "sha256": "47c241c19e876b28da5eecbf4c73c7e92cbb3a9815961d74e8908d74af30a17e",
+        "size": 271,
+        "target": "src/include/pg_config_manual.h"
+      }
+    ],
+    "post_patch": {
+      "sha256": "694a56be61c490da62f4cd243a9b3e971ea4e2e43216bd974069cddc8675001e",
+      "target": "src/common/config_info.c"
+    },
+    "source_hash_mode": "flat",
+    "source_mirror": "mirror://postgresql/source/v17.6/postgresql-17.6.tar.bz2",
+    "source_sri": "sha256-4GMKNgCuonURcVVjJZ7CERzV9DU6SwQOC+gn+UzXqLA=",
+    "source_store_output": "/nix/store/4zix3y6fj2192hhn8bs706s2gqlpr644-postgresql-17.6.tar.bz2"
+  },
+  "source_archive_sha256": "e0630a3600aea27511715563259ec2111cd5f4353a4b040e0be827f94cd7a8b0",
+  "source_archive_size": 21623975,
+  "source_derivation": "/nix/store/filvfakcxf0i7gwy9hrmm999ngjya43h-postgresql-17.6.tar.bz2.drv"
+}
