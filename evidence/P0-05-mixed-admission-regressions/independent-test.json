@@ -1,0 +1,325 @@
+{
+  "commit": "c5f1846dcb90395b30cea0c08b124fd252e1dcbd",
+  "prior_report_sha256": "5627917476d8c777012abe9cc846ba8b02e224a85173231de8e9fa4a29fdf109",
+  "raw_report_sha256": "325a98ed3a05ace2b192bc3544ca1072ba377bcc9a70312e35374d7cdc0ab950",
+  "baseline": {
+    "ran": 63,
+    "skipped": 0,
+    "summary": "OK",
+    "fixture_failure": false
+  },
+  "complete_results": true,
+  "counts": {
+    "killed": 233
+  },
+  "exact_score": "1",
+  "prior_survivors": [
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        261,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 98,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..............................................................\n======================================================================\nFAIL: test_rejects_swift_profile_or_report_inventory_binding (test_mixed_phase_gate.MixedPhaseGateTests) (field='operator_set')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-5fu887lu/project/scripts/tests/test_mixed_phase_gate.py\", line 419, in test_rejects_swift_profile_or_report_inventory_binding\n    self.assert_blocked(\"Swift report or inventory version differs\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-5fu887lu/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n----------------------------------------------------------------------\nRan 63 tests in 1.239s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        269,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 106,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "....................................F..........................\n======================================================================\nFAIL: test_swift_configuration_inputs_are_required (test_mixed_phase_gate.MixedPhaseGateTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-cmm2dwbw/project/scripts/tests/test_mixed_phase_gate.py\", line 432, in test_swift_configuration_inputs_are_required\n    self.assert_blocked(\"Swift inventory requires source, test, and configuration inputs\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-cmm2dwbw/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n----------------------------------------------------------------------\nRan 63 tests in 1.297s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        277,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 114,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": ".....................................F.........................\n======================================================================\nFAIL: test_swift_tool_version_must_be_pinned_even_when_values_match (test_mixed_phase_gate.MixedPhaseGateTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-dsc04472/project/scripts/tests/test_mixed_phase_gate.py\", line 437, in test_swift_tool_version_must_be_pinned_even_when_values_match\n    self.assert_blocked(\"Swift inventory must pin the mutation tool\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-dsc04472/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n----------------------------------------------------------------------\nRan 63 tests in 1.572s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        306,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 151,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..............................................................\n======================================================================\nFAIL: test_browser_rejects_mismatched_profile_scope_or_version (test_mixed_phase_gate.MixedPhaseGateTests) (field='operator_set')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-dmkrgvcy/project/scripts/tests/test_mixed_phase_gate.py\", line 271, in test_browser_rejects_mismatched_profile_scope_or_version\n    self.assert_blocked(message)\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-dmkrgvcy/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n======================================================================\nFAIL: test_browser_rejects_mismatched_profile_scope_or_version (test_mixed_phase_gate.MixedPhaseGateTests) (field='phase_scope_complete')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-dmkrgvcy/project/scripts/tests/test_mixed_phase_gate.py\", line 271, in test_browser_rejects_mismatched_profile_scope_or_version\n    self.assert_blocked(message)\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-dmkrgvcy/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n----------------------------------------------------------------------\nRan 63 tests in 1.556s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        310,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 156,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "....F..........................................................\n======================================================================\nFAIL: test_browser_rejects_mismatched_profile_scope_or_version (test_mixed_phase_gate.MixedPhaseGateTests) (field='browser')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-07zfemdb/project/scripts/tests/test_mixed_phase_gate.py\", line 271, in test_browser_rejects_mismatched_profile_scope_or_version\n    self.assert_blocked(message)\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-07zfemdb/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n======================================================================\nFAIL: test_browser_rejects_mismatched_profile_scope_or_version (test_mixed_phase_gate.MixedPhaseGateTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-07zfemdb/project/scripts/tests/test_mixed_phase_gate.py\", line 275, in test_browser_rejects_mismatched_profile_scope_or_version\n    self.assert_blocked(\"browser version differs or is unpinned\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-07zfemdb/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n----------------------------------------------------------------------\nRan 63 tests in 1.632s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        324,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 170,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": ".......E.......................................................\n======================================================================\nERROR: test_browser_requires_a_discoverable_viewer_section (test_mixed_phase_gate.MixedPhaseGateTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-ibt8dut_/project/scripts/tests/test_mixed_phase_gate.py\", line 305, in test_browser_requires_a_discoverable_viewer_section\n    self.assert_blocked(\"browser viewer or mutation inventory is missing\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-ibt8dut_/project/scripts/tests/test_mixed_phase_gate.py\", line 203, in assert_blocked\n    result = self.run_gate(**kwargs)\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-ibt8dut_/project/scripts/tests/test_mixed_phase_gate.py\", line 192, in run_gate\n    code = phase_gate.main(\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-ibt8dut_/project/scripts/phase_gate.py\", line 276, in main\n    errors = check(args.root, plan, report, args.plan)\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-ibt8dut_/project/scripts/phase_gate.py\", line 193, in check_mixed_mutations\n    issues = check_browser_map(root, definition, result, inventory)\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-ibt8dut_/project/scripts/phase_gate.py\", line 135, in check_browser_map\n    if len(set(candidates)) != len(candidates) or any((not before or before == after or markers[1].count(before) != 1 for (before, after) in candidates)):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-ibt8dut_/project/scripts/phase_gate.py\", line 135, in <genexpr>\n    if len(set(candidates)) != len(candidates) or any((not before or before == after or markers[1].count(before) != 1 for (before, after) in candidates)):\nIndexError: list index out of range\n\n----------------------------------------------------------------------\nRan 63 tests in 1.444s\n\nFAILED (errors=1)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        336,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 184,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..............................................................\n======================================================================\nFAIL: test_browser_baseline_requires_assertions_and_clean_viewer (test_mixed_phase_gate.MixedPhaseGateTests) (changes={'checks': 0})\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-78jm584b/project/scripts/tests/test_mixed_phase_gate.py\", line 283, in test_browser_baseline_requires_assertions_and_clean_viewer\n    self.assert_blocked(\"browser unmodified baseline did not pass\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-78jm584b/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n======================================================================\nFAIL: test_browser_baseline_requires_assertions_and_clean_viewer (test_mixed_phase_gate.MixedPhaseGateTests) (changes={'viewerErrors': [{'name': 'Error', 'message': 'viewer failed'}]})\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-78jm584b/project/scripts/tests/test_mixed_phase_gate.py\", line 283, in test_browser_baseline_requires_assertions_and_clean_viewer\n    self.assert_blocked(\"browser unmodified baseline did not pass\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-78jm584b/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n----------------------------------------------------------------------\nRan 63 tests in 1.256s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        653,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 102,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..................F............................................\n======================================================================\nFAIL: test_rejects_duplicate_swift_inputs_even_when_hashes_match (test_mixed_phase_gate.MixedPhaseGateTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-km0smnkg/project/scripts/tests/test_mixed_phase_gate.py\", line 425, in test_rejects_duplicate_swift_inputs_even_when_hashes_match\n    self.assert_blocked(\"malformed gate input: ValueError\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-km0smnkg/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n----------------------------------------------------------------------\nRan 63 tests in 1.386s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        711,
+        0,
+        "Gt",
+        "GtE"
+      ],
+      "line": 137,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..............................................................\n======================================================================\nFAIL: test_browser_baseline_requires_assertions_and_clean_viewer (test_mixed_phase_gate.MixedPhaseGateTests) (changes={'checks': 0})\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-tzaf5pno/project/scripts/tests/test_mixed_phase_gate.py\", line 283, in test_browser_baseline_requires_assertions_and_clean_viewer\n    self.assert_blocked(\"browser unmodified baseline did not pass\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-tzaf5pno/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n----------------------------------------------------------------------\nRan 63 tests in 1.404s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        2206,
+        null,
+        "And",
+        "Or"
+      ],
+      "line": 140,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..............................................................\n======================================================================\nFAIL: test_browser_rejects_unproven_kills_and_stale_inputs (test_mixed_phase_gate.MixedPhaseGateTests) (invalid={'failures': [' ']})\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-acrpbvk5/project/scripts/tests/test_mixed_phase_gate.py\", line 246, in test_browser_rejects_unproven_kills_and_stale_inputs\n    self.assert_blocked(\"browser outcome lacks\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-acrpbvk5/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n======================================================================\nFAIL: test_browser_rejects_unproven_kills_and_stale_inputs (test_mixed_phase_gate.MixedPhaseGateTests) (invalid={'failures': [7]})\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-acrpbvk5/project/scripts/tests/test_mixed_phase_gate.py\", line 246, in test_browser_rejects_unproven_kills_and_stale_inputs\n    self.assert_blocked(\"browser outcome lacks\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-acrpbvk5/project/scripts/tests/test_mixed_phase_gate.py\", line 205, in assert_blocked\n    self.assertIn(message, \"\\n\".join(result[\"blockers\"]))\nAssertionError: 'browser outcome lacks' not found in 'missing or malformed gate input: AttributeError'\n\n----------------------------------------------------------------------\nRan 63 tests in 1.251s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        2296,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 180,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..............................................................\n======================================================================\nFAIL: test_browser_rejects_invalid_id_even_when_report_matches (test_mixed_phase_gate.MixedPhaseGateTests) (point=' ')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-11xtz41l/project/scripts/tests/test_mixed_phase_gate.py\", line 315, in test_browser_rejects_invalid_id_even_when_report_matches\n    self.assert_blocked(\"browser mutation inventory is missing, duplicated or unexpected\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-11xtz41l/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n======================================================================\nFAIL: test_browser_rejects_invalid_id_even_when_report_matches (test_mixed_phase_gate.MixedPhaseGateTests) (point=7)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-11xtz41l/project/scripts/tests/test_mixed_phase_gate.py\", line 315, in test_browser_rejects_invalid_id_even_when_report_matches\n    self.assert_blocked(\"browser mutation inventory is missing, duplicated or unexpected\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-11xtz41l/project/scripts/tests/test_mixed_phase_gate.py\", line 205, in assert_blocked\n    self.assertIn(message, \"\\n\".join(result[\"blockers\"]))\nAssertionError: 'browser mutation inventory is missing, duplicated or unexpected' not found in 'missing or malformed gate input: AttributeError'\n\n----------------------------------------------------------------------\nRan 63 tests in 1.181s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        2996,
+        0,
+        "Eq",
+        "NotEq"
+      ],
+      "line": 193,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "........F......................................................\n======================================================================\nFAIL: test_browser_survivor_requires_completed_passing_observation (test_mixed_phase_gate.MixedPhaseGateTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-qm6wtk2s/project/scripts/tests/test_mixed_phase_gate.py\", line 290, in test_browser_survivor_requires_completed_passing_observation\n    self.assertTrue(self.run_gate()[\"passed\"])\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 63 tests in 1.185s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        2997,
+        0,
+        "Eq",
+        "NotEq"
+      ],
+      "line": 193,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "........F......................................................\n======================================================================\nFAIL: test_browser_survivor_requires_completed_passing_observation (test_mixed_phase_gate.MixedPhaseGateTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-wu4wthxi/project/scripts/tests/test_mixed_phase_gate.py\", line 290, in test_browser_survivor_requires_completed_passing_observation\n    self.assertTrue(self.run_gate()[\"passed\"])\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 63 tests in 1.317s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        2998,
+        null,
+        "Not",
+        "operand"
+      ],
+      "line": 193,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "........F......................................................\n======================================================================\nFAIL: test_browser_survivor_requires_completed_passing_observation (test_mixed_phase_gate.MixedPhaseGateTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-svexa1r2/project/scripts/tests/test_mixed_phase_gate.py\", line 290, in test_browser_survivor_requires_completed_passing_observation\n    self.assertTrue(self.run_gate()[\"passed\"])\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 63 tests in 1.217s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        3480,
+        null,
+        "Or",
+        "And"
+      ],
+      "line": 194,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..............................................................\n======================================================================\nFAIL: test_browser_survivor_requires_completed_passing_observation (test_mixed_phase_gate.MixedPhaseGateTests) (changes={'failures': ['visible panel']})\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-y0v91xxd/project/scripts/tests/test_mixed_phase_gate.py\", line 298, in test_browser_survivor_requires_completed_passing_observation\n    self.assert_blocked(\"browser outcome lacks behavioral classification proof\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-y0v91xxd/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n======================================================================\nFAIL: test_browser_survivor_requires_completed_passing_observation (test_mixed_phase_gate.MixedPhaseGateTests) (changes={'viewerErrors': [{'name': 'Error', 'message': 'viewer failed'}]})\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-y0v91xxd/project/scripts/tests/test_mixed_phase_gate.py\", line 298, in test_browser_survivor_requires_completed_passing_observation\n    self.assert_blocked(\"browser outcome lacks behavioral classification proof\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-y0v91xxd/project/scripts/tests/test_mixed_phase_gate.py\", line 204, in assert_blocked\n    self.assertFalse(result[\"passed\"], result)\nAssertionError: True is not false : {'phase': 'P0', 'passed': True, 'blockers': []}\n\n----------------------------------------------------------------------\nRan 63 tests in 1.405s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "key": [
+        "scripts/phase_gate.py",
+        3523,
+        null,
+        "Add",
+        "Sub"
+      ],
+      "line": 244,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "......................................F........................\n======================================================================\nFAIL: test_unsupported_mutation_operator_is_reported (test_mixed_phase_gate.MixedPhaseGateTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-k_7xxdq7/project/scripts/tests/test_mixed_phase_gate.py\", line 441, in test_unsupported_mutation_operator_is_reported\n    self.assert_blocked(\"swift: unsupported mutation component operator\")\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-k_7xxdq7/project/scripts/tests/test_mixed_phase_gate.py\", line 205, in assert_blocked\n    self.assertIn(message, \"\\n\".join(result[\"blockers\"]))\nAssertionError: 'swift: unsupported mutation component operator' not found in 'missing or malformed gate input: TypeError'\n\n----------------------------------------------------------------------\nRan 63 tests in 0.968s\n\nFAILED (failures=1)\n"
+    }
+  ],
+  "remaining_survivors": [],
+  "inconclusive_results": [],
+  "component_gate_issues": []
+}

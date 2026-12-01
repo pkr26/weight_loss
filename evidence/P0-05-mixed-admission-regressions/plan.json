@@ -1,0 +1,29 @@
+{
+  "phase": "P0",
+  "phase_scope_complete": false,
+  "scope": "Independent full phase_gate.py group only",
+  "groups": [
+    {
+      "source": "scripts/phase_gate.py",
+      "tests": [
+        "scripts/tests/test_phase_gate.py",
+        "scripts/tests/test_mixed_phase_gate.py",
+        "scripts/tests/cli_subject.py"
+      ],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test*phase_gate.py"
+      ],
+      "inputs": [
+        "scripts/mutation_test.py",
+        "scripts/mutation_unittest.py"
+      ]
+    }
+  ]
+}
