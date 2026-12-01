@@ -22,8 +22,8 @@ TEST_URL_PREFIX = "test://com.apple.xcode/NavigationStudy/"
 XCTESTRUN = "NavigationStudy_iphonesimulator27.2-arm64.xctestrun"
 BASELINE_SANDBOX = "sbx_" + hashlib.sha256(b"baseline").hexdigest()[:20]
 CLEAN_PRODUCTS = "prd_" + hashlib.sha256(b"baseline-control").hexdigest()[:20]
-TOOL_PIN = Path(__file__).resolve().parents[2] / "config" / "swift-mutation-tool.json"
-CONFIRMATION_TEMPLATE = TOOL_PIN.with_name("mutation-plan.P0-native.yml")
+MUTANTKIT_SHA256 = "b838653c3eb201e012127d945a236dddfd991c6f034eab69aca792d77ba08be3"
+CONFIRMATION_TEMPLATE_SHA256 = "139a6e58367ea096a62530a12af473381849472a02236afda225f32e911756ea"
 SEED_TOKEN = b"__P0_SIMULATOR_UDID__"
 
 
@@ -156,18 +156,24 @@ def archive_hashes(path):
     return files
 
 
-def verify_frozen_source(run, staging, expected_methods):
+def frozen_git(run):
+    repository = Path((run / "repository.txt").read_text().strip())
+    revision = (run / "revision.txt").read_text().strip()
+    require(repository.is_absolute() and repository == repository.resolve(strict=True)
+            and re.fullmatch(r"[0-9a-f]{40}", revision), "Expected an exact Git repository and revision")
+    git = ["git", "--no-replace-objects", "-C", str(repository)]
+    object_type = subprocess.check_output(git + ["cat-file", "-t", revision], text=True, timeout=15).strip()
+    require(object_type == "commit", "The recorded Git revision must identify a commit")
+    return git, revision
+
+
+def verify_frozen_source(run, staging, expected_methods, git, revision):
     sources = list(run.glob("verified-source.*"))
     require(len(sources) == 1, "Expected one detached source comparison from the launcher")
     source = sources[0]
     source_hashes = tree_files(source)
     require(archive_hashes(run / "native-source.tar") == source_hashes, "The detached source differs from the frozen archive")
-    repository = Path((run / "repository.txt").read_text().strip())
-    revision = (run / "revision.txt").read_text().strip()
-    require(repository.is_absolute() and repository == repository.resolve(strict=True)
-            and re.fullmatch(r"[0-9a-f]{40}", revision), "Expected an exact Git repository and revision")
     tree_ref = f"{revision}:Prototypes/Navigation"
-    git = ["git", "-C", str(repository)]
     tree = subprocess.check_output(git + ["rev-parse", tree_ref], text=True, timeout=15).strip()
     require(tree == (run / "source-tree.txt").read_text().strip(), "The recorded native tree differs from Git")
     reproduction = staging / "replayed-source.tar"
@@ -183,8 +189,7 @@ def verify_frozen_source(run, staging, expected_methods):
 
 
 def verify_plan(run, original, mutantkit, staging, source):
-    pin = json.loads(TOOL_PIN.read_text())
-    require(digest(direct_file(mutantkit)) == pin["binary_sha256"], "Expected the pinned MutantKit executable")
+    require(digest(direct_file(mutantkit)) == MUTANTKIT_SHA256, "Expected the pinned MutantKit executable")
     path = staging / "replayed-plan.json"
     subprocess.check_output(
         [str(mutantkit), "plan", "--project-root", str(source),
@@ -210,7 +215,13 @@ def capture(run, output, mutantkit):
     seed = (run / "seed-device.txt").read_bytes().strip()
     require(re.fullmatch(rb"[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}", seed),
             "Expected a simulator seed UUID")
-    template = CONFIRMATION_TEMPLATE.read_bytes()
+    git, revision = frozen_git(run)
+    template = subprocess.check_output(git + ["show", f"{revision}:config/mutation-plan.P0-native.yml"], timeout=15)
+    require(hashlib.sha256(template).hexdigest() == CONFIRMATION_TEMPLATE_SHA256,
+            "The recorded Git revision lacks the pinned confirmation template")
+    pin_bytes = subprocess.check_output(git + ["show", f"{revision}:config/swift-mutation-tool.json"], timeout=15)
+    require(json.loads(pin_bytes)["binary_sha256"] == MUTANTKIT_SHA256,
+            "The recorded Git revision differs from the pinned MutantKit executable")
     resolved = template.replace(SEED_TOKEN, seed)
     require(template.count(SEED_TOKEN) == 1 and (run / "mutantkit.yml").read_bytes() == resolved,
             "The configuration differs from the reviewed confirmation template and seed")
@@ -218,7 +229,7 @@ def capture(run, output, mutantkit):
     runtime = json.loads((run / "runtime.json").read_text())
     with tempfile.TemporaryDirectory(prefix="baseline-capture.", dir=output.parent) as staging:
         staging = Path(staging)
-        source, source_hashes = verify_frozen_source(run, staging, expected)
+        source, source_hashes = verify_frozen_source(run, staging, expected, git, revision)
         verify_plan(run, plan, mutantkit, staging, source)
         snapshot = staging / "retained"
         snapshot.mkdir()
@@ -235,6 +246,8 @@ def capture(run, output, mutantkit):
         receipt = {
             "plan_id": plan["planID"],
             "configuration_hash": plan["configurationHash"],
+            "configuration_template_sha256": CONFIRMATION_TEMPLATE_SHA256,
+            "mutantkit_sha256": MUTANTKIT_SHA256,
             "input_sha256": inputs,
             "detached_source_files_sha256": source_hashes,
             "original_workspace_path": str(workspace),
