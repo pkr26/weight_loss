@@ -461,19 +461,20 @@ private struct StudySheet: View {
                     } else if let kind = session.state.editingKind {
                         Text(kind == .food ? "Synthetic food draft" : "Synthetic Meds draft").font(.title2)
                         Text("Write sample text only. This editor never creates a food or medication record.")
-                        TextField(
-                            "Synthetic draft text",
-                            text: Binding(
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Draft text")
+                                .font(.subheadline.weight(.semibold))
+                                .accessibilityIdentifier("editor.textLabel")
+                            TextField("", text: Binding(
                                 get: { session.state.drafts[kind]?.text ?? "" },
                                 set: { session.state.updateDraft($0) }
-                            ),
-                            prompt: Text("Synthetic draft text").foregroundStyle(.primary),
-                            axis: .vertical
-                        )
-                            .textFieldStyle(.roundedBorder)
-                            .focused($inputFocused)
-                            .accessibilityFocused($accessibilityInputFocused)
-                            .accessibilityIdentifier("editor.text")
+                            ), axis: .vertical)
+                                .textFieldStyle(.roundedBorder)
+                                .focused($inputFocused)
+                                .accessibilityFocused($accessibilityInputFocused)
+                                .accessibilityLabel("Synthetic draft text")
+                                .accessibilityIdentifier("editor.text")
+                        }
                         Button("Keep draft and return to tabs") { session.state.keepDraftAndClose() }
                             .accessibilityIdentifier("editor.keep")
                         Button("Save for study session only") { session.state.saveEditorForSession() }

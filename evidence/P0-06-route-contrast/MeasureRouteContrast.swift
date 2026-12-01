@@ -129,12 +129,12 @@ func relativeLuminance(_ rgb: UInt32) -> Double {
 
 let textKeys: Set<String> = [
     "endLabel", "foodAction", "todayExplanation", "endOutcome", "keepAction", "saveAction", "discardAction",
-    "draftPrompt", "draftExplanation", "tabTodaySelected", "tabExploreUnselected", "tabMeUnselected",
+    "draftLabel", "draftExplanation", "tabTodaySelected", "tabExploreUnselected", "tabMeUnselected",
     "tabMeSelected", "tabTodayUnselected",
     "historyExplanation", "returnEndAction", "missingExplanation", "knownZeroExplanation",
 ]
 let insetKeys: Set<String> = ["endLabel", "foodAction", "keepAction", "saveAction", "discardAction",
-                              "draftPrompt", "returnEndAction", "addIcon"]
+                              "returnEndAction", "addIcon"]
 
 func contrastRatio(_ first: ColorWitness, _ second: ColorWitness) -> Double {
     let high = max(first.luminance, second.luminance)
@@ -166,16 +166,16 @@ func sampleAddIcon(canvas: SRGBCanvas, region: Region) throws -> (ColorWitness, 
 }
 
 func sampleTabLabel(canvas: SRGBCanvas, region: Region, label: String) throws -> (ColorWitness, [ColorWitness]) {
-    let margin = max(5, (region.maxX - region.minX) / 10)
-    let leading = Region(minX: region.minX, minY: region.minY, maxX: region.minX + margin, maxY: region.maxY)
-    let trailing = Region(minX: region.maxX - margin, minY: region.minY, maxX: region.maxX, maxY: region.maxY)
-    let leadingColors = canvas.stableColors(in: leading)
-    let trailingColors = canvas.stableColors(in: trailing)
-    let backgrounds = leadingColors + trailingColors
-    guard !leadingColors.isEmpty, !trailingColors.isEmpty,
+    let margin = max(4, (region.maxY - region.minY) / 9)
+    let upper = Region(minX: region.minX, minY: region.minY, maxX: region.maxX, maxY: region.minY + margin)
+    let lower = Region(minX: region.minX, minY: region.maxY - margin, maxX: region.maxX, maxY: region.maxY)
+    let upperColors = canvas.stableColors(in: upper)
+    let lowerColors = canvas.stableColors(in: lower)
+    let backgrounds = upperColors + lowerColors
+    guard !upperColors.isEmpty, !lowerColors.isEmpty,
           let darkest = backgrounds.map(\.luminance).min(), let lightest = backgrounds.map(\.luminance).max()
     else { throw ContrastError("No local fill beside tab label \(label)") }
-    let text = Region(minX: leading.maxX, minY: region.minY, maxX: trailing.minX, maxY: region.maxY)
+    let text = Region(minX: region.minX, minY: upper.maxY, maxX: region.maxX, maxY: lower.minY)
     let candidates = canvas.stableColors(in: text).filter {
         $0.count >= 12 && ($0.luminance < darkest - 0.005 || $0.luminance > lightest + 0.005)
     }

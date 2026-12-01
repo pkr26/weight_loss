@@ -8,7 +8,7 @@ and the app's effective text accessibility traits. Restore any guest
 Settings switches changed by the combined case.
 [Study protocol](../reviews/P0-06-prototype-protocol.md)
 
-The samples cover the End label and outcome, Food action, draft prompt
+The samples cover the End label and outcome, Food action, visible draft label
 and controls, History explanation and return-to-End action, selected
 and unselected native tab labels, and the text that separates unavailable
 data from an explicitly recorded zero. The Add symbol is assessed as
@@ -23,8 +23,8 @@ opaque pixels whose four neighboring pixels match. The resulting
 text background must dominate the region and the glyph must have a distinct
 repeated solid color. The Add control and the native tab bar have a
 variable glass fill. Sample the center of Add's plus symbol and four
-adjacent patches. Sample the tab label below the symbol, with side
-bands as the adjacent fill. Use the lowest local contrast against the
+adjacent patches. Sample the tab label below the symbol, with bands
+above and below the text as the adjacent fill. Use the lowest local contrast against the
 sampled fill colors. Review the reported locations in the source images
 to confirm they belong to the intended glyph and adjacent fill. The
 replay rejects missing or ambiguous samples. Compare the unrounded
@@ -34,7 +34,9 @@ ratio to 4.5:1 for normal text and 3:1 for the Add symbol.
 The first normal Light capture measured white End text on `#FF383C`
 at 3.57:1 and the four blue action labels on `#E9E9EB` at 2.90:1.
 The app now uses a tested darker End tint and applies its existing
-adaptive primary tint to bordered action groups. The original and
+adaptive primary tint to bordered action groups and tabs. The editable
+draft has a permanent visible label with the same accessible field
+name. The original and
 scratch-adjusted samples are retained for comparison.
 [Initial measurements](../../evidence/P0-06-route-contrast/initial-light-measurements.json)
 

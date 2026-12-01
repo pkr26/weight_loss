@@ -98,11 +98,11 @@ extension NavigationStudyUITests {
         let keep = app.buttons["editor.keep"]
         let save = app.buttons["editor.saveSession"]
         let discard = app.buttons["Discard unsaved changes"]
-        let draft = node(app, "editor.text")
+        let draftLabel = node(app, "editor.textLabel")
         let foodCopy = contrastLabel("Write sample text only.", in: app)
         try captureContrastScreen("food", targets: [
             ("keepAction", keep), ("saveAction", save), ("discardAction", discard),
-            ("draftPrompt", draft), ("draftExplanation", foodCopy),
+            ("draftLabel", draftLabel), ("draftExplanation", foodCopy),
         ], in: app)
         try tap(keep, in: app)
         XCTAssertTrue(node(app, "sheet.notice").waitForNonExistence(timeout: 5))
@@ -152,8 +152,8 @@ extension NavigationStudyUITests {
                 }
                 let center = frame.midX
                 let bottom = frame.maxY - 2
-                frame = CGRect(x: center - frame.width * 0.30, y: symbol.frame.maxY,
-                               width: frame.width * 0.60, height: bottom - symbol.frame.maxY)
+                frame = CGRect(x: center - frame.width * 0.40, y: symbol.frame.maxY,
+                               width: frame.width * 0.80, height: bottom - symbol.frame.maxY)
             }
             XCTAssertTrue(window.contains(frame), "\(key) must be visible in the screenshot")
             measurements.append([
