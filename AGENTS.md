@@ -59,7 +59,8 @@ Read these files in order before an implementation task:
 
 - Run checks appropriate to the changed behavior and the package acceptance criteria. Prioritize invariants and failure cases over tests that repeat implementation details.
 - After changes to this playbook, run `python3 scripts/validate_plan.py`.
-- A task becomes `implemented` when code exists and its implementation checks pass. It becomes `verified` only after the required independent review and evidence are recorded.
+- A task becomes `implemented` when code exists and its implementation checks pass. A separate independent code reviewer and independent tester must each approve the same final revision before the next component starts. Record both verdicts and the required acceptance evidence before marking a task `verified`.
+- Work in the earliest unfinished phase. Complete its nonphysical acceptance, integration, security and test requirements and its complete mutation gate before implementing the next phase. Record every physical-device check as pending in the [P10-03 ledger](docs/deferred-device-verification.md) and run it at P10. See [the execution sequence](docs/phase-execution.md).
 - A UI screenshot, mock server, simulator run, or cloud-provider feature description does not establish real-device, integration, clinical, or production security readiness.
 - If a tool, entitlement, credential, device, reviewer, or provider is unavailable, record the specific blocked acceptance criterion. Continue independent work and keep the blocked part visible.
 - Before handing off, include changed paths, requirement IDs, tests and results, unresolved risks, migration implications, and the next eligible task. Update the relevant phase evidence without marking the whole phase complete prematurely.

@@ -64,11 +64,11 @@ Use synthetic fixtures that include ordinary, empty, sparse, corrupt, conflictin
 
 Keep diffs focused. An unrelated formatting sweep, new analytics SDK, different authentication framework, or architectural rewrite needs a separate task and decision. Do not weaken actor isolation, database authorization, data protection, eligibility or verification requirements to make the feature appear finished.
 
-When a feature spans client and server, agree on request and response fixtures before parallel coding. Validate the same fixture against Swift decoding, TypeScript validation and database behavior. Preserve additive compatibility unless a recorded migration changes the contract.
+When a feature spans client and server, agree on its request and response fixtures before implementing the dependent components in order. Validate the same fixture against Swift decoding, TypeScript validation and database behavior. Preserve additive compatibility unless a recorded migration changes the contract.
 
 ## Parallel agents and shared work
 
-The lead may delegate independent UI, domain, backend, content or QA work. Each delegation includes a package/subtask ID, owned paths, dependencies, expected output, tests and a finish condition. Read-only investigation can proceed alongside implementation. Review and test the same frozen revision using separate agents. Both must give green verdicts on that revision before another component enters implementation.
+The lead may delegate the active component, independent code review, independent testing and read-only investigation. Each delegation includes a package or subtask ID, owned paths, dependencies, expected output, tests and a finish condition. Read-only investigation can proceed alongside implementation. Use separate reviewers and testers for the same frozen revision. Both must give green verdicts on that revision before another component enters implementation.
 
 Once Git exists, use an isolated worktree/branch for each task when practical. The lead records the integration order. Rebase or merge within the accepted workflow, inspect conflicts, preserve unrelated changes, and re-run affected checks. Do not use destructive Git operations to recover from a coordination mistake.
 
@@ -136,7 +136,7 @@ Use [the handoff template](templates/handoff.md). Place completed handoffs at `d
 
 The reviewer checks the requirement and failure cases before implementation details. For security-sensitive code, review caller identity, ownership, data generation, consent, revocation, storage policy and logs. For clinical behavior, verify the policy version and reviewer evidence. For UI, review actual native states, not just the happy-path screenshot.
 
-After review, update the backlog's package state and evidence references. Update phase gate evidence in status only if the whole phase gate passes. A handoff should make the next eligible package obvious without claiming an authorization or external approval that has not occurred.
+After independent review and testing, update the package state and evidence references. Record partial and failed phase evidence in status with its actual scope and result. Mark the phase passed after every mandatory nonphysical criterion and the complete phase mutation gate pass. A handoff identifies the next eligible work and the authorization or external evidence still due.
 
 ## Pauses and context recovery
 

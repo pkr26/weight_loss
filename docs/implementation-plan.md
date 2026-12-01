@@ -1,6 +1,6 @@
 # Phased Implementation Plan
 
-The release target is a free public iPhone app with the documented Zero Core and Plus feature groups, original design and content, stronger personalization, and an Apple Watch companion. The work is divided into eleven phases with explicit contracts and exit evidence. Phase order expresses dependencies; individual work packages may proceed in parallel when their prerequisites are satisfied.
+The release target is a free public iPhone app with the documented Zero Core and Plus feature groups, original design and content, stronger personalization, and an Apple Watch companion. The work is divided into eleven phases with explicit contracts and exit evidence. Implement one component at a time in the earliest unfinished phase.
 
 P0 has executable contract fixtures, prerequisite verification tools, independently reviewed preparation artifacts and an isolated SwiftUI navigation prototype. The native study has bounded Simulator test evidence. Production application and backend implementation are still ahead. The November 29 request covers P0 through P10, with independent review and testing after every component and a mutation kill rate strictly greater than 95% before phase advancement. [Execution sequence](phase-execution.md)
 
@@ -42,7 +42,7 @@ Judge the weight-management experience on a full week of normal use, including d
 | Phase | User outcome and evidence to collect |
 | --- | --- |
 | P0 | Review the original native flows for start, early stop, a missed day and choosing a routine without fasting or weigh-ins. Record the comparative tasks and public source limits while P0-05 resolves native tooling and whole-phase mutation coverage. |
-| P1 | In the phone shell, start as a guest and find the first relevant action from Today. Exercise text sizing, VoiceOver and the optional Meds route with synthetic data. |
+| P1 | In the phone shell, start as a guest and find the first relevant action from Today. Exercise simulator text sizing, accessibility labels and focus, and the optional Meds route with synthetic data. Track the physical VoiceOver walkthrough at P10-03. |
 | P2 | Prove that a committed local record survives interruption and that its status is understandable without sign-in. Verify account-free export and lifecycle behavior in their existing packages. |
 | P3 | Demonstrate the fastest safe path to start, stop early and correct a fast. Verify relaunch, offline use and reminder cancellation in the simulator and integration suite. Record physical checks for P10-03. |
 | P4 | Demonstrate optional weight and habit entry, a clean hidden-weight experience and clear source labels. Review Meds separately under its qualified gates. |
@@ -138,7 +138,7 @@ Content planning, clinical review, partner-access investigation, and device proc
 | P0-02 | IOS and BACKEND | Review module boundaries, record schemas, commands, endpoint envelopes, error codes, time semantics, and test fixtures. Record accepted contract versions. |
 | P0-03 | SECURITY | Review the threat model, data flows, consent purposes, cloud region proposal, vendor requirements, and release security gates. |
 | P0-04 | CLINICAL and CONTENT | Open the clinical decisions, prepare candidate policies and an original content inventory, identify reviewers, and define the evidence needed for approval. |
-| P0-05 | IOS and BACKEND | Verify Xcode/SDK/CI compatibility, pin dependencies and audit licenses. Qualify the whole-phase mutation gate with independently reviewed Python and Swift inventories and fresh evidence. |
+| P0-05 | IOS and BACKEND | Verify Xcode/SDK/CI compatibility, pin dependencies and audit licenses. Qualify the whole-phase mutation gate with complete Python, Swift and browser inventories, fresh evidence and independent verdicts. |
 | P0-06 | DESIGN and QA | Test ordinary-day, disrupted-day, and return-after-break prototypes; choose the native interaction baseline and accessibility priorities. |
 | P0-07 | LEAD with DESIGN, IOS and QA | Incorporate the product audit, twelve-item staged roadmap, canonical contract clarifications, local-task split, evidence validation and independent documentation reviews. Documentation-only completion does not pass the whole P0 gate. |
 
@@ -329,17 +329,17 @@ Use these backlog states:
 | in_progress | One named owner has claimed the paths and is implementing the accepted scope. |
 | blocked | A specific prerequisite or external dependency prevents the remaining acceptance criteria; independent work may continue. |
 | implemented | Code and implementation tests exist; required independent verification remains. |
-| verified | Acceptance evidence and the required review are complete. |
+| verified | Required acceptance evidence is complete, with independent code review and testing green on the same final revision. |
 
 The phase gate stays open until all mandatory packages pass the evidence due in that phase. D045 moves every physical-device check to P10-03 and leaves the associated full-case verification pending until the check passes. A release blocker cannot be converted into a hidden feature flag and then counted as completed parity.
 
 The P10 task dependencies include every mandatory prior-phase package, so a dependency-based task picker cannot bypass early verification suites. Optional Live Activity work is not a prerequisite for mandatory release work. Full QA/security scenarios have explicit coverage and final-review ownership in the backlog; earlier phases run the portions relevant to their actual implemented capability and leave later cross-feature outcomes pending.
 
-## Parallel work and critical ownership
+## Component sequence and critical ownership
 
 Assign one implementation owner, a separate reviewer and a separate tester to each component. Limit implementation to one component in the active phase. Shared schemas, migrations, synchronization, routing, privacy and rule versions each have one integration owner.
 
-Contracts and synthetic fixtures precede parallel implementation. A mock-backed screen may be marked implemented as a screen task, but its end-to-end feature stays unverified until connected to actual persistence and services. Merge dependent changes in order and re-run the relevant contract tests.
+Agree on contracts and synthetic fixtures before implementing dependent client and server components in order. Each mock-backed screen needs integration with actual persistence and services before its end-to-end feature can pass. Merge dependent changes in order and rerun the relevant contract tests.
 
 ## Estimation and delivery checkpoints
 

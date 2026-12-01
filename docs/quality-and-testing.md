@@ -1,6 +1,6 @@
 # Quality, acceptance and release gates
 
-Status: prospective product test specification with P0 execution begun November 14, 2026. A synthetic navigation study now has Swift source, a generated prototype project and passing Foundation-only CLI checks; no iOS UI/device/product feature is verified. Proposed targets below are acceptance goals, not measured performance or clinical validation. Existing files in output/qa describe only the illustrative HTML concept. They cannot satisfy any native, HealthKit, model, synchronization, privacy or clinical gate.
+This specification defines the product's acceptance criteria and release gates. The isolated navigation study has passing Foundation and bounded native simulator evidence. Its remaining acceptance and the current phase state are recorded in [project status](status.json). Performance targets and clinical criteria below require their own measured or reviewed evidence. Existing files in `output/qa` describe the illustrative HTML concept.
 
 Read [implementation phases](implementation-plan.md), [agent workflow](agent-workflow.md), [product and design](product-and-design.md), [architecture](architecture.md), [data and sync](data-and-sync.md), [security and privacy](security-and-privacy.md), [decisions](decisions.md), [sources](sources.md), and the [91-feature inventory](../output/zero-feature-parity.json). Every inventory acceptance criterion requires implementation evidence and a named reviewer. All source-product free/Plus labels are irrelevant to our free access model.
 
@@ -27,12 +27,13 @@ Use test doubles at boundaries; do not mock away the domain behavior under test.
 
 ### Required mutation testing during execution
 
-The November 14 implementation request adds a phase advancement requirement:
-test all implemented behavior, then achieve a mutation kill rate **strictly greater
-than 95%** before moving to the next phase. This supplements every acceptance,
-integration and qualified-review requirement in this document. Under D045, all
-physical-device execution is due in the [P10-03 ledger](deferred-device-verification.md)
-and retains its original scenarios and pass criteria.
+Test the implemented behavior and achieve a mutation kill rate **strictly
+greater than 95%** before advancing a phase. Complete each component with separate
+independent code review and testing on its same final revision. Every phase also
+requires its acceptance, integration, security and qualified-review evidence.
+Under D045, all physical-device execution is due in the
+[P10-03 ledger](deferred-device-verification.md) and retains the original
+scenarios and pass criteria.
 
 Retain the complete operator and source scope, source/test/fixture/configuration
 hashes, exact test commands, passing unmodified baselines, every mutant/result,
@@ -42,22 +43,17 @@ pass. Invalid mutants, timeouts, infrastructure errors and signals never become
 kills. Any equivalent-mutant exclusion needs a separately reviewed rationale;
 the initial runner excludes no survivors.
 
-P0 now has Python tooling in `scripts/mutation_test.py` and a read-only barrier in
-`scripts/phase_gate.py`. The current `config/mutation-plan.P0.json` explicitly covers
-only four newly implemented Python tools. It sets `phase_scope_complete: false`;
-the phase barrier rejects that plan as full-phase evidence even when its component
-score exceeds 95%. Complete-phase coverage must also address prior P0 executable
-work and all remaining implementation. Later Swift, TypeScript and SQL work needs
-appropriate reviewed mutation tools and invariant tests; the Python runner supplies
-no evidence for those languages. See [phase-execution.md](phase-execution.md).
-
-P0's recorded Swift host campaign covers 46 CLI scenarios, 80,644 assertions and
-136/136 supported mutations across its five compiled files. Native UI execution
-remains pending. The planning validator has a separate component mutation plan in
-`config/mutation-plan.P0-existing-validator.json`. Both Python plans declare
-incomplete phase scope. Refresh affected reports against current inputs before
-claiming gate evidence. Keep historical component reports tied to their original
-inputs. See [whole-phase qualification](phase-execution.md#qualifying-the-whole-phase).
+The read-only `scripts/phase_gate.py` checks the complete P0 Python, Swift host,
+native SwiftUI and browser source inventory recorded in `docs/status.json`.
+The current Python component plans cover the prerequisites, planning validator
+and map renderer. Each component report records its full result, including
+survivors, independently of the aggregate rate. Native UI baseline tests and
+the 136 Swift host outcomes have their own evidence. The whole-phase result
+requires current, complete component reports and independent approval. Refresh
+affected reports after input changes and retain historical reports with their
+original inputs. Later Swift, TypeScript and SQL work uses its applicable
+reviewed mutation tools and invariant tests.
+[Whole-phase qualification](phase-execution.md#qualifying-the-whole-phase)
 
 ## 2. Feature-group traceability
 
@@ -85,7 +81,7 @@ The [product roadmap](product-roadmap.md) adds concrete acceptance definitions t
 
 ## 3. Test environments and reusable fixtures
 
-Supported deployment targets: iOS 18+ and watchOS 11+. P0 records the actual Xcode/SDK/OS compatibility matrix; do not assume a simulator runtime is installed. Run minimum supported OS, latest public release and at least one intermediate supported release. New APIs are availability-gated. Actual signed-device coverage must include an older supported iPhone without Apple Intelligence, an eligible iPhone with it enabled, eligible-but-disabled/model-not-ready states, a compact screen and a current large screen. Watch coverage includes at least one supported paired real Watch with reachable and unreachable phone states. Cloud services use isolated test accounts and synthetic data.
+Supported deployment targets are iOS 18+ and watchOS 11+. P0 records the actual Xcode, SDK and OS compatibility matrix. Run the minimum supported OS, latest public release and at least one intermediate supported release. Record which runtimes are available, which cases ran in Simulator and which remain pending. Gate newer APIs by availability. At P10-03, signed-device coverage includes an older supported iPhone without Apple Intelligence, an eligible iPhone with it enabled, eligible-but-disabled and model-not-ready states, a compact screen and a current large screen. Watch coverage includes at least one supported paired real Watch with reachable and unreachable phone states. Cloud services use isolated test accounts and synthetic data.
 
 | Fixture | Definition and purpose |
 | --- | --- |

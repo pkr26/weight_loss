@@ -20,16 +20,17 @@ frozen native study baseline passed all **26 simulator tests**. Independent
 Release tests then verified largest-text End on compact and large screens,
 including system Light, Dark and separate Increase Contrast cases. P0 is
 still open for the complete mutation campaign, remaining simulator variants
-and the six-participant moderated study. P1 through P3 retain their bounded
+and the six-participant moderated study. The full-suite fallback classified
+the uncovered receipt-path candidate as a survivor. P1 through P3 retain their bounded
 components, including the app shell, protected local storage and standalone
-fasting views. [Native baseline](evidence/P0-05-native-fresh-attempt/xcode-baseline-summary.json) · [Display matrix](docs/handoffs/P0-06-simulator-display-matrix.md) · [Execution order](docs/phase-execution.md)
+fasting views. [Native baseline](evidence/P0-05-native-fresh-attempt/xcode-baseline-summary.json) · [Receipt fallback](docs/handoffs/P0-05-native-receipt-fallback.md) · [Display matrix](docs/handoffs/P0-06-simulator-display-matrix.md) · [Execution order](docs/phase-execution.md)
 
 All 12 reference Mac toolchain probes passed. The selected developer tools
 matched their checksums and primary license records. Actual hosted-runner
 verification and container/image compatibility remain open. Production
 bootstrap and CI belong to P1. [Reference Mac checks](docs/handoffs/P0-05-reference-mac-toolchain.md)
 
-The playbook assigns 91 baseline requirements and 18 improvements to 63 work packages across 11 phases. Its verification registry contains 133 QA scenarios, 25 security test cases and 38 security controls. These are prospective implementation and verification obligations. All native obligations remain unverified. The November 14 source refresh and product-roadmap documentation review are separate from implementation evidence.
+The playbook assigns 91 baseline requirements and 18 improvements to 63 work packages across 11 phases. Its verification registry contains 133 QA scenarios, 25 security test cases and 38 security controls. Full product requirements are still pending. The November 14 source refresh and product-roadmap documentation review are separate from implementation evidence.
 
 The product promise is a free, private fasting and food app that makes an appropriate routine easy to follow, adjust, and return to. The [product roadmap](docs/product-roadmap.md) translates the project audit into twelve clearly specified items: seven upgrades to existing scope and five candidate extensions. The five candidates are recipes and batch portions; voice and nutrition-label capture; supported history import and local restore; meal planning and groceries; and appointment summaries. They have concrete acceptance criteria and promotion gates, but are not silently added to the mandatory launch barrier. Existing launch commitments remain intact.
 
@@ -77,7 +78,7 @@ The approved provisional order is **Today → Explore → Me**, with optional **
 
 The selected stack is Swift 6, SwiftUI, Swift Charts, protected local SwiftData, HealthKit, WidgetKit, App Intents, a SwiftUI watchOS companion, and an optional Supabase backend using Postgres and TypeScript Deno Edge Functions. XcodeGen generates Xcode projects around local Swift packages. Cloud AI runs behind a first-party gateway with explicit consent and validated responses.
 
-Deployment targets are iOS 18 and watchOS 11. Newer AI features require runtime availability checks. The current host has full Xcode 27.2 (27B52), iOS/watchOS 27.2 SDKs and the iOS 27.2 simulator. P0-05 still needs verified tooling and CI pins, supported version coverage, and current whole-phase Python and Swift evidence. [Toolchain observation](evidence/P0-06-native-execution/toolchain.txt)
+Deployment targets are iOS 18 and watchOS 11. Newer AI features require runtime availability checks. The reference host has full Xcode 27.2 (27B52), iOS/watchOS 27.2 SDKs and the iOS 27.2 simulator. P0-05 still needs the hosted-runner and image checks and a reviewed whole-phase mutation result. [Toolchain observation](evidence/P0-06-native-execution/toolchain.txt)
 
 ## Validate the playbook
 
@@ -90,24 +91,24 @@ python3 -m unittest discover -s scripts/tests -v
 
 These commands check documentation, requirement and roadmap coverage, dependencies, state/evidence integrity, and the validator's rejection of invalid plans. They do not build or test an iOS application. Run `make foundation-check` for the available offline Swift, Python and Deno checks; its prerequisites and scope are documented in [foundation checks](scripts/README-foundation.md). ProductFeatures and rendered UI checks have separate component evidence. This does not pass a phase or release gate.
 
-The additional P0 tooling is runnable now:
+Run the available P0 component checks from the project root. Send new output to a fresh scratch directory and preserve the archived reports.
 
 ```sh
+p0_output=$(mktemp -d "${TMPDIR:-/tmp}/weight-loss-p0.XXXXXX")
 python3 scripts/validate_contracts.py
 python3 -m unittest discover -s Resources/Review -v
-python3 scripts/doctor.py --output evidence/P0-05-toolchain/doctor.json
-python3 scripts/mutation_test.py --plan config/mutation-plan.P0.json --output evidence/P0-05-toolchain/mutations.json
-python3 scripts/phase_gate.py --phase P0 --plan config/mutation-plan.P0.json --mutations evidence/P0-05-toolchain/mutations.json
+python3 scripts/doctor.py --config config/toolchain.P0-local.json --output "$p0_output/doctor.json"
+python3 scripts/mutation_test.py --plan config/mutation-plan.P0-python-prerequisites.json --output "$p0_output/python-prerequisites.json"
 ```
 
-`doctor` and the phase barrier intentionally return failure while prerequisites
-remain unavailable. The current mutation plan covers four new Python tools only
-and declares incomplete phase scope. A future complete P0 mutation plan needs
-reviewed coverage of all executable phase work, including earlier tooling. The
-runner uses trusted test commands in temporary working copies; it is not an OS
-sandbox, and its timeout does not promise termination of arbitrary child process
-trees. Output is file-backed with a bounded retained tail; disk usage still depends
-on the trusted command and timeout. No native/backend/clinical result is implied.
+The reference doctor reports unresolved locks with a nonzero exit. The Python
+prerequisite plan can establish only its component result. P0 requires a
+complete, independently approved mixed report covering the assigned Python,
+Swift host, native SwiftUI and browser sources. The mutation runner executes
+trusted test commands in temporary working copies. The timeout applies to the
+observed process. Output is file-backed with a bounded retained tail, and disk
+usage depends on the command and timeout.
+[Whole-phase qualification](docs/phase-execution.md#qualifying-the-whole-phase)
 
 ## Initial implementation sequence
 
