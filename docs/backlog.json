@@ -4587,7 +4587,8 @@
         "evidence/P0-06-latest-native-regression/independent-test.txt",
         "evidence/P0-06-layout-contrast/independent-test.txt",
         "evidence/P0-06-data-status-race/independent-review.json",
-        "evidence/P0-06-data-status-race/independent-test.txt"
+        "evidence/P0-06-data-status-race/independent-test.txt",
+        "evidence/P0-06-global-add-target/independent-test.json"
       ],
       "handoff": "docs/handoffs/P0-06-prototype-readiness.md",
       "qa_case_ids": [
@@ -4616,7 +4617,7 @@
         "docs/handoffs/P0-06-current-navigation-evidence.md",
         "docs/handoffs/P0-06-native-navigation-prototype.md"
       ],
-      "blocker": "O010: The frozen 26-case simulator baseline passed. Independent Release checks cover compact and large displays, contrast, End at all 12 system text sizes, key routes at standard and largest text, and End with Bold Text, Differentiate Without Color and Reduce Motion. End, Food draft correction and History also passed with verified zero simulator volume, effective Reduce Motion and unavailable haptic playback. Owned keyboard diagnostics verify printable input and Settings restoration. Full Keyboard Access traversal still needs a Device Hub keyboard session. The remaining simulator variants and actual findings from six consenting adults, including accessibility input, are pending. D045 assigns physical checks to P10-03 and D039 assigns exact competitor order to parity review.",
+      "blocker": "O010: The frozen 26-case simulator baseline passed. Independent Release checks cover compact and large displays, contrast, End at all 12 system text sizes, key routes at standard and largest text, and End with Bold Text, Differentiate Without Color and Reduce Motion. Global Add opened a fresh chooser for all 64 directional taps in the four standard and largest simulator configurations. End, Food draft correction and History also passed with verified zero simulator volume, effective Reduce Motion and unavailable haptic playback. Owned keyboard diagnostics verify printable input and Settings restoration. Full Keyboard Access traversal still needs a Device Hub keyboard session. The remaining simulator variants and actual findings from six consenting adults, including accessibility input, are pending. D045 assigns physical checks to P10-03 and D039 assigns exact competitor order to parity review.",
       "component_reviews": [
         {
           "task_id": "P0-06-native-navigation-prototype",
@@ -4770,6 +4771,13 @@
           "state": "verified",
           "review_evidence": "evidence/P0-06-route-contrast/independent-review.json",
           "handoff": "docs/handoffs/P0-06-route-contrast.md"
+        },
+        {
+          "task_id": "P0-06-global-add-target",
+          "scope": "All 64 directional 44-point Add touch samples and chooser dismissals passed in four standard and largest Release simulator configurations. The physical touch checks remain pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-global-add-target/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-global-add-target.md"
         },
         {
           "task_id": "P0-06-system-dynamic-type",
