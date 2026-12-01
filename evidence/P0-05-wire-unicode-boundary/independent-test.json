@@ -1,0 +1,40 @@
+{
+  "commit": "f72a5c0598b4f30b811fe2a2b14b413345a940af",
+  "prior_report_sha256": "5627917476d8c777012abe9cc846ba8b02e224a85173231de8e9fa4a29fdf109",
+  "raw_report_sha256": "b76591c10a4bb4b95ae58e379e51c7388a784d5f01935c852916072732c0e7a9",
+  "baseline": {
+    "ran": 50,
+    "skipped": 0,
+    "summary": "OK",
+    "fixture_failure": false
+  },
+  "complete_results": true,
+  "counts": {
+    "killed": 138
+  },
+  "exact_score": "1",
+  "prior_survivors": [
+    {
+      "key": [
+        "scripts/validate_contracts.py",
+        1664,
+        1,
+        "LtE",
+        "Lt"
+      ],
+      "line": 85,
+      "prior": "survived",
+      "new": "killed",
+      "observed": {
+        "ran": 50,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "output_excerpt": "..................................F...............\n======================================================================\nFAIL: test_raw_json_highest_surrogate_boundary (test_validate_contracts.ContractSuiteTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-mnk6zfa6/project/scripts/tests/test_validate_contracts.py\", line 432, in test_raw_json_highest_surrogate_boundary\n    contracts.parse_wire_json(r'{\"x\":\"\\udfff\"}')\nAssertionError: ContractError not raised\n\n----------------------------------------------------------------------\nRan 50 tests in 0.347s\n\nFAILED (failures=1)\n"
+    }
+  ],
+  "remaining_survivors": [],
+  "inconclusive_results": [],
+  "component_gate_issues": []
+}
