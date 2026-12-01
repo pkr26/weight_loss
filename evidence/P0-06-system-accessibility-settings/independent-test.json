@@ -1,0 +1,330 @@
+{
+  "revision": "d955c4132fc602aa139a2cf07b4b451087dd4af2",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "19F7BD96-FF5B-4F92-9BDE-FCC550168532",
+    "deviceName": "Weight Loss P0 Independent System Accessibility Final",
+    "modelName": "iPhone 13 mini",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "unmodified_reference_settings": {
+    "appearance": "light",
+    "content_size": "large",
+    "increase_contrast": "disabled"
+  },
+  "case_results": [
+    {
+      "case": "stock",
+      "flags": {
+        "boldText": false,
+        "differentiateWithoutColor": false,
+        "reduceMotion": false,
+        "swiftUIBoldText": false,
+        "swiftUIDifferentiateWithoutColor": false,
+        "swiftUIReduceMotion": false,
+        "testCase": "stock"
+      },
+      "settings_switch_records": [
+        {
+          "name": "Bold Text",
+          "prior": false,
+          "observed": false,
+          "attachment": "797331F8-DC18-4F44-8789-7DBB6D1E7BDF.txt"
+        },
+        {
+          "name": "Differentiate Without Color",
+          "prior": false,
+          "observed": false,
+          "attachment": "7A14B0C7-9538-4117-9E2B-99E5B55EB193.txt"
+        },
+        {
+          "name": "Reduce Motion",
+          "prior": false,
+          "observed": false,
+          "attachment": "A2EAD5EE-1C2F-41F1-810E-771CEE572849.txt"
+        }
+      ],
+      "settings_switch_taps": [],
+      "snapshot_sha256": "ecedae3a070d5bcd15b1e88ba89fbe1db7c14486797e45d12a17af0d6aa92e63",
+      "end_frame_pt": [
+        16.0,
+        271.0,
+        145.33333333333331,
+        58.0
+      ],
+      "scroll_viewport_pt": [
+        0.0,
+        210.66666666666666,
+        375.0,
+        518.3333333333333
+      ],
+      "geometry_attachment": "4EC44304-CF5C-40B9-B25D-4B4DF7845591.txt",
+      "end_label_expected_by_passing_method": "End sample fast",
+      "end_notice_step": "Checking `Expect predicate `label CONTAINS \"No fast exists or was changed\"` for object \"study.notice\" StaticText`"
+    },
+    {
+      "case": "bold",
+      "flags": {
+        "boldText": true,
+        "differentiateWithoutColor": false,
+        "reduceMotion": false,
+        "swiftUIBoldText": true,
+        "swiftUIDifferentiateWithoutColor": false,
+        "swiftUIReduceMotion": false,
+        "testCase": "bold"
+      },
+      "settings_switch_records": [
+        {
+          "name": "Bold Text",
+          "prior": false,
+          "observed": true,
+          "attachment": "02D9A269-9B89-448F-81CE-F0A9FB372734.txt"
+        },
+        {
+          "name": "Differentiate Without Color",
+          "prior": false,
+          "observed": false,
+          "attachment": "C0B0C857-4FBF-4E66-AE0C-8536D63162F9.txt"
+        },
+        {
+          "name": "Reduce Motion",
+          "prior": false,
+          "observed": false,
+          "attachment": "8973E0D6-FDE0-4A42-BA79-95E4E4A29240.txt"
+        }
+      ],
+      "settings_switch_taps": [
+        "Tap \"0\" Switch"
+      ],
+      "snapshot_sha256": "93a48871e37e757a85df0c3def5ba39e89e213873b59073bac141afb6aabfad6",
+      "end_frame_pt": [
+        16.0,
+        271.0,
+        150.66666666666666,
+        58.0
+      ],
+      "scroll_viewport_pt": [
+        0.0,
+        210.66666666666666,
+        375.0,
+        518.3333333333333
+      ],
+      "geometry_attachment": "8E5E4E50-538B-43B7-8274-27DE40C7119D.txt",
+      "end_label_expected_by_passing_method": "End sample fast",
+      "end_notice_step": "Checking `Expect predicate `label CONTAINS \"No fast exists or was changed\"` for object \"study.notice\" StaticText`"
+    },
+    {
+      "case": "differentiate",
+      "flags": {
+        "boldText": false,
+        "differentiateWithoutColor": true,
+        "reduceMotion": false,
+        "swiftUIBoldText": false,
+        "swiftUIDifferentiateWithoutColor": true,
+        "swiftUIReduceMotion": false,
+        "testCase": "differentiate"
+      },
+      "settings_switch_records": [
+        {
+          "name": "Bold Text",
+          "prior": true,
+          "observed": false,
+          "attachment": "7048AE3E-80FB-49B5-B5BB-A7A2A06FF60C.txt"
+        },
+        {
+          "name": "Differentiate Without Color",
+          "prior": false,
+          "observed": true,
+          "attachment": "7C1A2528-29FC-4372-9516-6D91CDABFB16.txt"
+        },
+        {
+          "name": "Reduce Motion",
+          "prior": false,
+          "observed": false,
+          "attachment": "581A28D6-F39E-4360-95CD-475C823E4BA8.txt"
+        }
+      ],
+      "settings_switch_taps": [
+        "Tap \"1\" Switch",
+        "Tap \"0\" Switch"
+      ],
+      "snapshot_sha256": "fc8909879e696c49455ebbab45762e98066bb74ce5b9ab4235ec7ef82d3c7b4e",
+      "end_frame_pt": [
+        16.0,
+        271.0,
+        145.33333333333331,
+        58.0
+      ],
+      "scroll_viewport_pt": [
+        0.0,
+        210.66666666666666,
+        375.0,
+        518.3333333333333
+      ],
+      "geometry_attachment": "A3799185-EC71-4D2C-911B-F0C5BBBA0E07.txt",
+      "end_label_expected_by_passing_method": "End sample fast",
+      "end_notice_step": "Checking `Expect predicate `label CONTAINS \"No fast exists or was changed\"` for object \"study.notice\" StaticText`"
+    },
+    {
+      "case": "motion",
+      "flags": {
+        "boldText": false,
+        "differentiateWithoutColor": false,
+        "reduceMotion": true,
+        "swiftUIBoldText": false,
+        "swiftUIDifferentiateWithoutColor": false,
+        "swiftUIReduceMotion": true,
+        "testCase": "motion"
+      },
+      "settings_switch_records": [
+        {
+          "name": "Bold Text",
+          "prior": false,
+          "observed": false,
+          "attachment": "2811ECA1-7DB1-4704-BCC4-75DC4F654641.txt"
+        },
+        {
+          "name": "Differentiate Without Color",
+          "prior": true,
+          "observed": false,
+          "attachment": "CE7A56E1-B381-45ED-B7D8-7915DC018EBE.txt"
+        },
+        {
+          "name": "Reduce Motion",
+          "prior": false,
+          "observed": true,
+          "attachment": "EC9A2736-B08E-4A34-B32E-7DA472585D3B.txt"
+        }
+      ],
+      "settings_switch_taps": [
+        "Tap \"1\" Switch",
+        "Tap \"0\" Switch"
+      ],
+      "snapshot_sha256": "bf6a190a00c6e669a021a8cf73eb142a7f7277d91c899da1b254570a7cf324f6",
+      "end_frame_pt": [
+        16.0,
+        271.0,
+        145.33333333333331,
+        58.0
+      ],
+      "scroll_viewport_pt": [
+        0.0,
+        210.66666666666666,
+        375.0,
+        518.3333333333333
+      ],
+      "geometry_attachment": "CE9138F2-FEF6-4BE8-9375-20E750A0D895.txt",
+      "end_label_expected_by_passing_method": "End sample fast",
+      "end_notice_step": "Checking `Expect predicate `label CONTAINS \"No fast exists or was changed\"` for object \"study.notice\" StaticText`"
+    },
+    {
+      "case": "combined",
+      "flags": {
+        "boldText": true,
+        "differentiateWithoutColor": true,
+        "reduceMotion": true,
+        "swiftUIBoldText": true,
+        "swiftUIDifferentiateWithoutColor": true,
+        "swiftUIReduceMotion": true,
+        "testCase": "combined"
+      },
+      "settings_switch_records": [
+        {
+          "name": "Bold Text",
+          "prior": false,
+          "observed": true,
+          "attachment": "D3FBB4C6-E7E0-4AFF-B46D-FF48C94E2E09.txt"
+        },
+        {
+          "name": "Differentiate Without Color",
+          "prior": false,
+          "observed": true,
+          "attachment": "30FCC6ED-32F8-4C2E-95E7-43232F688049.txt"
+        },
+        {
+          "name": "Reduce Motion",
+          "prior": true,
+          "observed": true,
+          "attachment": "72024BB2-E43C-48B8-8A26-2FA978E0AA4C.txt"
+        }
+      ],
+      "settings_switch_taps": [
+        "Tap \"0\" Switch",
+        "Tap \"0\" Switch"
+      ],
+      "snapshot_sha256": "1c60c143ab49ffdf42baed7181ec5722dd124c541f6f27eee09fbdd1c4d69d2f",
+      "end_frame_pt": [
+        16.0,
+        271.0,
+        150.66666666666666,
+        58.0
+      ],
+      "scroll_viewport_pt": [
+        0.0,
+        210.66666666666666,
+        375.0,
+        518.3333333333333
+      ],
+      "geometry_attachment": "64CFAD86-C080-4A9E-85DF-09F82A320140.txt",
+      "end_label_expected_by_passing_method": "End sample fast",
+      "end_notice_step": "Checking `Expect predicate `label CONTAINS \"No fast exists or was changed\"` for object \"study.notice\" StaticText`"
+    },
+    {
+      "case": "restored",
+      "flags": {
+        "boldText": false,
+        "differentiateWithoutColor": false,
+        "reduceMotion": false,
+        "swiftUIBoldText": false,
+        "swiftUIDifferentiateWithoutColor": false,
+        "swiftUIReduceMotion": false,
+        "testCase": "restored"
+      },
+      "settings_switch_records": [
+        {
+          "name": "Bold Text",
+          "prior": true,
+          "observed": false,
+          "attachment": "06BF9992-65E0-4E07-BD15-DC3245283F27.txt"
+        },
+        {
+          "name": "Differentiate Without Color",
+          "prior": true,
+          "observed": false,
+          "attachment": "19C95736-552A-4F20-B3A2-B32609AE3ED4.txt"
+        },
+        {
+          "name": "Reduce Motion",
+          "prior": true,
+          "observed": false,
+          "attachment": "696C68DF-00D0-4C22-AE60-9FB5C9191D40.txt"
+        }
+      ],
+      "settings_switch_taps": [
+        "Tap \"1\" Switch",
+        "Tap \"1\" Switch",
+        "Tap \"1\" Switch"
+      ],
+      "snapshot_sha256": "cae3bdf4159a7336ed464bbab192c0a173a0d6be626f192a2db5defa6eb76891",
+      "end_frame_pt": [
+        16.0,
+        271.0,
+        145.33333333333331,
+        58.0
+      ],
+      "scroll_viewport_pt": [
+        0.0,
+        210.66666666666666,
+        375.0,
+        518.3333333333333
+      ],
+      "geometry_attachment": "6F2C806B-709B-4AC9-ACD7-A07264831250.txt",
+      "end_label_expected_by_passing_method": "End sample fast",
+      "end_notice_step": "Checking `Expect predicate `label CONTAINS \"No fast exists or was changed\"` for object \"study.notice\" StaticText`"
+    }
+  ],
+  "summary_sha256": "3e8576f66fcb3b02dcc4f04cdb288402aaafaafd6fdd1791c3291b5da4ac6e79",
+  "test_log_sha256": "474062e416db01b3e211dbc78ca340b05a8c9e0625d5042c78904947c86d8821"
+}

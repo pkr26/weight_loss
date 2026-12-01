@@ -4616,7 +4616,7 @@
         "docs/handoffs/P0-06-current-navigation-evidence.md",
         "docs/handoffs/P0-06-native-navigation-prototype.md"
       ],
-      "blocker": "O010: The frozen 26-case simulator baseline passed. Independent Release checks covered compact and large displays, Increase Contrast, End at all 12 system text sizes on compact iPhone, and key routes at standard and largest text. Remaining simulator accessibility variants and actual findings from six consenting adults, including accessibility input, are pending. D045 assigns physical checks to P10-03 and D039 assigns exact competitor order to parity review.",
+      "blocker": "O010: The frozen 26-case simulator baseline passed. Independent Release checks cover compact and large displays, contrast, End at all 12 system text sizes, key routes at standard and largest text, and End with Bold Text, Differentiate Without Color and Reduce Motion. The remaining simulator variants and actual findings from six consenting adults, including accessibility input, are pending. D045 assigns physical checks to P10-03 and D039 assigns exact competitor order to parity review.",
       "component_reviews": [
         {
           "task_id": "P0-06-native-navigation-prototype",
@@ -4735,6 +4735,13 @@
           "state": "verified",
           "review_evidence": "evidence/P0-06-simulator-increased-contrast/matrix.json",
           "handoff": "docs/handoffs/P0-06-simulator-increased-contrast.md"
+        },
+        {
+          "task_id": "P0-06-system-accessibility-settings",
+          "scope": "Six compact Release system settings configurations with UIKit and SwiftUI observations and actionable End.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-system-accessibility-settings/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-system-accessibility-settings.md"
         },
         {
           "task_id": "P0-06-system-dynamic-type",
