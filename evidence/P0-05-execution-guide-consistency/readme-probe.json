@@ -1,0 +1,98 @@
+{
+  "/bin/sh real_mktemp_with_nonzero_tools": {
+    "exit": 7,
+    "requests": [
+      [
+        "scripts/validate_contracts.py"
+      ],
+      [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Resources/Review",
+        "-v"
+      ],
+      [
+        "scripts/doctor.py",
+        "--config",
+        "config/toolchain.P0-local.json",
+        "--output",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-guide-consistency-final-independent.3EaYMkHN/sh-real_mktemp_with_nonzero_tools with spaces/weight-loss-p0.A0vM27/doctor.json"
+      ],
+      [
+        "scripts/mutation_test.py",
+        "--plan",
+        "config/mutation-plan.P0-python-prerequisites.json",
+        "--output",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-guide-consistency-final-independent.3EaYMkHN/sh-real_mktemp_with_nonzero_tools with spaces/weight-loss-p0.A0vM27/python-prerequisites.json"
+      ]
+    ],
+    "stderr": ""
+  },
+  "/bin/sh mktemp_cannot_create_directory": {
+    "exit": 1,
+    "requests": [
+      [
+        "scripts/validate_contracts.py"
+      ],
+      [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Resources/Review",
+        "-v"
+      ]
+    ],
+    "stderr": "mktemp: mkdtemp failed on /Users/tim/Library/Caches/weight-loss-dev-tools/p0-guide-consistency-final-independent.3EaYMkHN/sh-mktemp_cannot_create_directory with spaces/absent/weight-loss-p0.1UlzpO: No such file or directory\nCould not create a directory for P0 reports.\n"
+  },
+  "/bin/zsh real_mktemp_with_nonzero_tools": {
+    "exit": 7,
+    "requests": [
+      [
+        "scripts/validate_contracts.py"
+      ],
+      [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Resources/Review",
+        "-v"
+      ],
+      [
+        "scripts/doctor.py",
+        "--config",
+        "config/toolchain.P0-local.json",
+        "--output",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-guide-consistency-final-independent.3EaYMkHN/zsh-real_mktemp_with_nonzero_tools with spaces/weight-loss-p0.lz7JP8/doctor.json"
+      ],
+      [
+        "scripts/mutation_test.py",
+        "--plan",
+        "config/mutation-plan.P0-python-prerequisites.json",
+        "--output",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-guide-consistency-final-independent.3EaYMkHN/zsh-real_mktemp_with_nonzero_tools with spaces/weight-loss-p0.lz7JP8/python-prerequisites.json"
+      ]
+    ],
+    "stderr": ""
+  },
+  "/bin/zsh mktemp_cannot_create_directory": {
+    "exit": 1,
+    "requests": [
+      [
+        "scripts/validate_contracts.py"
+      ],
+      [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Resources/Review",
+        "-v"
+      ]
+    ],
+    "stderr": "mktemp: mkdtemp failed on /Users/tim/Library/Caches/weight-loss-dev-tools/p0-guide-consistency-final-independent.3EaYMkHN/zsh-mktemp_cannot_create_directory with spaces/absent/weight-loss-p0.LSRyyW: No such file or directory\nCould not create a directory for P0 reports.\n"
+  }
+}
