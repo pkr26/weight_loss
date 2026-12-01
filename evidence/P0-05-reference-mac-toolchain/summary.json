@@ -1,0 +1,41 @@
+{
+  "commit": "5d4dd2733c683a1ca4c824cffabf341cf5a9d646",
+  "doctor": {
+    "report": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-reference-mac-independent.sFHSrepv/doctor.json",
+    "observations_passed": 12,
+    "state": false,
+    "exit": 1,
+    "unresolved": [
+      "Run the independently pinned Apple CI guard on the actual hosted runner.",
+      "Complete the container runtime and local database/Edge image compatibility and license evidence."
+    ]
+  },
+  "tools_and_licenses_verified": [
+    "deno",
+    "swiftformat",
+    "swiftlint",
+    "xcodegen"
+  ],
+  "watchsimulator_sdk_drift": {
+    "id": "watchsimulator_sdk",
+    "command": [
+      "xcrun",
+      "--sdk",
+      "watchsimulator",
+      "--show-sdk-version"
+    ],
+    "expected": "27.1",
+    "state": "version_mismatch",
+    "exit_code": 0,
+    "output": "27.2"
+  },
+  "swiftlint_exit_codes": [
+    0,
+    2
+  ],
+  "swiftformat_exit_codes": [
+    0,
+    1
+  ],
+  "developer_dir_before_and_after": "/Applications/Xcode.app/Contents/Developer"
+}
