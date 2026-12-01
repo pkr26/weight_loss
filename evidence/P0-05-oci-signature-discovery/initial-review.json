@@ -1,0 +1,125 @@
+{
+  "revision": "7d1ff6ec42cd3a61fcf867eb7ccc9ef083230fb5",
+  "script_sha256": "8a5c82dc5fb830931251d1ff261c77ed669288e24d1bbf7ae906577d22626816",
+  "recorded_public_observations_sha256": "84cdaf69fc80097d0bef360cd6bf58afa66ff7f35adc5a1593e96bd84840d407",
+  "observed_controls": {
+    "verified-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "valid-legacy-candidate": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "transport-control": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "retry-exhausted": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 9,
+      "retry_delays": [
+        1,
+        3
+      ]
+    },
+    "oci-404-fallback": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 8,
+      "retry_delays": []
+    },
+    "pagination-conservative": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "wrong-pinned-digest": {
+      "status": "inconclusive",
+      "complete": null,
+      "fake_token_emitted": false,
+      "requests": 5,
+      "retry_delays": []
+    },
+    "raw-content-type-echo": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": true,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "artifact-type-echo": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": true,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "schema-only-legacy": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "float-schema-referrers": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "non-json-numeral-referrers": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "truncated-content-length-referrers": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    }
+  },
+  "scope": "Exact source and archive review with offline faked replies and stdlib HTTP parser. No live requests, simulators, or repository changes.",
+  "role": "independent code review",
+  "verdict": "RED",
+  "findings": [
+    {
+      "category": "token confidentiality",
+      "evidence": "Only synthetic token used. The exact code emits it if echoed in Content-Type or OCI referrer artifactType."
+    },
+    {
+      "category": "typed JSON and manifest validation",
+      "evidence": "An incomplete schema-only legacy document becomes a candidate. Numeric 2.0 and forbidden NaN accept an empty referrer list and permit a none-observed claim."
+    },
+    {
+      "category": "HTTP transport integrity",
+      "evidence": "The actual buffered HTTPResponse returns a complete JSON prefix after premature EOF before Content-Length. download accepts it and scan claims none observed."
+    }
+  ],
+  "preserved_public_scope": "All four locked subject digests, two BuildKit-only attachments, one rate-limit retry before definitive 404, and four bounded none-observed records. No publisher signature verification.",
+  "primary_references": [
+    "https://github.com/opencontainers/distribution-spec/blob/v1.1.1/spec.md#listing-referrers",
+    "https://github.com/opencontainers/image-spec/blob/v1.1.1/manifest.md",
+    "https://github.com/sigstore/cosign/blob/v2.5.0/pkg/oci/remote/remote.go#L98-L123",
+    "https://docs.aws.amazon.com/AmazonECR/latest/public/public-registries.html"
+  ]
+}

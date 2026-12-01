@@ -1,0 +1,63 @@
+{
+  "archive_summary": {
+    "edge_runtime": {
+      "known_attachment_verified": true,
+      "legacy_attempts": {
+        "index": [
+          404
+        ],
+        "manifest": [
+          429,
+          404
+        ]
+      },
+      "subjects_verified": 2
+    },
+    "postgres": {
+      "known_attachment_verified": true,
+      "legacy_attempts": {
+        "index": [
+          404
+        ],
+        "manifest": [
+          404
+        ]
+      },
+      "subjects_verified": 2
+    }
+  },
+  "archived_matching_known_provenance_references": 2,
+  "archived_observation_time": "2026-12-01T21:33:26+00:00",
+  "archived_original_lock_subjects_verified": 4,
+  "archived_public_observation_sha256": "9db777d4f623e95cb01bbb01295a714b26506a4adb4c05863689e169baf54d90",
+  "archived_subjects_match_earlier_independent_public_gets": true,
+  "fixture_control_cases": 46,
+  "fixture_control_cases_matching_expected": 41,
+  "fixture_control_failures": [
+    "header-framing-unknown-transfer-encoding",
+    "header-framing-duplicate-conflicting-transfer-encoding",
+    "header-framing-truncated-chunked-body",
+    "invalid-whitespace-media-type-not-a-candidate",
+    "accepted-token-equal-to-redaction-marker-content"
+  ],
+  "fixture_control_report_sha256": "36e28ed6174eb0b2f3b0b6d98eda33a1caf3d5715c9010922cbc8eb69d059e6e",
+  "fresh_actual_public_queries": 0,
+  "lock_checks": [
+    {
+      "file": "toolchain.P0-supabase-images.json",
+      "reject_before_any_request": true
+    },
+    {
+      "file": "toolchain.P0-image-license-inventory.json",
+      "reject_before_any_request": true
+    }
+  ],
+  "prior_red_receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-oci-discovery-independent.zHhlddFj/independent-initial-verdict.json",
+  "prior_red_receipt_sha256": "dfa9bd3e2a4a7e34af0c52ee96658fd9b08e7c82a77cc7f6ce64929dbacd3db0",
+  "publisher_signature_verified": false,
+  "raw_actual_tokens_persisted": false,
+  "revision": "d962a43515b9f2604ff71f6161cc83cec348de9a",
+  "scanner_sha256": "4ad3f31ea7e492387bfa16f443d4e24275f59d8352ccd0b36ce4cb5747a8650f",
+  "scope": "P0-05 public OCI publisher artifact discovery",
+  "verdict": "RED"
+}

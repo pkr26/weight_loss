@@ -4282,6 +4282,7 @@
         "evidence/P0-05-edge-rust-vendored/independent-test.json",
         "evidence/P0-05-edge-compiler-runtime/independent-test.json",
         "evidence/P0-05-edge-relocation-values/independent-test.json",
+        "evidence/P0-05-oci-signature-discovery/independent-test.json",
         "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
         "evidence/P0-05-native-end-control-cardinality/independent-test.json",
         "evidence/P0-05-native-confirmed-campaign/independent-test.json",
@@ -4297,6 +4298,13 @@
       "security_control_ids": [],
       "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A subsequent 66-candidate run retained 15 outcomes and no score. The preceding sealed 67-candidate run retained 61 engine assertion labels, five survivors and one uncovered point without confirmation records. Its observations remain unadmitted for phase scoring. The independent stock suite passed all 29 methods on the revised test tree. A fresh 67-point native run with assertion retesting has started. Its terminal results, whole-phase mutation qualification, hosted Apple CI, the minimum Apple simulator runtime, and remaining bundled PostgreSQL and Edge attribution and notices are open.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-oci-signature-discovery",
+          "scope": "Public referrer and legacy signature tag observations for four pinned OCI subjects. Manifests and two BuildKit provenance attachments matched. Publisher authenticity and license attribution remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-oci-signature-discovery/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-oci-signature-discovery.md"
+        },
         {
           "task_id": "P0-05-edge-relocation-values",
           "scope": "Exact linked and archive operands for 14 ARM64 relocations. Five data-address pairs and four branches resolve with file, section, dynamic table, symbol and version bindings. Runtime selection and full image provenance remain open.",

@@ -9,6 +9,7 @@ Both OCI attachment statements bind their image manifests and use the
 SLSA provenance predicate. Publisher signatures remain unverified.
 [Inventory lock](../../config/toolchain.P0-image-license-inventory.json)
 [Independent results](../../evidence/P0-05-supabase-image-license-inventory/independent-test.json)
+[Public artifact discovery](P0-05-oci-signature-discovery.md)
 
 PostgreSQL has 326 scanner entries. All 40 Alpine installed package names
 and versions matched. The inventory retains 284 rows without scanner

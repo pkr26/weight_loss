@@ -1,0 +1,148 @@
+{
+  "revision": "d962a43515b9f2604ff71f6161cc83cec348de9a",
+  "script_sha256": "4ad3f31ea7e492387bfa16f443d4e24275f59d8352ccd0b36ce4cb5747a8650f",
+  "recorded_public_observations_sha256": "9db777d4f623e95cb01bbb01295a714b26506a4adb4c05863689e169baf54d90",
+  "observed_controls": {
+    "verified-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "valid-legacy-candidate": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "transport-control": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "retry-exhausted": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 9,
+      "retry_delays": [
+        1,
+        3
+      ]
+    },
+    "oci-404-fallback": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 8,
+      "retry_delays": []
+    },
+    "pagination-conservative": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "wrong-pinned-digest": {
+      "status": "inconclusive",
+      "complete": null,
+      "fake_token_emitted": false,
+      "requests": 3,
+      "retry_delays": []
+    },
+    "raw-content-type-echo": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "artifact-type-echo": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "schema-only-legacy": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "float-schema-referrers": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "non-json-numeral-referrers": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "truncated-content-length-referrers": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "legal-unrecognized-media": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "invalid-media-accepted": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "invalid-chunked-framing-accepted": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "non-utf8-json-accepted": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "cross-scope-bearer-echo": {
+      "other_scope_token_emitted": true,
+      "current_scope_token_emitted": false
+    }
+  },
+  "scope": "Exact source and archive review with offline faked replies and stdlib HTTP parser. No live requests, simulators, or repository changes.",
+  "role": "independent code review",
+  "verdict": "RED",
+  "prior_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-oci-signature-review.5ISB2Bva/independent-code-review.json",
+  "retained_public_observation": "All four locked subject digests verified. Two known BuildKit attachments, with checksum-pinned lookup, remain classified as provenance. Recorded legacy probes all end 404/MANIFEST_UNKNOWN; a retained Edge ARM64 429 precedes one retry. Publisher signature unverified.",
+  "findings": [
+    "Top-level verification emits another repository's accepted bearer if echoed during a later repository scan. Same-repository redaction is effective.",
+    "Malformed double-chunking response frames with no Content-Length can be classified as valid empty referrers and yield none observed.",
+    "Malformed media type strings qualify as a complete referrer list. UTF-16 JSON on the wire is accepted and can yield none observed."
+  ],
+  "references": [
+    "https://github.com/opencontainers/image-spec/blob/v1.1.1/descriptor.md",
+    "https://www.rfc-editor.org/rfc/rfc9112.html#section-6.1",
+    "https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1"
+  ]
+}

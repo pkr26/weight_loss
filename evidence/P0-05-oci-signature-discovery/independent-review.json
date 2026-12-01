@@ -1,0 +1,216 @@
+{
+  "revision": "e270aa58b013434c23efad085be612ed7e5d9b10",
+  "script_sha256": "1ba6f4b6cb757885a2278334b7c02266b49f2d96fda95584230f876e74ac7f96",
+  "recorded_public_observations_sha256": "f31400a3e9d2a8b5cb818dc8fa791363f36704aa52738740fcc1e61dfc13580b",
+  "observed_controls": {
+    "verified-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "valid-legacy-candidate": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "transport-control": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "retry-exhausted": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 9,
+      "retry_delays": [
+        1,
+        3
+      ]
+    },
+    "oci-404-fallback": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 8,
+      "retry_delays": []
+    },
+    "pagination-conservative": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "wrong-pinned-digest": {
+      "status": "inconclusive",
+      "complete": null,
+      "fake_token_emitted": false,
+      "requests": 3,
+      "retry_delays": []
+    },
+    "raw-content-type-echo": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "artifact-type-echo": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "schema-only-legacy": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "float-schema-referrers": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "non-json-numeral-referrers": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "truncated-content-length-referrers": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "legal-unrecognized-media": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "invalid-media": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "invalid-chunked-framing": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "non-utf8-json": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "cross-scope-bearer-echo": {
+      "other_scope_token_emitted": false,
+      "current_scope_token_emitted": false
+    },
+    "plain-chunked-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "plain-chunked-platform-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "plain-chunked-http-error-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "truncated-chunk-terminal": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "wrong-chunk-size": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "unproved-close-framing": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "out-of-int64-descriptor": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "http10-chunked-normal-rejected": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "http10-chunked-httperror-rejected": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "http10-fixed-normal-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "http10-fixed-httperror-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    }
+  },
+  "scope": "Exact source and archive review with offline faked replies and stdlib HTTP parser. No live requests, simulators, or repository changes.",
+  "role": "independent code review",
+  "verdict": "GREEN",
+  "prior_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-oci-signature-framing-review.0I8rwjRP/independent-code-review.json",
+  "approved_scope": "Public OCI artifact discovery only. Recorded GETs verify four subjects, two BuildKit attachments, and bounded absence of signature candidates at the checked locations. Publisher signature, publisher identity and alternate stores remain unverified.",
+  "reference": "https://www.rfc-editor.org/rfc/rfc9112.html#section-6.1"
+}

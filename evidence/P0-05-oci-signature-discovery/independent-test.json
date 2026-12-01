@@ -1,0 +1,67 @@
+{
+  "archive_summary": {
+    "edge_runtime": {
+      "known_attachment_verified": true,
+      "legacy_attempts": {
+        "index": [
+          404
+        ],
+        "manifest": [
+          404
+        ]
+      },
+      "subjects_verified": 2
+    },
+    "postgres": {
+      "known_attachment_verified": true,
+      "legacy_attempts": {
+        "index": [
+          429,
+          404
+        ],
+        "manifest": [
+          404
+        ]
+      },
+      "subjects_verified": 2
+    }
+  },
+  "archived_matching_known_provenance_references": 2,
+  "archived_observation_bytes_identical_to_previous_candidate": true,
+  "archived_observation_time": "2026-12-01T21:39:57+00:00",
+  "archived_original_lock_subjects_verified": 4,
+  "archived_public_observation_sha256": "f31400a3e9d2a8b5cb818dc8fa791363f36704aa52738740fcc1e61dfc13580b",
+  "fixture_control_cases": 55,
+  "fixture_control_cases_matching_expected": 55,
+  "fixture_control_report_sha256": "71970b32cea43be39dc8bf6616ef0b6eb774ac62558b7e4ec1d25f52cb0a45bb",
+  "fresh_actual_public_queries": 0,
+  "http10_protocol_controls": [
+    "http10-transfer-encoding-200-refused",
+    "http10-transfer-encoding-404-refused",
+    "http10-fixed-length-200-valid",
+    "http10-fixed-length-404-valid"
+  ],
+  "lock_checks": [
+    {
+      "file": "toolchain.P0-supabase-images.json",
+      "reject_before_any_request": true
+    },
+    {
+      "file": "toolchain.P0-image-license-inventory.json",
+      "reject_before_any_request": true
+    }
+  ],
+  "prior_tester_receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-oci-discovery-independent-b89151b.5aBgWtX2/independent-exact-verdict.json",
+  "prior_tester_receipt_sha256": "be7716ffd057eb69794a12460c22c632efccac09a8963622c73dda4fda4a4e3e",
+  "publisher_signature_verified": false,
+  "raw_actual_tokens_persisted": false,
+  "revision": "e270aa58b013434c23efad085be612ed7e5d9b10",
+  "scanner_sha256": "1ba6f4b6cb757885a2278334b7c02266b49f2d96fda95584230f876e74ac7f96",
+  "scope": "P0-05 public OCI publisher artifact discovery",
+  "superseded_b891_protocol_controls_sha256": "62b3b51ba198724dd9f23febf0b491b23e3c431a378043babc59666a9fb08f20",
+  "superseded_b891_reproduced_bad_http10_controls": [
+    "http10-transfer-encoding-200-refused",
+    "http10-transfer-encoding-404-refused"
+  ],
+  "verdict": "GREEN"
+}

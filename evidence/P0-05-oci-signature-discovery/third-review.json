@@ -1,0 +1,209 @@
+{
+  "revision": "b89151bee01e461aad0a4e0b31bb41ec7191eb53",
+  "script_sha256": "caa29bf2369086490fbd6488b7861fc63a942e574da04758eb5007cdb1e0a2e4",
+  "recorded_public_observations_sha256": "f31400a3e9d2a8b5cb818dc8fa791363f36704aa52738740fcc1e61dfc13580b",
+  "observed_controls": {
+    "verified-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "valid-legacy-candidate": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "transport-control": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "retry-exhausted": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 9,
+      "retry_delays": [
+        1,
+        3
+      ]
+    },
+    "oci-404-fallback": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 8,
+      "retry_delays": []
+    },
+    "pagination-conservative": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "wrong-pinned-digest": {
+      "status": "inconclusive",
+      "complete": null,
+      "fake_token_emitted": false,
+      "requests": 3,
+      "retry_delays": []
+    },
+    "raw-content-type-echo": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "artifact-type-echo": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "schema-only-legacy": {
+      "status": "inconclusive",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "float-schema-referrers": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "non-json-numeral-referrers": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "truncated-content-length-referrers": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "legal-unrecognized-media": {
+      "status": "candidate_or_unresolved_attachment",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "invalid-media": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "invalid-chunked-framing": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "non-utf8-json": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "cross-scope-bearer-echo": {
+      "other_scope_token_emitted": false,
+      "current_scope_token_emitted": false
+    },
+    "plain-chunked-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "plain-chunked-platform-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "plain-chunked-http-error-positive": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "truncated-chunk-terminal": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "wrong-chunk-size": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "unproved-close-framing": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "out-of-int64-descriptor": {
+      "status": "inconclusive",
+      "complete": false,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    },
+    "http10-chunked-accepted": {
+      "status": "none_observed_in_checked_locations",
+      "complete": true,
+      "fake_token_emitted": false,
+      "requests": 7,
+      "retry_delays": []
+    }
+  },
+  "scope": "Exact source and archive review with offline faked replies and stdlib HTTP parser. No live requests, simulators, or repository changes.",
+  "role": "independent code review",
+  "verdict": "RED",
+  "previous_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-oci-signature-revised-review.fs5oDxMn/independent-code-review.json",
+  "finding": "A plain, complete Transfer-Encoding chunked response parsed via an actual HTTP/1.0 HTTPResponse is accepted and permits claiming none observed. RFC 9112 section 6.1 specifically requires treating HTTP/1.0 plus Transfer-Encoding as faulty framing.",
+  "primary_reference": "https://www.rfc-editor.org/rfc/rfc9112.html#section-6.1",
+  "tracked_public_observation": {
+    "observed_at": "2026-12-01T21:39:57+00:00",
+    "verified_subjects": 4,
+    "known_provenance": 2,
+    "postgres_index_legacy_attempts": [
+      429,
+      404
+    ],
+    "edge_index_subject_attempts": [
+      429,
+      200
+    ],
+    "publisher_signature_verified": false
+  }
+}
