@@ -1,0 +1,52 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "AD355D89-FBF2-40EE-940E-87F8A5AA0A2B",
+        "deviceName" : "Weight Loss P0 Locale Presentation",
+        "modelName" : "iPhone 13 mini",
+        "osBuildNumber" : "24B8117",
+        "osVersion" : "27.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "NavigationStudy · Built with macOS 27.2.1",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1796130199.093,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796130149.981,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Invalid query - string identifier 'Declared study window: Nov 14, 2026 · sample day to Nov 18, 2026 · sample day, America/Phoenix. Source: your explicit sample selection.' exceeds maximum length of 128 characters. You can work around this limitation by constructing a query with a custom NSPredicate that specifies the property (label, title, value, placeholderValue, or identifier) to match against. (NSInternalInconsistencyException)",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "NavigationStudyUITests/testLocalePresentationPreservesStudyRoutes()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testLocalePresentationPreservesStudyRoutes",
+      "testName" : "testLocalePresentationPreservesStudyRoutes()"
+    }
+  ],
+  "title" : "Test - NavigationStudy",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}

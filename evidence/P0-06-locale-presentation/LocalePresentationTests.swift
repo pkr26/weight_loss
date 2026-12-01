@@ -108,7 +108,7 @@ extension NavigationStudyUITests {
         try openSection(app, id: "study.disruption", title: "A disrupted sample week", anchor: "study.adaptation.propose")
         try tap(app.buttons["Travel example"], in: app, requireScrollInterior: true)
         let expected = "Declared study window: Nov 14, 2026 · sample day to Nov 18, 2026 · sample day, America/Phoenix. Source: your explicit sample selection."
-        let window = app.staticTexts[expected]
+        let window = app.staticTexts.matching(NSPredicate(format: "label == %@", expected)).firstMatch
         try reveal(window, in: app)
         XCTAssertTrue(window.isHittable)
         retainLocaleScreen(app, name: item.rawValue + " fixed sample days and Phoenix zone")
