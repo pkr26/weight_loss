@@ -17,8 +17,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 ORIGIN = "https://public.ecr.aws"
 INDEX = "application/vnd.oci.image.index.v1+json"
 MANIFEST = "application/vnd.oci.image.manifest.v1+json"
-MEDIA_TYPES = {INDEX, MANIFEST, "application/vnd.docker.distribution.manifest.list.v2+json",
-               "application/vnd.docker.distribution.manifest.v2+json"}
+INDEX_TYPES = {INDEX, "application/vnd.docker.distribution.manifest.list.v2+json"}
+MEDIA_TYPES = INDEX_TYPES | {MANIFEST, "application/vnd.docker.distribution.manifest.v2+json"}
 MAX_BODY = 1024 * 1024
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 LOCKS = {
@@ -51,12 +51,23 @@ def download(path, headers):
         except HTTPError as error:
             response = error
         with response:
+            single_headers = ("content-type", "docker-content-digest", "retry-after", "content-length", "content-encoding")
+            if any(len(response.headers.get_all(name, [])) > 1 for name in single_headers):
+                return Reply(response.code, {}, b"", "ambiguous_response_headers")
+            received_length = response.headers.get("content-length")
+            if received_length is not None:
+                if (not re.fullmatch(r"[0-9]{1,10}", received_length)
+                        or response.headers.get("transfer-encoding") is not None):
+                    return Reply(response.code, {}, b"", "invalid_response_length")
+                if int(received_length) > MAX_BODY:
+                    return Reply(response.code, {}, b"", "response_too_large")
+            if response.headers.get("content-encoding", "identity").lower() != "identity":
+                return Reply(response.code, {}, b"", "unexpected_content_encoding")
             body = response.read(MAX_BODY + 1)
             if len(body) > MAX_BODY:
                 return Reply(response.code, {}, b"", "response_too_large")
-            single_headers = ("content-type", "docker-content-digest", "retry-after")
-            if any(len(response.headers.get_all(name, [])) > 1 for name in single_headers):
-                return Reply(response.code, {}, b"", "ambiguous_response_headers")
+            if received_length is not None and len(body) != int(received_length):
+                return Reply(response.code, {}, b"", "incomplete_response_body")
             return Reply(response.code, {name.lower(): value for name, value in response.headers.items()}, body)
     except (HTTPException, OSError, URLError):
         return Reply(None, {}, b"", "transport_error")
@@ -88,8 +99,11 @@ def parse_object(body):
             raise ValueError("Duplicate response key")
         return result
 
+    def reject_constant(value):
+        raise ValueError(f"Unsupported JSON number {value}")
+
     try:
-        result = json.loads(body, object_pairs_hook=unique_keys)
+        result = json.loads(body, object_pairs_hook=unique_keys, parse_constant=reject_constant)
     except (RecursionError, UnicodeError, ValueError):
         return {}
     return result if isinstance(result, dict) else {}
@@ -109,6 +123,7 @@ def observed(path, response, attempts):
         "body_sha256": hashlib.sha256(response.body).hexdigest() if response.status is not None and not response.problem else None,
         "body_bytes": len(response.body),
         "distribution_error_codes": codes,
+        "link_header_present": "link" in response.headers,
         "problem": response.problem,
     }
 
@@ -123,12 +138,26 @@ def manifest(response, media_type, digest=None):
     if response.status != 200 or response.problem or content_type not in media_type:
         return {}
     result = parse_object(response.body)
-    if result.get("schemaVersion") != 2 or result.get("mediaType", content_type) != content_type:
+    version = result.get("schemaVersion")
+    if type(version) is not int or version != 2 or result.get("mediaType", content_type) != content_type:
         return {}
     calculated = "sha256:" + hashlib.sha256(response.body).hexdigest()
     if response.headers.get("docker-content-digest", calculated) != calculated or (digest and digest != calculated):
         return {}
+    if content_type in INDEX_TYPES:
+        if descriptors(result) is None:
+            return {}
+    else:
+        layers = result.get("layers")
+        if not valid_descriptor(result.get("config")) or not isinstance(layers, list) or not all(map(valid_descriptor, layers)):
+            return {}
     return result
+
+
+def valid_descriptor(item):
+    return (isinstance(item, dict) and isinstance(item.get("digest"), str) and DIGEST.fullmatch(item["digest"])
+            and type(item.get("size")) is int and item["size"] >= 0
+            and isinstance(item.get("mediaType"), str) and bool(item["mediaType"]))
 
 
 def descriptors(index):
@@ -137,9 +166,7 @@ def descriptors(index):
         return None
     rows = []
     for item in items:
-        if (not isinstance(item, dict) or not isinstance(item.get("digest"), str) or not DIGEST.fullmatch(item["digest"])
-                or type(item.get("size")) is not int or item["size"] <= 0
-                or not isinstance(item.get("mediaType"), str) or item["mediaType"] not in MEDIA_TYPES
+        if (not valid_descriptor(item) or item["size"] == 0
                 or not isinstance(item.get("artifactType", ""), str)):
             return None
         rows.append({key: item[key] for key in ("digest", "size", "mediaType", "artifactType") if key in item})
@@ -149,6 +176,7 @@ def descriptors(index):
 def missing_manifest(response):
     failures = parse_object(response.body).get("errors")
     return (response.status == 404 and not response.problem
+            and "link" not in response.headers
             and response.headers.get("content-type", "").split(";", 1)[0].strip() == "application/json"
             and isinstance(failures, list) and len(failures) == 1 and isinstance(failures[0], dict)
             and failures[0].get("code") == "MANIFEST_UNKNOWN")
@@ -190,6 +218,35 @@ def known_provenance(prefix, row, expected, locked_manifest, subject_size, token
     return {"request": evidence, "expected_provenance_layer": expected["statement"], "matched_known_provenance": valid}
 
 
+def omit_token(value, token):
+    if isinstance(value, str):
+        return value.replace(token, "[redacted]")
+    if isinstance(value, list):
+        return [omit_token(item, token) for item in value]
+    if isinstance(value, dict):
+        return {key: omit_token(item, token) for key, item in value.items()}
+    return value
+
+
+def check_locked_subjects(prefix, image, token, send, sleep):
+    replies = {}
+    reports = {}
+    for kind, media in (("index", INDEX), ("manifest", MANIFEST)):
+        reply, evidence = get(f"{prefix}/manifests/{image[kind]}", token, send, sleep)
+        replies[kind] = (reply, manifest(reply, {media}, image[kind]))
+        reports[kind] = evidence
+    index = replies["index"][1]
+    platform_reply, platform_manifest = replies["manifest"]
+    matches = [item for item in index.get("manifests", []) if item["digest"] == image["manifest"]
+               and item["mediaType"] == MANIFEST and isinstance(item.get("platform"), dict)
+               and item["platform"].get("os") == "linux" and item["platform"].get("architecture") == "arm64"]
+    linked_platform = bool(platform_manifest) and len(matches) == 1 and matches[0]["size"] == len(platform_reply.body)
+    config = platform_manifest.get("config", {})
+    bound_config = (linked_platform and config.get("digest") == image["config"]
+                    and config.get("mediaType") == "application/vnd.oci.image.config.v1+json" and config["size"] > 0)
+    return reports, {"index": linked_platform, "manifest": bound_config}
+
+
 def scan_image(image, provenance, send, sleep):
     repo = image["repository"]
     prefix = f"/v2/{repo}"
@@ -197,29 +254,20 @@ def scan_image(image, provenance, send, sleep):
     auth, attempts = fetch("/token/?" + query, None, send, sleep)
     auth_receipt = {"status": auth.status, "attempt_statuses": attempts, "problem": auth.problem}
     token = parse_object(auth.body).get("token")
-    subjects = {}
-    for kind, media in (("index", INDEX), ("manifest", MANIFEST)):
-        digest = image[kind]
-        record = {"digest": digest, "signature_discovery": "inconclusive"}
-        subjects[kind] = record
-        if (auth.status != 200 or auth.problem or not isinstance(token, str)
-                or not re.fullmatch(r"[A-Za-z0-9_.+/=\-]+", token)):
+    accepted_token = (auth.status == 200 and not auth.problem and isinstance(token, str)
+                      and re.fullmatch(r"[A-Za-z0-9_.+/=\-]+", token))
+    subjects = {kind: {"digest": image[kind], "signature_discovery": "inconclusive"} for kind in ("index", "manifest")}
+    report = {"repository": repo, "anonymous_token_exchange": auth_receipt, "subjects": subjects}
+    if not accepted_token:
+        for record in subjects.values():
             record["reason"] = "anonymous_token_unavailable"
-            continue
-        reply, evidence = get(f"{prefix}/manifests/{digest}", token, send, sleep)
-        value = manifest(reply, {media}, digest)
-        if kind == "index":
-            items = value.get("manifests")
-            matches = [item for item in items if isinstance(item, dict) and item.get("digest") == image["manifest"]
-                       and isinstance(item.get("platform"), dict) and item["platform"].get("os") == "linux"
-                       and item["platform"].get("architecture") == "arm64"] if isinstance(items, list) else []
-            anchor_verified = len(matches) == 1
-        else:
-            config = value.get("config")
-            anchor_verified = isinstance(config, dict) and config.get("digest") == image["config"]
-        record["subject"] = evidence
-        record["subject_verified"] = anchor_verified
-        if not anchor_verified:
+        return report
+    anchors, verified = check_locked_subjects(prefix, image, token, send, sleep)
+    for kind, record in subjects.items():
+        digest = record["digest"]
+        record["subject"] = anchors[kind]
+        record["subject_verified"] = verified[kind]
+        if not verified[kind]:
             record["reason"] = "locked_subject_unverified"
             continue
         observations, rows, complete = discover_referrers(prefix, digest, token, send, sleep)
@@ -231,7 +279,7 @@ def scan_image(image, provenance, send, sleep):
         known, remaining = [], []
         for row in rows or []:
             if kind == "manifest" and row["digest"] == provenance["attachment_manifest"]:
-                details = known_provenance(prefix, row, provenance, digest, len(reply.body), token, send, sleep)
+                details = known_provenance(prefix, row, provenance, digest, anchors[kind]["body_bytes"], token, send, sleep)
                 known.append(details)
                 if details["matched_known_provenance"]:
                     continue
@@ -241,7 +289,7 @@ def scan_image(image, provenance, send, sleep):
             record["signature_discovery"] = "candidate_or_unresolved_attachment"
         elif complete and missing_manifest(legacy):
             record["signature_discovery"] = "none_observed_in_checked_locations"
-    return {"repository": repo, "anonymous_token_exchange": auth_receipt, "subjects": subjects}
+    return omit_token(report, token)
 
 
 def verify(root, send=download, sleep=time.sleep):

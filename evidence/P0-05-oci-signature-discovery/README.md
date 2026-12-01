@@ -18,14 +18,14 @@ oci_discovery=$(mktemp) || exit
 python3 -I -B -S evidence/P0-05-oci-signature-discovery/discover.py > "$oci_discovery"
 ```
 
-The anonymous token is held in memory. Authorization values and
-token-response bodies are omitted from evidence. The recorded
-availability applies to the checked registry locations and time.
+The anonymous token is held in memory. Authorization values,
+token-response bodies and echoed token text are omitted from evidence.
+Recorded availability applies to the checked registry locations and time.
 Publisher identity and signature verification remain open.
 
 The recorded run verified all four subject digests. Both index
 referrer lists were empty. Each platform manifest listed its one
 known BuildKit provenance attachment. The four legacy signature
-tag probes ended with `MANIFEST_UNKNOWN`. The PostgreSQL ARM64 tag
+tag probes ended with `MANIFEST_UNKNOWN`. The Edge Runtime ARM64 tag
 first returned a rate limit, which is retained in the attempt list.
 [Recorded observation](observations.json)
