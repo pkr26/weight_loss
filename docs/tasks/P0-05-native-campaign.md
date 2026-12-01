@@ -151,6 +151,10 @@ verify_exit=0
 printf '%s\n' "$verify_exit" > "$campaign/terminal-verification-exit.txt"
 ```
 
+Bind the retained 29-method baseline and pristine build to the
+completed engine report before admitting baseline evidence.
+[Terminal baseline binding and replay](../../evidence/P0-05-native-baseline-binding/README.md)
+
 Reconcile candidate IDs across the plan, terminal result and sealed archive
 manifest. Require each raw observation to reverify against its planned point.
 Preserve any mismatch, missing observation, partial verification or archive

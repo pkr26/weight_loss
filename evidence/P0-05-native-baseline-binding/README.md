@@ -9,8 +9,10 @@ run manifest, exact plan and captured baseline artifacts.
 set -eu
 : "${campaign:?Set the finished campaign directory}"
 : "${mutantkit_source:?Set the pinned MutantKit source archive}"
+mutantkit="$HOME/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/unpacked/mutantkit-macos-arm64/mutantkit"
 python3 -B evidence/P0-05-native-baseline-binding/bind-terminal-baseline.py \
   --run "$campaign" --source-archive "$mutantkit_source" \
+  --mutantkit "$mutantkit" \
   > "$campaign/baseline-binding.json"
 ```
 

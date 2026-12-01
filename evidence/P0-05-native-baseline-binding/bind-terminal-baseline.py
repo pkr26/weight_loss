@@ -1,8 +1,11 @@
 """Bind a native baseline capture to the successful terminal engine commands."""
 
 import argparse
+from datetime import datetime
+import hashlib
 import json
 from pathlib import Path
+import re
 import runpy
 import subprocess
 import tarfile
@@ -16,18 +19,15 @@ INPUT_FILES = (
 )
 
 
-def command_matches(command, workspace, action, options, require):
-    arguments = command["arguments"]
-    require(isinstance(arguments, list) and all(isinstance(item, str) for item in arguments)
-            and arguments.count(action) == 1 and command["exitCode"] == 0
-            and command["workingDirectory"] == str(workspace) and command["executable"] == "/usr/bin/xcodebuild",
+def command_matches(command, workspace, action, arguments, require):
+    require(command["arguments"] == [str(item) for item in arguments]
+            and type(command["exitCode"]) is int and command["exitCode"] == 0
+            and command["workingDirectory"] == str(workspace) and command["executable"] == "/usr/bin/xcodebuild"
+            and command["environmentOverrides"] == {},
             f"Unexpected completed {action} command")
-    for flag, expected in options.items():
-        require(arguments.count(flag) == 1 and arguments[arguments.index(flag) + 1:][:1] == [str(expected)],
-                f"The completed {action} command differs at {flag}")
 
 
-def bind(run, source_archive):
+def bind(run, source_archive, mutantkit):
     terminal_tools = AREA / "P0-05-native-current-preflight" / "terminal-tools"
     terminal_api = runpy.run_path(terminal_tools / "native_terminal_inputs.py")
     capture_api = runpy.run_path(AREA / "P0-05-native-confirmed-campaign" / "capture-baseline.py")
@@ -56,8 +56,13 @@ def bind(run, source_archive):
             and plan["projectRoot"] == terminal.report["projectRoot"] == project
             and snapshot["configuration_hash"] == plan["configurationHash"],
             "The captured inputs differ from the terminal plan and launcher")
-    require(all(terminal.report["toolchain"].get(key) == value for key, value in plan["toolchain"].items()),
+    toolchain = terminal.report["toolchain"]
+    require(all(toolchain.get(key) == value for key, value in plan["toolchain"].items())
+            and toolchain["buildSDKIdentity"] == "sdk:iphonesimulator:27.2(24B8118)"
+            and toolchain["destinationRuntimeIdentity"] == "simulator:com.apple.CoreSimulator.SimRuntime.iOS-27-2",
             "The terminal toolchain differs from the plan")
+    xcode_receipt = terminal_api["exact_path"](root / "xcode-version.txt")
+    require(xcode_receipt.read_text() == product_api["XCODE_VERSION"], "The launcher Xcode build differs")
 
     workspace = root / "Navigation" / ".mutantkit" / "sandboxes" / capture_api["BASELINE_SANDBOX"]
     derived_data = workspace / ".mutantkit" / "DerivedData"
@@ -72,18 +77,32 @@ def bind(run, source_archive):
     baseline = terminal.report["baseline"]
     expected_methods = capture_api["declared_methods"](root)
     counts = baseline["testSummary"]
-    require(baseline["passed"] is True and counts["total"] == counts["passed"] == len(expected_methods)
+    require(baseline["passed"] is True and all(type(counts[key]) is int for key in ("total", "passed", "failed"))
+            and counts["total"] == counts["passed"] == len(expected_methods)
             and counts["failed"] == 0 and counts["failingTests"] == [], "The terminal engine baseline did not pass")
     seed = (root / "seed-device.txt").read_text().strip()
     destination = f"platform=iOS Simulator,id={seed}"
+    work_unit = terminal.manifest["workUnitID"]
+    require(isinstance(work_unit, str) and re.fullmatch(r"[0-9a-f]{16}", work_unit), "Invalid sealed work unit")
+    run_manifest_path = root / "Navigation" / ".mutantkit" / f"run-manifest-{work_unit}.json"
+    run_manifest = read(run_manifest_path)
+    run_manifest_digest = digest(run_manifest_path)
+    resolved = run_manifest["resolvedDestination"]
+    require(run_manifest["workUnitID"] == work_unit and run_manifest["planID"] == plan["planID"]
+            and run_manifest["configurationHash"] == plan["configurationHash"]
+            and run_manifest["toolchain"] == toolchain and run_manifest["scheme"] == "NavigationStudy"
+            and run_manifest["testTargets"] == ["NavigationStudyUITests"] and run_manifest["extraTestArguments"] == []
+            and resolved["requested"] == destination and resolved["device"]["udid"] == seed
+            and resolved["device"]["runtimeIdentifier"] == "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+            "The engine run manifest differs from the resolved baseline inputs")
     command_matches(baseline["buildCommand"], workspace, "build-for-testing",
-                    {"-project": workspace / "NavigationStudy.xcodeproj", "-scheme": "NavigationStudy",
-                     "-destination": destination, "-derivedDataPath": derived_data}, require)
+                    ["-project", workspace / "NavigationStudy.xcodeproj", "build-for-testing", "-scheme",
+                     "NavigationStudy", "-destination", destination, "-derivedDataPath", derived_data], require)
     test = baseline["testCommand"]
     command_matches(test, workspace, "test-without-building",
-                    {"-xctestrun": xctestrun, "-resultBundlePath": original_result, "-destination": destination}, require)
-    selected = [item for item in test["arguments"] if item.startswith(("-only-testing", "-skip-testing"))]
-    require(selected == ["-only-testing:NavigationStudyUITests"], "The terminal baseline did not select the full target")
+                    ["test-without-building", "-xctestrun", xctestrun, "-destination", destination,
+                     "-resultBundlePath", original_result, "-collect-test-diagnostics", "never",
+                     "-enableCodeCoverage", "YES", "-only-testing:NavigationStudyUITests"], require)
 
     raw_bundle = capture / "baseline.xcresult"
     result_tree = tree_files(raw_bundle)
@@ -91,8 +110,14 @@ def bind(run, source_archive):
     with tempfile.TemporaryDirectory(prefix="native-terminal-baseline.") as directory:
         scratch = Path(directory).resolve()
         git, revision = capture_api["frozen_git"](root)
-        _, source_hashes = capture_api["verify_frozen_source"](root, scratch, expected_methods, git, revision)
+        template = subprocess.check_output(git + ["show", f"{revision}:config/mutation-plan.P0-native.yml"], timeout=15)
+        template_pin = capture_api["CONFIRMATION_TEMPLATE_SHA256"]
+        require(hashlib.sha256(template).hexdigest() == snapshot["configuration_template_sha256"] == template_pin
+                and template.replace(capture_api["SEED_TOKEN"], seed.encode()) == (root / "mutantkit.yml").read_bytes(),
+                "The terminal configuration differs from the reviewed confirmation template")
+        source, source_hashes = capture_api["verify_frozen_source"](root, scratch, expected_methods, git, revision)
         require(source_hashes == snapshot["detached_source_files_sha256"], "The frozen source differs from the capture")
+        capture_api["verify_plan"](root, plan, mutantkit, scratch, source)
         summary, tests = capture_api["export_tests"](raw_bundle, scratch)
         exports = {name: digest(scratch / name) for name in ("summary.json", "tests.json")}
         require(exports == snapshot["export_sha256"]
@@ -101,7 +126,10 @@ def bind(run, source_archive):
     methods = capture_api["verify_roster"](summary, tests, expected_methods)
     device = capture_api["verify_destination"](summary, root, read(root / "runtime.json"))
     require(methods == snapshot["passed_method_ids"] and device == snapshot["device"], "The replayed result differs")
-    start, finish = (terminal_api["moment"](terminal.report[key]).timestamp() for key in ("startedAt", "finishedAt"))
+    start, finish = (
+        datetime.fromisoformat(terminal.report[key].replace("Z", "+00:00")).timestamp()
+        for key in ("startedAt", "finishedAt")
+    )
     require(start <= summary["startTime"] <= summary["finishTime"] <= finish,
             "The captured XCTest result is outside the terminal execution window")
     comparison = product_api["replay"](capture, source_archive, baseline["buildProductHash"])
@@ -109,7 +137,9 @@ def bind(run, source_archive):
     require(capture_digest == comparison["capture_sha256"] == digest(capture_file)
             and tree_files(raw_bundle) == result_tree
             and inputs == {name: digest(terminal_api["exact_path"](root / name)) for name in INPUT_FILES}
-            and report_digest == digest(result_path) and manifest_digest == digest(manifest_path),
+            and report_digest == digest(result_path) and manifest_digest == digest(manifest_path)
+            and run_manifest_digest == digest(run_manifest_path)
+            and xcode_receipt.read_text() == product_api["XCODE_VERSION"],
             "The retained baseline or terminal inputs changed during verification")
     return {
         "plan_id": plan["planID"],
@@ -117,6 +147,7 @@ def bind(run, source_archive):
         "configuration_hash": plan["configurationHash"],
         "terminal_report_sha256": report_digest,
         "sealed_manifest_sha256": manifest_digest,
+        "engine_run_manifest_sha256": run_manifest_digest,
         "capture_sha256": capture_digest,
         "product_digest": comparison["replayed_product_digest"],
         "original_workspace": str(workspace),
@@ -131,9 +162,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--source-archive", required=True, type=Path)
+    parser.add_argument("--mutantkit", required=True, type=Path)
     args = parser.parse_args()
     try:
-        report = bind(args.run.absolute(), args.source_archive.absolute())
+        report = bind(args.run.absolute(), args.source_archive.absolute(), args.mutantkit.absolute())
     except (KeyError, OSError, RuntimeError, TypeError, ValueError, subprocess.SubprocessError, tarfile.TarError) as error:
         parser.error(str(error))
     print(json.dumps(report, indent=2))
