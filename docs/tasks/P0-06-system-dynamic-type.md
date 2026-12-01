@@ -54,6 +54,11 @@ the selected state and explanation through the existing assertions.
 The picker retest completed all Data Status assertions. The still-expanded
 section prevented identity reset within the cleanup scroll bound. Close it
 and verify that its picker disappears before running the usual receipt reset.
+The rerun passed Data Status including cleanup. The largest Explore and
+Food routes then failed to open their destinations after default XCTest
+taps. The Food button's center was inside the pinned End frame. Check these
+scroll controls against the unobstructed viewport before tapping and still
+verify the Food draft and matched challenge identity through their routes.
 
 This scope contributes system text-size and key-route evidence. Additional
 appearance, localization, assistive input and moderated study cases remain

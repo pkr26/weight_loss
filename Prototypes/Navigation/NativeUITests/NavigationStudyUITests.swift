@@ -249,7 +249,7 @@ final class NavigationStudyUITests: XCTestCase {
         let app = try launchFreshStudy()
         defer { finishStudy(app) }
         try resetStudy(app)
-        try tap(app.buttons["today.food"], in: app)
+        try tap(app.buttons["today.food"], in: app, requireScrollInterior: true)
         let field = node(app, "editor.text")
         try tap(field, in: app)
         field.typeText("synthetic food draft")
@@ -508,13 +508,14 @@ final class NavigationStudyUITests: XCTestCase {
         defer { finishStudy(app) }
         try resetStudy(app)
         try tap(app.tabBars.buttons["Explore"], in: app)
-        try tap(app.buttons["Discover sample challenges"], in: app)
-        try tap(app.buttons["Inspect active sample in Me"], in: app)
+        try tap(app.buttons["Discover sample challenges"], in: app, requireScrollInterior: true)
+        XCTAssertTrue(app.navigationBars["Challenge discovery"].waitForExistence(timeout: 5))
+        try tap(app.buttons["Inspect active sample in Me"], in: app, requireScrollInterior: true)
         try expectLabel(node(app, "study.challenge.attempt"), contains: "STUDY-ATTEMPT-A", in: app)
         let firstIdentity = node(app, "study.challenge.attempt").label
         try tap(app.navigationBars.buttons["Profile"], in: app)
         try tap(app.navigationBars.buttons["Me"], in: app)
-        try tap(app.buttons["Active sample challenges"], in: app)
+        try tap(app.buttons["Active sample challenges"], in: app, requireScrollInterior: true)
         try expectLabel(node(app, "study.challenge.attempt"), contains: "STUDY-ATTEMPT-A", in: app)
         XCTAssertEqual(node(app, "study.challenge.attempt").label, firstIdentity)
     }
