@@ -1,0 +1,284 @@
+{
+  "registry": "https://public.ecr.aws",
+  "observed_at": "2026-12-01T21:27:02+00:00",
+  "lock_sha256": {
+    "toolchain.P0-supabase-images.json": "5cc4d0f46508d682729c50b356ba8c6061c0432864b5f7925d9ab7887fe316b3",
+    "toolchain.P0-image-license-inventory.json": "35ce22610ead3e18b8ddcb9a0d1e473b923352b67e1063ee62ad266697b93f89"
+  },
+  "images": {
+    "postgres": {
+      "repository": "supabase/postgres",
+      "anonymous_token_exchange": {
+        "status": 200,
+        "attempt_statuses": [
+          200
+        ],
+        "problem": null
+      },
+      "subjects": {
+        "index": {
+          "digest": "sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+          "signature_discovery": "none_observed_in_checked_locations",
+          "subject": {
+            "path": "/v2/supabase/postgres/manifests/sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+            "status": 200,
+            "attempt_statuses": [
+              200
+            ],
+            "content_type": "application/vnd.oci.image.index.v1+json",
+            "body_sha256": "658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+            "body_bytes": 1609,
+            "distribution_error_codes": [],
+            "problem": null
+          },
+          "subject_verified": true,
+          "referrer_requests": [
+            {
+              "path": "/v2/supabase/postgres/referrers/sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+              "status": 200,
+              "attempt_statuses": [
+                200
+              ],
+              "content_type": "application/vnd.oci.image.index.v1+json",
+              "body_sha256": "93e16ab8fb1bfb08f051a420835b414851eaeedb9f7105d26dacb84f26d810b5",
+              "body_bytes": 88,
+              "distribution_error_codes": [],
+              "problem": null
+            }
+          ],
+          "referrers": [],
+          "referrer_listing_complete": true,
+          "legacy_signature_tag": {
+            "path": "/v2/supabase/postgres/manifests/sha256-658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9.sig",
+            "status": 404,
+            "attempt_statuses": [
+              404
+            ],
+            "content_type": "application/json",
+            "body_sha256": "fa65d436d9e132489b90725d9cd01f56755cc36d7488bed8d203beff39832f19",
+            "body_bytes": 79,
+            "distribution_error_codes": [
+              "MANIFEST_UNKNOWN"
+            ],
+            "problem": null
+          },
+          "legacy_manifest_observed": false,
+          "known_provenance": [],
+          "unresolved_referrers": []
+        },
+        "manifest": {
+          "digest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+          "signature_discovery": "none_observed_in_checked_locations",
+          "subject": {
+            "path": "/v2/supabase/postgres/manifests/sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+            "status": 200,
+            "attempt_statuses": [
+              200
+            ],
+            "content_type": "application/vnd.oci.image.manifest.v1+json",
+            "body_sha256": "2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+            "body_bytes": 5776,
+            "distribution_error_codes": [],
+            "problem": null
+          },
+          "subject_verified": true,
+          "referrer_requests": [
+            {
+              "path": "/v2/supabase/postgres/referrers/sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+              "status": 200,
+              "attempt_statuses": [
+                200
+              ],
+              "content_type": "application/vnd.oci.image.index.v1+json",
+              "body_sha256": "75b6656675901df3b2f45afd6f52791a79fe047251eee96dec4b3cce74cf91e2",
+              "body_bytes": 309,
+              "distribution_error_codes": [],
+              "problem": null
+            }
+          ],
+          "referrers": [
+            {
+              "digest": "sha256:79104c19fedaa4e5cf768d7625ac340d561518b76de88411e69bd989cb9c69bf",
+              "size": 838,
+              "mediaType": "application/vnd.oci.image.manifest.v1+json",
+              "artifactType": "application/vnd.docker.attestation.manifest.v1+json"
+            }
+          ],
+          "referrer_listing_complete": true,
+          "legacy_signature_tag": {
+            "path": "/v2/supabase/postgres/manifests/sha256-2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c.sig",
+            "status": 404,
+            "attempt_statuses": [
+              429,
+              404
+            ],
+            "content_type": "application/json",
+            "body_sha256": "fa65d436d9e132489b90725d9cd01f56755cc36d7488bed8d203beff39832f19",
+            "body_bytes": 79,
+            "distribution_error_codes": [
+              "MANIFEST_UNKNOWN"
+            ],
+            "problem": null
+          },
+          "legacy_manifest_observed": false,
+          "known_provenance": [
+            {
+              "request": {
+                "path": "/v2/supabase/postgres/manifests/sha256:79104c19fedaa4e5cf768d7625ac340d561518b76de88411e69bd989cb9c69bf",
+                "status": 200,
+                "attempt_statuses": [
+                  200
+                ],
+                "content_type": "application/vnd.oci.image.manifest.v1+json",
+                "body_sha256": "79104c19fedaa4e5cf768d7625ac340d561518b76de88411e69bd989cb9c69bf",
+                "body_bytes": 838,
+                "distribution_error_codes": [],
+                "problem": null
+              },
+              "expected_provenance_layer": "sha256:de210bfc882adba2717c6306689562078c1e3fe73948b0df57509f24a73bfc55",
+              "matched_known_provenance": true
+            }
+          ],
+          "unresolved_referrers": []
+        }
+      }
+    },
+    "edge_runtime": {
+      "repository": "supabase/edge-runtime",
+      "anonymous_token_exchange": {
+        "status": 200,
+        "attempt_statuses": [
+          200
+        ],
+        "problem": null
+      },
+      "subjects": {
+        "index": {
+          "digest": "sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+          "signature_discovery": "none_observed_in_checked_locations",
+          "subject": {
+            "path": "/v2/supabase/edge-runtime/manifests/sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+            "status": 200,
+            "attempt_statuses": [
+              200
+            ],
+            "content_type": "application/vnd.oci.image.index.v1+json",
+            "body_sha256": "edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+            "body_bytes": 1609,
+            "distribution_error_codes": [],
+            "problem": null
+          },
+          "subject_verified": true,
+          "referrer_requests": [
+            {
+              "path": "/v2/supabase/edge-runtime/referrers/sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+              "status": 200,
+              "attempt_statuses": [
+                200
+              ],
+              "content_type": "application/vnd.oci.image.index.v1+json",
+              "body_sha256": "93e16ab8fb1bfb08f051a420835b414851eaeedb9f7105d26dacb84f26d810b5",
+              "body_bytes": 88,
+              "distribution_error_codes": [],
+              "problem": null
+            }
+          ],
+          "referrers": [],
+          "referrer_listing_complete": true,
+          "legacy_signature_tag": {
+            "path": "/v2/supabase/edge-runtime/manifests/sha256-edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899.sig",
+            "status": 404,
+            "attempt_statuses": [
+              404
+            ],
+            "content_type": "application/json",
+            "body_sha256": "fa65d436d9e132489b90725d9cd01f56755cc36d7488bed8d203beff39832f19",
+            "body_bytes": 79,
+            "distribution_error_codes": [
+              "MANIFEST_UNKNOWN"
+            ],
+            "problem": null
+          },
+          "legacy_manifest_observed": false,
+          "known_provenance": [],
+          "unresolved_referrers": []
+        },
+        "manifest": {
+          "digest": "sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+          "signature_discovery": "none_observed_in_checked_locations",
+          "subject": {
+            "path": "/v2/supabase/edge-runtime/manifests/sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+            "status": 200,
+            "attempt_statuses": [
+              200
+            ],
+            "content_type": "application/vnd.oci.image.manifest.v1+json",
+            "body_sha256": "3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+            "body_bytes": 1443,
+            "distribution_error_codes": [],
+            "problem": null
+          },
+          "subject_verified": true,
+          "referrer_requests": [
+            {
+              "path": "/v2/supabase/edge-runtime/referrers/sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+              "status": 200,
+              "attempt_statuses": [
+                200
+              ],
+              "content_type": "application/vnd.oci.image.index.v1+json",
+              "body_sha256": "a67340c523c2826d4f24ba24ad8ea4b507138bc6142760108b65cd80ab0e6cdf",
+              "body_bytes": 309,
+              "distribution_error_codes": [],
+              "problem": null
+            }
+          ],
+          "referrers": [
+            {
+              "digest": "sha256:f8a86f42228d77cd782fb3dfe5fd93c58e3cf97e54e8072470e9e03cdc27bb3b",
+              "size": 837,
+              "mediaType": "application/vnd.oci.image.manifest.v1+json",
+              "artifactType": "application/vnd.docker.attestation.manifest.v1+json"
+            }
+          ],
+          "referrer_listing_complete": true,
+          "legacy_signature_tag": {
+            "path": "/v2/supabase/edge-runtime/manifests/sha256-3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2.sig",
+            "status": 404,
+            "attempt_statuses": [
+              404
+            ],
+            "content_type": "application/json",
+            "body_sha256": "fa65d436d9e132489b90725d9cd01f56755cc36d7488bed8d203beff39832f19",
+            "body_bytes": 79,
+            "distribution_error_codes": [
+              "MANIFEST_UNKNOWN"
+            ],
+            "problem": null
+          },
+          "legacy_manifest_observed": false,
+          "known_provenance": [
+            {
+              "request": {
+                "path": "/v2/supabase/edge-runtime/manifests/sha256:f8a86f42228d77cd782fb3dfe5fd93c58e3cf97e54e8072470e9e03cdc27bb3b",
+                "status": 200,
+                "attempt_statuses": [
+                  200
+                ],
+                "content_type": "application/vnd.oci.image.manifest.v1+json",
+                "body_sha256": "f8a86f42228d77cd782fb3dfe5fd93c58e3cf97e54e8072470e9e03cdc27bb3b",
+                "body_bytes": 837,
+                "distribution_error_codes": [],
+                "problem": null
+              },
+              "expected_provenance_layer": "sha256:94d83dfe4b72d83d9496e4feffda05488f551b81fb5e3b893b3ed8c7349e3e0e",
+              "matched_known_provenance": true
+            }
+          ],
+          "unresolved_referrers": []
+        }
+      }
+    }
+  },
+  "publisher_signature_verified": false
+}
