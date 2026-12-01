@@ -11,8 +11,8 @@ Bind the raw scanner location records to the original normalized rows,
 registered Nix outputs, and independently checked initial and final NAR
 trees. Recompute the binary file digests and their selected image layer
 digest and DiffID. Use static parsing only. For a modified owning tree,
-verify that the later operation touches neither the executable nor its
-ancestors. Retain distinct byte digests and owner identities even when
+verify the added symlink is disjoint from the executable and its
+ancestor paths. Retain distinct byte digests and owner identities even when
 the scanner combines versions. Do not infer license or source terms
 from a scanner name, version or enclosing output alone.
 [Initial and final NAR evidence](../handoffs/P0-05-postgres-nar-content.md)

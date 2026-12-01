@@ -15,8 +15,8 @@ output.
 - The Kerberos `1.22.1` row records two different file hashes and Nix
   owner IDs, `ffbf8502d2907349` and `c6bbc26e28abd468`.
 - The PostgreSQL owner's final NAR changes after a symlink addition
-  under `share/postgresql/timezonesets`. The path and all ancestors
-  of `bin/postgres` remain intact.
+  under `share/postgresql/timezonesets`. That symlink sits outside
+  the executable and ancestor paths for `bin/postgres`.
 
 Replay from the repository root using the exact retained `postgres.tar`
 and original raw `postgres-syft.json` from the image inventory run.

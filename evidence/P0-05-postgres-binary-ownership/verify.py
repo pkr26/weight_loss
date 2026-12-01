@@ -53,9 +53,13 @@ def scanner_paths(raw, normal, index, nar, tools):
             continue
         row_count += 1
         binary = raw_rows[row["id"]]
-        require(all(binary[key] == row[key] for key in ("name", "version", "type", "purl")), "Generic scanner row differs")
+        require(identity(binary) == identity(row), "Generic scanner row differs")
         require(row["purl"] == f'pkg:generic/{row["name"]}@{row["version"]}', "Unexpected generic package URL")
         observed = (row["name"], row["version"])
+        classifier = "krb5-library" if row["name"] == "krb5" else f'{row["name"]}-binary'
+        matches = binary["metadata"]["matches"]
+        require([match["location"] for match in matches] == binary["locations"]
+                and all(match["classifier"] == classifier for match in matches), "Binary classifier witnesses differ")
         for location in binary["locations"]:
             path = absolute_parts(location["path"], path_parts)
             require(len(path) > 3 and path[:2] == tools["STORE"] and path not in records
@@ -72,13 +76,19 @@ def scanner_paths(raw, normal, index, nar, tools):
             expected_name, expected_version = ALIASES.get(observed, observed)
             owner_purl = urlsplit(owner["purl"])
             owner_locations = [entry for entry in raw_owner["locations"] if entry["path"] == store_path]
-            require(owner_id not in owners and owner["type"] == raw_owner["type"] == "nix"
-                    and owner["name"] == raw_owner["name"] == registered["scanner_row"]["name"] == expected_name
-                    and owner["version"] == raw_owner["version"] == registered["scanner_row"]["version"] == expected_version
-                    and owner["purl"] == raw_owner["purl"] and owner_metadata["path"] == store_path
+            qualifiers = {"outputhash": [registered["nar_hash"]]}
+            if "output" in owner_metadata:
+                qualifiers["output"] = [owner_metadata["output"]]
+            if registered["deriver"]:
+                qualifiers["drvpath"] = [registered["deriver"].rsplit("/", 1)[-1]]
+            require(owner_id not in owners and identity(owner) == identity(raw_owner) and owner["type"] == "nix"
+                    and owner["name"] == registered["scanner_row"]["name"] == expected_name
+                    and owner["version"] == registered["scanner_row"]["version"] == expected_version
+                    and owner_metadata["path"] == store_path
                     and owner_metadata["outputHash"] == registered["nar_hash"]
-                    and owner_purl.scheme == "pkg" and owner_purl.path == f"nix/{expected_name}@{expected_version}"
-                    and parse_qs(owner_purl.query).get("outputhash") == [registered["nar_hash"]]
+                    and owner_purl.scheme == "pkg" and not owner_purl.netloc and not owner_purl.fragment
+                    and owner_purl.path == f"nix/{expected_name}@{expected_version}"
+                    and parse_qs(owner_purl.query, strict_parsing=True, keep_blank_values=True) == qualifiers
                     and len(owner_locations) == 1 and owner_locations[0]["accessPath"] == store_path
                     and owner_locations[0]["annotations"]["evidence"] == "supporting",
                     "Generic binary has an incompatible Nix scanner owner")
@@ -90,7 +100,7 @@ def scanner_paths(raw, normal, index, nar, tools):
             owner_changes = [change for change in changes if change[:3] == path[:3]]
             require(bool(owner_changes) == (owned_nar["final"] != pinned_nar), "Unaccounted binary owner change")
             owners.add(owner_id)
-            records[path] = {"scanner": identity(row), "owner": identity(owner), "owner_store_path": store_path,
+            records[path] = {"scanner": identity(row), "classifier": classifier, "owner": identity(owner), "owner_store_path": store_path,
                              "initial_nar": owned_nar["initial"], "final_nar": owned_nar["final"],
                              "scanner_name_and_version_match_owner": observed == (expected_name, expected_version),
                              "other_owner_tree_changes": ["/" + "/".join(change) for change in owner_changes]}
@@ -108,7 +118,19 @@ def file_record(data):
     header_size, entry_size, entry_count = struct.unpack_from("<HHH", data, 52)
     require(header_size == 64 and 64 <= program_offset and entry_size == 56 and 0 < entry_count < 65535
             and program_offset + entry_count * entry_size <= len(data), "ELF program header table is invalid")
-    return {"sha256": sha256(data).hexdigest(), "size": len(data), "elf_machine": machine, "elf_type": file_type}
+    executable_segments = 0
+    for offset in range(program_offset, program_offset + entry_count * entry_size, entry_size):
+        kind, flags, file_offset, address, _, file_size, memory_size, align = struct.unpack_from("<IIQQQQQQ", data, offset)
+        if kind != 1:
+            continue
+        require(file_size <= memory_size and file_offset + file_size <= len(data)
+                and (align <= 1 or (align & (align - 1) == 0 and (file_offset - address) % align == 0)),
+                "ELF load segment exceeds file, memory or alignment bounds")
+        if flags & 1 and file_size:
+            executable_segments += 1
+    require(executable_segments > 0, "ELF has no file-backed executable load segment")
+    return {"sha256": sha256(data).hexdigest(), "size": len(data), "elf_machine": machine, "elf_type": file_type,
+            "executable_load_segments": executable_segments}
 
 
 def extract_files(archive_path, needles, tools):
