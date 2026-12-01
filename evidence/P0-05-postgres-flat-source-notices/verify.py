@@ -21,7 +21,8 @@ NAR_TOOL = "ac1da667e6b06ede063b16c1b406ee037aa93f7b8f9f3ad620fe95801978a4a2"
 NOTICE_NAME = re.compile(r"(?:licen[cs]es?|copying|copyrights?|notices?|patents?)[0-9]*(?:[._-][A-Za-z0-9._-]{1,128})?", re.I)
 NOTICE_DIRECTORIES = {"doc", "docs", "license", "licenses"}
 PORTABLE_PATH = re.compile(r'[^<>:"/\\|?*]+')
-RESERVED_NAMES = re.compile(r"(?:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])", re.I)
+RESERVED_NAMES = re.compile(r"(?:CON|CONIN\$|CONOUT\$|CLOCK\$|PRN|AUX|NUL|COM[0-9]|LPT[0-9])", re.I)
+CHUNK = 1024 * 1024
 HANDLED_OUTCOMES = {"verified_download", "verified_retained_postgresql_official_archive", "unavailable", "download_digest_mismatch"}
 VERIFIED_OUTCOMES = {"verified_download", "verified_retained_postgresql_official_archive"}
 
@@ -94,7 +95,7 @@ def attempts_by_deriver(receipt, groups):
 
 def claim_output_path(parts, paths):
     for part in parts:
-        require(all(32 <= ord(char) < 127 for char in part) and PORTABLE_PATH.fullmatch(part)
+        require(len(part) <= 255 and all(32 <= ord(char) < 127 for char in part) and PORTABLE_PATH.fullmatch(part)
                 and not part.endswith((".", " ")) and not RESERVED_NAMES.fullmatch(part.split(".", 1)[0].rstrip()),
                 "Notice archive path is not portable")
     for depth in range(1, len(parts) + 1):
@@ -120,7 +121,7 @@ def candidate_notices(tree, path_parts):
             possible.append(parts)
     tree.fileobj.seek(tree.offset)
     require(tree.fileobj.read(1024) == bytes(1024), "Source tar end records are missing")
-    for trailing in iter(lambda: tree.fileobj.read(1024 * 1024), b""):
+    for trailing in iter(lambda: tree.fileobj.read(CHUNK), b""):
         require(not trailing.strip(b"\0"), "Source tar has nonpadding data after its end records")
     directory_paths = {parts[:depth] for parts in entries for depth in range(1, len(parts))}
     release_prefix = 1 if len(roots) == 1 and any(len(parts) > 1 for parts in entries) else 0
@@ -148,25 +149,61 @@ def candidate_notices(tree, path_parts):
     return result, skipped
 
 
+def skip_xz_padding(snapshot, data):
+    count = 0
+    while data:
+        unpadded = data.lstrip(b"\0")
+        count += len(data) - len(unpadded)
+        if unpadded:
+            data = unpadded
+            break
+        data = snapshot.read(CHUNK)
+    require(count % 4 == 0, "Invalid XZ stream padding")
+    return data
+
+def expand_streams(snapshot, expanded, format_name):
+    if format_name == "gzip":
+        with gzip.GzipFile(fileobj=snapshot, mode="rb") as source:
+            while True:
+                try:
+                    output = source.read(CHUNK)
+                except (EOFError, OSError, zlib.error) as error:
+                    raise ValueError("Invalid gzip source stream") from error
+                if not output:
+                    return
+                expanded.write(output)
+
+    data = snapshot.read(CHUNK)
+    while data:
+        decoder = bz2.BZ2Decompressor() if format_name == "bzip2" else lzma.LZMADecompressor(format=lzma.FORMAT_XZ)
+        while not decoder.eof:
+            if decoder.needs_input:
+                require(data, "Incomplete compressed source stream")
+                compressed, data = data, b""
+            else:
+                compressed = b""
+            try:
+                output = decoder.decompress(compressed, max_length=CHUNK)
+            except (EOFError, OSError, lzma.LZMAError) as error:
+                raise ValueError("Invalid compressed source stream") from error
+            expanded.write(output)
+            if not decoder.eof and decoder.needs_input:
+                data = snapshot.read(CHUNK)
+        data = decoder.unused_data or snapshot.read(CHUNK)
+        if format_name == "xz":
+            data = skip_xz_padding(snapshot, data)
+
+
 def scan_archive(snapshot, path_parts):
     magic = snapshot.read(6)
     snapshot.seek(0)
-    encodings = ((b"\x1f\x8b", gzip.GzipFile), (b"BZh", bz2.BZ2File), (b"\xfd7zXZ\x00", lzma.LZMAFile))
-    decoder = next((reader for prefix, reader in encodings if magic.startswith(prefix)), None)
-    if decoder is None:
+    encodings = ((b"\x1f\x8b", "gzip"), (b"BZh", "bzip2"), (b"\xfd7zXZ\x00", "xz"))
+    format_name = next((name for prefix, name in encodings if magic.startswith(prefix)), None)
+    if format_name is None:
         with tarfile.open(fileobj=snapshot, mode="r:") as tree:
             return candidate_notices(tree, path_parts)
-
-    reader = gzip.GzipFile(fileobj=snapshot, mode="rb") if decoder is gzip.GzipFile else decoder(snapshot, mode="rb")
-    with tempfile.TemporaryFile() as expanded, reader as source:
-        while True:
-            try:
-                data = source.read(1024 * 1024)
-            except (EOFError, OSError, lzma.LZMAError, zlib.error) as error:
-                raise ValueError("Invalid source archive compression") from error
-            if not data:
-                break
-            expanded.write(data)
+    with tempfile.TemporaryFile() as expanded:
+        expand_streams(snapshot, expanded, format_name)
         expanded.seek(0)
         with tarfile.open(fileobj=expanded, mode="r:") as tree:
             return candidate_notices(tree, path_parts)
