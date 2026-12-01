@@ -1,4 +1,4 @@
-"""Synthetic CLI checks for complete mixed Python and Swift mutation evidence."""
+"""Synthetic CLI checks for mixed Python, Swift, and browser mutation evidence."""
 
 import contextlib
 import copy
@@ -165,6 +165,12 @@ class MixedPhaseGateTests(unittest.TestCase):
         browser_report["input_hashes"] = self.hashes([*sources, "browser.json"])
         return browser_report
 
+    def rebind_browser_inventory(self, **changes):
+        spec = self.plan["components"]["browser"]
+        inventory = json.loads((self.root / spec["plan"]).read_text())
+        self.freeze_component("browser", {**inventory, **changes})
+        self.report["components"]["browser"]["input_hashes"].update(self.hashes([spec["plan"]]))
+
     def write_status(self):
         return self.write_json("docs/status.json", {"phase_gates": [self.gate_policy]})
 
@@ -231,6 +237,7 @@ class MixedPhaseGateTests(unittest.TestCase):
         for invalid in (
             {"failures": []}, {"checks": 0}, {"exit_code": 65}, {"state": "infrastructure_error"},
             {"failures": ["first named assertion", "second named assertion"]},
+            {"failures": [" "]}, {"failures": [7]},
             {"viewerErrors": [{}]},
             {"viewerErrors": [{"name": "SyntaxError", "message": "invalid script"}]},
         ):
@@ -250,6 +257,62 @@ class MixedPhaseGateTests(unittest.TestCase):
         (self.root / "map.html").write_text("<script>\n(() => { const visible = true; })();</script>")
         component["input_hashes"]["map.html"] = mutation.digest(self.root / "map.html")
         self.assert_blocked("browser mutation anchors are ambiguous or changed")
+
+    def test_browser_rejects_mismatched_profile_scope_or_version(self):
+        component = self.attach_browser_map()
+        for field, value, message in (
+            ("operator_set", "unrecognized-browser", "unsupported browser mutation component format"),
+            ("phase_scope_complete", True, "unsupported browser mutation component format"),
+            ("browser", "Different Chrome 1.0", "browser version differs or is unpinned"),
+        ):
+            with self.subTest(field=field):
+                saved = component[field]
+                component[field] = value
+                self.assert_blocked(message)
+                component[field] = saved
+        self.rebind_browser_inventory(browser=" ")
+        component["browser"] = " "
+        self.assert_blocked("browser version differs or is unpinned")
+
+    def test_browser_baseline_requires_assertions_and_clean_viewer(self):
+        component = self.attach_browser_map()
+        baseline = component["baseline"]
+        for changes in ({"checks": 0}, {"viewerErrors": [{"name": "Error", "message": "viewer failed"}]}):
+            with self.subTest(changes=changes):
+                component["baseline"] = {**baseline, **changes}
+                self.assert_blocked("browser unmodified baseline did not pass")
+
+    def test_browser_survivor_requires_completed_passing_observation(self):
+        component = self.attach_browser_map()
+        row, = component["results"]
+        baseline = component["baseline"]
+        row.update(state="survived", observed=baseline.copy())
+        self.assertTrue(self.run_gate()["passed"])
+        for changes in (
+            {"state": "failed"},
+            {"failures": ["visible panel"]},
+            {"viewerErrors": [{"name": "Error", "message": "viewer failed"}]},
+        ):
+            with self.subTest(changes=changes):
+                row["observed"] = {**baseline, **changes}
+                self.assert_blocked("browser outcome lacks behavioral classification proof")
+
+    def test_browser_requires_a_discoverable_viewer_section(self):
+        component = self.attach_browser_map()
+        path = self.root / "map.html"
+        path.write_text(path.read_text().replace("<script>\n", "<script>"))
+        component["input_hashes"]["map.html"] = mutation.digest(path)
+        self.assert_blocked("browser viewer or mutation inventory is missing")
+
+    def test_browser_rejects_invalid_id_even_when_report_matches(self):
+        component = self.attach_browser_map()
+        for point in (" ", 7):
+            with self.subTest(point=point):
+                self.rebind_browser_inventory(mutations=[{
+                    "id": point, "original": "id === active", "replacement": "id !== active",
+                }])
+                component["results"][0]["id"] = point
+                self.assert_blocked("browser mutation inventory is missing, duplicated or unexpected")
 
     def test_required_phase_profiles_cannot_omit_the_browser(self):
         self.configure_approval()
@@ -347,6 +410,35 @@ class MixedPhaseGateTests(unittest.TestCase):
         (self.root / "Study.swift").write_text("let fixture = false\n")
         self.swift_report["input_hashes"].update(self.hashes(["Study.swift"]))
         self.assert_blocked("Swift inventory discovery inputs changed")
+
+    def test_rejects_swift_profile_or_report_inventory_binding(self):
+        for field, value in (("operator_set", "unrecognized-swift"), ("plan_sha256", "0" * 64)):
+            with self.subTest(field=field):
+                saved = self.swift_report[field]
+                self.swift_report[field] = value
+                self.assert_blocked("Swift report or inventory version differs")
+                self.swift_report[field] = saved
+
+    def test_rejects_duplicate_swift_inputs_even_when_hashes_match(self):
+        self.swift_plan["inputs"].append("swift-tool.lock")
+        self.freeze_component("swift", self.swift_plan)
+        self.assert_blocked("malformed gate input: ValueError")
+
+    def test_swift_configuration_inputs_are_required(self):
+        self.swift_plan["inputs"] = []
+        del self.swift_plan["input_hashes"]["swift-tool.lock"]
+        del self.swift_report["input_hashes"]["swift-tool.lock"]
+        self.freeze_component("swift", self.swift_plan)
+        self.assert_blocked("Swift inventory requires source, test, and configuration inputs")
+
+    def test_swift_tool_version_must_be_pinned_even_when_values_match(self):
+        self.swift_plan["tool_version"] = self.swift_report["tool_version"] = " "
+        self.freeze_component("swift", self.swift_plan)
+        self.assert_blocked("Swift inventory must pin the mutation tool")
+
+    def test_unsupported_mutation_operator_is_reported(self):
+        self.plan["components"]["swift"]["operator_set"] = "unrecognized-swift"
+        self.assert_blocked("swift: unsupported mutation component operator")
 
     def test_rejects_empty_mutant_id_even_when_report_matches_inventory(self):
         self.swift_plan["inventory"][0]["id"] = ""
