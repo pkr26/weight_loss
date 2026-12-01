@@ -80,16 +80,29 @@ extension NavigationStudyUITests {
     private func verifyLocaleDraftAndHistory(in app: XCUIApplication, item: LocaleCase) throws {
         let payload = "synthetic draft 1,5"
         let field = node(app, "editor.text")
+        let sheet = node(app, "sheet.notice")
         let food = app.buttons["today.food"]
         try tap(food, in: app, requireScrollInterior: true)
         try tap(field, in: app)
         field.typeText(payload)
         try tap(app.buttons["editor.keep"], in: app)
+        try waitForLocaleEditorDismissal(sheet, in: app)
         try tap(food, in: app, requireScrollInterior: true)
         XCTAssertEqual(field.value as? String, payload, "The synthetic free-text draft must round-trip exactly")
         try tap(app.buttons["editor.saveSession"], in: app)
+        try waitForLocaleEditorDismissal(sheet, in: app)
 
-        try tap(app.tabBars.buttons["Me"], in: app)
+        let saved = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Food study draft saved for this session only.")).firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+        let me = app.tabBars.buttons["Me"]
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { object, _ in
+            (object as? XCUIElement)?.isHittable == true
+        }, object: me)
+        guard XCTWaiter.wait(for: [ready], timeout: 5) == .completed else {
+            try reportUnavailable(me, in: app)
+            return
+        }
+        me.tap()
         let history = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "History route")).firstMatch
         try tap(history, in: app, requireScrollInterior: true)
         XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5))
@@ -102,6 +115,17 @@ extension NavigationStudyUITests {
         try tap(returnEnd, in: app)
         XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
         try expectLabel(node(app, "study.notice"), contains: "No fast exists or was changed", in: app)
+    }
+
+    private func waitForLocaleEditorDismissal(_ notice: XCUIElement, in app: XCUIApplication) throws {
+        guard notice.waitForNonExistence(timeout: 5) else {
+            let tree = XCTAttachment(string: app.debugDescription)
+            tree.name = "Synthetic editor remained after dismissal"
+            tree.lifetime = .keepAlways
+            add(tree)
+            XCTFail("Wait for the synthetic editor to close before moving to another route")
+            throw MissingControl.unavailable
+        }
     }
 
     private func verifyLocaleStudyDays(in app: XCUIApplication, item: LocaleCase) throws {
