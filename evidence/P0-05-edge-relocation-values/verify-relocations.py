@@ -47,6 +47,15 @@ def branch_target(word, place):
     return place + signed(word & 0x03FFFFFF, 26) * 4
 
 
+def elf_name_hash(name):
+    result = 0
+    for byte in name.encode("ascii"):
+        result = (result << 4) + byte
+        high = result & 0xF0000000
+        result = (result ^ (high >> 24)) & ~high
+    return result
+
+
 def file_span(elf, section, address, size):
     start = section["sh_addr"]
     offset = address - start
@@ -138,12 +147,17 @@ def getauxval_stub(elf, target):
             and symbol["st_info"]["type"] == "STT_FUNC" and symbol["st_info"]["bind"] == "STB_GLOBAL"
             and symbol["st_other"]["visibility"] == "STV_DEFAULT", "PLT slot does not import getauxval")
     version_index = versions.get_symbol(row["r_info_sym"]).entry.ndx
-    libraries = [(version.name, aux.name) for version, values in needed.iter_versions() for aux in values
-                 if aux.entry.vna_other == version_index]
-    require(libraries == [("libc.so.6", "GLIBC_2.17")], "The getauxval import version differs")
+    version_rows = [(version, aux) for version, values in needed.iter_versions() for aux in values
+                    if aux.entry.vna_other == version_index]
+    require(len(version_rows) == 1, "Expected one required getauxval symbol version")
+    version, auxiliary = version_rows[0]
+    require(version.name == "libc.so.6" and auxiliary.name == "GLIBC_2.17" and version.entry.vn_version == 1
+            and auxiliary.entry.vna_flags == 0 and auxiliary.entry.vna_hash == elf_name_hash(auxiliary.name),
+            "The getauxval import version differs")
     return {"kind": "dynamic_import_stub", "symbol": symbol.name, "address": target, "got_slot": slot,
             "plt_words": [page, load, add, branch], "jump_slot_index": index, "dynamic_symbol_index": row["r_info_sym"],
-            "library": libraries[0][0], "version": libraries[0][1], "dynamic_tags": tags}
+            "library": version.name, "version": auxiliary.name, "gnu_version_index": version_index,
+            "gnu_version_hash": auxiliary.entry.vna_hash, "dynamic_tags": tags}
 
 
 def address_pair(elf, obj, linked, addresses):
