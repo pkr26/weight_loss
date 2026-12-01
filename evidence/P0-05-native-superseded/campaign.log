@@ -1,0 +1,111 @@
+Project: xcodeProject — mutantkit.yml sets project.kind to xcodeProject.
+! System load: 95.40, 34.97, 21.59 (1m, 5m, 15m) on 15 cores
+  └─ 1-minute load is above 22.5x the core count — something else is already competing for CPU.
+Simulator ready (alreadyBooted): Weight Loss P0 Bound Mutation Seed.
+! Booted simulators: 3 booted
+  └─ More than one booted simulator competes for CoreSimulator resources with the one this run will use. Not stopped automatically — quit the ones this run does not need.
+Could not fingerprint the project state (fatal: not a git repository (or any of the parent directories): .git). Checkpoint resume needs git to prove nothing changed since a checkpoint was written; without it, resuming would risk reusing a stale result, so this run will not resume from any existing checkpoint.
+Sandboxes: APFS clone (copy-on-write)
+Running 66 mutant(s) with 2 worker(s)…
+
+coverage cache: unusable — this run's context digest could not be computed, so nothing can be reused or stored. measuring per-test coverage again.
+per-test coverage [1/26] 4% — elapsed 1m27s, ETA ~36m24s
+per-test coverage [2/26] 8% — elapsed 2m50s, ETA ~34m01s
+per-test coverage [3/26] 12% — elapsed 3m21s, ETA ~25m44s
+per-test coverage [4/26] 15% — elapsed 3m39s, ETA ~20m04s
+per-test coverage [5/26] 19% — elapsed 4m40s, ETA ~19m35s
+per-test coverage [6/26] 23% — elapsed 5m05s, ETA ~16m56s
+per-test coverage [7/26] 27% — elapsed 6m14s, ETA ~16m55s
+per-test coverage [8/26] 31% — elapsed 7m08s, ETA ~16m02s
+per-test coverage [9/26] 35% — elapsed 7m33s, ETA ~14m15s
+per-test coverage [10/26] 38% — elapsed 7m47s, ETA ~12m28s
+per-test coverage [11/26] 42% — elapsed 8m31s, ETA ~11m36s
+per-test coverage [12/26] 46% — elapsed 9m28s, ETA ~11m03s
+per-test coverage [13/26] 50% — elapsed 10m14s, ETA ~10m14s
+per-test coverage [14/26] 54% — elapsed 11m06s, ETA ~9m31s
+per-test coverage [15/26] 58% — elapsed 11m29s, ETA ~8m25s
+per-test coverage [16/26] 62% — elapsed 11m50s, ETA ~7m24s
+per-test coverage [17/26] 65% — elapsed 13m22s, ETA ~7m05s
+per-test coverage [18/26] 69% — elapsed 14m28s, ETA ~6m26s
+per-test coverage [19/26] 73% — elapsed 15m21s, ETA ~5m39s
+per-test coverage [20/26] 77% — elapsed 17m18s, ETA ~5m12s
+per-test coverage [21/26] 81% — elapsed 18m05s, ETA ~4m18s
+per-test coverage [22/26] 85% — elapsed 18m52s, ETA ~3m26s
+per-test coverage [23/26] 88% — elapsed 19m52s, ETA ~2m36s
+per-test coverage [24/26] 92% — elapsed 20m18s, ETA ~1m41s
+per-test coverage [25/26] 96% — elapsed 21m18s, ETA ~51s
+per-test coverage [26/26] 100% — elapsed 21m48s, ETA ~0s
+mutants [1/66] 2% — elapsed 41m40s, ETA ~45h08m — killed 0, survived 0, other 1
+mutants [2/66] 3% — elapsed 43m43s, ETA ~23h19m — killed 1, survived 0, other 1
+mutants [3/66] 5% — elapsed 48m22s, ETA ~16h55m — killed 2, survived 0, other 1
+mutants [4/66] 6% — elapsed 51m40s, ETA ~13h20m — killed 3, survived 0, other 1
+mutants [5/66] 8% — elapsed 55m17s, ETA ~11h14m — killed 4, survived 0, other 1
+mutants [6/66] 9% — elapsed 58m03s, ETA ~9h40m — killed 5, survived 0, other 1
+mutants [7/66] 11% — elapsed 1h02m, ETA ~8h46m — killed 6, survived 0, other 1
+mutants [8/66] 12% — elapsed 1h02m, ETA ~7h32m — killed 7, survived 0, other 1
+mutants [9/66] 14% — elapsed 1h14m, ETA ~7h50m — killed 8, survived 0, other 1
+mutants [10/66] 15% — elapsed 1h17m, ETA ~7h12m — killed 9, survived 0, other 1
+mutants [11/66] 17% — elapsed 1h21m, ETA ~6h47m — killed 10, survived 0, other 1
+mutants [12/66] 18% — elapsed 1h26m, ETA ~6h26m — killed 11, survived 0, other 1
+mutants [13/66] 20% — elapsed 1h26m, ETA ~5h50m — killed 12, survived 0, other 1
+mutants [14/66] 21% — elapsed 1h32m, ETA ~5h41m — killed 13, survived 0, other 1
+mutants [15/66] 23% — elapsed 1h32m, ETA ~5h12m — killed 14, survived 0, other 1
+mutants [16/66] 24% — elapsed 1h36m, ETA ~5h01m — killed 15, survived 0, other 1
+mutants [17/66] 26% — elapsed 1h40m, ETA ~4h49m — killed 16, survived 0, other 1
+mutants [18/66] 27% — elapsed 1h51m, ETA ~4h57m — killed 17, survived 0, other 1
+mutants [19/66] 29% — elapsed 1h51m, ETA ~4h36m — killed 18, survived 0, other 1
+mutants [20/66] 30% — elapsed 1h55m, ETA ~4h24m — killed 19, survived 0, other 1
+mutants [21/66] 32% — elapsed 2h01m, ETA ~4h19m — killed 20, survived 0, other 1
+mutants [22/66] 33% — elapsed 2h03m, ETA ~4h07m — killed 21, survived 0, other 1
+mutants [23/66] 35% — elapsed 2h34m, ETA ~4h48m — killed 22, survived 0, other 1
+
+SIGINT: no new mutants will start; waiting for the ones in flight. Results so far are checkpointed. Signal again to terminate them now.
+mutants [24/66] 36% — elapsed 3h01m, ETA ~5h17m — killed 23, survived 0, other 1
+mutants [25/66] 38% — elapsed 3h01m, ETA ~4h57m — killed 24, survived 0, other 1
+mutants [26/66] 39% — elapsed 3h08m, ETA ~4h50m — killed 25, survived 0, other 1
+
+SIGINT: terminating in-flight work. Signal again to exit immediately.
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+warning: could not uninstall stale app dev.local.NavigationStudyUITests.xctrunner from simulator 059FFE88-F2FF-4200-A1D9-C09D45908C70 before this mutant's test run: CancellationError()
+Evidence archive: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/evidence/82f55cfd-3544-41d0-b0ec-7986cae9f7b1 (26 observation file(s))
+Wrote /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/results.json
+Interrupted (SIGINT): 26 of 66 mutants have a result. This report is PARTIAL: it has no score and is not a trustworthy measurement.
+This run could not fingerprint its inputs, so its results are not saved for resume.

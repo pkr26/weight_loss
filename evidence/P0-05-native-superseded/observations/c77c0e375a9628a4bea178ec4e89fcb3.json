@@ -1,0 +1,218 @@
+{
+  "mutationID" : "mut_3c3330c3b4cfe423",
+  "observations" : {
+    "build" : {
+      "outcome" : {
+        "succeeded" : {
+          "buildProductHash" : "sha256:c4e77d6adbeb857f9124a37169f5a92c8f7dcf7c8d1d457d03e8e931425f5839",
+          "command" : {
+            "arguments" : [
+              "-project",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/NavigationStudy.xcodeproj",
+              "build-for-testing",
+              "-scheme",
+              "NavigationStudy",
+              "-destination",
+              "platform=iOS Simulator,id=059FFE88-F2FF-4200-A1D9-C09D45908C70",
+              "-derivedDataPath",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/DerivedData"
+            ],
+            "durationSeconds" : 1.981281042098999,
+            "environmentOverrides" : {
+
+            },
+            "executable" : "/usr/bin/xcodebuild",
+            "exitCode" : 0,
+            "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf"
+          }
+        }
+      }
+    },
+    "confirmations" : [
+
+    ],
+    "coverage" : {
+      "mutatedLineWasExecuted" : true,
+      "source" : "xcodebuild-xccov-per-test"
+    },
+    "plannedMutation" : {
+      "mutationID" : "mut_3c3330c3b4cfe423",
+      "planID" : "plan_6af2495eab79818e",
+      "pointDigest" : "sha256:b3b1f77820c627ebedcf327b0fddfc105cf858f2e29d38bf2a66ce921f1b030f",
+      "workUnitID" : "ccf7c10080781fe0"
+    },
+    "sourceApplication" : {
+      "applied" : {
+        "_0" : {
+          "applicationEvidence" : {
+            "isolated" : {
+              "_0" : {
+                "buildProductDiffersFromBaseline" : {
+                  "baselineHash" : "sha256:f4395b8d406b1a799576b0739d15c6653bebadd129326d71aa524090e19b5833",
+                  "mutantHash" : "sha256:c4e77d6adbeb857f9124a37169f5a92c8f7dcf7c8d1d457d03e8e931425f5839"
+                }
+              }
+            }
+          },
+          "buildCommand" : {
+            "arguments" : [
+              "-project",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/NavigationStudy.xcodeproj",
+              "build-for-testing",
+              "-scheme",
+              "NavigationStudy",
+              "-destination",
+              "platform=iOS Simulator,id=059FFE88-F2FF-4200-A1D9-C09D45908C70",
+              "-derivedDataPath",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/DerivedData"
+            ],
+            "durationSeconds" : 1.981281042098999,
+            "environmentOverrides" : {
+
+            },
+            "executable" : "/usr/bin/xcodebuild",
+            "exitCode" : 0,
+            "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf"
+          },
+          "buildProductHash" : "sha256:c4e77d6adbeb857f9124a37169f5a92c8f7dcf7c8d1d457d03e8e931425f5839",
+          "resultArtifact" : "mut_3c3330c3b4cfe423/batch-B3459131-940D-4133-B701-D3A6BA9432A3.xcresult",
+          "sourceAfterHash" : "sha256:f06489280420f25fc31713fc6d8bbe2fee16742870aa993b7911b053694e362f",
+          "sourceBeforeHash" : "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412",
+          "sourceDiff" : "--- a/Sources/NavigationUI/StudyFlowView.swift\n+++ b/Sources/NavigationUI/StudyFlowView.swift\n@@ -267,7 +267,7 @@\n \n private extension StudyDataExample {\n     var studyTitle: String {\n-        self == .knownZero ? \"Explicit known zero\" : rawValue.capitalized\n+        self == .knownZero ? rawValue.capitalized : \"Explicit known zero\"\n     }\n \n     var studyExplanation: String {\n",
+          "testAttempts" : [
+            {
+              "command" : {
+                "arguments" : [
+                  "test-without-building",
+                  "-xctestrun",
+                  "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a/.mutantkit/Batches/batch-CDCF943D-B568-4214-936F-8123D9A311A3.xctestrun",
+                  "-destination",
+                  "platform=iOS Simulator,id=059FFE88-F2FF-4200-A1D9-C09D45908C70",
+                  "-resultBundlePath",
+                  "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a/.mutantkit/Results/batch-B3459131-940D-4133-B701-D3A6BA9432A3.xcresult",
+                  "-collect-test-diagnostics",
+                  "never",
+                  "-test-timeouts-enabled",
+                  "YES",
+                  "-default-test-execution-time-allowance",
+                  "2100",
+                  "-maximum-test-execution-time-allowance",
+                  "2100"
+                ],
+                "durationSeconds" : 217.00037109851837,
+                "environmentOverrides" : {
+
+                },
+                "executable" : "/usr/bin/xcodebuild",
+                "exitCode" : 65,
+                "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a"
+              },
+              "resultArtifact" : "mut_3c3330c3b4cfe423/batch-B3459131-940D-4133-B701-D3A6BA9432A3.xcresult",
+              "selectedTests" : [
+                "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+              ],
+              "status" : "failed",
+              "summary" : {
+                "failed" : 1,
+                "failingTests" : [
+                  "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+                ],
+                "passed" : 0,
+                "total" : 1
+              },
+              "waveIndex" : 0
+            }
+          ],
+          "testCommand" : {
+            "arguments" : [
+              "test-without-building",
+              "-xctestrun",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a/.mutantkit/Batches/batch-CDCF943D-B568-4214-936F-8123D9A311A3.xctestrun",
+              "-destination",
+              "platform=iOS Simulator,id=059FFE88-F2FF-4200-A1D9-C09D45908C70",
+              "-resultBundlePath",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a/.mutantkit/Results/batch-B3459131-940D-4133-B701-D3A6BA9432A3.xcresult",
+              "-collect-test-diagnostics",
+              "never",
+              "-test-timeouts-enabled",
+              "YES",
+              "-default-test-execution-time-allowance",
+              "2100",
+              "-maximum-test-execution-time-allowance",
+              "2100"
+            ],
+            "durationSeconds" : 217.00037109851837,
+            "environmentOverrides" : {
+
+            },
+            "executable" : "/usr/bin/xcodebuild",
+            "exitCode" : 65,
+            "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a"
+          }
+        }
+      }
+    },
+    "test" : {
+      "applicationEvidence" : {
+        "isolated" : {
+          "_0" : {
+            "buildProductDiffersFromBaseline" : {
+              "baselineHash" : "sha256:f4395b8d406b1a799576b0739d15c6653bebadd129326d71aa524090e19b5833",
+              "mutantHash" : "sha256:c4e77d6adbeb857f9124a37169f5a92c8f7dcf7c8d1d457d03e8e931425f5839"
+            }
+          }
+        }
+      },
+      "execution" : {
+        "attribution" : "batch",
+        "selectedTests" : [
+          "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+        ],
+        "selection" : "restricted"
+      },
+      "run" : {
+        "command" : {
+          "arguments" : [
+            "test-without-building",
+            "-xctestrun",
+            "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a/.mutantkit/Batches/batch-CDCF943D-B568-4214-936F-8123D9A311A3.xctestrun",
+            "-destination",
+            "platform=iOS Simulator,id=059FFE88-F2FF-4200-A1D9-C09D45908C70",
+            "-resultBundlePath",
+            "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a/.mutantkit/Results/batch-B3459131-940D-4133-B701-D3A6BA9432A3.xcresult",
+            "-collect-test-diagnostics",
+            "never",
+            "-test-timeouts-enabled",
+            "YES",
+            "-default-test-execution-time-allowance",
+            "2100",
+            "-maximum-test-execution-time-allowance",
+            "2100"
+          ],
+          "durationSeconds" : 217.00037109851837,
+          "environmentOverrides" : {
+
+          },
+          "executable" : "/usr/bin/xcodebuild",
+          "exitCode" : 65,
+          "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a"
+        },
+        "diagnosis" : "1 of 1 tests failed, including NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment().",
+        "isBatchAttributedTimeout" : false,
+        "resultArtifactPath" : "file:///Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT/Navigation/.mutantkit/sandboxes/sbx_6b6a46ac6a8718a5c23a/.mutantkit/Results/batch-B3459131-940D-4133-B701-D3A6BA9432A3.xcresult",
+        "status" : "failed",
+        "summary" : {
+          "failed" : 1,
+          "failingTests" : [
+            "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          ],
+          "passed" : 0,
+          "total" : 1
+        }
+      }
+    }
+  },
+  "planID" : "plan_6af2495eab79818e",
+  "runID" : "82f55cfd-3544-41d0-b0ec-7986cae9f7b1",
+  "schemaVersion" : 1
+}

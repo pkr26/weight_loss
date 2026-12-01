@@ -16,12 +16,22 @@ the entire inventory and all P0 acceptance evidence are reviewed.
 
 ## Fresh run on the reviewed simulator revision
 
-The previous report has 41 assertion kills, 22 survivors, one uncovered
-candidate and two infrastructure failures. It remains archived. The latest
-native test revisions provide nine separately observed targeted kills from its
-survivor set. Begin a fresh run with the final committed suite and no resumed
-outcomes. Use an owned iPhone 17e seed in the iOS 27.2 runtime and confirm that
-each worker has its own simulator destination.
+The original report has 41 assertion kills, 22 survivors, one uncovered
+candidate and two infrastructure failures. It remains archived. The subsequent
+run on `11be06f` used one simulator lane because MutantKit 1.3.2 disables
+the simulator pool when `testBatchSize` is set. It ended after 26 of its 66
+outcomes as the application and tests changed. Rediscover the inventory from
+the latest reviewed source and start with no resumed outcomes.
+[Interrupted result](../../evidence/P0-05-native-superseded/terminal-report.json)
+
+Keep the reference profile, isolated strategy, two workers and simulator
+pool enabled. Omit `testBatchSize` so the pinned runner can provide a second
+owned simulator. Use a dedicated iPhone 17e seed in the iOS 27.2 runtime.
+Check for pre-existing `mutantkit-clone-` simulators. The runner can reap
+orphan clones, so establish ownership of any listed clone before running
+this configuration. Confirm allocation using the console and distinct
+simulator destinations in the actual run evidence. Retain a single-lane
+fallback as observed if the runner cannot create the pool.
 
 Set `repository` to the repository root, `revision` to its reviewed commit,
 `device` to the seed UDID and `mutantkit` to the pinned 1.3.2 binary.
@@ -42,20 +52,34 @@ git -C "$repository" show "${revision}:config/mutation-plan.P0-native.yml" \
   --config "$campaign/mutantkit.yml" --output "$campaign/plan.json"
 "$mutantkit" verify --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" --json
-"$mutantkit" run --project-root "$campaign/Navigation" \
-  --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" \
-  --output "$campaign/results.json" --no-resume
 ```
 
-Before the run, compare the exact 66 IDs, source ranges and replacement bytes
-against the [archived inventory](../../evidence/P0-05-swiftui-inventory/active-plan.json).
+Before the run, review the three source paths and all discovered IDs, source
+ranges and replacement bytes. Compare unchanged source points against the
+[archived inventory](../../evidence/P0-05-swiftui-inventory/active-plan.json).
+The revised navigation view requires freshly resolved points. Start the run
+after the inventory review and successful plan verification.
+
+```sh
+"$mutantkit" run --project-root "$campaign/Navigation" \
+  --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" \
+  --output "$campaign/results.json" --no-resume --require-healthy-host
+```
+
 Retain the exact revision, source archive, resolved config, runtime and tool
 identity, complete console output, baseline report, per-candidate receipts
 and raw XCTest results. The current source has 26 test methods. Require all
 declared tests to run and pass on the clean baseline. Verify the finished report
-with `mutantkit verify-run` and its plan and evidence archive. Review assertion
-attribution, including early-stop waves, against the actual failing XCTest
-and the active source/build.
+with the same resolved YAML, plan and evidence archive. Review assertion
+attribution against the failing XCTest and the active source and build. Read
+the raw XCTest bundles only after the runner has finished writing them. Set
+`archive` to the completed report's evidence archive directory.
+
+```sh
+"$mutantkit" verify-run --project-root "$campaign/Navigation" \
+  --config "$campaign/mutantkit.yml" "$campaign/results.json" \
+  --plan "$campaign/plan.json" --evidence "$archive" --json
+```
 
 Run every uncovered or still unproven candidate explicitly against the full
 suite, with no test selectors and a properly isolated build and test install.
