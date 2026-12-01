@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "scope": "P0 isolated development Docker engine on the reference Mac",
+  "host": "Darwin arm64",
+  "tools": {
+    "colima": {
+      "version": "0.10.3",
+      "source_commit": "00f6c297e92a82c04a4ab507db0a61435650d7e8",
+      "license": "MIT",
+      "license_git_blob": "42bf341bd0d8dbde0244f46bf82494b4478b2eaa",
+      "url": "https://github.com/abiosoft/colima/releases/download/v0.10.3/colima-Darwin-arm64",
+      "sha256": "980ad8bf61a4ca370243f4cb41401a61276dcd2c2502bee7b9b86f9250169f34"
+    },
+    "lima": {
+      "version": "2.2.0",
+      "source_commit": "de0816ea4bdc5267b428ab21025889b8dd785526",
+      "license": "Apache-2.0",
+      "license_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/lima-vm/lima/releases/download/v2.2.0/lima-2.2.0-Darwin-arm64.tar.gz",
+      "sha256": "bbdef91774885a0d05f7b048c4eb89ae2bcf3a0c252ae7ca7934e63df76d93c3",
+      "binary": "bin/limactl",
+      "binary_sha256": "f19a4fca3875e1017a5285672be4a62699c1e55918fb6a7afce86a14199e10d9"
+    },
+    "docker_cli": {
+      "version": "29.5.2",
+      "source_commit": "79eb04c7d8e1d73247cb7fe011eecc645063e0f0",
+      "license": "Apache-2.0",
+      "license_git_blob": "9c8e20ab85c1d538df580fdf137c933707fc92b1",
+      "registry_token_url": "https://ghcr.io/token?scope=repository:homebrew/core/docker:pull",
+      "url": "https://ghcr.io/v2/homebrew/core/docker/blobs/sha256:dd87549832caa868fc769b2ddc9a0142297af04f741685f1e6213c459525ca57",
+      "sha256": "dd87549832caa868fc769b2ddc9a0142297af04f741685f1e6213c459525ca57",
+      "binary": "docker/29.5.2/bin/docker",
+      "binary_sha256": "03a3ffd8b6966ca34a4c62f0479e61cbe2846900a2a14acdd557f8535a2f4b77"
+    }
+  },
+  "guest": {
+    "release": "colima-core v0.10.4",
+    "source_commit": "078088ada3cce8835b8c42710ab44d17a935b195",
+    "url": "https://github.com/abiosoft/colima-core/releases/download/v0.10.4/ubuntu-24.04-minimal-cloudimg-arm64-docker.raw.gz",
+    "sha256": "1fc0354f4f99734ce3886628cc7af8b0437c1a1d391b126bd09cba0df35ee53f",
+    "sha512": "32242674b046b5057e60c4aba334b51e3665f05412cda89ed081cc2de153ae5c41f6b105b5c442cbe48d78e2cc21e9ba1950e406b6fb4fc2fd1dd2259240abbd",
+    "engine_version": "29.5.2",
+    "architecture": "arm64",
+    "virtualization": "vz"
+  }
+}
