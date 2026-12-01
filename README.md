@@ -15,20 +15,19 @@ dismissal flag are stored. The native prototype builds on Xcode 27.2 and runs
 on the iOS 27.2 Simulator. Full study acceptance still needs the remaining
 native, accessibility and participant findings.
 
-The supported host mutation component passes **136/136 (100%)**, independently
-reviewed with no exclusions or infrastructure kills. The latest independent
-iPhone 17e Simulator run passed all 19 UI tests, including OS link delivery
-and largest-text End. P0 remains open for full study and mutation evidence.
-Components in P1, P2 and P3 have been implemented and independently checked,
-including the app shell, protected local storage and standalone fasting views;
-those phases have not passed. Work returns to the earliest unfinished phase
-under D045. [Simulator regression](docs/handoffs/P0-06-latest-native-regression.md) · [Study links](docs/handoffs/P0-06-os-link-delivery.md)
+The supported Swift host campaign has **136/136 assertion kills**. The
+frozen native study baseline passed all **26 simulator tests**. Independent
+Release tests then verified largest-text End on compact and large screens,
+including system Light, Dark and separate Increase Contrast cases. P0 is
+still open for the complete mutation campaign, remaining simulator variants
+and the six-participant moderated study. P1 through P3 retain their bounded
+components, including the app shell, protected local storage and standalone
+fasting views. [Native baseline](evidence/P0-05-native-fresh-attempt/xcode-baseline-summary.json) · [Display matrix](docs/handoffs/P0-06-simulator-display-matrix.md) · [Execution order](docs/phase-execution.md)
 
-Four available developer tools have selected checksum-verified prototype pins in
-`config/prototype-tools.lock.json`. A separately isolated Docker engine was
-started, inspected and stopped without changing existing profiles. The minimum
-OS/Watch coverage plan is concrete; actual native compatibility and required
-interaction findings still block P0. Production bootstrap/CI belongs to P1.
+All 12 reference Mac toolchain probes passed. The selected developer tools
+matched their checksums and primary license records. Actual hosted-runner
+verification and container/image compatibility remain open. Production
+bootstrap and CI belong to P1. [Reference Mac checks](docs/handoffs/P0-05-reference-mac-toolchain.md)
 
 The playbook assigns 91 baseline requirements and 18 improvements to 63 work packages across 11 phases. Its verification registry contains 133 QA scenarios, 25 security test cases and 38 security controls. These are prospective implementation and verification obligations. All native obligations remain unverified. The November 14 source refresh and product-roadmap documentation review are separate from implementation evidence.
 
