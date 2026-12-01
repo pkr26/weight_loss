@@ -28,8 +28,10 @@ final class NavigationStudyUITests: XCTestCase {
         app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launch()
         try tap(app.buttons["layout.provisionalA"], in: app)
-        let end = app.buttons["today.endSample"]
+        let endButtons = app.buttons.matching(identifier: "today.endSample")
+        let end = endButtons.firstMatch
         XCTAssertTrue(end.waitForExistence(timeout: 5))
+        XCTAssertEqual(endButtons.count, 1, "Today must expose exactly one End button at standard text size")
         let comparisonLayoutIDs = darkAppearance ? ["study.layout.dark"] : ["study.layout", "study.layout.dark"]
         let comparisonLayout = app.staticTexts.matching(NSPredicate(format: "identifier IN %@", comparisonLayoutIDs)).firstMatch
         XCTAssertTrue(comparisonLayout.waitForExistence(timeout: 5))
@@ -44,6 +46,7 @@ final class NavigationStudyUITests: XCTestCase {
         app.launch()
         try tap(app.buttons["layout.provisionalA"], in: app)
         XCTAssertTrue(end.waitForExistence(timeout: 5))
+        XCTAssertEqual(endButtons.count, 1, "Today must expose exactly one End button at the largest text size")
         let largestLayoutIDs = darkAppearance
             ? ["study.layout.accessibility5.dark"] : ["study.layout.accessibility5", "study.layout.accessibility5.dark"]
         let largestLayout = app.staticTexts.matching(NSPredicate(format: "identifier IN %@", largestLayoutIDs)).firstMatch
@@ -88,7 +91,9 @@ final class NavigationStudyUITests: XCTestCase {
             add(geometry)
         }
         end.tap()
-        XCTAssertTrue(app.staticTexts["study.notice"].label.contains("No fast exists or was changed"))
+        let outcomes = app.staticTexts.matching(identifier: "study.notice")
+        XCTAssertEqual(outcomes.count, 1, "Today must expose exactly one End outcome")
+        try expectLabel(outcomes.firstMatch, contains: "No fast exists or was changed", in: app)
     }
 
     func testLargestTextEndAccommodatesADoubledLabel() throws {
