@@ -50,7 +50,7 @@ def branch_target(word, place):
 def file_span(elf, section, address, size):
     start = section["sh_addr"]
     offset = address - start
-    require(section["sh_type"] == "SHT_PROGBITS" and section["sh_flags"] & 2
+    require(section["sh_type"] != "SHT_NOBITS" and section["sh_flags"] & 2
             and 0 <= offset < offset + size <= section["sh_size"], f"Address is outside {section.name}")
     require(any(segment["p_type"] == "PT_LOAD" and (not section["sh_flags"] & 4 or segment["p_flags"] & 1)
                 and segment["p_vaddr"] <= address
@@ -78,6 +78,43 @@ def object_relocations(obj, section_index, start, size):
     return result
 
 
+def loader_tables(elf):
+    dynamic = elf.get_section_by_name(".dynamic")
+    table = elf.get_section_by_name(".rela.plt")
+    symbols = elf.get_section_by_name(".dynsym")
+    strings = elf.get_section_by_name(".dynstr")
+    versions = elf.get_section_by_name(".gnu.version")
+    needed = elf.get_section_by_name(".gnu.version_r")
+    got = elf.get_section_by_name(".got")
+    require((dynamic["sh_type"], table["sh_type"], symbols["sh_type"], strings["sh_type"],
+             versions["sh_type"], needed["sh_type"], got["sh_type"]) ==
+            ("SHT_DYNAMIC", "SHT_RELA", "SHT_DYNSYM", "SHT_STRTAB", "SHT_GNU_versym", "SHT_GNU_verneed", "SHT_PROGBITS"),
+            "Unexpected loader section types")
+    require(table["sh_link"] == versions["sh_link"] == elf.get_section_index(".dynsym")
+            and dynamic["sh_link"] == symbols["sh_link"] == needed["sh_link"] == elf.get_section_index(".dynstr")
+            and table["sh_info"] == elf.get_section_index(".got"), "Unexpected loader section binding")
+    segments = [segment for segment in elf.iter_segments() if segment["p_type"] == "PT_DYNAMIC"]
+    require(len(segments) == 1 and segments[0]["p_offset"] == dynamic["sh_offset"]
+            and segments[0]["p_vaddr"] == dynamic["sh_addr"]
+            and segments[0]["p_filesz"] == segments[0]["p_memsz"] == dynamic["sh_size"],
+            "The dynamic section differs from the loader segment")
+    for section in (dynamic, table, symbols, strings, versions, needed):
+        file_span(elf, section, section["sh_addr"], section["sh_size"])
+    wanted = {
+        "DT_JMPREL": table["sh_addr"], "DT_PLTRELSZ": table["sh_size"], "DT_PLTREL": 7, "DT_PLTGOT": got["sh_addr"],
+        "DT_SYMTAB": symbols["sh_addr"], "DT_SYMENT": symbols["sh_entsize"],
+        "DT_STRTAB": strings["sh_addr"], "DT_STRSZ": strings["sh_size"],
+        "DT_VERSYM": versions["sh_addr"], "DT_VERNEED": needed["sh_addr"], "DT_VERNEEDNUM": needed["sh_info"],
+    }
+    dynamic_tags = list(dynamic.iter_tags())
+    matched = [tag for tag in dynamic_tags if tag.entry.d_tag in wanted]
+    require(len(matched) == len(wanted) and {tag.entry.d_tag: tag.entry.d_val for tag in matched} == wanted,
+            "The dynamic table identifies different import tables")
+    require(sum(tag.needed == "libc.so.6" for tag in dynamic_tags if tag.entry.d_tag == "DT_NEEDED") == 1,
+            "The dynamic table does not require libc.so.6 exactly once")
+    return table, symbols, versions, needed, got, wanted
+
+
 def getauxval_stub(elf, target):
     plt = elf.get_section_by_name(".plt")
     require(plt["sh_flags"] & 4 and target % 16 == 0, "Expected a 16-byte aligned executable PLT slot")
@@ -90,44 +127,36 @@ def getauxval_stub(elf, target):
     require(low_offset(add, 277) == offset, "PLT load and address point at different GOT offsets")
     slot = adrp_page(page, target) + offset
     require(slot % 8 == 0, "Unaligned PLT GOT slot")
-    file_span(elf, elf.get_section_by_name(".got"), slot, 8)
-    table = elf.get_section_by_name(".rela.plt")
-    require(table["sh_type"] == "SHT_RELA", "Expected PLT relocation records")
-    symbols = elf.get_section(table["sh_link"])
-    require(symbols.name == ".dynsym" and symbols["sh_type"] == "SHT_DYNSYM", "Expected the PLT dynamic symbol table")
-    dynamic = elf.get_section_by_name(".dynamic")
-    wanted = {"DT_JMPREL": table["sh_addr"], "DT_PLTRELSZ": table["sh_size"], "DT_PLTREL": 7,
-              "DT_PLTGOT": elf.get_section_by_name(".got")["sh_addr"]}
-    tags = [tag for tag in dynamic.iter_tags() if tag.entry.d_tag in wanted]
-    require(len(tags) == len(wanted) and {tag.entry.d_tag: tag.entry.d_val for tag in tags} == wanted,
-            "The dynamic table identifies different PLT relocations or GOT")
+    table, symbols, versions, needed, got, tags = loader_tables(elf)
+    file_span(elf, got, slot, 8)
     matches = [(index, row) for index, row in enumerate(table.iter_relocations()) if row["r_offset"] == slot]
     require(len(matches) == 1, "PLT GOT slot does not resolve uniquely")
     index, row = matches[0]
     symbol = symbols.get_symbol(row["r_info_sym"])
     require(row["r_info_type"] == 1026 and row["r_addend"] == 0
             and symbol.name == "getauxval" and symbol["st_shndx"] == "SHN_UNDEF"
-            and symbol["st_info"]["type"] == "STT_FUNC", "PLT slot does not import getauxval")
-    versions = elf.get_section_by_name(".gnu.version")
-    needed = elf.get_section_by_name(".gnu.version_r")
-    require(versions["sh_link"] == table["sh_link"] and needed["sh_link"] == symbols["sh_link"],
-            "Unexpected dynamic version table binding")
+            and symbol["st_info"]["type"] == "STT_FUNC" and symbol["st_info"]["bind"] == "STB_GLOBAL"
+            and symbol["st_other"]["visibility"] == "STV_DEFAULT", "PLT slot does not import getauxval")
     version_index = versions.get_symbol(row["r_info_sym"]).entry.ndx
     libraries = [(version.name, aux.name) for version, values in needed.iter_versions() for aux in values
                  if aux.entry.vna_other == version_index]
     require(libraries == [("libc.so.6", "GLIBC_2.17")], "The getauxval import version differs")
     return {"kind": "dynamic_import_stub", "symbol": symbol.name, "address": target, "got_slot": slot,
             "plt_words": [page, load, add, branch], "jump_slot_index": index, "dynamic_symbol_index": row["r_info_sym"],
-            "library": libraries[0][0], "version": libraries[0][1]}
+            "library": libraries[0][0], "version": libraries[0][1], "dynamic_tags": tags}
 
 
 def address_pair(elf, obj, linked, addresses):
     require(len(addresses) == 2, "Expected one page operand and one low-page operand")
     (page_site, page_word, page_ref, symbol), (low_site, low_word, low_ref, _) = addresses
+    register = page_word & 31
+    low_register = (low_word >> 5) & 31
     require(page_ref["r_info_type"] == 275 and low_ref["r_info_type"] in {277, 278, 286}
             and page_ref["r_info_sym"] == low_ref["r_info_sym"] and page_ref["r_addend"] == low_ref["r_addend"]
-            and page_word & 31 == (low_word >> 5) & 31, "Address pairing differs in symbol, addend or register")
-    target = adrp_page(page_word, page_site) + low_offset(low_word, low_ref["r_info_type"])
+            and register < 31 and register == low_register, "Address pairing differs in symbol, addend or register")
+    page_address = adrp_page(page_word, page_site)
+    low_address = low_offset(low_word, low_ref["r_info_type"])
+    target = page_address + low_address
     addend = page_ref["r_addend"]
     section_index = symbol["st_shndx"]
     if symbol.name == ".LC0":
@@ -144,7 +173,7 @@ def address_pair(elf, obj, linked, addresses):
     else:
         definitions = linked.get(symbol.name, [])
         require(len(definitions) == 1, "Expected one linked object definition")
-        definition = definitions[0]
+        linked_index, definition = definitions[0]
         if isinstance(section_index, int):
             section_name = obj.get_section(section_index).name
             require(section_name == ".bss." + symbol.name and symbol["st_info"]["type"] == "STT_OBJECT",
@@ -154,23 +183,31 @@ def address_pair(elf, obj, linked, addresses):
                     and symbol["st_info"]["bind"] == "STB_GLOBAL", "Unexpected archive data symbol reference")
             section_name = section_index
         require(definition["st_info"]["type"] == "STT_OBJECT" and addend == 0
+                and symbol["st_info"]["bind"] == definition["st_info"]["bind"] == "STB_GLOBAL"
                 and isinstance(definition["st_shndx"], int) and target == definition["st_value"],
                 "Address does not match the linked object")
         target_section = elf.get_section(definition["st_shndx"])
         require(target_section.name == ".bss" and target_section["sh_type"] == "SHT_NOBITS"
-                and target_section["sh_flags"] & 2 and target_section["sh_addr"] <= target
+                and target_section["sh_flags"] & 3 == 3 and target_section["sh_addr"] <= target
                 < target + definition["st_size"] <= target_section["sh_addr"] + target_section["sh_size"],
                 "Unexpected linked object section")
+        require(any(segment["p_type"] == "PT_LOAD" and segment["p_flags"] & 2 and segment["p_vaddr"] <= target
+                    and target + definition["st_size"] <= segment["p_vaddr"] + segment["p_memsz"]
+                    for segment in elf.iter_segments()), "The linked object is outside writable load memory")
         fact = {"kind": "defined_object", "archive_symbol_section": section_name,
-                "section": target_section.name, "symbol_address": definition["st_value"]}
-    return {"symbol": symbol.name, "addend": addend, "address": target, "sites": [page_site, low_site], **fact}
+                "section": target_section.name, "symbol_address": definition["st_value"],
+                "symbol_size": definition["st_size"], "archive_symbol_type": symbol["st_info"]["type"],
+                "linked_symbol_index": linked_index}
+    return {"symbol": symbol.name, "archive_symbol_index": page_ref["r_info_sym"], "addend": addend,
+            "address": target, "page_operand": page_address, "low_operand": low_address,
+            "sites": [page_site, low_site], **fact}
 
 
 def named_symbols(elf, names):
     symbols = {}
-    for symbol in elf.get_section_by_name(".symtab").iter_symbols():
+    for index, symbol in enumerate(elf.get_section_by_name(".symtab").iter_symbols()):
         if symbol.name in names:
-            symbols.setdefault(symbol.name, []).append(symbol)
+            symbols.setdefault(symbol.name, []).append((index, symbol))
     return symbols
 
 
@@ -196,6 +233,7 @@ def verify(area, rust_std, executable):
         elf = ELFFile(stream)
         names = {relocation["symbol"] for row in functions.values() for relocation in row["changed_instruction_words"]
                  if relocation["type"] != 283 and relocation["symbol"] != ".LC0"}
+        names.add("__init_cpu_features_constructor")
         symbols = named_symbols(elf, names)
         require(set(symbols) == names, "Linked object symbols are missing")
         for name, row in functions.items():
@@ -232,13 +270,23 @@ def verify(area, rust_std, executable):
                     else:
                         match = objects["__init_cpu_features_constructor"]
                         require(operand.name == "" and operand["st_info"]["type"] == "STT_SECTION"
+                                and operand["st_info"]["bind"] == "STB_LOCAL"
                                 and member == match[0] and operand["st_shndx"] == match[4]
                                 and operand["st_value"] == match[5]
                                 and target == functions["__init_cpu_features_constructor"]["linked_address"],
                                 "The local section-symbol call does not reach its linked constructor")
+                        definitions = symbols["__init_cpu_features_constructor"]
+                        require(len(definitions) == 1, "Expected one linked constructor definition")
+                        linked_index, definition = definitions[0]
+                        require(definition["st_info"]["bind"] == "STB_LOCAL" and definition["st_info"]["type"] == "STT_FUNC"
+                                and definition["st_shndx"] == elf.get_section_index(".text")
+                                and definition["st_value"] == target and definition["st_size"] == match[6],
+                                "The constructor lacks its exact linked local definition")
                         fact = {"kind": "local_function", "symbol": "__init_cpu_features_constructor", "address": target,
-                                "archive_section": obj.get_section(operand["st_shndx"]).name}
-                    call_facts.append({"function": name, "site": place, **fact})
+                                "archive_section": obj.get_section(operand["st_shndx"]).name,
+                                "linked_symbol_index": linked_index}
+                    call_facts.append({"function": name, "site": place, "branch_displacement": target - place,
+                                       "archive_symbol_index": reference["r_info_sym"], **fact})
                 else:
                     addresses.append((place, last, reference, operand))
             if addresses:

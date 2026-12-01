@@ -7,6 +7,9 @@ original ELF relocation operands. Five page/offset pairs resolve
 to linked data. Three calls resolve through the PLT and GOT to
 `getauxval@GLIBC_2.17`. The remaining call reaches the verified
 constructor identified by its original local section symbol.
+The import tables match the actual `PT_DYNAMIC` pointers. The
+linked BSS objects fit inside writable load memory, and the
+read-only literal reproduces all eight archive bytes.
 [Prior correspondence](../P0-05-edge-compiler-runtime/README.md)
 · [AArch64 ELF ABI](https://github.com/ARM-software/abi-aa/blob/2025Q4/aaelf64/aaelf64.rst)
 · [Full result](verification.json.gz)
