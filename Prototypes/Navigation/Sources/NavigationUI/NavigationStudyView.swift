@@ -177,9 +177,16 @@ private struct StudyTabs: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Synthetic study · no health data or guidance")
-                .font(.caption.bold()).padding(8).frame(maxWidth: .infinity)
-                .background(.yellow.opacity(0.18))
+            ViewThatFits(in: .horizontal) {
+                Text("Synthetic study · no health data or guidance")
+                Text("Synthetic study")
+                    .accessibilityLabel("Synthetic study · no health data or guidance")
+            }
+            .font(.caption.bold())
+            .padding(8)
+            .frame(maxWidth: .infinity)
+            .background(.yellow.opacity(0.18))
+            .accessibilityIdentifier("study.banner")
             Text(session.state.layout.label)
                 .font(.caption)
                 .padding(.horizontal)
@@ -254,6 +261,7 @@ private struct StudyTabs: View {
                     if !dynamicTypeSize.isAccessibilitySize {
                         sampleEndButton
                     }
+                    notice
                     Text("No fast is running. The End task only demonstrates access to the control; it does not end or save a record.")
                     Button("Log sample food") { session.send(.food) }
                         .accessibilityIdentifier("today.food")
@@ -278,7 +286,9 @@ private struct StudyTabs: View {
                         .accessibilityFocused($focused, equals: .medicationEditor)
                     DisclosureGroup("Settings · optional Meds mode") { MedicationSetting(session: session) }
                 }
-                notice
+                if destination != .today {
+                    notice
+                }
                 if let draft = session.state.drafts[.food] {
                     Text(draft.isDirty ? "Food study draft retained in this process." : "Food study draft saved for this session only.")
                         .font(.caption)

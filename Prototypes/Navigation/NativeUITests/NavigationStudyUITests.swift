@@ -33,6 +33,9 @@ final class NavigationStudyUITests: XCTestCase {
         let comparisonLayoutIDs = darkAppearance ? ["study.layout.dark"] : ["study.layout", "study.layout.dark"]
         let comparisonLayout = app.staticTexts.matching(NSPredicate(format: "identifier IN %@", comparisonLayoutIDs)).firstMatch
         XCTAssertTrue(comparisonLayout.waitForExistence(timeout: 5))
+        let navigationBar = app.navigationBars["Today"]
+        XCTAssertTrue(navigationBar.waitForExistence(timeout: 5))
+        let standardTitleBar = navigationBar.frame
         let standardHeight = end.frame.height
         XCTAssertGreaterThan(standardHeight, 0)
         app.terminate()
@@ -46,8 +49,12 @@ final class NavigationStudyUITests: XCTestCase {
         let largestLayout = app.staticTexts.matching(NSPredicate(format: "identifier IN %@", largestLayoutIDs)).firstMatch
         XCTAssertTrue(largestLayout.waitForExistence(timeout: 5), "The view must resolve the effective text size and requested appearance")
         XCTAssertGreaterThan(end.frame.height, standardHeight, "The larger setting must actually change the End button")
+        XCTAssertTrue(navigationBar.waitForExistence(timeout: 5))
+        let accessibilityTitleBar = navigationBar.frame
+        XCTAssertLessThan(accessibilityTitleBar.height, standardTitleBar.height,
+                          "Today must use a shorter inline title bar to leave room for End at accessibility text sizes")
         let window = app.windows.firstMatch.frame
-        let top = max(window.minY, app.navigationBars["Today"].frame.maxY)
+        let top = max(window.minY, accessibilityTitleBar.maxY)
         let bottom = min(window.maxY, app.tabBars.firstMatch.frame.minY)
         let viewport = CGRect(x: window.minX, y: top, width: window.width, height: bottom - top)
         XCTAssertTrue(viewport.contains(end.frame), "End must fit fully between the navigation and tab bars without scrolling")
@@ -60,13 +67,74 @@ final class NavigationStudyUITests: XCTestCase {
             screenshot.name = "Dark appearance, largest text, before End"
             screenshot.lifetime = .keepAlways
             add(screenshot)
-            let geometry = XCTAttachment(string: "Largest-text End: \(end.frame)\nVisible viewport: \(viewport)")
+            let geometry = XCTAttachment(string: """
+                Largest-text End: \(end.frame)
+                Visible viewport: \(viewport)
+                Standard navigation bar: \(standardTitleBar)
+                Accessibility navigation bar: \(accessibilityTitleBar)
+                """)
             geometry.name = "End geometry in points"
             geometry.lifetime = .keepAlways
             add(geometry)
         }
         end.tap()
         XCTAssertTrue(app.staticTexts["study.notice"].label.contains("No fast exists or was changed"))
+    }
+
+    func testLargestTextEndAccommodatesADoubledLabel() throws {
+        let app = XCUIApplication()
+        defer { app.terminate() }
+        let textSize = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        let end = app.buttons["today.endSample"]
+        let largestLayout = app.staticTexts.matching(NSPredicate(format: "identifier IN %@", [
+            "study.layout.accessibility5", "study.layout.accessibility5.dark",
+        ])).firstMatch
+        let banner = node(app, "study.banner")
+
+        app.launchArguments = textSize
+        app.launch()
+        try tap(app.buttons["layout.provisionalA"], in: app)
+        XCTAssertTrue(largestLayout.waitForExistence(timeout: 5))
+        XCTAssertTrue(end.waitForExistence(timeout: 5))
+        let originalHeight = end.frame.height
+        XCTAssertGreaterThanOrEqual(originalHeight, 44)
+        app.terminate()
+
+        app.launchArguments = textSize + ["-NSDoubleLocalizedStrings", "YES"]
+        app.launch()
+        try tap(app.buttons["layout.provisionalA"], in: app)
+        XCTAssertTrue(largestLayout.waitForExistence(timeout: 5))
+        XCTAssertTrue(end.waitForExistence(timeout: 5))
+        XCTAssertTrue(banner.waitForExistence(timeout: 5))
+        XCTAssertTrue(banner.label.contains("no health data or guidance"))
+        XCTAssertEqual(end.label, "End sample fast End sample fast")
+
+        let window = app.windows.firstMatch.frame
+        let top = max(window.minY, app.navigationBars["Today"].frame.maxY)
+        let bottom = min(window.maxY, app.tabBars.firstMatch.frame.minY)
+        let viewport = CGRect(x: window.minX, y: top, width: window.width, height: bottom - top)
+        let endFrame = end.frame
+        XCTAssertGreaterThan(endFrame.height, originalHeight, "The doubled label must have room to wrap")
+        XCTAssertGreaterThanOrEqual(endFrame.width, 44)
+        XCTAssertTrue(viewport.contains(endFrame), "End must fit within the viewport at largest text with a doubled label")
+        XCTAssertTrue(end.isHittable)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Largest text with doubled End label"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        let geometry = XCTAttachment(string: """
+            Original End height: \(originalHeight)
+            Doubled End frame: \(endFrame)
+            Visible viewport: \(viewport)
+            """)
+        geometry.name = "Doubled End geometry in points"
+        geometry.lifetime = .keepAlways
+        add(geometry)
+
+        end.tap()
+        let outcomes = app.staticTexts.matching(identifier: "study.notice")
+        XCTAssertEqual(outcomes.count, 1, "Today must expose one End outcome")
+        try expectLabel(outcomes.firstMatch, contains: "No fast exists or was changed", in: app)
     }
 
     func testGlobalAddPreservesDraftAcrossSupportedTabReturn() {
