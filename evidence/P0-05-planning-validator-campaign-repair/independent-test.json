@@ -1,0 +1,121 @@
+{
+  "tested_commit": "acf864087ccf324ea63a004d959a704cd20e08d4",
+  "clean_baseline": {
+    "ran": 63,
+    "skipped": 0,
+    "summary": "OK",
+    "fixture_failure": false
+  },
+  "ordinary_tests": 247,
+  "ordinary_planning_validator": "passed",
+  "canonical_plan_sha256": "4ecb149a444a0cbcc05ed543c676e5224bd5939d394910b7bcf81df6baf7f5d5",
+  "prior_qualification_sha256": "a2d255cc4d05d70959ad129424a4b569be6a03e8a0bd189bf7bcec78ea855295",
+  "mutants": {
+    "141": {
+      "candidate": {
+        "index": 141,
+        "slot": 0,
+        "operator": "Eq",
+        "replacement": "NotEq",
+        "line": 445
+      },
+      "prior_state": "infrastructure_error",
+      "state": "killed",
+      "receipt": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "raw_sha256": "891824e7ff78010660574594d0dd184f22a81be74a1022de17c253343f3c8393",
+      "full_transcript_sha256": "2b36f74c3b4cc25cbb84e93f34c764396e00f06302fbc7178bf0b201e69fe03e",
+      "assertions": [
+        "test_cli_entrypoint_reports_help",
+        "test_library_import_ignores_cli_arguments"
+      ]
+    },
+    "1643": {
+      "candidate": {
+        "index": 1643,
+        "slot": 0,
+        "operator": "In",
+        "replacement": "NotIn",
+        "line": 365
+      },
+      "prior_state": "survived",
+      "state": "killed",
+      "receipt": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "raw_sha256": "f81469e82b7748d725892a7e6f9efa65ef742793db3c5cc3e766dcd5fb74c4ff"
+    },
+    "1646": {
+      "candidate": {
+        "index": 1646,
+        "slot": 0,
+        "operator": "NotIn",
+        "replacement": "In",
+        "line": 366
+      },
+      "prior_state": "survived",
+      "state": "killed",
+      "receipt": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "raw_sha256": "45dd81098995305867fa5b21ae1708adf66a62c83fc542b13b1aab8b0790e49c"
+    },
+    "2997": {
+      "candidate": {
+        "index": 2997,
+        "operator": "And",
+        "replacement": "Or",
+        "line": 206
+      },
+      "prior_state": "survived",
+      "state": "killed",
+      "receipt": {
+        "ran": 63,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      },
+      "raw_sha256": "6bf18bce7afbb2b4e3a6adcfa8a2f8207d1eeea2075c70a739811f2d5d2b8fb0",
+      "full_transcript_sha256": "6861017396f48fdfb667ef01d15d7359bd28bf827ed50f6e72cea7d0217cd8be",
+      "assertions": [
+        "test_unknown_package_phase_with_known_dependency_is_reported_cleanly"
+      ]
+    }
+  },
+  "cow": {
+    "clones": [
+      [
+        "/bin/cp",
+        "-cR",
+        "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-baseline-xzuup0ub/project",
+        "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-3jumu41s/project"
+      ],
+      [
+        "/bin/cp",
+        "-cR",
+        "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-baseline-xzuup0ub/project",
+        "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-krslhb57/project"
+      ]
+    ],
+    "separate_inodes": [
+      99958065,
+      99972577,
+      99942771,
+      96971777
+    ],
+    "shared_backlog_sha256": "1b8c80f7f3e6ab82350f48ac6900273fa7f155b8fb6d21ae9dd4064d9b5480e3",
+    "first_fixture_write_did_not_change_peer_or_baseline": true,
+    "all_case_and_shared_temporary_dirs_removed": true
+  },
+  "full_170_campaign": "outside bounded independent test"
+}
