@@ -1,0 +1,41 @@
+{
+  "apple_doc_payload": "https://developer.apple.com/tutorials/data/documentation/accessibility/performing-accessibility-testing-for-your-app.json",
+  "apple_doc_payload_sha256": "d5bb218d3b9f7719e2aa8d3773dae4dc488970cedcd510e38a767281c229d062",
+  "apple_source": "https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app",
+  "baseline": "62b5c729db6a8d8ccd71571684e190a36c4664b9",
+  "file_sha256": {
+    "docs/deferred-device-verification.md": "8578e81694bf3d25a48873c72a4bf1fd1bc446b08eabf074973a487c6ceea918",
+    "docs/reviews/P0-06-prototype-protocol.md": "360ef71cb1980ef2451e5b1b7877054f43b33b447720d68f9537cb62316271f3",
+    "docs/tasks/P0-06-full-keyboard-access.md": "adad24e03b52ebc7210902dff22471fee44b662c210cb25e0b6d2767ced28e36",
+    "docs/tasks/P0-06-physical-assistive-input.md": "aac2aae451ef1cc7f4f4c98d5032f73ceac1243dfbecfaed5d92a32c0f4918f8",
+    "evidence/P0-06-physical-assistive-input/availability.json": "b7afee5d89e250777a428e3d0894698d7dca27bde79377a1dd4988eec97b390d"
+  },
+  "revision": "189e94f57c53d000339d9fccf21728629bae6f9e",
+  "role": "independent documentation/code review",
+  "scope": "Availability and ledger review. No simulator or physical-device launch. FKA focus and labelled End require actual replay. Physical alternatives and the six-person moderated P0 study remain pending.",
+  "timestamp_utc": "2026-12-01T22:45:52.048931+00:00",
+  "tree": "cda97cce6ac3e1d0f81c4db03efbfccb91e8560d",
+  "verdict": "GREEN",
+  "verified": {
+    "P0-NAV-14_preserved": true,
+    "Q-A11Y-04_preserved": true,
+    "host_command_process_AX_trusted": false,
+    "local_Xcode": {
+      "build": "27B52",
+      "version": "27.2"
+    },
+    "moderated_study_and_acceptance_preserved": true,
+    "physical_only_alternatives": [
+      "Voice Control",
+      "Switch Control"
+    ],
+    "physical_pending_at": "P10-03",
+    "previous_ledger_entries_preserved": true,
+    "simctl_ui_options": [
+      "appearance",
+      "increase_contrast",
+      "content_size"
+    ],
+    "simulator_FKA_pending_at": "P0-06"
+  }
+}
