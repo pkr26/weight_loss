@@ -33,6 +33,10 @@ def epoch(value, require):
     return parsed.timestamp()
 
 
+def adaptive_timeout(duration):
+    return min(max(duration * 3 + 120, 1320), 2100)
+
+
 def bind(run, source_archive, mutantkit):
     terminal_tools = AREA / "P0-05-native-current-preflight" / "terminal-tools"
     terminal_api = runpy.run_path(terminal_tools / "native_terminal_inputs.py")
@@ -100,7 +104,7 @@ def bind(run, source_archive, mutantkit):
     duration = baseline["durationSeconds"]
     require(type(duration) in (int, float) and 0 < duration <= finish - start,
             "The measured baseline duration is invalid")
-    mutant_timeout = min(max(duration * 3 + 120, 1320), 2100)
+    mutant_timeout = adaptive_timeout(duration)
     require(run_manifest["workUnitID"] == work_unit and run_manifest["planID"] == plan["planID"]
             and run_manifest["configurationHash"] == plan["configurationHash"]
             and run_manifest["toolchain"] == toolchain and run_manifest["scheme"] == "NavigationStudy"
@@ -148,6 +152,8 @@ def bind(run, source_archive, mutantkit):
     require(methods == snapshot["passed_method_ids"] and device == snapshot["device"], "The replayed result differs")
     require(start <= summary["startTime"] <= summary["finishTime"] <= finish,
             "The captured XCTest result is outside the terminal execution window")
+    require(summary["finishTime"] - summary["startTime"] <= duration,
+            "The measured baseline is shorter than its retained XCTest result")
     comparison = product_api["replay"](capture, source_archive, baseline["buildProductHash"])
     require(comparison["matched_expected_digest"] is True, "The clean product digest differs from the engine baseline")
     require(capture_digest == comparison["capture_sha256"] == digest(capture_file)
@@ -166,6 +172,8 @@ def bind(run, source_archive, mutantkit):
         "engine_run_manifest_sha256": run_manifest_digest,
         "capture_sha256": capture_digest,
         "product_digest": comparison["replayed_product_digest"],
+        "baseline_duration_seconds": duration,
+        "mutant_timeout_seconds": mutant_timeout,
         "original_workspace": str(workspace),
         "passed_method_ids": methods,
         "baseline_bound": True,

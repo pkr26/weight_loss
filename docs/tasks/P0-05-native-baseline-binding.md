@@ -16,7 +16,8 @@ against the terminal baseline hash.
 Require the pinned simulator SDK and runtime separately. Derive the
 work unit from the ordered plan. Match the engine run manifest's
 simulator preparation, adaptive timeout and timestamps to that
-successful invocation.
+successful invocation. Check that the engine's measured baseline
+duration covers the actual closed XCTest interval.
 Check the recorded Xcode argument lists and environment, then replay
 the resolved full configuration with the pinned MutantKit binary.
 
