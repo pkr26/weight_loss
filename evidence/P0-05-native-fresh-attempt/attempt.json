@@ -1,0 +1,15 @@
+{
+  "revision": "11be06f5d8a930be9c55e4db9ec7d9b8d6b43c62",
+  "first_artifact_directory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh.VUf6pGqN",
+  "retry_artifact_directory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fresh-retry.fIHb9ORT",
+  "xcode_baseline": {
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0
+  },
+  "mutantkit_baseline": "infrastructure_failure",
+  "mutants_executed": 0,
+  "mutants_scored": 0,
+  "diagnosis": "A second xcresulttool reader launched by the implementer to retain the live baseline appears to have collided with MutantKit. The tool reported a database.sqlite3 move conflict and produced zero observations.",
+  "retry": "A fresh directory with the same archived source and resolved configuration has started. No separate xcresulttool reader will open the coordinator's active bundles."
+}
