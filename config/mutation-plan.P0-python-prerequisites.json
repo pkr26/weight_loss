@@ -6,7 +6,8 @@
     {
       "source": "scripts/validate_contracts.py",
       "tests": [
-        "scripts/tests/test_validate_contracts.py"
+        "scripts/tests/test_validate_contracts.py",
+        "scripts/tests/cli_subject.py"
       ],
       "command": [
         "python3",
@@ -45,7 +46,8 @@
     {
       "source": "scripts/doctor.py",
       "tests": [
-        "scripts/tests/test_doctor.py"
+        "scripts/tests/test_doctor.py",
+        "scripts/tests/cli_subject.py"
       ],
       "command": [
         "python3",
@@ -65,7 +67,8 @@
     {
       "source": "scripts/mutation_test.py",
       "tests": [
-        "scripts/tests/test_mutation_test.py"
+        "scripts/tests/test_mutation_test.py",
+        "scripts/tests/cli_subject.py"
       ],
       "command": [
         "python3",
@@ -85,7 +88,8 @@
       "source": "scripts/phase_gate.py",
       "tests": [
         "scripts/tests/test_phase_gate.py",
-        "scripts/tests/test_mixed_phase_gate.py"
+        "scripts/tests/test_mixed_phase_gate.py",
+        "scripts/tests/cli_subject.py"
       ],
       "command": [
         "python3",
@@ -418,7 +422,8 @@
     {
       "source": "scripts/mutation_unittest.py",
       "tests": [
-        "scripts/tests/test_mutation_test.py"
+        "scripts/tests/test_mutation_test.py",
+        "scripts/tests/cli_subject.py"
       ],
       "inputs": [
         "scripts/mutation_test.py"

@@ -9,9 +9,10 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import mutation_test as mutation
-import phase_gate
+from cli_subject import load_cli_subject
+
+mutation = load_cli_subject("mutation_test")
+phase_gate = load_cli_subject("phase_gate")
 
 
 class MixedPhaseGateTests(unittest.TestCase):

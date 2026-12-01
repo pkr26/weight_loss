@@ -9,11 +9,17 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import doctor
+from cli_subject import CLIEntrypointChecks, load_cli_subject
+
+doctor = load_cli_subject("doctor")
+
+
+class DoctorEntrypointTests(CLIEntrypointChecks, unittest.TestCase):
+    module_name = "doctor"
 
 
 class DoctorTests(unittest.TestCase):
+
     def setUp(self):
         self.spec = {"id": "fixture", "command": ["fixture", "--version"], "expected": "1.2.3"}
         self.observed = {"exit_code": 0, "output": "1.2.3"}

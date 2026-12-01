@@ -9,12 +9,18 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import mutation_test as mutation
-import phase_gate
+from cli_subject import CLIEntrypointChecks, load_cli_subject
+
+mutation = load_cli_subject("mutation_test")
+phase_gate = load_cli_subject("phase_gate")
+
+
+class PhaseGateEntrypointTests(CLIEntrypointChecks, unittest.TestCase):
+    module_name = "phase_gate"
 
 
 class PhaseGateTests(unittest.TestCase):
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)

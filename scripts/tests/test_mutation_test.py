@@ -10,11 +10,17 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import mutation_test as mutation
+from cli_subject import CLIEntrypointChecks, load_cli_subject
+
+mutation = load_cli_subject("mutation_test")
+
+
+class MutationRunnerEntrypointTests(CLIEntrypointChecks, unittest.TestCase):
+    module_name = "mutation_test"
 
 
 class MutationRunnerTests(unittest.TestCase):
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)

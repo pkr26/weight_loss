@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import contextlib
 import copy
-import importlib.util
 import io
 import json
 from pathlib import Path
@@ -13,16 +12,21 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from cli_subject import CLIEntrypointChecks, load_cli_subject
+
 PROJECT = Path(__file__).resolve().parents[2]
-SPEC = importlib.util.spec_from_file_location("validate_contracts", PROJECT / "scripts/validate_contracts.py")
-contracts = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(contracts)
+contracts = load_cli_subject("validate_contracts")
 DIRECTORY = PROJECT / "Contracts/v1"
 SCHEMA = json.loads((DIRECTORY / "service.schema.json").read_text())
 COMMAND = json.loads((DIRECTORY / "fixtures/fast-end.json").read_text())
 
 
+class ContractEntrypointTests(CLIEntrypointChecks, unittest.TestCase):
+    module_name = "validate_contracts"
+
+
 class ContractBoundaryTests(unittest.TestCase):
+
     def check(self, value, name="fast_end_command"):
         return contracts.validate(value, SCHEMA["$defs"][name], SCHEMA)
 
