@@ -1,7 +1,10 @@
 {
   "executable_sha256": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9",
+  "source_manifest_sha256": "e41d924c77e18a2320c775e5c46acd019f3e24b83ede831d8bf986673ab28661",
   "sources": {
     "rusty-v8": {
+      "repository": "https://github.com/supabase/rusty_v8.git",
+      "provider": "github",
       "revision": "57d783ad71294f2677394e2aaf2db1ae162c16d0",
       "tree": "fa9fb9bc339e17672304fe97d4c260f99fce0073",
       "trees_checked": 24,
@@ -24,6 +27,8 @@
       }
     },
     "v8": {
+      "repository": "https://github.com/nyannyacha/v8.git",
+      "provider": "github",
       "revision": "44f1318d97f3588f3e5900b4896765cb51d4d757",
       "tree": "a07dc45a80ea11c8a2fc0ce804475bba34fc65f0",
       "trees_checked": 1,
@@ -67,6 +72,8 @@
       }
     },
     "icu": {
+      "repository": "https://chromium.googlesource.com/chromium/deps/icu.git",
+      "provider": "gitiles",
       "revision": "9408c6fd4a39e6fef0e1c4077602e1c83b15f3fb",
       "tree": "f08b259ecf961bb47d54e61e6e36ebf6142de4bf",
       "trees_checked": 1,
@@ -89,6 +96,8 @@
       }
     },
     "libcxx": {
+      "repository": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git",
+      "provider": "gitiles",
       "revision": "50ab693ecb611942ce4440d8c9ed707ee65ed5e8",
       "tree": "1f22239d332ee5eec1280667d6996ce27ac7d7cb",
       "trees_checked": 1,
@@ -111,6 +120,8 @@
       }
     },
     "libcxxabi": {
+      "repository": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git",
+      "provider": "gitiles",
       "revision": "29b2e9a0f48688da116692cb04758393053d269c",
       "tree": "aa4dd59c0ee7d31771aadb48d15a2e2efda536d9",
       "trees_checked": 1,
@@ -133,6 +144,8 @@
       }
     },
     "abseil": {
+      "repository": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git",
+      "provider": "gitiles",
       "revision": "1f7e21e34c3807a8841c9562cfc8b3213eb50bfc",
       "tree": "5a94ed061c86deaaaa229236b71dec3571e9f008",
       "trees_checked": 1,

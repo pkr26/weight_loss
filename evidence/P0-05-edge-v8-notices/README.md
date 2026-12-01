@@ -1,9 +1,10 @@
 # Edge V8 source notice evidence
 
 The archive retains nine unmodified source notices across six pinned
-repositories. The verifier checks those bytes against Git tree entries and
-checks the selected `.gitmodules` URLs and submodule commit IDs against the
-Rusty V8 tree. It reconstructs 29 Git trees from the provider records.
+repositories. The verifier pins the source manifest digest before using its
+provider records and prior code report digests. It checks notice bytes
+against Git tree entries and checks the selected `.gitmodules` URLs and
+submodule commit IDs against the Rusty V8 tree. It reconstructs 29 Git trees.
 The verification report references positive code evidence for each family
 from the same locked Edge executable. The original provider JSON responses
 are embedded as strings in the compressed record, including Gitiles' XSSI

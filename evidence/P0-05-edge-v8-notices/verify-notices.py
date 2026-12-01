@@ -17,6 +17,8 @@ NOTICE_INVENTORY = {
     "abseil": {"LICENSE"},
 }
 EDGE_EXECUTABLE_SHA = "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9"
+RUSTY_V8_REPOSITORY = "https://github.com/supabase/rusty_v8.git"
+SOURCE_MANIFEST_SHA = "e41d924c77e18a2320c775e5c46acd019f3e24b83ede831d8bf986673ab28661"
 GITILES_PREFIX = ")]}'\n"
 
 
@@ -130,16 +132,21 @@ def bind_witness(source, rust, native):
 
 
 def verify(area):
-    manifest = json.loads((area / "sources.json").read_bytes())
+    manifest_bytes = (area / "sources.json").read_bytes()
+    require(sha256(manifest_bytes) == SOURCE_MANIFEST_SHA, "Source manifest differs from the approved input")
+    manifest = json.loads(manifest_bytes)
     sources = manifest["sources"]
     metadata = read_checked(area / "provider-records.json.gz", manifest["provider_records_sha256"])
     require(sources.keys() == metadata.keys() == NOTICE_INVENTORY.keys(), "Source inventory differs")
+    wrapper = sources["rusty-v8"]
+    require(wrapper["repository"] == RUSTY_V8_REPOSITORY and wrapper["provider"] == "github",
+            "Expected the pinned Rusty V8 source repository")
     evidence = area.parent
     rust = read_checked(evidence / "P0-05-edge-rust-linkage/witnesses.json.gz", manifest["rust_report_sha256"])
     native = read_checked(evidence / "P0-05-edge-v8-archive/matches.json.gz", manifest["native_report_sha256"])
     require(rust["elf"]["executable_sha256"] == native["executable_sha256"] == EDGE_EXECUTABLE_SHA,
             "Prior code evidence must describe the same locked Edge executable")
-    root_index, root_trees = verify_provider_tree("rusty-v8", sources["rusty-v8"], metadata["rusty-v8"])
+    root_index, root_trees = verify_provider_tree("rusty-v8", wrapper, metadata["rusty-v8"])
     gitmodules = (area / "rusty-v8.gitmodules").read_bytes()
     require(sha256(gitmodules) == manifest["gitmodules_sha256"]
             and root_index[".gitmodules"] == (0o100644, git_hash("blob", gitmodules)),
@@ -150,6 +157,8 @@ def verify(area):
     results = {}
     for key, source in sources.items():
         gitlink = source["rusty_v8_gitlink"]
+        expected_kind = "rust" if key == "rusty-v8" else "native"
+        require(source["code_witness"]["kind"] == expected_kind, f"Incorrect witness kind for {key}")
         if key == "rusty-v8":
             require(gitlink is None, "Rusty V8 is the parent source repository")
             index, trees = root_index, root_trees
@@ -160,11 +169,12 @@ def verify(area):
                     f"Rusty V8 pinned source gitlink mismatch for {key}")
             index, trees = verify_provider_tree(key, source, metadata[key])
         results[key] = {
+            "repository": source["repository"], "provider": source["provider"],
             "revision": source["revision"], "tree": source["tree"], "trees_checked": trees,
             "code_witness": bind_witness(source, rust, native),
             "notices": verify_notices(area, key, source, index),
         }
-    return {"executable_sha256": EDGE_EXECUTABLE_SHA, "sources": results,
+    return {"executable_sha256": EDGE_EXECUTABLE_SHA, "source_manifest_sha256": SOURCE_MANIFEST_SHA, "sources": results,
             "image_notice_delivery_verified": False, "complete_attribution": False,
             "publisher_signature_verified": False}
 
