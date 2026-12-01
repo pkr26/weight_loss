@@ -34,6 +34,7 @@ def require(condition, reason):
 def flat_groups(source_report):
     sources = {}
     owners = set()
+    owner_paths = set()
     for identifier, row in sorted(source_report["owners"].items()):
         for source in row["sources"]:
             if source.get("state") != "fixed_source_coordinates" or source["hash_mode"] != "flat":
@@ -41,8 +42,10 @@ def flat_groups(source_report):
             require(re.fullmatch(r"[0-9a-f]{64}", source["sha256"]) and len(source["urls"]) == 1,
                     "Unexpected declared flat source")
             record = sources.setdefault(source["deriver"], {"source": source, "owners": []})
-            require(record["source"] == source and identifier not in owners, "Ambiguous or repeated flat source owner")
+            require(record["source"] == source and row["id"] == identifier and identifier not in owners
+                    and row["store_path"] not in owner_paths, "Ambiguous or repeated flat source owner")
             owners.add(identifier)
+            owner_paths.add(row["store_path"])
             record["owners"].append({key: row[key] for key in ("id", "name", "version", "store_path", "licenses")})
     require(len(sources) == 23 and len(owners) == 28
             and len({record["source"]["sha256"] for record in sources.values()}) == 23,
