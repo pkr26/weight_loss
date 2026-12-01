@@ -56,9 +56,20 @@ def open_regular(tar, name):
 def read_oci(image):
     with open_regular(image, "manifest.json") as manifest_file:
         saved = json.load(manifest_file)
+    with open_regular(image, "oci-layout") as layout_file:
+        check(json.load(layout_file).get("imageLayoutVersion") == "1.0.0", "Unexpected OCI export layout")
+    with open_regular(image, "index.json") as index_file:
+        index = json.load(index_file)
     with open_regular(image, blob_name(MANIFEST)) as manifest_file:
         raw_manifest = manifest_file.read()
     check("sha256:" + sha256(raw_manifest).hexdigest() == MANIFEST, "OCI manifest digest mismatch")
+    check(index["schemaVersion"] == 2 and index["mediaType"] == "application/vnd.oci.image.index.v1+json",
+          "Unexpected OCI export index")
+    selected = [row for row in index["manifests"] if row["digest"] == MANIFEST]
+    check(len(selected) == 1 and selected[0]["size"] == len(raw_manifest)
+          and selected[0]["mediaType"] == "application/vnd.oci.image.manifest.v1+json"
+          and selected[0]["platform"] == {"os": "linux", "architecture": "arm64"},
+          "OCI export index does not bind the locked Linux ARM64 manifest")
     manifest = json.loads(raw_manifest)
     check(manifest["config"]["digest"] == CONFIG, "Unpinned OCI configuration")
     with open_regular(image, blob_name(CONFIG)) as config_file:
@@ -104,6 +115,8 @@ def store_members(layer):
             check(path not in entries, "Duplicate Nix store member")
             check(member.isdir() or member.issym() or (member.isfile() and member.sparse is None),
                   "Unsupported Nix store member type")
+            if member.issym():
+                check(member.linkname and "\0" not in member.linkname, "Invalid Linux symlink target")
             entries[path] = member
     return entries
 
