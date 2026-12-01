@@ -1,0 +1,65 @@
+{
+  "executable_sha256": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9",
+  "cargo_lock_sha256": "e64891d7b2aa7bba1f5356a03e6a23ec3766858b770ad365d67d363fb8bd9d0c",
+  "witness_report_sha256": "417dc3b3fb3555f04b6ed799091ddcdeb42a4cae14312511fe8a54160492c7a7",
+  "checkout_packet_sha256": "d0927ad7f63cddcb61f3b9a19ab83fcff461c3050d5a2fcc9bf2583b384b071b",
+  "repositories": {
+    "supabase/eszip": {
+      "revision": "45d5a22e8629170a6cb7d3c25d1e676c084a126f",
+      "root_tree": "098ca0ec7f5101ebcfeb1ae79f3ffa4ec4c38924",
+      "trees_checked": 18,
+      "repository_code_witness": {
+        "path": "src/error.rs",
+        "line": 5,
+        "file_sha256": "dd5754d60a214b3b51338c544a4c0d97dbc484df8b2b6157ca367260188344e8",
+        "line_sha256": "55319d9cbcbca8b96ab7c1c23eb07f3732eaf6395198a0400d255d27407db830",
+        "address": 8535504,
+        "end_address": 8535516
+      },
+      "locked_source_manifest_candidates": {
+        "eszip": {
+          "manifest": "Cargo.toml",
+          "version": "0.80.0",
+          "license_expression": "MIT"
+        }
+      },
+      "notice_path": "LICENSE",
+      "notice_sha256": "db8875d010397357528afc6bb67bcd1e0abf3fb347a0643762dcc69653ceba66"
+    },
+    "supabase/deno_core": {
+      "revision": "59ed635ef9f7c00cd13e9e08ca532394c949076a",
+      "root_tree": "9cc0b3ba627a23653703b0a1aeb228174a43a858",
+      "trees_checked": 87,
+      "repository_code_witness": {
+        "path": "core/runtime/op_driver/futures_unordered_driver.rs",
+        "line": 107,
+        "file_sha256": "a1432b11be81b5e3b473c7cac3280f03e19982f1e076c09abd92d94c24f30cd2",
+        "line_sha256": "3f8fc66bf4dd7d4055ab409b104fe3e33ca4950b68827b799c24acfbac6e1a88",
+        "address": 4592584,
+        "end_address": 4592600
+      },
+      "locked_source_manifest_candidates": {
+        "deno_core": {
+          "manifest": "core/Cargo.toml",
+          "version": "0.324.0",
+          "license_expression": "MIT"
+        },
+        "deno_ops": {
+          "manifest": "ops/Cargo.toml",
+          "version": "0.200.0",
+          "license_expression": "MIT"
+        },
+        "serde_v8": {
+          "manifest": "serde_v8/Cargo.toml",
+          "version": "0.233.0",
+          "license_expression": "MIT"
+        }
+      },
+      "notice_path": "LICENSE.md",
+      "notice_sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+    }
+  },
+  "per_package_linkage_verified": false,
+  "image_notice_delivery_verified": false,
+  "publisher_signature_verified": false
+}
