@@ -18,7 +18,9 @@ references, retain the original reference and the resolved file digest.
 [Debian copyright policy](https://www.debian.org/doc/debian-policy/ch-docs.html#copyright-information)
 
 Use the raw legacy documents as evidence of their particular statements.
-Record the relevant line spans and hashes without deriving a license for
+Record inclusive, one-based line spans. Hash the selected UTF-8 lines
+joined with LF and without an added terminal LF. Keep the complete notice
+hash separately. Avoid deriving a license for
 the whole binary package from a shared license filename or a source notice
 that combines several components. Debian's machine-readable format is
 optional. Leave the original SPDX declarations in place.
