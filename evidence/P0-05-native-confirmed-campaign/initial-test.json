@@ -1,0 +1,57 @@
+{
+  "campaign_outcomes_admitted": 0,
+  "candidate_script_sha256": "72a3e8fc64acffa732d59909633e880a987725795344b712398daa16aca6d01f",
+  "controls_matched": 12,
+  "controls_total": 16,
+  "fail_open_cases": [
+    "terminal-exit-only",
+    "mismatched-plan-config-digest",
+    "old-unconfirmed-plan-with-true-config",
+    "ancestor-run-alias"
+  ],
+  "input_comparison": {
+    "candidate_count": 67,
+    "candidate_rows_equal": true,
+    "fresh_config_hash": "sha256:8f7b917c947ba5098e057186410a5aca0a1988ba3d98c0a632aced804790df3f",
+    "plan_id": "plan_627a45f4634d7d82",
+    "planning_hash": "sha256:f5723df0ef8607ceb64c520dfe4d0ec9bb5408e50056688859d64a203ed8acf8",
+    "roots": {
+      "PrototypeApp/NavigationStudyApp.swift": "sha256:6f64cc1a9bc44f9ef76d55559387fc71b8d73a0e203b56c382bcbe8f3a3e6846",
+      "Sources/NavigationUI/NavigationStudyView.swift": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+      "Sources/NavigationUI/StudyFlowView.swift": "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412"
+    },
+    "sealed_config_hash": "sha256:5eee6f123655a6736a0670340d9cdb994d870af7a89bc5ddb312399d3a9e9399",
+    "skipped": 0,
+    "sole_config_change": "execution.retestKilledMutants: true"
+  },
+  "modeled_post_coverage_origin_has_wrong_retained_product": {
+    "capture_uses_modeled_profiled_origin": true,
+    "captured_sha256": "72713cd97a448b9d338cff68b4c9f75180ae37d5f0421c7d3eba661ce9068939",
+    "clone_pristine_sha256": "1038aa549954736c21ac37a66dda477ff4cc9261c9d592ce01d38326000f593a",
+    "clone_relative_path": "Navigation/.mutantkit/sandboxes/prd_9ae40b8e885cd0d54e388/Debug-iphonesimulator/NavigationStudy.app/NavigationStudy.debug.dylib",
+    "exit_code": 0,
+    "origin_modeled_profiled_sha256": "72713cd97a448b9d338cff68b4c9f75180ae37d5f0421c7d3eba661ce9068939",
+    "origin_relative_path": "Navigation/.mutantkit/sandboxes/sbx_independent/.mutantkit/DerivedData/Build/Products/Debug-iphonesimulator/NavigationStudy.app/NavigationStudy.debug.dylib",
+    "profiled_marker_scope": "Synthetic bytes model the post-coverage product distinction and were not executed."
+  },
+  "native_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "positive": {
+    "passed": 29,
+    "product_paths": 5,
+    "receipt_sha256": "a4635a9491a43e38c45886bb073f76254932a332d615cca936f58b1cec883fa5",
+    "result_bundle_files": 264
+  },
+  "revision": "6534eb5f3dfbf32610005b03c1c9c3eed974e2f7",
+  "scope": "P0-05 confirmed native campaign preflight. Frozen plan and cold offline capture only.",
+  "sealed_unconfirmed_plan_with_confirmed_yml_verifier": {
+    "anchorViolations": [],
+    "compatibility": "match",
+    "idViolations": [],
+    "missingFiles": [],
+    "mutationCount": 67,
+    "planID": "plan_627a45f4634d7d82",
+    "schemaVersion": 1,
+    "valid": true
+  },
+  "verdict": "RED"
+}

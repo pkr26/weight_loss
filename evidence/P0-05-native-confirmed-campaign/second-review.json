@@ -1,0 +1,25 @@
+{
+  "role": "independent code review",
+  "revision": "3d8857257a1607a5a83d378d5549dd86bd05df1b",
+  "verdict": "RED",
+  "capture_script_sha256": "7c95353592ad15dedec3ecf53b295b31e44d3f57498437d7ebef53cd5061758e",
+  "launcher_sha256": "cc06bea49e8adefc985742c3c25e91b745fe3cf19a345647aa9d465a697d9c9e",
+  "runbook_sha256": "7937e21689ea65b4536d265e3bd2178d97669c09df006451745af238898a5e5c",
+  "initial_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-review.nEUJqCz2/independent-code-review.json",
+  "blocking_finding": "The capture accepts an actual unconfirmed plan. A decoy project.retestKilledMutants=true satisfies the raw substring while relevant execution.retestKilledMutants=false. The pinned planner accepts the input and its replay matches the unconfirmed frozen plan. Exact candidate exited 0 with a visible receipt.",
+  "unconfirmed_fixture_sha256": "27530a0586b2d37f8a82cff5e7a70a1ec49e6abf693aef727d14aedef7ea6fca",
+  "unconfirmed_receipt_sha256": "91474a447be9ac14929299eb3b727398743c208e99539361f60f6a268d635443",
+  "unconfirmed_configuration_hash": "sha256:7461545a49b24835bf53996a20a8f89229352dbbb98192be9126af11f451ce0d",
+  "confirmed_controls": "Real closed result verified and clean cloned xctestrun differed from profiled origin bytes. Twelve separate negative controls rejected and had no output. Pinned planning and verify matched all 67 archived points and three source hashes.",
+  "positive_result": {
+    "plan_id": "plan_a5391305daf87702",
+    "methods": 29,
+    "clean_clone_files": 29,
+    "bundle_files": 264,
+    "source_files": 22,
+    "plan_sha256": "964f92ef65dc2ea73419da1b9e9c8b0526fab99a32053d051590f7e9dc5d2378",
+    "receipt_sha256": "7bae855c322c9ddda11e385571e6c95c6054678bc246bdcae4724e9c939d9f47"
+  },
+  "runbook_clarification": "Set the tool to the reviewed launcher's hardcoded cache path and explicitly set second-shell variables.",
+  "scope": "Exact Git content, bounded offline fixture, genuine prior stock xcrun xcresulttool exports, pinned planner. No simulator, live run, repository edit, phase approval or mutation count admission."
+}

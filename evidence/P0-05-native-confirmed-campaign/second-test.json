@@ -1,0 +1,48 @@
+{
+  "campaign_outcomes_admitted": 0,
+  "candidate_script_sha256": "7c95353592ad15dedec3ecf53b295b31e44d3f57498437d7ebef53cd5061758e",
+  "fail_open_cases": [
+    "unconfirmed configuration via decoy YAML block",
+    "unconfirmed configuration via ignored tests mapping field",
+    "capture accepts roster unrelated to byte-matching frozen test source and archive"
+  ],
+  "native_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "negative_control_receipts": {
+    "decoy": "931737e6212f8f5d8a60f4343ca78c2ecb8101a9920298bef517ab67c704c52b",
+    "general": "fc014d9f06a4cbcbb3d57ee8804d4cc258420095955c8022691b995ded7572e1"
+  },
+  "negative_rejected": 32,
+  "negative_total": 35,
+  "plan_comparison": {
+    "candidate_count": 67,
+    "cold_fixture_config_hash": "sha256:5cc203f22db93487285f1b8da696a79b804c70ebe147dc3292400810caead1b4",
+    "cold_fixture_plan_id": "plan_a5391305daf87702",
+    "cold_fixture_planning_hash": "sha256:60aa2fdc3d45fc93e4287056e4f0e5946064546567e63b6b74aea9aa88a963c2",
+    "confirmed_full_config_hash": "sha256:8f7b917c947ba5098e057186410a5aca0a1988ba3d98c0a632aced804790df3f",
+    "confirmed_same_seed_plan_id": "plan_627a45f4634d7d82",
+    "frozen_sources": {
+      "PrototypeApp/NavigationStudyApp.swift": "sha256:6f64cc1a9bc44f9ef76d55559387fc71b8d73a0e203b56c382bcbe8f3a3e6846",
+      "Sources/NavigationUI/NavigationStudyView.swift": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+      "Sources/NavigationUI/StudyFlowView.swift": "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412"
+    },
+    "same_seed_planning_hash": "sha256:f5723df0ef8607ceb64c520dfe4d0ec9bb5408e50056688859d64a203ed8acf8",
+    "sealed_full_config_hash": "sha256:5eee6f123655a6736a0670340d9cdb994d870af7a89bc5ddb312399d3a9e9399",
+    "sealed_plan_id": "plan_627a45f4634d7d82",
+    "skipped": 0,
+    "unchanged_source_points": true
+  },
+  "positive": {
+    "capture_receipt_sha256": "87dcbf30173e21409ee733c5393aed3977dd097d5d7907aee0117d2fa0bce1b9",
+    "fixture_passed": 29,
+    "frozen_detached_source_files": 22,
+    "modeled_profiled_origin_app_dylib_sha256": "72713cd97a448b9d338cff68b4c9f75180ae37d5f0421c7d3eba661ce9068939",
+    "pristine_app_dylib_sha256": "1038aa549954736c21ac37a66dda477ff4cc9261c9d592ce01d38326000f593a",
+    "pristine_preview_dylib_sha256": "57e3c20ece0952d6ed8aba474067d24e33dc50da57e2905f4a6fe42035973e4d",
+    "pristine_product_files": 29,
+    "retained_result_files": 264
+  },
+  "revision": "3d8857257a1607a5a83d378d5549dd86bd05df1b",
+  "scope": "P0-05 confirmed native campaign preflight. Independent offline capture replay.",
+  "terminal_binding": "pending",
+  "verdict": "RED"
+}

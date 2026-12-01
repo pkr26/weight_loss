@@ -1,0 +1,42 @@
+{
+  "role": "independent code review",
+  "revision": "6534eb5f3dfbf32610005b03c1c9c3eed974e2f7",
+  "base": "6a67f6b157433390cf7ea2f28d367f5be1b2c5aa",
+  "verdict": "RED",
+  "file_sha256": {
+    "capture": "72a3e8fc64acffa732d59909633e880a987725795344b712398daa16aca6d01f",
+    "task": "54ef7617e9201f9bb1f2779814bb0777acee937776421250a699e75e6f9e3ca5",
+    "runbook": "3bae9a67fcdd60a7bcb686fd5d15b804acc0a838a690fbbb25098f3f5ddfdd40",
+    "template": "139a6e58367ea096a62530a12af473381849472a02236afda225f32e911756ea"
+  },
+  "source_commit_reviewed": "1e345263e36e1658adeed6ae919b7f5875a2601b",
+  "findings": [
+    "At the specified per-test progress marker, instrumentation has already rebuilt the baseline workspace and replaced the original DerivedData products. The script copies the origin path instead of the clean control clone as established before the first baseline test.",
+    "The canonical shown run commands use source.tar and do not create campaign.log or declared-debug-tests.txt before invoking the capture requiring native-source.tar, campaign.log and normalized method identifiers.",
+    "The CLI accepts symlinked ancestors of both run and output arguments after resolving them, bypassing direct-path enforcement.",
+    "The sole xctestrun is accepted through a wildcard for any SDK. A fixture renamed to SDK 99.9 produced a green roster receipt."
+  ],
+  "observed_fixture_receipts": {
+    "bounded-positive": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-review.nEUJqCz2/real/fixture/out-positive/baseline/capture.json",
+      "sha256": "89969c2c2279911faa74a0aa284335d946ce9229c2da2c6df675cd9ea605a21a",
+      "method_count": 29
+    },
+    "unexpected-run-ancestor-alias-pass": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-review.nEUJqCz2/real/fixture/out-run-alias/baseline/capture.json",
+      "sha256": "89969c2c2279911faa74a0aa284335d946ce9229c2da2c6df675cd9ea605a21a",
+      "method_count": 29
+    },
+    "unexpected-output-parent-alias-pass": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-review.nEUJqCz2/real/out-output-alias/baseline/capture.json",
+      "sha256": "89969c2c2279911faa74a0aa284335d946ce9229c2da2c6df675cd9ea605a21a",
+      "method_count": 29
+    },
+    "unexpected-unpinned-sdk-name-pass": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-review.nEUJqCz2/real/fixture/out-wrong-sdk/baseline/capture.json",
+      "sha256": "51cd019e3ce6437c499e781d9171bf648ca3a66049084092e8021c8224ff83e6",
+      "method_count": 29
+    }
+  },
+  "scope": "Closed stock XCResult fixture and exact Git blobs. No simulator, native mutation run, repository edit or phase outcome."
+}

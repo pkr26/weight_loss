@@ -1,0 +1,63 @@
+{
+  "campaign_outcomes_admitted": 0,
+  "candidate_script_sha256": "26494b2344c7ea00ee79bf4af6269448042ffb1335e5a8794d552e84611d8750",
+  "general_controls": 44,
+  "limitations": "The cold Xcode result is from a prior independently completed stock run with the same roster. No simulator or live engine ran during this independent component test.",
+  "mutantkit": [
+    "mutantkit 1.3.2",
+    "commit: 1e345263e36e1658adeed6ae919b7f5875a2601b",
+    "swift-syntax: 604.0.0",
+    "plan schema: 1",
+    "report schema: 2"
+  ],
+  "mutation_config_template_sha256": "139a6e58367ea096a62530a12af473381849472a02236afda225f32e911756ea",
+  "native_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "negative_control_receipt_sha256": "e444556add371d129bce8e26e3dd6bb59026f4e355da72c4b5db048584f80071",
+  "negative_rejected": 46,
+  "negative_total": 46,
+  "pinned_mutantkit_binary_sha256": "b838653c3eb201e012127d945a236dddfd991c6f034eab69aca792d77ba08be3",
+  "plan_comparison": {
+    "candidate_count": 67,
+    "cold_fixture_config_hash": "sha256:5cc203f22db93487285f1b8da696a79b804c70ebe147dc3292400810caead1b4",
+    "cold_fixture_plan_id": "plan_a5391305daf87702",
+    "cold_fixture_planning_hash": "sha256:60aa2fdc3d45fc93e4287056e4f0e5946064546567e63b6b74aea9aa88a963c2",
+    "confirmed_full_config_hash": "sha256:8f7b917c947ba5098e057186410a5aca0a1988ba3d98c0a632aced804790df3f",
+    "confirmed_same_seed_plan_id": "plan_627a45f4634d7d82",
+    "frozen_sources": {
+      "PrototypeApp/NavigationStudyApp.swift": "sha256:6f64cc1a9bc44f9ef76d55559387fc71b8d73a0e203b56c382bcbe8f3a3e6846",
+      "Sources/NavigationUI/NavigationStudyView.swift": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+      "Sources/NavigationUI/StudyFlowView.swift": "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412"
+    },
+    "same_seed_planning_hash": "sha256:f5723df0ef8607ceb64c520dfe4d0ec9bb5408e50056688859d64a203ed8acf8",
+    "sealed_full_config_hash": "sha256:5eee6f123655a6736a0670340d9cdb994d870af7a89bc5ddb312399d3a9e9399",
+    "sealed_plan_id": "plan_627a45f4634d7d82",
+    "skipped": 0,
+    "unchanged_source_points": true
+  },
+  "positive": {
+    "bound_input_files": 9,
+    "capture_receipt_sha256": "61c99895ea6150415f364f61ba3525c0a48a230fe573318de34075cda50e29f3",
+    "dirty_sibling_files_ignored_with_canonical_inputs": true,
+    "explicit_policy_hash_fields": 2,
+    "fixture_passed": 29,
+    "frozen_detached_source_files": 22,
+    "modeled_profiled_origin_app_dylib_sha256": "72713cd97a448b9d338cff68b4c9f75180ae37d5f0421c7d3eba661ce9068939",
+    "pristine_app_dylib_sha256": "1038aa549954736c21ac37a66dda477ff4cc9261c9d592ce01d38326000f593a",
+    "pristine_preview_dylib_sha256": "57e3c20ece0952d6ed8aba474067d24e33dc50da57e2905f4a6fe42035973e4d",
+    "pristine_product_files": 29,
+    "repeat_capture_byte_identical": true,
+    "retained_result_files": 264
+  },
+  "prior_red_receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-preflight-independent-0ee7c1.OLyg4Q8W/independent-exact-verdict.json",
+  "prior_red_sha256": "cc9aa9f5a811a42da8a3d83b1ef24326d8a6b3c46123a6c98fda15a61fd6a08a",
+  "revision": "20575840daedb99fd160d3f7749888261ead332a",
+  "scope": "P0-05 confirmed native campaign preflight. Independent offline capture against cold Xcode result.",
+  "sibling_controls_sha256": "29278d196a485b81e67c0a9ed20d2ef5e0df5d9427bbabbb95ed1f237e3587ec",
+  "sibling_negative_controls": 2,
+  "terminal_binding": "pending",
+  "verdict": "GREEN",
+  "xcode": [
+    "Xcode 27.2",
+    "Build version 27B52"
+  ]
+}

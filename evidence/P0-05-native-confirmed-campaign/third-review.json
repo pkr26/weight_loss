@@ -1,0 +1,45 @@
+{
+  "role": "independent code review",
+  "revision": "0ee7c100d8cad79221fa19879f076dae45bae7f5",
+  "verdict": "RED",
+  "capture_script_sha256": "8a72608d69f7e9b649bff1c69d26c64ffe186f4123b7094fa8fc2c23f9bb1e99",
+  "runbook_sha256": "974854af17d8875bf93d459cfe219722f83fbf04e6c37693e500d3e96d443dd5",
+  "launcher_sha256": "cc06bea49e8adefc985742c3c25e91b745fe3cf19a345647aa9d465a697d9c9e",
+  "tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "previous_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-final-review.QvWq7YFL/independent-code-review.json",
+  "findings": [
+    "A changed adjacent workspace template makes the unchanged exact script accept an unconfirmed configuration and matching real plan despite a retained locked Git revision with retesting enabled.",
+    "A changed adjacent tool pin makes the unchanged exact script accept a stand-in that copies the frozen plan and publishes normal baseline evidence despite the recorded Git revision pinning the real MutantKit binary."
+  ],
+  "expected_failures_now_rejected": [
+    "false-retest-project-decoy",
+    "false-retest-tests-decoy",
+    "stale-roster",
+    "detached-change",
+    "coordinated-detached-and-tar-change"
+  ],
+  "receipt_controls": {
+    "canonical": {
+      "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-bound-review.xlezCk24/physical/run/capture-canonical/baseline/capture.json",
+      "sha256": "13ace32a2d761ab4489ed601524269d7e37c1c0149c87ed65227d4c21b5aa7ec",
+      "plan_id": "plan_a5391305daf87702",
+      "configuration_hash": "sha256:5cc203f22db93487285f1b8da696a79b804c70ebe147dc3292400810caead1b4",
+      "named_methods": 29
+    },
+    "disabled-retest-in-local-template-and-plan": {
+      "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-bound-review.xlezCk24/physical/run/capture-disabled-retest-in-local-template-and-plan/baseline/capture.json",
+      "sha256": "370b329c6959d5410db338098ef45dbcf95e4cc95497d3bb9148babc89a64ad8",
+      "plan_id": "plan_a5391305daf87702",
+      "configuration_hash": "sha256:7461545a49b24835bf53996a20a8f89229352dbbb98192be9126af11f451ce0d",
+      "named_methods": 29
+    },
+    "altered-local-tool-pin": {
+      "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-confirmed-bound-review.xlezCk24/physical/run/capture-altered-local-tool-pin/baseline/capture.json",
+      "sha256": "9e67e25518733e52912b375e3cfc8ce1c4a176908c33f8a184ff9c12d750db24",
+      "plan_id": "plan_a5391305daf87702",
+      "configuration_hash": "sha256:5cc203f22db93487285f1b8da696a79b804c70ebe147dc3292400810caead1b4",
+      "named_methods": 29
+    }
+  },
+  "scope": "Closed 29-method XCResult and product fixture, real pinned planning replay for live semantics, inert stand-in for the tool-pin negative control. No native campaign, simulator, repo edit or phase qualification."
+}
