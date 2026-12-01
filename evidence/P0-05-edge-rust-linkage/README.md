@@ -53,8 +53,9 @@ to the verified wheel directory.
   set -eu
   : "${edge_elf:?Set the ELF directory}" "${edge_wheels:?Set the wheel directory}"
   edge_evidence=evidence/P0-05-edge-rust-linkage
+  edge_wheels=$(CDPATH= cd -P -- "$edge_wheels" && pwd -P) || exit
   (
-    CDPATH= cd -P -- "$edge_wheels" || exit
+    cd -- "$edge_wheels" || exit
     shasum -a 256 -c <<'CHECKSUMS'
 013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738  pyelftools-0.32-py3-none-any.whl
 cb55c73c5f4408779d0cf3eef9f762b9c9f147a77de7b258bef0a5628adc85cc  tomli-2.2.1-py3-none-any.whl

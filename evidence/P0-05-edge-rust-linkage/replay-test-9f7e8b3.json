@@ -1,0 +1,7 @@
+{
+  "revision": "9f7e8b3a6ec5d9dabed1bd91478d5f733d974170",
+  "tester": "/root/native_audit",
+  "verdict": "RED",
+  "scanner_sha256": "99a7600479e875ff36dd2a62a2caa037732da8373d26c46aef70fe9243a9b779",
+  "finding": "A relative wheel directory containing a symlink followed by .. could be resolved differently between the checksum working directory and the Python import path. The independent test placed different bytes at the two paths and reproduced the mismatch."
+}
