@@ -1,0 +1,94 @@
+{
+  "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "artifact_digests": {
+    "crypto-observations.json": "b1cc3f6f11c8504685cd293350b43e3ea426f91283201d1a43c25cd4f16857cc",
+    "cryptographic-inputs.json": "b1130012b37c8c692b7efb9902e83253b92a58611c7f2863ecdbaf2ec9f0b0f0",
+    "database-closure-summary.json": "8edeb9db39d352ed99277b1045627f286723bcfcd9fd3b3b160cb6eb1afab740",
+    "extracted-image-structure.json": "5960a7f61d786a630b8883812519b695febcf82d0ee03cfbc13d86b376f591b2",
+    "independent-notice-candidates.json": "b8ff78c71edbe0addd7d217f52c0e473ffaa18577800ab0ffee651f28d37ba47",
+    "independent-publication-samples.json": "9a8087f602bf3791ead5e9c7340b4dcee0ddfc2582411e987ad455875ef98d46",
+    "independent-store-index.json": "b48023d27d91b28f8995720940acdb138f71c7f2dee517b76d3d12733f37d9db"
+  },
+  "complete_license_attribution": false,
+  "database": {
+    "active_profile": "/nix/store/ivhc0k14zfmw6ac1745jvq72fma54qi6-profile",
+    "active_profile_roots": [
+      "/nix/store/0m8mw7vakankk5rqc8ycbna8d0ybdpvy-postgresql-and-plugins-17.6",
+      "/nix/store/2g4zfwsrkydpisqk3lz42cf9ak2lfvnc-nss-cacert-3.117",
+      "/nix/store/7qs87q8vs0il1gcp50d370wxj6h4bjx2-supabase-groonga-14.0.5",
+      "/nix/store/ivhc0k14zfmw6ac1745jvq72fma54qi6-profile",
+      "/nix/store/ryr7lng2ippsrqlf7vh03f9ramad33id-nix-2.34.6",
+      "/nix/store/zch1g57lvkkzmm5ajhxfic6kjd3wvqph-nix-manual-2.34.6-man"
+    ],
+    "closures_reconciled": true,
+    "counts": {
+      "active_profile_derivation_files": 0,
+      "active_profile_paths": 245,
+      "active_profile_scanner_rows": 210,
+      "active_profile_signed": 151,
+      "derivation_files": 5847,
+      "other_registered_paths": 830,
+      "reference_edges": 45462,
+      "registered_signed": 151,
+      "registered_signed_other_paths": 151,
+      "registered_store_paths": 6677,
+      "scanner_rows": 274,
+      "scanner_rows_with_db_deriver": 130
+    },
+    "database_sha256": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+    "filesystem_mode": "read-only",
+    "foreign_key_violations": 0,
+    "integrity": "ok",
+    "notice_candidates": 13,
+    "notice_paths": 7,
+    "published_sample_count": 2,
+    "signature_inputs": 258,
+    "verified_layer_count": 29
+  },
+  "oci_signatures_verified": false,
+  "official_source_anchors": {
+    "Dockerfile-17": {
+      "sha256": "4eff99fc93e2c4957d2a866249602f28c3f270f4d9cf775e0be1659e0ba26ff3",
+      "url": "https://github.com/supabase/postgres/blob/18464f5d928cc2bfb2f9d5b018894d808f5c705f/Dockerfile-17#L24-L29"
+    },
+    "base-nix-32.cc": {
+      "sha256": "2774f69ebb94fc3128e5e9d675a1c2a3ad10d86580b06967eb8b2fd7970520d2",
+      "url": "https://github.com/NixOS/nix/blob/2.34.6/src/libutil/base-nix-32.cc#L20-L40"
+    },
+    "globals.hh": {
+      "sha256": "d2a9cc7e4248247bffdbeb4f3b9fa51111d6e3a545d4a7848477b65434650fe0",
+      "url": "https://github.com/NixOS/nix/blob/2.34.6/src/libstore/include/nix/store/globals.hh#L238-L243"
+    },
+    "path-info.cc": {
+      "sha256": "0e915197dc50565b177cc3668d2dc40555d23a071dacdfd8311c6324c229162e",
+      "url": "https://github.com/NixOS/nix/blob/2.34.6/src/libstore/path-info.cc#L43-L54"
+    }
+  },
+  "post_copy_store_symlinks": [
+    {
+      "absent_from_initial_nix_layer": true,
+      "changes_registered_store_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+      "layer": 9,
+      "layer_digest": "sha256:da93348726d61490703755c2e2e9df19e0b7e0b4cee3a0ba05bf1b8e430625f5",
+      "path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/share/postgresql/timezonesets/timezonesets",
+      "target": "/usr/lib/postgresql/share/postgresql/timezonesets",
+      "type": "symlink"
+    },
+    {
+      "absent_from_initial_nix_layer": true,
+      "changes_registered_store_path": "/nix/store/0m8mw7vakankk5rqc8ycbna8d0ybdpvy-postgresql-and-plugins-17.6",
+      "layer": 29,
+      "layer_digest": "sha256:06a190b584a8a196e6e1d9f348ab9d05363643778b7f77e80d54985faf5e9c05",
+      "path": "/nix/store/0m8mw7vakankk5rqc8ycbna8d0ybdpvy-postgresql-and-plugins-17.6/share/postgresql/extension/pgsodium_getkey",
+      "target": "/usr/lib/postgresql/bin/pgsodium_getkey.sh",
+      "type": "symlink"
+    }
+  ],
+  "published_narinfo_matched_and_verified": 2,
+  "registered_verified_ed25519_signatures": 246,
+  "rejected_crypto_controls": 10,
+  "revision": "3bb37c77740c54946e698770792bdc22d17607cd",
+  "scope": "P0-05 PostgreSQL Nix store evidence",
+  "verdict": "GREEN",
+  "whole_path_nar_recomputed": false
+}

@@ -1,0 +1,16 @@
+{
+  "revision": "3bb37c77740c54946e698770792bdc22d17607cd",
+  "reviewer": "/root/execution_review",
+  "tester": "/root/native_audit",
+  "verdict": "GREEN",
+  "scope": "Exact PostgreSQL image Nix store metadata and notice inventory",
+  "findings": [],
+  "checked": [
+    "All 29 compressed layer hashes and the Linux ARM64 config",
+    "SQLite registered and shipped path lists, active references, scanner path and hash mapping",
+    "Each registered Nix signature, both published cache records and ten negative tests",
+    "Thirteen in-image notice candidates and both post-copy symlink additions",
+    "Primary source anchors and the remaining NAR content, OCI signature and license gaps"
+  ],
+  "independent_test_sha256": "654b8673b00a0c113f9d2fdf4e9effc9d5d5af960e10b5d13b594a616d0efae0"
+}
