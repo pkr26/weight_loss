@@ -70,13 +70,22 @@ ranges and replacement bytes. Compare unchanged source points against the
 [archived inventory](../../evidence/P0-05-swiftui-inventory/active-plan.json).
 The revised navigation view requires freshly resolved points. Start the run
 after the inventory review and successful plan verification.
+Compare the resolved YAML with the exact reviewed template and seed. The
+runner's plan compatibility check can omit settings such as test targets.
 
 ```sh
+expected_config_sha=$(git -C "$repository" show "${revision}:config/mutation-plan.P0-native.yml" |
+  sed "s/__P0_SIMULATOR_UDID__/$device/" | shasum -a 256 | cut -d ' ' -f 1)
+actual_config_sha=$(shasum -a 256 "$campaign/mutantkit.yml" | cut -d ' ' -f 1)
+[[ "$actual_config_sha" == "$expected_config_sha" ]]
+
 "$mutantkit" verify --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" --json > "$campaign/pre-run-verification.json"
 jq -e --arg plan_id "$(jq -er '.planID' "$campaign/plan.json")" \
   '.valid == true and .compatibility == "match" and .planID == $plan_id' \
   "$campaign/pre-run-verification.json"
+xcrun simctl list devices -j |
+  jq -e '[.devices[][] | select(.name | startswith("mutantkit-clone-"))] | length == 0'
 "$mutantkit" run --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" \
   --output "$campaign/results.json" --no-resume --require-healthy-host
