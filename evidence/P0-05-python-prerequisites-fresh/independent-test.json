@@ -1,0 +1,180 @@
+{
+  "commit": "1081cc55931715acb8eda440fbc100b01afc9bae",
+  "report_sha256": "975e7020c92565a0b5eff1a49123f9308537cc1b82384a27bfdc27a091096021",
+  "plan_sha256": "747cf19f692bb3f3832642650ecaec9a245fe7e2510696f0083c15db8340c6c6",
+  "verified_unique_inputs": 327,
+  "inventory_count": 525,
+  "result_counts": {
+    "killed": 500,
+    "survived": 25
+  },
+  "per_source": {
+    "scripts/adapt_swift_host_evidence.py": {
+      "killed": 83,
+      "survived": 17
+    },
+    "scripts/doctor.py": {
+      "killed": 17
+    },
+    "scripts/mutation_test.py": {
+      "killed": 85,
+      "survived": 2
+    },
+    "scripts/mutation_unittest.py": {
+      "killed": 15
+    },
+    "scripts/phase_gate.py": {
+      "killed": 163,
+      "survived": 5
+    },
+    "scripts/validate_contracts.py": {
+      "killed": 137,
+      "survived": 1
+    }
+  },
+  "fraction": "20/21",
+  "baseline_probes": {
+    "scripts/validate_contracts.py": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": ".................................................\n----------------------------------------------------------------------\nRan 49 tests in 0.151s\n\nOK\n",
+      "unittest": {
+        "ran": 49,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    },
+    "scripts/doctor.py": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.083s\n\nOK\n",
+      "unittest": {
+        "ran": 11,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    },
+    "scripts/mutation_test.py": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": ".....................\n----------------------------------------------------------------------\nRan 21 tests in 1.550s\n\nOK\n",
+      "unittest": {
+        "ran": 21,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    },
+    "scripts/phase_gate.py": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.274s\n\nOK\n",
+      "unittest": {
+        "ran": 47,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    },
+    "scripts/adapt_swift_host_evidence.py": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 1.157s\n\nOK\n",
+      "unittest": {
+        "ran": 7,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    },
+    "scripts/mutation_unittest.py": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": ".....................\n----------------------------------------------------------------------\nRan 21 tests in 1.570s\n\nOK\n",
+      "unittest": {
+        "ran": 21,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    }
+  },
+  "representative_reproductions": {
+    "scripts/doctor.py": {
+      "original_sha256": "0abe6664726421af84a1ba044ceea6239b01dbdc1f41cd9606e385ab8cec0b8b",
+      "recorded": {
+        "index": 67,
+        "slot": 0,
+        "operator": "NotEq",
+        "replacement": "Eq",
+        "line": 29,
+        "source": "scripts/doctor.py",
+        "state": "killed",
+        "exit_code": 1,
+        "output_tail": "ilable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n======================================================================\nFAIL: test_partial_version_is_not_a_pin (test_doctor.DoctorTests) (value='prefix 1.2.3')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-pcux48vr/project/scripts/tests/test_doctor.py\", line 37, in test_partial_version_is_not_a_pin\n    self.assertEqual(result[\"state\"], \"version_mismatch\")\nAssertionError: 'unavailable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n======================================================================\nFAIL: test_partial_version_is_not_a_pin (test_doctor.DoctorTests) (value='1.2.3 suffix')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-pcux48vr/project/scripts/tests/test_doctor.py\", line 37, in test_partial_version_is_not_a_pin\n    self.assertEqual(result[\"state\"], \"version_mismatch\")\nAssertionError: 'unavailable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n======================================================================\nFAIL: test_partial_version_is_not_a_pin (test_doctor.DoctorTests) (value='')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-pcux48vr/project/scripts/tests/test_doctor.py\", line 37, in test_partial_version_is_not_a_pin\n    self.assertEqual(result[\"state\"], \"version_mismatch\")\nAssertionError: 'unavailable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n======================================================================\nFAIL: test_partial_version_is_not_a_pin (test_doctor.DoctorTests) (value='2.0')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-pcux48vr/project/scripts/tests/test_doctor.py\", line 37, in test_partial_version_is_not_a_pin\n    self.assertEqual(result[\"state\"], \"version_mismatch\")\nAssertionError: 'unavailable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n----------------------------------------------------------------------\nRan 11 tests in 0.119s\n\nFAILED (failures=10)\n",
+        "unittest": {
+          "ran": 11,
+          "skipped": 0,
+          "summary": "FAILED",
+          "fixture_failure": false
+        }
+      },
+      "independent": {
+        "index": 67,
+        "slot": 0,
+        "line": 29,
+        "operator": "NotEq",
+        "replacement": "Eq",
+        "source": "scripts/doctor.py",
+        "state": "killed",
+        "exit_code": 1,
+        "output_tail": "ilable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n======================================================================\nFAIL: test_partial_version_is_not_a_pin (test_doctor.DoctorTests) (value='prefix 1.2.3')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-vbd9q_la/project/scripts/tests/test_doctor.py\", line 37, in test_partial_version_is_not_a_pin\n    self.assertEqual(result[\"state\"], \"version_mismatch\")\nAssertionError: 'unavailable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n======================================================================\nFAIL: test_partial_version_is_not_a_pin (test_doctor.DoctorTests) (value='1.2.3 suffix')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-vbd9q_la/project/scripts/tests/test_doctor.py\", line 37, in test_partial_version_is_not_a_pin\n    self.assertEqual(result[\"state\"], \"version_mismatch\")\nAssertionError: 'unavailable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n======================================================================\nFAIL: test_partial_version_is_not_a_pin (test_doctor.DoctorTests) (value='')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-vbd9q_la/project/scripts/tests/test_doctor.py\", line 37, in test_partial_version_is_not_a_pin\n    self.assertEqual(result[\"state\"], \"version_mismatch\")\nAssertionError: 'unavailable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n======================================================================\nFAIL: test_partial_version_is_not_a_pin (test_doctor.DoctorTests) (value='2.0')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-vbd9q_la/project/scripts/tests/test_doctor.py\", line 37, in test_partial_version_is_not_a_pin\n    self.assertEqual(result[\"state\"], \"version_mismatch\")\nAssertionError: 'unavailable' != 'version_mismatch'\n- unavailable\n+ version_mismatch\n\n\n----------------------------------------------------------------------\nRan 11 tests in 0.082s\n\nFAILED (failures=10)\n",
+        "unittest": {
+          "ran": 11,
+          "skipped": 0,
+          "summary": "FAILED",
+          "fixture_failure": false
+        }
+      }
+    },
+    "scripts/validate_contracts.py": {
+      "original_sha256": "dd222ce139dab83f4371c052e3e1b3d0e4311e08dab9910095da6251d92536d5",
+      "recorded": {
+        "index": 1664,
+        "slot": 1,
+        "operator": "LtE",
+        "replacement": "Lt",
+        "line": 85,
+        "source": "scripts/validate_contracts.py",
+        "state": "survived",
+        "exit_code": 0,
+        "output_tail": ".................................................\n----------------------------------------------------------------------\nRan 49 tests in 0.244s\n\nOK\n",
+        "unittest": {
+          "ran": 49,
+          "skipped": 0,
+          "summary": "OK",
+          "fixture_failure": false
+        }
+      },
+      "independent": {
+        "index": 1664,
+        "slot": 1,
+        "line": 85,
+        "operator": "LtE",
+        "replacement": "Lt",
+        "source": "scripts/validate_contracts.py",
+        "state": "survived",
+        "exit_code": 0,
+        "output_tail": ".................................................\n----------------------------------------------------------------------\nRan 49 tests in 0.145s\n\nOK\n",
+        "unittest": {
+          "ran": 49,
+          "skipped": 0,
+          "summary": "OK",
+          "fixture_failure": false
+        }
+      }
+    }
+  }
+}
