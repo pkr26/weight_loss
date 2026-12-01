@@ -1,0 +1,22 @@
+{
+  "revision": "8a00c9dfb5f598ecfc142091e90570ed780cf80f",
+  "native_source_tree": "527244ca9970d15d1054af408635c164962624bf",
+  "reviewer": "/root/execution_review",
+  "tester": "/root/native_audit",
+  "review_verdict": "GREEN",
+  "test_verdict": "GREEN",
+  "scope": "Release simulator visual access with zero audio output, effective Reduce Motion and unavailable haptic hardware",
+  "checks": [
+    "Same End, Food correction, History, return and preserved draft assertions passed in separate stock and muted simulations",
+    "Owned Xcode audio readback and actual guest app volume agreed; no hardware playback API was started",
+    "Both UIKit and SwiftUI confirmed the effective motion option",
+    "Actual restoration required a second switch tap and verified off; original audio restored and both owned UUIDs removed",
+    "Wrong-device, stock-zero and invalid before/after volume fixtures rejected; failed XCTest observer retained when host readings were valid"
+  ],
+  "earlier_findings": [
+    {"revision": "dd7a560adb0aded594c8615f4160f180ac46a06e", "result": "RED review", "finding": "Standalone Bash volume comparisons could permit an invalid run"},
+    {"revision": "109f09906a433dcbf3fa410298cef6fa1b8bc4c5", "result": "RED testing", "finding": "Muted UI completed but Reduce Motion stayed on after a missed restoration tap"}
+  ],
+  "physical_audio_and_haptics_verified": false,
+  "independent_test_sha256": "873b70c5ac1e39ad05ea22085a61f4bfdd45cba6c6a1c1b1461af256ef01d6f8"
+}

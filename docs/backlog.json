@@ -4616,7 +4616,7 @@
         "docs/handoffs/P0-06-current-navigation-evidence.md",
         "docs/handoffs/P0-06-native-navigation-prototype.md"
       ],
-      "blocker": "O010: The frozen 26-case simulator baseline passed. Independent Release checks cover compact and large displays, contrast, End at all 12 system text sizes, key routes at standard and largest text, and End with Bold Text, Differentiate Without Color and Reduce Motion. Owned keyboard diagnostics verify printable input and Settings restoration. Full Keyboard Access traversal still needs a Device Hub keyboard session. The remaining simulator variants and actual findings from six consenting adults, including accessibility input, are pending. D045 assigns physical checks to P10-03 and D039 assigns exact competitor order to parity review.",
+      "blocker": "O010: The frozen 26-case simulator baseline passed. Independent Release checks cover compact and large displays, contrast, End at all 12 system text sizes, key routes at standard and largest text, and End with Bold Text, Differentiate Without Color and Reduce Motion. End, Food draft correction and History also passed with verified zero simulator volume, effective Reduce Motion and unavailable haptic playback. Owned keyboard diagnostics verify printable input and Settings restoration. Full Keyboard Access traversal still needs a Device Hub keyboard session. The remaining simulator variants and actual findings from six consenting adults, including accessibility input, are pending. D045 assigns physical checks to P10-03 and D039 assigns exact competitor order to parity review.",
       "component_reviews": [
         {
           "task_id": "P0-06-native-navigation-prototype",
@@ -4749,6 +4749,13 @@
           "state": "verified",
           "review_evidence": "evidence/P0-06-full-keyboard-access/independent-review.json",
           "handoff": "docs/handoffs/P0-06-full-keyboard-access.md"
+        },
+        {
+          "task_id": "P0-06-silent-presentation",
+          "scope": "Independent stock and zero-volume Release simulator replays of End, Food draft correction and History with app-observed settings and confirmed restoration.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-silent-presentation/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-silent-presentation.md"
         },
         {
           "task_id": "P0-06-system-dynamic-type",

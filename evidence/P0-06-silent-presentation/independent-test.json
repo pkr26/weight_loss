@@ -1,0 +1,103 @@
+{
+  "revision": "8a00c9dfb5f598ecfc142091e90570ed780cf80f",
+  "native_source_tree": "527244ca9970d15d1054af408635c164962624bf",
+  "cases": {
+    "stock": {
+      "summary_sha256": "953b6a699e9f40045c431dd3f9e50e63e8e8685b91b5253158717223e960c809",
+      "body_log_sha256": "26685273826caddb3372da42d08e72f8660a5c7dadd41b6b1a6c2753447bfdce",
+      "test_method": "testStockPresentationKeepsStudyActionsVisible",
+      "owned_simulator": {
+        "architecture": "arm64",
+        "deviceId": "F81CAE71-1E0B-4DA4-AC03-CAE05EFFF459",
+        "deviceName": "Weight Loss P0 Silent Presentation",
+        "modelName": "iPhone 17e",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "xcode_volume_percent": {
+        "volume-stock": 60,
+        "volume-before-study": 60,
+        "volume-after-study": 60
+      },
+      "app_process_observation": {
+        "configuration": "stock",
+        "guestAudioSessionVolume": 0.6,
+        "locale": "en_US",
+        "reduceMotionSwiftUI": false,
+        "reduceMotionUIKit": false,
+        "supportsHaptics": false,
+        "timeZone": "America/Phoenix"
+      },
+      "reduce_motion_switch_readback": [
+        "Reduce Motion: 0 → 0"
+      ],
+      "restore_switch_taps": 0,
+      "route_screenshots": {
+        "End result": {
+          "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-silent-presentation-restored.tMvMUsDD/stock/run.JPZ3C9dA/attachments/D58F010A-9059-49B2-A71B-105CAF0FFFC0.png",
+          "sha256": "67e449d951be336f4c26de1454856cd9293ff36d41459a34fd8e0e65e168433e"
+        },
+        "draft review": {
+          "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-silent-presentation-restored.tMvMUsDD/stock/run.JPZ3C9dA/attachments/74A48C9B-FD0F-485D-9A68-BED8F95DC43F.png",
+          "sha256": "147e0e43f12198d22d4574c4e84ac4dbe49818ea921abaaddda65a4247a697aa"
+        },
+        "History availability": {
+          "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-silent-presentation-restored.tMvMUsDD/stock/run.JPZ3C9dA/attachments/6D43FC59-8CBC-4C46-8CE4-1FCBE5CBACE9.png",
+          "sha256": "f22b995bfe4f4d06b7359d97383f9b6d5f09594b1ab9df86d2e099afc6b084d8"
+        }
+      },
+      "result_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-silent-presentation-restored.tMvMUsDD/stock/run.JPZ3C9dA/result.xcresult"
+    },
+    "muted": {
+      "summary_sha256": "5685d46134a317cc6a331a08b9c304ca6535866cebb1c3955753ed2a5bfb7742",
+      "body_log_sha256": "51fb51773740f7b6f4a464223bb4ff815a4bcb1f4c210914416bdcfaef80c762",
+      "test_method": "testSilentPresentationKeepsStudyActionsVisible",
+      "owned_simulator": {
+        "architecture": "arm64",
+        "deviceId": "F6661B03-9918-4D5F-B0B0-925CBB20EE4B",
+        "deviceName": "Weight Loss P0 Silent Presentation",
+        "modelName": "iPhone 17e",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "xcode_volume_percent": {
+        "volume-stock": 60,
+        "volume-before-study": 0,
+        "volume-after-study": 0,
+        "volume-restored": 60
+      },
+      "app_process_observation": {
+        "configuration": "muted",
+        "guestAudioSessionVolume": 0,
+        "locale": "en_US",
+        "reduceMotionSwiftUI": true,
+        "reduceMotionUIKit": true,
+        "supportsHaptics": false,
+        "timeZone": "America/Phoenix"
+      },
+      "reduce_motion_switch_readback": [
+        "Reduce Motion: 0 → 0",
+        "Reduce Motion: 0 → 1",
+        "Reduce Motion: 1 → 0"
+      ],
+      "restore_switch_taps": 2,
+      "route_screenshots": {
+        "End result": {
+          "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-silent-presentation-restored.tMvMUsDD/muted/run.UQr18iGU/attachments/48D74F25-123D-4F42-9C83-D603536FD048.png",
+          "sha256": "58e6b3efe74feee20654ca460dbe92cb686af6a285e0465e000b54962a752356"
+        },
+        "draft review": {
+          "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-silent-presentation-restored.tMvMUsDD/muted/run.UQr18iGU/attachments/920125C1-D97E-411E-B69C-2798099B20D3.png",
+          "sha256": "a709966dff8bd0aa9a727dc934f71d83d88350208f01edecb3766a7278172e66"
+        },
+        "History availability": {
+          "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-silent-presentation-restored.tMvMUsDD/muted/run.UQr18iGU/attachments/C7953ABB-1581-4F74-8063-25E6D6FD6262.png",
+          "sha256": "ceb816f4eeaf06bc291383c0e54a35146a348d7d9d90dbf7c80cb05c744f3e70"
+        }
+      },
+      "result_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-silent-presentation-restored.tMvMUsDD/muted/run.UQr18iGU/result.xcresult"
+    }
+  }
+}
