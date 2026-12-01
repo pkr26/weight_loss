@@ -1,0 +1,501 @@
+{
+  "debian_dpkg_status_sha256": "7565b264a0db2fc752e62d662311c11698fcde42d1bd0b5ea72f79819afc641d",
+  "declared_dependencies": {
+    "ld-linux-aarch64.so.1": {
+      "bytes": 202912,
+      "debian_owner": "libc6",
+      "inventory_candidates": [
+        {
+          "links": [],
+          "observed": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        },
+        {
+          "links": [
+            {
+              "layer": 1,
+              "link": "aarch64-linux-gnu/ld-linux-aarch64.so.1",
+              "path": "/usr/lib/ld-linux-aarch64.so.1"
+            }
+          ],
+          "observed": "/usr/lib/ld-linux-aarch64.so.1"
+        }
+      ],
+      "layer": 1,
+      "metadata": {
+        "needed": [],
+        "rpath": [],
+        "runpath": [],
+        "soname": [
+          "ld-linux-aarch64.so.1"
+        ]
+      },
+      "owner_architecture": "arm64",
+      "owner_source": "glibc",
+      "owner_version": "2.36-9+deb12u14",
+      "resolved_path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+      "sha256": "17538b8f9889a470c061f69a8fea8124da89627311cd16546c133a89f09056df"
+    },
+    "libc.so.6": {
+      "bytes": 1651408,
+      "debian_owner": "libc6",
+      "inventory_candidates": [
+        {
+          "links": [],
+          "observed": "/usr/lib/aarch64-linux-gnu/libc.so.6"
+        }
+      ],
+      "layer": 1,
+      "metadata": {
+        "needed": [
+          "ld-linux-aarch64.so.1"
+        ],
+        "rpath": [],
+        "runpath": [],
+        "soname": [
+          "libc.so.6"
+        ]
+      },
+      "owner_architecture": "arm64",
+      "owner_source": "glibc",
+      "owner_version": "2.36-9+deb12u14",
+      "resolved_path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+      "sha256": "e4ac8ae1d81e4865e3aadedb962879cf9415903b3f2ba81ec75e9962b86ab8b0"
+    },
+    "libdl.so.2": {
+      "bytes": 67528,
+      "debian_owner": "libc6",
+      "inventory_candidates": [
+        {
+          "links": [],
+          "observed": "/usr/lib/aarch64-linux-gnu/libdl.so.2"
+        }
+      ],
+      "layer": 1,
+      "metadata": {
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": [],
+        "soname": [
+          "libdl.so.2"
+        ]
+      },
+      "owner_architecture": "arm64",
+      "owner_source": "glibc",
+      "owner_version": "2.36-9+deb12u14",
+      "resolved_path": "/usr/lib/aarch64-linux-gnu/libdl.so.2",
+      "sha256": "e5e9474a683596d59cc9e13246bc83878433e53c3befbabd73e3da9ccb5fe174"
+    },
+    "libgcc_s.so.1": {
+      "bytes": 133448,
+      "debian_owner": "libgcc-s1",
+      "inventory_candidates": [
+        {
+          "links": [],
+          "observed": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1"
+        }
+      ],
+      "layer": 1,
+      "metadata": {
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": [],
+        "soname": [
+          "libgcc_s.so.1"
+        ]
+      },
+      "owner_architecture": "arm64",
+      "owner_source": "gcc-12",
+      "owner_version": "12.2.0-14+deb12u1",
+      "resolved_path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+      "sha256": "046856f95f4636f1fc7c3a12bf4f3cd5634c2fc5145c3fdf7395d4f349fa69c7"
+    },
+    "libm.so.6": {
+      "bytes": 591960,
+      "debian_owner": "libc6",
+      "inventory_candidates": [
+        {
+          "links": [],
+          "observed": "/usr/lib/aarch64-linux-gnu/libm.so.6"
+        }
+      ],
+      "layer": 1,
+      "metadata": {
+        "needed": [
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ],
+        "rpath": [],
+        "runpath": [],
+        "soname": [
+          "libm.so.6"
+        ]
+      },
+      "owner_architecture": "arm64",
+      "owner_source": "glibc",
+      "owner_version": "2.36-9+deb12u14",
+      "resolved_path": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+      "sha256": "3c4cb3be0b974edf05f023f85ab15107fb5afc2687163593d0d4cf8e80c17b39"
+    },
+    "libpthread.so.0": {
+      "bytes": 67528,
+      "debian_owner": "libc6",
+      "inventory_candidates": [
+        {
+          "links": [],
+          "observed": "/usr/lib/aarch64-linux-gnu/libpthread.so.0"
+        }
+      ],
+      "layer": 1,
+      "metadata": {
+        "needed": [
+          "libc.so.6"
+        ],
+        "rpath": [],
+        "runpath": [],
+        "soname": [
+          "libpthread.so.0"
+        ]
+      },
+      "owner_architecture": "arm64",
+      "owner_source": "glibc",
+      "owner_version": "2.36-9+deb12u14",
+      "resolved_path": "/usr/lib/aarch64-linux-gnu/libpthread.so.0",
+      "sha256": "434dcd27f22fc8bf236c0c00541a1e503d302aa796c333729a2cd15a4cfe4814"
+    },
+    "librt.so.1": {
+      "bytes": 67616,
+      "debian_owner": "libc6",
+      "inventory_candidates": [
+        {
+          "links": [],
+          "observed": "/usr/lib/aarch64-linux-gnu/librt.so.1"
+        }
+      ],
+      "layer": 1,
+      "metadata": {
+        "needed": [
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ],
+        "rpath": [],
+        "runpath": [],
+        "soname": [
+          "librt.so.1"
+        ]
+      },
+      "owner_architecture": "arm64",
+      "owner_source": "glibc",
+      "owner_version": "2.36-9+deb12u14",
+      "resolved_path": "/usr/lib/aarch64-linux-gnu/librt.so.1",
+      "sha256": "41d135537fba3875ebccccace6e4bb5e546941877376504b3921e663f83e42e7"
+    },
+    "libstdc++.so.6": {
+      "bytes": 2174296,
+      "debian_owner": "libstdc++6",
+      "inventory_candidates": [
+        {
+          "links": [
+            {
+              "layer": 1,
+              "link": "libstdc++.so.6.0.30",
+              "path": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6"
+            }
+          ],
+          "observed": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6"
+        }
+      ],
+      "layer": 1,
+      "metadata": {
+        "needed": [
+          "libm.so.6",
+          "libc.so.6",
+          "libgcc_s.so.1"
+        ],
+        "rpath": [],
+        "runpath": [],
+        "soname": [
+          "libstdc++.so.6"
+        ]
+      },
+      "owner_architecture": "arm64",
+      "owner_source": "gcc-12",
+      "owner_version": "12.2.0-14+deb12u1",
+      "resolved_path": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30",
+      "sha256": "532f3a12d7b8fef6cc7a064ea106b6c4ab2365674b73e743e4a385d4ffb6c8ab"
+    }
+  },
+  "image": {
+    "archive_sha256": "3fa9dc440b40fa3bdad7bde841b64e8a56dbed37037ee9f9e4f80373ca423418",
+    "configured_loader_variables": [],
+    "elf_members": {
+      "usr/lib/libonnxruntime.so": {
+        "kind": "file",
+        "layer": 6,
+        "path": "/usr/lib/libonnxruntime.so",
+        "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+        "size": 13648152
+      },
+      "usr/lib/libonnxruntime.so.1": {
+        "kind": "file",
+        "layer": 6,
+        "path": "/usr/lib/libonnxruntime.so.1",
+        "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+        "size": 13648152
+      },
+      "usr/lib/libonnxruntime.so.1.20.1": {
+        "kind": "file",
+        "layer": 6,
+        "path": "/usr/lib/libonnxruntime.so.1.20.1",
+        "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+        "size": 13648152
+      },
+      "usr/local/bin/edge-runtime": {
+        "kind": "file",
+        "layer": 4,
+        "path": "/usr/local/bin/edge-runtime",
+        "sha256": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9",
+        "size": 164986856
+      },
+      "usr/local/bin/edge-runtime.debug": {
+        "kind": "file",
+        "layer": 5,
+        "path": "/usr/local/bin/edge-runtime.debug",
+        "sha256": "130b8ba6027c4a6cd37e0fa5e0900c56710d0ff5d3671fd714c433218ab4c8f8",
+        "size": 269837024
+      }
+    },
+    "platform": "linux/arm64",
+    "selected_config": "sha256:4f0facc86dfcbba641b93f47fd5e6ce568c1a813013ad122cd7d3320e27659b7",
+    "selected_manifest": "sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2"
+  },
+  "interpreter": {
+    "links": [
+      {
+        "layer": 1,
+        "link": "usr/lib",
+        "path": "/lib"
+      },
+      {
+        "layer": 1,
+        "link": "aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "path": "/usr/lib/ld-linux-aarch64.so.1"
+      }
+    ],
+    "requested": "/lib/ld-linux-aarch64.so.1",
+    "resolved": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+  },
+  "ld_cache": {
+    "entry_count": 83,
+    "layer": 2,
+    "named_resolutions": {
+      "ld-linux-aarch64.so.1": [
+        {
+          "cache_path": "/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "flags": 2563,
+          "hwcap": 0,
+          "links": [
+            {
+              "layer": 1,
+              "link": "usr/lib",
+              "path": "/lib"
+            }
+          ],
+          "resolved_path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        },
+        {
+          "cache_path": "/lib/ld-linux-aarch64.so.1",
+          "flags": 2563,
+          "hwcap": 0,
+          "links": [
+            {
+              "layer": 1,
+              "link": "usr/lib",
+              "path": "/lib"
+            },
+            {
+              "layer": 1,
+              "link": "aarch64-linux-gnu/ld-linux-aarch64.so.1",
+              "path": "/usr/lib/ld-linux-aarch64.so.1"
+            }
+          ],
+          "resolved_path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+        }
+      ],
+      "libc.so.6": [
+        {
+          "cache_path": "/lib/aarch64-linux-gnu/libc.so.6",
+          "flags": 2563,
+          "hwcap": 0,
+          "links": [
+            {
+              "layer": 1,
+              "link": "usr/lib",
+              "path": "/lib"
+            }
+          ],
+          "resolved_path": "/usr/lib/aarch64-linux-gnu/libc.so.6"
+        }
+      ],
+      "libdl.so.2": [
+        {
+          "cache_path": "/lib/aarch64-linux-gnu/libdl.so.2",
+          "flags": 2563,
+          "hwcap": 0,
+          "links": [
+            {
+              "layer": 1,
+              "link": "usr/lib",
+              "path": "/lib"
+            }
+          ],
+          "resolved_path": "/usr/lib/aarch64-linux-gnu/libdl.so.2"
+        }
+      ],
+      "libgcc_s.so.1": [
+        {
+          "cache_path": "/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "flags": 2563,
+          "hwcap": 0,
+          "links": [
+            {
+              "layer": 1,
+              "link": "usr/lib",
+              "path": "/lib"
+            }
+          ],
+          "resolved_path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1"
+        }
+      ],
+      "libm.so.6": [
+        {
+          "cache_path": "/lib/aarch64-linux-gnu/libm.so.6",
+          "flags": 2563,
+          "hwcap": 0,
+          "links": [
+            {
+              "layer": 1,
+              "link": "usr/lib",
+              "path": "/lib"
+            }
+          ],
+          "resolved_path": "/usr/lib/aarch64-linux-gnu/libm.so.6"
+        }
+      ],
+      "libpthread.so.0": [
+        {
+          "cache_path": "/lib/aarch64-linux-gnu/libpthread.so.0",
+          "flags": 2563,
+          "hwcap": 0,
+          "links": [
+            {
+              "layer": 1,
+              "link": "usr/lib",
+              "path": "/lib"
+            }
+          ],
+          "resolved_path": "/usr/lib/aarch64-linux-gnu/libpthread.so.0"
+        }
+      ],
+      "librt.so.1": [
+        {
+          "cache_path": "/lib/aarch64-linux-gnu/librt.so.1",
+          "flags": 2563,
+          "hwcap": 0,
+          "links": [
+            {
+              "layer": 1,
+              "link": "usr/lib",
+              "path": "/lib"
+            }
+          ],
+          "resolved_path": "/usr/lib/aarch64-linux-gnu/librt.so.1"
+        }
+      ],
+      "libstdc++.so.6": [
+        {
+          "cache_path": "/lib/aarch64-linux-gnu/libstdc++.so.6",
+          "flags": 2563,
+          "hwcap": 0,
+          "links": [
+            {
+              "layer": 1,
+              "link": "usr/lib",
+              "path": "/lib"
+            },
+            {
+              "layer": 1,
+              "link": "libstdc++.so.6.0.30",
+              "path": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6"
+            }
+          ],
+          "resolved_path": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30"
+        }
+      ]
+    },
+    "sha256": "2e007baee2da3579f8109b7f6482bc13944dc5fe2bdc19426ad6c3736cda29ef"
+  },
+  "ld_preload_file_in_image": false,
+  "paired_debug": {
+    "changed_content_control_rejected": true,
+    "computed_crc32": "b638de8a",
+    "filename": "edge-runtime.debug",
+    "gnu_build_id": "130087012f91e60c064e30560e431aa7d0d20797",
+    "gnu_debuglink_crc32": "b638de8a"
+  },
+  "relevant_whiteouts": [],
+  "root_objects": {
+    "edge_runtime": {
+      "needed": [
+        "libgcc_s.so.1",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "rpath": [],
+      "runpath": [],
+      "soname": []
+    },
+    "onnx_runtime": {
+      "needed": [
+        "libdl.so.2",
+        "librt.so.1",
+        "libpthread.so.0",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "rpath": [],
+      "runpath": [
+        "$ORIGIN"
+      ],
+      "soname": [
+        "libonnxruntime.so.1"
+      ]
+    }
+  },
+  "tool": "Apple LLVM 21.0.0 llvm-objdump plus ELF header and section reads",
+  "transitive_names_by_root": {
+    "edge_runtime": [
+      "ld-linux-aarch64.so.1",
+      "libc.so.6",
+      "libgcc_s.so.1",
+      "libm.so.6"
+    ],
+    "onnx_runtime": [
+      "ld-linux-aarch64.so.1",
+      "libc.so.6",
+      "libdl.so.2",
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libpthread.so.0",
+      "librt.so.1",
+      "libstdc++.so.6"
+    ]
+  }
+}
