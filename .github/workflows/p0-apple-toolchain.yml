@@ -1,0 +1,34 @@
+name: P0 Apple toolchain qualification
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Verify the image, Xcode and SDKs
+        run: /usr/bin/python3 scripts/doctor.py --config config/toolchain.P0-apple-ci.json
+
+      - name: Run the synthetic Swift host checks
+        run: |
+          /usr/bin/swift run --package-path Prototypes/Navigation \
+            --scratch-path "$RUNNER_TEMP/p0-navigation-checks" NavigationChecks
+
+      - name: Build synthetic iOS study and test target
+        run: |
+          /usr/bin/xcodebuild -project Prototypes/Navigation/NavigationStudy.xcodeproj \
+            -scheme NavigationStudy -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/p0-navigation-native" \
+            CODE_SIGNING_ALLOWED=NO build-for-testing
