@@ -33,6 +33,9 @@ The largest-text receipt setup exhausted the old 16-gesture reveal bound
 while traversing content more than 4,200 points high. Allow a larger bounded
 traversal while retaining the on-screen and hittability checks and all route
 assertions. Retain the original failures alongside the retest.
+Once reset became reachable, the pinned End obscured the start of the
+reverse scroll. Constrain both gesture endpoints to the visible content
+between navigation, the pinned action, keyboard and tab bar.
 
 This scope contributes system text-size and key-route evidence. Additional
 appearance, localization, assistive input and moderated study cases remain

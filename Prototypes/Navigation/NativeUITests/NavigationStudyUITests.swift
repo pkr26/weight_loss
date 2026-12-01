@@ -787,17 +787,50 @@ final class NavigationStudyUITests: XCTestCase {
             guard let scroll = app.scrollViews.allElementsBoundByIndex.first(where: \.isHittable) else {
                 break
             }
-            // The navigation bar and tab bar can cover a control that XCTest
-            // still considers hittable. Open menus only in the safe interior.
-            let viewport = scroll.frame.insetBy(dx: 0, dy: 64)
+            // Keep both ends of the gesture in scrollable content.
+            let scrollFrame = scroll.frame
+            let viewport = scrollGestureViewport(scrollFrame, in: app)
+            guard !viewport.isEmpty else { break }
             let target = element.frame
             if element.isHittable, viewport.contains(CGPoint(x: target.midX, y: target.midY)) { return }
             let upward = target.midY > viewport.midY
-            let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: upward ? 0.66 : 0.34))
-            let end = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: upward ? 0.34 : 0.66))
+            let upper = (viewport.minY + viewport.height * 0.15 - scrollFrame.minY) / scrollFrame.height
+            let lower = (viewport.maxY - viewport.height * 0.15 - scrollFrame.minY) / scrollFrame.height
+            let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: upward ? lower : upper))
+            let end = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: upward ? upper : lower))
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0)
         }
         try reportUnavailable(element, in: app)
+    }
+
+    private func scrollGestureViewport(_ scroll: CGRect, in app: XCUIApplication) -> CGRect {
+        let window = scroll.intersection(app.windows.firstMatch.frame)
+        guard !window.isEmpty else { return .zero }
+        var top = window.minY
+        for navigation in app.navigationBars.allElementsBoundByIndex {
+            let frame = navigation.frame
+            if frame.minY <= window.minY + 12, frame.maxY > top {
+                top = frame.maxY
+            }
+        }
+        var bottom = window.maxY
+        for obstruction in [app.tabBars.firstMatch, app.keyboards.firstMatch] where obstruction.exists {
+            let frame = obstruction.frame
+            if frame.intersects(window) {
+                bottom = min(bottom, frame.minY)
+            }
+        }
+
+        let end = app.buttons["today.endSample"]
+        if end.exists, end.isHittable {
+            let frame = end.frame
+            // At accessibility sizes End is pinned just below the navigation bar.
+            if frame.minY <= top + 12, frame.maxY > top {
+                top = frame.maxY
+            }
+        }
+        return CGRect(x: window.minX, y: top, width: window.width, height: max(0, bottom - top))
+            .insetBy(dx: 0, dy: 8)
     }
 
     private func reportUnavailable(_ element: XCUIElement, in app: XCUIApplication) throws {
