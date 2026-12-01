@@ -27,6 +27,7 @@ def command_matches(command, workspace, action, arguments, require):
 
 
 def epoch(value, require):
+    require(isinstance(value, str), "Expected a timestamp string")
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     require(parsed.tzinfo is not None, "Expected a timestamp with timezone")
     return parsed.timestamp()
@@ -95,17 +96,21 @@ def bind(run, source_archive, mutantkit):
     run_manifest_digest = digest(run_manifest_path)
     resolved = run_manifest["resolvedDestination"]
     seed_name = "Weight Loss P0 native mutation seed"
+    start, finish = (epoch(terminal.report[key], require) for key in ("startedAt", "finishedAt"))
+    duration = baseline["durationSeconds"]
+    require(type(duration) in (int, float) and 0 < duration <= finish - start,
+            "The measured baseline duration is invalid")
+    mutant_timeout = min(max(duration * 3 + 120, 1320), 2100)
     require(run_manifest["workUnitID"] == work_unit and run_manifest["planID"] == plan["planID"]
             and run_manifest["configurationHash"] == plan["configurationHash"]
             and run_manifest["toolchain"] == toolchain and run_manifest["scheme"] == "NavigationStudy"
             and run_manifest["testTargets"] == ["NavigationStudyUITests"] and run_manifest["extraTestArguments"] == []
-            and run_manifest["baselineTimeoutSeconds"] == 2400 and run_manifest["mutantTimeoutSeconds"] == 2100
+            and run_manifest["baselineTimeoutSeconds"] == 2400 and run_manifest["mutantTimeoutSeconds"] == mutant_timeout
             and resolved["requested"] == destination and resolved["device"]["udid"] == seed
             and resolved["device"]["name"] == seed_name and resolved["device"]["state"] == "Booted"
             and resolved["device"]["runtimeIdentifier"] == "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
             and run_manifest["simulatorPreparation"] == {"name": seed_name, "outcome": "alreadyBooted", "udid": seed},
             "The engine run manifest differs from the resolved baseline inputs")
-    start, finish = (epoch(terminal.report[key], require) for key in ("startedAt", "finishedAt"))
     launched = epoch(terminal_api["exact_path"](root / "started-at.txt").read_text().strip(), require)
     exited = epoch(terminal_api["exact_path"](root / "exited-at.txt").read_text().strip(), require)
     require(launched <= epoch(run_manifest["resourceSnapshot"]["capturedAt"], require) <= start <= finish
@@ -177,7 +182,8 @@ def main():
     args = parser.parse_args()
     try:
         report = bind(args.run.absolute(), args.source_archive.absolute(), args.mutantkit.absolute())
-    except (KeyError, OSError, RuntimeError, TypeError, ValueError, subprocess.SubprocessError, tarfile.TarError) as error:
+    except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError,
+            subprocess.SubprocessError, tarfile.TarError) as error:
         parser.error(str(error))
     print(json.dumps(report, indent=2))
 

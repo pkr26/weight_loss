@@ -15,7 +15,8 @@ against the terminal baseline hash.
 
 Require the pinned simulator SDK and runtime separately. Derive the
 work unit from the ordered plan. Match the engine run manifest's
-simulator preparation and timestamps to that successful invocation.
+simulator preparation, adaptive timeout and timestamps to that
+successful invocation.
 Check the recorded Xcode argument lists and environment, then replay
 the resolved full configuration with the pinned MutantKit binary.
 
