@@ -31,6 +31,8 @@ MutantKit health guard remains in force. The exact launcher passed seven
 independent inert fixtures. The engine then started at 08:55 MST on
 December 1 with two worker slots on the owned seed and its new clone.
 The original source archive has no Git metadata, and the engine reported
-that it would start without checkpoint reuse. Its own baseline, complete
-outcomes, assertion provenance and phase score remain pending.
-[Independent launcher review](../../evidence/P0-05-native-current-preflight/independent-review.json) · [Independent launcher tests](../../evidence/P0-05-native-current-preflight/independent-launcher-fixtures.json) · [Live launch receipt](../../evidence/P0-05-native-current-preflight/launch-console-prefix.log) · [Owned simulators](../../evidence/P0-05-native-current-preflight/observed-owned-devices.json) · [Fresh runbook](../tasks/P0-05-native-campaign.md)
+that it would start without checkpoint reuse. At 09:19 MST the runner
+advanced from its clean baseline gate into uncached per-test coverage.
+Final reconciliation of its baseline roster, complete outcomes,
+assertion provenance and phase score remain pending.
+[Independent launcher review](../../evidence/P0-05-native-current-preflight/independent-review.json) · [Independent launcher tests](../../evidence/P0-05-native-current-preflight/independent-launcher-fixtures.json) · [Live launch receipt](../../evidence/P0-05-native-current-preflight/launch-console-prefix.log) · [Coverage start](../../evidence/P0-05-native-current-preflight/coverage-start.log) · [Owned simulators](../../evidence/P0-05-native-current-preflight/observed-owned-devices.json) · [Fresh runbook](../tasks/P0-05-native-campaign.md)
