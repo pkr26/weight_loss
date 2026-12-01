@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "scope": "P0 package and provenance inventory of locked Linux arm64 development images",
+  "images": "config/toolchain.P0-supabase-images.json",
+  "scanner": {
+    "name": "Syft",
+    "version": "1.57.2",
+    "source_commit": "1a72047fd46c72e0a12ee77e24b23d2316753d08",
+    "archive_url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_darwin_arm64.tar.gz",
+    "archive_sha256": "38afbcc03a9d9afac2d7572432fd2c435e051e03930582ea90f4710ffb515224",
+    "binary_sha256": "a55d46242c69903c31c10fdceb4579a9f712280b6994001949f8ef634558a99f",
+    "license": "Apache-2.0",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+  },
+  "provenance": {
+    "postgres": {
+      "attachment_manifest": "sha256:79104c19fedaa4e5cf768d7625ac340d561518b76de88411e69bd989cb9c69bf",
+      "statement": "sha256:de210bfc882adba2717c6306689562078c1e3fe73948b0df57509f24a73bfc55"
+    },
+    "edge_runtime": {
+      "attachment_manifest": "sha256:f8a86f42228d77cd782fb3dfe5fd93c58e3cf97e54e8072470e9e03cdc27bb3b",
+      "statement": "sha256:94d83dfe4b72d83d9496e4feffda05488f551b81fb5e3b893b3ed8c7349e3e0e"
+    }
+  }
+}
