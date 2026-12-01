@@ -1,0 +1,168 @@
+{
+  "revision": "343a414a064c1d2e9fd5172df7b1e49ae7724927",
+  "native_tree": "2527c021aecd6632ed499e017fae2c0e0ec90fc2",
+  "plan": "plan_702d2d2754ece3b2",
+  "cases": {
+    "stock": {
+      "own_device": {
+        "architecture": "arm64",
+        "deviceId": "4F529362-AFE0-4D15-8C35-0A851E6EFE6E",
+        "deviceName": "Weight Loss P0 Independent Root Focus Stock",
+        "modelName": "iPhone 17e",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "test_exit": 0,
+      "test_count": 3,
+      "assertion_issues": [],
+      "focus_requests": [
+        {
+          "expected_suffix": "explore)",
+          "observed": [
+            "tabs: root(NavigationState.Destination.explore)"
+          ],
+          "sha256": "8f025c1aeb94e08afeac05223f0ff47633f4cadcfbce2b712cdaea7d87bd8e14",
+          "attachment": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/stock/attachments/82B5888B-6CF2-4628-8431-986B43B36A34.txt"
+        },
+        {
+          "expected_suffix": "tabs: globalAdd",
+          "observed": [
+            "tabs: root(NavigationState.Destination.explore)",
+            "sheet: released",
+            "tabs: globalAdd"
+          ],
+          "sha256": "ca8011b59aba9761d339d5ffc9b19513102c993a3f9ee631cb64586bbe3e7afd",
+          "attachment": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/stock/attachments/C7934DC8-2014-415F-85B6-94C7D65EDD19.txt"
+        },
+        {
+          "expected_suffix": "tabs: todayEnd",
+          "observed": [
+            "tabs: root(NavigationState.Destination.explore)",
+            "sheet: released",
+            "tabs: globalAdd",
+            "sheet: released",
+            "sheet review: released",
+            "tabs: todayEnd",
+            "tabs: todayEnd"
+          ],
+          "sha256": "18f82bcc5bbee73073a6cc69145435da28356bea953191b9be944c72bc3c7ac5",
+          "attachment": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/stock/attachments/93B1BF68-C0D9-4DF3-8DFE-2B40DF919230.txt"
+        }
+      ],
+      "test_log_sha256": "57bdb61e9a78ab1206d8f47404ad22e937e36c334446066031d57ff4b75c5e8f",
+      "summary_sha256": "72c601eb5f4c2b51afed9a55941ec0d67bf53b7ec956644cdae1108c0358af5d",
+      "test_artifact": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/stock/result.xcresult"
+    },
+    "presence-mutation": {
+      "own_device": {
+        "architecture": "arm64",
+        "deviceId": "33B66264-033F-4F63-9A76-E031699EE6D7",
+        "deviceName": "Weight Loss P0 Independent Root Focus presence-mutation",
+        "modelName": "iPhone 17e",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "test_exit": 65,
+      "test_count": 1,
+      "assertion_issues": [
+        "XCTAssertEqual failed: (\"[\"tabs: released\", \"tabs: globalAdd\"]\") is not equal to (\"[\"sheet: released\", \"tabs: globalAdd\"]\") - Add must release root focus while the chooser is open and request Add after dismissal",
+        "XCTAssertEqual failed: (\"[\"sheet review: released\", \"tabs: todayEnd\"]\") is not equal to (\"[\"sheet: released\", \"sheet review: released\"]\") - The editor and its review must release root focus while the sheet stays open",
+        "XCTAssertTrue failed - After End, root focus requests must target Today End"
+      ],
+      "focus_requests": [
+        {
+          "expected_suffix": "explore)",
+          "observed": [
+            "tabs: root(NavigationState.Destination.explore)"
+          ],
+          "sha256": "8f025c1aeb94e08afeac05223f0ff47633f4cadcfbce2b712cdaea7d87bd8e14",
+          "attachment": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/presence-mutation/attachments/EF2E58A9-4392-4248-8C9A-68E7959B0C70.txt"
+        },
+        {
+          "expected_suffix": "tabs: globalAdd",
+          "observed": [
+            "tabs: root(NavigationState.Destination.explore)",
+            "tabs: released",
+            "tabs: globalAdd"
+          ],
+          "sha256": "d9630c4789cf6dcf91ef10b6a733067acc0f6d160a89206ac838a7b80401d3f3",
+          "attachment": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/presence-mutation/attachments/57712031-843F-413A-A481-D6834CBA77C3.txt"
+        },
+        {
+          "expected_suffix": "tabs: todayEnd",
+          "observed": [
+            "tabs: root(NavigationState.Destination.explore)",
+            "tabs: released",
+            "tabs: globalAdd",
+            "sheet review: released",
+            "tabs: todayEnd",
+            "tabs: released",
+            "tabs: todayEnd"
+          ],
+          "sha256": "0b3f6638eeecd64f5449cd29b4198b64be765d3121ac9247301b950b3f3a7a0c",
+          "attachment": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/presence-mutation/attachments/CFB519FB-C25E-4F02-8B30-117588CD60D9.txt"
+        }
+      ],
+      "test_log_sha256": "1df4a778dc26cd0704ea27153923b6c4ca2ccb2bb038cb5424fcf4163b321db5",
+      "summary_sha256": "3cb6a025546cc3eaaad5dad1778bd8c25a4273dee6bfb0adfddae669099cb3fe",
+      "test_artifact": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/presence-mutation/result.xcresult"
+    },
+    "restoration-guard-mutation": {
+      "own_device": {
+        "architecture": "arm64",
+        "deviceId": "C9A1BE7E-F186-4796-9567-390B43F4478E",
+        "deviceName": "Weight Loss P0 Independent Root Focus restoration-guard-mutation",
+        "modelName": "iPhone 17e",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "test_exit": 65,
+      "test_count": 1,
+      "assertion_issues": [
+        "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - Expected the actual root focus requests to end with explore). Seen: ",
+        "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - Expected the actual root focus requests to end with tabs: globalAdd. Seen: sheet: globalAdd | sheet: released",
+        "XCTAssertEqual failed: (\"[\"sheet: globalAdd\", \"sheet: released\"]\") is not equal to (\"[\"sheet: released\", \"tabs: globalAdd\"]\") - Add must release root focus while the chooser is open and request Add after dismissal",
+        "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - Expected the actual root focus requests to end with tabs: todayEnd. Seen: sheet: globalAdd | sheet: released | sheet: released | sheet: draftInput | sheet review: released | sheet: draftInput",
+        "XCTAssertEqual failed: (\"[\"sheet: released\", \"sheet: draftInput\"]\") is not equal to (\"[\"sheet: released\", \"sheet review: released\"]\") - The editor and its review must release root focus while the sheet stays open",
+        "XCTAssertTrue failed - After End, root focus requests must target Today End"
+      ],
+      "focus_requests": [
+        {
+          "expected_suffix": "explore)",
+          "observed": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "attachment": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/restoration-guard-mutation/attachments/D4F881E3-1C79-464E-9FA4-2BE7FE27830F.txt"
+        },
+        {
+          "expected_suffix": "tabs: globalAdd",
+          "observed": [
+            "sheet: globalAdd",
+            "sheet: released"
+          ],
+          "sha256": "5b4a54e14270b8dfdb2faadd6f95c3472ff64ccf9b69e59aa482611718a15dcf",
+          "attachment": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/restoration-guard-mutation/attachments/83D7DC85-43C5-4C5B-9DB5-99D4548C5F51.txt"
+        },
+        {
+          "expected_suffix": "tabs: todayEnd",
+          "observed": [
+            "sheet: globalAdd",
+            "sheet: released",
+            "sheet: released",
+            "sheet: draftInput",
+            "sheet review: released",
+            "sheet: draftInput"
+          ],
+          "sha256": "33680d3ea3d03532f002b6962228c5e4ab2788ceaa36ad9510ef8fe42959e879",
+          "attachment": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/restoration-guard-mutation/attachments/9ADBC732-75C1-41E5-AB6C-C294E9B54B56.txt"
+        }
+      ],
+      "test_log_sha256": "8310d30782ab451b057a7f91d77d76c0c98face90dc10ab2050301c8d3519831",
+      "summary_sha256": "2347cd8bb7167b7664cc7e66a5cbd9b1c8ed1fa3b55fb76ebb51b577124a5646",
+      "test_artifact": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-root-focus-independent.CMM5tMHo/restoration-guard-mutation/result.xcresult"
+    }
+  },
+  "full_mutation_score_claimed": false
+}

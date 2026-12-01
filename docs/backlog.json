@@ -4278,7 +4278,7 @@
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A pooled attempt stopped at a 25/26 clean baseline with zero mutant observations. The next 66-candidate campaign passed its 26-test baseline and recorded 15 outcomes, including four survivors, before the contrast corrections superseded its app source. It has no score. Current targeted layout tests catch the native Today title mutation and retain the vertical-sizing survivor. Verify root focus transitions and complete a fresh verified campaign on the current source. Hosted Apple CI, the minimum Apple simulator runtime and remaining bundled PostgreSQL and Edge license attribution are open.",
+      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A pooled attempt stopped at a 25/26 clean baseline with zero mutant observations. The next 66-candidate campaign passed its 26-test baseline and recorded 15 outcomes, including four survivors, before the contrast corrections superseded its app source. It has no score. Current targeted tests catch the native Today title mutation and both focus mutations. The vertical-sizing survivor remains in the complete fresh campaign. Hosted Apple CI, the minimum Apple simulator runtime and remaining bundled PostgreSQL and Edge license attribution are open.",
       "component_reviews": [
         {
           "task_id": "P0-05-edge-elf-dependencies",
@@ -4300,6 +4300,13 @@
           "state": "verified",
           "review_evidence": "evidence/P0-05-native-layout-remediation/independent-review.json",
           "handoff": "docs/handoffs/P0-05-native-layout-remediation.md"
+        },
+        {
+          "task_id": "P0-05-native-root-focus",
+          "scope": "Exact independent stock tests verify root focus requests through the Add chooser and draft review, native keyboard input and retained draft. Both focused mutation variants failed their behavioral assertions. Complete native campaign and physical focus checks remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-root-focus/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-native-root-focus.md"
         },
         {
           "task_id": "P0-05-edge-debian-notices",

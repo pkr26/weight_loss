@@ -1,0 +1,52 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "33B66264-033F-4F63-9A76-E031699EE6D7",
+        "deviceName" : "Weight Loss P0 Independent Root Focus presence-mutation",
+        "modelName" : "iPhone 17e",
+        "osBuildNumber" : "24B8117",
+        "osVersion" : "27.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "NavigationStudy · Built with macOS 27.2.1",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1796138088.093,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796138047.071,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "XCTAssertEqual failed: (\"[\"tabs: released\", \"tabs: globalAdd\"]\") is not equal to (\"[\"sheet: released\", \"tabs: globalAdd\"]\") - Add must release root focus while the chooser is open and request Add after dismissal",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "NavigationStudyUITests/testRootFocusRequestsFollowTheSheetAndReviewLifecycle()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testRootFocusRequestsFollowTheSheetAndReviewLifecycle",
+      "testName" : "testRootFocusRequestsFollowTheSheetAndReviewLifecycle()"
+    }
+  ],
+  "title" : "Test - NavigationStudy",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}
