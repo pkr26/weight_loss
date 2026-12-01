@@ -4277,6 +4277,7 @@
         "evidence/P0-05-edge-v8-notices/independent-test.json",
         "evidence/P0-05-edge-registry-notices/independent-test.json",
         "evidence/P0-05-edge-registry-upstream-notices/independent-test.json",
+        "evidence/P0-05-edge-git-notices/independent-test.json",
         "evidence/P0-05-python-after-repairs/completed-components.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
@@ -4285,6 +4286,13 @@
       "security_control_ids": [],
       "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. The superseded 66-candidate run retained 15 outcomes and no score. The current 67-candidate run advanced past its baseline gate and completed 29 test profiles. Its terminal results and independent full-phase mutation qualification are pending. The independent stock run passed 29/29 and the vertical-sizing survivor remains in scope. Hosted Apple CI, the minimum Apple simulator runtime, and remaining bundled PostgreSQL and Edge attribution and notices are open.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-edge-git-notices",
+          "scope": "Exact eszip and deno_core repository code witnesses and root notices, with four corresponding Cargo source manifests. Per-package linkage, image notice delivery and publisher signatures remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-edge-git-notices/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-edge-git-notices.md"
+        },
         {
           "task_id": "P0-05-edge-registry-upstream-notices",
           "scope": "All 56 registry archive gaps reconciled to pinned source observations, including 41 candidate sets, 11 with no named notice in the checked paths and four at unavailable revisions. Full attribution and image notice delivery remain open.",
