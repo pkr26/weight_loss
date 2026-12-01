@@ -1,0 +1,1016 @@
+{
+  "download_attempts_sha256": "65c8f7e929a634cfd4aaf87e8e1d6e67bca3da85e55e3fd13266734fe18c22ed",
+  "flat_sources": 23,
+  "notice_archive_bytes": 190163,
+  "notice_archive_sha256": "b3e7af703c768e5957d8fb6154aa053b828928960d68512762ac10e3cbe09e6d",
+  "notice_files": 42,
+  "owner_rows": 28,
+  "source_report_sha256": "36478a5c145675f46a89ca74a64dd26d11a29367414bc33393afe9aca616fff1",
+  "sources": {
+    "/nix/store/0442lf73plz43gym6ahgydmp752dxczk-acl-2.3.2.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 555754,
+      "notices": [
+        {
+          "artifact_path": "5f2bdbad629707aa7d85c623f994aa8a1d2dec55a73de5205bac0bf6058a2f7c/acl-2.3.2/doc/COPYING",
+          "path": "acl-2.3.2/doc/COPYING",
+          "sha256": "a45a845012742796534f7e91fe623262ccfb99460a2bd04015bd28d66fba95b8",
+          "size": 18311
+        },
+        {
+          "artifact_path": "5f2bdbad629707aa7d85c623f994aa8a1d2dec55a73de5205bac0bf6058a2f7c/acl-2.3.2/doc/COPYING.LGPL",
+          "path": "acl-2.3.2/doc/COPYING.LGPL",
+          "sha256": "01b1f9f2c8ee648a7a596a1abe8aa4ed7899b1c9e5551bda06da6e422b04aa55",
+          "size": 26762
+        }
+      ],
+      "owners": [
+        {
+          "id": "2aa738d1c6491cbf",
+          "licenses": [],
+          "name": "acl",
+          "store_path": "/nix/store/q3xmwl10qhyagvisqxi7vdhxmhf9hw1q-acl-2.3.2",
+          "version": "2.3.2"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/0442lf73plz43gym6ahgydmp752dxczk-acl-2.3.2.tar.gz.drv",
+        "deriver_sha256": "0976d31762c162b914829c1c61c428bae5c0570f96114eb458d235871fb68717",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/kfa6p4i5dmvgirqw87557qbg53xif0qh-acl-2.3.2.tar.gz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "5f2bdbad629707aa7d85c623f994aa8a1d2dec55a73de5205bac0bf6058a2f7c",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://download.savannah.gnu.org/releases/acl/acl-2.3.2.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/2ayyjhs9mz8nb1yfml9lsmfnd1lkw8h4-gcc-15.2.0.tar.xz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 101056276,
+      "notices": [
+        {
+          "artifact_path": "438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e/gcc-15.2.0/COPYING",
+          "path": "gcc-15.2.0/COPYING",
+          "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+          "size": 18002
+        },
+        {
+          "artifact_path": "438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e/gcc-15.2.0/COPYING.LIB",
+          "path": "gcc-15.2.0/COPYING.LIB",
+          "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+          "size": 26527
+        },
+        {
+          "artifact_path": "438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e/gcc-15.2.0/COPYING.RUNTIME",
+          "path": "gcc-15.2.0/COPYING.RUNTIME",
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "size": 3324
+        },
+        {
+          "artifact_path": "438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e/gcc-15.2.0/COPYING3",
+          "path": "gcc-15.2.0/COPYING3",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "size": 35147
+        },
+        {
+          "artifact_path": "438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e/gcc-15.2.0/COPYING3.LIB",
+          "path": "gcc-15.2.0/COPYING3.LIB",
+          "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+          "size": 7639
+        }
+      ],
+      "owners": [
+        {
+          "id": "27b2e39ff0240410",
+          "licenses": [],
+          "name": "xgcc",
+          "store_path": "/nix/store/ww8z06wpbmmynqg3g5f74chd7xgfgnpm-xgcc-15.2.0-libgcc",
+          "version": "15.2.0"
+        },
+        {
+          "id": "9e7a29cccdeae915",
+          "licenses": [],
+          "name": "gcc",
+          "store_path": "/nix/store/dvb9i3s69j29md1hpx3gpaqqds6530df-gcc-15.2.0-libgcc",
+          "version": "15.2.0"
+        },
+        {
+          "id": "cc217baa992fdaec",
+          "licenses": [],
+          "name": "gcc",
+          "store_path": "/nix/store/h4qhxh7vwmxgy6w05g0xsf6r1bfi9vga-gcc-15.2.0-lib",
+          "version": "15.2.0"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/2ayyjhs9mz8nb1yfml9lsmfnd1lkw8h4-gcc-15.2.0.tar.xz.drv",
+        "deriver_sha256": "2ebd0dcc47dbed18deff0f0a1d74d2e5b33667eeb6f7c63e1977d1bf36459e17",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/vclnb6d6yja2m42pjw5jay5zinnh54y3-gcc-15.2.0.tar.xz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://mirror.koddos.net/gcc/releases/gcc-15.2.0/gcc-15.2.0.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/2r0dliqk4khraz62j1kgl7rxvif6gq5y-mecab-naist-jdic-0.6.3b-20111013.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 14974238,
+      "notices": [
+        {
+          "artifact_path": "cb37700dc9a77b953f2bf3b15b49cfecd67848530a2cf8abcb09b594ca5628cc/mecab-naist-jdic-0.6.3b-20111013/COPYING",
+          "path": "mecab-naist-jdic-0.6.3b-20111013/COPYING",
+          "sha256": "44702a15d9c0da7e3d1a5c1ad78e2e9ca7abc798587ce41b9df3516937d2d0f9",
+          "size": 1542
+        }
+      ],
+      "owners": [
+        {
+          "id": "03f32588ce268456",
+          "licenses": [],
+          "name": "mecab-naist-jdic",
+          "store_path": "/nix/store/wg340np1j8q0md0313iip51kvvrfni85-mecab-naist-jdic-0.6.3b-20111013",
+          "version": "0.6.3b-20111013"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/2r0dliqk4khraz62j1kgl7rxvif6gq5y-mecab-naist-jdic-0.6.3b-20111013.tar.gz.drv",
+        "deriver_sha256": "888e49fd129790b2d27be89bb633ed037b53d8dabcbb652d61bdfa76873c50af",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/ipvsbb5m2jg7lyywdz5r42s0rhxyag2p-mecab-naist-jdic-0.6.3b-20111013.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "cb37700dc9a77b953f2bf3b15b49cfecd67848530a2cf8abcb09b594ca5628cc",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/supabase/mecab-naist-jdic/raw/main/mecab-naist-jdic-0.6.3b-20111013.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/3siddy2kzlx0pj7h8s15jgqdicg3j3lr-pcre2-10.46.tar.bz2.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 2035354,
+      "notices": [
+        {
+          "artifact_path": "15fbc5aba6beee0b17aecb04602ae39432393aba1ebd8e39b7cabf7db883299f/pcre2-10.46/COPYING",
+          "path": "pcre2-10.46/COPYING",
+          "sha256": "99272c55f3dcfa07a8a7e15a5c1a33096e4727de74241d65fa049fccfdd59507",
+          "size": 97
+        },
+        {
+          "artifact_path": "15fbc5aba6beee0b17aecb04602ae39432393aba1ebd8e39b7cabf7db883299f/pcre2-10.46/LICENCE.md",
+          "path": "pcre2-10.46/LICENCE.md",
+          "sha256": "9cf7ac6976099a1d856826d3ef1b093bd6b84489dc6100628ac79e740cf9885a",
+          "size": 3867
+        }
+      ],
+      "owners": [
+        {
+          "id": "8410962d4d27ce27",
+          "licenses": [],
+          "name": "pcre2",
+          "store_path": "/nix/store/1rd6vhxhfblbk3dddi636xjw3avs5z0p-pcre2-10.46",
+          "version": "10.46"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/3siddy2kzlx0pj7h8s15jgqdicg3j3lr-pcre2-10.46.tar.bz2.drv",
+        "deriver_sha256": "96858a7819b2aa5bf4461db61df6e068bffb325b80535d7251d62cf134f0d2bd",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/np3ayc9gwp1li9m1fnl2qv0fvpcmi632-pcre2-10.46.tar.bz2",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "15fbc5aba6beee0b17aecb04602ae39432393aba1ebd8e39b7cabf7db883299f",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/PhilipHazel/pcre2/releases/download/pcre2-10.46/pcre2-10.46.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/3xs5n9hmbbmc5qis9zzs764ilbjk0v72-libidn2-2.3.8.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 2234804,
+      "notices": [
+        {
+          "artifact_path": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a/libidn2-2.3.8/COPYING",
+          "path": "libidn2-2.3.8/COPYING",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "size": 35149
+        },
+        {
+          "artifact_path": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a/libidn2-2.3.8/COPYING.LESSERv3",
+          "path": "libidn2-2.3.8/COPYING.LESSERv3",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+          "size": 7652
+        },
+        {
+          "artifact_path": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a/libidn2-2.3.8/COPYING.unicode",
+          "path": "libidn2-2.3.8/COPYING.unicode",
+          "sha256": "01d621eef165cf4d3d3dbb737aa0699178d94c6f18cf87e9dde6db3ca7790f46",
+          "size": 8782
+        }
+      ],
+      "owners": [
+        {
+          "id": "0f5b8c155c1ca793",
+          "licenses": [],
+          "name": "libidn2",
+          "store_path": "/nix/store/jqvri7lc9w4x9i72wmdimlcfh83358sa-libidn2-2.3.8",
+          "version": "2.3.8"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/3xs5n9hmbbmc5qis9zzs764ilbjk0v72-libidn2-2.3.8.tar.gz.drv",
+        "deriver_sha256": "70bee5ca23eb44439757a8ca4525afc15da412437124a5db68c8f961e25150b7",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/9dcs318zy7jbxz8kfdjnxd1c6s1xd2vy-libidn2-2.3.8.tar.gz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/4y9kzg6h4wxyfpvw3ml99ia9cgn8p6n7-perl-5.42.0.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 20846166,
+      "notices": [
+        {
+          "artifact_path": "e093ef184d7f9a1b9797e2465296f55510adb6dab8842b0c3ed53329663096dc/perl-5.42.0/Copying",
+          "path": "perl-5.42.0/Copying",
+          "sha256": "8979e6dd61852041643c5c5c40ea63b2bd1b438a67d114e62cbaef808c514315",
+          "size": 12522
+        }
+      ],
+      "owners": [
+        {
+          "id": "f4ece99163bf4808",
+          "licenses": [],
+          "name": "perl",
+          "store_path": "/nix/store/0gfsfmgbyy35akc4waha0cq3gf6xan1r-perl-5.42.0",
+          "version": "5.42.0"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/4y9kzg6h4wxyfpvw3ml99ia9cgn8p6n7-perl-5.42.0.tar.gz.drv",
+        "deriver_sha256": "9fcc43a6c55fe1bec4549c20c2177d96f85be244c28328e6ed3134287877b62e",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/mhcbhc42ymmh2laf6yr0m2jimr07y8z0-perl-5.42.0.tar.gz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "e093ef184d7f9a1b9797e2465296f55510adb6dab8842b0c3ed53329663096dc",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://cpan.metacpan.org/src/5.0/perl-5.42.0.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/55d91flpk4776srkw66wdx69wll7b5zr-libxcrypt-4.5.2.tar.xz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 669820,
+      "notices": [
+        {
+          "artifact_path": "71513a31c01a428bccd5367a32fd95f115d6dac50fb5b60c779d5c7942aec071/libxcrypt-4.5.2/COPYING.LIB",
+          "path": "libxcrypt-4.5.2/COPYING.LIB",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "size": 26530
+        }
+      ],
+      "owners": [
+        {
+          "id": "fceabdcb9f6b6d70",
+          "licenses": [],
+          "name": "libxcrypt",
+          "store_path": "/nix/store/397hikj37spr81f8yypxpjgf8vs27sii-libxcrypt-4.5.2",
+          "version": "4.5.2"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/55d91flpk4776srkw66wdx69wll7b5zr-libxcrypt-4.5.2.tar.xz.drv",
+        "deriver_sha256": "d744e99a821f9b0b2d0a3c14571406bb5602741367a4e4ff5f06208afc4ae7d2",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/anjj2gxcivlzcpz0idsvz202i2vnxyn9-libxcrypt-4.5.2.tar.xz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "71513a31c01a428bccd5367a32fd95f115d6dac50fb5b60c779d5c7942aec071",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/besser82/libxcrypt/releases/download/v4.5.2/libxcrypt-4.5.2.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/5fia0s7sl13hsqbhcmgmjpq84i0rqczs-glibc-2.40.tar.xz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 18752204,
+      "notices": [
+        {
+          "artifact_path": "19a890175e9263d748f627993de6f4b1af9cd21e03f080e4bfb3a1fac10205a2/glibc-2.40/COPYING",
+          "path": "glibc-2.40/COPYING",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "size": 18092
+        },
+        {
+          "artifact_path": "19a890175e9263d748f627993de6f4b1af9cd21e03f080e4bfb3a1fac10205a2/glibc-2.40/COPYING.LIB",
+          "path": "glibc-2.40/COPYING.LIB",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "size": 26530
+        },
+        {
+          "artifact_path": "19a890175e9263d748f627993de6f4b1af9cd21e03f080e4bfb3a1fac10205a2/glibc-2.40/LICENSES",
+          "path": "glibc-2.40/LICENSES",
+          "sha256": "bba29819a3e938fae92674d6a88533e10605e389da8b51cdcba0a94f6221c5bc",
+          "size": 20004
+        }
+      ],
+      "owners": [
+        {
+          "id": "44fa5f04dbb4c4d1",
+          "licenses": [],
+          "name": "glibc",
+          "store_path": "/nix/store/wjxpaix0cdpww0bldvzsq2d1bjc6g62b-glibc-2.40-66",
+          "version": "2.40-66"
+        },
+        {
+          "id": "8ea5f7f469b8f39f",
+          "licenses": [],
+          "name": "glibc",
+          "store_path": "/nix/store/js3xsm649ghc28r1hvrmrwjjghgrs8s5-glibc-2.40-66-bin",
+          "version": "2.40-66"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/5fia0s7sl13hsqbhcmgmjpq84i0rqczs-glibc-2.40.tar.xz.drv",
+        "deriver_sha256": "b3c48e1aa45427f41c1e30184924609893c75374e21c90a90876de5b1083d76f",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/l66b2j7crhj29wk7sx4nycbq55np9fvh-glibc-2.40.tar.xz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "19a890175e9263d748f627993de6f4b1af9cd21e03f080e4bfb3a1fac10205a2",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://ftpmirror.gnu.org/glibc/glibc-2.40.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/72cmq1ms8qih2svpnw3v1rs9a035h2gy-tar-1.35.tar.xz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 2317208,
+      "notices": [
+        {
+          "artifact_path": "4d62ff37342ec7aed748535323930c7cf94acf71c3591882b26a7ea50f3edc16/tar-1.35/COPYING",
+          "path": "tar-1.35/COPYING",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "size": 35149
+        }
+      ],
+      "owners": [
+        {
+          "id": "f9d21bb06e22071b",
+          "licenses": [],
+          "name": "gnutar",
+          "store_path": "/nix/store/vawd4kk3lfqf4430hlcm077b5r2pd74a-gnutar-1.35",
+          "version": "1.35"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/72cmq1ms8qih2svpnw3v1rs9a035h2gy-tar-1.35.tar.xz.drv",
+        "deriver_sha256": "96d3f5218a1552f797c43aa9f4740850915410db81a83914b67b323d6be6e0ae",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/vijsp4ywmsvr6jk5ypbb8hszayn7bwdd-tar-1.35.tar.xz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "4d62ff37342ec7aed748535323930c7cf94acf71c3591882b26a7ea50f3edc16",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://ftpmirror.gnu.org/tar/tar-1.35.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/7byvrfyi1f00i8jxsc1q8z997j9r10y5-attr-2.5.2.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 492539,
+      "notices": [
+        {
+          "artifact_path": "39bf67452fa41d0948c2197601053f48b3d78a029389734332a6309a680c6c87/attr-2.5.2/doc/COPYING",
+          "path": "attr-2.5.2/doc/COPYING",
+          "sha256": "98f318493be6b08bff3cd295791cde06c54e17882a3c74a1ed245eaa02533d52",
+          "size": 18312
+        },
+        {
+          "artifact_path": "39bf67452fa41d0948c2197601053f48b3d78a029389734332a6309a680c6c87/attr-2.5.2/doc/COPYING.LGPL",
+          "path": "attr-2.5.2/doc/COPYING.LGPL",
+          "sha256": "5decad7e58d90d44335bf2f45ce27563bd911065c6a1a02dfa7647c4efee75c8",
+          "size": 26763
+        }
+      ],
+      "owners": [
+        {
+          "id": "2424ef91d363e250",
+          "licenses": [],
+          "name": "attr",
+          "store_path": "/nix/store/1snbg7fzx1bv5lpqxr7icn3mm6qan6pc-attr-2.5.2",
+          "version": "2.5.2"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/7byvrfyi1f00i8jxsc1q8z997j9r10y5-attr-2.5.2.tar.gz.drv",
+        "deriver_sha256": "16c3bf669f508dd71ffbe66bd60044cf276452ec62f7394d33e89b2fc7575135",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/hskjhnyx00gy9hk9napqkv0qzvpa20sy-attr-2.5.2.tar.gz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "39bf67452fa41d0948c2197601053f48b3d78a029389734332a6309a680c6c87",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://download.savannah.gnu.org/releases/attr/attr-2.5.2.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/9b6fqyahkq36md44m6fwnzvh2xm8666n-libunistring-1.4.1.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 5039105,
+      "notices": [
+        {
+          "artifact_path": "12542ad7619470efd95a623174dcd4b364f2483caf708c6bee837cb53a54cb9d/libunistring-1.4.1/COPYING",
+          "path": "libunistring-1.4.1/COPYING",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "size": 35149
+        },
+        {
+          "artifact_path": "12542ad7619470efd95a623174dcd4b364f2483caf708c6bee837cb53a54cb9d/libunistring-1.4.1/COPYING.LIB",
+          "path": "libunistring-1.4.1/COPYING.LIB",
+          "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+          "size": 7639
+        }
+      ],
+      "owners": [
+        {
+          "id": "653b8e703ecdfdc4",
+          "licenses": [],
+          "name": "libunistring",
+          "store_path": "/nix/store/zm99a79bffnw4cmpwc7a5cwwn8kwc5cv-libunistring-1.4.1",
+          "version": "1.4.1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/9b6fqyahkq36md44m6fwnzvh2xm8666n-libunistring-1.4.1.tar.gz.drv",
+        "deriver_sha256": "4408dea8010e90ecc531b6346afb89be9a7be394a99bb6a9ba0702fc43a3f1f1",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/509khq4vhlijy88l3bzgfxig9v58kv5p-libunistring-1.4.1.tar.gz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "12542ad7619470efd95a623174dcd4b364f2483caf708c6bee837cb53a54cb9d",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://ftpmirror.gnu.org/libunistring/libunistring-1.4.1.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/filvfakcxf0i7gwy9hrmm999ngjya43h-postgresql-17.6.tar.bz2.drv": {
+      "acquisition": "verified_retained_postgresql_official_archive",
+      "archive_bytes": 21623975,
+      "notices": [
+        {
+          "artifact_path": "e0630a3600aea27511715563259ec2111cd5f4353a4b040e0be827f94cd7a8b0/postgresql-17.6/COPYRIGHT",
+          "path": "postgresql-17.6/COPYRIGHT",
+          "sha256": "5ed3ce5c9373dff7f98b1fae7a6c7ccd98df7d734d46d24c1bcebf1240be8307",
+          "size": 1198
+        }
+      ],
+      "owners": [
+        {
+          "id": "8e02e7ffd67ba6a9",
+          "licenses": [],
+          "name": "postgresql",
+          "store_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+          "version": "17.6"
+        },
+        {
+          "id": "cfdb7bdf9003cd33",
+          "licenses": [],
+          "name": "postgresql",
+          "store_path": "/nix/store/h3h9bd42vx194fv2y6hr30vj0r385nx4-postgresql-17.6-lib",
+          "version": "17.6"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/filvfakcxf0i7gwy9hrmm999ngjya43h-postgresql-17.6.tar.bz2.drv",
+        "deriver_sha256": "87bac19386846230c1d4809f6843e6a8b1905bc593aead05ad0a0fcc7661814e",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/4zix3y6fj2192hhn8bs706s2gqlpr644-postgresql-17.6.tar.bz2",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "e0630a3600aea27511715563259ec2111cd5f4353a4b040e0be827f94cd7a8b0",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "mirror://postgresql/source/v17.6/postgresql-17.6.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/gyks6vvl7x0gq214ldjhi3w4rg37nh8i-zlib-1.3.1.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 1512791,
+      "notices": [
+        {
+          "artifact_path": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23/zlib-1.3.1/LICENSE",
+          "path": "zlib-1.3.1/LICENSE",
+          "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+          "size": 1002
+        }
+      ],
+      "owners": [
+        {
+          "id": "49fc4d6cf717c90e",
+          "licenses": [],
+          "name": "zlib",
+          "store_path": "/nix/store/l6i35y2hlmdz0hvz690h3k4ilq9ahhzy-zlib-1.3.1",
+          "version": "1.3.1"
+        },
+        {
+          "id": "8385b330b86038de",
+          "licenses": [],
+          "name": "zlib",
+          "store_path": "/nix/store/vpj7nxx7l4qkaqh91fwxk2d5jvi5i6v3-zlib-1.3.1-dev",
+          "version": "1.3.1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/gyks6vvl7x0gq214ldjhi3w4rg37nh8i-zlib-1.3.1.tar.gz.drv",
+        "deriver_sha256": "da14c83f23c61d0cee8743fa3d6832f1406c193aa97f147866a32efdf8914d36",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/n22iqgfwr3jr08f9hl4140y3sqmrzf2z-zlib-1.3.1.tar.gz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/jrylblcsvjzdl9glr00bszqf105jlz98-pgroonga-3.2.5.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 1672545,
+      "notices": [
+        {
+          "artifact_path": "18cf44390b72ef685d13811cabc8e90ee76164b887de93fd3832f1b3c0d77126/pgroonga-3.2.5/COPYING",
+          "path": "pgroonga-3.2.5/COPYING",
+          "sha256": "62f6ecfbc5d357a5cff58940d3929b45f92c99737a1036fcf110346757feb231",
+          "size": 978
+        }
+      ],
+      "owners": [
+        {
+          "id": "20573ce0872f0043",
+          "licenses": [],
+          "name": "pgroonga",
+          "store_path": "/nix/store/00bp1gpnxcxgqzc0czgds27qjgji9bzx-pgroonga-3.2.5",
+          "version": "3.2.5"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/jrylblcsvjzdl9glr00bszqf105jlz98-pgroonga-3.2.5.tar.gz.drv",
+        "deriver_sha256": "4828ab684a14d6a02dca5aead8ee732ab08617267948933a56f62dbb2d4a7692",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/n8vq6gq011glnc8bkvfjj4n36qxmdliz-pgroonga-3.2.5.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "18cf44390b72ef685d13811cabc8e90ee76164b887de93fd3832f1b3c0d77126",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://packages.groonga.org/source/pgroonga/pgroonga-3.2.5.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/lkkzb8ybhp5jjgvb04b13n68i51lxwd9-keyutils-1.6.3.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 137022,
+      "notices": [
+        {
+          "artifact_path": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4/keyutils-1.6.3/LICENCE.GPL",
+          "path": "keyutils-1.6.3/LICENCE.GPL",
+          "sha256": "f46409d4822b2457b39bbd0e7881eecb396130eb8320b7748fa7e9488970aa6d",
+          "size": 17997
+        },
+        {
+          "artifact_path": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4/keyutils-1.6.3/LICENCE.LGPL",
+          "path": "keyutils-1.6.3/LICENCE.LGPL",
+          "sha256": "0d15593e3a8ad90917f8509b5ac1e4b5e5d196434a68029aa9dc0858a4a4c521",
+          "size": 26450
+        }
+      ],
+      "owners": [
+        {
+          "id": "0a503699cbf82183",
+          "licenses": [],
+          "name": "keyutils",
+          "store_path": "/nix/store/zyps6ggmhj68fysh3c5q7s10sv5baf5l-keyutils-1.6.3-lib",
+          "version": "1.6.3"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/lkkzb8ybhp5jjgvb04b13n68i51lxwd9-keyutils-1.6.3.tar.gz.drv",
+        "deriver_sha256": "78b3c720205aff42ac32bc1592fd94d10dc863e95eb126aae13b1733db2b3b9b",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-1.6.3.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/lq5pzlxzdbndqqbzdwm2n9cgyp7zqb71-coreutils-9.8.tar.xz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 6234824,
+      "notices": [
+        {
+          "artifact_path": "e6d4fd2d852c9141a1c2a18a13d146a0cd7e45195f72293a4e4c044ec6ccca15/coreutils-9.8/COPYING",
+          "path": "coreutils-9.8/COPYING",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "size": 35149
+        }
+      ],
+      "owners": [
+        {
+          "id": "14086556571d5333",
+          "licenses": [],
+          "name": "coreutils",
+          "store_path": "/nix/store/843ahdalwl120986c7ilk5q1c47biyap-coreutils-9.8",
+          "version": "9.8"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/lq5pzlxzdbndqqbzdwm2n9cgyp7zqb71-coreutils-9.8.tar.xz.drv",
+        "deriver_sha256": "44d2060531f4827e16b1a82627966d2f57d14d44a3243bee15c66acc8acff57f",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/64aq1glbabqrhf8ikxxjagdbpwngf1v2-coreutils-9.8.tar.xz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "e6d4fd2d852c9141a1c2a18a13d146a0cd7e45195f72293a4e4c044ec6ccca15",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://ftpmirror.gnu.org/coreutils/coreutils-9.8.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/m36ii1bcqfw4dnimmvzg0f7k5fbx3djr-groonga-14.0.5.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 48870629,
+      "notices": [
+        {
+          "artifact_path": "cb85069eff242b4cfe6ebf305e93dfe7b34c5e474424770b0ae4ef622b9b9c87/groonga-14.0.5/COPYING",
+          "path": "groonga-14.0.5/COPYING",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "size": 26530
+        }
+      ],
+      "owners": [
+        {
+          "id": "3493902c92cf93d6",
+          "licenses": [],
+          "name": "supabase-groonga",
+          "store_path": "/nix/store/7qs87q8vs0il1gcp50d370wxj6h4bjx2-supabase-groonga-14.0.5",
+          "version": "14.0.5"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/m36ii1bcqfw4dnimmvzg0f7k5fbx3djr-groonga-14.0.5.tar.gz.drv",
+        "deriver_sha256": "e6b1a484166405b454bab4f2966f142fd62c409353e9c2684c6a6d8fc7bb10a0",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/gwvnnp16pil4amm5js05hxm5427dp3n8-groonga-14.0.5.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "cb85069eff242b4cfe6ebf305e93dfe7b34c5e474424770b0ae4ef622b9b9c87",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://packages.groonga.org/source/groonga/groonga-14.0.5.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/mhrxc5w6drwi4m5ykbdrayz7869i9mx9-bzip2-1.0.8.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 810029,
+      "notices": [
+        {
+          "artifact_path": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269/bzip2-1.0.8/LICENSE",
+          "path": "bzip2-1.0.8/LICENSE",
+          "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+          "size": 1896
+        }
+      ],
+      "owners": [
+        {
+          "id": "99e8ac1f0316a5a5",
+          "licenses": [],
+          "name": "bzip2",
+          "store_path": "/nix/store/jiqlyzpkq2idq9rd4vd9j02b264pg6wm-bzip2-1.0.8",
+          "version": "1.0.8"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/mhrxc5w6drwi4m5ykbdrayz7869i9mx9-bzip2-1.0.8.tar.gz.drv",
+        "deriver_sha256": "7769f4bf3b2e057ec03b3f5d3f0a61d9bdca5e4b9e4a72d37674775d8e88d982",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/slpdqm3wlhwbkzyijjz3xpifa219ac0x-bzip2-1.0.8.tar.gz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/qsxr00amrjgxry1hirafhlrzhl9ban5b-xz-5.8.1.tar.xz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 1461872,
+      "notices": [
+        {
+          "artifact_path": "0b54f79df85912504de0b14aec7971e3f964491af1812d83447005807513cd9e/xz-5.8.1/COPYING",
+          "path": "xz-5.8.1/COPYING",
+          "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+          "size": 3119
+        },
+        {
+          "artifact_path": "0b54f79df85912504de0b14aec7971e3f964491af1812d83447005807513cd9e/xz-5.8.1/COPYING.0BSD",
+          "path": "xz-5.8.1/COPYING.0BSD",
+          "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1",
+          "size": 607
+        },
+        {
+          "artifact_path": "0b54f79df85912504de0b14aec7971e3f964491af1812d83447005807513cd9e/xz-5.8.1/COPYING.GPLv2",
+          "path": "xz-5.8.1/COPYING.GPLv2",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "size": 18092
+        },
+        {
+          "artifact_path": "0b54f79df85912504de0b14aec7971e3f964491af1812d83447005807513cd9e/xz-5.8.1/COPYING.GPLv3",
+          "path": "xz-5.8.1/COPYING.GPLv3",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "size": 35149
+        },
+        {
+          "artifact_path": "0b54f79df85912504de0b14aec7971e3f964491af1812d83447005807513cd9e/xz-5.8.1/COPYING.LGPLv2.1",
+          "path": "xz-5.8.1/COPYING.LGPLv2.1",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "size": 26530
+        }
+      ],
+      "owners": [
+        {
+          "id": "6cddc05523aa2c4a",
+          "licenses": [],
+          "name": "xz",
+          "store_path": "/nix/store/w54lmld8cnjwvk5nvr9xc280rmz7vi9x-xz-5.8.1",
+          "version": "5.8.1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/qsxr00amrjgxry1hirafhlrzhl9ban5b-xz-5.8.1.tar.xz.drv",
+        "deriver_sha256": "4968a4899b21c52b76d70d6ceae968f59b3389c924114a18bea7424f6c676a06",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/6lq9l22b1w1jkj5ai31sads14qixmhb6-xz-5.8.1.tar.xz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "0b54f79df85912504de0b14aec7971e3f964491af1812d83447005807513cd9e",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/tukaani-project/xz/releases/download/v5.8.1/xz-5.8.1.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/s5cdnms8q3haw142l220hqrz9vgjzgya-postgis-3.3.7.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 17782849,
+      "notices": [
+        {
+          "artifact_path": "50724a0dde49adc253e59e024d8b18fef6be4e85341943c6d5e1e1b974e43fce/postgis-3.3.7/COPYING",
+          "path": "postgis-3.3.7/COPYING",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "size": 18092
+        },
+        {
+          "artifact_path": "50724a0dde49adc253e59e024d8b18fef6be4e85341943c6d5e1e1b974e43fce/postgis-3.3.7/LICENSE.TXT",
+          "path": "postgis-3.3.7/LICENSE.TXT",
+          "sha256": "632a541ace21771ec1c23d22172708838abef7e787d63afda92fb14454e79db8",
+          "size": 2775
+        }
+      ],
+      "owners": [
+        {
+          "id": "e86dfa2badf67502",
+          "licenses": [],
+          "name": "postgis",
+          "store_path": "/nix/store/3flbag3b37i3z0l5r7ajk3pfrphc57ff-postgis-3.3.7",
+          "version": "3.3.7"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/s5cdnms8q3haw142l220hqrz9vgjzgya-postgis-3.3.7.tar.gz.drv",
+        "deriver_sha256": "1f81a4d61fcea0be309f06fb1886664444c1b23979ffba5ca5a2a950662e8566",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/x4w835i695kqih2fnc22njm33ljaj1f8-postgis-3.3.7.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "50724a0dde49adc253e59e024d8b18fef6be4e85341943c6d5e1e1b974e43fce",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://download.osgeo.org/postgis/source/postgis-3.3.7.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/vsbymyzgxr2pbsbdk5zfn74nb73njni5-grep-3.12.tar.xz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 1918448,
+      "notices": [
+        {
+          "artifact_path": "2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9/grep-3.12/COPYING",
+          "path": "grep-3.12/COPYING",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "size": 35149
+        }
+      ],
+      "owners": [
+        {
+          "id": "29e649912778afd7",
+          "licenses": [],
+          "name": "gnugrep",
+          "store_path": "/nix/store/8k346zbc6a05mya3j2lqd0shdinxd7s3-gnugrep-3.12",
+          "version": "3.12"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/vsbymyzgxr2pbsbdk5zfn74nb73njni5-grep-3.12.tar.xz.drv",
+        "deriver_sha256": "dc251d93c67d470d684c43646b7267b60206695b2545321cdd80c021e4a74ceb",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/pfn43jkn2m61863hab83zinmby8c05xb-grep-3.12.tar.xz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://ftpmirror.gnu.org/grep/grep-3.12.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/y84saga4qsmk7xrprd0qv8rgdqjk67g1-bash-5.3.tar.gz.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 11355854,
+      "notices": [
+        {
+          "artifact_path": "0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba/bash-5.3/COPYING",
+          "path": "bash-5.3/COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "size": 35147
+        }
+      ],
+      "owners": [
+        {
+          "id": "67490e193a2fe583",
+          "licenses": [],
+          "name": "bash",
+          "store_path": "/nix/store/q1lr86rzsxxbbqdz8m6bcv94saaz8wlv-bash-5.3p3",
+          "version": "5.3p3"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/y84saga4qsmk7xrprd0qv8rgdqjk67g1-bash-5.3.tar.gz.drv",
+        "deriver_sha256": "6a7fe0fb1984ec2c25fb1bc917fc7026e1ceaf4e3d5f0784531586f35e66b6a0",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/kwm524zjlnnq4yfhhmb5r14f2wxf8a2j-bash-5.3.tar.gz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://ftpmirror.gnu.org/bash/bash-5.3.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/z4x4wa4ahsc6xn40j847dsrnagxd41w0-gmp-6.3.0.tar.bz2.drv": {
+      "acquisition": "verified_download",
+      "archive_bytes": 2643888,
+      "notices": [
+        {
+          "artifact_path": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb/gmp-6.3.0/COPYING",
+          "path": "gmp-6.3.0/COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "size": 35147
+        },
+        {
+          "artifact_path": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb/gmp-6.3.0/COPYING.LESSERv3",
+          "path": "gmp-6.3.0/COPYING.LESSERv3",
+          "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+          "size": 7639
+        }
+      ],
+      "owners": [
+        {
+          "id": "cf33966d842ab2dc",
+          "licenses": [],
+          "name": "gmp-with-cxx",
+          "store_path": "/nix/store/1qhz8fshzn41sk26pyvc30cpg7b837cf-gmp-with-cxx-6.3.0",
+          "version": "6.3.0"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/z4x4wa4ahsc6xn40j847dsrnagxd41w0-gmp-6.3.0.tar.bz2.drv",
+        "deriver_sha256": "b6c2fbf4e3b0933cb43f34bef4481d004eca75703694e19cc073e5d4e4faa096",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/n1djrrflvxnwdd735304l23r2qdnjrm6-gmp-6.3.0.tar.bz2",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://ftpmirror.gnu.org/gmp/gmp-6.3.0.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained"
+    }
+  }
+}
