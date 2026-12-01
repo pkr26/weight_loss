@@ -40,8 +40,8 @@ verification each require their own evidence.
 ## Qualifying the whole phase
 
 The gate supports Python AST component reports and the mixed-v1 phase report.
-P0-05 owns qualification of the complete Python and Swift scope. The reviewed
-phase plan pins component inventories. P0's phase status points to the
+P0-05 owns qualification of the complete Python, Swift and browser map scope.
+The reviewed phase plan pins component inventories. P0's phase status points to the
 [approval record](../config/mutation-approval.P0.json), which holds the independent
 plan and result digests. Keep the final approval record outside the mutation
 inputs so approval can preserve the status fingerprint. P1-06 extends qualification to the relevant

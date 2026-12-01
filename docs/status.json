@@ -13,7 +13,12 @@
       "state": "blocked",
       "mutation_evidence": {
         "format": "mixed-v1",
-        "approval_file": "config/mutation-approval.P0.json"
+        "approval_file": "config/mutation-approval.P0.json",
+        "required_operator_sets": [
+          "python-ast-v1",
+          "swift-assertion-v1",
+          "browser-map-v1"
+        ]
       },
       "required_work_packages": [
         "P0-01",

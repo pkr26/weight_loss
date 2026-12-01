@@ -130,10 +130,40 @@ class MixedPhaseGateTests(unittest.TestCase):
         self.report["components"][name]["plan_sha256"] = digest
 
     def configure_approval(self):
-        self.gate_policy["mutation_evidence"] = {
+        self.gate_policy.setdefault("mutation_evidence", {
             "format": "mixed-v1",
             "approval_file": self.APPROVAL_FILE,
+        })
+
+    def attach_browser_map(self):
+        sources = {
+            "map.html": "<script>\n(() => { const visible = id === active; })();</script>",
+            "map-fixture.js": "// Synthetic browser fixture",
+            "scripts/tests/check_implementation_map_browser.py": "# Synthetic browser runner fixture",
         }
+        for name, text in sources.items():
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text)
+        plan = {
+            "phase": "P0", "browser": "Fixture Chrome 1.0", "operator_set": "browser-map-v1",
+            "source": "map.html", "test": "map-fixture.js",
+            "mutations": [{"id": "visible-panel", "original": "id === active", "replacement": "id !== active"}],
+        }
+        baseline = {"state": "passed", "exit_code": 0, "checks": 1, "failures": [], "viewerErrors": []}
+        browser_report = {
+            "phase": "P0", "browser": plan["browser"], "operator_set": plan["operator_set"],
+            "phase_scope_complete": False, "baseline": baseline,
+            "results": [{"id": "visible-panel", "state": "killed", "observed": {
+                **baseline, "state": "failed", "failures": ["visible panel"],
+            }}],
+        }
+        self.plan["sources"].append("map.html")
+        self.plan["components"]["browser"] = {"operator_set": "browser-map-v1", "plan": "browser.json"}
+        self.report["components"]["browser"] = browser_report
+        self.freeze_component("browser", plan)
+        browser_report["input_hashes"] = self.hashes([*sources, "browser.json"])
+        return browser_report
 
     def write_status(self):
         return self.write_json("docs/status.json", {"phase_gates": [self.gate_policy]})
@@ -184,6 +214,51 @@ class MixedPhaseGateTests(unittest.TestCase):
         self.swift_report["results"][0]["state"] = "survived"
         self.report["summary"] = {"passed": True, "kill_rate": 1.0}
         self.assert_blocked("strictly greater than 95%")
+
+    def test_browser_assertion_contributes_to_the_pooled_rate(self):
+        for row in self.swift_report["results"][:2]:
+            row["state"] = "survived"
+        self.assertFalse(self.run_gate()["passed"])
+        component = self.attach_browser_map()
+        self.assertTrue(self.run_gate()["passed"])
+        component["results"][0].update(state="survived", observed=component["baseline"].copy())
+        self.assert_blocked("strictly greater than 95%")
+
+    def test_browser_rejects_unproven_kills_and_stale_inputs(self):
+        component = self.attach_browser_map()
+        row, = component["results"]
+        observation = row["observed"].copy()
+        for invalid in (
+            {"failures": []}, {"checks": 0}, {"exit_code": 65}, {"state": "infrastructure_error"},
+            {"failures": ["first named assertion", "second named assertion"]},
+            {"viewerErrors": [{}]},
+            {"viewerErrors": [{"name": "SyntaxError", "message": "invalid script"}]},
+        ):
+            with self.subTest(invalid=invalid):
+                row["observed"] = {**observation, **invalid}
+                self.assert_blocked("browser outcome lacks")
+        row["observed"] = observation
+        (self.root / "map-fixture.js").write_text("// Changed fixture")
+        self.assert_blocked("browser mutation inputs changed")
+
+    def test_browser_rejects_unbound_roster_and_drifted_anchor(self):
+        component = self.attach_browser_map()
+        row, = component["results"]
+        component["results"].append(row.copy())
+        self.assert_blocked("browser mutation inventory is missing, duplicated or unexpected")
+        component["results"] = [row]
+        (self.root / "map.html").write_text("<script>\n(() => { const visible = true; })();</script>")
+        component["input_hashes"]["map.html"] = mutation.digest(self.root / "map.html")
+        self.assert_blocked("browser mutation anchors are ambiguous or changed")
+
+    def test_required_phase_profiles_cannot_omit_the_browser(self):
+        self.configure_approval()
+        self.gate_policy["mutation_evidence"]["required_operator_sets"] = [
+            "python-ast-v1", "swift-assertion-v1", "browser-map-v1",
+        ]
+        self.assert_blocked("phase mutation operator sets differ", approve_evidence=True)
+        self.attach_browser_map()
+        self.assertTrue(self.run_gate(approve_evidence=True)["passed"])
 
     def test_rejects_partial_or_wrong_phase_reports(self):
         self.plan["phase_scope_complete"] = False

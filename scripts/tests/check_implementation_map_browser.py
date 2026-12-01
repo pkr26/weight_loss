@@ -64,12 +64,12 @@ def observe(chrome: Path, markup: str, tests: str) -> dict:
     if result.returncode != 0 or receipt["checks"] == 0:
         return {"state": "infrastructure_error", "exit_code": result.returncode, **receipt}
     if any(error["name"] == "SyntaxError" for error in receipt["viewerErrors"]):
-        return {"state": "invalid", **receipt}
+        return {"state": "invalid", "exit_code": result.returncode, **receipt}
     if receipt["failures"]:
-        return {"state": "failed", **receipt}
+        return {"state": "failed", "exit_code": result.returncode, **receipt}
     if receipt["viewerErrors"]:
-        return {"state": "infrastructure_error", **receipt}
-    return {"state": "passed", **receipt}
+        return {"state": "infrastructure_error", "exit_code": result.returncode, **receipt}
+    return {"state": "passed", "exit_code": result.returncode, **receipt}
 
 
 def run(chrome: Path, include_mutants: bool) -> dict:

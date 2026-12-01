@@ -129,6 +129,76 @@ def check_swift(root: Path, plan: dict, report: dict, plan_path: Path) -> list[s
     return errors
 
 
+def browser_assertions_completed(observation: dict) -> bool:
+    return (
+        type(observation.get("exit_code")) is int
+        and observation["exit_code"] == 0
+        and type(observation.get("checks")) is int
+        and observation["checks"] > 0
+        and isinstance(observation.get("failures"), list)
+        and len(observation["failures"]) <= observation["checks"]
+        and all(isinstance(name, str) and name.strip() for name in observation["failures"])
+        and isinstance(observation.get("viewerErrors"), list)
+        and all(isinstance(error, dict) and isinstance(error.get("name"), str)
+                and isinstance(error.get("message"), str) and error["name"] != "SyntaxError"
+                for error in observation["viewerErrors"])
+    )
+
+
+def check_browser_map(root: Path, plan: dict, report: dict, plan_path: Path) -> list[str]:
+    errors = []
+    profile = "browser-map-v1"
+    if (plan["operator_set"] != profile or report["operator_set"] != profile
+            or report["phase_scope_complete"] is not False):
+        errors.append("unsupported browser mutation component format")
+    if report["phase"] != plan["phase"]:
+        errors.append("browser mutation phase differs")
+    if not isinstance(plan["browser"], str) or not plan["browser"].strip() or report["browser"] != plan["browser"]:
+        errors.append("browser version differs or is unpinned")
+    paths = [
+        plan_path.relative_to(root.resolve()).as_posix(),
+        plan["source"], plan["test"], "scripts/tests/check_implementation_map_browser.py",
+    ]
+    files = {name: workspace_file(root, name) for name in paths}
+    if len(set(files.values())) != len(paths) or report["input_hashes"] != {
+        name: digest(path) for name, path in files.items()
+    }:
+        errors.append("browser mutation inputs changed or overlap")
+    source = files[plan["source"]].read_text(encoding="utf-8")
+    markers = source.split("<script>\n(() => {")
+    inventory = plan["mutations"]
+    if len(markers) != 2 or not inventory:
+        errors.append("browser viewer or mutation inventory is missing")
+    else:
+        candidates = [(row["original"], row["replacement"]) for row in inventory]
+        if len(set(candidates)) != len(candidates) or any(
+            not before or before == after or markers[1].count(before) != 1 for before, after in candidates
+        ):
+            errors.append("browser mutation anchors are ambiguous or changed")
+    expected = [row["id"] for row in inventory]
+    actual = [row["id"] for row in report["results"]]
+    if (not expected or any(not isinstance(point, str) or not point.strip() for point in expected)
+            or len(set(expected)) != len(expected) or sorted(actual) != sorted(expected)):
+        errors.append("browser mutation inventory is missing, duplicated or unexpected")
+    baseline = report["baseline"]
+    if (not browser_assertions_completed(baseline) or baseline["state"] != "passed"
+            or baseline["failures"] or baseline["viewerErrors"]):
+        errors.append("browser unmodified baseline did not pass")
+    for row in report["results"]:
+        observation = row["observed"]
+        if not browser_assertions_completed(observation):
+            errors.append("browser outcome lacks completed DOM assertions: " + row["id"])
+        elif row["state"] == "killed" and observation["state"] == "failed" and observation["failures"]:
+            continue
+        elif row["state"] == "survived" and observation["state"] == "passed" and not (
+            observation["failures"] or observation["viewerErrors"]
+        ):
+            continue
+        else:
+            errors.append("browser outcome lacks behavioral classification proof: " + row["id"])
+    return errors
+
+
 def check_mixed_mutations(root: Path, plan: dict, report: dict, plan_path: Path) -> list[str]:
     if plan.get("phase_scope_complete") is not True:
         return ["mutation plan does not cover complete phase scope"]
@@ -166,6 +236,10 @@ def check_mixed_mutations(root: Path, plan: dict, report: dict, plan_path: Path)
             issues = check_swift(root, definition, result, inventory)
             outcomes.extend({"state": "killed" if row["state"] == "assertion_killed" else row["state"]}
                             for row in result["results"])
+        elif operator == "browser-map-v1":
+            sources = [definition["source"]]
+            issues = check_browser_map(root, definition, result, inventory)
+            outcomes.extend(result["results"])
         else:
             return [name + ": unsupported mutation component operator"]
         if not result["results"]:
@@ -174,7 +248,7 @@ def check_mixed_mutations(root: Path, plan: dict, report: dict, plan_path: Path)
         errors.extend(name + ": " + issue for issue in issues)
     if len(set(scope)) != len(scope) or len(set(covered)) != len(covered) or set(scope) != set(covered):
         errors.append("mixed mutation source scope is incomplete, overlapping, or unexpected")
-    if formats != {"python-ast-v1", "swift-assertion-v1"}:
+    if not {"python-ast-v1", "swift-assertion-v1"}.issubset(formats):
         errors.append("mixed mutation gate requires Python and Swift components")
     if not summary(outcomes)["passed"]:
         errors.append("complete mutation kill rate must be strictly greater than 95%")
@@ -225,6 +299,11 @@ def check_approved_evidence(root: Path, status: dict, phase: str, plan: dict,
     policy = gate["mutation_evidence"]
     if policy["format"] != "mixed-v1" or plan.get("format") != policy["format"]:
         return ["phase requires a mixed-v1 mutation plan"]
+    required = policy.get("required_operator_sets")
+    if required is not None and set(required) != {
+        component["operator_set"] for component in plan["components"].values()
+    }:
+        return ["phase mutation operator sets differ from the required inventory"]
     approvals = json.loads(workspace_file(root, policy["approval_file"]).read_text())
     if approvals["approved_plan_sha256"] is None or approvals["approved_report_sha256"] is None:
         return ["phase mutation plan or report is awaiting independent approval"]
