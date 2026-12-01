@@ -482,20 +482,25 @@ final class NavigationStudyUITests: XCTestCase {
         let app = try launchFreshStudy()
         defer { finishStudy(app) }
         try resetStudy(app)
-        try openSection(app, id: "study.dataStatus", title: "Understand sample data status", anchor: "study.status.choice")
+        let sectionID = "study.dataStatus"
+        let sectionTitle = "Understand sample data status"
+        let choiceID = "study.status.choice"
+        try openSection(app, id: sectionID, title: sectionTitle, anchor: choiceID)
+        let choice = node(app, choiceID)
         let explanation = node(app, "study.status.explanation")
         try expectLabel(explanation, contains: "Missing is not measured zero or proof of denied permission", in: app)
-        try selectMenu(app, control: node(app, "study.status.choice"), option: "Explicit known zero")
+        try selectMenu(app, control: choice, option: "Explicit known zero")
         try expectLabel(explanation, contains: "explicitly recorded synthetic count of 0", in: app)
-        try selectMenu(app, control: node(app, "study.status.choice"), option: "Pending")
+        try selectMenu(app, control: choice, option: "Pending")
         try expectLabel(explanation, contains: "Queued does not mean acknowledged", in: app)
         try tap(app.buttons["Explain this example's recovery route"], in: app)
         try expectLabel(node(app, "study.status.recovery"), contains: "does not deliver it or manufacture acknowledgment", in: app)
         try expectLabel(explanation, contains: "Queued does not mean acknowledged", in: app)
-        try selectMenu(app, control: node(app, "study.status.choice"), option: "Acknowledged")
+        try selectMenu(app, control: choice, option: "Acknowledged")
         try expectLabel(explanation, contains: "no server connection exists", in: app)
-        try selectMenu(app, control: node(app, "study.status.choice"), option: "Unavailable")
+        try selectMenu(app, control: choice, option: "Unavailable")
         try expectLabel(explanation, contains: "Value and permission conclusion remain unknown", in: app)
+        try closeSection(app, id: sectionID, title: sectionTitle, anchor: choiceID)
     }
 
     func testExploreAndMeShowTheSameOriginalStudyAttempt() throws {
@@ -618,24 +623,29 @@ final class NavigationStudyUITests: XCTestCase {
             try tap(app.buttons["editor.endSample"], in: app)
         }
         try tap(app.tabBars.buttons["Today"], in: app)
-        let receiptStatus = node(app, "study.receipt.status")
+        let sectionID = "study.comeback"
+        let sectionTitle = "Return or continue a sample break"
+        let statusID = "study.receipt.status"
+        let receiptStatus = node(app, statusID)
         if receiptStatus.exists {
-            try closeComebackSection(in: app)
+            try closeSection(app, id: sectionID, title: sectionTitle, anchor: statusID)
         }
         try tapStudyIdentityClear(in: app)
         try tapIdentityAction("study.identity.confirm", in: app)
-        try openSection(app, id: "study.comeback", title: "Return or continue a sample break", anchor: "study.receipt.status")
+        try openSection(app, id: sectionID, title: sectionTitle, anchor: statusID)
         try expectLabel(receiptStatus, contains: "reset confirmed", in: app)
-        try closeComebackSection(in: app)
+        try closeSection(app, id: sectionID, title: sectionTitle, anchor: statusID)
     }
 
-    private func closeComebackSection(in app: XCUIApplication) throws {
-        let button = disclosure(app, id: "study.comeback", title: "Return or continue a sample break")
+    private func closeSection(_ app: XCUIApplication, id: String, title: String, anchor: String) throws {
+        let button = disclosure(app, id: id, title: title)
         try reveal(button, in: app, requireScrollInterior: true)
         try waitForStableDisclosure(button)
         button.tap()
-        XCTAssertTrue(node(app, "study.receipt.status").waitForNonExistence(timeout: 5),
-                      "The expanded return receipt must close before the next route")
+        guard node(app, anchor).waitForNonExistence(timeout: 5) else {
+            XCTFail("The \(title) section still exposes \(anchor) after closing")
+            throw MissingControl.unavailable
+        }
     }
 
     private func finishStudy(_ app: XCUIApplication) {

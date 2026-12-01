@@ -51,6 +51,9 @@ Data Status then reached the known-zero explanation. At the largest size the
 native picker showed four pages and opened at 77% near the current selection,
 so Pending was outside the rendered rows. Scroll the menu itself and verify
 the selected state and explanation through the existing assertions.
+The picker retest completed all Data Status assertions. The still-expanded
+section prevented identity reset within the cleanup scroll bound. Close it
+and verify that its picker disappears before running the usual receipt reset.
 
 This scope contributes system text-size and key-route evidence. Additional
 appearance, localization, assistive input and moderated study cases remain

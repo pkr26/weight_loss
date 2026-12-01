@@ -1,0 +1,24 @@
+{
+  "revision": "53ddc9887b29c57cad4b2d443de74470660f76d8",
+  "trace": [
+    "t =    57.21s Tap \"study.identity.confirm\" Button",
+    "t =   102.45s Checking `Expect predicate `label CONTAINS \"reset confirmed\"` for object \"study.receipt.status\" StaticText`",
+    "t =   129.53s Tap \"study.dataStatus\" Button",
+    "t =   135.43s Checking `Expect predicate `label CONTAINS \"Missing is not measured zero or proof of denied permission\"` for object \"study.status.explanation\" StaticText`",
+    "t =   136.68s Tap \"Explicit known zero\" Button",
+    "t =   140.73s Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+    "t =   142.85s Press CollectionView at {{16.0, 189.3}, {343.0, 812.0}}[0.50, 0.21] for 0.1 seconds, then drag to CollectionView at {{16.0, 189.3}, {343.0, 812.0}}[0.50, 0.52] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds",
+    "t =   148.09s Tap \"Pending\" Button",
+    "t =   151.04s Checking `Expect predicate `label CONTAINS \"Queued does not mean acknowledged\"` for object \"study.status.explanation\" StaticText`",
+    "t =   161.63s Checking `Expect predicate `label CONTAINS \"does not deliver it or manufacture acknowledgment\"` for object \"study.status.recovery\" StaticText`",
+    "t =   162.84s Checking `Expect predicate `label CONTAINS \"Queued does not mean acknowledged\"` for object \"study.status.explanation\" StaticText`",
+    "t =   172.82s Tap \"Acknowledged\" Button",
+    "t =   175.76s Checking `Expect predicate `label CONTAINS \"no server connection exists\"` for object \"study.status.explanation\" StaticText`",
+    "t =   199.52s Tap \"Unavailable\" Button",
+    "t =   202.48s Checking `Expect predicate `label CONTAINS \"Value and permission conclusion remain unknown\"` for object \"study.status.explanation\" StaticText`",
+    "/tmp/wldy7.DjxmgGhJ/revision/Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift:643: error: -[NavigationStudyUITests.NavigationStudyUITests testDataStatusSeparatesMissingZeroQueueAndAcknowledgment] : failed - Visible study-only receipt cleanup did not confirm reset"
+  ],
+  "full_method_result": "failed",
+  "failure_stage": "receipt cleanup",
+  "native_picker_collection_drag_count": 10
+}
