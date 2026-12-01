@@ -318,6 +318,7 @@ private struct StudyTabs: View {
             session.send(.syntheticEnd)
         } label: {
             Text("End sample fast").fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: 44, minHeight: 44)
         }
         .buttonStyle(.borderedProminent)
         .accessibilityIdentifier("today.endSample")
