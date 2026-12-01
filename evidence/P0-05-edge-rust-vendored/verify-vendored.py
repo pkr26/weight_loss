@@ -100,6 +100,29 @@ def compare_paths(witnesses, packages, archived, std_lock):
     return vendor, alternate
 
 
+def source_block(lines, first, last, identity):
+    starts = [index for index, line in enumerate(lines) if line.strip() == first]
+    ends = [index for index, line in enumerate(lines) if line.strip() == last]
+    require(len(starts) == len(ends) == 1 and starts[0] < ends[0],
+            f"Expected a single external compiler runtime source block for {identity}")
+    start, end = starts[0], ends[0]
+    return [start + 1, end + 1], b"".join(lines[start:end + 1])
+
+
+def compiler_source_configuration(raw, identity):
+    lines = raw.splitlines(keepends=True)
+    line_range, excerpt = source_block(lines, b'let root = match env::var_os("RUST_COMPILER_RT_ROOT") {',
+                                       b'let src_dir = root.join("lib/builtins");', identity)
+    gate_range, gate = source_block(lines, b'if !cfg!(feature = "mangled-names") && cfg!(feature = "c") {',
+                                    b"c::compile(&llvm_target, &target);", identity)
+    require(b"-ffile-prefix-map" in excerpt, f"Compiler runtime source remap is absent for {identity}")
+    return {"build_rs_sha256": sha256(raw), "configured_external_source": "RUST_COMPILER_RT_ROOT",
+            "source_line_range": line_range, "source_block_sha256": sha256(excerpt),
+            "source_block_base64": base64.b64encode(excerpt).decode("ascii"),
+            "compiler_call_line_range": gate_range, "compiler_call_sha256": sha256(gate),
+            "compiler_call_base64": base64.b64encode(gate).decode("ascii")}
+
+
 def verify(area, cache, archive_path, fetch=False):
     prior = area.parent
     collector = runpy.run_path(prior / "P0-05-edge-registry-notices/crate-notices.py")
@@ -127,17 +150,13 @@ def verify(area, cache, archive_path, fetch=False):
     witness_sha = collector["WITNESS_SHA"]
     witnesses = json.loads(collector["read_pinned_gzip"](prior / "P0-05-edge-rust-linkage/witnesses.json.gz", witness_sha))
     vendor, alternate = compare_paths(witnesses, packages, archived, std_lock)
-    compiler_inputs = {}
-    for key in {row["identity"] for row in alternate.values()}:
-        raw = archived[key]["build.rs"]
-        require(b"RUST_COMPILER_RT_ROOT" in raw and b'root.join("lib/builtins")' in raw,
-                f"Expected external compiler runtime source configuration for {key}")
-        compiler_inputs[key] = {"build_rs_sha256": sha256(raw), "configured_external_source": "RUST_COMPILER_RT_ROOT"}
+    compiler_inputs = {key: compiler_source_configuration(archived[key]["build.rs"], key)
+                       for key in sorted({row["identity"] for row in alternate.values()})}
     return {"executable_sha256": witnesses["elf"]["executable_sha256"], "witness_report_sha256": witness_sha,
             "rust_library_lock_sha256": LIBRARY_LOCK_SHA, "registry_index_packet_sha256": INDEX_SHA,
             "bootstrap_remap_git_blob": BUILDER_BLOB, "bootstrap_remap_lines": [1899, 1915],
             "packages": package_rows, "rust_remapped_paths": vendor, "alternate_cargo_paths": alternate,
-            "alternate_compiler_source_configuration": dict(sorted(compiler_inputs.items())),
+            "alternate_compiler_source_configuration": compiler_inputs,
             "notice_blobs_base64": {key: base64.b64encode(notices[key]).decode() for key in sorted(notices)},
             "alternate_compiler_root_verified": False, "complete_toolchain_attribution": False,
             "image_notice_delivery_verified": False}

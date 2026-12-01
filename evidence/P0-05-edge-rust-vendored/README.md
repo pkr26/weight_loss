@@ -21,9 +21,10 @@ the vendor directory or the Cargo registry source directories to
 The seven alternate Cargo paths are absent from the two verified
 `compiler_builtins` archive versions. Their build scripts refer to an
 external compiler runtime root through `RUST_COMPILER_RT_ROOT`. The report
-keeps all seven unresolved and records the actual packaged build script
-identities. The observed code paths leave the external root used for the
-build, complete dependency attribution and image notice delivery open.
+keeps all seven unresolved and preserves exact numbered source ranges for
+the directory configuration and conditional C compiler call. The external
+root and build options used for the shipped binary, complete dependency
+attribution and image notice delivery remain open.
 [Official compiler_builtins index](https://index.crates.io/co/mp/compiler_builtins)
 
 ## Replay

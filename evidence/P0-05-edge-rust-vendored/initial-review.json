@@ -1,0 +1,8 @@
+{
+  "revision": "965c5097fb2c3281c73070e8a415e0c65150d7f9",
+  "reviewer": "/root/execution_review",
+  "verdict": "RED",
+  "verifier_sha256": "19296d08c9ac9b9b8b16e33566856c8c3f8ffdc07443d17513b6decd4bf05cf3",
+  "finding": "The report retained whole build script fingerprints and the variable name. It omitted the exact numbered code that derives lib/builtins from RUST_COMPILER_RT_ROOT and the call site guard.",
+  "retained_capture": "All nine archive checksums, all 61 witness paths and intervals, the seven absent file paths and the 19 notice rows reconciled. The compiler runtime provenance remains open."
+}
