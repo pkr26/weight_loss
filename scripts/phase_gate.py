@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from mutation_test import (candidates, completed_unittest, digest, same_unittest_counts,
+from mutation_test import (candidates, completed_unittest, digest, input_paths, same_unittest_counts,
                            summary, uses_unittest, validate_plan)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +27,7 @@ def check_mutations(root: Path, plan: dict, report: dict, plan_path: Path, *,
         errors.append("mutation plan changed")
     expected_sources = {group["source"] for group in plan["groups"]}
     expected_tests = {test for group in plan["groups"] for test in group["tests"]}
-    expected_inputs = {path for group in plan["groups"] for path in group.get("inputs", [])}
+    expected_inputs = {path for group in plan["groups"] for path in input_paths(root, group)}
     if not expected_sources or set(report["source_hashes"]) != expected_sources:
         errors.append("mutation source coverage differs or is empty")
     if not expected_tests or set(report["test_hashes"]) != expected_tests:

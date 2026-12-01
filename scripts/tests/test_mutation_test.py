@@ -49,6 +49,13 @@ class MutationRunnerTests(unittest.TestCase):
             {"groups": [{**self.group, "source": str(self.source)}]},
             {"groups": [{**self.group, "tests": ["../escape.py"]}]},
             {"groups": [{**self.group, "inputs": ["missing.json"]}]},
+            {"groups": [{**self.group, "inputs": "verify.py"}]},
+            {"groups": [{**self.group, "input_globs": "*.py"}]},
+            {"groups": [{**self.group, "input_globs": [False]}]},
+            {"groups": [{**self.group, "input_globs": [""]}]},
+            {"groups": [{**self.group, "input_globs": ["../*.py"]}]},
+            {"groups": [{**self.group, "input_globs": [str(self.root / "*.py")]}]},
+            {"groups": [{**self.group, "input_globs": ["missing/**/*.md"]}]},
             {"groups": [{**self.group, "tests": []}]},
             {"groups": [{**self.group, "command": []}]},
             {"groups": [{**self.group, "command": [""]}]},
@@ -66,9 +73,46 @@ class MutationRunnerTests(unittest.TestCase):
             (self.root / "link.py").symlink_to(external)
             with self.assertRaises(ValueError):
                 mutation.execute(self.root, {"phase": "P0", "groups": [{**self.group, "source": "link.py"}]}, 5, 1)
+            with self.assertRaises(ValueError):
+                mutation.validate_plan(self.root, {"groups": [{**self.group, "input_globs": ["link.*"]}]})
         (self.root / "alias.py").symlink_to(self.source)
         with self.assertRaisesRegex(ValueError, "duplicate mutation source"):
             mutation.validate_plan(self.root, {"groups": [self.group, {**self.group, "source": "alias.py"}]})
+
+    def test_execute_hashes_all_nested_input_glob_matches(self):
+        nested = self.root / "docs/nested"
+        nested.mkdir(parents=True)
+        (self.root / "docs/first.md").write_text("first")
+        (nested / "second.md").write_text("second")
+        (nested / "unread.json").write_text("{}")
+        self.group["inputs"] = ["docs/first.md"]
+        self.group["input_globs"] = ["docs/**/*.md"]
+        report = mutation.execute(self.root, self.plan, 5, 1)
+        self.assertEqual(report["input_hashes"], {
+            name: mutation.digest(self.root / name)
+            for name in ("docs/first.md", "docs/nested/second.md")
+        })
+
+    def test_glob_rejects_directory_symlinks_before_copying_the_tree(self):
+        docs = self.root / "docs"
+        docs.mkdir()
+        (docs / "checked.md").write_text("included")
+        internal = self.root / "internal"
+        internal.mkdir()
+        (internal / "unchecked.md").write_text("excluded")
+        with tempfile.TemporaryDirectory() as external:
+            alias = docs / "alias"
+            for destination in (internal, Path(external)):
+                (destination / "other.md").write_text("excluded")
+                alias.symlink_to(destination, target_is_directory=True)
+                for pattern in ("docs/**/*.md", "docs/alias/**/*.md"):
+                    with self.subTest(destination=destination, pattern=pattern):
+                        self.group["input_globs"] = [pattern]
+                        with patch.object(mutation, "clone") as clone:
+                            with self.assertRaisesRegex(ValueError, "symlinked directory"):
+                                mutation.execute(self.root, self.plan, 5, 1)
+                            clone.assert_not_called()
+                alias.unlink()
 
     def test_each_operator_changes_one_occurrence_only(self):
         samples = ["a == b", "a != b", "a < b", "a <= b", "a > b", "a >= b",

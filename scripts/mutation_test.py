@@ -6,6 +6,7 @@ import argparse
 import ast
 from concurrent.futures import ThreadPoolExecutor
 import copy
+from glob import has_magic
 import hashlib
 import json
 from pathlib import Path
@@ -29,6 +30,35 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def input_paths(root: Path, group: dict) -> list[str]:
+    paths = group.get("inputs", [])
+    patterns = group.get("input_globs", [])
+    if not isinstance(paths, list) or not isinstance(patterns, list):
+        raise ValueError("mutation inputs and input globs must be lists")
+    if any(not isinstance(item, str) or not item for item in paths + patterns):
+        raise ValueError("mutation inputs and input globs must be nonempty strings")
+    expanded = set(paths)
+    for pattern in patterns:
+        path = Path(pattern)
+        if path.is_absolute() or ".." in path.parts:
+            raise ValueError("mutation input globs must stay in the workspace")
+        prefix = root
+        for part in path.parts:
+            if has_magic(part):
+                break
+            prefix /= part
+            if prefix.is_symlink() and prefix.is_dir():
+                raise ValueError("mutation input glob includes a symlinked directory")
+        # Path.glob does not recurse into directory symlinks, but copytree follows them.
+        if prefix.is_dir() and any(child.is_symlink() and child.is_dir() for child in prefix.rglob("*")):
+            raise ValueError("mutation input glob includes a symlinked directory")
+        matches = {match.relative_to(root).as_posix() for match in root.glob(pattern) if match.is_file()}
+        if not matches:
+            raise ValueError("mutation input glob matches no files: " + pattern)
+        expanded.update(matches)
+    return sorted(expanded)
+
+
 def validate_plan(root: Path, plan: dict) -> None:
     """Validate all mutation inputs before running any command or changing a clone."""
     if not isinstance(plan["groups"], list):
@@ -44,7 +74,7 @@ def validate_plan(root: Path, plan: dict) -> None:
             raise ValueError("test files and command must be lists")
         if not group["tests"] or not group["command"]:
             raise ValueError("test files and command are required")
-        for relative in [source] + group["tests"] + group.get("inputs", []):
+        for relative in [source] + group["tests"] + input_paths(root, group):
             path = Path(relative)
             if path.is_absolute() or ".." in path.parts:
                 raise ValueError("mutation paths must stay in the workspace")
@@ -202,7 +232,7 @@ def execute(root: Path, plan: dict, timeout: int, jobs: int) -> dict:
         sources[relative] = digest(root / relative)
         for test in group["tests"]:
             tests[test] = digest(root / test)
-        for relative_input in group.get("inputs", []):
+        for relative_input in input_paths(root, group):
             inputs[relative_input] = digest(root / relative_input)
         with tempfile.TemporaryDirectory(prefix="fasting-mutation-baseline-") as directory:
             sandbox = Path(directory) / "project"

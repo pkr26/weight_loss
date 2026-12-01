@@ -131,6 +131,29 @@ class PhaseGateTests(unittest.TestCase):
         (self.root / "evidence.txt").write_text("changed")
         self.assertIn("stale mutation input: evidence.txt", self.errors())
 
+    def test_input_glob_rejects_a_new_changed_or_removed_document(self):
+        group = self.plan["groups"][0]
+        group["input_globs"] = ["docs/**/*.md"]
+        self.plan_path.write_text(json.dumps(self.plan))
+        self.report["plan_sha256"] = mutation.digest(self.plan_path)
+        first = self.root / "docs/first.md"
+        first.write_text("original")
+        self.report["input_hashes"] = {"docs/first.md": mutation.digest(first)}
+        self.assertEqual(self.errors(), [])
+
+        nested = self.root / "docs/nested"
+        nested.mkdir()
+        second = nested / "second.md"
+        second.write_text("additional input")
+        self.assertIn("mutation dependency inputs differ", self.errors())
+        self.report["input_hashes"]["docs/nested/second.md"] = mutation.digest(second)
+        self.assertEqual(self.errors(), [])
+
+        first.write_text("changed")
+        self.assertIn("stale mutation input: docs/first.md", self.errors())
+        second.unlink()
+        self.assertIn("mutation dependency inputs differ", self.errors())
+
     def test_input_hash_sets_must_be_complete(self):
         for category, message in (("source_hashes", "mutation source"), ("test_hashes", "mutation test")):
             with self.subTest(category=category):
