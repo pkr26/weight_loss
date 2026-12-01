@@ -34,11 +34,14 @@ The original source archive has no Git metadata, and the engine reported
 that it would start without checkpoint reuse. At 09:19 MST the runner
 advanced from its clean baseline gate into uncached per-test coverage.
 Profiling reached 29 of 29 at 09:47 MST. Two Xcode processes then ran
-distinct mutation candidates on the two owned simulators. The first
-engine counter is retained as progress. Final reconciliation of its
-baseline roster, complete outcomes, assertion provenance and phase
-score remain pending. The current package check still lists P0-05 and
-P0-06 as mandatory blockers.
+distinct mutation candidates on the two owned simulators. The engine
+sealed 67 of 67 on December 1 at 12:49 MST, and cleanup exited zero.
+Tier B independently reverified all 67 recorded classifications. The
+engine catalogued 61 assertion kills, five survivors and one uncovered
+point. The confirmation check remains incomplete, and the exact engine
+baseline roster cannot be replayed after sandbox cleanup. No outcomes
+are yet admitted for phase scoring. P0-05 and P0-06 remain mandatory
+blockers.
 [Independent launcher review](../../evidence/P0-05-native-current-preflight/independent-review.json) · [Independent launcher tests](../../evidence/P0-05-native-current-preflight/independent-launcher-fixtures.json) · [Live launch receipt](../../evidence/P0-05-native-current-preflight/launch-console-prefix.log) · [Coverage start](../../evidence/P0-05-native-current-preflight/coverage-start.log) · [Coverage completion](../../evidence/P0-05-native-current-preflight/coverage-complete.log) · [First engine counter](../../evidence/P0-05-native-current-preflight/first-engine-outcome.log) · [Owned simulators](../../evidence/P0-05-native-current-preflight/observed-owned-devices.json) · [Package check](../../evidence/P0-05-native-current-preflight/phase-package-check.json) · [Fresh runbook](../tasks/P0-05-native-campaign.md)
 
 Independent code review and all 28 independent tests passed for the
@@ -49,3 +52,5 @@ identities, alternate bundle paths and symlinks were rejected. The
 helpers opened no evidence from the active campaign and admitted zero
 outcomes during their controls.
 [Terminal review](../../evidence/P0-05-native-current-preflight/terminal-tools/independent-review.json) · [Terminal tests](../../evidence/P0-05-native-current-preflight/terminal-tools/independent-test.json) · [Historical incomplete control](../../evidence/P0-05-native-current-preflight/terminal-tools/historical-incomplete-control.json)
+
+[Sealed terminal report and independent baseline audit](../../evidence/P0-05-native-current-preflight/terminal/README.md)

@@ -4281,13 +4281,14 @@
         "evidence/P0-05-edge-rust-toolchain-notices/independent-test.json",
         "evidence/P0-05-edge-rust-vendored/independent-test.json",
         "evidence/P0-05-edge-compiler-runtime/independent-test.json",
+        "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
         "evidence/P0-05-python-after-repairs/completed-components.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. The superseded 66-candidate run retained 15 outcomes and no score. The current 67-candidate run advanced past its baseline gate and completed 29 test profiles. Its terminal results and independent full-phase mutation qualification are pending. The independent stock run passed 29/29 and the vertical-sizing survivor remains in scope. Hosted Apple CI, the minimum Apple simulator runtime, and remaining bundled PostgreSQL and Edge attribution and notices are open.",
+      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. The superseded 66-candidate run retained 15 outcomes and no score. The current 67-candidate run sealed 61 engine assertion labels, five survivors and one uncovered point. Tier B matched all 67 classifications. The assertion confirmations and raw engine baseline result are unavailable, and all observations remain unadmitted for phase scoring. The independent stock run passed all 29 methods. Whole-phase mutation qualification, hosted Apple CI, the minimum Apple simulator runtime, and remaining bundled PostgreSQL and Edge attribution and notices are open.",
       "component_reviews": [
         {
           "task_id": "P0-05-edge-compiler-runtime",

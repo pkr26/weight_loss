@@ -1,0 +1,215 @@
+{
+  "observations": [
+    {
+      "coverage": {
+        "mutatedLineWasExecuted": true,
+        "source": "xcodebuild-xccov-per-test"
+      },
+      "duplicate_accessibility_identifier": "study.notice",
+      "engine_aggregate_test_summary": {
+        "durationSeconds": 25.175999879837036,
+        "failed": 1,
+        "failingTests": [
+          "NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize()"
+        ],
+        "passed": 0,
+        "total": 1
+      },
+      "engine_outcome": "killedByAssertion",
+      "failed_line": 91,
+      "failed_method": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+      "finding": "XCTest single-element query found duplicate same-label static nodes. The inversion adds a second Today notice and removes the conditional notice from other roots. Existing testLargestTextEndAccommodatesADoubledLabel lines 145\u2013147 explicitly tests the exact-one outcome on Today and can be a directed candidate check without changing bytes.",
+      "id": "mut_24bf24b52603fa95",
+      "line": 291,
+      "matching_nodes_in_failure": 2,
+      "original": "!=",
+      "qualified_outcome": null,
+      "raw_details_sha256": "c13acb72a51859d9e3e58abef99ff3635e9f68d56dddfad4fcb5c64e77c5a0da",
+      "raw_summary_sha256": "aee47c13e039495ff8c1ce406140561e18540a1629d968240437c3323be30aae",
+      "replacement": "==",
+      "sealed_observation_sha256": "79c3d1945671424b7455e1f5e9a59831ee1783867bc8fe6e24a5515c41158c45",
+      "source": "Sources/NavigationUI/NavigationStudyView.swift"
+    },
+    {
+      "coverage": {
+        "mutatedLineWasExecuted": true,
+        "source": "xcodebuild-xccov-per-test"
+      },
+      "engine_aggregate_test_summary": {
+        "durationSeconds": 1451.115000963211,
+        "failed": 0,
+        "failingTests": [],
+        "passed": 28,
+        "total": 28
+      },
+      "engine_outcome": "survived",
+      "finding": "Vertical fixedSize true to false. D5a43e7 targeted compact SE AX5 double-length check saw byte-identical End label crop after banner recovery. Keep open as bounded survivor. Other real supported geometry can be investigated only with a measured stock/mutant difference.",
+      "id": "mut_3038ff33a9a96456",
+      "line": 334,
+      "original": "true",
+      "qualified_outcome": null,
+      "raw_summary_sha256": "6674b11b49e061cb1a29ac87d4a9df0e537c4ef2168a71287d8c6abeab6f5bef",
+      "raw_tests_sha256": "8c752bddca1ea75a99dfc6f00d2288f1f7e9f9e234b3fff7610e41491b6e0b3d",
+      "replacement": "false",
+      "retained_raw_test_cases": 1,
+      "retained_raw_test_passed": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testWarmOSLinkResolvesTheOpenDraftBeforeRouting",
+      "sealed_observation_sha256": "01971ce169bc1a52c06818a6d89b37adfe0ae045265f9b981454e703f08fcceb",
+      "source": "Sources/NavigationUI/NavigationStudyView.swift"
+    },
+    {
+      "coverage": {
+        "mutatedLineWasExecuted": true,
+        "source": "xcodebuild-xccov-per-test"
+      },
+      "duplicate_accessibility_identifier": "today.endSample",
+      "engine_aggregate_test_summary": {
+        "durationSeconds": 12.632999897003174,
+        "failed": 1,
+        "failingTests": [
+          "NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize()"
+        ],
+        "passed": 0,
+        "total": 1
+      },
+      "engine_outcome": "killedByAssertion",
+      "failed_line": 39,
+      "failed_method": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+      "finding": "XCTest single-element query found duplicate buttons at standard Today text size, one in scroll content and one outside. Assert explicit count of matching End controls at standard and AX5 before dereferencing a single control. AX5 Today alone does not distinguish the two branches.",
+      "id": "mut_34521df3270cea7e",
+      "line": 320,
+      "matching_nodes_in_failure": 2,
+      "original": "&&",
+      "qualified_outcome": null,
+      "raw_details_sha256": "93c00c60829198a771c9e1e0458a624f568028a740f4317e039961f71a681d22",
+      "raw_summary_sha256": "c53a61f67d2ad5b3791434ebf96eb585747b9f33a5513d0667e7808019b9ee51",
+      "replacement": "||",
+      "sealed_observation_sha256": "597a63510449be72995affad766dd79521166b8c1e8b8c308c428f161d0fc25e",
+      "source": "Sources/NavigationUI/NavigationStudyView.swift"
+    },
+    {
+      "coverage": {
+        "mutatedLineWasExecuted": true,
+        "source": "xcodebuild-xccov-per-test"
+      },
+      "engine_aggregate_test_summary": {
+        "durationSeconds": 1038.737000465393,
+        "failed": 0,
+        "failingTests": [],
+        "passed": 14,
+        "total": 14
+      },
+      "engine_outcome": "survived",
+      "finding": "Confirmation dialog Binding setter negation flips. Explicit Cancel helper already sets false directly, so exercise auto dismiss if present or a regular-width iOS system outside tap. After external dismissal prove the draft remains, supported OS link reaches History and review can open again. SwiftUI confirmation dialog documents both default dismiss and regular-width popover behavior.",
+      "id": "mut_5df9477a163f6899",
+      "line": 231,
+      "original": "!$0",
+      "qualified_outcome": null,
+      "raw_summary_sha256": "0946966f911c8d289ebf4d50c14f6927acbf4b779a7fb2fc754b96b507a7e78e",
+      "raw_tests_sha256": "6754eeeb158d4a781f21a8fbb84e938cdd7b18a5fa71d1d7fd13466964a6b351",
+      "replacement": "$0",
+      "retained_raw_test_cases": 1,
+      "retained_raw_test_passed": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery",
+      "sealed_observation_sha256": "4f33bb6d07212722f6190c480fe819442b5d9818974c0c6cbed31615ff5c188e",
+      "source": "Sources/NavigationUI/NavigationStudyView.swift"
+    },
+    {
+      "coverage": {
+        "mutatedLineWasExecuted": false,
+        "source": "xcodebuild-xccov-per-test"
+      },
+      "engine_aggregate_test_summary": null,
+      "engine_outcome": "noCoverage",
+      "finding": "The xccov lane never observed the default-argument line and no mutant build or XCTest ran. Layout selection creates StudySession without a custom store. The changed hint is on the intermediate directory URL, after which a file path is appended. The existing saved return dismissal relaunch test exercises final storage, so the xccov report does not prove no app test exercises the default store. Exact forced full-stock and full-mutant nonselecting tests are needed for fallback. Path-normalization equivalence remains a hypothesis.",
+      "id": "mut_c5c930a571a8a25e",
+      "line": 18,
+      "original": "true",
+      "qualified_outcome": null,
+      "replacement": "false",
+      "sealed_observation_sha256": "c073576fca5e7822e5b996656f87cfdf5f56476890250ab473f48d9f7b011e09",
+      "source": "Sources/NavigationUI/NavigationStudyView.swift"
+    },
+    {
+      "coverage": {
+        "mutatedLineWasExecuted": true,
+        "source": "xcodebuild-xccov-per-test"
+      },
+      "engine_aggregate_test_summary": {
+        "durationSeconds": 1406.6130001544952,
+        "failed": 0,
+        "failingTests": [],
+        "passed": 28,
+        "total": 28
+      },
+      "engine_outcome": "survived",
+      "finding": "Today AND accessibility-size inline mode becomes OR. Both are inline at Today AX5, which current test asserts. Standard Today and accessibility-size nonToday are differing cases. Establish actual paired layout geometry, and bind any new assertion to an existing product rule before considering it regression evidence.",
+      "id": "mut_cabe4d320c1296e5",
+      "line": 205,
+      "original": "&&",
+      "qualified_outcome": null,
+      "raw_summary_sha256": "adeaab73706c12713f077a2a2aa0ea9fbf6cb3e02739b84ab36a62f7262f33d2",
+      "raw_tests_sha256": "2cdb5fcc07a6784e5a188e2834cdfbe59d97e03218d6685261467eda496fe80a",
+      "replacement": "||",
+      "retained_raw_test_cases": 1,
+      "retained_raw_test_passed": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testWarmOSLinkResolvesTheOpenDraftBeforeRouting",
+      "sealed_observation_sha256": "5d347eff6e79d302a16f0e58004438ff375611fa0139e53d14ba95123207d133",
+      "source": "Sources/NavigationUI/NavigationStudyView.swift"
+    },
+    {
+      "coverage": {
+        "mutatedLineWasExecuted": true,
+        "source": "xcodebuild-xccov-per-test"
+      },
+      "engine_aggregate_test_summary": {
+        "durationSeconds": 1037.7920002937317,
+        "failed": 0,
+        "failingTests": [],
+        "passed": 14,
+        "total": 14
+      },
+      "engine_outcome": "survived",
+      "finding": "Manual Confirm changes false to true. The framework dismisses after the action and the unchanged Binding setter may overwrite true, so existing directed tests and frozen campaign passing do not settle the transient state or equivalence. Do not invent a timing contract to force a failure.",
+      "id": "mut_e693b770de5dc684",
+      "line": 48,
+      "original": "false",
+      "qualified_outcome": null,
+      "raw_summary_sha256": "8732f1ee909d690b0549431b75265699807fa20aebce07ee68e3cea93730aa33",
+      "raw_tests_sha256": "da68444ff25e9bb085ec6e69441d7748d9cc694aef542189dd261949f8150e4b",
+      "replacement": "true",
+      "retained_raw_test_cases": 1,
+      "retained_raw_test_passed": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery",
+      "sealed_observation_sha256": "9d8b1d9c435421ef878e9319037ea8916edc911f8214ab7af012dd8be1017b45",
+      "source": "Sources/NavigationUI/NavigationStudyView.swift"
+    },
+    {
+      "coverage": {
+        "mutatedLineWasExecuted": true,
+        "source": "xcodebuild-xccov-per-test"
+      },
+      "engine_aggregate_test_summary": {
+        "durationSeconds": 928.275999546051,
+        "failed": 0,
+        "failingTests": [],
+        "passed": 16,
+        "total": 16
+      },
+      "engine_outcome": "survived",
+      "finding": "Sheet Binding setter negation flips. Explicit chooser/editor actions update navigation state directly. interactiveDismissDisabled prevents user-driven sheet dismissal. No current normal control exercises this callback independently, and an artificial app-only setter test would not establish a product regression.",
+      "id": "mut_fb984bd31867ca39",
+      "line": 221,
+      "original": "!$0",
+      "qualified_outcome": null,
+      "raw_summary_sha256": "f2e8e22393825f168c6e6ac696e11a9eb3b9aad73124c068868d1f70224393e6",
+      "raw_tests_sha256": "f9250957c5c3793865c05fa56ff31c0bc47346d5ea24e1b31d75a3b456c4a7a4",
+      "replacement": "$0",
+      "retained_raw_test_cases": 1,
+      "retained_raw_test_passed": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testWarmOSLinkResolvesTheOpenDraftBeforeRouting",
+      "sealed_observation_sha256": "beffe4408a0c1121c5dd4e6994619013f1b1980c212d4e570b0a81b3ed0bfde8",
+      "source": "Sources/NavigationUI/NavigationStudyView.swift"
+    }
+  ],
+  "plan_id": "plan_627a45f4634d7d82",
+  "run_id": "9b3857f4-b0fa-45de-aff4-5eb1c08d5b7b",
+  "scope": "Read-only terminal evidence and source review. Native classifications remain unadmitted. No product source or simulator changes.",
+  "source_tree": "2527c021aecd6632ed499e017fae2c0e0ec90fc2",
+  "terminal_report_sha256": "f749d85bee721c16130a7694ba5ac2e0358521f4efcf2332808846bb8924426a"
+}
