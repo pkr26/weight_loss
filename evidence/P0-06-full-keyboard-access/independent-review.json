@@ -1,0 +1,26 @@
+{
+  "revision": "94651c85cd3a463bf15fe379859c350c56a3e161",
+  "native_source_tree": "527244ca9970d15d1054af408635c164962624bf",
+  "reviewer": "/root/execution_review",
+  "tester": "/root/native_audit",
+  "review_verdict": "GREEN",
+  "test_verdict": "GREEN",
+  "scope": "Owned simulator Full Keyboard Access diagnostic, printable key delivery and Settings restoration",
+  "checks": [
+    "Stock switch observed without changing its state; source attempts rollback after an enable-check failure",
+    "Both intermediate Settings pages exercised during the positive control",
+    "Pinned companion and generated schema, exact archived replay and owner-only socket",
+    "Owned processes reaped and device disposal independent of socket cleanup",
+    "All four independent probes reproduced scoped expected observations with readback and cleanup"
+  ],
+  "superseded_revision": "98f243be856b60cb0090a504bbbdda16a4407ba3",
+  "superseded_review_verdict": "RED",
+  "superseded_findings": [
+    "Intermediate Settings page and enable-check failures could bypass confirmed restoration",
+    "A missed tap left the observed switch on during the independent replay",
+    "Socket cleanup errors could skip device disposal"
+  ],
+  "simulator_full_keyboard_access_acceptance_verified": false,
+  "physical_keyboard_acceptance_verified": false,
+  "independent_test_sha256": "1e9d8fd8535a16e3c97dfb5714dc3b9e6545209a4c092f0204b7cf5bb42a842b"
+}

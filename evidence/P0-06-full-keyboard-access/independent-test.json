@@ -1,0 +1,506 @@
+{
+  "revision": "94651c85cd3a463bf15fe379859c350c56a3e161",
+  "native_source_tree": "527244ca9970d15d1054af408635c164962624bf",
+  "replays": {
+    "test-reach": {
+      "method": "testFullKeyboardAccessReachesAndActivatesEnd",
+      "owned_device": {
+        "architecture": "arm64",
+        "deviceId": "1C4ECB7F-3223-4464-897C-34F509F22CE5",
+        "deviceName": "Weight Loss P0 Full Keyboard Access",
+        "modelName": "iPhone 13 mini",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "expected_diagnostic_issue": "No Full Keyboard Access focus was reported on layout.provisionalA after 24 Tab events",
+      "xcode_exit": 65,
+      "cleanup_exit": 0,
+      "raw_issue_messages": [
+        "failed - No Full Keyboard Access focus was reported on layout.provisionalA after 24 Tab events",
+        "failed: caught error: \"unavailable\""
+      ],
+      "full_log_sha256": "a664a2c7c8a0170e11ac5f045ee83decab8f0b3cb264f16bc64564b7834e02b8",
+      "settings_transitions": [
+        "Full Keyboard Access: 0 → 0",
+        "Full Keyboard Access: 0 → 1",
+        "Full Keyboard Access: 1 → 0"
+      ],
+      "summary_sha256": "6740e4f33db12120eedc9112c1e813d1c45f8f5839fdfcc929feda12b6938203",
+      "test_artifacts": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-full-keyboard-independent-final.FkvnnOpo/test-reach/run.MFnRwWRL",
+      "keyboard_steps": {
+        "tab": 24,
+        "space": 0
+      },
+      "no_focus_screenshot": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-full-keyboard-independent-final.FkvnnOpo/test-reach/run.MFnRwWRL/attachments/7F2FFBAA-B610-4CDC-A1A4-2889B6A8B71B.png"
+    },
+    "test-pairs": {
+      "method": "testKeyboardEventsCanOpenAStudyLayout",
+      "owned_device": {
+        "architecture": "arm64",
+        "deviceId": "EAE493C4-2BF0-4E5B-9A1E-7F5B4AF934BF",
+        "deviceName": "Weight Loss P0 Full Keyboard Access",
+        "modelName": "iPhone 13 mini",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "expected_diagnostic_issue": "Tab and Space must open a study layout",
+      "xcode_exit": 65,
+      "cleanup_exit": 0,
+      "raw_issue_messages": [
+        "XCTAssertTrue failed - Tab and Space must open a study layout"
+      ],
+      "full_log_sha256": "89eb4a1961a85f95dadd3660ce7675c9ad6dce8464718fa3bc53fb130fbd6a2b",
+      "settings_transitions": [
+        "Full Keyboard Access: 0 → 0",
+        "Full Keyboard Access: 0 → 1",
+        "Full Keyboard Access: 1 → 0"
+      ],
+      "summary_sha256": "efb404e90805ec76691097f042704790be3736836f62234f5023482ca82c34c6",
+      "test_artifacts": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-full-keyboard-independent-final.FkvnnOpo/test-pairs/run.LfxQZ8O7",
+      "keyboard_steps": {
+        "tab": 8,
+        "space": 8
+      }
+    },
+    "hid-pairs": {
+      "method": "testFullKeyboardAccessWithSimulatorHID",
+      "owned_device": {
+        "architecture": "arm64",
+        "deviceId": "2FAB5DCF-07E1-44EC-97D8-510755919C62",
+        "deviceName": "Weight Loss P0 Full Keyboard Access",
+        "modelName": "iPhone 13 mini",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "expected_diagnostic_issue": "Simulator HID Tab followed by Space must open a study layout",
+      "xcode_exit": 65,
+      "cleanup_exit": 0,
+      "raw_issue_messages": [
+        "XCTAssertTrue failed - Simulator HID Tab followed by Space must open a study layout"
+      ],
+      "full_log_sha256": "af9f2033aa02880e952da3d0124e5dc93f5beb8e3384adf879cf7d23bd7536fc",
+      "settings_transitions": [
+        "Full Keyboard Access: 0 → 0",
+        "Full Keyboard Access: 0 → 1",
+        "Full Keyboard Access: 1 → 0"
+      ],
+      "summary_sha256": "7736499bb3cb070da13a110db90479af2c5b6276244b66acfe010dd1bdadec6e",
+      "test_artifacts": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-full-keyboard-independent-final.FkvnnOpo/hid-pairs/run.vCUtDgTe",
+      "focus_queries": [
+        "Layout A focus after Tab: false",
+        "Layout A focus after Tab: false",
+        "Layout A focus after Tab: false",
+        "Layout A focus after Tab: false",
+        "Layout A focus after Tab: false",
+        "Layout A focus after Tab: false",
+        "Layout A focus after Tab: false",
+        "Layout A focus after Tab: false"
+      ],
+      "hid_transports": [
+        {
+          "key": "1-tab",
+          "events": [
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "1671a043079313cddb55d1bd3804d536ef52d5c0c73cddc8709138306de15a26",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "1-space",
+          "events": [
+            [
+              44,
+              0
+            ],
+            "delay",
+            [
+              44,
+              1
+            ]
+          ],
+          "request_sha256": "973433397738c90a19523b9ede54abde7c2c4cc0e2fa18717ff14cb16dde1461",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "2-tab",
+          "events": [
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "1671a043079313cddb55d1bd3804d536ef52d5c0c73cddc8709138306de15a26",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "2-space",
+          "events": [
+            [
+              44,
+              0
+            ],
+            "delay",
+            [
+              44,
+              1
+            ]
+          ],
+          "request_sha256": "973433397738c90a19523b9ede54abde7c2c4cc0e2fa18717ff14cb16dde1461",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "3-tab",
+          "events": [
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "1671a043079313cddb55d1bd3804d536ef52d5c0c73cddc8709138306de15a26",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "3-space",
+          "events": [
+            [
+              44,
+              0
+            ],
+            "delay",
+            [
+              44,
+              1
+            ]
+          ],
+          "request_sha256": "973433397738c90a19523b9ede54abde7c2c4cc0e2fa18717ff14cb16dde1461",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "4-tab",
+          "events": [
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "1671a043079313cddb55d1bd3804d536ef52d5c0c73cddc8709138306de15a26",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "4-space",
+          "events": [
+            [
+              44,
+              0
+            ],
+            "delay",
+            [
+              44,
+              1
+            ]
+          ],
+          "request_sha256": "973433397738c90a19523b9ede54abde7c2c4cc0e2fa18717ff14cb16dde1461",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "5-tab",
+          "events": [
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "1671a043079313cddb55d1bd3804d536ef52d5c0c73cddc8709138306de15a26",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "5-space",
+          "events": [
+            [
+              44,
+              0
+            ],
+            "delay",
+            [
+              44,
+              1
+            ]
+          ],
+          "request_sha256": "973433397738c90a19523b9ede54abde7c2c4cc0e2fa18717ff14cb16dde1461",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "6-tab",
+          "events": [
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "1671a043079313cddb55d1bd3804d536ef52d5c0c73cddc8709138306de15a26",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "6-space",
+          "events": [
+            [
+              44,
+              0
+            ],
+            "delay",
+            [
+              44,
+              1
+            ]
+          ],
+          "request_sha256": "973433397738c90a19523b9ede54abde7c2c4cc0e2fa18717ff14cb16dde1461",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "7-tab",
+          "events": [
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "1671a043079313cddb55d1bd3804d536ef52d5c0c73cddc8709138306de15a26",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "7-space",
+          "events": [
+            [
+              44,
+              0
+            ],
+            "delay",
+            [
+              44,
+              1
+            ]
+          ],
+          "request_sha256": "973433397738c90a19523b9ede54abde7c2c4cc0e2fa18717ff14cb16dde1461",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "8-tab",
+          "events": [
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "1671a043079313cddb55d1bd3804d536ef52d5c0c73cddc8709138306de15a26",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "8-space",
+          "events": [
+            [
+              44,
+              0
+            ],
+            "delay",
+            [
+              44,
+              1
+            ]
+          ],
+          "request_sha256": "973433397738c90a19523b9ede54abde7c2c4cc0e2fa18717ff14cb16dde1461",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        }
+      ]
+    },
+    "hid-controls": {
+      "method": "testSimulatorHIDStockAndPrintableControls",
+      "owned_device": {
+        "architecture": "arm64",
+        "deviceId": "08123AC3-A676-4DB6-BD49-A4153F2F1659",
+        "deviceName": "Weight Loss P0 Full Keyboard Access",
+        "modelName": "iPhone 13 mini",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "expected_diagnostic_issue": null,
+      "xcode_exit": 0,
+      "cleanup_exit": 0,
+      "raw_issue_messages": [],
+      "full_log_sha256": "b4e726bcda0d57aabd71125e73be64e4de879403e3bf00c239c4fa1d0eef80ec",
+      "settings_transitions": [
+        "Full Keyboard Access: 0 → 0",
+        "Full Keyboard Access: 0 → 1",
+        "Full Keyboard Access: 1 → 0"
+      ],
+      "summary_sha256": "20cc5c49ae7dc298a53796c0dc28cae23f3314c304b318662a55b8584e865c3a",
+      "test_artifacts": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-full-keyboard-independent-final.FkvnnOpo/hid-controls/run.gj6FIgx2",
+      "printable_values": [
+        "prototype-nav://open/history",
+        "prototype-nav://open/ahistory",
+        "prototype-nav://open/abhistory"
+      ],
+      "hid_transports": [
+        {
+          "key": "stock-tab",
+          "events": [
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "1671a043079313cddb55d1bd3804d536ef52d5c0c73cddc8709138306de15a26",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "stock-shift-tab",
+          "events": [
+            [
+              225,
+              0
+            ],
+            [
+              43,
+              0
+            ],
+            "delay",
+            [
+              43,
+              1
+            ],
+            [
+              225,
+              1
+            ]
+          ],
+          "request_sha256": "09f0faac9d3d134d737a7d2d1e5760ec5ca6d317fa42a3f6fe884f172b7ab4aa",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "stock-help",
+          "events": [
+            [
+              43,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            "delay",
+            [
+              11,
+              1
+            ],
+            [
+              43,
+              1
+            ]
+          ],
+          "request_sha256": "4cbb4401cdbedccd2dc12dd1f5c9c95d0282b4446f54f8c9fd6377e800f9a5a1",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "stock-escape",
+          "events": [
+            [
+              41,
+              0
+            ],
+            "delay",
+            [
+              41,
+              1
+            ]
+          ],
+          "request_sha256": "b8674897b905555cad760b0a7321a7c3246d48d0e2c65eac879892465eb2eac6",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "printable-a",
+          "events": [
+            [
+              4,
+              0
+            ],
+            "delay",
+            [
+              4,
+              1
+            ]
+          ],
+          "request_sha256": "8b21285c1d5ec8e8d46b79320fd4e8686023c5fe5372e9b173c862b89b0249e4",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        },
+        {
+          "key": "printable-b",
+          "events": [
+            [
+              5,
+              0
+            ],
+            "delay",
+            [
+              5,
+              1
+            ]
+          ],
+          "request_sha256": "9729f295766715594bc6404c82ea683e79d674b9b42858628f42a62922e2f343",
+          "response_sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+        }
+      ]
+    }
+  },
+  "physical_keyboard_acceptance_verified": false
+}
