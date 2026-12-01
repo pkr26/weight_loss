@@ -2,9 +2,12 @@
 
 On Today, Explore, Me and explicitly enabled Meds, verify Add is a labelled,
 hittable button. Sample the horizontal and vertical boundaries of a 44-point
-target using window taps 22 points from the control's center. Each tap must open
-the Food chooser. Cancel it, wait for dismissal and confirm the original tab
-and root remain selected. [Apple button guidance](https://developer.apple.com/design/human-interface-guidelines/buttons) · [Study protocol](../reviews/P0-06-prototype-protocol.md)
+target with window taps 22 points before and 21.75 points after the control's
+center. The latter samples are one-quarter point inside the maximum edges,
+which Core Graphics excludes from the rectangle. Each tap must open a fresh
+Food chooser. Cancel it, wait for that chooser's dismissal and confirm Add is
+hittable again on the original tab and root.
+[Apple button guidance](https://developer.apple.com/design/human-interface-guidelines/buttons) · [Core Graphics rectangle membership](https://developer.apple.com/documentation/coregraphics/cgrectcontainspoint(_:_:)) · [Study protocol](../reviews/P0-06-prototype-protocol.md)
 
 The first Release probe reported a 36-point accessibility frame on all four
 roots. All 16 taps at 21-point offsets opened the chooser. A label sizing

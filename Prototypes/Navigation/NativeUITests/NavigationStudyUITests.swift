@@ -97,9 +97,11 @@ final class NavigationStudyUITests: XCTestCase {
         let sheetNotice = node(app, "sheet.notice")
         let layout = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@", "study.layout")).firstMatch
         let radius: CGFloat = 22
+        // CGRect contains the minimum edges and excludes the maximum edges.
+        let upperSample = radius - 0.25
         let offsets = [
-            CGVector(dx: -radius, dy: 0), CGVector(dx: radius, dy: 0),
-            CGVector(dx: 0, dy: -radius), CGVector(dx: 0, dy: radius),
+            CGVector(dx: -radius, dy: 0), CGVector(dx: upperSample, dy: 0),
+            CGVector(dx: 0, dy: -radius), CGVector(dx: 0, dy: upperSample),
         ]
         XCTAssertTrue(layout.waitForExistence(timeout: 5))
         let layoutID = layout.identifier
@@ -135,7 +137,10 @@ final class NavigationStudyUITests: XCTestCase {
             add(geometry)
 
             for offset in offsets {
-                XCTAssertFalse(sheetNotice.exists)
+                guard !chooser.exists, !sheetNotice.exists, addButton.isHittable else {
+                    XCTFail("\(title) must be ready with the Add chooser closed before tapping \(offset)")
+                    throw MissingControl.unavailable
+                }
                 origin.withOffset(CGVector(
                     dx: frame.midX - viewport.minX + offset.dx,
                     dy: frame.midY - viewport.minY + offset.dy
@@ -144,8 +149,10 @@ final class NavigationStudyUITests: XCTestCase {
                 XCTAssertTrue(opened, "\(title) Add at offset \(offset) should open the chooser from \(frame)")
                 if opened {
                     try tap(app.buttons["Cancel"], in: app)
+                    XCTAssertTrue(chooser.waitForNonExistence(timeout: 5))
                     XCTAssertTrue(!sheetNotice.exists || sheetNotice.waitForNonExistence(timeout: 5))
                 }
+                XCTAssertTrue(addButton.isHittable)
                 XCTAssertTrue(tab.isSelected)
                 XCTAssertTrue(navigationBar.exists)
             }
