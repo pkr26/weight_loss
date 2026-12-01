@@ -1,0 +1,226 @@
+{
+  "frozen_inputs": {
+    "source_commit": "11be06f5d8a930be9c55e4db9ec7d9b8d6b43c62",
+    "task_commit": "713fad093a0ef584e4c3f107ba55fabd228cb37b",
+    "archive_sha256": "93b637b6ac980faca5ddfcf3095ce8cf11df89d501f1bd7df9c32c700073fc71",
+    "plan_sha256": "d7c50f029c2817bd7bf21b78d823dbfe8d3b2b8a8cffaa77fdb9ae55ffff5645",
+    "task_sha256": "198a9948ff0f4d55382c9ffb62e650d8427c6ee311805adc41c096b8fa6a374b",
+    "source_file_count": 22,
+    "tests_sha256": "245555249bdce95a2353d68e0e658ed7f25e7eb2b19bafcc8053ec097298b423"
+  },
+  "exact_mutation": {
+    "candidate": {
+      "column": 105,
+      "confidence": "high",
+      "enclosingDeclaration": {
+        "path": [
+          "StudySession",
+          "init(layout:receiptStore:)"
+        ]
+      },
+      "executionMode": "isolated",
+      "expectedSyntaxKind": "booleanLiteralExpr",
+      "file": "Sources/NavigationUI/NavigationStudyView.swift",
+      "id": "mut_c5c930a571a8a25e",
+      "line": 18,
+      "occurrenceIndex": 0,
+      "operatorID": "swift.core.bool-literal-inversion",
+      "operatorVersion": 1,
+      "originalText": "true",
+      "prefixTokenFingerprint": "7fbb5c4334d7",
+      "replacementText": "false",
+      "sourceFileHash": "sha256:fbc6c18ef6cd97842cd8c27e49431aef8d1b12e51c38983030d425208507cf0b",
+      "suffixTokenFingerprint": "87a87bf1d2f8",
+      "utf8Range": {
+        "end": 637,
+        "start": 633
+      }
+    },
+    "mutant_source_sha256": "24dd8662781bd469112acf0cb941d0b34fba7e301e554684a8e0df8e3697f539"
+  },
+  "classification": "survived",
+  "complete_test_scope": true,
+  "toolchain": "3FEDCF88-F443-4D9C-8EB2-0D71562C300D\nXcode 27.2\nBuild version 27B52\nProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131\n\nshutdown=0; delete=0\n",
+  "test_results": {
+    "baseline": {
+      "native_summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "3FEDCF88-F443-4D9C-8EB2-0D71562C300D",
+              "deviceName": "P0 Native Receipt Fallback Independent",
+              "modelName": "iPhone 17e",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 26,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "NavigationStudy \u00b7 Built with macOS 27.2.1",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1796102638.729,
+        "passedTests": 26,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1796101557.131,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - NavigationStudy",
+        "topInsights": [],
+        "totalTestCount": 26
+      },
+      "test_names": [
+        "testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview",
+        "testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline",
+        "testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft",
+        "testColdOSLinkWaitsForExplicitLayoutChoice",
+        "testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview",
+        "testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+        "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+        "testDiscardAndRemoveMedsDropsOnlyUnsavedText",
+        "testEndRemainsInViewAtLargestAccessibilityTextSize",
+        "testExplicitLayoutAndSyntheticEndAreDiscoverable",
+        "testExploreAndMeShowTheSameOriginalStudyAttempt",
+        "testFoodAndMedicationEditorsIdentifyTheirDrafts",
+        "testFoodDraftReviewExplainsFoodNavigationAndStorage",
+        "testFoodDraftStatusDistinguishesRetainedAndSessionSaved",
+        "testGlobalAddPreservesDraftAcrossSupportedTabReturn",
+        "testHiddenMedicationLinkDoesNotEnableTab",
+        "testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack",
+        "testMedicationDraftReviewExplainsMedsRemovalAndStorage",
+        "testOSLinksRejectMutationParametersAndRecordIDs",
+        "testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts",
+        "testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft",
+        "testSaveAndRemoveMedsPreservesDraftAndRestoresToday",
+        "testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch",
+        "testSubmittingUnsupportedStudyLinkReleasesTheKeyboard",
+        "testUnavailableLearningShowsReviewTruthAndManualEndRecovery",
+        "testWarmOSLinkResolvesTheOpenDraftBeforeRouting"
+      ],
+      "binary_hashes": {
+        "NavigationStudy": "0faf9104e24c3f22f14383699c97e4b585c0f1add5ecf7b9af0654e5052bf0a7",
+        "NavigationStudy.debug.dylib": "ec7308cce82502c3d03cc5293a1b68eb98561f92657dacc812bd1c0799080f43",
+        "NavigationStudyUITests-Runner": "7eae7fa216602d3d3f3bfa16c5eb6f6c939bf3d9aa5822ea6a90e225a572d00f",
+        "PlugIns/NavigationStudyUITests.xctest/NavigationStudyUITests": "fbfe248301650056115e7d9bcdb3d3c95d81e327a37f8e3134c32f53bde4408e"
+      },
+      "duration_seconds": 1070.1,
+      "exit": 0,
+      "test_command": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-receipt-independent.Ve0CXbmT/baseline/derived/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+        "-destination",
+        "platform=iOS Simulator,id=3FEDCF88-F443-4D9C-8EB2-0D71562C300D",
+        "-parallel-testing-enabled",
+        "NO",
+        "-resultBundlePath",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-receipt-independent.Ve0CXbmT/baseline/Run.xcresult",
+        "-collect-test-diagnostics",
+        "never"
+      ],
+      "xcresult": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-receipt-independent.Ve0CXbmT/baseline/Run.xcresult"
+    },
+    "mut_c5c930a571a8a25e": {
+      "native_summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "3FEDCF88-F443-4D9C-8EB2-0D71562C300D",
+              "deviceName": "P0 Native Receipt Fallback Independent",
+              "modelName": "iPhone 17e",
+              "osBuildNumber": "24B8117",
+              "osVersion": "27.2",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 26,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "NavigationStudy \u00b7 Built with macOS 27.2.1",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1796103735.018,
+        "passedTests": 26,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1796102655.903,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - NavigationStudy",
+        "topInsights": [],
+        "totalTestCount": 26
+      },
+      "test_names": [
+        "testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview",
+        "testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline",
+        "testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft",
+        "testColdOSLinkWaitsForExplicitLayoutChoice",
+        "testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview",
+        "testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+        "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+        "testDiscardAndRemoveMedsDropsOnlyUnsavedText",
+        "testEndRemainsInViewAtLargestAccessibilityTextSize",
+        "testExplicitLayoutAndSyntheticEndAreDiscoverable",
+        "testExploreAndMeShowTheSameOriginalStudyAttempt",
+        "testFoodAndMedicationEditorsIdentifyTheirDrafts",
+        "testFoodDraftReviewExplainsFoodNavigationAndStorage",
+        "testFoodDraftStatusDistinguishesRetainedAndSessionSaved",
+        "testGlobalAddPreservesDraftAcrossSupportedTabReturn",
+        "testHiddenMedicationLinkDoesNotEnableTab",
+        "testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack",
+        "testMedicationDraftReviewExplainsMedsRemovalAndStorage",
+        "testOSLinksRejectMutationParametersAndRecordIDs",
+        "testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts",
+        "testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft",
+        "testSaveAndRemoveMedsPreservesDraftAndRestoresToday",
+        "testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch",
+        "testSubmittingUnsupportedStudyLinkReleasesTheKeyboard",
+        "testUnavailableLearningShowsReviewTruthAndManualEndRecovery",
+        "testWarmOSLinkResolvesTheOpenDraftBeforeRouting"
+      ],
+      "binary_hashes": {
+        "NavigationStudy": "e27ded7738b71b4b1c7f3132495deb3ef69485bd0a645e44c5b210d6a1562f4b",
+        "NavigationStudy.debug.dylib": "17f1682004aadc83eb4c696573d65db6ac1d27b93576b50571c3fca4aeb62603",
+        "NavigationStudyUITests-Runner": "7eae7fa216602d3d3f3bfa16c5eb6f6c939bf3d9aa5822ea6a90e225a572d00f",
+        "PlugIns/NavigationStudyUITests.xctest/NavigationStudyUITests": "44767b4ed9e087156a3ada44fa08af24a7e41e158901ace8894bc0c3978494a5"
+      },
+      "duration_seconds": 1073.702,
+      "exit": 0,
+      "test_command": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-receipt-independent.Ve0CXbmT/mut_c5c930a571a8a25e/derived/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+        "-destination",
+        "platform=iOS Simulator,id=3FEDCF88-F443-4D9C-8EB2-0D71562C300D",
+        "-parallel-testing-enabled",
+        "NO",
+        "-resultBundlePath",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-receipt-independent.Ve0CXbmT/mut_c5c930a571a8a25e/Run.xcresult",
+        "-collect-test-diagnostics",
+        "never"
+      ],
+      "xcresult": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-receipt-independent.Ve0CXbmT/mut_c5c930a571a8a25e/Run.xcresult"
+    }
+  }
+}
