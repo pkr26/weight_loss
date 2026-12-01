@@ -1,0 +1,31 @@
+{
+  "authenticated_download_report_sha256": "9bf926706e48df5da08c2582818f7f861e2b916063d7790ef519cb3c7ffd05bf",
+  "collector_sha256": "445c6781dc8a9e466a21253508cefb73c37de8fe091c8002d304e61fbf2c8ffc",
+  "compressed_layer_sha256": "sha256:c516406ea4b16b11c38ade72c073a13d6d1ce7c245a0e41b1165a2b385130d9d",
+  "control_findings": [
+    {
+      "matched": false,
+      "name": "whiteout-descendant-of-gosu",
+      "status": "accepted"
+    }
+  ],
+  "controls": 40,
+  "controls_matched": 39,
+  "controls_sha256": "bf6781cc5ddb25d44fb29724510f468f679b19a175285879f125590e9bd546a8",
+  "exact_source_notices_and_patent_grants": 4,
+  "go_reader_sha256": "e22f7267b6aa79b1d460e509eff04806401b84e11c2cd772d967c93fc7bb556f",
+  "gosu_binary_sha256": "17a3f6771d1f2b79d355d36610087bac353cb8da4ba3328782836e3a450739e9",
+  "independent_checksum_db_modules": 3,
+  "independent_elf_metadata_verified": true,
+  "independent_result_sha256": "a706ecc85c0e174136b727a08a0ea52ec4adeeab7bbf6d35ed589da89beb79c6",
+  "layer_namespaces_examined": 29,
+  "negative_controls_rejected": 35,
+  "previous_independent_verdict": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-gosu-independent-75f0882.7G6q8gDl/independent-exact-verdict.json",
+  "previous_independent_verdict_sha256": "c40fe9bdfc59d0e57c37c080103b8e15413f1530ded71b4dcf6078517dd5a883",
+  "readme_replay_sha256": "26e958134134339a8e31734cb601ab29b02b944126610997602554b2eaa22d20",
+  "revision": "c2b47809387e22b2113d7afef517bd69c2be8e07",
+  "scope": "P0-05 PostgreSQL image gosu module source evidence",
+  "scope_note": "Source attribution for three module rows. No image executable ran. Reproducibility, publisher authentication and complete image attribution remain open.",
+  "uncompressed_layer_diff_id": "sha256:4af0562b86fe5ff759e1394543a77d6c3a43dc11fa19448894bff5a51534d9d2",
+  "verdict": "RED"
+}

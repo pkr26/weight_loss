@@ -1,0 +1,67 @@
+{
+  "authenticated_download_report_sha256": "9bf926706e48df5da08c2582818f7f861e2b916063d7790ef519cb3c7ffd05bf",
+  "collector_sha256": "fa1468b4f151a1267c68b6343a0fdd789b3afb2231186a0a9707ef936e824c5e",
+  "compressed_layer_sha256": "sha256:c516406ea4b16b11c38ade72c073a13d6d1ce7c245a0e41b1165a2b385130d9d",
+  "control_findings": [
+    {
+      "matched": false,
+      "name": "same-bytes-unexecutable-mode-0644",
+      "status": "accepted"
+    },
+    {
+      "matched": false,
+      "name": "regular-descendant-of-gosu",
+      "status": "accepted"
+    },
+    {
+      "matched": false,
+      "name": "whiteout-descendant-of-gosu",
+      "status": "accepted"
+    },
+    {
+      "matched": false,
+      "name": "proxy-origin-VCS-mismatch",
+      "status": "accepted"
+    },
+    {
+      "matched": false,
+      "name": "proxy-origin-URL-mismatch",
+      "status": "accepted"
+    },
+    {
+      "matched": false,
+      "name": "proxy-origin-Subdir-mismatch",
+      "status": "accepted"
+    },
+    {
+      "matched": false,
+      "name": "proxy-origin-Ref-mismatch",
+      "status": "accepted"
+    },
+    {
+      "exit": 1,
+      "matched": false,
+      "name": "download-receipt-checked-before-image-open",
+      "reason": "[Errno 2] No such file or directory: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-gosu-independent-75f0882.7G6q8gDl/no-image-present'",
+      "status": "rejected",
+      "stdout_empty": true
+    }
+  ],
+  "controls": 40,
+  "controls_matched": 32,
+  "controls_sha256": "875e585008ebc53c6fda00a667701ef0d1062aafbfcf4e30203534338e583334",
+  "exact_source_notices_and_patent_grants": 4,
+  "go_reader_sha256": "e22f7267b6aa79b1d460e509eff04806401b84e11c2cd772d967c93fc7bb556f",
+  "gosu_binary_sha256": "17a3f6771d1f2b79d355d36610087bac353cb8da4ba3328782836e3a450739e9",
+  "independent_checksum_db_modules": 3,
+  "independent_elf_metadata_verified": true,
+  "independent_result_sha256": "a706ecc85c0e174136b727a08a0ea52ec4adeeab7bbf6d35ed589da89beb79c6",
+  "layer_namespaces_examined": 29,
+  "negative_controls_rejected": 28,
+  "readme_replay_sha256": "24de8192507d1bf3bca774ddbf91f291faa5f79faac248c8484553dd8adedcfe",
+  "revision": "75f0882a8a086e0f16eb32538d1c203d1b253b7c",
+  "scope": "P0-05 PostgreSQL image gosu module source evidence",
+  "scope_note": "Source attribution for three module rows. No image executable ran. Reproducibility, publisher authentication and complete image attribution remain open.",
+  "uncompressed_layer_diff_id": "sha256:4af0562b86fe5ff759e1394543a77d6c3a43dc11fa19448894bff5a51534d9d2",
+  "verdict": "RED"
+}

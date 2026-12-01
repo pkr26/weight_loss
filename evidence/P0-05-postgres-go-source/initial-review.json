@@ -1,0 +1,33 @@
+{
+  "controls": {
+    "official_tar_reader": true,
+    "all_sumdb_hash_rows_match": true,
+    "notice_count": 4,
+    "actual_verified_gosu_mode": "0o755",
+    "unsupported-overlay-descendant-ignored": true,
+    "whiteout-gosu": "rejected",
+    "root-opaque": "rejected",
+    "parent-symlink": "rejected",
+    "path-traversal": "rejected",
+    "unrelated-origin-all-but-hash-accepted": true,
+    "changed-embedded-dependency-sum": "rejected"
+  },
+  "sum_records": {
+    "github.com/tianon/gosu": "4ddfc15306c403131e1c5c33de48711937ce1ee2b4005f018ec974c30c335421",
+    "github.com/moby/sys/user": "63a273ba8ad21afc0a2bbc0f90e3925d94fce061c836457ac2b5d2b48f21054b",
+    "golang.org/x/sys": "14e40bfdf302467797491db16066ea2e7d60c579e5d794980dd7b97a288cd67a"
+  },
+  "altered-receipt-sum-and-sumdb-mode": true,
+  "role": "independent code review",
+  "revision": "75f0882a8a086e0f16eb32538d1c203d1b253b7c",
+  "verdict": "RED",
+  "verifier_sha256": "fa1468b4f151a1267c68b6343a0fdd789b3afb2231186a0a9707ef936e824c5e",
+  "report_sha256": "24de8192507d1bf3bca774ddbf91f291faa5f79faac248c8484553dd8adedcfe",
+  "module_receipt_sha256": "95b060b77037cb887c339b99c81a33febcb1f331f57121e828d78b79c4a91dac",
+  "findings": [
+    "Checksum database download receipt is ignored and contradictory sum/mode is accepted.",
+    "Repository URL, VCS, ref and subdirectory may all differ in proxy Origin with the accepted hash.",
+    "Regular child and nested opaque whiteout under the pinned regular gosu file are ignored in overlay model."
+  ],
+  "scope": "Actual pinned image CLI replay, exact tool archive and three saved checksum records, plus offline scratch negatives. No execution of gosu or any image code, no repo edits."
+}

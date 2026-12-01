@@ -1,0 +1,61 @@
+{
+  "byte_identical_offline_replay": true,
+  "download_receipt_sha256": "95b060b77037cb887c339b99c81a33febcb1f331f57121e828d78b79c4a91dac",
+  "gosu_sha256": "17a3f6771d1f2b79d355d36610087bac353cb8da4ba3328782836e3a450739e9",
+  "image_archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "previous_red": [
+    "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-go-source-review.lmXLkp9C/independent-code-review.json",
+    "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-go-source-final-review.PLSiwaPa/intermediate-code-review.json"
+  ],
+  "primary_sources": {
+    "go_module_authentication": "https://go.dev/ref/mod#authenticating",
+    "image_source_recipe": "https://github.com/supabase/postgres/blob/18464f5d928cc2bfb2f9d5b018894d808f5c705f/Dockerfile-17#L49-L68",
+    "upstream_1_19_tag": "https://github.com/tianon/gosu/releases/tag/1.19",
+    "upstream_exact_commit": "https://github.com/tianon/gosu/commit/6456aaa0f3c854d199d0f037f068eb97515b7513"
+  },
+  "report_sha256": "26e958134134339a8e31734cb601ab29b02b944126610997602554b2eaa22d20",
+  "review": {
+    "controls": {
+      "ancestor symlink": "Gosu parent path is not a directory",
+      "changed embedded h1": "Embedded Go version or module sum mismatch",
+      "changed receipt stopped before image extraction": "Changed evidence input module-download-receipt.json",
+      "gosu descendant .wh.child": "Unexpected descendants of the gosu executable",
+      "gosu descendant nested/.wh..wh..opq": "Unexpected descendants of the gosu executable",
+      "gosu descendant nested/.wh.child": "Unexpected descendants of the gosu executable",
+      "gosu descendant ordinary": "Unexpected descendants of the gosu executable",
+      "gosu whiteout": "Gosu or its parent is hidden by a whiteout",
+      "locked config, compressed layer, uncompressed DiffID, gosu SHA and mode": true,
+      "off receipt profile": "Unqualified Go download receipt",
+      "official Go tar digest and binary bytes": true,
+      "path traversal": "Unsafe tar member name",
+      "retained source notices match": 4,
+      "root opaque": "Gosu or its parent is hidden by a whiteout",
+      "saved sumdb records contain both exact h1 observations": 3,
+      "unrelated Origin Ref with valid revision": "Go proxy revision metadata differs for github.com/moby/sys/user",
+      "unrelated Origin Subdir with valid revision": "Go proxy revision metadata differs for github.com/moby/sys/user",
+      "unrelated Origin URL with valid revision": "Go proxy revision metadata differs for github.com/moby/sys/user",
+      "unrelated Origin VCS with valid revision": "Go proxy revision metadata differs for github.com/moby/sys/user",
+      "wrong mode for identical gosu": "Gosu path is duplicate or is not the expected regular file",
+      "wrong receipt archive h1": "Go source observation differs from pinned checksums or revision"
+    },
+    "saved_sumdb_records_sha256": {
+      "github.com/moby/sys/user": "63a273ba8ad21afc0a2bbc0f90e3925d94fce061c836457ac2b5d2b48f21054b",
+      "github.com/tianon/gosu": "4ddfc15306c403131e1c5c33de48711937ce1ee2b4005f018ec974c30c335421",
+      "golang.org/x/sys": "14e40bfdf302467797491db16066ea2e7d60c579e5d794980dd7b97a288cd67a"
+    }
+  },
+  "revision": "cb7dbab291aad97a7b5f01ae30f82f893cbdca59",
+  "role": "independent code review",
+  "scope": "Three Go module source attributions and four source notices for the exact archived ARM64 gosu ELF. The shipped ELF was parsed as data. Offline checks reuse the pinned lookup receipt and saved records. No independent cryptographic sumdb signature replay, reproduced binary, publisher authentication, comprehensive image license decision or P0 approval.",
+  "timestamp_utc": "2026-12-01T22:15:41.616569+00:00",
+  "tree": "e8caf7421c4de809c2ab1fb5b5243e1e23c99c83",
+  "verdict": "GREEN",
+  "verified_inputs": {
+    "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+    "diff_id": "sha256:4af0562b86fe5ff759e1394543a77d6c3a43dc11fa19448894bff5a51534d9d2",
+    "layer": "sha256:c516406ea4b16b11c38ade72c073a13d6d1ce7c245a0e41b1165a2b385130d9d",
+    "layer_number": 6,
+    "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c"
+  },
+  "verifier_sha256": "8d05c32ba2aae78e8bf95a604ea06359b103cfed1e0286965676cf3af35339e5"
+}

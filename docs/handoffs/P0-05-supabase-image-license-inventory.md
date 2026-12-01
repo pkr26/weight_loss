@@ -22,6 +22,13 @@ libraries are outside Debian package ownership.
 [PostgreSQL rows](../../evidence/P0-05-supabase-image-license-inventory/postgres-package-licenses.json)
 [Edge rows](../../evidence/P0-05-supabase-image-license-inventory/edge-runtime-package-licenses.json)
 
+The gosu follow-up binds the three Go module rows to their source license
+and patent files. The separate Nix notice evidence preserves 13 exact
+in-image files. The original scanner declarations remain part of the
+inventory.
+[Go source evidence](P0-05-postgres-go-source.md)
+· [Nix notice evidence](P0-05-postgres-shipped-notices.md)
+
 The official NuGet package's published checksum matches its downloaded
 bytes. Its ARM64 ONNX library was byte-identical to all three paths
 inside the Edge image. The MIT license and third-party notice digests
