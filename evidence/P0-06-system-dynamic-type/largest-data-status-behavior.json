@@ -1,0 +1,26 @@
+{
+  "revision": "43ef19277d8f4f5fa95825b441c3e7ac6a0aa67d",
+  "raw_log_sha256": "d6f9261360ed7c8566ab3411c532f037c49b22b57f4a5369dfe3bb8f1518f63f",
+  "actual_picker_gesture_count": 10,
+  "assertion_and_option_trace": [
+    "t =    49.32s Tap \"study.identity.confirm\" Button",
+    "t =    92.26s Checking `Expect predicate `label CONTAINS \"reset confirmed\"` for object \"study.receipt.status\" StaticText`",
+    "t =   118.95s Tap \"study.dataStatus\" Button",
+    "t =   124.79s Checking `Expect predicate `label CONTAINS \"Missing is not measured zero or proof of denied permission\"` for object \"study.status.explanation\" StaticText`",
+    "t =   126.91s Tap \"Explicit known zero\" Button",
+    "t =   129.84s Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+    "t =   137.08s Tap \"Pending\" Button",
+    "t =   140.01s Checking `Expect predicate `label CONTAINS \"Queued does not mean acknowledged\"` for object \"study.status.explanation\" StaticText`",
+    "t =   150.50s Checking `Expect predicate `label CONTAINS \"does not deliver it or manufacture acknowledgment\"` for object \"study.status.recovery\" StaticText`",
+    "t =   151.73s Checking `Expect predicate `label CONTAINS \"Queued does not mean acknowledged\"` for object \"study.status.explanation\" StaticText`",
+    "t =   161.44s Tap \"Acknowledged\" Button",
+    "t =   164.36s Checking `Expect predicate `label CONTAINS \"no server connection exists\"` for object \"study.status.explanation\" StaticText`",
+    "t =   188.12s Tap \"Unavailable\" Button",
+    "t =   191.03s Checking `Expect predicate `label CONTAINS \"Value and permission conclusion remain unknown\"` for object \"study.status.explanation\" StaticText`",
+    "t =   196.89s Tap \"study.dataStatus\" Button",
+    "t =   197.32s Waiting 5.0s for \"study.status.choice\" Any to not exist",
+    "t =   241.67s Tap \"study.identity.confirm\" Button",
+    "t =   284.44s Checking `Expect predicate `label CONTAINS \"reset confirmed\"` for object \"study.receipt.status\" StaticText`"
+  ],
+  "test_result": "passed"
+}

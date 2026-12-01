@@ -1,0 +1,20 @@
+{
+  "revision": "43ef19277d8f4f5fa95825b441c3e7ac6a0aa67d",
+  "reviewer": "/root/execution_review",
+  "verdict": "GREEN",
+  "scope": "P0-06 system Dynamic Type on the synthetic iPhone study",
+  "findings": [],
+  "verified": [
+    "Food's native Cancel button is a descendant of the separate action scroll view",
+    "Gestures target the native action scroll view and retain a bounded failure path",
+    "The test verifies alert dismissal, retained draft, End, and receipt cleanup",
+    "Earlier failing results and their original simulator geometry are retained"
+  ],
+  "independent_test": {
+    "tester": "/root/native_audit",
+    "revision": "43ef19277d8f4f5fa95825b441c3e7ac6a0aa67d",
+    "verdict": "GREEN",
+    "record": "matrix.json",
+    "sha256": "d2a95a9ddbf6e1a8e01b23b2c2ef82e26ae569d05e1300f5e6466e2cb28ead1b"
+  }
+}
