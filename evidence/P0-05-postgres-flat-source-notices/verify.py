@@ -1,15 +1,18 @@
 """Retain digest-bound upstream notices from the declared flat sources."""
 
 import argparse
+import bz2
 import gzip
 from hashlib import sha256
 from io import BytesIO
 import json
+import lzma
 import os
 from pathlib import Path
 import re
 import tarfile
 import tempfile
+import zlib
 
 
 SOURCE_REPORT = "36478a5c145675f46a89ca74a64dd26d11a29367414bc33393afe9aca616fff1"
@@ -17,6 +20,8 @@ ATTEMPTS = "65c8f7e929a634cfd4aaf87e8e1d6e67bca3da85e55e3fd13266734fe18c22ed"
 NAR_TOOL = "ac1da667e6b06ede063b16c1b406ee037aa93f7b8f9f3ad620fe95801978a4a2"
 NOTICE_NAME = re.compile(r"(?:licen[cs]es?|copying|copyrights?|notices?|patents?)[0-9]*(?:[._-][A-Za-z0-9._-]{1,128})?", re.I)
 NOTICE_DIRECTORIES = {"doc", "docs", "license", "licenses"}
+PORTABLE_PATH = re.compile(r'[^<>:"/\\|?*]+')
+RESERVED_NAMES = re.compile(r"(?:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])", re.I)
 HANDLED_OUTCOMES = {"verified_download", "verified_retained_postgresql_official_archive", "unavailable", "download_digest_mismatch"}
 VERIFIED_OUTCOMES = {"verified_download", "verified_retained_postgresql_official_archive"}
 
@@ -84,6 +89,18 @@ def attempts_by_deriver(receipt, groups):
     return rows
 
 
+def claim_output_path(parts, paths):
+    for part in parts:
+        require(all(32 <= ord(char) < 127 for char in part) and PORTABLE_PATH.fullmatch(part)
+                and not part.endswith((".", " ")) and not RESERVED_NAMES.fullmatch(part.split(".", 1)[0].rstrip()),
+                "Notice archive path is not portable")
+    for depth in range(1, len(parts) + 1):
+        prefix = parts[:depth]
+        key = tuple(part.lower() for part in prefix)
+        expected = (prefix, depth < len(parts))
+        require(paths.setdefault(key, expected) == expected, "Notice archive file or directory names collide")
+
+
 def candidate_notices(tree, path_parts):
     entries = {}
     possible = []
@@ -98,15 +115,20 @@ def candidate_notices(tree, path_parts):
         roots.add(parts[0])
         if len(parts) <= 3 and NOTICE_NAME.fullmatch(parts[-1]):
             possible.append(parts)
+    tree.fileobj.seek(tree.offset)
+    require(tree.fileobj.read(1024) == bytes(1024), "Source tar end records are missing")
+    for trailing in iter(lambda: tree.fileobj.read(1024 * 1024), b""):
+        require(not trailing.strip(b"\0"), "Source tar has nonpadding data after its end records")
+    directory_paths = {parts[:depth] for parts in entries for depth in range(1, len(parts))}
     release_prefix = 1 if len(roots) == 1 and any(len(parts) > 1 for parts in entries) else 0
     result = {}
     skipped = []
+    output_paths = {}
     for parts in sorted(possible):
         local = parts[release_prefix:]
         if not (len(local) == 1 or len(local) == 2 and local[0].lower() in NOTICE_DIRECTORIES):
             continue
         name = "/".join(parts)
-        require(all(32 <= ord(char) < 127 for char in name) and "\\" not in name, "Invalid notice archive path")
         for depth in range(len(parts)):
             ancestor = entries.get(parts[:depth])
             require(ancestor is None or ancestor.isdir(), "Notice has a non-directory ancestor")
@@ -114,11 +136,37 @@ def candidate_notices(tree, path_parts):
         if not member.isfile() or member.sparse is not None or member.size == 0:
             skipped.append({"path": name, "reason": "notice_member_not_regular_nonempty_file"})
             continue
+        require(parts not in directory_paths, "Notice file has contradictory archive descendants")
+        claim_output_path(parts, output_paths)
         with tree.extractfile(member) as source:
             data = source.read()
         require(len(data) == member.size, "Incomplete notice file bytes")
         result[name] = data
     return result, skipped
+
+
+def scan_archive(snapshot, path_parts):
+    magic = snapshot.read(6)
+    snapshot.seek(0)
+    encodings = ((b"\x1f\x8b", gzip.GzipFile), (b"BZh", bz2.BZ2File), (b"\xfd7zXZ\x00", lzma.LZMAFile))
+    decoder = next((reader for prefix, reader in encodings if magic.startswith(prefix)), None)
+    if decoder is None:
+        with tarfile.open(fileobj=snapshot, mode="r:") as tree:
+            return candidate_notices(tree, path_parts)
+
+    reader = gzip.GzipFile(fileobj=snapshot, mode="rb") if decoder is gzip.GzipFile else decoder(snapshot, mode="rb")
+    with tempfile.TemporaryFile() as expanded, reader as source:
+        while True:
+            try:
+                data = source.read(1024 * 1024)
+            except (EOFError, OSError, lzma.LZMAError, zlib.error) as error:
+                raise ValueError("Invalid source archive compression") from error
+            if not data:
+                break
+            expanded.write(data)
+        expanded.seek(0)
+        with tarfile.open(fileobj=expanded, mode="r:") as tree:
+            return candidate_notices(tree, path_parts)
 
 
 def retain(archive, acquisition, tools):
@@ -133,8 +181,7 @@ def retain(archive, acquisition, tools):
             require(size == acquisition["attempts"][-1]["body_bytes"], "Archive size differs from the matched observation")
         snapshot.seek(0)
         try:
-            with tarfile.open(fileobj=snapshot, mode="r:*") as tree:
-                notices, skipped = candidate_notices(tree, tools["path_parts"])
+            notices, skipped = scan_archive(snapshot, tools["path_parts"])
         except (tarfile.TarError, ValueError, UnicodeError):
             return {"state": "archive_notice_scope_unavailable", "archive_bytes": size, "notices": [], "skipped": []}, {}
     files = {acquisition["sha256"] + "/" + name: data for name, data in notices.items()}
