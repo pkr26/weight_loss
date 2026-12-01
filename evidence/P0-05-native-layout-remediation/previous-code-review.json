@@ -1,0 +1,24 @@
+{
+  "component": "P0-05 native layout remediation",
+  "reviewer": "/root/execution_review",
+  "reviewed_revision": "7e8101eb654cc1583bb06a91a95dec3f0f70b1c9",
+  "native_tree": "7e657319db5bd1ed4a63c32ff9d81bfdf775d91a",
+  "verdict": "GREEN",
+  "findings": [],
+  "reviewed": [
+    "Adaptive study banner with its complete accessibility disclosure",
+    "Reachable Today End action and one outcome while preserving other tab layouts",
+    "Inline title geometry measured against the native Add row",
+    "Frozen current XCTest roster and physical check deferral"
+  ],
+  "previous_review": {
+    "revision": "ec49bf63c98499e9c0a6b6c9b14def35cbbb71a9",
+    "verdict": "RED",
+    "findings": [
+      "A strict normal-to-largest height inequality assumes the native automatic title is expanded.",
+      "The full native mutation runbook stated a stale 26-method baseline."
+    ],
+    "resolution": "The regression asserts relative placement within the actual toolbar row. The runbook reconciles every identifier in the frozen revision, which currently declares 28 tests."
+  },
+  "physical_checks": "pending P10-03"
+}

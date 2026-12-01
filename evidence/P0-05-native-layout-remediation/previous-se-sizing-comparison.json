@@ -1,0 +1,124 @@
+{
+  "cleanup_exit": 0,
+  "directory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-layout-se.jiWQIzi1",
+  "pixel_row_method": "Inside doubled-case End frame, span rows by red pixels R≥120 G≤70 B≤110, ignore rows with fewer than 10 samples; crop 4 px inward from left and right red extrema and count rows with >3 near-white pixels (RGB channels ≥240).",
+  "plan_id": "plan_6598984271bf505a",
+  "plan_sha256": "7af8cb062bac5da430be77194e7e59bffd3e7926a5edf951fc3ffa3a2b07f586",
+  "probe_sha256": "92f200308f0edb7a50215efd7910ba0d0062847cfbbf05dd01e7377d0605848e",
+  "runs": {
+    "stock": {
+      "accessibility_label": "End sample fast End sample fast",
+      "frame_points": [
+        16.0,
+        466.0,
+        317.0,
+        110.0
+      ],
+      "geometry_sha256": "f8cc75c867d6c1fa1660af9cdbf95e24791c4a67ee5b8366ccd3d6c22a902c09",
+      "log_sha256": "dc26efc7cc84e222b7c19bc9582eb2e2721eba12f42c5c1f0921939648e3db65",
+      "original_screenshot": "stock/attachments/957B823A-7D8E-434B-A6E4-A3C69534136C.png",
+      "pixels": {
+        "glyph_candidate_row_intervals_inclusive": [
+          [
+            932,
+            973
+          ],
+          [
+            1005,
+            1080
+          ],
+          [
+            1129,
+            1151
+          ]
+        ],
+        "red_capsule_row_intervals_inclusive": [
+          [
+            932,
+            1151
+          ]
+        ],
+        "roi_pixel_bounds": [
+          32,
+          932,
+          666,
+          1152
+        ]
+      },
+      "screenshot_sha256": "4a650bd7535901c83a146e1ea39381b2bc369facb743b18f8ddf650b9a9f5eb9",
+      "simulator": {
+        "architecture": "arm64",
+        "deviceId": "9E6C65C0-043C-4A91-B8E5-8C5DA90D7E58",
+        "deviceName": "Weight Loss P0 constrained layout",
+        "modelName": "iPhone SE (3rd generation)",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "source_sha256": "sha256:7042bb0e03c62c9f706408be1acea5c210bdb462a63aaca420c127300a5192ef",
+      "summary_sha256": "8e707619bc85f90cc273042e8d49a8e2c6f4576e476b4376c2cef9d7cdc05e95",
+      "test_exit": 0,
+      "visual_observation": "Three lines. Upper ‘End sample’ is clipped at the top, middle ‘fast End’ fully shown, lower ‘sample fast’ clipped at the bottom."
+    },
+    "vertical-sizing": {
+      "accessibility_label": "End sample fast End sample fast",
+      "frame_points": [
+        16.0,
+        466.0,
+        337.5,
+        77.5
+      ],
+      "geometry_sha256": "6523808a821fd9615e7468ca89ad211ed9ed06719dcea5d1b1aab5c515c5e493",
+      "log_sha256": "83e20aeef7bdfb0a09fdd2002d5698708fa5568f3a06ea749f4128875f4ba2c8",
+      "original_screenshot": "vertical-sizing/attachments/0D4087E1-9C19-4BCE-AF10-F360D4E8FD87.png",
+      "pixels": {
+        "glyph_candidate_row_intervals_inclusive": [
+          [
+            973,
+            1064
+          ]
+        ],
+        "red_capsule_row_intervals_inclusive": [
+          [
+            932,
+            1086
+          ]
+        ],
+        "roi_pixel_bounds": [
+          32,
+          932,
+          707,
+          1087
+        ]
+      },
+      "screenshot_sha256": "0cbae26018681eb6158b72941d59f5530be53fd5be75d520c5cbf33b65a79c5b",
+      "simulator": {
+        "architecture": "arm64",
+        "deviceId": "9E6C65C0-043C-4A91-B8E5-8C5DA90D7E58",
+        "deviceName": "Weight Loss P0 constrained layout",
+        "modelName": "iPhone SE (3rd generation)",
+        "osBuildNumber": "24B8117",
+        "osVersion": "27.2",
+        "platform": "iOS Simulator"
+      },
+      "source_sha256": "sha256:d60a3d3c1478b9bb25d4da96646e66fd0e431a0be0fe4a8c6a3de84a27708229",
+      "summary_sha256": "21a1fb5dd49f84c34ea17a5526fb50b7879f42ad931f23b70080435ceff6c168",
+      "test_exit": 0,
+      "visual_observation": "One line with visible ‘End sample…’. The rest is replaced by the ellipsis."
+    }
+  },
+  "scope": "Historical Debug probe, no visual acceptance assertion or mutation score.",
+  "screen_coordinates": "Original 750 × 1334 RGB PNG, origin top left, 2 px per screen point",
+  "source_diff_verified": {
+    "byte_range": [
+      14819,
+      14823
+    ],
+    "from": "true",
+    "location": "NavigationStudyView.swift:322:76",
+    "point_id": "mut_3038ff33a9a96456",
+    "to": "false"
+  },
+  "standard_and_largest_noncombined_geometry_identical": true,
+  "worktree_revision": "72acea7501035b28ab6bcdb181491b1c9fdac282"
+}
