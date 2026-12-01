@@ -300,6 +300,7 @@ private struct StudyTabs: View {
                     .accessibilityIdentifier("study.clearIdentity")
             }
             .buttonStyle(.bordered)
+            .tint(.primary)
             .padding()
         }
         .safeAreaInset(edge: .top, spacing: 0) {
@@ -321,6 +322,7 @@ private struct StudyTabs: View {
                 .frame(minWidth: 44, minHeight: 44)
         }
         .buttonStyle(.borderedProminent)
+        .tint(Color(red: 191.0 / 255, green: 31.0 / 255, blue: 51.0 / 255))
         .accessibilityIdentifier("today.endSample")
         .accessibilityFocused($focused, equals: .todayEnd)
     }
@@ -362,7 +364,9 @@ private struct StudyTabs: View {
                 Button("Return to Today / End task") { session.send(.syntheticEnd) }
                 notice
             }
-            .buttonStyle(.bordered).padding()
+            .buttonStyle(.bordered)
+            .tint(.primary)
+            .padding()
         }
         .navigationTitle(route.title)
     }
@@ -480,7 +484,9 @@ private struct StudySheet: View {
                     }
                     Text(session.state.notice.copy).accessibilityIdentifier("sheet.notice")
                 }
-                .buttonStyle(.bordered).padding()
+                .buttonStyle(.bordered)
+                .tint(.primary)
+                .padding()
             }
             .scrollDismissesKeyboard(.immediately)
             .navigationTitle("Synthetic editor")
