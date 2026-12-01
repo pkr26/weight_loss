@@ -1,0 +1,77 @@
+{
+  "archived_records_replayed": 114,
+  "discover_sha256": "4395a1c9f1f59e6d903aaa082d7e81a7462a063a9ee099861ff606f50cafc6d9",
+  "earlier_review": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-missing-derivations-review.p78RfYoU/independent-code-review.json",
+  "passing_negative_controls": {
+    "CA": "descriptor_unrecognized",
+    "Compression": "descriptor_unrecognized",
+    "Deriver": "descriptor_unrecognized",
+    "HTTP/1.0 chunked": "unsupported",
+    "HTTP/1.1 missing transfer framing": "unsupported",
+    "HTTP2 chunked": "unsupported",
+    "Sig": "descriptor_unrecognized",
+    "TE and CL both present": "unsupported",
+    "URL": "descriptor_unrecognized",
+    "curl version below minimum": "rejected",
+    "gzip representation": "unsupported",
+    "launch_failed": "transport_unconfirmed",
+    "process_timeout": "transport_unconfirmed",
+    "unversioned message": "unsupported",
+    "{\"content-type\": \"text/x-nix-narinfo\"}": "metadata rejected",
+    "{\"content-type\":[\"bad\\u0000\"]}": "metadata rejected",
+    "{\"content-type\":[\"text/x-nix-narinfo\"],\"Content-Type\":[\"text/plain\"]}": "metadata rejected",
+    "{\"content-type\":[\"text/x-nix-narinfo\"],\"content-length\":[\"12\",\"12\"]}": "metadata rejected",
+    "{invalid": "metadata rejected"
+  },
+  "remaining_false_accepts": {
+    "HTTP2 contains explicit empty content length": {
+      "result": "descriptor_present",
+      "retained_headers": {
+        "content_encoding": "",
+        "content_length": "",
+        "content_type": "text/x-nix-narinfo",
+        "transfer_encoding": "",
+        "version": "2"
+      }
+    },
+    "HTTP2 contains explicit empty transfer encoding": {
+      "result": "descriptor_present",
+      "retained_headers": {
+        "content_encoding": "",
+        "content_length": "",
+        "content_type": "text/x-nix-narinfo",
+        "transfer_encoding": "",
+        "version": "2"
+      }
+    },
+    "HTTP200 attaches a partial representation range": {
+      "result": "descriptor_present",
+      "retained_headers": {
+        "content_encoding": "",
+        "content_length": "",
+        "content_type": "text/x-nix-narinfo",
+        "transfer_encoding": "",
+        "version": "2"
+      }
+    },
+    "fixed recursive CA hash differs from NarHash": {
+      "result": "descriptor_present"
+    },
+    "nonempty references on fixed recursive source control": {
+      "result": "descriptor_present"
+    }
+  },
+  "request-specific_s3_404_differences": {
+    "body_base64": 56,
+    "body_bytes": 28,
+    "body_sha256": 56,
+    "curl_transfer_bytes": 28
+  },
+  "revision": "9cbf44b87014dd9b228fc6c7060c78395db67f79",
+  "role": "independent code review",
+  "scope": "Local replay and malformed transport/descriptor fixtures. No new cache requests, source code retrieval, or signature verification.",
+  "tree": "67fe16502799e11583575eb0bd0975ec4c7c57c0",
+  "uncompressed_receipt_sha256": "659ed236a727ccc8d8c20130583ad448212261c2460e95715bbadf0bd0a3731d",
+  "verdict": "RED",
+  "verified_at_utc": "2026-12-01T23:46:25.754704+00:00"
+}

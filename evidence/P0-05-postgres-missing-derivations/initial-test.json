@@ -1,0 +1,161 @@
+{
+  "controls": {
+    "findings": [
+      {
+        "diagnostic": "cannot spawn curl",
+        "match": false,
+        "name": "curl-process-spawn-OSError-remains-per-lookup-transport-unconfirmed",
+        "outcome": "exception"
+      }
+    ],
+    "matched": 64,
+    "total": 65
+  },
+  "diagnostic_only": [
+    {
+      "match": false,
+      "name": "object-query-checksum-conflicts-with-descriptor-FileHash",
+      "outcome": "condition_unmet"
+    }
+  ],
+  "files": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/archived-observations.json",
+      "sha256": "19966f5bcf17d15932d4776a0de9abbb61be26671d9c4ece95032238200a2e38"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/independent.py",
+      "sha256": "52cca0e57ec0630db8b8db7688547866e648bcbf69f3dae2bba313879bc37f55"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/independent-reconstruction.json",
+      "sha256": "66c6aa8786e0285964bee24a2cd8470358b46a858d54deeab2a0833fee17677b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/pinned-nar-info.cc",
+      "sha256": "58cb22072a0242d43ad61ad89d4f3fe6d197d89fdef0899c6a4eafc2130bd908"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/pinned-Dockerfile-17",
+      "sha256": "4eff99fc93e2c4957d2a866249602f28c3f270f4d9cf775e0be1659e0ba26ff3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/README-narinfo-link-response.txt",
+      "sha256": "4bb96991e2241c7ca3962a2cb60224541404d3c9667d4b80a0a5920fab8a6477"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/README-narinfo-link-status.txt",
+      "sha256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/bounded-live-observations.json",
+      "sha256": "f17112a10e6808035e6433a53997417d0b4ee0ebc50f83586853439e46a19b05"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/bounded-live.py",
+      "sha256": "f81aa3281021c5305bea7962d81d69909cc69253e0b344bdc6dacda628514829"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/controls.json",
+      "sha256": "e7c6e08661d5cf2ac5a8c5e5b912c2870b7f2e59198f0e53c2cb9aee2373f5b2"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/controls.py",
+      "sha256": "68a6b9eec9e2d27d67bb780607a1e49692aa5de0ed8edec8328e0439b4f7c267"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/frozen/evidence/P0-05-postgres-missing-derivations/README.md",
+      "sha256": "2c865c8508ab720b1fd6725f6c2280ea85dfb478a9bd6debd55e512c2b24f9fb"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/frozen/evidence/P0-05-postgres-missing-derivations/discover.py",
+      "sha256": "2deaacce8b6c70d9574a7046fd7aa3fc6c8776bc1b380748547d2074e3bb9b91"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-missing-drv-independent-b1adca3.uwnXYy6I/frozen/evidence/P0-05-postgres-missing-derivations/observations.json.gz",
+      "sha256": "08964e873bfa0c740cd2ccf874787129f68ea02b510398001a423b5f588a165b"
+    }
+  ],
+  "finding_details": [
+    "A spawn OSError aborts probe instead of recording transport_unconfirmed for the attempted store path."
+  ],
+  "independent_reconstruction": {
+    "active_owners_covered_by_matching_nixos_candidates": 38,
+    "actual_archived_404_receipts": 87,
+    "archived_result_by_origin": {
+      "nixos": {
+        "descriptor_present": 25,
+        "not_found": 31
+      },
+      "supabase": {
+        "not_found": 56
+      }
+    },
+    "bounded_live_results": [
+      {
+        "matches_archived_body_sha256": true,
+        "matches_archived_status": true,
+        "origin": "nixos",
+        "result": "descriptor_present",
+        "status": 200,
+        "store_path": "/nix/store/z7c2kqbk0jk2f1hknycri991q5zpbv8a-source"
+      },
+      {
+        "matches_archived_body_sha256": true,
+        "matches_archived_status": true,
+        "origin": "supabase",
+        "result": "descriptor_present",
+        "status": 200,
+        "store_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6"
+      },
+      {
+        "matches_archived_body_sha256": true,
+        "matches_archived_status": true,
+        "origin": "nixos",
+        "result": "descriptor_present",
+        "status": 200,
+        "store_path": "/nix/store/0mljna79fkikcvhmhmx0yiz4i1hsvsgb-nghttp2-1.67.1.drv"
+      },
+      {
+        "matches_archived_body_sha256": true,
+        "matches_archived_status": true,
+        "origin": "nixos",
+        "result": "not_found",
+        "status": 404,
+        "store_path": "/nix/store/3jqxh5bx1dl3ir8r5vwgjp95b59mx2c8-icu4c-75.1.drv"
+      },
+      {
+        "matches_archived_body_sha256": false,
+        "matches_archived_status": true,
+        "origin": "supabase",
+        "result": "not_found",
+        "status": 404,
+        "store_path": "/nix/store/0mljna79fkikcvhmhmx0yiz4i1hsvsgb-nghttp2-1.67.1.drv"
+      },
+      {
+        "matches_archived_body_sha256": false,
+        "matches_archived_status": true,
+        "origin": "supabase",
+        "result": "not_found",
+        "status": 404,
+        "store_path": "/nix/store/3jqxh5bx1dl3ir8r5vwgjp95b59mx2c8-icu4c-75.1.drv"
+      }
+    ],
+    "coordinate_report_sha256": "36478a5c145675f46a89ca74a64dd26d11a29367414bc33393afe9aca616fff1",
+    "discovered_derivations": 56,
+    "known_positive_controls": 2,
+    "matching_nixos_derivation_candidates": 25,
+    "receipt_sha256": "19966f5bcf17d15932d4776a0de9abbb61be26671d9c4ece95032238200a2e38",
+    "registered_active_owners": 72,
+    "scoped_unique_completed_requests": 114
+  },
+  "native_evidence_read": false,
+  "receipt_scope": [
+    "Archived descriptor discovery, not object retrieval or signature validation.",
+    "Separate live six-request GET sample preserves two changed dynamic Supabase error bodies without changing their HTTP status."
+  ],
+  "repository_modified": false,
+  "revision": "b1adca353bfb9977a81aff604da4f215e5438b2d",
+  "scope": "P0-05 missing PostgreSQL derivation cache lookup",
+  "verdict": "RED"
+}

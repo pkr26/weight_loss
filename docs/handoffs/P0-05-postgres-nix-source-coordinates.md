@@ -17,10 +17,12 @@ lack a registered deriver. Every exact resolved source output is absent
 from the Nix copy layer. The follow-up verifies the 23 flat source
 archives and preserves their upstream notice files. A second follow-up
 verifies the 28 recursive source trees. Complete license and
-distribution review remains open.
+distribution review remains open. The cache survey located 25
+descriptors covering 38 of the 72 owners with absent derivations.
 [Report and replay](../../evidence/P0-05-postgres-nix-source-coordinates/README.md)
 · [Flat source notices](P0-05-postgres-flat-source-notices.md)
 · [Recursive source notices](P0-05-postgres-recursive-source-notices.md)
+· [Missing derivation cache lookup](P0-05-postgres-missing-derivations.md)
 
 Earlier checks found weak URL, package and hash validation and missed
 uninspected recipe dependencies. The final verifier retains incomplete

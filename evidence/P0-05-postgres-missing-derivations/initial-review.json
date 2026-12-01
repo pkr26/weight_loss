@@ -1,0 +1,76 @@
+{
+  "curl_probe_invocation": {
+    "argument_count": 22,
+    "content_response_headers_collected": false,
+    "inherited_environment": true
+  },
+  "descriptor_false_accepts": {
+    "CA": {
+      "changed_value": "invalid-address",
+      "state": "descriptor_present"
+    },
+    "Compression": {
+      "changed_value": "invalid-compression",
+      "state": "descriptor_present"
+    },
+    "Deriver": {
+      "changed_value": "../elsewhere.drv",
+      "state": "descriptor_present"
+    },
+    "Sig": {
+      "changed_value": "not-a-signature",
+      "state": "descriptor_present"
+    },
+    "URL": {
+      "changed_value": "nar/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.nar.xz",
+      "state": "descriptor_present"
+    }
+  },
+  "discover_sha256": "2deaacce8b6c70d9574a7046fd7aa3fc6c8776bc1b380748547d2074e3bb9b91",
+  "primary_sources": [
+    "https://raw.githubusercontent.com/NixOS/nix/2.34.6/src/libstore/nar-info.cc",
+    "https://curl.se/docs/manpage.html#--max-filesize"
+  ],
+  "retained_negative_controls": {
+    "HTTP 206": "http_error",
+    "HTTP 403": "access_denied",
+    "HTTP 404": "not_found",
+    "HTTP 429": "rate_limited",
+    "failed transfer with HTTP 404": "transport_unconfirmed",
+    "missing final line": "descriptor_unrecognized",
+    "received bytes above max": "transport_unconfirmed",
+    "transfer body longer than declared receive size": "transport_unconfirmed",
+    "wrong registered path": "descriptor_unrecognized"
+  },
+  "revision": "b1adca353bfb9977a81aff604da4f215e5438b2d",
+  "role": "independent code review",
+  "scope": "Offline review of actual retained public metadata bytes with local fake-process checks. No live cache requests, downloaded NARs, recipe, signature or release conclusions.",
+  "transport_finding": "CURL inherited trust/key-log environment and lacked response header qualification. Documented runnable curl minimum is absent although connected body size limits begin with 8.4 for unknown transfer sizes.",
+  "tree": "c56bb7e0ba09d2686e713a7e3d9f29785f19cc9a",
+  "uncompressed_receipt_sha256": "19966f5bcf17d15932d4776a0de9abbb61be26671d9c4ece95032238200a2e38",
+  "verdict": "RED",
+  "verified": {
+    "derivations": 56,
+    "descriptor_body_field_counts": {
+      "CA": 26,
+      "Compression": 27,
+      "Deriver": 2,
+      "FileHash": 27,
+      "FileSize": 27,
+      "NarHash": 27,
+      "NarSize": 27,
+      "References": 27,
+      "Sig": 27,
+      "StorePath": 27,
+      "URL": 27
+    },
+    "nixos_404s": 31,
+    "nixos_descriptors": 25,
+    "nixos_owner_candidates": 38,
+    "owners": 72,
+    "positive_controls": 2,
+    "response_body_hashes": 114,
+    "supabase_404s": 56
+  },
+  "verified_at_utc": "2026-12-01T23:41:43.445613+00:00"
+}
