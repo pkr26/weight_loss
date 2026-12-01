@@ -42,7 +42,7 @@ Judge the weight-management experience on a full week of normal use, including d
 | Phase | User outcome and evidence to collect |
 | --- | --- |
 | P0 | Review the original native flows for start, early stop, a missed day and choosing a routine without fasting or weigh-ins. Record the comparative tasks and public source limits while P0-05 resolves native tooling and whole-phase mutation coverage. |
-| P1 | In the phone shell, start as a guest and find the first relevant action from Today. Exercise simulator text sizing, accessibility labels and focus, and the optional Meds route with synthetic data. Track the physical VoiceOver walkthrough at P10-03. |
+| P1 | In the phone shell, start as a guest and find the first relevant action from Today. Exercise text sizing, accessibility labels and focus, supported simulator assistive input, and the optional Meds route with synthetic data. Track the physical VoiceOver walkthrough at P10-03. |
 | P2 | Prove that a committed local record survives interruption and that its status is understandable without sign-in. Verify account-free export and lifecycle behavior in their existing packages. |
 | P3 | Demonstrate the fastest safe path to start, stop early and correct a fast. Verify relaunch, offline use and reminder cancellation in the simulator and integration suite. Record physical checks for P10-03. |
 | P4 | Demonstrate optional weight and habit entry, a clean hidden-weight experience and clear source labels. Review Meds separately under its qualified gates. |

@@ -94,11 +94,15 @@ These commands check documentation, requirement and roadmap coverage, dependenci
 Run the available P0 component checks from the project root. Send new output to a fresh scratch directory and preserve the archived reports.
 
 ```sh
-p0_output=$(mktemp -d "${TMPDIR:-/tmp}/weight-loss-p0.XXXXXX")
 python3 scripts/validate_contracts.py
 python3 -m unittest discover -s Resources/Review -v
-python3 scripts/doctor.py --config config/toolchain.P0-local.json --output "$p0_output/doctor.json"
-python3 scripts/mutation_test.py --plan config/mutation-plan.P0-python-prerequisites.json --output "$p0_output/python-prerequisites.json"
+if p0_output=$(mktemp -d "${TMPDIR:-/tmp}/weight-loss-p0.XXXXXX"); then
+  python3 scripts/doctor.py --config config/toolchain.P0-local.json --output "$p0_output/doctor.json"
+  python3 scripts/mutation_test.py --plan config/mutation-plan.P0-python-prerequisites.json --output "$p0_output/python-prerequisites.json"
+else
+  printf '%s\n' 'Could not create a directory for P0 reports.' >&2
+  false
+fi
 ```
 
 The reference doctor reports unresolved locks with a nonzero exit. The Python
