@@ -3,7 +3,8 @@
 Exercise Bold Text, Differentiate Without Color and Reduce Motion on an
 owned compact iPhone simulator. Use actual switches in the iOS Settings
 app. Record the stock settings, each individual switch enabled, all three
-enabled together and all switches restored. For every case, verify that
+enabled together and all switches restored. Require all three switches
+already off at stock, with no taps to change them. For every case, verify that
 End fits in the viewport, meets the 44-point target minimum, exposes its
 label and reaches the expected synthetic notice.
 [Display settings](https://support.apple.com/en-us/111773)
@@ -22,7 +23,8 @@ Build the existing NavigationStudy scheme in Release and run only
 `testSystemAccessibilitySettingsKeepEndAvailable` on the owned simulator.
 Retain the actual system appearance, contrast and text size. Retain the
 exited XCTest bundle, Settings switch observations and all six app-process
-JSON snapshots. Require the UIKit and SwiftUI flags to match each case.
+JSON snapshots. Check the snapshots after XCTest exits. Require exactly
+one snapshot per case and the expected UIKit and SwiftUI flags in each.
 Use separate independent review and testing on the same final revision.
 The first replay verified the stock and individual flags and End actions.
 The combined case's Accessibility tap remained on the Settings root.

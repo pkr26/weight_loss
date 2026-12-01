@@ -15,14 +15,16 @@ extension NavigationStudyUITests {
         ]
         for item in cases {
             try XCTContext.runActivity(named: item.label) { _ in
+                let mayChange = item.label != "stock"
                 settings.activate()
                 try openAccessibilitySettings(settings)
                 try openSettingsRow("Display & Text Size", in: settings)
-                try setAccessibilitySwitch("Bold Text", to: item.bold, in: settings)
-                try setAccessibilitySwitch("Differentiate Without Color", to: item.differentiate, in: settings)
+                try checkAccessibilitySwitch("Bold Text", expected: item.bold, mayChange: mayChange, in: settings)
+                try checkAccessibilitySwitch("Differentiate Without Color", expected: item.differentiate,
+                                             mayChange: mayChange, in: settings)
                 try goBackInSettings(to: "Accessibility", in: settings)
                 try openSettingsRow("Motion", in: settings)
-                try setAccessibilitySwitch("Reduce Motion", to: item.motion, in: settings)
+                try checkAccessibilitySwitch("Reduce Motion", expected: item.motion, mayChange: mayChange, in: settings)
                 try goBackInSettings(to: "Accessibility", in: settings)
                 try goBackInSettings(to: "Settings", in: settings)
                 try verifyEndWithSystemSettings(caseID: item.label)
@@ -82,7 +84,8 @@ extension NavigationStudyUITests {
         }
     }
 
-    private func setAccessibilitySwitch(_ title: String, to enabled: Bool, in settings: XCUIApplication) throws {
+    private func checkAccessibilitySwitch(_ title: String, expected enabled: Bool,
+                                          mayChange: Bool, in settings: XCUIApplication) throws {
         let row = settings.switches.matching(identifier: title).firstMatch
         let switchRow = try revealSettingsElement(row, in: settings, title: title)
         let nestedSwitch = switchRow.switches.firstMatch
@@ -93,6 +96,10 @@ extension NavigationStudyUITests {
             return
         }
         if current != desired {
+            guard mayChange else {
+                XCTFail("Expected the stock \(title) switch to already be off")
+                throw MissingControl.unavailable
+            }
             control.tap()
         }
         let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", desired), object: control)
