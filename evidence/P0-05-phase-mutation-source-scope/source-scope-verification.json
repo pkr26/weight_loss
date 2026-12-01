@@ -1,0 +1,96 @@
+{
+  "commit": "4b3dbe14aeda0ba14f8f62a778fa0b06b4ba8d6e",
+  "independently_reconstructed_paths": [
+    "Prototypes/Navigation/PrototypeApp/NavigationStudyApp.swift",
+    "Prototypes/Navigation/Sources/NavigationState/NavigationState.swift",
+    "Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift",
+    "Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift",
+    "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift",
+    "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift",
+    "Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift",
+    "output/ios-implementation-map.html",
+    "scripts/adapt_swift_host_evidence.py",
+    "scripts/doctor.py",
+    "scripts/mutation_test.py",
+    "scripts/mutation_unittest.py",
+    "scripts/phase_gate.py",
+    "scripts/render_implementation_map.py",
+    "scripts/validate_contracts.py",
+    "scripts/validate_plan.py"
+  ],
+  "matched_P0_source_counts": {
+    "python": 8,
+    "swift_host": 5,
+    "swift_native": 3,
+    "browser": 1
+  },
+  "omitted_subset_path": "Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift",
+  "syntax": "actual gate CLI with synthetic reports/packages only",
+  "checks": {
+    "exact_configured_scope": {
+      "phase": "P0",
+      "passed": true,
+      "blockers": []
+    },
+    "same_roster_reordered": {
+      "phase": "P0",
+      "passed": true,
+      "blockers": []
+    },
+    "duplicate_plan_source": {
+      "phase": "P0",
+      "passed": false,
+      "blockers": [
+        "mixed mutation source scope is incomplete, overlapping, or unexpected"
+      ]
+    },
+    "empty_configured_scope": {
+      "phase": "P0",
+      "passed": false,
+      "blockers": [
+        "phase mutation source paths differ from the required inventory"
+      ]
+    },
+    "null_configured_scope": {
+      "phase": "P0",
+      "passed": false,
+      "blockers": [
+        "phase mutation source paths differ from the required inventory"
+      ]
+    },
+    "nonlist_configured_scope": {
+      "phase": "P0",
+      "passed": false,
+      "blockers": [
+        "phase mutation source paths differ from the required inventory"
+      ]
+    },
+    "duplicate_configured_path": {
+      "phase": "P0",
+      "passed": false,
+      "blockers": [
+        "phase mutation source paths differ from the required inventory"
+      ]
+    },
+    "absent_scope_with_configured_operator_inventory": {
+      "phase": "P0",
+      "passed": false,
+      "blockers": [
+        "phase mutation source paths differ from the required inventory"
+      ]
+    },
+    "clean_legacy_subset": {
+      "phase": "P0",
+      "passed": true,
+      "blockers": []
+    },
+    "valid_subset_blocked_by_actual_policy": {
+      "phase": "P0",
+      "passed": false,
+      "blockers": [
+        "phase mutation source paths differ from the required inventory"
+      ]
+    }
+  }
+}
