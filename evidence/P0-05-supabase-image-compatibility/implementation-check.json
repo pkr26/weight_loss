@@ -1,0 +1,36 @@
+{
+  "executable_versions": {
+    "postgres": "postgres (PostgreSQL) 17.6",
+    "edge_runtime": "edge-runtime 0.1.0\ndeno 2.1.4 (release, aarch64-unknown-linux-gnu)"
+  },
+  "actual_local_docker_identities": [
+    {
+      "image": "postgres",
+      "docker_local_id": "sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+      "repo_digests": [
+        "public.ecr.aws/supabase/postgres@sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9"
+      ],
+      "platform": "linux/arm64"
+    },
+    {
+      "image": "edge_runtime",
+      "docker_local_id": "sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+      "repo_digests": [
+        "public.ecr.aws/supabase/edge-runtime@sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899"
+      ],
+      "platform": "linux/arm64"
+    }
+  ],
+  "edge_http": {
+    "status": 200,
+    "body": "weight-loss-p0-edge-v1\n",
+    "input_sha256": "e94faa3da5043d88170e9ace5ebfe0b3480f36669966534d28706f024e6a361e",
+    "content_type": "text/plain; charset=utf-8",
+    "published_ports": [],
+    "mounts": [],
+    "network_mode": "none"
+  },
+  "containers_remaining": 0,
+  "volumes_remaining": 0,
+  "guest_state_after_stop": "Stopped"
+}

@@ -1,0 +1,55 @@
+{
+  "tested_commit": "885644ff6ca4ed263c4dd8d16a8ff96965dabded",
+  "actual_runtime_receipt_sha256": "e2390ceb4009e5927ac058e3e60394b184323ead2b806fc4c9c7d9fa01603fa3",
+  "actual_registry_receipt_sha256": "559a83fc0b9b99a6e4bc1cf151f3f8c2ca1c5459d6e9cf90e794020d64d92735",
+  "raw_http_response_sha256": "ed451e61e95f963a734aa4a71cfc3404df82eb83628c9a20907d8b24a8b544be",
+  "image_ids_and_versions": {
+    "identities": {
+      "postgres": {
+        "registry_ref": "public.ecr.aws/supabase/postgres@sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+        "docker_local_id": "sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+        "repo_digests": [
+          "public.ecr.aws/supabase/postgres@sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9"
+        ],
+        "local_platform": [
+          "linux",
+          "arm64"
+        ]
+      },
+      "edge_runtime": {
+        "registry_ref": "public.ecr.aws/supabase/edge-runtime@sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+        "docker_local_id": "sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+        "repo_digests": [
+          "public.ecr.aws/supabase/edge-runtime@sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899"
+        ],
+        "local_platform": [
+          "linux",
+          "arm64"
+        ]
+      }
+    },
+    "actual_executable_versions": {
+      "postgres": "postgres (PostgreSQL) 17.6",
+      "edge_runtime": "edge-runtime 0.1.0\ndeno 2.1.4 (release, aarch64-unknown-linux-gnu)"
+    },
+    "fixture_sha256": "e94faa3da5043d88170e9ace5ebfe0b3480f36669966534d28706f024e6a361e",
+    "edge_result": "HTTP 200 expected body and type",
+    "edge_network": "none",
+    "edge_mount_count": 0,
+    "published_ports": 0,
+    "edge_request_attempt": 1,
+    "remaining_containers": 0,
+    "remaining_volumes": 0,
+    "registry_receipt_sha256": "559a83fc0b9b99a6e4bc1cf151f3f8c2ca1c5459d6e9cf90e794020d64d92735"
+  },
+  "only_primary_source_license_blobs_verified": true,
+  "image_count_before_pulls": 0,
+  "earlier_bounded_database_release_agrees_on_17_6": true,
+  "guest_cleanup_confirmed": true,
+  "unowned_profile_configuration_unchanged": true,
+  "engine_and_vm_host_executables": {
+    "colima": "colima version v0.10.3\ngit commit: 00f6c297e92a82c04a4ab507db0a61435650d7e8",
+    "lima": "limactl version 2.2.0",
+    "docker_cli": "Docker version 29.5.2, build 79eb04c7d8"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "supabase_cli": {
+    "version": "2.118.0",
+    "binary_sha256": "8bcf9b109b24094feaf89e35c2d10d01d3dde50cc2a960116bd151537c2908c4",
+    "embedded_edge_image": "supabase/edge-runtime:v1.76.2"
+  },
+  "images": {
+    "postgres": {
+      "source_license": "PostgreSQL",
+      "license_url": "https://raw.githubusercontent.com/supabase/postgres/18464f5d928cc2bfb2f9d5b018894d808f5c705f/LICENSE",
+      "license_git_blob": "ab15a1ed6a7cc34c8c22305d74c818248ca40ea4",
+      "license_sha256": "fd313c784c2e3c964fe043fdb7bcffa8f84627d53d2cf3a61c61586ff6c3f4c1",
+      "registry_index": "sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+      "arm64_manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+      "arm64_config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+      "platform": "linux/arm64",
+      "layer_count": 29,
+      "tag_response_digest_header": null,
+      "manifest_response_digest_header": null
+    },
+    "edge_runtime": {
+      "source_license": "MIT",
+      "license_url": "https://raw.githubusercontent.com/supabase/edge-runtime/db47af5264be7a6e649d9488cc4f3f0da16ff875/LICENSE",
+      "license_git_blob": "250eef817304b9e14619a97e1e69c3cdd1fc55c8",
+      "license_sha256": "c193d1326893d9a2ab6adbd58b472acb49ddabe9c4d58cc93d0384f60a484221",
+      "registry_index": "sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+      "arm64_manifest": "sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+      "arm64_config": "sha256:4f0facc86dfcbba641b93f47fd5e6ce568c1a813013ad122cd7d3320e27659b7",
+      "platform": "linux/arm64",
+      "layer_count": 6,
+      "tag_response_digest_header": null,
+      "manifest_response_digest_header": null
+    }
+  }
+}
