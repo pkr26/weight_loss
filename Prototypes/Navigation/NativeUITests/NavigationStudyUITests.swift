@@ -377,6 +377,73 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertEqual(field.value as? String, "warm draft kept")
     }
 
+#if DEBUG && targetEnvironment(simulator)
+    func testRootFocusRequestsFollowTheSheetAndReviewLifecycle() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["NAVIGATION_STUDY_TEST_ROOT_FOCUS"] = "1"
+        app.launch()
+        defer { app.terminate() }
+        try tap(app.buttons["layout.provisionalA"], in: app)
+
+        let caption = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@", "study.layout")).firstMatch
+        let addButton = app.buttons["global.add"]
+        let chooser = app.buttons["add.food"]
+        try tap(app.tabBars.buttons["Explore"], in: app)
+        XCTAssertTrue(app.navigationBars["Explore"].waitForExistence(timeout: 5))
+        let beforeChooser = focusRequests(caption, endingWith: "explore)")
+
+        try tap(addButton, in: app)
+        XCTAssertTrue(chooser.waitForExistence(timeout: 5))
+        try tap(app.buttons["Cancel"], in: app)
+        XCTAssertTrue(chooser.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Explore"].isSelected)
+        let afterChooser = focusRequests(caption, endingWith: "tabs: globalAdd")
+        XCTAssertEqual(Array(afterChooser.dropFirst(beforeChooser.count)), ["sheet: released", "tabs: globalAdd"],
+                       "Add must release root focus while the chooser is open and request Add after dismissal")
+
+        try tap(addButton, in: app)
+        try tap(chooser, in: app)
+        let field = node(app, "editor.text")
+        try tap(field, in: app)
+        field.typeText("synthetic focus draft")
+        try openStudyURL("history")
+        let review = app.alerts["Resolve synthetic food draft"].firstMatch
+        try tap(review.buttons["Cancel"], in: app)
+        XCTAssertTrue(review.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.typeText(" kept")
+        XCTAssertEqual(field.value as? String, "synthetic focus draft kept")
+
+        try tap(app.buttons["editor.endSample"], in: app)
+        XCTAssertTrue(field.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
+        let afterEnd = focusRequests(caption, endingWith: "tabs: todayEnd")
+        let editorRequests = afterEnd.dropFirst(afterChooser.count)
+        XCTAssertEqual(Array(editorRequests.prefix(2)), ["sheet: released", "sheet review: released"],
+                       "The editor and its review must release root focus while the sheet stays open")
+        XCTAssertTrue(editorRequests.dropFirst(2).allSatisfy { $0 == "tabs: todayEnd" },
+                      "After End, root focus requests must target Today End")
+
+        try tap(app.buttons["today.food"], in: app)
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "synthetic focus draft kept")
+        try tap(app.buttons["editor.keep"], in: app)
+    }
+
+    private func focusRequests(_ caption: XCUIElement, endingWith request: String) -> [String] {
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value ENDSWITH %@", request),
+                                                     object: caption)
+        let result = XCTWaiter.wait(for: [expectation], timeout: 5)
+        let actual = caption.value as? String ?? ""
+        let trace = XCTAttachment(string: actual)
+        trace.name = "Root focus requests through \(request)"
+        trace.lifetime = .keepAlways
+        add(trace)
+        XCTAssertEqual(result, .completed, "Expected the actual root focus requests to end with \(request). Seen: \(actual)")
+        return actual.components(separatedBy: " | ").filter { !$0.isEmpty }
+    }
+#endif
+
     func testOSLinksRejectMutationParametersAndRecordIDs() throws {
         let app = try launchFreshStudy()
         try openStudyURL("history")

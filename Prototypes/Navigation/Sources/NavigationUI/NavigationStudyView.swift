@@ -174,6 +174,11 @@ private struct StudyTabs: View {
     @AccessibilityFocusState private var focused: FocusTarget?
     @FocusState private var linkFocused: Bool
     @State private var linkText = "prototype-nav://open/history"
+#if DEBUG && targetEnvironment(simulator)
+    @State private var rootFocusRequests: [String]? = ProcessInfo.processInfo.environment[
+        "NAVIGATION_STUDY_TEST_ROOT_FOCUS"
+    ].map { _ in [] }
+#endif
 
     var body: some View {
         VStack(spacing: 0) {
@@ -187,10 +192,7 @@ private struct StudyTabs: View {
             .frame(maxWidth: .infinity)
             .background(.yellow.opacity(0.18))
             .accessibilityIdentifier("study.banner")
-            Text(session.state.layout.label)
-                .font(.caption)
-                .padding(.horizontal)
-                .accessibilityIdentifier(layoutAccessibilityIdentifier)
+            layoutCaption
             TabView(selection: Binding(get: { session.state.selected }, set: { session.send(.select($0)) })) {
                 ForEach(session.state.destinations, id: \.self) { destination in
                     NavigationStack(path: Binding(
@@ -243,10 +245,10 @@ private struct StudyTabs: View {
         .modifier(DraftResolutionPrompt(session: session, inSheet: false))
         .onChange(of: session.state.focus) { _, _ in restoreRootFocus() }
         .onChange(of: session.state.presentation != nil) { _, presented in
-            if presented { focused = nil }
+            if presented { requestRootFocus(nil) }
         }
         .onChange(of: session.state.pending != nil || session.identityClearReview) { _, reviewing in
-            if reviewing { focused = nil } else { restoreRootFocus() }
+            if reviewing { requestRootFocus(nil) } else { restoreRootFocus() }
         }
         .onChange(of: session.state.studyIdentity) { _, _ in linkText = "prototype-nav://open/history" }
     }
@@ -346,6 +348,22 @@ private struct StudyTabs: View {
         return identifier
     }
 
+    @ViewBuilder private var layoutCaption: some View {
+        let caption = Text(session.state.layout.label)
+            .font(.caption)
+            .padding(.horizontal)
+            .accessibilityIdentifier(layoutAccessibilityIdentifier)
+#if DEBUG && targetEnvironment(simulator)
+        if let rootFocusRequests {
+            caption.accessibilityValue(rootFocusRequests.joined(separator: " | "))
+        } else {
+            caption
+        }
+#else
+        caption
+#endif
+    }
+
     private func routeDetail(_ route: Route) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -397,7 +415,19 @@ private struct StudyTabs: View {
     private func restoreRootFocus() {
         guard session.state.presentation == nil, session.state.pending == nil,
               !session.identityClearReview else { return }
-        focused = session.state.focus
+        requestRootFocus(session.state.focus)
+    }
+
+    private func requestRootFocus(_ target: FocusTarget?) {
+        focused = target
+#if DEBUG && targetEnvironment(simulator)
+        if let rootFocusRequests {
+            let surface = session.state.presentation.map { _ in "sheet" } ?? "tabs"
+            let phase = session.state.pending.map { _ in "\(surface) review" } ?? surface
+            let request = target.map { String(describing: $0) } ?? "released"
+            self.rootFocusRequests = Array((rootFocusRequests + ["\(phase): \(request)"]).suffix(16))
+        }
+#endif
     }
 }
 
