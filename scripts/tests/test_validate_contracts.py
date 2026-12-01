@@ -427,6 +427,12 @@ class ContractSuiteTests(unittest.TestCase):
         self.assertEqual(contracts.parse_wire_json(r'{"\ud83d\ude00":"\ud83d\ude00"}'),
                          {"😀": "😀"})
 
+    def test_raw_json_highest_surrogate_boundary(self):
+        with self.assertRaisesRegex(contracts.ContractError, "invalid JSON string"):
+            contracts.parse_wire_json(r'{"x":"\udfff"}')
+        self.assertEqual(contracts.parse_wire_json(r'{"x":"\udbff\udfff"}'),
+                         {"x": "\U0010ffff"})
+
     def test_raw_integer_digit_bound_is_independent_of_python_limit(self):
         for sign in ("", "-"):
             with self.subTest(sign=sign):
