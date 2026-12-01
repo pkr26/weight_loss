@@ -41,7 +41,7 @@ def main(socket, action, destination):
     headers = record.with_suffix(".headers")
     record.with_suffix(".request").write_bytes(request)
     response = subprocess.run([
-        "/usr/bin/curl", "--http2-prior-knowledge", "--unix-socket", socket,
+        "/usr/bin/curl", "-q", "--noproxy", "*", "--http2-prior-knowledge", "--unix-socket", socket,
         "--silent", "--show-error", "--fail", "--max-time", "5",
         "-H", "Content-Type: application/grpc", "-H", "TE: trailers",
         "--dump-header", str(headers), "--data-binary", "@-",

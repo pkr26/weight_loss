@@ -40,6 +40,15 @@ extension NavigationStudyUITests {
             try requestHIDKeys("stock-escape")
             app.launch()
             try verifyPrintableKeys(in: app)
+            app.terminate()
+            settings.activate()
+            try XCTContext.runActivity(named: "Resume from both intermediate Settings pages") { _ in
+                try openSystemKeyboardAccess(settings)
+                try goBackInSettings(to: "Keyboards & Typing", in: settings)
+                try openSystemKeyboardAccess(settings)
+                try goBackInSettings(to: "Keyboards & Typing", in: settings)
+                try goBackInSettings(to: "Accessibility", in: settings)
+            }
         } catch {
             try restoreSystemKeyboardAccess(settings, after: app)
             throw error

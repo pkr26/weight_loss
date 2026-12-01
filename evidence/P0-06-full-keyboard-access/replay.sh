@@ -10,6 +10,11 @@ fi
 output=$(cd "$1" && pwd -P)
 revision=$(git rev-parse --verify "$2^{commit}")
 method=$3
+recorded_script='evidence/P0-06-full-keyboard-access/replay.sh'
+if ! git show "$revision:$recorded_script" | cmp -s - "$0"; then
+    printf 'Replay script must match revision %s\n' "$revision" >&2
+    exit 2
+fi
 case "$method" in
     testFullKeyboardAccessReachesAndActivatesEnd|testKeyboardEventsCanOpenAStudyLayout)
         [[ $# -eq 3 ]] || exit 2
@@ -19,7 +24,11 @@ case "$method" in
         [[ $# -eq 4 ]] || exit 2
         vendor=$(cd "$4" && pwd -P)
         test -x "$vendor/companion/idb_companion"
-        test -f "$vendor/site-packages/idb/grpc/idb_pb2.py"
+        schema="$vendor/site-packages/idb/grpc/idb_pb2.py"
+        actual_companion=$(shasum -a 256 < "$vendor/companion/idb_companion")
+        actual_schema=$(shasum -a 256 < "$schema")
+        test "${actual_companion%% *}" = 7ef994b685f2b675a00b8c3ed7390db4e73fb526aedd36e3cfba3cae446f01e5
+        test "${actual_schema%% *}" = 0617f5e20559e15fc10a86e87b5a04e910169986369ced08c351f2f9d29e32e7
         ;;
     *) exit 2 ;;
 esac
@@ -28,6 +37,10 @@ execution=$(mktemp -d "$output/run.XXXXXXXX")
 printf '%s\n' "$execution"
 git rev-parse "$revision:Prototypes/Navigation" > "$execution/source-tree.txt"
 printf '%s\n' "$revision" > "$execution/revision.txt"
+if [[ -n "$vendor" ]]; then
+    printf '%s  companion/idb_companion\n%s  site-packages/idb/grpc/idb_pb2.py\n' \
+        "${actual_companion%% *}" "${actual_schema%% *}" > "$execution/vendor-sha256.txt"
+fi
 mkdir "$execution/source" "$execution/evidence"
 git archive "$revision:Prototypes/Navigation" | tar -x -C "$execution/source"
 git archive "$revision:evidence" P0-06-system-accessibility-settings/AccessibilitySettingsTests.swift \
@@ -46,16 +59,23 @@ socket_directory=''
 companion_pid=''
 listener_pid=''
 clean_up() {
-    if [[ -n "$listener_pid" ]]; then kill "$listener_pid" 2>/dev/null || true; fi
-    if [[ -n "$companion_pid" ]]; then kill "$companion_pid" 2>/dev/null || true; fi
-    if [[ -n "$socket_directory" ]]; then
-        rm -f "$socket_directory/hid.sock"
-        rmdir "$socket_directory"
-    fi
+    local original_exit=$? failed=0 pid
+    for pid in "$listener_pid" "$companion_pid"; do
+        if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi
+    done
+    for pid in "$listener_pid" "$companion_pid"; do
+        if [[ -n "$pid" ]]; then wait "$pid" 2>/dev/null || true; fi
+    done
     if [[ -n "$device" ]]; then
         xcrun simctl shutdown "$device" > "$execution/shutdown.log" 2>&1 || true
-        xcrun simctl delete "$device" > "$execution/delete.log" 2>&1
+        xcrun simctl delete "$device" > "$execution/delete.log" 2>&1 || failed=1
     fi
+    if [[ -n "$socket_directory" ]]; then
+        rm -f "$socket_directory/hid.sock" || failed=1
+        rmdir "$socket_directory" || failed=1
+    fi
+    printf '%s\n' "$failed" > "$execution/cleanup-exit.txt"
+    if (( original_exit == 0 && failed != 0 )); then exit 1; fi
 }
 trap clean_up EXIT
 

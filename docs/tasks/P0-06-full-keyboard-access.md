@@ -48,7 +48,7 @@ require a verified vendor directory as the fourth argument.
 | `testFullKeyboardAccessReachesAndActivatesEnd` | Failure on layout focus; the actual switch is restored. |
 | `testKeyboardEventsCanOpenAStudyLayout` | Failure on layout activation; the actual switch is restored. |
 | `testFullKeyboardAccessWithSimulatorHID` | Failure on layout activation; the actual switch is restored. |
-| `testSimulatorHIDStockAndPrintableControls` | Pass for literal printable key delivery and Settings readback. Independently compare the Settings images for Full Keyboard Access focus. |
+| `testSimulatorHIDStockAndPrintableControls` | Pass for literal printable key delivery, navigation from both intermediate Settings pages, and switch readback. Independently compare the Settings images for Full Keyboard Access focus. |
 
 Use official idb v1.8.0 release `6109eb239979a5ff2550f86502307d0afb5c6889`.
 Verify archive SHA-256 before extracting. Extract the companion archive
@@ -59,7 +59,9 @@ paths. Keep the generated protobuf module and the pure Python `google`
 package. Reject absolute paths and parent traversal. The
 [HID probe client](../../evidence/P0-06-full-keyboard-access/hid-probe-client.py)
 uses the generated schema and host curl's HTTP/2 support over a private
-Unix socket. [Official vendor release](https://github.com/meta/idb/releases/tag/v1.8.0)
+Unix socket. The runner also verifies the installed companion and
+generated schema, and records both digests in each HID replay.
+[Official vendor release](https://github.com/meta/idb/releases/tag/v1.8.0)
 
 | Release archive | SHA-256 |
 | --- | --- |
