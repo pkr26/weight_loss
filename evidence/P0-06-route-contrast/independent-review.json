@@ -1,0 +1,22 @@
+{
+  "revision": "e73e0d567d54004f1e5fb2af2e128815d3a80474",
+  "native_source_tree": "0fa167f35b394d8a74ed25c9240e4c0db4d4e1cf",
+  "reviewer": "/root/execution_review",
+  "tester": "/root/native_audit",
+  "review_verdict": "GREEN",
+  "test_verdict": "GREEN",
+  "scope": "Measured contrast on the sampled simulator study routes and associated native behaviors",
+  "configurations": ["normal light", "normal dark", "increased light", "increased dark", "combined light"],
+  "measured_targets_per_configuration": 19,
+  "independent_test_sha256": "2697afc7b7a0a7c960d18917b532133fe50f7254919ca0a347023a73e6f9c3e5",
+  "checks": [
+    "Actual low contrast corrected on the End and bordered action labels, native tabs and permanent Draft text",
+    "State handlers, accessible control identities, tab selection, End sizing and editor binding/focus preserved",
+    "All 95 raw measurements recomputed from unrounded sRGB and intended glyph/fill witnesses inspected",
+    "Five UI test passes and independent exact device disposal receipts, with combined flags enabled and restored",
+    "Five additional compact Dark native tests passed outside the capture harness",
+    "Earlier failed contrast values and sampling errors retained without admission"
+  ],
+  "physical_verification_complete": false,
+  "current_native_mutation_complete": false
+}

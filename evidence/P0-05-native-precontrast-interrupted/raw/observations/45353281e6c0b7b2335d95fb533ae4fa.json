@@ -1,0 +1,181 @@
+{
+  "mutationID" : "mut_066a38e9a3cb3c62",
+  "observations" : {
+    "build" : {
+      "outcome" : {
+        "succeeded" : {
+          "buildProductHash" : "sha256:3e3dff4452e167b701ace3b0f523af8cc74c7bc6e53137f28eec84ecf439d834",
+          "command" : {
+            "arguments" : [
+              "-project",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/NavigationStudy.xcodeproj",
+              "build-for-testing",
+              "-scheme",
+              "NavigationStudy",
+              "-destination",
+              "platform=iOS Simulator,id=5FF4FF43-371E-4EB6-B21D-3CF0D134D8B5",
+              "-derivedDataPath",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/DerivedData"
+            ],
+            "durationSeconds" : 8.634672999382019,
+            "environmentOverrides" : {
+
+            },
+            "executable" : "/usr/bin/xcodebuild",
+            "exitCode" : 0,
+            "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05"
+          }
+        }
+      }
+    },
+    "confirmations" : [
+
+    ],
+    "coverage" : {
+      "mutatedLineWasExecuted" : true,
+      "source" : "xcodebuild-xccov-per-test"
+    },
+    "plannedMutation" : {
+      "mutationID" : "mut_066a38e9a3cb3c62",
+      "planID" : "plan_84852195274eb36f",
+      "pointDigest" : "sha256:c28adc17baefa7f3cb6302c887efe92b60c6f5c81163ed12e17116c05094c841",
+      "workUnitID" : "ade04fca6546f14a"
+    },
+    "sourceApplication" : {
+      "applied" : {
+        "_0" : {
+          "applicationEvidence" : {
+            "isolated" : {
+              "_0" : {
+                "buildProductDiffersFromBaseline" : {
+                  "baselineHash" : "sha256:28aec7c7f600fd1391a05cedc8b986db57559277374714ef6fcdc0b4419bcb2c",
+                  "mutantHash" : "sha256:3e3dff4452e167b701ace3b0f523af8cc74c7bc6e53137f28eec84ecf439d834"
+                }
+              }
+            }
+          },
+          "buildCommand" : {
+            "arguments" : [
+              "-project",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/NavigationStudy.xcodeproj",
+              "build-for-testing",
+              "-scheme",
+              "NavigationStudy",
+              "-destination",
+              "platform=iOS Simulator,id=5FF4FF43-371E-4EB6-B21D-3CF0D134D8B5",
+              "-derivedDataPath",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/DerivedData"
+            ],
+            "durationSeconds" : 8.634672999382019,
+            "environmentOverrides" : {
+
+            },
+            "executable" : "/usr/bin/xcodebuild",
+            "exitCode" : 0,
+            "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05"
+          },
+          "buildProductHash" : "sha256:3e3dff4452e167b701ace3b0f523af8cc74c7bc6e53137f28eec84ecf439d834",
+          "resultArtifact" : "mut_066a38e9a3cb3c62/mut_066a38e9a3cb3c62.xcresult",
+          "sourceAfterHash" : "sha256:eb3f3a5fc5feb6e4cd26c3d57f868ff001f3069ea1c6e2c85f281ac293654d85",
+          "sourceBeforeHash" : "sha256:d506b477a2baad5a989123005c701bc4b8fdf2ab70e9e90e4bf04f3f2f1e2abd",
+          "sourceDiff" : "--- a/Sources/NavigationUI/NavigationStudyView.swift\n+++ b/Sources/NavigationUI/NavigationStudyView.swift\n@@ -469,7 +469,7 @@\n                         Button(\"Save for study session only\") { session.state.saveEditorForSession() }\n                             .accessibilityIdentifier(\"editor.saveSession\")\n                         Button(\"Discard unsaved changes\", role: .destructive) { session.state.discardEditor() }\n-                        if kind == .medication {\n+                        if kind != .medication {\n                             DisclosureGroup {\n                                 MedicationSetting(session: session)\n                             } label: {\n",
+          "testAttempts" : [
+
+          ],
+          "testCommand" : {
+            "arguments" : [
+              "test-without-building",
+              "-xctestrun",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+              "-destination",
+              "platform=iOS Simulator,id=F0671D6E-7064-483A-AB48-FF247C174D12",
+              "-resultBundlePath",
+              "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/Results/mut_066a38e9a3cb3c62.xcresult",
+              "-collect-test-diagnostics",
+              "never",
+              "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft()"
+            ],
+            "durationSeconds" : 241.1266860961914,
+            "environmentOverrides" : {
+
+            },
+            "executable" : "/usr/bin/xcodebuild",
+            "exitCode" : 65,
+            "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05"
+          }
+        }
+      }
+    },
+    "test" : {
+      "applicationEvidence" : {
+        "isolated" : {
+          "_0" : {
+            "buildProductDiffersFromBaseline" : {
+              "baselineHash" : "sha256:28aec7c7f600fd1391a05cedc8b986db57559277374714ef6fcdc0b4419bcb2c",
+              "mutantHash" : "sha256:3e3dff4452e167b701ace3b0f523af8cc74c7bc6e53137f28eec84ecf439d834"
+            }
+          }
+        }
+      },
+      "execution" : {
+        "attribution" : "standalone",
+        "selectedTests" : [
+          "NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft()",
+          "NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()",
+          "NavigationStudyUITests/NavigationStudyUITests/testDiscardAndRemoveMedsDropsOnlyUnsavedText()",
+          "NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts()",
+          "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage()",
+          "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved()",
+          "NavigationStudyUITests/NavigationStudyUITests/testGlobalAddPreservesDraftAcrossSupportedTabReturn()",
+          "NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()",
+          "NavigationStudyUITests/NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage()",
+          "NavigationStudyUITests/NavigationStudyUITests/testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()",
+          "NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()",
+          "NavigationStudyUITests/NavigationStudyUITests/testSaveAndRemoveMedsPreservesDraftAndRestoresToday()",
+          "NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery()",
+          "NavigationStudyUITests/NavigationStudyUITests/testWarmOSLinkResolvesTheOpenDraftBeforeRouting()"
+        ],
+        "selection" : "restricted"
+      },
+      "run" : {
+        "command" : {
+          "arguments" : [
+            "test-without-building",
+            "-xctestrun",
+            "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+            "-destination",
+            "platform=iOS Simulator,id=F0671D6E-7064-483A-AB48-FF247C174D12",
+            "-resultBundlePath",
+            "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/Results/mut_066a38e9a3cb3c62.xcresult",
+            "-collect-test-diagnostics",
+            "never",
+            "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft()"
+          ],
+          "durationSeconds" : 241.1266860961914,
+          "environmentOverrides" : {
+
+          },
+          "executable" : "/usr/bin/xcodebuild",
+          "exitCode" : 65,
+          "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05"
+        },
+        "diagnosis" : "1 of 1 tests failed, including NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft().",
+        "isBatchAttributedTimeout" : false,
+        "resultArtifactPath" : "file:///Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-after-adaptation.lX1mRHj3/p0-native-campaign.x9Lz1BQs/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/Results/mut_066a38e9a3cb3c62.xcresult",
+        "status" : "failed",
+        "summary" : {
+          "durationSeconds" : 203.8400001525879,
+          "failed" : 1,
+          "failingTests" : [
+            "NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft()"
+          ],
+          "passed" : 0,
+          "total" : 1
+        }
+      }
+    }
+  },
+  "planID" : "plan_84852195274eb36f",
+  "runID" : "654f6886-3351-41ca-8ad7-0ea48b0822a7",
+  "schemaVersion" : 1
+}

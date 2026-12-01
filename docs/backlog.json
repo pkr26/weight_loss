@@ -4278,7 +4278,7 @@
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A pooled attempt stopped at a 25/26 clean baseline with zero mutant observations. The reviewed adaptation fix passed a clean independent 26-case baseline, and a fresh 66-candidate campaign has started. Its complete result and the reviewed combined result are pending. Hosted Apple CI and the remaining bundled PostgreSQL and Edge license attribution are open.",
+      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A pooled attempt stopped at a 25/26 clean baseline with zero mutant observations. The next 66-candidate campaign passed its 26-test baseline and recorded 15 outcomes, including four survivors, before the contrast corrections superseded its app source. It has no score. Repair known gaps and complete a fresh verified campaign on the current source. Hosted Apple CI and remaining bundled PostgreSQL and Edge license attribution are open.",
       "component_reviews": [
         {
           "task_id": "P0-05-edge-elf-dependencies",
@@ -4763,6 +4763,13 @@
           "state": "verified",
           "review_evidence": "evidence/P0-06-locale-presentation/independent-review.json",
           "handoff": "docs/handoffs/P0-06-locale-presentation.md"
+        },
+        {
+          "task_id": "P0-06-route-contrast",
+          "scope": "Nineteen contrast targets measured in five exact Release simulator configurations plus ordinary compact Dark regression checks.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-route-contrast/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-route-contrast.md"
         },
         {
           "task_id": "P0-06-system-dynamic-type",
