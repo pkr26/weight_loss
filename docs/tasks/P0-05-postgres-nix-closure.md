@@ -31,10 +31,10 @@ the comma-joined sorted absolute references. Use semicolons between the
 five fields and no newline. Reject controls changing the path, hash, size,
 references and key for both signers. Retain the signature check for each
 path/key pair and match the two selected public cache records to image rows.
-[Publisher key](https://github.com/supabase/postgres/blob/18464f5d928cc2bfb2f9d5b018894d808f5c705f/Dockerfile-17#L21-L26)
-· [Nix key](https://github.com/NixOS/nix/blob/2.34.6/src/libstore/include/nix/store/globals.hh#L220-L224)
-· [Fingerprint](https://github.com/NixOS/nix/blob/2.34.6/src/libstore/path-info.cc#L39-L45)
-· [Nix32 encoding](https://github.com/NixOS/nix/blob/2.34.6/src/libutil/base-nix-32.cc#L17-L35)
+[Publisher key](https://github.com/supabase/postgres/blob/18464f5d928cc2bfb2f9d5b018894d808f5c705f/Dockerfile-17#L25-L29)
+· [Nix key](https://github.com/NixOS/nix/blob/2.34.6/src/libstore/include/nix/store/globals.hh#L238-L241)
+· [Fingerprint](https://github.com/NixOS/nix/blob/2.34.6/src/libstore/path-info.cc#L43-L49)
+· [Nix32 encoding](https://github.com/NixOS/nix/blob/2.34.6/src/libutil/base-nix-32.cc#L20-L39)
 
 Hash in-image files and record their store output when the basename is
 License, Licence, Copying, Copyright or Notice, optionally followed by a
