@@ -27,6 +27,9 @@ the latest reviewed source and start with no resumed outcomes.
 Keep the reference profile, isolated strategy, two workers and simulator
 pool enabled. Omit `testBatchSize` so the pinned runner can provide a second
 owned simulator. Use a dedicated iPhone 17e seed in the iOS 27.2 runtime.
+Use the reviewed template with `execution.retestKilledMutants` enabled.
+Generate the plan with that same resolved configuration so the terminal
+archive verifier can bind its full configuration and confirmation policy.
 The runner can reap orphan clones. Stop before launching it if any
 `mutantkit-clone-` simulator that could be reaped is unowned or its ownership
 is unverified. Confirm allocation using the console and distinct
@@ -113,6 +116,19 @@ xcrun simctl list devices -j |
 "$mutantkit" run --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" \
   --output "$campaign/results.json" --no-resume --require-healthy-host
+```
+
+From a second shell, after the console shows its first per-test coverage
+counter, run the capture against the current runner directory. This
+opens the completed baseline result and baseline build files only.
+Keep the capture alongside the campaign. Check its retained original
+paths, plan and input hashes against the terminal report before
+admitting any result.
+[Capture task](P0-05-native-confirmed-campaign.md)
+
+```sh
+python3 -B "$repository/evidence/P0-05-native-confirmed-campaign/capture-baseline.py" \
+  --run "$campaign" --output "$campaign/baseline-retained"
 ```
 
 Retain the exact revision, source archive, resolved config, runtime and tool
