@@ -67,6 +67,8 @@ def scan_gosu(layer, path_parts):
         if not path:
             require(member.isdir(), "Tar root must be a directory")
             continue
+        require(len(path) <= len(GOSU_PATH) or path[:len(GOSU_PATH)] != GOSU_PATH,
+                "Unexpected descendants of the gosu executable")
         parent, name = path[:-1], path[-1]
         if name.startswith(".wh."):
             hidden = parent + (name[4:],)
@@ -81,8 +83,6 @@ def scan_gosu(layer, path_parts):
             require(sha256(result).hexdigest() == GOSU_BINARY, "Gosu file digest mismatch")
         elif path == GOSU_PATH[:len(path)]:
             require(member.isdir(), "Gosu parent path is not a directory")
-        elif path[:len(GOSU_PATH)] == GOSU_PATH:
-            raise ValueError("Unexpected descendants of the gosu executable")
     return result
 
 
