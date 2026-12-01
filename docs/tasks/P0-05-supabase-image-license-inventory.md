@@ -19,6 +19,12 @@ including unknowns. Inspect runtime files outside package-manager coverage,
 including the Edge executable and ONNX library. Report what the source
 license and OCI attachment do and do not establish.
 
+Tie the ONNX library to the official NuGet package using the package name,
+version, archive digest and published SHA-512 response metadata. Require a
+byte-identical Linux arm64 library and record the license and third-party
+notice digests from that archive. Keep the remaining native and static
+dependency attribution separate from the ONNX artifact match.
+
 Retain artifact digests, counts and normalized inventory rows. Full raw
 scanner reports stay in scratch with actual paths and digests. No scanners
 or images are added to product code, deployment or P1 integration. Missing
