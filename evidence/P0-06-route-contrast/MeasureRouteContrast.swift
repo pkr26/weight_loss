@@ -56,6 +56,7 @@ struct Measurement: Encodable {
     let region: Region
     let solidBackground: ColorWitness
     let solidGlyph: ColorWitness
+    let adjacentBackgrounds: [ColorWitness]
     let contrast: Double
     let minimumContrast: Double
     let meetsMinimum: Bool
@@ -127,10 +128,60 @@ func relativeLuminance(_ rgb: UInt32) -> Double {
 }
 
 let textKeys: Set<String> = [
-    "endLabel", "foodAction", "todayExplanation", "endOutcome", "keepAction", "saveAction", "draftExplanation",
+    "endLabel", "foodAction", "todayExplanation", "endOutcome", "keepAction", "saveAction", "discardAction",
+    "draftPrompt", "draftExplanation", "tabTodaySelected", "tabExploreUnselected", "tabMeUnselected",
+    "tabMeSelected", "tabTodayUnselected",
     "historyExplanation", "returnEndAction", "missingExplanation", "knownZeroExplanation",
 ]
-let buttonKeys: Set<String> = ["endLabel", "foodAction", "keepAction", "saveAction", "returnEndAction", "addIcon"]
+let insetKeys: Set<String> = ["endLabel", "foodAction", "keepAction", "saveAction", "discardAction",
+                              "draftPrompt", "returnEndAction", "addIcon"]
+
+func contrastRatio(_ first: ColorWitness, _ second: ColorWitness) -> Double {
+    let high = max(first.luminance, second.luminance)
+    let low = min(first.luminance, second.luminance)
+    return (high + 0.05) / (low + 0.05)
+}
+
+func sampleAddIcon(canvas: SRGBCanvas, region: Region) throws -> (ColorWitness, [ColorWitness]) {
+    let centerX = (region.minX + region.maxX) / 2
+    let centerY = (region.minY + region.maxY) / 2
+    let offsetX = (region.maxX - region.minX) / 4
+    let offsetY = (region.maxY - region.minY) / 4
+    guard offsetX > 4, offsetY > 4 else { throw ContrastError("Add icon sample is too small") }
+
+    func patch(x: Int, y: Int) -> Region {
+        Region(minX: x - 4, minY: y - 4, maxX: x + 5, maxY: y + 5)
+    }
+    guard let glyph = canvas.stableColors(in: patch(x: centerX, y: centerY)).first,
+          glyph.count >= 12 else { throw ContrastError("No solid Add symbol at the center of its control") }
+    var backgrounds: [ColorWitness] = []
+    for x in [centerX - offsetX, centerX + offsetX] {
+        for y in [centerY - offsetY, centerY + offsetY] {
+            let colors = canvas.stableColors(in: patch(x: x, y: y))
+            guard !colors.isEmpty else { throw ContrastError("No solid fill near the Add symbol") }
+            backgrounds.append(contentsOf: colors)
+        }
+    }
+    return (glyph, backgrounds)
+}
+
+func sampleTabLabel(canvas: SRGBCanvas, region: Region, label: String) throws -> (ColorWitness, [ColorWitness]) {
+    let margin = max(5, (region.maxX - region.minX) / 10)
+    let leading = Region(minX: region.minX, minY: region.minY, maxX: region.minX + margin, maxY: region.maxY)
+    let trailing = Region(minX: region.maxX - margin, minY: region.minY, maxX: region.maxX, maxY: region.maxY)
+    let leadingColors = canvas.stableColors(in: leading)
+    let trailingColors = canvas.stableColors(in: trailing)
+    let backgrounds = leadingColors + trailingColors
+    guard !leadingColors.isEmpty, !trailingColors.isEmpty,
+          let darkest = backgrounds.map(\.luminance).min(), let lightest = backgrounds.map(\.luminance).max()
+    else { throw ContrastError("No local fill beside tab label \(label)") }
+    let text = Region(minX: leading.maxX, minY: region.minY, maxX: trailing.minX, maxY: region.maxY)
+    let candidates = canvas.stableColors(in: text).filter {
+        $0.count >= 12 && ($0.luminance < darkest - 0.005 || $0.luminance > lightest + 0.005)
+    }
+    guard let glyph = candidates.first else { throw ContrastError("No distinct solid glyph in tab label \(label)") }
+    return (glyph, backgrounds)
+}
 
 func measure(_ target: Target, geometry: Geometry, canvas: SRGBCanvas, image: String) throws -> Measurement {
     let horizontal = Double(canvas.imageWidth) / geometry.windowWidth
@@ -142,9 +193,9 @@ func measure(_ target: Target, geometry: Geometry, canvas: SRGBCanvas, image: St
           target.x + target.width <= geometry.windowWidth + 0.01,
           target.y + target.height <= geometry.windowHeight + 0.01
     else { throw ContrastError("Invalid or mismatched screenshot geometry for \(target.key)") }
-    let isButton = buttonKeys.contains(target.key)
-    let trimX = isButton ? min(32, target.width * horizontal * 0.12) : 0
-    let trimY = isButton ? target.height * vertical * 0.21 : 0
+    let insetRegion = insetKeys.contains(target.key)
+    let trimX = insetRegion ? min(32, target.width * horizontal * 0.12) : 0
+    let trimY = insetRegion ? target.height * vertical * 0.21 : 0
     let region = Region(
         minX: Int(ceil(target.x * horizontal + trimX)), minY: Int(ceil(target.y * vertical + trimY)),
         maxX: Int(floor((target.x + target.width) * horizontal - trimX)),
@@ -153,20 +204,32 @@ func measure(_ target: Target, geometry: Geometry, canvas: SRGBCanvas, image: St
     guard region.maxX - region.minX > 4, region.maxY - region.minY > 4,
           region.maxX <= canvas.imageWidth, region.maxY <= canvas.imageHeight
     else { throw ContrastError("Invalid glyph region for \(target.key)") }
-    let candidates = canvas.stableColors(in: region)
-    let area = (region.maxX - region.minX) * (region.maxY - region.minY)
-    guard candidates.count >= 2, candidates[0].count > area / 2, candidates[1].count >= 20,
-          candidates.count == 2 || candidates[2].count * 3 < candidates[1].count
-    else { throw ContrastError("Ambiguous solid fill or glyph in \(target.key), \(image)") }
-    let background = candidates[0]
-    let foreground = candidates[1]
-    let high = max(background.luminance, foreground.luminance)
-    let low = min(background.luminance, foreground.luminance)
-    let contrast = (high + 0.05) / (low + 0.05)
-    let minimum = target.key == "addIcon" ? 3.0 : 4.5
+    let foreground: ColorWitness
+    let backgrounds: [ColorWitness]
+    let minimum: Double
+    if target.key == "addIcon" {
+        (foreground, backgrounds) = try sampleAddIcon(canvas: canvas, region: region)
+        minimum = 3.0
+    } else if target.key.hasPrefix("tab") {
+        (foreground, backgrounds) = try sampleTabLabel(canvas: canvas, region: region, label: target.label)
+        minimum = 4.5
+    } else {
+        let candidates = canvas.stableColors(in: region)
+        let area = (region.maxX - region.minX) * (region.maxY - region.minY)
+        guard candidates.count >= 2, candidates[0].count > area / 2, candidates[1].count >= 20,
+              candidates.count == 2 || candidates[2].count * 3 < candidates[1].count
+        else { throw ContrastError("Ambiguous solid fill or glyph in \(target.key), \(image)") }
+        backgrounds = [candidates[0]]
+        foreground = candidates[1]
+        minimum = 4.5
+    }
+    guard let background = backgrounds.min(by: {
+        contrastRatio(foreground, $0) < contrastRatio(foreground, $1)
+    }) else { throw ContrastError("No adjacent background for \(target.key)") }
+    let contrast = contrastRatio(background, foreground)
     return Measurement(target: target, image: image, imageSHA256: canvas.imageSHA256,
                        imageWidth: canvas.imageWidth, imageHeight: canvas.imageHeight, region: region,
-                       solidBackground: background, solidGlyph: foreground, contrast: contrast,
+                       solidBackground: background, solidGlyph: foreground, adjacentBackgrounds: backgrounds, contrast: contrast,
                        minimumContrast: minimum, meetsMinimum: contrast >= minimum)
 }
 

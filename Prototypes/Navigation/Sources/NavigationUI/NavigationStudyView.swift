@@ -206,6 +206,7 @@ private struct StudyTabs: View {
                     .tag(destination)
                 }
             }
+            .tint(.primary)
         }
         .sheet(isPresented: Binding(get: { session.state.presentation != nil }, set: {
             if !$0 {
@@ -460,10 +461,15 @@ private struct StudySheet: View {
                     } else if let kind = session.state.editingKind {
                         Text(kind == .food ? "Synthetic food draft" : "Synthetic Meds draft").font(.title2)
                         Text("Write sample text only. This editor never creates a food or medication record.")
-                        TextField("Synthetic draft text", text: Binding(
-                            get: { session.state.drafts[kind]?.text ?? "" },
-                            set: { session.state.updateDraft($0) }
-                        ), axis: .vertical)
+                        TextField(
+                            "Synthetic draft text",
+                            text: Binding(
+                                get: { session.state.drafts[kind]?.text ?? "" },
+                                set: { session.state.updateDraft($0) }
+                            ),
+                            prompt: Text("Synthetic draft text").foregroundStyle(.primary),
+                            axis: .vertical
+                        )
                             .textFieldStyle(.roundedBorder)
                             .focused($inputFocused)
                             .accessibilityFocused($accessibilityInputFocused)

@@ -78,9 +78,16 @@ extension NavigationStudyUITests {
         let food = app.buttons["today.food"]
         let noFast = contrastLabel("No fast is running.", in: app)
         let add = app.buttons["global.add"]
+        let tabs = app.tabBars.firstMatch.buttons
+        let todayTab = tabs["Today"]
+        let exploreTab = tabs["Explore"]
+        let meTab = tabs["Me"]
         XCTAssertEqual(add.label, "Add")
+        XCTAssertTrue(todayTab.isSelected)
+        XCTAssertFalse(exploreTab.isSelected || meTab.isSelected)
         try captureContrastScreen("today", targets: [
             ("endLabel", end), ("foodAction", food), ("todayExplanation", noFast), ("addIcon", add),
+            ("tabTodaySelected", todayTab), ("tabExploreUnselected", exploreTab), ("tabMeUnselected", meTab),
         ], in: app)
         end.tap()
         let endOutcome = node(app, "study.notice")
@@ -90,17 +97,27 @@ extension NavigationStudyUITests {
         try tap(food, in: app, requireScrollInterior: true)
         let keep = app.buttons["editor.keep"]
         let save = app.buttons["editor.saveSession"]
+        let discard = app.buttons["Discard unsaved changes"]
+        let draft = node(app, "editor.text")
         let foodCopy = contrastLabel("Write sample text only.", in: app)
-        try captureContrastScreen("food", targets: [("keepAction", keep), ("saveAction", save), ("draftExplanation", foodCopy)], in: app)
+        try captureContrastScreen("food", targets: [
+            ("keepAction", keep), ("saveAction", save), ("discardAction", discard),
+            ("draftPrompt", draft), ("draftExplanation", foodCopy),
+        ], in: app)
         try tap(keep, in: app)
         XCTAssertTrue(node(app, "sheet.notice").waitForNonExistence(timeout: 5))
 
         try tap(app.tabBars.buttons["Me"], in: app)
         try tap(app.buttons["History route"], in: app, requireScrollInterior: true)
         XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5))
+        XCTAssertTrue(meTab.isSelected)
+        XCTAssertFalse(todayTab.isSelected)
         let historyText = contrastLabel("Navigation destination only.", in: app)
         let returnEnd = app.buttons["Return to Today / End task"]
-        try captureContrastScreen("history", targets: [("historyExplanation", historyText), ("returnEndAction", returnEnd)], in: app)
+        try captureContrastScreen("history", targets: [
+            ("historyExplanation", historyText), ("returnEndAction", returnEnd),
+            ("tabMeSelected", meTab), ("tabTodayUnselected", todayTab),
+        ], in: app)
         try tap(returnEnd, in: app)
         XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
 
@@ -126,7 +143,18 @@ extension NavigationStudyUITests {
                 try reportUnavailable(element, in: app)
                 return
             }
-            let frame = element.frame
+            var frame = element.frame
+            if key.hasPrefix("tab") {
+                let symbol = element.images.firstMatch
+                guard symbol.exists, symbol.frame.maxY < frame.maxY - 2 else {
+                    try reportUnavailable(symbol, in: app)
+                    return
+                }
+                let center = frame.midX
+                let bottom = frame.maxY - 2
+                frame = CGRect(x: center - frame.width * 0.30, y: symbol.frame.maxY,
+                               width: frame.width * 0.60, height: bottom - symbol.frame.maxY)
+            }
             XCTAssertTrue(window.contains(frame), "\(key) must be visible in the screenshot")
             measurements.append([
                 "key": key, "label": element.label,
