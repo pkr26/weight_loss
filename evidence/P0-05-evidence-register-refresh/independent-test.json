@@ -1,0 +1,191 @@
+{
+  "active_phase": "P0",
+  "active_phase_gate": "blocked",
+  "browser": {
+    "baseline_dom_checks": 1140,
+    "killed": 20,
+    "regenerated_map_sha256": "3a87098c79214247182f7ab85b41ec72724fe200523846411c914283ce711ad3",
+    "report_sha256": "587b54a3522af4d7660462089dc185c4a13c2e72ee13b3c6e65277b6c1cac25e",
+    "scope": "browser component",
+    "version": "Google Chrome 158.0.8127.89"
+  },
+  "confirmed_package_state_count": 63,
+  "confirmed_phase_state_count": 11,
+  "frozen_input_revision": "acf864087ccf324ea63a004d959a704cd20e08d4",
+  "preserved_canonical_evidence_links_checked_directly": 112,
+  "previous_revision": "f342de548223746f219381938b0dd164d4a451b2",
+  "python_components": {
+    "map": {
+      "changed_input_paths": [
+        "docs/backlog.json",
+        "docs/status.json",
+        "output/ios-implementation-map.html"
+      ],
+      "checked_sources_tests_and_dependencies": 10,
+      "complete_component": true,
+      "frozen_plan_sha256": "7c3d8d496963506166e9226785ef279fb5742248639f13d173f9a2409d3f76a0",
+      "outcomes": {
+        "killed": 21
+      },
+      "same_inputs_on_current_tree": false,
+      "sha256": "781a768061d19e9d4e24f8f9b8d8ef2c4588dd43a8a729e7282ea8bd27490383",
+      "survivor_records": [],
+      "whole_phase_gate": false
+    },
+    "prerequisites": {
+      "changed_input_paths": [],
+      "checked_sources_tests_and_dependencies": 326,
+      "complete_component": true,
+      "frozen_plan_sha256": "747cf19f692bb3f3832642650ecaec9a245fe7e2510696f0083c15db8340c6c6",
+      "outcomes": {
+        "killed": 586,
+        "survived": 18
+      },
+      "same_inputs_on_current_tree": true,
+      "sha256": "0d9840757949502d1f34e6aa09e93bcee1cae1996fcc87733042a903193fac18",
+      "survivor_records": [
+        {
+          "index": 1911,
+          "operator": "bool",
+          "replacement": "False",
+          "slot": null,
+          "source": "scripts/mutation_test.py"
+        },
+        {
+          "index": 144,
+          "operator": "Or",
+          "replacement": "And",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 156,
+          "operator": "Or",
+          "replacement": "And",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 175,
+          "operator": "Or",
+          "replacement": "And",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 181,
+          "operator": "Or",
+          "replacement": "And",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 200,
+          "operator": "Or",
+          "replacement": "And",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 352,
+          "operator": "Or",
+          "replacement": "And",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 396,
+          "operator": "Or",
+          "replacement": "And",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 763,
+          "operator": "bool",
+          "replacement": "False",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 1068,
+          "operator": "And",
+          "replacement": "Or",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 1069,
+          "operator": "And",
+          "replacement": "Or",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 1135,
+          "operator": "bool",
+          "replacement": "False",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 1136,
+          "operator": "bool",
+          "replacement": "False",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 1359,
+          "operator": "Gt",
+          "replacement": "GtE",
+          "slot": 0,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 1361,
+          "operator": "Eq",
+          "replacement": "NotEq",
+          "slot": 0,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 1362,
+          "operator": "Eq",
+          "replacement": "NotEq",
+          "slot": 0,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 1363,
+          "operator": "Eq",
+          "replacement": "NotEq",
+          "slot": 0,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        },
+        {
+          "index": 1433,
+          "operator": "bool",
+          "replacement": "False",
+          "slot": null,
+          "source": "scripts/adapt_swift_host_evidence.py"
+        }
+      ],
+      "whole_phase_gate": false
+    }
+  },
+  "reference_doctor": {
+    "actual_tool_versions_passed": 12,
+    "aggregate_exit": 1,
+    "report_sha256": "845fc0ce0cec30f232f7eca659f2a07e90a95c58a955e8f7ef1ad52c6071f0f1",
+    "unresolved_locks": [
+      "Run the independently pinned Apple CI guard on the actual hosted runner.",
+      "Resolve remaining bundled PostgreSQL and Edge image license attribution."
+    ]
+  },
+  "revision": "dca33802972cfe1baf25c66bb36683cbba8e8ed9",
+  "unchanged_unsigned_whole_phase_approval": {
+    "approved_plan_sha256": null,
+    "approved_report_sha256": null
+  }
+}
