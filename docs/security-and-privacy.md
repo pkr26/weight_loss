@@ -387,7 +387,7 @@ These are security acceptance cases, not a request to mirror every implementatio
 
 ## Auditable capability gates
 
-Security gates follow capability boundaries so the main delivery plan can map them to its phases. A hidden/disabled capability must not make network calls before its gate. Passing a local-only release does not authorize cloud data collection later.
+Security gates follow capability boundaries so the main delivery plan can map them to its phases. A hidden/disabled capability must not make network calls before its gate. Passing a local-only release does not authorize cloud data collection later. D045 defers physical testing for implementation phase advancement. Any actual beta or release still requires the applicable admission evidence.
 
 | Gate | What may proceed after passing | Required signed evidence | Decision owners |
 |---|---|---|---|

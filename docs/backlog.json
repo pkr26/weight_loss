@@ -4550,7 +4550,7 @@
         "docs/handoffs/P0-06-current-navigation-evidence.md",
         "docs/handoffs/P0-06-native-navigation-prototype.md"
       ],
-      "blocker": "O010: The latest 19-test independent synthetic run passed. Wider simulator protocol and moderated participant findings remain open. D037 moves physical VoiceOver to P10-03 and D039 defers exact Zero ordering to parity review.",
+      "blocker": "O010: The latest 19-test independent synthetic run passed. Wider simulator protocol and moderated participant findings remain open. D045 moves physical-device checks to P10-03 and D039 defers exact Zero ordering to parity review.",
       "component_reviews": [
         {
           "task_id": "P0-06-native-navigation-prototype",
@@ -5871,7 +5871,7 @@
       "acceptance_criteria": [
         "Termination, restart, DST, travel, clock anomalies and retries satisfy the timer scenarios.",
         "Early stopping remains usable while offline, locked-service unavailable or account expired.",
-        "Complete cross-device and synchronization scenarios after local P3-07 evidence; reconcile all contributed checks before declaring full timer verification."
+        "Complete nonphysical cross-device and synchronization scenarios after local P3-07 evidence. Record the physical checks at P10-03 and reconcile all results before declaring full timer verification."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -7455,9 +7455,9 @@
         "evidence/"
       ],
       "acceptance_criteria": [
-        "Named real-device/OS/Watch combinations cover required controls, stale state, lock and offline behavior.",
+        "Verify controls, stale state, lock and offline behavior in native simulation and integration. Record the named physical device/OS/Watch combinations at P10-03.",
         "Extensions cannot bypass eligibility, privacy, user identity or duplicate-command protections.",
-        "Signed real Watch tests verify P8 eligibility and applicable context changes on the current, locked, offline and reconnected surfaces. Start and goal edits rely on current phone policy, and End remains available for the identified active session subject to identity, generation and session checks."
+        "Verify P8 eligibility and applicable context changes on the current, locked, offline and reconnected surfaces in integration and simulation. Record the signed physical Watch checks at P10-03. Start and goal edits rely on current phone policy, and End remains available for the identified active session subject to identity, generation and session checks."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -7807,7 +7807,7 @@
       "acceptance_criteria": [
         "Minimum/supporting device matrix, accessibility, long history, migration and recovery suites pass.",
         "Performance/AI quality targets are met on named builds or the release remains gated.",
-        "Complete and independently review the deferred P0-NAV-13 physical iPhone VoiceOver walkthrough, including focus after sheet or tab changes, safe End and readable data statuses."
+        "Complete and independently review every deferred physical-device check in docs/deferred-device-verification.md, including the P0-NAV-13 physical iPhone VoiceOver walkthrough."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -8147,7 +8147,7 @@
         "Contracts/"
       ],
       "acceptance_criteria": [
-        "Synthetic and permitted real-device fixtures verify every tracking failure path and O015 approved policy.",
+        "Synthetic fixtures verify every tracking failure path and the O015 approved policy. Preserve permitted physical-device checks at P10-03 under D045.",
         "Medication data never enters ungranted sync/AI/social/surface channels and deletion cannot be undone by stale work."
       ],
       "specifications": [
@@ -8442,7 +8442,7 @@
     {
       "id": "P3-07",
       "phase_id": "P3",
-      "title": "Verify local fasting behavior on a supported device",
+      "title": "Verify local fasting behavior and prepare supported-device coverage",
       "owner_role": "QA",
       "review_roles": [
         "IOS",
@@ -8480,7 +8480,7 @@
         "evidence/P3-07/"
       ],
       "acceptance_criteria": [
-        "Signed supported-phone evidence covers local start/end/edit, process termination/relaunch, time changes, offline retries, protected-store/low-storage failure and accessible stopping.",
+        "Simulator and integration evidence covers local start/end/edit, process termination/relaunch, time changes, offline retries, protected-store/low-storage failure and accessible stopping. Preserve the signed supported-phone checks at P10-03 under D045.",
         "Each evidence record identifies which local scenario steps ran; cloud, multi-device and not-yet-implemented Apple integration portions remain explicitly pending.",
         "No shared implementation requirement, full QA scenario or P3 phase is marked verified solely because the local device milestone passes."
       ],

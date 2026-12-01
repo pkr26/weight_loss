@@ -19,7 +19,7 @@ The [November 29 delivery checkpoints](implementation-plan.md#product-evidence-b
 | 3 | P7–P8 experience checkpoint | Integrate real-life planning, elective non-fasting tools, comeback and completed weekly reviews. Run a consented multiweek usefulness study. Prototype R08/R09 only after record/plan contracts are stable. |
 | 4 | P9–P10 ecosystem and release checkpoints | Verify consistency on Watch/widgets, full mandatory requirements, privacy, operating costs, clinical/content gates and device evidence. Candidate research does not replace any existing release criterion. |
 
-Early phone builds and TestFlight studies must state their actual coverage. Current HTML concepts and HTML QA remain historical evidence; they depict the superseded Today/Food/Achievements navigation. P0-06 still must establish the source-aligned native prototype, exact current tab order/Meds placement evidence, accessibility and task-testing results. This roadmap keeps Today, Explore and Me with optional Settings-enabled Meds, and introduces no additional base tab.
+Early phone builds and TestFlight studies must state their actual coverage. Current HTML concepts and HTML QA remain historical evidence; they depict the superseded Today/Food/Achievements navigation. P0-06 still needs the remaining simulator accessibility and moderated task results for the provisional native routes. D039 assigns exact competitor order and Meds placement evidence to later parity review. This roadmap keeps Today, Explore and Me with optional Settings-enabled Meds, and introduces no additional base tab.
 
 ## Classification and promotion rules
 
@@ -260,6 +260,6 @@ Use moderated tasks and optional research rather than adding sensitive analytics
 
 ## Handoff and next actions
 
-P0-07 completes documentation and independent review only. Existing P0-02/P0-03/P0-04/P0-05 contract, security, clinical/content and toolchain preparation remains eligible; P0-06 continues the native prototype/current-order evidence work. Product/contract/QA owners must resolve a mismatch before dependent implementation, rather than duplicating models or weakening gates.
+P0-07 completes documentation and independent review only. Existing P0-02/P0-03/P0-04/P0-05 contract, security, clinical/content and toolchain preparation remains eligible; P0-06 continues the simulator accessibility and moderated native task work. Product/contract/QA owners must resolve a mismatch before dependent implementation, rather than duplicating models or weakening gates.
 
 For every promoted candidate, record the requirement IDs, owned paths, data/permission changes, migration implications, fixture and device obligations, cost/availability constraints, rollback and next package in its task brief. No existing data migration is performed by this documentation update. For upgrades, incorporate the linked acceptance IDs into the existing package brief and test plan while preserving all original baseline criteria. The full release remains governed by the unchanged mandatory baseline, accepted improvements and P10 evidence.

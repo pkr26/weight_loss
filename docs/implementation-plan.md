@@ -44,13 +44,13 @@ Judge the weight-management experience on a full week of normal use, including d
 | P0 | Review the original native flows for start, early stop, a missed day and choosing a routine without fasting or weigh-ins. Record the comparative tasks and public source limits while P0-05 resolves native tooling and whole-phase mutation coverage. |
 | P1 | In the phone shell, start as a guest and find the first relevant action from Today. Exercise text sizing, VoiceOver and the optional Meds route with synthetic data. |
 | P2 | Prove that a committed local record survives interruption and that its status is understandable without sign-in. Verify account-free export and lifecycle behavior in their existing packages. |
-| P3 | Demonstrate the fastest safe path to start, stop early and correct a fast. Verify relaunch, offline use and reminder cancellation on device. |
+| P3 | Demonstrate the fastest safe path to start, stop early and correct a fast. Verify relaunch, offline use and reminder cancellation in the simulator and integration suite. Record physical checks for P10-03. |
 | P4 | Demonstrate optional weight and habit entry, a clean hidden-weight experience and clear source labels. Review Meds separately under its qualified gates. |
 | P5 | Prove that a guest can find, adjust and save a familiar meal in airplane mode and after relaunch. Measure the effort and correctness of repeat logging and preserve the manual route through provider failure. |
 | P6 | Demonstrate how a sparse or corrected weight history changes the chart and the explanation. Complete a week of local food, habit and optional weight tracking without a fast, account or provider call. |
 | P7 | Verify that a return after a missed week offers a relevant next step and preserves prior progress. Check applicable rewards with fasting and weight hidden. |
-| P8 | Close the weekly loop with a review and one optional, editable next step. Verify the phone and shared contract. Signed Watch checks belong to P9-05. |
-| P9 | Verify shared-context propagation, truthful pending and stale states, privacy and authorized controls on paired devices. |
+| P8 | Close the weekly loop with a review and one optional, editable next step. Verify the phone and shared contract. P9-05 owns Watch integration coverage. Run the signed physical Watch checks at P10-03. |
+| P9 | Verify shared-context propagation, truthful pending and stale states, privacy and authorized controls in paired simulation and integration. Preserve signed paired hardware checks at P10-03. |
 | P10 | Reconcile usability, operational and release evidence against the full scope. Publish only build-specific claims supported by the evidence and use unresolved findings to prioritize fixes. |
 
 ### Internal study and private beta admission
@@ -188,7 +188,7 @@ Before a P2 client or gateway consumes a new record type or endpoint, P1-02/P1-0
 | P3-01 | IOS and CLINICAL | Implement reviewed eligibility states, permitted target configuration, manual target selection, weekly plans, planned breaks, and re-screening triggers. |
 | P3-02 | IOS | Implement start/change/end, full/compact display, elapsed/remaining modes, preset management, session summaries, and calendar attribution. |
 | P3-06 | IOS | Implement local active/completed timestamp corrections, backfill, deletion/undo and overlap validation with protected storage and atomic outbox behavior; no remote synchronization completion claim. |
-| P3-07 | QA | Verify local timer/correction/reminder behavior on an actual supported phone: termination, relaunch, offline retries, DST/travel, storage failure and accessible early stopping. |
+| P3-07 | QA | Verify local timer/correction/reminder behavior using the simulator and deterministic integration tests. Carry the supported-phone termination, relaunch, offline retries, DST/travel, storage failure and accessible early-stop checks to P10-03. |
 | P3-03 | IOS | Integrate local corrections with P2-03 revisioned synchronization, competing device changes, tombstones and explicit conflict recovery. |
 | P3-04 | IOS | Implement weekday start reminders, target notifications, quiet hours, notification budget, rescheduling, and deep links. |
 | P3-05 | QA | Test process termination, reboot/relaunch, DST, travel, clock changes, multiple devices, offline retries, and early ending. |
@@ -294,11 +294,11 @@ P3-07 can contribute local evidence to existing QA cases. A case covering additi
 | P9-02 | IOS | Implement Watch timer controls, goal/start edits, accidental-fast deletion, complications, queued offline commands, and reconciliation. |
 | P9-03 | IOS | Implement Siri/App Intents, app-icon meal shortcut, and supported Lock Screen/Control Center/Action button controls. |
 | P9-04 | IOS | Evaluate conditional short-phase Live Activities with lifecycle limits, cancellation, privacy, and dependable fallback. |
-| P9-05 | QA and SECURITY | Test paired/unpaired/locked/offline/reinstalled devices, duplicate commands, stale widgets, consent withdrawal, pending Watch commands, minimum-OS availability and the signed Watch portion of shared-context and eligibility verification. |
+| P9-05 | QA and SECURITY | Exercise paired/unpaired/locked/offline/reinstalled states, duplicate commands, stale widgets, consent withdrawal, pending Watch commands, availability guards and shared context in the applicable simulators and integration suites. Track the signed hardware cases for P10-03. |
 
 **Entry:** timer contracts are stable for widget/Watch work; meal controls require P5 routes. Live Activities are an enhancement, not a substitute for the main app/widget and not evidence of a complete long-fast timer.
 
-**Exit evidence:** all commands are idempotent and reconcile with phone authority; extensions cannot bypass eligibility or leak sensitive state; all required surfaces are verified on real devices; availability guards work on supported older OS versions.
+**Exit evidence:** all commands are idempotent and reconcile with phone authority; extensions cannot bypass eligibility or leak sensitive state; nonphysical surface checks pass, including availability guards and supported minimum-OS simulator cases where available. Physical checks, including minimum-OS coverage that requires hardware, remain pending at P10-03 under D045.
 
 ## Phase P10 Public Release
 
@@ -308,7 +308,7 @@ P3-07 can contribute local evidence to existing QA cases. A case covering additi
 | --- | --- | --- |
 | P10-01 | LEAD and QA | Audit the complete baseline and enhancements; reconcile every requirement to implementation, test, and independent review. Resolve source conflicts or record a user-authorized scope change. |
 | P10-02 | SECURITY | Run the security release suite, verify vendor settings/retention/deletion, least-privilege access, backup restore drills, incident contacts, and threat-model changes. |
-| P10-03 | QA and IOS | Run the device matrix, accessibility, performance, long-history, migration, offline, sync, and crash/recovery suites. Execute the physical iPhone VoiceOver walkthrough for P0-NAV-13 under D037. |
+| P10-03 | QA and IOS | Run the device matrix, accessibility, performance, long-history, migration, offline, sync, and crash/recovery suites. Execute all deferred physical-device checks in the [verification ledger](deferred-device-verification.md), including P0-NAV-13. |
 | P10-04 | LEAD, CLINICAL, and CONTENT | Complete beta learning, claim/content review, privacy/consumer-health disclosures, support material, metadata, age rating, and review notes/demo access. |
 | P10-05 | BACKEND and LEAD | Establish capacity/cost alerts, feature kill switches, operational dashboards without health payloads, migration rollout/rollback, support and staged release. Rehearse degrading or rolling back cloud features while preserving safe local stop/export and data-erasure fences. |
 
@@ -331,13 +331,13 @@ Use these backlog states:
 | implemented | Code and implementation tests exist; required independent verification remains. |
 | verified | Acceptance evidence and the required review are complete. |
 
-The phase gate stays open until all mandatory packages in that phase are verified and its stated gate evidence exists. A release blocker cannot be converted into a hidden feature flag and then counted as completed parity.
+The phase gate stays open until all mandatory packages pass the evidence due in that phase. D045 moves every physical-device check to P10-03 and leaves the associated full-case verification pending until the check passes. A release blocker cannot be converted into a hidden feature flag and then counted as completed parity.
 
 The P10 task dependencies include every mandatory prior-phase package, so a dependency-based task picker cannot bypass early verification suites. Optional Live Activity work is not a prerequisite for mandatory release work. Full QA/security scenarios have explicit coverage and final-review ownership in the backlog; earlier phases run the portions relevant to their actual implemented capability and leave later cross-feature outcomes pending.
 
 ## Parallel work and critical ownership
 
-After P3 contracts stabilize, habits, food, chart layout, achievement definitions, content production, and widgets can have separate owners. Shared schemas, migrations, synchronization, routing, privacy, and rule versions require coordination. Assign one integration owner at a time for each shared boundary.
+Assign one implementation owner, a separate reviewer and a separate tester to each component. Limit implementation to one component in the active phase. Shared schemas, migrations, synchronization, routing, privacy and rule versions each have one integration owner.
 
 Contracts and synthetic fixtures precede parallel implementation. A mock-backed screen may be marked implemented as a screen task, but its end-to-end feature stays unverified until connected to actual persistence and services. Merge dependent changes in order and re-run the relevant contract tests.
 

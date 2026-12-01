@@ -9,9 +9,10 @@ Read these files in order before an implementation task:
 1. `README.md`
 2. `docs/status.json`
 3. `docs/decisions.md`
-4. `docs/implementation-plan.md`
-5. The selected work package in `docs/backlog.json`
-6. `docs/agent-workflow.md` and the domain specifications linked by the package
+4. `docs/phase-execution.md`
+5. `docs/implementation-plan.md`
+6. `docs/backlog.json` and `docs/implementation-map.md`
+7. `docs/agent-workflow.md` and the selected package’s specifications and evidence
 
 ## Product requirements
 
@@ -46,9 +47,9 @@ Read these files in order before an implementation task:
 
 ## Execution and collaboration
 
-- Select a ready work package and claim its paths before editing. Work only on the assigned scope; coordinate shared files with the lead agent.
-- Complete phases sequentially under D045. Finish the earliest unfinished phase's gates before starting new implementation in the next phase; keep only explicit user-approved deferrals at their named later gate.
-- Delegate independent tasks when useful. Each delegation needs a work-package ID, owned paths, dependencies, and expected evidence.
+- Select a ready package or an actionable component within a blocked package in the earliest unfinished phase. Claim its paths before editing. Work only on the assigned scope; coordinate shared files with the lead agent.
+- Complete phases sequentially under D045. Finish the earliest unfinished phase’s nonphysical gates before starting the next phase. Track every physical-device check as pending at P10-03 until it runs and passes.
+- Complete one component at a time. Obtain separate independent code review and testing on the same final revision before implementing the next component. Each delegation needs a work-package ID, owned paths, dependencies, and expected evidence.
 - Use isolated branches or worktrees once Git exists. Inspect changes first; preserve unrelated user work. Do not reset, clean, force-push, or discard another agent's changes.
 - Advance routine reversible work within the user's scope without repeated permission requests. Do not purchase services, publish, deploy to production, send messages to others, or change production data without the appropriate authorization.
 - Keep shared contracts and migrations under one current owner. Interface mismatches must be resolved explicitly rather than hidden behind duplicated models.

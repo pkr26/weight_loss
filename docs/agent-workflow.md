@@ -31,7 +31,7 @@ Local phone subtasks may establish durable correction and device behavior before
 
 ## Select and prepare a task
 
-1. Read project status and current decisions. Identify a ready work package with prerequisites marked verified, or a P0 package with no implementation prerequisites.
+1. Read project status and current decisions. Within the earliest unfinished phase, identify a ready package or an actionable gap in a blocked package. Check the actual criteria, dependencies and evidence.
 2. Read its requirement IDs, acceptance criteria, specifications and tests. Identify dependencies that require a human qualification, external account, entitlement, provider approval or actual device.
 3. Split a large package into a small task with one main outcome, clear owned paths and an integration boundary. A package can take multiple tasks; it is not verified until their combined acceptance criteria pass.
 4. Write a task brief using [the task template](templates/task-brief.md). Include the exact contract version and baseline commit once Git exists.
@@ -68,7 +68,7 @@ When a feature spans client and server, agree on request and response fixtures b
 
 ## Parallel agents and shared work
 
-The lead may delegate independent UI, domain, backend, content or QA work. Each delegation includes a package/subtask ID, owned paths, dependencies, expected output, tests and a finish condition. Read-only review can proceed alongside implementation. Two agents must not independently edit the same schema, root routing, shared model or migration sequence.
+The lead may delegate independent UI, domain, backend, content or QA work. Each delegation includes a package/subtask ID, owned paths, dependencies, expected output, tests and a finish condition. Read-only investigation can proceed alongside implementation. Review and test the same frozen revision using separate agents. Both must give green verdicts on that revision before another component enters implementation.
 
 Once Git exists, use an isolated worktree/branch for each task when practical. The lead records the integration order. Rebase or merge within the accepted workflow, inspect conflicts, preserve unrelated changes, and re-run affected checks. Do not use destructive Git operations to recover from a coordination mistake.
 
@@ -122,7 +122,7 @@ Scripts must fail on errors and return a nonzero exit status rather than merely 
 - `planned` → `ready`: dependencies verified, brief/contracts available, no unbounded implementation decision.
 - `ready` → `in_progress`: owner and paths claimed.
 - `in_progress` → `implemented`: code merged or ready for integration, implementation tests pass, known gaps recorded; evidence files and a handoff exist at the recorded paths.
-- `implemented` → `verified`: independent review and all required acceptance evidence pass.
+- `implemented` → `verified`: separate independent code review and testing pass on the same final revision, with all phase-due acceptance evidence. Deferred physical cases stay pending in the [P10-03 ledger](deferred-device-verification.md).
 - Any unfinished state → `blocked`: identify the blocked criterion, dependency/decision ID, owner, attempted resolution and independent work that remains possible.
 - `blocked` → `ready` or `in_progress`: evidence shows the blocker resolved; do not silently erase its history.
 

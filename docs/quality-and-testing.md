@@ -30,7 +30,9 @@ Use test doubles at boundaries; do not mock away the domain behavior under test.
 The November 14 implementation request adds a phase advancement requirement:
 test all implemented behavior, then achieve a mutation kill rate **strictly greater
 than 95%** before moving to the next phase. This supplements every acceptance,
-integration, real-device and qualified-review requirement in this document.
+integration and qualified-review requirement in this document. Under D045, all
+physical-device execution is due in the [P10-03 ledger](deferred-device-verification.md)
+and retains its original scenarios and pass criteria.
 
 Retain the complete operator and source scope, source/test/fixture/configuration
 hashes, exact test commands, passing unmodified baselines, every mutant/result,
@@ -370,19 +372,23 @@ The planning validator checks structural links and cannot certify the substance 
 
 Gate status is passed, failed, blocked or not run. “Ready with caveats” is not a substitute. A failed/blocked requirement has an owner, next action and evidence. LEAD may record a scope decision but cannot call an unavailable partner integration implemented or a mock clinically approved. A claim of all documented parity requires all 91 acceptance records complete or a clearly approved, disclosed scope change; marketing must match the actual delivered version.
 
+For P0–P9, these gates require all nonphysical steps of the applicable cases.
+Cases with pending hardware steps retain their pending full-case status until
+P10-03 executes and verifies those steps.
+
 | Gate | Phase | Required evidence and pass criteria |
 | --- | --- | --- |
 | QG0 Contract/evidence | P0 | All 91 IDs mapped to owners/flows/tests; safety/formula/estimate decisions assigned; actual partner access and API availability recorded; no fabricated clinical or provider approval; original-content plan exists |
 | QG1 Design/foundation | P1 | Source-aligned Today/Explore/Me prototype and conditional Meds, full state register, evidence-backed tab ordering, token/a11y annotations and Q-UX-01 results; buildable test targets and injectable boundaries once native implementation starts |
 | QG2 Lifecycle | P2 | Q-DATA and Q-SYNC for implemented paths pass; migration/export/reset/delete evidence; SECURITY suite approved; guest onboarding/account-promotion paths work against implemented repositories and remote-purpose consent is separate; complete guest tracking is verified in P3–P5/P10 |
-| QG3 Core timer | P3 | All fasting acceptance criteria plus Q-TIM/Q-EDIT/Q-PLAN/Q-SAFE/Q-NOT relevant cases pass; timestamp/DST/relaunch/offline evidence on device; no SEV0/SEV1 defects |
+| QG3 Core timer | P3 | All fasting acceptance criteria plus Q-TIM/Q-EDIT/Q-PLAN/Q-SAFE/Q-NOT relevant cases pass; timestamp/DST/relaunch/offline simulator and integration evidence with physical coverage pending at P10-03; no SEV0/SEV1 defects |
 | QG4 Habits/integrations | P4 | All habits and supported HealthKit criteria pass; dedup/source-deletion/unit fixtures; clinical target review; partner access state honestly recorded |
 | QG5 Food/AI | P5 | All food/protein criteria; deterministic arithmetic; Q-AI fallback/consent/error cases; model cards and held-out results meet frozen proposed targets; named clinical review |
 | QG6 Progress | P6 | All progress criteria; truthful missing data and observational claims; accessible charts/ledgers; representative F-HISTORY performance |
 | QG7 Motivation/social | P7 | All motivation/challenge criteria; original art; rule/version/deletion/idempotency tests; reviewed incentives; opt-in visibility/withdrawal evidence |
 | QG8 Explore/content | P8 | Education, phone personalization and shared-contract cases pass. Verify the current claim register, content rights/review metadata, unsafe-output and unsupported-model handling, and authorization. |
-| QG9 Apple ecosystem | P9 | Verify Watch, widgets, intents and quick actions on signed real devices across the supported family/OS matrix. Include contextual eligibility, reconnect behavior, privacy, stale state and extension schema compatibility. |
-| QG10 Public release | P10 | Full per-feature ledger; all above applicable gates passed; no unresolved SEV0/SEV1 defects; all critical task/a11y/security/clinical failures closed; device matrix and performance evidence; store claims reflect delivered scope |
+| QG9 Apple ecosystem | P9 | Verify Watch, widgets, intents and quick actions with simulator and integration evidence for contextual eligibility, reconnect, privacy, stale state and extension schema compatibility. Run the signed hardware matrix at P10-03. |
+| QG10 Public release | P10 | Full per-feature ledger; all above applicable gates and deferred physical-device checks passed; no unresolved SEV0/SEV1 defects; all critical task/a11y/security/clinical failures closed; device matrix and performance evidence; store claims reflect delivered scope |
 
 Severity definitions: SEV0 is data disclosure/loss, destructive unauthorized action, critical unsafe health recommendation or inability to stop an active fast; SEV1 is core task failure, reproducible record corruption/duplication, inaccessible primary task, erased-data resurrection or a materially false displayed state; SEV2 is recoverable noncritical functional defect; SEV3 is cosmetic/minor copy. Severity is based on impact, not ease of fixing. All SEV0/SEV1 block release. A SEV2 exception requires LEAD plus affected domain owner approval with mitigation and a dated fix; no exception can bypass an unapproved safety/clinical rule or security policy.
 
