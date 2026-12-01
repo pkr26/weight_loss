@@ -1,0 +1,16 @@
+{
+  "revision": "0862d6eeb79351475185dd03de9bcaf7aef47e0a",
+  "reviewer": "/root/execution_review",
+  "tester": "/root/native_audit",
+  "verdict": "GREEN",
+  "verifier_sha256": "b01f2288b404aa1b8c4458e1135a36734f51698ae33719292f6b7f09263f5942",
+  "report_sha256": "3cc0f817c5b5ad425d625337cefb308277de61429aa162774e9748434719fb11",
+  "checks": [
+    "Exact Rust source release checksum, manifest and archived detached file bytes",
+    "Three raw Git commits, 24 tree links and both Rust submodule gitlinks",
+    "Six positive executable text intervals, released source lines, seven manifests and 11 Git-bound notices",
+    "Rejection of changed receipt and detached file bytes, and invalid executable intervals"
+  ],
+  "open_findings": [],
+  "independent_test_sha256": "59aa0e474f9547c7b5f1d84058387ef0b45f48d45bacbcb8f5d5201fced6bb27"
+}

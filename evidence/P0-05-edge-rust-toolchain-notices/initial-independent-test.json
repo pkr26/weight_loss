@@ -1,0 +1,438 @@
+{
+  "byteIdenticalOfflineReplay": true,
+  "exactReplayExit": 0,
+  "exactRevision": "2a43f7ee20e88f1ae9f2f8069b8835e04cf11903",
+  "findings": [
+    {
+      "case": "archive-asc-sidecar",
+      "changed": "rust-src-1.82.0.tar.xz.asc",
+      "oldReplayStillIdentical": true,
+      "status": "FINDING"
+    },
+    {
+      "case": "manifest-asc-sidecar",
+      "changed": "channel-rust-1.82.0.toml.asc",
+      "oldReplayStillIdentical": true,
+      "status": "FINDING"
+    },
+    {
+      "case": "receipt-pin",
+      "changed": "release-artifacts.json",
+      "oldReplayStillIdentical": true,
+      "status": "FINDING"
+    },
+    {
+      "case": "outside-text-below",
+      "oldAcceptedAddress": 4,
+      "oldAcceptedEndAddress": 8,
+      "status": "FINDING"
+    },
+    {
+      "case": "reversed-text-interval",
+      "oldAcceptedAddress": 4452520,
+      "oldAcceptedEndAddress": 4452516,
+      "status": "FINDING"
+    },
+    {
+      "case": "outside-text-above",
+      "oldAcceptedAddress": 4452508,
+      "oldAcceptedEndAddress": 78551712,
+      "status": "FINDING"
+    }
+  ],
+  "independentArchiveAndLLVMChecks": {
+    "checkedManifestCandidates": {
+      "rust-src/lib/rustlib/src/rust/library/alloc/Cargo.toml": "alloc",
+      "rust-src/lib/rustlib/src/rust/library/backtrace/Cargo.toml": "backtrace",
+      "rust-src/lib/rustlib/src/rust/library/core/Cargo.toml": "core",
+      "rust-src/lib/rustlib/src/rust/library/panic_unwind/Cargo.toml": "panic_unwind",
+      "rust-src/lib/rustlib/src/rust/library/std/Cargo.toml": "std",
+      "rust-src/lib/rustlib/src/rust/library/stdarch/crates/core_arch/Cargo.toml": "core_arch",
+      "rust-src/lib/rustlib/src/rust/library/stdarch/crates/std_detect/Cargo.toml": "std_detect"
+    },
+    "gitCommit": "f6e511eec7342f59a25f7c0534f1dbea00d01b14",
+    "gitTreeCount": 24,
+    "llvmOwnCompilationUnitProofs": {
+      "backtrace": {
+        "address": 48168272,
+        "endAddress": 48168276,
+        "line": 45,
+        "lineProgram": "0x0356f136",
+        "path": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/backtrace/src/symbolize/gimli/mmap_unix.rs"
+      },
+      "core": {
+        "address": 4452508,
+        "endAddress": 4452516,
+        "line": 357,
+        "lineProgram": "0x0001b545",
+        "path": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/core/src/panicking.rs"
+      },
+      "stdarch": {
+        "address": 4454812,
+        "endAddress": 4454816,
+        "line": 1895,
+        "lineProgram": "0x0005abb1",
+        "path": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/stdarch/crates/core_arch/src/aarch64/neon/generated.rs"
+      }
+    },
+    "noticeFiles": 11,
+    "otherNoticePaths": [
+      "rust-src/lib/rustlib/src/rust/library/portable-simd/LICENSE-APACHE",
+      "rust-src/lib/rustlib/src/rust/library/portable-simd/LICENSE-MIT",
+      "rust-src/lib/rustlib/src/rust/library/portable-simd/crates/core_simd/LICENSE-APACHE",
+      "rust-src/lib/rustlib/src/rust/library/portable-simd/crates/core_simd/LICENSE-MIT",
+      "rust-src/lib/rustlib/src/rust/src/llvm-project/libunwind/LICENSE.TXT"
+    ],
+    "sourceLineAndAddressProofs": {
+      "alloc": {
+        "address": 4452692,
+        "compilation_unit": 679819,
+        "end_address": 4452696,
+        "file": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/alloc/src/vec/mod.rs",
+        "line": 2830
+      },
+      "backtrace": {
+        "address": 48168272,
+        "compilation_unit": 339793117,
+        "end_address": 48168276,
+        "file": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/backtrace/src/symbolize/gimli/mmap_unix.rs",
+        "line": 45
+      },
+      "core": {
+        "address": 4452508,
+        "compilation_unit": 590971,
+        "end_address": 4452516,
+        "file": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/core/src/panicking.rs",
+        "line": 357
+      },
+      "panic_unwind": {
+        "address": 5412372,
+        "compilation_unit": 339793117,
+        "end_address": 5412396,
+        "file": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/panic_unwind/src/gcc.rs",
+        "line": 87
+      },
+      "std": {
+        "address": 4454112,
+        "compilation_unit": 1163277,
+        "end_address": 4454116,
+        "file": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/std/src/sys/alloc/unix.rs",
+        "line": 14
+      },
+      "stdarch": {
+        "address": 4454812,
+        "compilation_unit": 1846217,
+        "end_address": 4454816,
+        "file": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/stdarch/crates/core_arch/src/aarch64/neon/generated.rs",
+        "line": 1895
+      }
+    },
+    "uniqueNoticeBlobs": 6
+  },
+  "independentControls": [
+    {
+      "case": "archive-sha",
+      "diagnostic": "verify-rust-source.py: error: Cargo.lock checksum mismatch for rust-src-1.82.0.tar.xz",
+      "exitCode": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "manifest-outer-sha",
+      "diagnostic": "verify-rust-source.py: error: Digest mismatch for rust-release-manifest.toml.gz",
+      "exitCode": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "git-packet-outer-sha",
+      "diagnostic": "verify-rust-source.py: error: Digest mismatch for source-git-packet.json.gz",
+      "exitCode": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "witness-outer-sha",
+      "diagnostic": "verify-rust-source.py: error: Digest mismatch for witnesses.json.gz",
+      "exitCode": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "archive-asc-sidecar",
+      "changed": "rust-src-1.82.0.tar.xz.asc",
+      "oldReplayStillIdentical": true,
+      "status": "FINDING"
+    },
+    {
+      "case": "manifest-asc-sidecar",
+      "changed": "channel-rust-1.82.0.toml.asc",
+      "oldReplayStillIdentical": true,
+      "status": "FINDING"
+    },
+    {
+      "case": "receipt-pin",
+      "changed": "release-artifacts.json",
+      "oldReplayStillIdentical": true,
+      "status": "FINDING"
+    },
+    {
+      "case": "outside-text-below",
+      "oldAcceptedAddress": 4,
+      "oldAcceptedEndAddress": 8,
+      "status": "FINDING"
+    },
+    {
+      "case": "reversed-text-interval",
+      "oldAcceptedAddress": 4452520,
+      "oldAcceptedEndAddress": 4452516,
+      "status": "FINDING"
+    },
+    {
+      "case": "outside-text-above",
+      "oldAcceptedAddress": 4452508,
+      "oldAcceptedEndAddress": 78551712,
+      "status": "FINDING"
+    },
+    {
+      "case": "out-of-range-source-line",
+      "diagnostic": "Source line is outside rust-src/lib/rustlib/src/rust/library/core/src/panicking.rs",
+      "status": "PASS"
+    },
+    {
+      "case": "same-commit-wrong-library-path",
+      "diagnostic": "Rust source witness differs from the approved toolchain",
+      "status": "PASS"
+    },
+    {
+      "case": "duplicate-witness-inventory",
+      "diagnostic": "Rust source witness differs from the approved toolchain",
+      "status": "PASS"
+    },
+    {
+      "case": "source-archive-bytes-must-match-git-tree",
+      "diagnostic": "Released source differs from the Git blob for rust-src/lib/rustlib/src/rust/library/core/src/panicking.rs",
+      "status": "PASS"
+    },
+    {
+      "case": "rehash-altered-raw-submodule-commit-still-rejected",
+      "diagnostic": "Commit object differs for github/rust-lang/backtrace-rs/230570f2dac80a601f5c0b30da00cc9480bd35eb",
+      "status": "PASS"
+    }
+  ],
+  "networkDeniedForReplay": true,
+  "publishedArtifactAndGitReceipts": {
+    "GitChecks": [
+      {
+        "gitURL": "https://github.com/rust-lang/rust.git",
+        "independentlyReconstructedTrees": [
+          {
+            "entries": 33,
+            "gitTreeSHA1": "5bc5ad65de78b5992db29ddde10900159d5436e5",
+            "path": ""
+          },
+          {
+            "entries": 20,
+            "gitTreeSHA1": "25e2cf6fbaba2efb2b66c2dd528023d416511c35",
+            "path": "library"
+          },
+          {
+            "entries": 4,
+            "gitTreeSHA1": "12bad64cc27c798b5f71579c0133c334ff46db23",
+            "path": "library/alloc"
+          },
+          {
+            "entries": 25,
+            "gitTreeSHA1": "5f0b51db2bea089411d7f0cac7aa1dcccfed9a7e",
+            "path": "library/alloc/src"
+          },
+          {
+            "entries": 15,
+            "gitTreeSHA1": "413f9a5161ca73fd5007f67f70a441afae855e5a",
+            "path": "library/alloc/src/vec"
+          },
+          {
+            "entries": 4,
+            "gitTreeSHA1": "1c7c2dd8f707dbe1a08c4e67787864028c9ffb2d",
+            "path": "library/core"
+          },
+          {
+            "entries": 62,
+            "gitTreeSHA1": "88f0553d71bdda04e0975af8ec44b23f9fe6846e",
+            "path": "library/core/src"
+          },
+          {
+            "entries": 2,
+            "gitTreeSHA1": "9c237b0266ef6b23cde9ea24597698bf43fd3987",
+            "path": "library/panic_unwind"
+          },
+          {
+            "entries": 7,
+            "gitTreeSHA1": "9efe67add1bbed2de7c12df002273cd3567994f1",
+            "path": "library/panic_unwind/src"
+          },
+          {
+            "entries": 5,
+            "gitTreeSHA1": "96c3723b2c6fec45ced2431cca48bf1437df1d25",
+            "path": "library/std"
+          },
+          {
+            "entries": 48,
+            "gitTreeSHA1": "dad7d658dcdee4f5602bd71cef397980f260d075",
+            "path": "library/std/src"
+          },
+          {
+            "entries": 12,
+            "gitTreeSHA1": "5d63ce30fc7ea4c000ec4d22e67ef25708f22552",
+            "path": "library/std/src/sys"
+          },
+          {
+            "entries": 11,
+            "gitTreeSHA1": "e4ce42087bbde15d898fbdc51b22230abc9f8f32",
+            "path": "library/std/src/sys/alloc"
+          }
+        ],
+        "project": "rust-lang/rust",
+        "rawCommitSHA1": "f6e511eec7342f59a25f7c0534f1dbea00d01b14",
+        "rawCommitSHA256": "4d6ae1564c7b92eed16e94e9301d3738ff964ee919be379364745c69e6deb9ca",
+        "rootGitTree": "5bc5ad65de78b5992db29ddde10900159d5436e5"
+      },
+      {
+        "gitURL": "https://github.com/rust-lang/backtrace-rs.git",
+        "independentlyReconstructedTrees": [
+          {
+            "entries": 14,
+            "gitTreeSHA1": "77924280d9ec6e792210652a3e19001553cd14cc",
+            "path": ""
+          },
+          {
+            "entries": 9,
+            "gitTreeSHA1": "5e4c62f1e6fe2aafa0b63a6f117b27039041d113",
+            "path": "src"
+          },
+          {
+            "entries": 6,
+            "gitTreeSHA1": "a23443d07febfc5e3e4e896c686b24983a6dd902",
+            "path": "src/symbolize"
+          },
+          {
+            "entries": 16,
+            "gitTreeSHA1": "3c3e20365049817e6a13aa9c183827ffedb74845",
+            "path": "src/symbolize/gimli"
+          }
+        ],
+        "project": "rust-lang/backtrace-rs",
+        "rawCommitSHA1": "230570f2dac80a601f5c0b30da00cc9480bd35eb",
+        "rawCommitSHA256": "a20e31e564d8574eb2f280cc32174b78fc6a634cc6e6b85e7b3bb858916ca6d2",
+        "rootGitTree": "77924280d9ec6e792210652a3e19001553cd14cc"
+      },
+      {
+        "gitURL": "https://github.com/rust-lang/stdarch.git",
+        "independentlyReconstructedTrees": [
+          {
+            "entries": 16,
+            "gitTreeSHA1": "8e226c1a9a03615b9b72457fb661cd718943c1ae",
+            "path": ""
+          },
+          {
+            "entries": 9,
+            "gitTreeSHA1": "eea8aca5a2612c988046bf1c2764f796bf34d7c8",
+            "path": "crates"
+          },
+          {
+            "entries": 9,
+            "gitTreeSHA1": "ee1c60bd3ff6f4587340dba5c87b56ee6ad32568",
+            "path": "crates/core_arch"
+          },
+          {
+            "entries": 20,
+            "gitTreeSHA1": "8133a58fb43cb57f52e177398684751c5e9b6da9",
+            "path": "crates/core_arch/src"
+          },
+          {
+            "entries": 5,
+            "gitTreeSHA1": "828367a6811d76c673f9fcee479d64808b750d29",
+            "path": "crates/core_arch/src/aarch64"
+          },
+          {
+            "entries": 2,
+            "gitTreeSHA1": "b3c85eb7fc54e4ad8ca4ef139edc2fb228f2488d",
+            "path": "crates/core_arch/src/aarch64/neon"
+          },
+          {
+            "entries": 6,
+            "gitTreeSHA1": "a54a5b4b4d621b97760af77b8d0cc102d450642f",
+            "path": "crates/std_detect"
+          }
+        ],
+        "project": "rust-lang/stdarch",
+        "rawCommitSHA1": "d9466edb4c53cece8686ee6e17b028436ddf4151",
+        "rawCommitSHA256": "37b54c95211ef9588a9dabf6ba038ecf444b2bee3398753f060d716afd889c99",
+        "rootGitTree": "8e226c1a9a03615b9b72457fb661cd718943c1ae"
+      }
+    ],
+    "detachedSignaturesAuthenticated": false,
+    "gitmodules": {
+      "bytes": 1551,
+      "effectiveURL": "https://raw.githubusercontent.com/rust-lang/rust/f6e511eec7342f59a25f7c0534f1dbea00d01b14/.gitmodules",
+      "gitBlobSHA1": "b549282fd89c37c1d13e4a38f27dd6cc8eff1975",
+      "http": 200,
+      "sha256": "822141b227984ad98b41dcefd5b45562857bd1637e9624c0bba9828b15b4568b",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/f6e511eec7342f59a25f7c0534f1dbea00d01b14/.gitmodules"
+    },
+    "releaseChecks": [
+      {
+        "decodedSignaturePacketSHA256": "f6569a18579083711e3c6f3fbb24110bb64618a3d9d4b71c06e66735a5de38de",
+        "detachedSignature": {
+          "bytes": 801,
+          "effectiveURL": "https://static.rust-lang.org/dist/channel-rust-1.82.0.toml.asc",
+          "http": 200,
+          "sha256": "b18d8972864d7c8cade8cd84fadc653ebe0ecca6f705bb12b673fecc638caf70",
+          "url": "https://static.rust-lang.org/dist/channel-rust-1.82.0.toml.asc"
+        },
+        "kind": "manifest",
+        "publishArtifact": {
+          "bytes": 838001,
+          "effectiveURL": "https://static.rust-lang.org/dist/channel-rust-1.82.0.toml",
+          "http": 200,
+          "sha256": "c8cb926f97903cefdb1eff8171ffd44bc2d531b7ff1bfd0c49f88fc018623e99",
+          "url": "https://static.rust-lang.org/dist/channel-rust-1.82.0.toml"
+        },
+        "publishedChecksum": {
+          "bytes": 91,
+          "effectiveURL": "https://static.rust-lang.org/dist/channel-rust-1.82.0.toml.sha256",
+          "http": 200,
+          "sha256": "2ebbfc933076cfab4df997239ed502114085d0444e416827c4a66cfc85cd9451",
+          "url": "https://static.rust-lang.org/dist/channel-rust-1.82.0.toml.sha256"
+        },
+        "signatureAuthenticationVerified": false
+      },
+      {
+        "decodedSignaturePacketSHA256": "cafde720ac3e45b8db949937adbf2ddc18ed9fb5203148e814172e1437214148",
+        "detachedSignature": {
+          "bytes": 801,
+          "effectiveURL": "https://static.rust-lang.org/dist/2024-10-17/rust-src-1.82.0.tar.xz.asc",
+          "http": 200,
+          "sha256": "3e9a03735321384a6b115c21e9a841aed4694821e1c47b5d454fa7aac115b7c5",
+          "url": "https://static.rust-lang.org/dist/2024-10-17/rust-src-1.82.0.tar.xz.asc"
+        },
+        "kind": "source_archive",
+        "publishArtifact": {
+          "bytes": 2966368,
+          "effectiveURL": "https://static.rust-lang.org/dist/2024-10-17/rust-src-1.82.0.tar.xz",
+          "http": 200,
+          "sha256": "24c11d16c22a778610c2d9eb9c18655334f0155412fd7181b8bb48f574331f55",
+          "url": "https://static.rust-lang.org/dist/2024-10-17/rust-src-1.82.0.tar.xz"
+        },
+        "publishedChecksum": {
+          "bytes": 89,
+          "effectiveURL": "https://static.rust-lang.org/dist/2024-10-17/rust-src-1.82.0.tar.xz.sha256",
+          "http": 200,
+          "sha256": "a999e2d78fc8b938c454b14bfdd006b71aad5a09a44372c9410c0bc5410ea857",
+          "url": "https://static.rust-lang.org/dist/2024-10-17/rust-src-1.82.0.tar.xz.sha256"
+        },
+        "signatureAuthenticationVerified": false
+      }
+    ]
+  },
+  "scope": "Verified released sources for the six witnessed Rust library groups and exact origin records. Authentication of detached signatures, complete toolchain attribution and image-level notice delivery remain open. No shared repository edits, campaign artifacts, devices, containers or simulators.",
+  "uncompressedReportSHA256": "5e993e3643558bd8d5f7caa9dc2ee773552f2c70c34f61e0666b1599007710c5",
+  "verdict": "RED",
+  "verifierSHA256": "39fbda6cf7e0aecdaaec98b9f7ae2005c8750a89ce557db8c19970b4dd284235"
+}
