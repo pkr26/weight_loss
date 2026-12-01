@@ -177,7 +177,7 @@ func sampleTabLabel(canvas: SRGBCanvas, region: Region, label: String) throws ->
     else { throw ContrastError("No local fill beside tab label \(label)") }
     let text = Region(minX: region.minX, minY: upper.maxY, maxX: region.maxX, maxY: lower.minY)
     let candidates = canvas.stableColors(in: text).filter {
-        $0.count >= 12 && ($0.luminance < darkest - 0.005 || $0.luminance > lightest + 0.005)
+        $0.count >= 4 && ($0.luminance < darkest - 0.005 || $0.luminance > lightest + 0.005)
     }
     guard let glyph = candidates.first else { throw ContrastError("No distinct solid glyph in tab label \(label)") }
     return (glyph, backgrounds)

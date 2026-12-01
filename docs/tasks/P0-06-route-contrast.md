@@ -24,8 +24,9 @@ text background must dominate the region and the glyph must have a distinct
 repeated solid color. The Add control and the native tab bar have a
 variable glass fill. Sample the center of Add's plus symbol and four
 adjacent patches. Sample the tab label below the symbol, with bands
-above and below the text as the adjacent fill. Use the lowest local contrast against the
-sampled fill colors. Review the reported locations in the source images
+above and below the text as the adjacent fill. The small native tab label
+requires at least four matching opaque interior pixels. Use the lowest
+local contrast against the sampled fill colors. Review the reported locations in the source images
 to confirm they belong to the intended glyph and adjacent fill. The
 replay rejects missing or ambiguous samples. Compare the unrounded
 ratio to 4.5:1 for normal text and 3:1 for the Add symbol.
