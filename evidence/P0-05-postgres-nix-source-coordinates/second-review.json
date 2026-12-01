@@ -1,0 +1,42 @@
+{
+  "corrected_negative_cases": {
+    "conflicting outputHashAlgo": "unresolved",
+    "declared named output unavailable": "unresolved",
+    "duplicate selected output label": "unsupported term",
+    "https://example..org/source": "rejected",
+    "https://example.org/bad%ZZ.tar.gz": "rejected",
+    "https://example.org/bad<source>.tar.gz": "rejected",
+    "https://example.org/pub/%00source": "rejected",
+    "https://example.org/pub/%0d%0aarchive.tar.gz": "rejected",
+    "https://example.org/source#": "rejected",
+    "https://example.org/source?": "rejected",
+    "https://example.org:/source": "rejected",
+    "https://u:p@example.org/source": "rejected",
+    "mirror://postgresql:443/source": "rejected",
+    "missing raw declared dependency": "unresolved",
+    "modified PURL https://wrong.example/unrelated?drvpath=mxx21sa4vpbvr41kxbbb804y2q4683lp-acl-2.3.2.drv&output=out&outputhash=sha256%3Ad0f1af2592b8e7e7964940599b1f77eb92b76f4c592191e1d55e62e66338a0aa": "rejected",
+    "modified PURL pkg:nix/acl@2.3.2?drvpath=mxx21sa4vpbvr41kxbbb804y2q4683lp-acl-2.3.2.drv&output=out&outputhash=sha256%3Ad0f1af2592b8e7e7964940599b1f77eb92b76f4c592191e1d55e62e66338a0aa&drvpath=other.drv": "rejected",
+    "modified PURL pkg:nix/wrong@1?drvpath=mxx21sa4vpbvr41kxbbb804y2q4683lp-acl-2.3.2.drv&output=out&outputhash=sha256%3Ad0f1af2592b8e7e7964940599b1f77eb92b76f4c592191e1d55e62e66338a0aa": "rejected",
+    "two named outputs match source path": "unresolved",
+    "unbound selected output path": "unresolved",
+    "unsupported declared dependency": "unresolved"
+  },
+  "full_real_replay_byte_identical": true,
+  "initial_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-nix-source-coordinates-review.JG3TySyN/independent-code-review.json",
+  "report_sha256": "36478a5c145675f46a89ca74a64dd26d11a29367414bc33393afe9aca616fff1",
+  "revision": "b842a44b29641ef1840cad788e2b5049bfbe8179",
+  "role": "independent code review",
+  "scope": "Absence/confusion controls only in local scratch. No network request to any scanned or fixture origin.",
+  "still_accepted_origin_cases": {
+    "https://169.254.169.254/source": "accepted",
+    "https://[v1.publisher.example]garbage/source": "accepted",
+    "https://[v1.publisher.example]garbage:443/source": "accepted",
+    "https://example.org/source%C2%85.tar.gz": "accepted",
+    "https://example.org/source%E2%80%AE.tar.gz": "accepted",
+    "https://localhost/source": "accepted"
+  },
+  "timestamp_utc": "2026-12-01T22:57:58.748394+00:00",
+  "tree": "66c2e53ba00cccca3fb28dcab211662311f0879b",
+  "verdict": "RED",
+  "verifier_sha256": "1f9ff655dda40f04c5364571ecb2f593547476395427bfc3b24ea4c7a25aca12"
+}

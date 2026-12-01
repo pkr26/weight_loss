@@ -25,3 +25,4 @@ attribution, the separate Edge dependency checks, and OCI publisher
 signature verification remain open.
 [Notice candidates](../../evidence/P0-05-postgres-nix-closure/notice-candidates.json)
 · [NAR replay](P0-05-postgres-nar-content.md)
+· [Source coordinates](P0-05-postgres-nix-source-coordinates.md)

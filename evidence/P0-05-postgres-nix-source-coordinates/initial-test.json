@@ -1,0 +1,126 @@
+{
+  "artifacts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/revision.txt",
+      "sha256": "ca296f9ee6e58775983e64ac83cb3f9f28df6e77e4480dab79028337fd45955c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/input-sha256.txt",
+      "sha256": "854629e5ebc84c41fc768ebf8e3c7b6733f0bd11994cba72621d787445ba19bd"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/README.sh",
+      "sha256": "ec71912664d6015b25dd7559482689264dda8ae84ba5515a42bbaf94537a3685"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/readme-replay.trace",
+      "sha256": "43a0e7eab76d399f2315467c3b978a1335200c0826c6d348bb3678b521166189"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/readme-command-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/independent.py",
+      "sha256": "379ae011a39364058a1c130a8a302580507a7ab0e3da1722e3d332466345add7"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/independent-reconstruction.json",
+      "sha256": "01373e524a746a57bceb9443b37db0d87729e03081e2028bd3f40221d2bbf5d3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/drv-digests.json.gz",
+      "sha256": "8bea879aeaee6b66e7cf89f04bd9df5d875f434e879d25f42001831c8d165237"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/replayed-verification.json",
+      "sha256": "36478a5c145675f46a89ca74a64dd26d11a29367414bc33393afe9aca616fff1"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/controls.py",
+      "sha256": "7c8ff333d1b6c839a51e174c7d7d6ed95c7fb7adc62cbc0774fb82a3e91c956b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/controls.json",
+      "sha256": "fd47bd60fa924d56913a47bbd83d07d55c65ce989f72e9b007f35d213818272c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/frozen/evidence/P0-05-postgres-nix-source-coordinates/verify.py",
+      "sha256": "fb5f1279088f92100ac09ebb58049342becc84e5a1a273b0516b2d8843079ea3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/frozen/evidence/P0-05-postgres-nix-source-coordinates/README.md",
+      "sha256": "3ebb39ddf392fa841d3b479a88031296d855be12753fb6ada904323b54e6cf22"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-source-coordinates-independent-ced7c02.KEoXr6t2/frozen/evidence/P0-05-postgres-nix-source-coordinates/verification.json.gz",
+      "sha256": "fe8024072e5725a44f0099398f4b0336e6a7ff1064a5b70cec4dd09dfe411598"
+    }
+  ],
+  "byte_identical_documented_replay": true,
+  "external_source_requests_made": false,
+  "findings_detail": [
+    "The ownership guard accepted an unrelated HTTPS location and a different Nix package name/version when each reused the registered output hash.",
+    "The safe-origin guard accepted URLs with explicit empty query and fragment delimiters."
+  ],
+  "image_or_recipes_executed": false,
+  "independent_inventory": {
+    "active_states": {
+      "fixed_source_coordinates": 56,
+      "no_declared_source": 2,
+      "no_registered_deriver": 80,
+      "registered_deriver_absent": 72
+    },
+    "all_nar_derived_drv_bytes_verified": 5847,
+    "decoded_oci_diff_id": "sha256:39fbae7f30f264f0d330cf9c12184cfdafb73ea1bd2704881ac2d4f0c66a5196",
+    "fixed_child_count": 51,
+    "fixed_child_mode_counts": {
+      "flat": 23,
+      "recursive": 28
+    },
+    "fixed_children_explicitly_present_in_copy_layer": 0,
+    "raw_oci_layer": "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b",
+    "registry_sha256": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+    "scanner_owner_count": 274,
+    "sqlite_registered_paths": 6677,
+    "states": {
+      "fixed_source_coordinates": 56,
+      "no_declared_source": 2,
+      "no_registered_deriver": 144,
+      "registered_deriver_absent": 72
+    }
+  },
+  "known_scope": [
+    "Static immutable source coordinates. Source content, license terms, distribution notices, and phase approval remain unverified by this component."
+  ],
+  "repository_modified": false,
+  "revision": "ced7c027634c310493097c756f05446a7ac33c39",
+  "scope": "P0-05 PostgreSQL Nix source coordinates",
+  "tested_controls": {
+    "findings": [
+      {
+        "match": false,
+        "name": "scanner-owner-non-Nix-package-url",
+        "observed": "condition_ok"
+      },
+      {
+        "match": false,
+        "name": "scanner-owner-wrong-package-url-name-version",
+        "observed": "condition_ok"
+      },
+      {
+        "match": false,
+        "name": "explicit-empty-query-origin",
+        "observed": "condition_failed"
+      },
+      {
+        "match": false,
+        "name": "explicit-empty-fragment-origin",
+        "observed": "condition_failed"
+      }
+    ],
+    "matched": 64,
+    "total": 68
+  },
+  "verdict": "RED"
+}
