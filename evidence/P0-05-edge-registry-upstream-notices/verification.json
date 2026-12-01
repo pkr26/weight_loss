@@ -1,0 +1,1929 @@
+{
+  "registry_report_sha256": "312ee361e392d26abd94d9276fd7487a34db4baa7cc6d857893a0334895cc1d4",
+  "source_packet_sha256": "5dbb38fd185cc9139aa580cb3dab597eec89a530d1cec1db51475290c9f11ff5",
+  "checked_source_groups": 32,
+  "packages": {
+    "aead-gcm-stream-0.4.0": {
+      "group": "github/littledivy/aead-gcm-stream/2737345ddbccd5b3e1ae41060b136cfc3e0cb610",
+      "provenance": "archive_content_and_packaged_revision",
+      "published_license_expression": "MIT",
+      "inline_hints": [],
+      "archive_content_comparison": {
+        "matched": [
+          ".gitignore",
+          ".rustfmt.toml",
+          "Cargo.toml",
+          "README.md",
+          "src/lib.rs",
+          "tests/README.md",
+          "tests/aes128gcm.rs",
+          "tests/aes256gcm.rs",
+          "tests/common.rs"
+        ],
+        "archive_only": [],
+        "tree_only": [
+          "Cargo.lock"
+        ]
+      },
+      "source_manifest": "Cargo.toml",
+      "source_version": "0.4.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "alloc-stdlib-0.2.2": {
+      "group": "github/dropbox/rust-alloc-no-stdlib/6032b6a9b20e03737135c55a0270ccffcc1438ef",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "BSD-3-Clause",
+      "inline_hints": [],
+      "source_manifest": "alloc-stdlib/Cargo.toml",
+      "source_version": "0.2.2",
+      "source_license_expression": "BSD-3-Clause",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+        }
+      ]
+    },
+    "async-scoped-0.9.0": {
+      "group": "github/rmanoka/async-scoped/15fa11deb2a5d26fbd00d6cf26e97f73763ce2ba",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0/MIT",
+      "inline_hints": [],
+      "source_manifest": "Cargo.toml",
+      "source_version": "0.9.0",
+      "source_license_expression": "Apache-2.0/MIT",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "base64-simd-0.8.0": {
+      "group": "github/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [],
+      "source_manifest": "crates/base64-simd/Cargo.toml",
+      "source_version": "0.8.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "71674605ec4c087fe9eb534e3e4f9e26eb2e4aabcd76a29fd156c6a844d44b3d"
+        }
+      ]
+    },
+    "better_scoped_tls-0.1.1": {
+      "group": "github/swc-project/swc/ecf7cffa8d3cf7fb66247085acf7aa7841fb0d56",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "disposition": "source_tree_unavailable",
+      "notice_candidates": [],
+      "source_manifest_verified": false
+    },
+    "cache_control-0.2.0": {
+      "group": "github/connerebbinghaus/rust-cache-control/36d04cd3db0d66eb62528e93367c42cbb1324636",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [],
+      "source_manifest": "Cargo.toml",
+      "source_version": "0.2.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "codespan-reporting-0.11.1": {
+      "group": "github/brendanzab/codespan/fd389a13f5bb6d625b71e2e4694b26e127f393f9",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "codespan-reporting/Cargo.toml",
+      "source_version": "0.11.1",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    "crc32c-0.6.8": {
+      "group": "github/zowens/crc32c/254a861f7cc71bfe455e86f0e1d86e3c83c33390",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0/MIT",
+      "inline_hints": [
+        {
+          "path": "src/combine.rs",
+          "marker_lines": [
+            15,
+            16
+          ],
+          "prefix_sha256": "5e02b932191bd200eae0d64ae3b6d13abb1e13f97b6a1f0295327be02306a3f4"
+        }
+      ],
+      "source_manifest": "Cargo.toml",
+      "source_version": "0.6.8",
+      "source_license_expression": "Apache-2.0/MIT",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "deno_broadcast_channel-0.176.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "in_memory_broadcast_channel.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "afc4dc33217be1743fb0f90886df2efebbfe38d393e91a422784434d4aa80b6a"
+        },
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "42183b02428c1398d206abb154cda392b81a70a1e120deb86a62212f30c22ef7"
+        }
+      ],
+      "source_manifest": "ext/broadcast_channel/Cargo.toml",
+      "source_version": "0.176.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_cache-0.114.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "6e7d10da5a446c63440337bf06f3fd176672deaf0d9dfac1b7e10b03bbaee8ce"
+        },
+        {
+          "path": "sqlite.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "69d6d6288a8221fd33de8cf00b5eeefbd7f7427d273a89856854d13d5f220429"
+        }
+      ],
+      "source_manifest": "ext/cache/Cargo.toml",
+      "source_version": "0.114.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_cache_dir-0.14.0": {
+      "group": "github/denoland/deno_cache/03c59fea7fd0e2250b0c17d3ff9225d5f95e42b2",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "src/cache.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "a479fe0e72921c7f8376f61b03c8f8c34be96878e83bfc2704facb937d84ce87"
+        },
+        {
+          "path": "src/common.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "58b1c25cb9d232c98642920041c71b2b470d593d51e44643f9666d08273b4d10"
+        },
+        {
+          "path": "src/env.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "3d94c0e0f3928f2ecf8ae9d8cd08519a62a81305ec7d6db154ca3a87439044e0"
+        },
+        {
+          "path": "src/global/cache_file.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "70ee4a0ea1a88677ee68f8f3c7fdeaf5f9c621af1090368f33bdaeb4d0dde73c"
+        },
+        {
+          "path": "src/global/mod.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "f714ffaede8b620de3f42b8561cce10737fd60f68e18980a9e33b550a28e4eb2"
+        },
+        {
+          "path": "src/lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "61ec613fb136430106e8f58e830209ea1b923fbc4b27efae4b5f31dabcc976ce"
+        },
+        {
+          "path": "src/local.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "5889fbdb9e0c89f7f3f0a3b085bef60a0dced28f340cd5403c8bf31da2fdb9b4"
+        },
+        {
+          "path": "src/npm.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "a75e7f80799150ac4eedf06576a1521062617e650c81fe874c21d009a626fa9b"
+        },
+        {
+          "path": "tests/integration_test.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "9ab59f2b4842b06e1110c3fea4c800ba1165213eafc4316cb7193a50e8cc0ff6"
+        }
+      ],
+      "source_manifest": "rs_lib/Cargo.toml",
+      "source_version": "0.14.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENCE",
+          "sha256": "e70487678a799f089f7f78db7302e779d5dc7320ccd02cc13f494a4fb8b88300"
+        }
+      ]
+    },
+    "deno_canvas-0.51.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "b17eb2bb391ee8dbdf2e24f43461468af344d5bb158f945d49be6abac9a6098d"
+        }
+      ],
+      "source_manifest": "ext/canvas/Cargo.toml",
+      "source_version": "0.51.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_console-0.182.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "909af3c734d314d31806e8b86d6f7ba83a1c23d0b01abc322691241f9eed187f"
+        }
+      ],
+      "source_manifest": "ext/console/Cargo.toml",
+      "source_version": "0.182.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_fs-0.92.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "in_memory_fs.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "fe623053e5ce91ec7f1270b81a0876e0b905619a4cac6a05772127f378c93854"
+        },
+        {
+          "path": "interface.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "0a0320fc3dd883126c56bcf8bf263e3fa214667702f6b1fd258b313a9b969d53"
+        },
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "0f1761c0b8bb17ecd9fffdfbe85948c2b627d816c944c072a503180aacf90e03"
+        },
+        {
+          "path": "ops.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "29f4767cac4a5d3a1a190423586a7e53bacb01c841d4f9e34a35bbc2a5cef407"
+        },
+        {
+          "path": "std_fs.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "675972d6b464d96a46d160b8a9a14106d93d7f9c2a79f4639680e81e0517546f"
+        },
+        {
+          "path": "sync.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "81db0d4616e67a1bb07664d4e50e37b0c2cb220de90a6cf0e30baeade68e8b09"
+        }
+      ],
+      "source_manifest": "ext/fs/Cargo.toml",
+      "source_version": "0.92.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_io-0.92.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "bi_pipe.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "44ebddbfe6e0f4b727741de295791ce8ae2fa1d13a3140d38c6b8fa3affb4a7d"
+        },
+        {
+          "path": "fs.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "08167cdb347eb37775368630ab72375a2259049f293a7664dc4e6a0dd8f3ef2c"
+        },
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "72e15ee90df990be50d49ad36bdc78c274e75cb1ab84e7eb8f8ccec47e9a7dcd"
+        },
+        {
+          "path": "pipe.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "8b2f5469bae5cc9eb9d8c64b352b0af510677b344f2ee9c3ac6487f97158a7fa"
+        },
+        {
+          "path": "winpipe.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "279ab0f9e7f6f9cfdf49e9c9e5bc04c0319019893d6aa0441a5c2ac915114ca9"
+        }
+      ],
+      "source_manifest": "ext/io/Cargo.toml",
+      "source_version": "0.92.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_native_certs-0.3.0": {
+      "group": "github/denoland/deno_native_certs/700f235fe029ea839f5a64eea251abf8116ddb4c",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [],
+      "source_manifest": "Cargo.toml",
+      "source_version": "0.3.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "deno_net-0.174.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "io.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "df7fce9fa5cb2faea138436f08f7af230534f3e6b43e20fe67f3956814460219"
+        },
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "29fc514d55ac38b6976117883eaa630e07f551f000114e7fa6832c01b3abf251"
+        },
+        {
+          "path": "ops.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "af10c9fe57bf9ba9b7833ad807b9840ccc00bda444c782863958acc598753fa3"
+        },
+        {
+          "path": "ops_tls.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "fcac7097186defbf19a60c7b735853b693fd161eb768fb80f94eaeca60afc22d"
+        },
+        {
+          "path": "ops_unix.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "ba9dcf96806b1d6c3e323de16e0a1ebc953d1c301cbfad728adc744a8708502a"
+        },
+        {
+          "path": "raw.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "2c7fa1305e6240b163c8118b3fb7db1779f828ed0bf708cc1a329d1f27ba1601"
+        },
+        {
+          "path": "resolve_addr.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "25b2017765179cf981bbb188e61f833f7318267d6507482b312210fd919c07e1"
+        },
+        {
+          "path": "tcp.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "27e0a811ba0a35792416340e25d0a9d069fe4194de5d3caeb65ad7a9ee4eae82"
+        }
+      ],
+      "source_manifest": "ext/net/Cargo.toml",
+      "source_version": "0.174.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_npm_cache-0.2.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "3be66790fbf3e31b59521d1868205ae9cd5528d0c0c75cade6c5c352edb999a5"
+        },
+        {
+          "path": "registry_info.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "d0f3da554d8d422dd94cc80c5fbc1e8e6f1d868c9f28a057a306addc9d4eb978"
+        },
+        {
+          "path": "remote.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "cb3d249bc2a67f5bbbdbc020d0a13595582e18bd59638271c2e2539faa837bb2"
+        },
+        {
+          "path": "tarball.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "7cc01fc593127f5ee6f7ea2e18975e3957a1287f4ccbb2980f96f6e6efd35fc4"
+        },
+        {
+          "path": "tarball_extract.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "6de5fa13eaa6e4c270a4a52f9374b194e4cc71fdf201242ec9bef4145cfb2cad"
+        }
+      ],
+      "source_manifest": "resolvers/npm_cache/Cargo.toml",
+      "source_version": "0.2.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_permissions-0.42.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "139269847028a0a17e29eb558d0af623afb5a562b2c222503da18cd98ea100cc"
+        },
+        {
+          "path": "prompter.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "423ddd357008e24f2dd08d416c63897ffb48ab79c1a114bb29d8a691016af165"
+        }
+      ],
+      "source_manifest": "runtime/permissions/Cargo.toml",
+      "source_version": "0.42.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_resolver-0.14.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "cjs.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "30158f426752a51b1111e4e07647f939b49a92735414331055cc154de5e8cef5"
+        },
+        {
+          "path": "fs.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "c8af01ebd87ab0af1ede6c5c9954bfc8c87c030d259f03b57cc5d7eb1f1e9e63"
+        },
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "81b80ac34b266925eadebf49eff6c035395d65a434f78fd694f45dae559947c4"
+        },
+        {
+          "path": "npm/byonm.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "0f782a9e67dc58ad30efeba5840a6cf615a58c28460ca980f4cce25d7bd9c929"
+        },
+        {
+          "path": "npm/local.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "5f3e1ad0790f703d852fb75c982e47e293de08ce76d135140df89ba5f57bfddf"
+        },
+        {
+          "path": "npm/mod.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "4af8051bd6d7d155aedf0add5b406c1cb97fb9f7c535f80a88e4df0096ba399c"
+        },
+        {
+          "path": "sloppy_imports.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "ecc38553279a90cc93a4ec9130dcc50dd60409d2b514fb45958652a787bef624"
+        }
+      ],
+      "source_manifest": "resolvers/deno/Cargo.toml",
+      "source_version": "0.14.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_tls-0.169.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "151651fc679aeee246e313453a6bd4f5cabe2bfc90c209264d5740d20b59c238"
+        },
+        {
+          "path": "tls_key.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "b7aa1a0f72e9b58d0ff5b94fc4cc29d9d128bc2f13ad2c2a37482897306952ba"
+        }
+      ],
+      "source_manifest": "ext/tls/Cargo.toml",
+      "source_version": "0.169.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_url-0.182.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "benches/url_ops.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "c7a7c82e661fa239e6598b5adcc81147cd0949336b393abe0415c9feb98585c3"
+        },
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "87c1ad716ff46289d1b8eb4cb827cd51c39ecaab7bdc77f4c130f97b7da893d8"
+        },
+        {
+          "path": "urlpattern.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "11a6681558d0ec814b62477f3acc19b2ecf796fde5f9f1e7bdf0fb992dc02272"
+        }
+      ],
+      "source_manifest": "ext/url/Cargo.toml",
+      "source_version": "0.182.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_web-0.213.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "benches/encoding.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "22c0e1411b94587dc59f2e13ab6791c3d59723ceb2213e334f30b6bd78cee49c"
+        },
+        {
+          "path": "benches/timers_ops.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "c3132af479094e8fc08f6fabb966cea54ff06e03ddf1209e8762653ec5942597"
+        },
+        {
+          "path": "blob.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "b5662ae4b2f0d425dc3c5f0bb9525cd54e665d9c884c5cc4f3c645fcdffa8d6b"
+        },
+        {
+          "path": "compression.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "6dddff9ed379e5e85a6261a9d3e0ac6f29c50ba225f14dd6653e7ac7495f8a74"
+        },
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "f878185bfae99892b82a6170476fc40feae80325e11b3dc27e09133824c90bd7"
+        },
+        {
+          "path": "message_port.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "10d1072a8ea5a33ca53d77fb3433a9dcb14140b87153815c9530fd1cd8173b66"
+        },
+        {
+          "path": "stream_resource.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "e58c8487f159d7e1c481a2a72b5e12c59f01a294065a2a046dd46494e8118718"
+        },
+        {
+          "path": "timers.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "d506e4de9a92767365b25d6777e1981b3efa536f11174e6cdf784e8ecb708ea5"
+        }
+      ],
+      "source_manifest": "ext/web/Cargo.toml",
+      "source_version": "0.213.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "deno_websocket-0.187.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "7d7297e3545542851b3d0bc14816ead1cb1ddc4931b5f4623deedc4f3b10d2d6"
+        },
+        {
+          "path": "stream.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "dd94077556891e0fd8cf04909a2c6733460a5cdd8c12255ed4bf8e80126d1bc2"
+        }
+      ],
+      "source_manifest": "ext/websocket/Cargo.toml",
+      "source_version": "0.187.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "dprint-swc-ext-0.20.0": {
+      "group": "github/dprint/dprint-swc-ext/2c37b133fa33cdb83da3bfad9c99ff7799e50059",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [],
+      "source_manifest": "rs-lib/Cargo.toml",
+      "source_version": "0.20.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "15516228374fb9449d4176956bf0b4c78438d35fae61d01ef7030731a1b671ac"
+        }
+      ]
+    },
+    "ed448-goldilocks-0.8.3": {
+      "group": "github/crate-crypto/Ed448-Goldilocks/aab05bc3a94494530d69b6db33181a1f35895943",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "BSD-3-Clause",
+      "inline_hints": [
+        {
+          "path": "src/curve/montgomery/montgomery.rs",
+          "marker_lines": [
+            2,
+            3
+          ],
+          "prefix_sha256": "3c4c6c947804181f44c68790c4975e7d903b2ee4a433c0dd8ad22939a52b20fd"
+        }
+      ],
+      "source_manifest": "Cargo.toml",
+      "source_version": "0.8.3",
+      "source_license_expression": "BSD-3-Clause",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "fqdn-0.3.11": {
+      "group": "github/Orange-OpenSource/fqdn/8eb5312f579ef2828aa1311053bfe9c492c6e6c6",
+      "provenance": "archive_content",
+      "published_license_expression": "MIT",
+      "inline_hints": [],
+      "archive_content_comparison": {
+        "matched": [
+          ".gitignore",
+          "Cargo.toml",
+          "README.md",
+          "src/check.rs",
+          "src/eqcmp.rs",
+          "src/fqdn.rs",
+          "src/fqdnref.rs",
+          "src/lib.rs"
+        ],
+        "archive_only": [
+          "Cargo.lock",
+          "default_5117376077712243977_0_65259.profraw",
+          "examples/igor.rs",
+          "fqdn.profdata",
+          "json5format.profdata"
+        ],
+        "tree_only": []
+      },
+      "source_manifest": "Cargo.toml",
+      "source_version": "0.3.11",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "fxhash-0.2.1": {
+      "group": "github/cbreeden/fxhash/537570af68de22d2f4bbdd5bee5d6e07268e6f42",
+      "provenance": "archive_content",
+      "published_license_expression": "Apache-2.0/MIT",
+      "inline_hints": [
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "dcfe6d5350fdf95226486510d15b1cfc110d764428df99c72883e23b349c779a"
+        }
+      ],
+      "archive_content_comparison": {
+        "matched": [
+          ".gitignore",
+          "Cargo.toml",
+          "README.md",
+          "bench.rs",
+          "lib.rs"
+        ],
+        "archive_only": [],
+        "tree_only": []
+      },
+      "source_manifest": "Cargo.toml",
+      "source_version": "0.2.1",
+      "source_license_expression": "Apache-2.0/MIT",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "gpu-alloc-0.6.0": {
+      "group": "github/zakarumych/gpu-alloc/84ca166ba69b95b69f36c2cb3b0160a6c4efa90a",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT OR Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "gpu-alloc/Cargo.toml",
+      "source_version": "0.6.0",
+      "source_license_expression": "MIT OR Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "COPYING",
+          "sha256": "12121dfa588677007848ab922a45a1e3248868f6ff063598fceb3141d7897314"
+        }
+      ]
+    },
+    "gpu-alloc-types-0.3.0": {
+      "group": "github/zakarumych/gpu-alloc/84ca166ba69b95b69f36c2cb3b0160a6c4efa90a",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT OR Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "types/Cargo.toml",
+      "source_version": "0.3.0",
+      "source_license_expression": "MIT OR Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "COPYING",
+          "sha256": "12121dfa588677007848ab922a45a1e3248868f6ff063598fceb3141d7897314"
+        }
+      ]
+    },
+    "gpu-descriptor-0.3.0": {
+      "group": "github/zakarumych/gpu-descriptor/9f2fb9546591322e7b77ee1e79385e01effd85e4",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT OR Apache-2.0",
+      "inline_hints": [
+        {
+          "path": "README.md",
+          "marker_lines": [
+            31
+          ],
+          "prefix_sha256": "de79c053ea76f1c29fc19bcecef0f619cd504d990a64f42db8068fc0b6a63bdf"
+        }
+      ],
+      "source_manifest": "gpu-descriptor/Cargo.toml",
+      "source_version": "0.3.0",
+      "source_license_expression": "MIT OR Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "COPYING",
+          "sha256": "f72143f7e9d9fb8bd336b139fa22f825a299591c29f2f7338c5566347b137613"
+        }
+      ]
+    },
+    "gpu-descriptor-types-0.2.0": {
+      "group": "github/zakarumych/gpu-descriptor/9f2fb9546591322e7b77ee1e79385e01effd85e4",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT OR Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "types/Cargo.toml",
+      "source_version": "0.2.0",
+      "source_license_expression": "MIT OR Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "COPYING",
+          "sha256": "f72143f7e9d9fb8bd336b139fa22f825a299591c29f2f7338c5566347b137613"
+        }
+      ]
+    },
+    "hexf-parse-0.2.1": {
+      "group": "github/lifthrasiir/hexf/4225763d744183d720f575ae96d04161b4d08ea0",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "CC0-1.0",
+      "inline_hints": [],
+      "source_manifest": "parse/Cargo.toml",
+      "source_version": "0.2.1",
+      "source_license_expression": "CC0-1.0",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "http-body-1.0.0": {
+      "group": "github/hyperium/http-body/2474edda2035ea4c6bb22f79417d7964479b2a10",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "README.md",
+          "marker_lines": [
+            21
+          ],
+          "prefix_sha256": "0f90f61ee419eefd4104005ef6900445fafce9a710dd1989463f3cebaf0fafe8"
+        }
+      ],
+      "source_manifest": "http-body/Cargo.toml",
+      "source_version": "1.0.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "0345e2b98685e3807fd802a2478085dcae35023e3da59b5a00f712504314d83a"
+        }
+      ]
+    },
+    "import_map-0.20.1": {
+      "group": "github/denoland/import_map/d87b1357942d645d3068f5b94d72d3de47972298",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "src/ext.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "61c58b83055e921ca621c527a07fbff22d17725e62db3dc568aa43f9ceed85e5"
+        },
+        {
+          "path": "src/lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "930e9ea85bbec92861296239307c0068fba998b66a3c462214e1d58b99030b90"
+        },
+        {
+          "path": "src/specifier.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "e9dd000173deab59e226f5318283887707d25f55bfaaa479bb51c62664d2e4f7"
+        },
+        {
+          "path": "tests/integration_test.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "8faccd3de0b753ace5a1917bb8fd63576fdf5b919c8144af1db4088fb9ba50f0"
+        }
+      ],
+      "source_manifest": "rs-lib/Cargo.toml",
+      "source_version": "0.20.1",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "e70487678a799f089f7f78db7302e779d5dc7320ccd02cc13f494a4fb8b88300"
+        }
+      ]
+    },
+    "naga-0.20.0": {
+      "group": "github/gfx-rs/wgpu/4521502da69bcf4f92c8350042c268573ef216d4",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT OR Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "naga/Cargo.toml",
+      "source_version": "0.20.0",
+      "source_license_expression": "MIT OR Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.APACHE",
+          "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+        },
+        {
+          "path": "LICENSE.MIT",
+          "sha256": "c7fea58d1cfe49634cd92e54fc10a9d871f4b275321a4cd8c09e449122caaeb4"
+        }
+      ]
+    },
+    "node_resolver-0.21.0": {
+      "group": "github/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "analyze.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "b0979c9a4b8e3c8a9ac5b269cf6914e1d4fa76f14dbaf95ae4978afe0fbcdd03"
+        },
+        {
+          "path": "env.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "23c4344ab508502dd5dfbf7812dd0769449f0da13fbc95878b6f3ecbd075a354"
+        },
+        {
+          "path": "errors.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "94cb5e3f1a6b98efef028f1a94a0b0241f27a8ed117cd7290d38d77027392f58"
+        },
+        {
+          "path": "lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "1246694347cf8a8cce0c741ebd29a1ebe04cf72306e07e5776dd945288210537"
+        },
+        {
+          "path": "npm.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "f29988e6a28b80cd5f51a846233bec525ff90c288f7a2e99d86a393c2f0386cf"
+        },
+        {
+          "path": "package_json.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "22f84f360980fba3cf7fd229752356327acbffe4aefe2fece26341c99945550c"
+        },
+        {
+          "path": "path.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "42a6532e128684a33886778f9eeb0bb1fab401d1cb97293a3327624ff3bff3e6"
+        },
+        {
+          "path": "resolution.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "0fdc4dc7b441205bd162def549669a193ae20973791b10d93415ad99f28cd8fa"
+        },
+        {
+          "path": "sync.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "f45a15a6f217d53ce4e2ce13d522311722c18f5c2de08621d705d8fb89924003"
+        }
+      ],
+      "source_manifest": "resolvers/node/Cargo.toml",
+      "source_version": "0.21.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656"
+        }
+      ]
+    },
+    "rustls-tokio-stream-0.3.0": {
+      "group": "github/denoland/rustls-tokio-stream/0fe165ab980956e97b69f8a8ab8148257859a495",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [
+        {
+          "path": "src/adapter.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "db30c2bf8961cc4d7e0db2a7372a503d308db02529c1607d7ac062988f0ed221"
+        },
+        {
+          "path": "src/connection_stream.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "909629c1ab2a932d61cb706a1f15ff0508ead0a23fd3ff743dc3e0688a905b97"
+        },
+        {
+          "path": "src/handshake.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "5fa1e7b6a9104aaef6f853786cff984a7791e11eea997c7c6ac611888beb91f0"
+        },
+        {
+          "path": "src/lib.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "95a0dacfb1cf3b80249a1653ada05c366f2a4886c1f82704450632581d1614d2"
+        },
+        {
+          "path": "src/stream.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "a9affad5a9c808aea7dc2efdd50898c4a14d0e774b86752bbe53fd450ecb2d2c"
+        },
+        {
+          "path": "src/system_test/fastwebsockets.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "abb0310f92aaacb4e964d90b4abc18a8b43a072967d6aaf86e2ff91ae11c6528"
+        },
+        {
+          "path": "src/system_test/mod.rs",
+          "marker_lines": [
+            1
+          ],
+          "prefix_sha256": "01518b3d6d5132b3cbe8671c4b754dc48209e79d8dd710fd5d156e81f1bd2610"
+        }
+      ],
+      "source_manifest": "Cargo.toml",
+      "source_version": "0.3.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "seahash-4.1.0": {
+      "group": "gitlab-redox/redox-os/seahash/94b632aeac099031c373599313d5b5f0acbbaec0",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [],
+      "source_manifest": "Cargo.toml",
+      "source_version": "4.1.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "no_candidate_in_checked_trees",
+      "source_manifest_verified": true,
+      "notice_candidates": []
+    },
+    "spirv-0.3.0+sdk-1.3.268.0": {
+      "group": "github/gfx-rs/rspirv/e91a5debc10c395b36db7721dfff6326d697a1e2",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "spirv/Cargo.toml",
+      "source_version": "0.3.0+sdk-1.3.268.0",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    "swc_atoms-0.6.7": {
+      "group": "github/swc-project/swc/0f07acbc572a8cbe668ba10406f1358ec04318a1",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_atoms/Cargo.toml",
+      "source_version": "0.6.7",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "769f80b5bcb42ed0af4e4d2fd74e1ac9bf843cb80c5a29219d1ef3544428a6bb"
+        }
+      ]
+    },
+    "swc_common-0.37.5": {
+      "group": "github/swc-project/swc/1a326ca512771b10952d4a4451789caddce1cba3",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [
+        {
+          "path": "src/errors/diagnostic.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "5d1d8007f3dafbec444d29a55ac1788eb103b391681790e88894b1afafedaa29"
+        },
+        {
+          "path": "src/errors/diagnostic_builder.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "bb5f7ed085a2efd70d337d1ca57a81689f1003276b240a234abd76236831dc16"
+        },
+        {
+          "path": "src/errors/emitter.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "526194423c70006d575be04470bceb1adfe6f78102c7e156439e08989c246065"
+        },
+        {
+          "path": "src/errors/lock.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "2c3772b253aad496a854caad065b6bd25fdce2641740062f96f76ee5e46c5571"
+        },
+        {
+          "path": "src/errors/mod.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "ae27f1e7ac52b9f4a3017306a8b291bc357950adb304d22af2ca21b47d3691ec"
+        },
+        {
+          "path": "src/errors/snippet.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "9f84359872c225a06171ed6d9d37516fa0bb9617c930fed0b12b4688a236377a"
+        },
+        {
+          "path": "src/errors/styled_buffer.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "02e72d889009ac4429cd1a7cf0c25534bc24efdde219dae753360739ccfdb9f2"
+        },
+        {
+          "path": "src/source_map.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "339669bfe73c4fa07c7e314e1a723dd1f5197c26ceea961f0a6a3b390e18eeec"
+        },
+        {
+          "path": "src/sync.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "3b53a6f9b81c5129e0b6f4332a5d8dd34ad52a838fca68fac95764ebb8577cba"
+        },
+        {
+          "path": "src/syntax_pos/analyze_source_file.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "66b9bd3b6206173100dbac1f9769a8ca6afc3b447bf47de2bbb3498c78122b4b"
+        },
+        {
+          "path": "src/syntax_pos/hygiene.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "dfac6b8dc971f163603d0dd3b0ea10e709796628161c9f4e68c6f354a8968267"
+        }
+      ],
+      "disposition": "source_tree_unavailable",
+      "notice_candidates": [],
+      "source_manifest_verified": false
+    },
+    "swc_ecma_ast-0.118.2": {
+      "group": "github/swc-project/swc/2cd5aea34391c27376fc1bbd3289ba33f7bb312a",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_ecma_ast/Cargo.toml",
+      "source_version": "0.118.2",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91"
+        }
+      ]
+    },
+    "swc_ecma_codegen-0.155.1": {
+      "group": "github/swc-project/swc/3e73d4ce0c1b08cf1a01608d36def6720069bdd1",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_ecma_codegen/Cargo.toml",
+      "source_version": "0.155.1",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91"
+        }
+      ]
+    },
+    "swc_ecma_parser-0.149.1": {
+      "group": "github/swc-project/swc/1a326ca512771b10952d4a4451789caddce1cba3",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "disposition": "source_tree_unavailable",
+      "notice_candidates": [],
+      "source_manifest_verified": false
+    },
+    "swc_ecma_transforms_base-0.145.0": {
+      "group": "github/swc-project/swc/d068a63ba218a0884de5cbd10764f3f6f652bc5c",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_ecma_transforms_base/Cargo.toml",
+      "source_version": "0.145.0",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91"
+        }
+      ]
+    },
+    "swc_ecma_transforms_classes-0.134.0": {
+      "group": "github/swc-project/swc/d068a63ba218a0884de5cbd10764f3f6f652bc5c",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_ecma_transforms_classes/Cargo.toml",
+      "source_version": "0.134.0",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91"
+        }
+      ]
+    },
+    "swc_ecma_transforms_proposal-0.179.0": {
+      "group": "github/swc-project/swc/d068a63ba218a0884de5cbd10764f3f6f652bc5c",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_ecma_transforms_proposal/Cargo.toml",
+      "source_version": "0.179.0",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91"
+        }
+      ]
+    },
+    "swc_ecma_transforms_react-0.191.0": {
+      "group": "github/swc-project/swc/d068a63ba218a0884de5cbd10764f3f6f652bc5c",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_ecma_transforms_react/Cargo.toml",
+      "source_version": "0.191.0",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91"
+        }
+      ]
+    },
+    "swc_ecma_transforms_typescript-0.198.1": {
+      "group": "github/swc-project/swc/bebde7ee020c37586d606649a506140e1e4757ee",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_ecma_transforms_typescript/Cargo.toml",
+      "source_version": "0.198.1",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91"
+        }
+      ]
+    },
+    "swc_ecma_utils-0.134.2": {
+      "group": "github/swc-project/swc/3e73d4ce0c1b08cf1a01608d36def6720069bdd1",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_ecma_utils/Cargo.toml",
+      "source_version": "0.134.2",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91"
+        }
+      ]
+    },
+    "swc_ecma_visit-0.104.8": {
+      "group": "github/swc-project/swc/1a326ca512771b10952d4a4451789caddce1cba3",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "disposition": "source_tree_unavailable",
+      "notice_candidates": [],
+      "source_manifest_verified": false
+    },
+    "swc_visit-0.6.2": {
+      "group": "github/swc-project/swc/2cdab4102194444ed5796db55bdab06fb6b5b9ec",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "Apache-2.0",
+      "inline_hints": [],
+      "source_manifest": "crates/swc_visit/Cargo.toml",
+      "source_version": "0.6.2",
+      "source_license_expression": "Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "d96eba1f1881334d50ffc144276dfa98e147a415e7c591ecdfcb81680361dc91"
+        }
+      ]
+    },
+    "unic-char-property-0.9.0": {
+      "group": "github/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT/Apache-2.0",
+      "inline_hints": [
+        {
+          "path": "src/lib.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "c67a874f59f2dac8bc06e34be590a94574ed3424b65cc0b1e14a8f03856c682e"
+        },
+        {
+          "path": "src/macros.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "b0953c60f467a60a83930c62c00f2fecbbe68680e2076d0107f3ad6597c0ff29"
+        },
+        {
+          "path": "src/pkg_info.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "37cbe4efd0b0205d251e1ef7714b23e3be27052c8a0de6b1ae3cbf3aefae1fe5"
+        },
+        {
+          "path": "src/property.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "cfdd16b2121e0eec6f7cf85e1d5750e61e28fcbd04aef442cde4c5f1cb25a3c0"
+        },
+        {
+          "path": "src/range_types.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "49f55789d8906c515f7af85e03e8b43365aafb58bd3136360cb1e38b6acddf65"
+        },
+        {
+          "path": "src/tables.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "753ed924fcfdf91d9ce45aa738aae6b5b3ffa4a7206bf336e3487f7bf9706680"
+        },
+        {
+          "path": "tests/bool_property_macro.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "c09f61a8aadaedc8c0590933e34d35944d0043e10100be081b89a6e85177f32c"
+        },
+        {
+          "path": "tests/enum_property_macro.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "c052d96e2930f71022d4ba0bce6791b3191034de03aadff1d71e3a5b5de9a9ae"
+        },
+        {
+          "path": "tests/tables_tests.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "9edb81a4138897f60052518e65a6f71e2061043e5c6638230e2213b161bfe275"
+        }
+      ],
+      "source_manifest": "unic/char/property/Cargo.toml",
+      "source_version": "0.9.0",
+      "source_license_expression": "MIT/Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "COPYRIGHT.md",
+          "sha256": "f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ]
+    },
+    "unic-char-range-0.9.0": {
+      "group": "github/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT/Apache-2.0",
+      "inline_hints": [
+        {
+          "path": "benches/benchmarks.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "0347ed238375e9b80cabc5c9fae9c077f13c72b67ea610334a7175fc69af04f7"
+        },
+        {
+          "path": "examples/macro_use_std_tests.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "f96109f197e7750ed5ab10041542a5b59a0f3a791e52cc88ebfe5e098b05711e"
+        },
+        {
+          "path": "src/iter.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "2c7b4fc2fc7d29eaf7cbb399b73bf1a479c7d729ded53242898d1d7a381bc7f8"
+        },
+        {
+          "path": "src/iter_fused.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "2ab4a76b8e9610163deda5c602881c2b8e9696f607580a04bb4e17754e4f8f9b"
+        },
+        {
+          "path": "src/iter_trusted_len.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "b89e6d7dbbc2f46a1b66015b1b5d2bc12d91309880847d4f980f7b39ff4a8945"
+        },
+        {
+          "path": "src/lib.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "8c02a27152e4c615692bc9ad4d2a0fa463e0f4fc31370bd9dfe9ea6a00f3db63"
+        },
+        {
+          "path": "src/macros.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "8615f02beb7070f01dcb8a13e25a854513cc2a49e05b3ee396ba306feb2d0dbe"
+        },
+        {
+          "path": "src/par_iter.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "158f1e63bf4d320a8268f845681f189ffe3aa469e2877bd439d8aad4bb1a7b97"
+        },
+        {
+          "path": "src/pkg_info.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "37cbe4efd0b0205d251e1ef7714b23e3be27052c8a0de6b1ae3cbf3aefae1fe5"
+        },
+        {
+          "path": "src/range.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "b72ba1368aa91fca3cbe32b68b856a97eb5a6c44528a70641aa85019e3bbe3b1"
+        },
+        {
+          "path": "src/step.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "ca3feab223d2ca20ac156fdeba4366819d0a345802c2409f430758de9fc6cf96"
+        },
+        {
+          "path": "tests/iter_tests.rs",
+          "marker_lines": [
+            1,
+            3,
+            5
+          ],
+          "prefix_sha256": "7f184e61e6869a4a7a9299e6a52d4514f55617ab891a411bbb5adb81b36cad0c"
+        }
+      ],
+      "source_manifest": "unic/char/range/Cargo.toml",
+      "source_version": "0.9.0",
+      "source_license_expression": "MIT/Apache-2.0",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "COPYRIGHT.md",
+          "sha256": "f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b"
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ]
+    },
+    "vsimd-0.8.0": {
+      "group": "github/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a",
+      "provenance": "packaged_vcs",
+      "published_license_expression": "MIT",
+      "inline_hints": [],
+      "source_manifest": "crates/vsimd/Cargo.toml",
+      "source_version": "0.8.0",
+      "source_license_expression": "MIT",
+      "source_version_matches": true,
+      "disposition": "notice_candidates",
+      "source_manifest_verified": true,
+      "notice_candidates": [
+        {
+          "path": "LICENSE",
+          "sha256": "71674605ec4c087fe9eb534e3e4f9e26eb2e4aabcd76a29fd156c6a844d44b3d"
+        }
+      ]
+    }
+  },
+  "complete_attribution": false,
+  "image_notice_delivery_verified": false,
+  "publisher_signature_verified": false
+}
