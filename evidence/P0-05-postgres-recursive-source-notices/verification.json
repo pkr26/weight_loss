@@ -1,0 +1,1540 @@
+{
+  "download_attempts_sha256": "62dbdc55b00eff30f5139729ee4d6ef7cbadd81f4b896134d90842c1d06d213f",
+  "image_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "notice_archive_sha256": "59476393efa61ccbf8acafacc5332aacb4ba7199b4fad6bc470a60cc8e754201",
+  "notice_count": 29,
+  "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+  "recovery_sha256": "5cf3608db3fe81ab59a1e1267b9f63d7f25c4232cd26382e68252a83ace2dbb2",
+  "source_count": 28,
+  "source_report_sha256": "36478a5c145675f46a89ca74a64dd26d11a29367414bc33393afe9aca616fff1",
+  "sources": {
+    "08jjzjh5zkj633ncyf40ifmm4s4q4g44": {
+      "actual_nar": {
+        "hash": "sha256:9c36440dfe7eb057351c3706d9e04d423fa419c7406115c9b1e2a2f68c30f895",
+        "size": 22984
+      },
+      "archive_root": "pgjwt-f3d82fd30151e754e19ce5d6a06c71c20689ce3d",
+      "notices": [
+        {
+          "artifact_path": "9c36440dfe7eb057351c3706d9e04d423fa419c7406115c9b1e2a2f68c30f895/pgjwt-f3d82fd30151e754e19ce5d6a06c71c20689ce3d/LICENSE",
+          "kind": "whole_file",
+          "path": "pgjwt-f3d82fd30151e754e19ce5d6a06c71c20689ce3d/LICENSE",
+          "sha256": "4f96207f833cb33f60586810586de35af66481bfdf5aee97e93423ec2d19cc8c",
+          "size": 1083
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 4751,
+        "archive_sha256": "dae8ed99eebb7593b43013f6532d772b12dfecd55548d2673f2dfd0163f6d2b9",
+        "deriver": "/nix/store/lcj5f724idya3297gqxxnrg1rdlrp31n-source.drv",
+        "exit": 0,
+        "nar_sha256": "9c36440dfe7eb057351c3706d9e04d423fa419c7406115c9b1e2a2f68c30f895",
+        "status": 200,
+        "store_path": "/nix/store/08jjzjh5zkj633ncyf40ifmm4s4q4g44-source",
+        "url": "https://github.com/michelp/pgjwt/archive/f3d82fd30151e754e19ce5d6a06c71c20689ce3d.tar.gz"
+      },
+      "owner": {
+        "id": "69093feb09cf2107",
+        "licenses": [],
+        "name": "pgjwt",
+        "store_path": "/nix/store/31blwigfmra9kcxqhkynddzvyggqqb3p-pgjwt-0.2.0",
+        "version": "0.2.0"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/lcj5f724idya3297gqxxnrg1rdlrp31n-source.drv",
+        "deriver_sha256": "564be0a4b2d75cac302e291ba92ee18422f824f659413e8b7360a82326a00a32",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/08jjzjh5zkj633ncyf40ifmm4s4q4g44-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "f3d82fd30151e754e19ce5d6a06c71c20689ce3d",
+        "sha256": "9c36440dfe7eb057351c3706d9e04d423fa419c7406115c9b1e2a2f68c30f895",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/michelp/pgjwt/archive/f3d82fd30151e754e19ce5d6a06c71c20689ce3d.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "0g2m8576n31i162v77gcmng9yzza09vf": {
+      "actual_nar": {
+        "hash": "sha256:a9e082feb99dfaa840969abbcb9521a83905546b036c15001563e2cdc88f55a2",
+        "size": 2369632
+      },
+      "archive_root": "plpgsql_check-2.8.11",
+      "notices": [
+        {
+          "artifact_path": "a9e082feb99dfaa840969abbcb9521a83905546b036c15001563e2cdc88f55a2/plpgsql_check-2.8.11/LICENSE",
+          "kind": "whole_file",
+          "path": "plpgsql_check-2.8.11/LICENSE",
+          "sha256": "4a809aded5299bdab8903901a1a06bf1cafc6fec8bb4cd803b0389fc8333fe1f",
+          "size": 1333
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 326503,
+        "archive_sha256": "de01ebd2e87a064418c453a74dafb43c2d41acbecdfd80c78cb5b6a95b834d27",
+        "deriver": "/nix/store/91vc6nkyc82kxd1lsgrbp7yk5ds7iani-source.drv",
+        "exit": 0,
+        "nar_sha256": "a9e082feb99dfaa840969abbcb9521a83905546b036c15001563e2cdc88f55a2",
+        "status": 200,
+        "store_path": "/nix/store/0g2m8576n31i162v77gcmng9yzza09vf-source",
+        "url": "https://github.com/okbob/plpgsql_check/archive/v2.8.11.tar.gz"
+      },
+      "owner": {
+        "id": "81dc6f7d3b652b3c",
+        "licenses": [],
+        "name": "plpgsql_check",
+        "store_path": "/nix/store/vsvx576r5szayp535wcj3rzsvny860nc-plpgsql_check-2.8",
+        "version": "2.8"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/91vc6nkyc82kxd1lsgrbp7yk5ds7iani-source.drv",
+        "deriver_sha256": "1c8d7537e6e1b9e5defc9a6f4246574e0dbad98c08e9f41701430ce5d18ef834",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/0g2m8576n31i162v77gcmng9yzza09vf-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v2.8.11",
+        "sha256": "a9e082feb99dfaa840969abbcb9521a83905546b036c15001563e2cdc88f55a2",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/okbob/plpgsql_check/archive/v2.8.11.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "0npm5dxbq7m64wa83iba9lx3l5rk2f68": {
+      "actual_nar": {
+        "hash": "sha256:4cb3e51fe6a615d788da912c519bafa10d49034b0232220059d920a86068e262",
+        "size": 703880
+      },
+      "archive_root": "pgvector-0.8.2",
+      "notices": [
+        {
+          "artifact_path": "4cb3e51fe6a615d788da912c519bafa10d49034b0232220059d920a86068e262/pgvector-0.8.2/LICENSE",
+          "kind": "whole_file",
+          "path": "pgvector-0.8.2/LICENSE",
+          "sha256": "6bba9ebeb73e27477463b05e5ef1bf303bccbddb3db9bbc95905d351604d6a87",
+          "size": 1104
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 124906,
+        "archive_sha256": "69f4019389af05dc1c9548deb8628e62878e6e207c03907f2b8af2016472cdaa",
+        "deriver": "/nix/store/3s66f8hjhcn2fkfnp5cn3w4ijpdh5k6l-source.drv",
+        "exit": 0,
+        "nar_sha256": "4cb3e51fe6a615d788da912c519bafa10d49034b0232220059d920a86068e262",
+        "status": 200,
+        "store_path": "/nix/store/0npm5dxbq7m64wa83iba9lx3l5rk2f68-source",
+        "url": "https://github.com/pgvector/pgvector/archive/refs/tags/v0.8.2.tar.gz"
+      },
+      "owner": {
+        "id": "b6c523b898735686",
+        "licenses": [],
+        "name": "vector",
+        "store_path": "/nix/store/5vc009f2lhablgylw1hjvbxr10bpb5ab-vector-0.8.2",
+        "version": "0.8.2"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/3s66f8hjhcn2fkfnp5cn3w4ijpdh5k6l-source.drv",
+        "deriver_sha256": "f8d5aa7f17f7a28c41a8be8669d608234d79cd8ebc7d323ffae78ef2178b946a",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/0npm5dxbq7m64wa83iba9lx3l5rk2f68-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v0.8.2",
+        "sha256": "4cb3e51fe6a615d788da912c519bafa10d49034b0232220059d920a86068e262",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/pgvector/pgvector/archive/refs/tags/v0.8.2.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "1nb2h4awpgh3bxbccmrcaaahridd0n1r": {
+      "actual_nar": {
+        "hash": "sha256:f52b7f1123e216ad8d88f2aa6f01cbc2423201329490e1b115c52b5a04fe22aa",
+        "size": 220648
+      },
+      "archive_root": "pgaudit-17.1",
+      "notices": [
+        {
+          "artifact_path": "f52b7f1123e216ad8d88f2aa6f01cbc2423201329490e1b115c52b5a04fe22aa/pgaudit-17.1/LICENSE",
+          "kind": "whole_file",
+          "path": "pgaudit-17.1/LICENSE",
+          "sha256": "c745a77476e6196a048f4d1e0c7bd75d3d59fcf2264427315a8aeb2f41fdf9e8",
+          "size": 171
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 46603,
+        "archive_sha256": "9c5f37504d393486cc75d2ced83f75f5899be64fa85f689d6babb833b4361e6c",
+        "deriver": "/nix/store/kia1wxqiq6qqh6ixg485wl7blph8mfrn-source.drv",
+        "exit": 0,
+        "nar_sha256": "f52b7f1123e216ad8d88f2aa6f01cbc2423201329490e1b115c52b5a04fe22aa",
+        "status": 200,
+        "store_path": "/nix/store/1nb2h4awpgh3bxbccmrcaaahridd0n1r-source",
+        "url": "https://github.com/pgaudit/pgaudit/archive/17.1.tar.gz"
+      },
+      "owner": {
+        "id": "7277fd7dce102b75",
+        "licenses": [],
+        "name": "pgaudit",
+        "store_path": "/nix/store/9l778gypyxh028r4fqsf12i6mp73mbx7-pgaudit-17.1",
+        "version": "17.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/kia1wxqiq6qqh6ixg485wl7blph8mfrn-source.drv",
+        "deriver_sha256": "e69da687c8570b5cc5f84dd207599e83e6bad78a5dc34ee9f1d0fc66405d6feb",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/1nb2h4awpgh3bxbccmrcaaahridd0n1r-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "17.1",
+        "sha256": "f52b7f1123e216ad8d88f2aa6f01cbc2423201329490e1b115c52b5a04fe22aa",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/pgaudit/pgaudit/archive/17.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "21sw5v9kx17q99p7d23bsyk99clsqz6s": {
+      "actual_nar": {
+        "hash": "sha256:67e998972397f6f27bef6ab064c41f09b0ff57b44bebef492c74f3a19e79a2dd",
+        "size": 157780456
+      },
+      "archive_root": "gdal-3.8.5",
+      "notices": [
+        {
+          "artifact_path": "67e998972397f6f27bef6ab064c41f09b0ff57b44bebef492c74f3a19e79a2dd/gdal-3.8.5/LICENSE.TXT",
+          "kind": "whole_file",
+          "path": "gdal-3.8.5/LICENSE.TXT",
+          "sha256": "1dae3468e81d00da56e2936f74d33b8b3ad09d726437f19ce209a5dabea41f77",
+          "size": 21841
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 35017877,
+        "archive_sha256": "99d042077f292226871fae90774baf8f818eab7ecc25dd4626edb305fff91b1a",
+        "deriver": "/nix/store/8q9qyvbh9wm1ykzld4xk5a06afmzjmdj-source.drv",
+        "exit": 0,
+        "nar_sha256": "67e998972397f6f27bef6ab064c41f09b0ff57b44bebef492c74f3a19e79a2dd",
+        "status": 200,
+        "store_path": "/nix/store/21sw5v9kx17q99p7d23bsyk99clsqz6s-source",
+        "url": "https://github.com/OSGeo/gdal/archive/v3.8.5.tar.gz"
+      },
+      "owner": {
+        "id": "ae642858fd8d8121",
+        "licenses": [],
+        "name": "gdal",
+        "store_path": "/nix/store/5ivrb3p2zwqaz1gzlyaf601kfgvj356p-gdal-3.8.5",
+        "version": "3.8.5"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/8q9qyvbh9wm1ykzld4xk5a06afmzjmdj-source.drv",
+        "deriver_sha256": "e817c12a1e04839de833ba6b7297ac18c2bcd7bf34df124306e0a7fd0090775d",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/21sw5v9kx17q99p7d23bsyk99clsqz6s-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v3.8.5",
+        "sha256": "67e998972397f6f27bef6ab064c41f09b0ff57b44bebef492c74f3a19e79a2dd",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/OSGeo/gdal/archive/v3.8.5.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "286q3077pma5salzan95m2v7mzpv4wby": {
+      "actual_nar": {
+        "hash": "sha256:c1f8e22e4c7e4b7cd5ac0ca78ac5f519d6b3b9e549dc43b04043dc81442dede0",
+        "size": 554544
+      },
+      "archive_root": "pg_repack-ver_1.5.2",
+      "notices": [
+        {
+          "artifact_path": "c1f8e22e4c7e4b7cd5ac0ca78ac5f519d6b3b9e549dc43b04043dc81442dede0/pg_repack-ver_1.5.2/COPYRIGHT",
+          "kind": "whole_file",
+          "path": "pg_repack-ver_1.5.2/COPYRIGHT",
+          "sha256": "f9a17efcfc958fa7707aa2cdd541de3e98920358ccf41fded0566278e90dc38c",
+          "size": 1662
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 100553,
+        "archive_sha256": "4516cad42251ed3ad53ff619733004db47d5755acac83f75924cd94d1c4fb681",
+        "deriver": "/nix/store/20780frhbmba1anqbml2334c6ps4d8jq-source.drv",
+        "exit": 0,
+        "nar_sha256": "c1f8e22e4c7e4b7cd5ac0ca78ac5f519d6b3b9e549dc43b04043dc81442dede0",
+        "status": 200,
+        "store_path": "/nix/store/286q3077pma5salzan95m2v7mzpv4wby-source",
+        "url": "https://github.com/reorg/pg_repack/archive/ver_1.5.2.tar.gz"
+      },
+      "owner": {
+        "id": "2521abbb6bd5b527",
+        "licenses": [],
+        "name": "pg_repack",
+        "store_path": "/nix/store/0j56fvsmc4yiy2ckkhqxmvk97csylgfb-pg_repack-1.5.2",
+        "version": "1.5.2"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/20780frhbmba1anqbml2334c6ps4d8jq-source.drv",
+        "deriver_sha256": "6ab1df6efe18264fe2c0a1183d8e43535db606b78ba620d8e64513a856f98763",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/286q3077pma5salzan95m2v7mzpv4wby-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "ver_1.5.2",
+        "sha256": "c1f8e22e4c7e4b7cd5ac0ca78ac5f519d6b3b9e549dc43b04043dc81442dede0",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/reorg/pg_repack/archive/ver_1.5.2.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "29pmmzv8rhqja1mwjzsnxdm8vy2f6iqh": {
+      "actual_nar": {
+        "hash": "sha256:c2d36285a257f4d953102feea1a09e03a80dc221825379abdaaba7f0a2369326",
+        "size": 218840
+      },
+      "archive_root": "pg_net-0.20.4",
+      "notices": [
+        {
+          "artifact_path": "c2d36285a257f4d953102feea1a09e03a80dc221825379abdaaba7f0a2369326/pg_net-0.20.4/LICENSE",
+          "kind": "whole_file",
+          "path": "pg_net-0.20.4/LICENSE",
+          "sha256": "9b78bbb5a12f0e1928691f09604c788f8b8b4db59cdb82f9924679cf9beae5d2",
+          "size": 10753
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 46041,
+        "archive_sha256": "64170f695fbc4ce00042bea431a7ba13d40621ca1a155f65c497cb9c77bc0cd7",
+        "deriver": "/nix/store/9mpqxszyp4cw4py4kchq1883dwx2xdk3-source.drv",
+        "exit": 0,
+        "nar_sha256": "c2d36285a257f4d953102feea1a09e03a80dc221825379abdaaba7f0a2369326",
+        "status": 200,
+        "store_path": "/nix/store/29pmmzv8rhqja1mwjzsnxdm8vy2f6iqh-source",
+        "url": "https://github.com/supabase/pg_net/archive/refs/tags/v0.20.4.tar.gz"
+      },
+      "owner": {
+        "id": "91626837d5a4ed5f",
+        "licenses": [],
+        "name": "pg_net",
+        "store_path": "/nix/store/v5aixk0v2yds4wrar6pidnck9i0mgpaj-pg_net-0.20.4",
+        "version": "0.20.4"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/9mpqxszyp4cw4py4kchq1883dwx2xdk3-source.drv",
+        "deriver_sha256": "924f57be8e75b351c02c0083eeffa05dcf20cea256a82c7f884fc79c9731c325",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/29pmmzv8rhqja1mwjzsnxdm8vy2f6iqh-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v0.20.4",
+        "sha256": "c2d36285a257f4d953102feea1a09e03a80dc221825379abdaaba7f0a2369326",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/supabase/pg_net/archive/refs/tags/v0.20.4.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "2c12715qcrn817mfshv93zs5z71syks6": {
+      "actual_nar": {
+        "hash": "sha256:56c7e9c50a9106ef5b2003fe4df3115ddf81de14a3ba153636cbada1c3620adf",
+        "size": 2596904
+      },
+      "archive_root": "rum-1.3.14",
+      "notices": [
+        {
+          "artifact_path": "56c7e9c50a9106ef5b2003fe4df3115ddf81de14a3ba153636cbada1c3620adf/rum-1.3.14/LICENSE",
+          "kind": "whole_file",
+          "path": "rum-1.3.14/LICENSE",
+          "sha256": "cb3bd7ac654ed2dca7cd5e5ffda8083510009f644c85206a124ae5e3383c7062",
+          "size": 1244
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 567735,
+        "archive_sha256": "ca3412672beaf3dbf705521875ffa9a1ddb3fc6573449f8bd4557c577a3a6015",
+        "deriver": "/nix/store/irrpwvzl6bfbksh85wsnf8whcc6pwdv3-source.drv",
+        "exit": 0,
+        "nar_sha256": "56c7e9c50a9106ef5b2003fe4df3115ddf81de14a3ba153636cbada1c3620adf",
+        "status": 200,
+        "store_path": "/nix/store/2c12715qcrn817mfshv93zs5z71syks6-source",
+        "url": "https://github.com/postgrespro/rum/archive/1.3.14.tar.gz"
+      },
+      "owner": {
+        "id": "5cc7561e698b0e59",
+        "licenses": [],
+        "name": "rum",
+        "store_path": "/nix/store/bcjh0ac0hjdacgwkxxck8q5yd5qvvff2-rum-1.3",
+        "version": "1.3"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/irrpwvzl6bfbksh85wsnf8whcc6pwdv3-source.drv",
+        "deriver_sha256": "c6d699882c8b32022a435f5541c0bfab7684217a85df2b398928cec08338fc7a",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/2c12715qcrn817mfshv93zs5z71syks6-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "1.3.14",
+        "sha256": "56c7e9c50a9106ef5b2003fe4df3115ddf81de14a3ba153636cbada1c3620adf",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/postgrespro/rum/archive/1.3.14.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "342ghg1clmvygl10xbw82xh8gb76d4bj": {
+      "actual_nar": {
+        "hash": "sha256:493255befacb54b7b525ebcdbbabba11fb73016bfe5fe27c96eebab2eeceaf6b",
+        "size": 17683736
+      },
+      "archive_root": "pg_stat_monitor-2.1.0",
+      "notices": [
+        {
+          "artifact_path": "493255befacb54b7b525ebcdbbabba11fb73016bfe5fe27c96eebab2eeceaf6b/pg_stat_monitor-2.1.0/LICENSE",
+          "kind": "whole_file",
+          "path": "pg_stat_monitor-2.1.0/LICENSE",
+          "sha256": "1a94605104f52be73514fd42937d68d347b42a6d51ff8c3414d7d3107f9b7ed8",
+          "size": 1196
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 4144480,
+        "archive_sha256": "c7e5485176a92fd45892de64d3a854d3c8e44e42c9cf637938fc5c27f41d6c7f",
+        "deriver": "/nix/store/mmcimkix9psa5hpi8qs83xcks7ggzh6c-source.drv",
+        "exit": 0,
+        "nar_sha256": "493255befacb54b7b525ebcdbbabba11fb73016bfe5fe27c96eebab2eeceaf6b",
+        "status": 200,
+        "store_path": "/nix/store/342ghg1clmvygl10xbw82xh8gb76d4bj-source",
+        "url": "https://github.com/percona/pg_stat_monitor/archive/refs/tags/2.1.0.tar.gz"
+      },
+      "owner": {
+        "id": "d7c42631b0584277",
+        "licenses": [],
+        "name": "pg_stat_monitor",
+        "store_path": "/nix/store/x3ydg1lpzhqvxm0sccq9vyc5zka6rdyv-pg_stat_monitor-2.1",
+        "version": "2.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/mmcimkix9psa5hpi8qs83xcks7ggzh6c-source.drv",
+        "deriver_sha256": "45327407c407883b09d5adb660418f33673b4da298498fb26ede89516f395d83",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/342ghg1clmvygl10xbw82xh8gb76d4bj-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/2.1.0",
+        "sha256": "493255befacb54b7b525ebcdbbabba11fb73016bfe5fe27c96eebab2eeceaf6b",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/percona/pg_stat_monitor/archive/refs/tags/2.1.0.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "34m0cwjdclyfnwdclmskiibxwbx8a392": {
+      "actual_nar": {
+        "hash": "sha256:2cafb3ff4a6e52e34bcf66a1fd20dac71c8b4bf3a7fdc98206128dc132daecf9",
+        "size": 9565744
+      },
+      "archive_root": "pg_partman-5.3.1",
+      "notices": [
+        {
+          "artifact_path": "2cafb3ff4a6e52e34bcf66a1fd20dac71c8b4bf3a7fdc98206128dc132daecf9/pg_partman-5.3.1/LICENSE.txt",
+          "kind": "whole_file",
+          "path": "pg_partman-5.3.1/LICENSE.txt",
+          "sha256": "43244d1ab0a7887d4597ca081b9c3b2c69de163dc6d0b15f8a9d8d9769aaa7d6",
+          "size": 1161
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 1286562,
+        "archive_sha256": "9f784f9c7707712ed41ffdbd5c354bf17bd2381bdd63280fc9aa3d48d4d95a64",
+        "deriver": "/nix/store/yi0ndd20npkg6gn241lsp6sbg6jrls2k-source.drv",
+        "exit": 0,
+        "nar_sha256": "2cafb3ff4a6e52e34bcf66a1fd20dac71c8b4bf3a7fdc98206128dc132daecf9",
+        "status": 200,
+        "store_path": "/nix/store/34m0cwjdclyfnwdclmskiibxwbx8a392-source",
+        "url": "https://github.com/pgpartman/pg_partman/archive/refs/tags/v5.3.1.tar.gz"
+      },
+      "owner": {
+        "id": "fc2eef72759e9e41",
+        "licenses": [],
+        "name": "pg_partman",
+        "store_path": "/nix/store/j4dlg770qns5g506dagfl3qysahaj8j1-pg_partman-5.3.1",
+        "version": "5.3.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/yi0ndd20npkg6gn241lsp6sbg6jrls2k-source.drv",
+        "deriver_sha256": "b7d534b4e3bf3bfd2b5122fdde68dca03bef73810990b74d3e995b0a612269c9",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/34m0cwjdclyfnwdclmskiibxwbx8a392-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v5.3.1",
+        "sha256": "2cafb3ff4a6e52e34bcf66a1fd20dac71c8b4bf3a7fdc98206128dc132daecf9",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/pgpartman/pg_partman/archive/refs/tags/v5.3.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "3ac4zn6nc3hh704bap7p73hi6cb9njc8": {
+      "actual_nar": {
+        "hash": "sha256:1ce8026f50827ec7db31b30c5aecc527807c09f566f5bd2c236cc1637fe4ab22",
+        "size": 2320816
+      },
+      "archive_root": "pgtap-1.3.1",
+      "notices": [
+        {
+          "artifact_path": "1ce8026f50827ec7db31b30c5aecc527807c09f566f5bd2c236cc1637fe4ab22/pgtap-1.3.1/README.md.license",
+          "kind": "verbatim_lines",
+          "lines": [
+            94,
+            113
+          ],
+          "path": "pgtap-1.3.1/README.md",
+          "sha256": "e8477c23e6a4addfd955ed5cf959da217bd29ebff1b030831ac9f23efaba802c",
+          "size": 1020,
+          "source_sha256": "167e1ae93ab05bfc1ae3e69d5b5026e3aea1f8495ae9fd55c5b5dab5830d01af"
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 275551,
+        "archive_sha256": "d60cf90f0efb69c3deb20ac8ef8021811b24adc61b8bc0e16002304b0f94b536",
+        "deriver": "/nix/store/hhj1bvqbbbk26v0g4y25mh9c589ghcrk-source.drv",
+        "exit": 0,
+        "nar_sha256": "1ce8026f50827ec7db31b30c5aecc527807c09f566f5bd2c236cc1637fe4ab22",
+        "status": 200,
+        "store_path": "/nix/store/3ac4zn6nc3hh704bap7p73hi6cb9njc8-source",
+        "url": "https://github.com/theory/pgtap/archive/v1.3.1.tar.gz"
+      },
+      "owner": {
+        "id": "8b8b0c0cf5597787",
+        "licenses": [],
+        "name": "pgtap",
+        "store_path": "/nix/store/hw651ps41ram9sp6w02v8mb4qqh4zkk7-pgtap-1.3.1",
+        "version": "1.3.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/hhj1bvqbbbk26v0g4y25mh9c589ghcrk-source.drv",
+        "deriver_sha256": "11dea60e60043f50021f90a0adebecda03c149b9cdbdd29ea6ba464d92c2b927",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/3ac4zn6nc3hh704bap7p73hi6cb9njc8-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v1.3.1",
+        "sha256": "1ce8026f50827ec7db31b30c5aecc527807c09f566f5bd2c236cc1637fe4ab22",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/theory/pgtap/archive/v1.3.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "3rz4a3slsb5m2cbjbzxqighn7ff4v22z": {
+      "actual_nar": {
+        "hash": "sha256:b750e91643e249f768186d8d80d4fb835964bd2a2866846852b8b1e9c0480f8d",
+        "size": 194736
+      },
+      "archive_root": "pg_cron-1.6.4",
+      "notices": [
+        {
+          "artifact_path": "b750e91643e249f768186d8d80d4fb835964bd2a2866846852b8b1e9c0480f8d/pg_cron-1.6.4/LICENSE",
+          "kind": "whole_file",
+          "path": "pg_cron-1.6.4/LICENSE",
+          "sha256": "fd950845858277c0bf4346d45e2e185238a0529fbd2a946c6dd847456e71a9c9",
+          "size": 918
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 55141,
+        "archive_sha256": "52d1850ee7beb85a4cb7185731ef4e5a90d1de216709d8988324b0d02e76af61",
+        "deriver": "/nix/store/61k8hqhi1rhznhp1755999qyxs8hffb9-source.drv",
+        "exit": 0,
+        "nar_sha256": "b750e91643e249f768186d8d80d4fb835964bd2a2866846852b8b1e9c0480f8d",
+        "status": 200,
+        "store_path": "/nix/store/3rz4a3slsb5m2cbjbzxqighn7ff4v22z-source",
+        "url": "https://github.com/citusdata/pg_cron/archive/v1.6.4.tar.gz"
+      },
+      "owner": {
+        "id": "bf62e66a8a6eac6a",
+        "licenses": [],
+        "name": "pg_cron",
+        "store_path": "/nix/store/3zwzy7v2vwg2wzlbgzgdr1sk2f2f5096-pg_cron-1.6.4",
+        "version": "1.6.4"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/61k8hqhi1rhznhp1755999qyxs8hffb9-source.drv",
+        "deriver_sha256": "91b0e567506dfc802cc1177cfbc00f91944574db96f8fc293cacca8cfd3931be",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/3rz4a3slsb5m2cbjbzxqighn7ff4v22z-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v1.6.4",
+        "sha256": "b750e91643e249f768186d8d80d4fb835964bd2a2866846852b8b1e9c0480f8d",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/citusdata/pg_cron/archive/v1.6.4.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "cgxhhzzvf6l5v3s2362nbic86j7pyd7x": {
+      "actual_nar": {
+        "hash": "sha256:72bc63e51f636e522fd21f25a6a75d02861ed94aa05259ef6ce6a3293cd571eb",
+        "size": 858304
+      },
+      "archive_root": "pg_tle-1.4.0",
+      "notices": [
+        {
+          "artifact_path": "72bc63e51f636e522fd21f25a6a75d02861ed94aa05259ef6ce6a3293cd571eb/pg_tle-1.4.0/LICENSE",
+          "kind": "whole_file",
+          "path": "pg_tle-1.4.0/LICENSE",
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "size": 10142
+        },
+        {
+          "artifact_path": "72bc63e51f636e522fd21f25a6a75d02861ed94aa05259ef6ce6a3293cd571eb/pg_tle-1.4.0/NOTICE",
+          "kind": "whole_file",
+          "path": "pg_tle-1.4.0/NOTICE",
+          "sha256": "998b4d010da84e61ef19c7d14a70dce411f07999d596302bc4fe90ace9804d89",
+          "size": 119
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 146414,
+        "archive_sha256": "3aae142e887726fbb64fc56c1ef19d3ee1db0f189238dd87df08d683868ce0b2",
+        "deriver": "/nix/store/l2h82554hylmic4gg2xwdwqwb9gzpar9-source.drv",
+        "exit": 0,
+        "nar_sha256": "72bc63e51f636e522fd21f25a6a75d02861ed94aa05259ef6ce6a3293cd571eb",
+        "status": 200,
+        "store_path": "/nix/store/cgxhhzzvf6l5v3s2362nbic86j7pyd7x-source",
+        "url": "https://github.com/aws/pg_tle/archive/refs/tags/v1.4.0.tar.gz"
+      },
+      "owner": {
+        "id": "2bcc9b217462bc52",
+        "licenses": [],
+        "name": "pg_tle",
+        "store_path": "/nix/store/djxr37cx1ps04nbdiap9cnp2mpji6xfr-pg_tle-1.4.0",
+        "version": "1.4.0"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/l2h82554hylmic4gg2xwdwqwb9gzpar9-source.drv",
+        "deriver_sha256": "132fb88e405fbbc64034054e47347f50f5f46cf1d5ccb06f23853957ac28fa6c",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/cgxhhzzvf6l5v3s2362nbic86j7pyd7x-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v1.4.0",
+        "sha256": "72bc63e51f636e522fd21f25a6a75d02861ed94aa05259ef6ce6a3293cd571eb",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/aws/pg_tle/archive/refs/tags/v1.4.0.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "cpxghg5cw7n5fhigvx3yc8vyis8way3s": {
+      "actual_nar": {
+        "hash": "sha256:0bc7aa8b4ab5767b2150066322c645c1ae454d873bbe6013177befd8245e58f3",
+        "size": 89536
+      },
+      "archive_root": "pgsql-http-1.6.1",
+      "notices": [
+        {
+          "artifact_path": "0bc7aa8b4ab5767b2150066322c645c1ae454d873bbe6013177befd8245e58f3/pgsql-http-1.6.1/LICENSE.md",
+          "kind": "whole_file",
+          "path": "pgsql-http-1.6.1/LICENSE.md",
+          "sha256": "115c0f245f92e1a6a486407e9a08301c65d724209c35dcae4df2836dac9128a8",
+          "size": 1083
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 24038,
+        "archive_sha256": "4de81fb351fec4ac9aad4657fa325e8c14c91442011232557298f6c7ab409b5a",
+        "deriver": "/nix/store/csdg5nrirrrv35aqb6islck89zhjccgx-source.drv",
+        "exit": 0,
+        "nar_sha256": "0bc7aa8b4ab5767b2150066322c645c1ae454d873bbe6013177befd8245e58f3",
+        "status": 200,
+        "store_path": "/nix/store/cpxghg5cw7n5fhigvx3yc8vyis8way3s-source",
+        "url": "https://github.com/pramsey/pgsql-http/archive/refs/tags/v1.6.1.tar.gz"
+      },
+      "owner": {
+        "id": "49df2f5747283a96",
+        "licenses": [],
+        "name": "http",
+        "store_path": "/nix/store/4p838fl3hnw4dj8vlpiv9a77jk8lwh1a-http-1.6.1",
+        "version": "1.6.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/csdg5nrirrrv35aqb6islck89zhjccgx-source.drv",
+        "deriver_sha256": "7254d2e74aa9fbd5839e35fe42c22a23b117d1522a6bb3a709e29fed9c47b719",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/cpxghg5cw7n5fhigvx3yc8vyis8way3s-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v1.6.1",
+        "sha256": "0bc7aa8b4ab5767b2150066322c645c1ae454d873bbe6013177befd8245e58f3",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/pramsey/pgsql-http/archive/refs/tags/v1.6.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "dkddz4rv98rzjsvrcvwg300h6nxbcg54": {
+      "actual_nar": {
+        "hash": "sha256:0ce9b174bb98951a10469acde2d9e2e89c976779d6684a95414d033526116137",
+        "size": 11892096
+      },
+      "archive_root": "pg_graphql-1.6.1",
+      "notices": [
+        {
+          "artifact_path": "0ce9b174bb98951a10469acde2d9e2e89c976779d6684a95414d033526116137/pg_graphql-1.6.1/LICENSE",
+          "kind": "whole_file",
+          "path": "pg_graphql-1.6.1/LICENSE",
+          "sha256": "9b78bbb5a12f0e1928691f09604c788f8b8b4db59cdb82f9924679cf9beae5d2",
+          "size": 10753
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 4250323,
+        "archive_sha256": "d0e08645922984cd14bcec041516aa3707b4cbb471c54ab89712fb16e17b6cba",
+        "deriver": "/nix/store/21qkzrspc5f2p3nhlkchl7gralqjr7bb-source.drv",
+        "exit": 0,
+        "nar_sha256": "0ce9b174bb98951a10469acde2d9e2e89c976779d6684a95414d033526116137",
+        "status": 200,
+        "store_path": "/nix/store/dkddz4rv98rzjsvrcvwg300h6nxbcg54-source",
+        "url": "https://github.com/supabase/pg_graphql/archive/v1.6.1.tar.gz"
+      },
+      "owner": {
+        "id": "16ca47f96d62d569",
+        "licenses": [],
+        "name": "pg_graphql",
+        "store_path": "/nix/store/nak3nifwyw80yavs44b33zzgd8533lfg-pg_graphql-1.6.1",
+        "version": "1.6.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/21qkzrspc5f2p3nhlkchl7gralqjr7bb-source.drv",
+        "deriver_sha256": "10f99bef1a5dd946f1e4f53aa3f3e857367a47f27bb33e628a6c44bc232a6d5f",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/dkddz4rv98rzjsvrcvwg300h6nxbcg54-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v1.6.1",
+        "sha256": "0ce9b174bb98951a10469acde2d9e2e89c976779d6684a95414d033526116137",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/supabase/pg_graphql/archive/v1.6.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "dl4d1z74s9qaym3jc7jybq51f2nphg1k": {
+      "actual_nar": {
+        "hash": "sha256:8f91753cf7707d045b57c5c9f0c9688bc16f645d0c4e5e1ec8825c058432d44e",
+        "size": 881592
+      },
+      "archive_root": "pgsodium-3.1.8",
+      "notices": [
+        {
+          "artifact_path": "8f91753cf7707d045b57c5c9f0c9688bc16f645d0c4e5e1ec8825c058432d44e/pgsodium-3.1.8/LICENSE",
+          "kind": "whole_file",
+          "path": "pgsodium-3.1.8/LICENSE",
+          "sha256": "52accd0d33754ea0f2091ca0e195895f41bd6bd3df39d4bec3685acff6387a17",
+          "size": 3504
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 112667,
+        "archive_sha256": "4d027aeee5163f3f33740d269938a120d1593a41c3701c920d2a1de80aa97486",
+        "deriver": "/nix/store/s107ijd3djp9m29vl0kg4jp9jj5rnfna-source.drv",
+        "exit": 0,
+        "nar_sha256": "8f91753cf7707d045b57c5c9f0c9688bc16f645d0c4e5e1ec8825c058432d44e",
+        "status": 200,
+        "store_path": "/nix/store/dl4d1z74s9qaym3jc7jybq51f2nphg1k-source",
+        "url": "https://github.com/michelp/pgsodium/archive/refs/tags/v3.1.8.tar.gz"
+      },
+      "owner": {
+        "id": "4f486f4ac0eb40d7",
+        "licenses": [],
+        "name": "pgsodium",
+        "store_path": "/nix/store/jnfsx2p4br77kc3xfsnh7albhxcvbzw9-pgsodium-3.1.8",
+        "version": "3.1.8"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/s107ijd3djp9m29vl0kg4jp9jj5rnfna-source.drv",
+        "deriver_sha256": "724b95aaaff9d97aacbd5390f4707203b658b17863078faee349b4d410a27327",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/dl4d1z74s9qaym3jc7jybq51f2nphg1k-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v3.1.8",
+        "sha256": "8f91753cf7707d045b57c5c9f0c9688bc16f645d0c4e5e1ec8825c058432d44e",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/michelp/pgsodium/archive/refs/tags/v3.1.8.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "h4si3vf0mjxqisvjk5syqh3ch0kb9nxj": {
+      "actual_nar": {
+        "hash": "sha256:402efb0273c6a4f4061168ba26d25d88db01dacbb9f9a576a4a8392264760749",
+        "size": 12039080
+      },
+      "archive_root": "pgrouting-3.4.1",
+      "notices": [
+        {
+          "artifact_path": "402efb0273c6a4f4061168ba26d25d88db01dacbb9f9a576a4a8392264760749/pgrouting-3.4.1/LICENSE",
+          "kind": "whole_file",
+          "path": "pgrouting-3.4.1/LICENSE",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "size": 18092
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 3735278,
+        "archive_sha256": "a4e034efee8cf67582b67033d9c3ff714a09d8f5425339624879df50aff3f642",
+        "deriver": "/nix/store/wm65bphrdy5grk7h4s9kcibxj1y1gd3v-source.drv",
+        "exit": 0,
+        "nar_sha256": "402efb0273c6a4f4061168ba26d25d88db01dacbb9f9a576a4a8392264760749",
+        "status": 200,
+        "store_path": "/nix/store/h4si3vf0mjxqisvjk5syqh3ch0kb9nxj-source",
+        "url": "https://github.com/pgRouting/pgrouting/archive/v3.4.1.tar.gz"
+      },
+      "owner": {
+        "id": "357ac3805531d625",
+        "licenses": [],
+        "name": "pgrouting",
+        "store_path": "/nix/store/hsyyf54g73k96xs9mc1wd6563s3yr7z6-pgrouting-3.4.1",
+        "version": "3.4.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/wm65bphrdy5grk7h4s9kcibxj1y1gd3v-source.drv",
+        "deriver_sha256": "960be7f6f673bb01ddc18b17c65290722ece048becdd0e0f1ea3aad2a585c99d",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/h4si3vf0mjxqisvjk5syqh3ch0kb9nxj-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v3.4.1",
+        "sha256": "402efb0273c6a4f4061168ba26d25d88db01dacbb9f9a576a4a8392264760749",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/pgRouting/pgrouting/archive/v3.4.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "i8jxjfqvp9bqziqhlsqbybvbk0w9pvqi": {
+      "actual_nar": {
+        "hash": "sha256:214fa2e8e34fc2d82c14a773c9ae84fb6db6b9a951eba8246dbd250ebfbb45bf",
+        "size": 576904
+      },
+      "archive_root": "pgmq-1.5.1",
+      "notices": [
+        {
+          "artifact_path": "214fa2e8e34fc2d82c14a773c9ae84fb6db6b9a951eba8246dbd250ebfbb45bf/pgmq-1.5.1/LICENSE",
+          "kind": "whole_file",
+          "path": "pgmq-1.5.1/LICENSE",
+          "sha256": "a3ce61e0031bdcad1024b1bf50ded2359602160f00e0cac8e509752273df6179",
+          "size": 917
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 99953,
+        "archive_sha256": "a435fec34a8d3b3e6ace928e24889b5549a83369b1e479ab6747ac076246085c",
+        "deriver": "/nix/store/30f1h53v66xg9wcdvxbmp6s4v20m6f4i-source.drv",
+        "exit": 0,
+        "nar_sha256": "214fa2e8e34fc2d82c14a773c9ae84fb6db6b9a951eba8246dbd250ebfbb45bf",
+        "status": 200,
+        "store_path": "/nix/store/i8jxjfqvp9bqziqhlsqbybvbk0w9pvqi-source",
+        "url": "https://github.com/tembo-io/pgmq/archive/v1.5.1.tar.gz"
+      },
+      "owner": {
+        "id": "2cab2156aca96f47",
+        "licenses": [],
+        "name": "pgmq",
+        "store_path": "/nix/store/mcqd8frlwp8yaa9hvp9phndl58gynplw-pgmq-1.5.1",
+        "version": "1.5.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/30f1h53v66xg9wcdvxbmp6s4v20m6f4i-source.drv",
+        "deriver_sha256": "ff456c2fca6765c1153bee52af8162e29fbc2856528372eb24f6c3056d3ce7ae",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/i8jxjfqvp9bqziqhlsqbybvbk0w9pvqi-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v1.5.1",
+        "sha256": "214fa2e8e34fc2d82c14a773c9ae84fb6db6b9a951eba8246dbd250ebfbb45bf",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/tembo-io/pgmq/archive/v1.5.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "khfal387jkzhzmpp318xq8y996m3nsl0": {
+      "actual_nar": {
+        "hash": "sha256:f3cb8a3d29c84d16765647a5239ea367d1966b31bf467dfd425c8728929228c3",
+        "size": 254560
+      },
+      "archive_root": "hypopg-1.4.1",
+      "notices": [
+        {
+          "artifact_path": "f3cb8a3d29c84d16765647a5239ea367d1966b31bf467dfd425c8728929228c3/hypopg-1.4.1/LICENSE",
+          "kind": "whole_file",
+          "path": "hypopg-1.4.1/LICENSE",
+          "sha256": "402008268fcef0b997680d8f6d4b8f38ffe70a3cc81dc054e457c231cccc902c",
+          "size": 1104
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 67754,
+        "archive_sha256": "9afe6357fd389d8d33fad81703038ce520b09275ec00153c6c89282bcdedd6bc",
+        "deriver": "/nix/store/pdiaa49nb8qwkqyg7xrifjbr9llgkw02-source.drv",
+        "exit": 0,
+        "nar_sha256": "f3cb8a3d29c84d16765647a5239ea367d1966b31bf467dfd425c8728929228c3",
+        "status": 200,
+        "store_path": "/nix/store/khfal387jkzhzmpp318xq8y996m3nsl0-source",
+        "url": "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.1.tar.gz"
+      },
+      "owner": {
+        "id": "5326aacafb9498dd",
+        "licenses": [],
+        "name": "hypopg",
+        "store_path": "/nix/store/g7hnc82d3jm7is825vxkzz05ny7mixqi-hypopg-1.4.1",
+        "version": "1.4.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/pdiaa49nb8qwkqyg7xrifjbr9llgkw02-source.drv",
+        "deriver_sha256": "47c0ac7cf28c367ae450d53b07b89b4595ec2c7da018ae064c3b208f41d54d9c",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/khfal387jkzhzmpp318xq8y996m3nsl0-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/1.4.1",
+        "sha256": "f3cb8a3d29c84d16765647a5239ea367d1966b31bf467dfd425c8728929228c3",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/HypoPG/hypopg/archive/refs/tags/1.4.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "klhy76bxklbls3fv5xb90gb7cx84n80r": {
+      "actual_nar": {
+        "hash": "sha256:9ec6e58165119d891e1383a87614fb9675cce7ed8f3783272de1129d8b9d9bec",
+        "size": 6079752
+      },
+      "archive_root": "wrappers-0.6.2",
+      "notices": [
+        {
+          "artifact_path": "9ec6e58165119d891e1383a87614fb9675cce7ed8f3783272de1129d8b9d9bec/wrappers-0.6.2/LICENSE",
+          "kind": "whole_file",
+          "path": "wrappers-0.6.2/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "size": 11357
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 2805434,
+        "archive_sha256": "396d73730acbf40a9e3fe4cd6c3c629b57c100aa9d9044e276fa6e4812854aa6",
+        "deriver": "/nix/store/5s5n38f4z1v5m1al6zx92mvdsfzd6y26-source.drv",
+        "exit": 0,
+        "nar_sha256": "9ec6e58165119d891e1383a87614fb9675cce7ed8f3783272de1129d8b9d9bec",
+        "status": 200,
+        "store_path": "/nix/store/klhy76bxklbls3fv5xb90gb7cx84n80r-source",
+        "url": "https://github.com/supabase/wrappers/archive/v0.6.2.tar.gz"
+      },
+      "owner": {
+        "id": "a79dd2b4a107265c",
+        "licenses": [],
+        "name": "wrappers",
+        "store_path": "/nix/store/fmkn7kq5n5m91vxn2s39rvf9scc3sjjx-wrappers-0.6.2",
+        "version": "0.6.2"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/5s5n38f4z1v5m1al6zx92mvdsfzd6y26-source.drv",
+        "deriver_sha256": "bfa53002094e27dcdf4ec1ab821f1beab5b31133a90c9fce3b20ba964c08520f",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/klhy76bxklbls3fv5xb90gb7cx84n80r-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.6.2",
+        "sha256": "9ec6e58165119d891e1383a87614fb9675cce7ed8f3783272de1129d8b9d9bec",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/supabase/wrappers/archive/v0.6.2.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "ma7f9mks3an7idchbl1wflyxfd9mp9p3": {
+      "actual_nar": {
+        "hash": "sha256:f90a0008f08a8857ee4f69497d252681fcc2e4c5dfef92a94a87363f33f12b23",
+        "size": 8646384
+      },
+      "archive_root": "wal2json-wal2json_2_6",
+      "notices": [
+        {
+          "artifact_path": "f90a0008f08a8857ee4f69497d252681fcc2e4c5dfef92a94a87363f33f12b23/wal2json-wal2json_2_6/LICENSE",
+          "kind": "whole_file",
+          "path": "wal2json-wal2json_2_6/LICENSE",
+          "sha256": "ce1ab5c34c7d1efb09443c9f210cbfcd848d754ed863fef0ac50a614a7be99f4",
+          "size": 1517
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 94958,
+        "archive_sha256": "18b4bdec28c74a8fc98a11c72de38378a760327ef8e5e42e975b0029eb96ba0d",
+        "deriver": "/nix/store/71qprv2idq40ma5m7zwzk6mrjssqlk64-source.drv",
+        "exit": 0,
+        "nar_sha256": "f90a0008f08a8857ee4f69497d252681fcc2e4c5dfef92a94a87363f33f12b23",
+        "status": 200,
+        "store_path": "/nix/store/ma7f9mks3an7idchbl1wflyxfd9mp9p3-source",
+        "url": "https://github.com/eulerto/wal2json/archive/wal2json_2_6.tar.gz"
+      },
+      "owner": {
+        "id": "5a6e4707c97d48ea",
+        "licenses": [],
+        "name": "wal2json",
+        "store_path": "/nix/store/5xhs1w5sw85a4w2c5jd30hwjhv055clh-wal2json-2.6",
+        "version": "2.6"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/71qprv2idq40ma5m7zwzk6mrjssqlk64-source.drv",
+        "deriver_sha256": "9a6917963f33a72e8b54133e5e371c057aabc99d7f3365f9ef57dee17875db17",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/ma7f9mks3an7idchbl1wflyxfd9mp9p3-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "wal2json_2_6",
+        "sha256": "f90a0008f08a8857ee4f69497d252681fcc2e4c5dfef92a94a87363f33f12b23",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/eulerto/wal2json/archive/wal2json_2_6.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "nsmrvbpdymlb57mhf4v51b8il24r1v3g": {
+      "actual_nar": {
+        "hash": "sha256:302f3b6ea82dca79c386635902ef7a8ef7c2a6c18308f0748394d97d1407777d",
+        "size": 85824
+      },
+      "archive_root": "vault-0.3.1",
+      "notices": [
+        {
+          "artifact_path": "302f3b6ea82dca79c386635902ef7a8ef7c2a6c18308f0748394d97d1407777d/vault-0.3.1/LICENSE",
+          "kind": "whole_file",
+          "path": "vault-0.3.1/LICENSE",
+          "sha256": "fb3b94602fe37981af0fd39986837974c79abc3814e11382ce9656354dfab7f4",
+          "size": 13170
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 23408,
+        "archive_sha256": "344edb590e574cc94937d5665f696b4b04c3af5ae9431cc9050da657ab563b11",
+        "deriver": "/nix/store/mwhfn2gdwhvqd3y4bhjsknjvymyswzxj-source.drv",
+        "exit": 0,
+        "nar_sha256": "302f3b6ea82dca79c386635902ef7a8ef7c2a6c18308f0748394d97d1407777d",
+        "status": 200,
+        "store_path": "/nix/store/nsmrvbpdymlb57mhf4v51b8il24r1v3g-source",
+        "url": "https://github.com/supabase/vault/archive/refs/tags/v0.3.1.tar.gz"
+      },
+      "owner": {
+        "id": "38614b2b1f909fab",
+        "licenses": [],
+        "name": "supabase_vault",
+        "store_path": "/nix/store/8bg9b0h0ygdvksmkhrbp83n80ixs4xjv-supabase_vault-0.3.1",
+        "version": "0.3.1"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/mwhfn2gdwhvqd3y4bhjsknjvymyswzxj-source.drv",
+        "deriver_sha256": "80ac3d8d9b930dc4fd238335e21dfa92f189c59dedc35448eb72776f4b8bafff",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/nsmrvbpdymlb57mhf4v51b8il24r1v3g-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v0.3.1",
+        "sha256": "302f3b6ea82dca79c386635902ef7a8ef7c2a6c18308f0748394d97d1407777d",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/supabase/vault/archive/refs/tags/v0.3.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "nyhh9ymb2h9gv8dxvfyg12pkzjnzik5h": {
+      "actual_nar": {
+        "hash": "sha256:1b47909366d8e4234f31ea2437f9dbd39834dc2ba2a6545ff74d985c555015bb",
+        "size": 54488
+      },
+      "archive_root": "index_advisor-0.2.0",
+      "notices": [
+        {
+          "artifact_path": "1b47909366d8e4234f31ea2437f9dbd39834dc2ba2a6545ff74d985c555015bb/index_advisor-0.2.0/LICENSE",
+          "kind": "whole_file",
+          "path": "index_advisor-0.2.0/LICENSE",
+          "sha256": "63b729eae3c48b0f6fbf6a84777089e8528451f3e7d727bed345cdc1ad966e54",
+          "size": 932
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 8521,
+        "archive_sha256": "2d3642012a9185cda51f1e82ba43d64a81b24a2655a3ac3afdcbbd95d46a1a27",
+        "deriver": "/nix/store/502prg1dm13021gbvv8bim230s8zysdm-source.drv",
+        "exit": 0,
+        "nar_sha256": "1b47909366d8e4234f31ea2437f9dbd39834dc2ba2a6545ff74d985c555015bb",
+        "status": 200,
+        "store_path": "/nix/store/nyhh9ymb2h9gv8dxvfyg12pkzjnzik5h-source",
+        "url": "https://github.com/olirice/index_advisor/archive/v0.2.0.tar.gz"
+      },
+      "owner": {
+        "id": "0e4398e84724e838",
+        "licenses": [],
+        "name": "index_advisor",
+        "store_path": "/nix/store/xlcr8fyz1qrmcaiy80z221mqd5p87m6n-index_advisor-0.2.0",
+        "version": "0.2.0"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/502prg1dm13021gbvv8bim230s8zysdm-source.drv",
+        "deriver_sha256": "e070b8e34221feee975795a55f165383c3554d2fde5ccefca5f5d9a5b7a490f7",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/nyhh9ymb2h9gv8dxvfyg12pkzjnzik5h-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.2.0",
+        "sha256": "1b47909366d8e4234f31ea2437f9dbd39834dc2ba2a6545ff74d985c555015bb",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/olirice/index_advisor/archive/v0.2.0.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "vv4rh3qapqasiki1gbg1aaywxw1p9s5w": {
+      "actual_nar": {
+        "hash": "sha256:60d7887e671c4ff0ed3abc039a96050ae576fcfea4dd98f6dd55810e43a1eacc",
+        "size": 11112
+      },
+      "archive_root": "pg_plan_filter-5081a7b5cb890876e67d8e7486b6a64c38c9a492",
+      "notices": [
+        {
+          "artifact_path": "60d7887e671c4ff0ed3abc039a96050ae576fcfea4dd98f6dd55810e43a1eacc/pg_plan_filter-5081a7b5cb890876e67d8e7486b6a64c38c9a492/License",
+          "kind": "whole_file",
+          "path": "pg_plan_filter-5081a7b5cb890876e67d8e7486b6a64c38c9a492/License",
+          "sha256": "25d769a3800ac4f3a29e53c3f14e6a311d37ca284626b68f13cf61a18ad2a428",
+          "size": 1121
+        }
+      ],
+      "original_download": {
+        "deriver": "/nix/store/d0gj5lgmf34ml0rdg2bjnhmi6pq3ihpq-source.drv",
+        "exit": 56,
+        "nar_sha256": "60d7887e671c4ff0ed3abc039a96050ae576fcfea4dd98f6dd55810e43a1eacc",
+        "status": 404,
+        "store_path": "/nix/store/vv4rh3qapqasiki1gbg1aaywxw1p9s5w-source",
+        "url": "https://github.com/pgexperts/plan_filter/archive/5081a7b5cb890876e67d8e7486b6a64c38c9a492.tar.gz"
+      },
+      "owner": {
+        "id": "1b7fcfac6e355f4c",
+        "licenses": [],
+        "name": "plan_filter",
+        "store_path": "/nix/store/rdq5qr8ww3qq3qmgbn6xwdl4405msnk5-plan_filter-0.1",
+        "version": "0.1"
+      },
+      "recovery": {
+        "deriver": "/nix/store/d0gj5lgmf34ml0rdg2bjnhmi6pq3ihpq-source.drv",
+        "exit": 56,
+        "narinfo_url": "https://cache.nixos.org/vv4rh3qapqasiki1gbg1aaywxw1p9s5w.narinfo",
+        "path": "/nix/store/vv4rh3qapqasiki1gbg1aaywxw1p9s5w-source",
+        "retrieval": {
+          "body_bytes": 4302,
+          "body_sha256": "2591bc60d03c1a9c6c65d0ab53a51bbd441d8e0504c88726466699bd8a24e771",
+          "exit": 0,
+          "method": "publisher_renamed_archive",
+          "status": 200,
+          "url": "https://github.com/pgexperts/pg_plan_filter/archive/5081a7b5cb890876e67d8e7486b6a64c38c9a492.tar.gz"
+        },
+        "status": 404
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/d0gj5lgmf34ml0rdg2bjnhmi6pq3ihpq-source.drv",
+        "deriver_sha256": "0f31d549e456d4ef70d84b62655511eea6209231f7128bb1e5f46cc4a58550d7",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/vv4rh3qapqasiki1gbg1aaywxw1p9s5w-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "5081a7b5cb890876e67d8e7486b6a64c38c9a492",
+        "sha256": "60d7887e671c4ff0ed3abc039a96050ae576fcfea4dd98f6dd55810e43a1eacc",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/pgexperts/plan_filter/archive/5081a7b5cb890876e67d8e7486b6a64c38c9a492.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "vxylm0g2a18fnbbdrvzh5r4n13zwwjd1": {
+      "actual_nar": {
+        "hash": "sha256:3666fb5cba907e56197ea8f4cab7b07dbd47979620101e707e306e9cfc08b8e5",
+        "size": 62424
+      },
+      "archive_root": "pg_hashids-cd0e1b31d52b394a0df64079406a14a4f7387cd6",
+      "notices": [
+        {
+          "artifact_path": "3666fb5cba907e56197ea8f4cab7b07dbd47979620101e707e306e9cfc08b8e5/pg_hashids-cd0e1b31d52b394a0df64079406a14a4f7387cd6/LICENSE",
+          "kind": "whole_file",
+          "path": "pg_hashids-cd0e1b31d52b394a0df64079406a14a4f7387cd6/LICENSE",
+          "sha256": "be1317083fe59a08568b79a5fcf765ac0627f3bd4cff6853bbc949edfd430938",
+          "size": 1081
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 11665,
+        "archive_sha256": "4accd37d774aedac8b5e2c64e6ea469ff5daba7e1837d3ddb02208de88a15c29",
+        "deriver": "/nix/store/gb5070638rj2w85aclpsjj3i864dmicj-source.drv",
+        "exit": 0,
+        "nar_sha256": "3666fb5cba907e56197ea8f4cab7b07dbd47979620101e707e306e9cfc08b8e5",
+        "status": 200,
+        "store_path": "/nix/store/vxylm0g2a18fnbbdrvzh5r4n13zwwjd1-source",
+        "url": "https://github.com/iCyberon/pg_hashids/archive/cd0e1b31d52b394a0df64079406a14a4f7387cd6.tar.gz"
+      },
+      "owner": {
+        "id": "4d50c2dcfbf91ecf",
+        "licenses": [],
+        "name": "pg_hashids",
+        "store_path": "/nix/store/38lap2xb3sxqnqhksfgidi9fr4l3hz9s-pg_hashids-1.3.0-cd0e1b31d52b394a0df64079406a14a4f7387cd6",
+        "version": "1.3.0-cd0e1b31d52b394a0df64079406a14a4f7387cd6"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/gb5070638rj2w85aclpsjj3i864dmicj-source.drv",
+        "deriver_sha256": "246c7e382bd37c6d150c1fa042c97558f6ce5b470e667a570ad41706d57b9d44",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/vxylm0g2a18fnbbdrvzh5r4n13zwwjd1-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "cd0e1b31d52b394a0df64079406a14a4f7387cd6",
+        "sha256": "3666fb5cba907e56197ea8f4cab7b07dbd47979620101e707e306e9cfc08b8e5",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/iCyberon/pg_hashids/archive/cd0e1b31d52b394a0df64079406a14a4f7387cd6.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "xg3db5akr5yppdcqzb7n2d7j83pr7cg3": {
+      "actual_nar": {
+        "hash": "sha256:620bdf2c617ba4b55c08a0fae8d9d6032743c6da181c7d43a4b8984c42872741",
+        "size": 2335584
+      },
+      "archive_root": "pgtap-1.3.3",
+      "notices": [
+        {
+          "artifact_path": "620bdf2c617ba4b55c08a0fae8d9d6032743c6da181c7d43a4b8984c42872741/pgtap-1.3.3/README.md.license",
+          "kind": "verbatim_lines",
+          "lines": [
+            94,
+            113
+          ],
+          "path": "pgtap-1.3.3/README.md",
+          "sha256": "e8477c23e6a4addfd955ed5cf959da217bd29ebff1b030831ac9f23efaba802c",
+          "size": 1020,
+          "source_sha256": "25a522869d0c804baadae2f645124596763d444489582721d34140ecb2e48f73"
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 276924,
+        "archive_sha256": "325ea79d0d2515bce96bce43f6823dcd3effbd6c54cb2a4d6c2384fffa3a14c7",
+        "deriver": "/nix/store/c0fcmr7swcsbn3li1fj9czcfyr6lsxr0-source.drv",
+        "exit": 0,
+        "nar_sha256": "620bdf2c617ba4b55c08a0fae8d9d6032743c6da181c7d43a4b8984c42872741",
+        "status": 200,
+        "store_path": "/nix/store/xg3db5akr5yppdcqzb7n2d7j83pr7cg3-source",
+        "url": "https://github.com/theory/pgtap/archive/v1.3.3.tar.gz"
+      },
+      "owner": {
+        "id": "07dc1faa4596a843",
+        "licenses": [],
+        "name": "pgtap",
+        "store_path": "/nix/store/b65ajxhg60kwlalzcg1pyry2s9y3l94y-pgtap-1.3.3",
+        "version": "1.3.3"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/c0fcmr7swcsbn3li1fj9czcfyr6lsxr0-source.drv",
+        "deriver_sha256": "c742b9ebd7428760bf1eb02861c0a3dca01f23bb550c7e2e4565d1b0860c64db",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/xg3db5akr5yppdcqzb7n2d7j83pr7cg3-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v1.3.3",
+        "sha256": "620bdf2c617ba4b55c08a0fae8d9d6032743c6da181c7d43a4b8984c42872741",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/theory/pgtap/archive/v1.3.3.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "ygr3dv7kvi4bad2mn65ss6n9k8m51zj2": {
+      "actual_nar": {
+        "hash": "sha256:02ed66a9ab6814a56af44cc9ae9bb5155ab96b59016f9d74b1f0bdf3498396c5",
+        "size": 87240
+      },
+      "archive_root": "pg_jsonschema-0.3.3",
+      "notices": [
+        {
+          "artifact_path": "02ed66a9ab6814a56af44cc9ae9bb5155ab96b59016f9d74b1f0bdf3498396c5/pg_jsonschema-0.3.3/LICENSE",
+          "kind": "whole_file",
+          "path": "pg_jsonschema-0.3.3/LICENSE",
+          "sha256": "31088ca1e26bfe86295635d34e82c82cf4ce180646441ddc8f947bc70b94495b",
+          "size": 10753
+        }
+      ],
+      "original_download": {
+        "archive_bytes": 24036,
+        "archive_sha256": "40c2cffab4187e0233cb8c3bde013be92218c282f95f4469c5282f6b30d64eac",
+        "deriver": "/nix/store/9viyvwi5gpjjmk97dpg27g5cl66j8d1l-source.drv",
+        "exit": 0,
+        "nar_sha256": "02ed66a9ab6814a56af44cc9ae9bb5155ab96b59016f9d74b1f0bdf3498396c5",
+        "status": 200,
+        "store_path": "/nix/store/ygr3dv7kvi4bad2mn65ss6n9k8m51zj2-source",
+        "url": "https://github.com/supabase/pg_jsonschema/archive/v0.3.3.tar.gz"
+      },
+      "owner": {
+        "id": "32380e49f12e11da",
+        "licenses": [],
+        "name": "pg_jsonschema",
+        "store_path": "/nix/store/8ijbjs29c0xnw80hrvdyx00hhdcz1irf-pg_jsonschema-0.3.3",
+        "version": "0.3.3"
+      },
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/9viyvwi5gpjjmk97dpg27g5cl66j8d1l-source.drv",
+        "deriver_sha256": "08d06906ea22f7742c1ac7612ee99af11fc9cf44cd0000bc92ea29241c5a145a",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/ygr3dv7kvi4bad2mn65ss6n9k8m51zj2-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.3.3",
+        "sha256": "02ed66a9ab6814a56af44cc9ae9bb5155ab96b59016f9d74b1f0bdf3498396c5",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/supabase/pg_jsonschema/archive/v0.3.3.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "z7c2kqbk0jk2f1hknycri991q5zpbv8a": {
+      "actual_nar": {
+        "hash": "sha256:d5ccaf5440bd31018cafb4e0e8451bb1506b31cf1a85d152dfe0a60e4980ab86",
+        "size": 10416
+      },
+      "notices": [
+        {
+          "artifact_path": "d5ccaf5440bd31018cafb4e0e8451bb1506b31cf1a85d152dfe0a60e4980ab86/LICENSE",
+          "kind": "whole_file",
+          "path": "LICENSE",
+          "sha256": "0bf2ef60c813bf0bb01f02b9b9a11b090cd8c90f0fbc627a3ddb0dcb3955ce1b",
+          "size": 837
+        }
+      ],
+      "original_download": {
+        "deriver": "/nix/store/xq06h5d0p953jk1ng3xjw0djyani96hz-source.drv",
+        "exit": 56,
+        "nar_sha256": "d5ccaf5440bd31018cafb4e0e8451bb1506b31cf1a85d152dfe0a60e4980ab86",
+        "status": 404,
+        "store_path": "/nix/store/z7c2kqbk0jk2f1hknycri991q5zpbv8a-source",
+        "url": "https://github.com/eradman/safeupdate/archive/1.4.tar.gz"
+      },
+      "owner": {
+        "id": "a2b913a690fcde5f",
+        "licenses": [],
+        "name": "safeupdate",
+        "store_path": "/nix/store/vbjadpbzdp3bx4b9w37msabpl1pbgxn5-safeupdate-1.4",
+        "version": "1.4"
+      },
+      "recovery": {
+        "body_bytes": 566,
+        "body_sha256": "c2d5f67101ca0727a5c45c6a43e5290ee4a4c26cd8d8ce55d90da80ebdc00704",
+        "deriver": "/nix/store/xq06h5d0p953jk1ng3xjw0djyani96hz-source.drv",
+        "exit": 0,
+        "narinfo_url": "https://cache.nixos.org/z7c2kqbk0jk2f1hknycri991q5zpbv8a.narinfo",
+        "path": "/nix/store/z7c2kqbk0jk2f1hknycri991q5zpbv8a-source",
+        "retrieval": {
+          "body_bytes": 3376,
+          "body_sha256": "bc18608765840e1a1f42617fe8a329cf1b90d2587bf66c86fa7acf730090e030",
+          "exit": 0,
+          "method": "nixos_cached_nar",
+          "status": 200,
+          "url": "https://cache.nixos.org/nar/0c70j0077kvsza36rxkvb39906yg56iyhzv188gil3l4cn3n065w.nar.xz"
+        },
+        "status": 200
+      },
+      "source": {
+        "deriver": "/nix/store/xq06h5d0p953jk1ng3xjw0djyani96hz-source.drv",
+        "deriver_sha256": "c6d61a30c0192966b0f36e0c2ad9c3c428666667706e92ad1286e8a6e82f4a44",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/z7c2kqbk0jk2f1hknycri991q5zpbv8a-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "1.4",
+        "sha256": "d5ccaf5440bd31018cafb4e0e8451bb1506b31cf1a85d152dfe0a60e4980ab86",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/eradman/safeupdate/archive/1.4.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    }
+  },
+  "verified_source_trees": 28
+}
