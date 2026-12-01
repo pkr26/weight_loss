@@ -36,9 +36,14 @@ assertions. Retain the original failures alongside the retest.
 Once reset became reachable, the pinned End obscured the start of the
 reverse scroll. Constrain both gesture endpoints to the visible content
 between navigation, the pinned action, keyboard and tab bar.
+Use the pinned action's observed frame even when XCTest marks it unhittable
+during scroll transitions.
 The oversized identity clear label also needs a tap within its visible
 44-point region. Keep confirmation and receipt reset assertions after that
 tap.
+The largest-text Meds row can expose its label while the native toggle is
+below the viewport. Scroll the native switch into the visible content before
+toggling it, with the identified row as the accessibility fallback.
 
 This scope contributes system text-size and key-route evidence. Additional
 appearance, localization, assistive input and moderated study cases remain

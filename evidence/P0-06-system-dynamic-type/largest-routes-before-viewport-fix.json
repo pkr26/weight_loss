@@ -1,0 +1,90 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "E1388417-F6B8-44D9-9C0E-22EF5844D2FB",
+        "deviceName" : "Weight Loss Independent P0 Compact Typography Retest",
+        "modelName" : "iPhone 13 mini",
+        "osBuildNumber" : "24B8117",
+        "osVersion" : "27.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 4,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "NavigationStudy · Built with macOS 27.2.1",
+  "expectedFailures" : 0,
+  "failedTests" : 4,
+  "finishTime" : 1796109910.668,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796109169.105,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "failed - Expected visible study control was unavailable: \"study.comeback\" Button",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+      "testName" : "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+    },
+    {
+      "failureText" : "failed - Expected visible study control was unavailable: \"study.comeback\" Button",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 2,
+      "testIdentifierString" : "NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt",
+      "testName" : "testExploreAndMeShowTheSameOriginalStudyAttempt()"
+    },
+    {
+      "failureText" : "failed - Expected visible study control was unavailable: \"study.comeback\" Button",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 3,
+      "testIdentifierString" : "NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage",
+      "testName" : "testFoodDraftReviewExplainsFoodNavigationAndStorage()"
+    },
+    {
+      "failureText" : "failed - Expected visible study control was unavailable: \"Save for study session only\" Button",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 4,
+      "testIdentifierString" : "NavigationStudyUITests/testSaveAndRemoveMedsPreservesDraftAndRestoresToday()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testSaveAndRemoveMedsPreservesDraftAndRestoresToday",
+      "testName" : "testSaveAndRemoveMedsPreservesDraftAndRestoresToday()"
+    }
+  ],
+  "title" : "Test - NavigationStudy",
+  "topInsights" : [
+    {
+      "category" : "Common Failures",
+      "impact" : "75% of failures",
+      "text" : "6 runs of 3 tests failed with failed - Expected visible study control was unavailable: \"study.comeback\" Button"
+    },
+    {
+      "category" : "Common Failures",
+      "impact" : "100% of failures",
+      "text" : "4 runs of 4 tests failed with failed: caught error: \"unavailable\""
+    },
+    {
+      "category" : "Common Failures",
+      "impact" : "75% of failures",
+      "text" : "3 runs of 3 tests failed with failed - Visible study-only receipt cleanup did not confirm reset"
+    }
+  ],
+  "totalTestCount" : 4
+}

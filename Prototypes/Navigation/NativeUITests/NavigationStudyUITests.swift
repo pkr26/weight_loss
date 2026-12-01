@@ -520,7 +520,7 @@ final class NavigationStudyUITests: XCTestCase {
         try resetStudy(app)
         try tap(app.tabBars.buttons["Me"], in: app)
         try tap(app.buttons["me.settings"], in: app)
-        try tap(app.switches["settings.medsMode"], in: app)
+        try tapMedicationMode(in: app)
         try tap(app.buttons["Return to Today / End task"], in: app)
         try tap(app.buttons["today.food"], in: app)
         let field = node(app, "editor.text")
@@ -661,7 +661,7 @@ final class NavigationStudyUITests: XCTestCase {
         if !mode.exists {
             try tap(app.buttons["me.settings"], in: app)
         }
-        try tap(mode, in: app)
+        try tapMedicationMode(in: app)
         try tap(app.tabBars.buttons["Meds"], in: app)
         try tap(app.buttons["meds.editor"], in: app)
         let field = node(app, "editor.text")
@@ -677,8 +677,14 @@ final class NavigationStudyUITests: XCTestCase {
         start.press(forDuration: 0.05, thenDragTo: end)
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
         try tap(disclosure(app, id: "editor.modeSettings", title: "Settings · optional Meds mode"), in: app)
-        try tap(app.switches["settings.medsMode"], in: app)
+        try tapMedicationMode(in: app)
         return app.alerts["Resolve synthetic Meds draft"].firstMatch
+    }
+
+    private func tapMedicationMode(in app: XCUIApplication) throws {
+        let row = app.switches["settings.medsMode"]
+        let control = row.switches.firstMatch
+        try tap(control.exists ? control : row, in: app, requireScrollInterior: true)
     }
 
     private func tapIdentityAction(_ identifier: String, in app: XCUIApplication) throws {
@@ -847,9 +853,9 @@ final class NavigationStudyUITests: XCTestCase {
         }
 
         let end = app.buttons["today.endSample"]
-        if end.exists, end.isHittable {
+        if end.exists {
             let frame = end.frame
-            // At accessibility sizes End is pinned just below the navigation bar.
+            // The pinned End still occupies space when XCTest reports it unhittable.
             if frame.minY <= top + 12, frame.maxY > top {
                 top = frame.maxY
             }
