@@ -1,0 +1,154 @@
+{
+  "active_profile": "/nix/store/ivhc0k14zfmw6ac1745jvq72fma54qi6-profile",
+  "active_profile_elements": {
+    "nix": {
+      "active": true,
+      "priority": 5,
+      "storePaths": [
+        "/nix/store/ryr7lng2ippsrqlf7vh03f9ramad33id-nix-2.34.6"
+      ]
+    },
+    "nix-manual": {
+      "active": true,
+      "priority": 5,
+      "storePaths": [
+        "/nix/store/zch1g57lvkkzmm5ajhxfic6kjd3wvqph-nix-manual-2.34.6-man"
+      ]
+    },
+    "nixpg": {
+      "active": true,
+      "attrPath": "packages.aarch64-linux.psql_17_slim/bin",
+      "originalUrl": "path:/nixpg",
+      "outputs": null,
+      "priority": 5,
+      "storePaths": [
+        "/nix/store/0m8mw7vakankk5rqc8ycbna8d0ybdpvy-postgresql-and-plugins-17.6"
+      ],
+      "url": "path:/nixpg?lastModified=1789181433&narHash=sha256-iZ7ubDyPAHB/6Gk%2BiV/0x%2BYdv9bMH21f%2BAMLUxhvqMo%3D"
+    },
+    "nss-cacert": {
+      "active": true,
+      "priority": 5,
+      "storePaths": [
+        "/nix/store/2g4zfwsrkydpisqk3lz42cf9ak2lfvnc-nss-cacert-3.117"
+      ]
+    },
+    "supabase-groonga": {
+      "active": true,
+      "attrPath": "packages.aarch64-linux.supabase-groonga",
+      "originalUrl": "path:/nixpg",
+      "outputs": null,
+      "priority": 5,
+      "storePaths": [
+        "/nix/store/7qs87q8vs0il1gcp50d370wxj6h4bjx2-supabase-groonga-14.0.5"
+      ],
+      "url": "path:/nixpg?lastModified=1789181433&narHash=sha256-iZ7ubDyPAHB/6Gk%2BiV/0x%2BYdv9bMH21f%2BAMLUxhvqMo%3D"
+    }
+  },
+  "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "config_digest": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+  "counts": {
+    "active_profile_derivation_files": 0,
+    "active_profile_paths": 245,
+    "active_profile_scanner_rows": 210,
+    "active_profile_signed": 151,
+    "derivation_files": 5847,
+    "other_registered_paths": 830,
+    "reference_edges": 45462,
+    "registered_signed": 151,
+    "registered_signed_other_paths": 151,
+    "registered_store_paths": 6677,
+    "scanner_rows": 274,
+    "scanner_rows_with_db_deriver": 130
+  },
+  "direct_notice_candidates": 13,
+  "direct_notice_store_paths": 7,
+  "image_evidence_members": [
+    {
+      "kind": "0",
+      "layer": 4,
+      "path": "nix/store/ivhc0k14zfmw6ac1745jvq72fma54qi6-profile/manifest.json",
+      "sha256": "9433d07110899c40a284052ab64b4cf98aaf43efbaf6e93ad0639ffbd2c09da1",
+      "size": 1053
+    },
+    {
+      "kind": "0",
+      "layer": 4,
+      "path": "nix/var/nix/db/db.sqlite",
+      "sha256": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+      "size": 6377472
+    },
+    {
+      "kind": "0",
+      "layer": 4,
+      "path": "nix/var/nix/db/db.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "kind": "0",
+      "layer": 4,
+      "path": "nix/var/nix/db/schema",
+      "sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+      "size": 2
+    },
+    {
+      "kind": "2",
+      "layer": 4,
+      "path": "nix/var/nix/profiles/default",
+      "size": 0,
+      "target": "/nix/var/nix/profiles/per-user/root/profile"
+    },
+    {
+      "kind": "2",
+      "layer": 4,
+      "path": "nix/var/nix/profiles/per-user/root/profile",
+      "size": 0,
+      "target": "profile-5-link"
+    },
+    {
+      "kind": "2",
+      "layer": 4,
+      "path": "nix/var/nix/profiles/per-user/root/profile-5-link",
+      "size": 0,
+      "target": "/nix/store/ivhc0k14zfmw6ac1745jvq72fma54qi6-profile"
+    }
+  ],
+  "image_platform": "linux/arm64",
+  "namespace_extras": [
+    "/nix/store/.links"
+  ],
+  "nix_members_by_layer": {
+    "4": 32044,
+    "9": 7,
+    "29": 7
+  },
+  "nix_whiteouts": [],
+  "per_path_nar_contents_rehashed": false,
+  "platform_manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+  "post_copy_store_symlinks": [
+    {
+      "absent_from_initial_nix_layer": true,
+      "changes_registered_store_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+      "layer": 9,
+      "layer_digest": "sha256:da93348726d61490703755c2e2e9df19e0b7e0b4cee3a0ba05bf1b8e430625f5",
+      "path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/share/postgresql/timezonesets/timezonesets",
+      "target": "/usr/lib/postgresql/share/postgresql/timezonesets",
+      "type": "symlink"
+    },
+    {
+      "absent_from_initial_nix_layer": true,
+      "changes_registered_store_path": "/nix/store/0m8mw7vakankk5rqc8ycbna8d0ybdpvy-postgresql-and-plugins-17.6",
+      "layer": 29,
+      "layer_digest": "sha256:06a190b584a8a196e6e1d9f348ab9d05363643778b7f77e80d54985faf5e9c05",
+      "path": "/nix/store/0m8mw7vakankk5rqc8ycbna8d0ybdpvy-postgresql-and-plugins-17.6/share/postgresql/extension/pgsodium_getkey",
+      "target": "/usr/lib/postgresql/bin/pgsodium_getkey.sh",
+      "type": "symlink"
+    }
+  ],
+  "schema_version": "10",
+  "sqlite_foreign_key_violations": 0,
+  "sqlite_integrity_check": "ok",
+  "store_layer": "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b",
+  "verified_size_and_digest_layer_count": 29
+}
