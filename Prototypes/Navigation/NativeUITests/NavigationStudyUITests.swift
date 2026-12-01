@@ -51,8 +51,16 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertGreaterThan(end.frame.height, standardHeight, "The larger setting must actually change the End button")
         XCTAssertTrue(navigationBar.waitForExistence(timeout: 5))
         let accessibilityTitleBar = navigationBar.frame
-        XCTAssertLessThan(accessibilityTitleBar.height, standardTitleBar.height,
-                          "Today must use a shorter inline title bar to leave room for End at accessibility text sizes")
+        let title = navigationBar.staticTexts["Today"]
+        let addButton = navigationBar.buttons["global.add"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertTrue(addButton.waitForExistence(timeout: 5))
+        let titleFrame = title.frame
+        let addFrame = addButton.frame
+        XCTAssertFalse(titleFrame.isEmpty)
+        XCTAssertFalse(addFrame.isEmpty)
+        XCTAssertTrue(addFrame.minY <= titleFrame.midY && titleFrame.midY < addFrame.maxY,
+                      "Largest-text Today title \(titleFrame) must be inline with Add \(addFrame) to leave room for End")
         let window = app.windows.firstMatch.frame
         let top = max(window.minY, accessibilityTitleBar.maxY)
         let bottom = min(window.maxY, app.tabBars.firstMatch.frame.minY)
@@ -72,6 +80,8 @@ final class NavigationStudyUITests: XCTestCase {
                 Visible viewport: \(viewport)
                 Standard navigation bar: \(standardTitleBar)
                 Accessibility navigation bar: \(accessibilityTitleBar)
+                Accessibility navigation title: \(titleFrame)
+                Add in the accessibility navigation bar: \(addFrame)
                 """)
             geometry.name = "End geometry in points"
             geometry.lifetime = .keepAlways

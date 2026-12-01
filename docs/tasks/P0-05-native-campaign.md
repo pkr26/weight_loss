@@ -102,8 +102,9 @@ xcrun simctl list devices -j |
 
 Retain the exact revision, source archive, resolved config, runtime and tool
 identity, complete console output, baseline report, per-candidate receipts
-and raw XCTest results. The current source has 26 test methods. Require all
-declared tests to run and pass on the clean baseline. Verify the finished report
+and raw XCTest results. Record the test identifiers from
+`NavigationStudyUITests` in the frozen revision. Compare them with the clean
+baseline and require every test to run and pass. Verify the finished report
 with the same resolved YAML, plan and evidence archive. Review assertion
 attribution against the failing XCTest and the active source and build. Read
 the raw XCTest bundles only after the runner has finished writing them. Set

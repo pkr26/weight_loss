@@ -1,8 +1,8 @@
 # P0-05 native layout remediation
 
-Verify Today occupies less navigation-bar height at the largest Dynamic Type
-setting, leaving space for the pinned End action. Compare the standard and
-largest native bar frames on the same device after the root finishes opening.
+Verify the largest-text Today title appears in the native Add toolbar row,
+leaving space for the pinned End action. Record both bar frames as diagnostics.
+The standard bar inherits its presentation from the native navigation context.
 Check End remains fully within the content viewport and can be activated.
 [Native tests](../../Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift) · [Apple title display modes](https://developer.apple.com/documentation/swiftui/navigationbaritem/titledisplaymode/inline)
 
