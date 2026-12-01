@@ -1,0 +1,371 @@
+{
+  "exactReplayExit": 0,
+  "exactRevision": "33af07cac9d9c36f96c8ea27eb04bf4819d18e5f",
+  "findings": [],
+  "frozenReportByteIdentical": true,
+  "independentControls": [
+    {
+      "case": "unsupported-option",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "missing-required-option",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "official-archive-checksum",
+      "diagnostic": "Cargo.lock checksum mismatch",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "locked-executable-checksum",
+      "diagnostic": "Locked Edge executable does not match its pinned SHA-256",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "source-packet-checksum",
+      "diagnostic": "Digest mismatch for compiler-rt-source.json.gz",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "prior-vendored-report-checksum",
+      "diagnostic": "Digest mismatch for verification.json.gz",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "scaled-ldst64-must-reject-upper-immediate-bit",
+      "diagnostic": "Code differs outside relocation bits at function offset 104",
+      "intendedOffset": 104,
+      "status": "PASS"
+    },
+    {
+      "case": "changed-instruction-opcode",
+      "diagnostic": "Code differs outside relocation bits at function offset 104",
+      "status": "PASS"
+    },
+    {
+      "case": "changed-register-at-relocation",
+      "diagnostic": "Code differs outside relocation bits at function offset 104",
+      "status": "PASS"
+    },
+    {
+      "case": "changed-unrelocated-word",
+      "diagnostic": "Code differs outside relocation bits at function offset 0",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-function-size",
+      "diagnostic": "Differing or unaligned function sizes",
+      "status": "PASS"
+    },
+    {
+      "case": "disjoint-extra-definition-of-the-same-linked-symbol",
+      "diagnostic": "A witnessed function name has multiple linked definitions",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-path-in-real-object",
+      "diagnostic": "Expected one exact archive object line witness for /cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/not-the-witness.c",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-relative-interval-in-real-object",
+      "diagnostic": "Expected one exact archive object line witness for /cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/floatditf.c",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-source-line-in-real-object",
+      "diagnostic": "Expected one exact archive object line witness for /cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/floatditf.c",
+      "status": "PASS"
+    },
+    {
+      "case": "unrelocated-second-dwarf-sequence-is-not-bound-to-earlier-text",
+      "diagnostic": "Expected one exact archive object line witness for /cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/floatditf.c",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-address-relocation-kind-in-real-debug-object",
+      "diagnostic": "Invalid DWARF set-address relocation",
+      "status": "PASS"
+    }
+  ],
+  "independentELFAndObjectLLVM": {
+    "abi": "https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst",
+    "actualObjectLLVMLineRows": {
+      "/cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/cpu_model/aarch64/fmv/mrs.inc": {
+        "AArch64ABS64OperandOffset": 331,
+        "actualLLVMRowFileIndex": 2,
+        "objectSymbolSection": 4,
+        "relativeRange": [
+          0,
+          24
+        ]
+      },
+      "/cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/cpu_model/aarch64/fmv/sysauxv.inc": {
+        "AArch64ABS64OperandOffset": 1085,
+        "actualLLVMRowFileIndex": 4,
+        "objectSymbolSection": 12,
+        "relativeRange": [
+          0,
+          12
+        ]
+      },
+      "/cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/cpu_model/aarch64/lse_atomics/sysauxv.inc": {
+        "AArch64ABS64OperandOffset": 992,
+        "actualLLVMRowFileIndex": 3,
+        "objectSymbolSection": 6,
+        "relativeRange": [
+          0,
+          4
+        ]
+      },
+      "/cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/floatditf.c": {
+        "AArch64ABS64OperandOffset": 208,
+        "actualLLVMRowFileIndex": 2,
+        "objectSymbolSection": 4,
+        "relativeRange": [
+          0,
+          4
+        ]
+      },
+      "/cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/floatunditf.c": {
+        "AArch64ABS64OperandOffset": 212,
+        "actualLLVMRowFileIndex": 2,
+        "objectSymbolSection": 4,
+        "relativeRange": [
+          0,
+          4
+        ]
+      },
+      "/cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/fp_lib.h": {
+        "AArch64ABS64OperandOffset": 208,
+        "actualLLVMRowFileIndex": 3,
+        "objectSymbolSection": 4,
+        "relativeRange": [
+          76,
+          80
+        ]
+      },
+      "/cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.123/lib/builtins/aarch64/lse.S": {
+        "AArch64ABS64OperandOffset": 64,
+        "actualLLVMRowFileIndex": 1,
+        "objectSymbolSection": 1,
+        "relativeRange": [
+          0,
+          16
+        ]
+      }
+    },
+    "symbols": {
+      "__aarch64_cas1_relax": {
+        "bytes": 48,
+        "changedWordCount": 2,
+        "rawRelocations": {
+          "0": {
+            "addend": 0,
+            "mask": 1627389920,
+            "relocation": "R_AARCH64_ADR_PREL_PG_HI21",
+            "symbol": "__aarch64_have_lse_atomics",
+            "type": 275
+          },
+          "4": {
+            "addend": 0,
+            "mask": 4193280,
+            "relocation": "R_AARCH64_LDST8_ABS_LO12_NC",
+            "symbol": "__aarch64_have_lse_atomics",
+            "type": 278
+          }
+        },
+        "sectionIndex": 1,
+        "symbolValue": 0
+      },
+      "__floatditf": {
+        "bytes": 112,
+        "changedWordCount": 2,
+        "rawRelocations": {
+          "104": {
+            "addend": 8,
+            "mask": 523264,
+            "relocation": "R_AARCH64_LDST64_ABS_LO12_NC",
+            "symbol": ".LC0",
+            "type": 286
+          },
+          "96": {
+            "addend": 8,
+            "mask": 1627389920,
+            "relocation": "R_AARCH64_ADR_PREL_PG_HI21",
+            "symbol": ".LC0",
+            "type": 275
+          }
+        },
+        "sectionIndex": 4,
+        "symbolValue": 0
+      },
+      "__floatunditf": {
+        "bytes": 80,
+        "changedWordCount": 0,
+        "rawRelocations": {},
+        "sectionIndex": 4,
+        "symbolValue": 0
+      },
+      "__init_cpu_features": {
+        "bytes": 80,
+        "changedWordCount": 5,
+        "rawRelocations": {
+          "0": {
+            "addend": 0,
+            "mask": 1627389920,
+            "relocation": "R_AARCH64_ADR_PREL_PG_HI21",
+            "symbol": "__aarch64_cpu_features",
+            "type": 275
+          },
+          "28": {
+            "addend": 0,
+            "mask": 67108863,
+            "relocation": "R_AARCH64_CALL26",
+            "symbol": "getauxval",
+            "type": 283
+          },
+          "4": {
+            "addend": 0,
+            "mask": 4193280,
+            "relocation": "R_AARCH64_ADD_ABS_LO12_NC",
+            "symbol": "__aarch64_cpu_features",
+            "type": 277
+          },
+          "40": {
+            "addend": 0,
+            "mask": 67108863,
+            "relocation": "R_AARCH64_CALL26",
+            "symbol": "getauxval",
+            "type": 283
+          },
+          "68": {
+            "addend": 0,
+            "mask": 67108863,
+            "relocation": "R_AARCH64_CALL26",
+            "symbol": "",
+            "type": 283
+          }
+        },
+        "sectionIndex": 12,
+        "symbolValue": 0
+      },
+      "__init_cpu_features_constructor": {
+        "bytes": 992,
+        "changedWordCount": 2,
+        "rawRelocations": {
+          "724": {
+            "addend": 0,
+            "mask": 1627389920,
+            "relocation": "R_AARCH64_ADR_PREL_PG_HI21",
+            "symbol": "__aarch64_cpu_features",
+            "type": 275
+          },
+          "740": {
+            "addend": 0,
+            "mask": 4193280,
+            "relocation": "R_AARCH64_ADD_ABS_LO12_NC",
+            "symbol": "__aarch64_cpu_features",
+            "type": 277
+          }
+        },
+        "sectionIndex": 4,
+        "symbolValue": 0
+      },
+      "init_have_lse_atomics": {
+        "bytes": 32,
+        "changedWordCount": 3,
+        "rawRelocations": {
+          "16": {
+            "addend": 0,
+            "mask": 1627389920,
+            "relocation": "R_AARCH64_ADR_PREL_PG_HI21",
+            "symbol": "__aarch64_have_lse_atomics",
+            "type": 275
+          },
+          "24": {
+            "addend": 0,
+            "mask": 4193280,
+            "relocation": "R_AARCH64_LDST8_ABS_LO12_NC",
+            "symbol": "__aarch64_have_lse_atomics",
+            "type": 278
+          },
+          "8": {
+            "addend": 0,
+            "mask": 67108863,
+            "relocation": "R_AARCH64_CALL26",
+            "symbol": "getauxval",
+            "type": 283
+          }
+        },
+        "sectionIndex": 6,
+        "symbolValue": 0
+      }
+    },
+    "wholeFunctionWordsChanged": 14
+  },
+  "independentSourceAndLinkedLLVM": {
+    "actualLLVMCommit": "3a17f74904a74565c54cfac0d67026362d038698",
+    "compilerRTNoticeSHA256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+    "directLLVMGitTrees": {
+      "": "8649f6c6b7242a7d74ff3e128c3452c2b33a44b3",
+      "compiler-rt": "d28763615c5372cffd436edbce7a8c28ca006a62",
+      "compiler-rt/lib": "2eb2d8a51639c9c00f174436763759617a4863c3",
+      "compiler-rt/lib/builtins": "c7436e4aa34453cebcbb1df379e86c5731eaa781",
+      "compiler-rt/lib/builtins/aarch64": "7678ac7d24c0e618b9227f4ab5c8636e0dc98faf",
+      "compiler-rt/lib/builtins/cpu_model": "8daffebb76a5f405f8db7a9bcbc34eec852cb0cb",
+      "compiler-rt/lib/builtins/cpu_model/aarch64": "76ea1da8cf3839807843a768ad9ff2890f1364b3",
+      "compiler-rt/lib/builtins/cpu_model/aarch64/fmv": "7bd22ba4ec4cfbf2c3faaacf48d39b96c39d8f6e",
+      "compiler-rt/lib/builtins/cpu_model/aarch64/lse_atomics": "98460e69ba5460e60cd7a6c6f34f0f1c2ac75537"
+    },
+    "freshPublicFileHashes": {
+      "compiler-rt/LICENSE.TXT": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "compiler-rt/lib/builtins/aarch64/lse.S": "5fd4c206fae16dd1ffac0de729df51d02c5ba1b697188963f443cf2454b044da",
+      "compiler-rt/lib/builtins/cpu_model/aarch64.c": "949423c282a3dd908191832feef886da93e7d6405cdfd77b43da1c2d49c6fdc8",
+      "compiler-rt/lib/builtins/cpu_model/aarch64/fmv/mrs.inc": "5868ad75210072ed04258e5a35afa331f9a26c9c4e0953465e6c5d63d33d0d47",
+      "compiler-rt/lib/builtins/cpu_model/aarch64/fmv/sysauxv.inc": "5cb9a77eb22feb6188387ac31c94c0b4754ca8e030288f3e040ee2b05213119a",
+      "compiler-rt/lib/builtins/cpu_model/aarch64/lse_atomics/sysauxv.inc": "0fad0dacab3557d9e5cc0f09b044a44f3035cd0ca793427fa4c15dbc52fade52",
+      "compiler-rt/lib/builtins/floatditf.c": "7c879c64362b2c233c647550b31e14b9684daede36adbdc63a58f6c672c74d04",
+      "compiler-rt/lib/builtins/floatunditf.c": "24a32bf0ac8589d0c0c2fb68c01d94cb24d3e580648da7374013d82a08c6ceaa",
+      "compiler-rt/lib/builtins/fp_lib.h": "f16da551301b3fe3d21987ee967686f6b9e4b233eecd0ae7b5a0ab461350b55c"
+    },
+    "gitlink": "160000 commit 3a17f74904a74565c54cfac0d67026362d038698\tsrc/llvm-project",
+    "linkedELFLLVMSamples": {
+      "/cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.114/lib/builtins/floatditf.c": {
+        "absoluteRange": [
+          78548288,
+          78548292
+        ],
+        "actualLineProgram": "0x047733d9",
+        "line": 25
+      },
+      "/cargo/registry/src/index.crates.io-6f17d22bba15001f/compiler_builtins-0.1.123/lib/builtins/aarch64/lse.S": {
+        "absoluteRange": [
+          78544752,
+          78544768
+        ],
+        "actualLineProgram": "0x04771d0e",
+        "line": 146
+      }
+    },
+    "officialArchiveChecksumBodySHA256": "a3043e3f79691ddf45c75214825e53b4699ac9fc051ca0c26f9c31ff27f07021",
+    "officialArchiveChecksumURL": "https://static.rust-lang.org/dist/2024-10-17/rust-std-1.82.0-aarch64-unknown-linux-gnu.tar.xz.sha256",
+    "rustCommit": "f6e511eec7342f59a25f7c0534f1dbea00d01b14"
+  },
+  "initialReceipt": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-compiler-runtime-independent.8wDiOiSZ/independent-exact-verdict.json",
+    "sha256": "5179b34f86327f1d931fb994439c7d631a31c773ebe717d80a44016dd6c41433"
+  },
+  "networkDeniedDuringExactReplay": true,
+  "scope": "Whole functions, exact original and shipped byte hashes, admissible relocation field comparisons, archive and linked source witnesses. Actual relocation target values, historical compiler invocation/root, complete attribution and publisher signatures remain open. No shared checkout writes, live mutation evidence, devices or containers.",
+  "uncompressedReportSHA256": "5a851d73128486b1a73e1a8c63692134130c53eff204b4179d39fb8811830497",
+  "verdict": "GREEN",
+  "verifierSHA256": "8cdfc1ec1e19e1b30a5c95c8420c52cc22237a8567a741b3262334ca1b1144cc"
+}

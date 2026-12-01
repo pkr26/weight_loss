@@ -19,8 +19,8 @@ retains 19 notice paths and 14 distinct notice byte sequences.
 · [Initial review](../../evidence/P0-05-edge-rust-vendored/initial-review.json)
 · [Initial independent test](../../evidence/P0-05-edge-rust-vendored/initial-independent-test.json)
 
-The compiler runtime source root used for the shipped binary, complete
-attribution and notice delivery in the image remain open. The next
-eligible component checks compiler runtime correspondence using the
-official ARM64 Rust distribution. There is no application or persistence
-migration.
+The subsequent ARM64 Rust distribution audit reproduced all seven
+alternate path witnesses. The compiler runtime source root used for the
+shipped binary, complete attribution and notice delivery in the image
+remain open.
+[Compiler runtime evidence](P0-05-edge-compiler-runtime.md)

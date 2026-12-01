@@ -1,0 +1,13 @@
+verifier 33af07cac9d9c36f96c8ea27eb04bf4819d18e5f 8cdfc1ec1e19e1b30a5c95c8420c52cc22237a8567a741b3262334ca1b1144cc
+rejected two disjoint functions with same name, retained two paths to one definition
+rejected reuse of section across end_sequence; accepted new sequence with own relocation
+rejected scaled relocation change to bit 19; accepted actual low-nine-bit change
+comparand bounds positive and misaligned object start, misaligned linked address, out-of-file and transformed-byte negatives
+raw function __init_cpu_features_constructor 992 2
+raw function __init_cpu_features 80 5
+raw function init_have_lse_atomics 32 3
+raw function __floatditf 112 2
+raw function __floatunditf 80 0
+raw function __aarch64_cas1_relax 48 2
+corrected report 5a851d73128486b1a73e1a8c63692134130c53eff204b4179d39fb8811830497
+raw evidence 6 function spans, 14 word changes, 7 source-line hashes

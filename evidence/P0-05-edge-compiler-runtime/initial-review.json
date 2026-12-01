@@ -1,0 +1,30 @@
+{
+  "role": "independent code review",
+  "revision": "9308f4f179656ebd33ca06e9b1bc1d41fe3d9577",
+  "verdict": "RED",
+  "verifier_sha256": "69962259df1dd58607cc2d1d2b5720e2aa52f64f17880579768d108c27df55a4",
+  "report_sha256_uncompressed": "173cca97fdefd2b1a7be9b0dc18e5a7f59f4751fa26fa9a1ae8a184231069a31",
+  "source_packet_sha256_uncompressed": "190c5950a301eeebd724149e2ddc6b6f0a26df074d6e360662aecc6f6e765963",
+  "findings": [
+    {
+      "name": "same symbol name can select two distinct linked functions",
+      "control": "Two disjoint definition address intervals under the same symbol each matched a distinct witness; linked_ranges accepted both and the verification result stores comparison by symbol name only."
+    },
+    {
+      "name": "DWARF sequence inherits prior section binding",
+      "control": "A fresh line sequence without a set-address relocation could reuse the preceding terminated sequence's section and relocation offset."
+    },
+    {
+      "name": "scaled LD/ST relocation mask accepts impossible immediate changes",
+      "control": "The candidate accepts 0xf9400027 to 0xf94e2c27 under R_AARCH64_LDST64_ABS_LO12_NC. The type derives a nine-bit scaled immediate from address bits 11 through 3, so the changed instruction bit 19 is outside its encoding.",
+      "primary_reference": "https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst#static-aarch64-relocations"
+    }
+  ],
+  "confirmed_independently": {
+    "archive_member_and_linked_function_spans": 6,
+    "changed_instruction_words_verified_from_direct_binary_bytes": 14,
+    "raw_candidate_source_lines_verified": 7,
+    "all_real_differences_conform_to_narrower_relocation_mask": true
+  },
+  "scope": "Review and bounded controls only. No repository changes, device or container commands, full candidate replay, or live native mutation artifacts."
+}
