@@ -1,0 +1,214 @@
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN inspect 0 ERROR|unavailable 
+RUN record 0 ERROR|unavailable 
+MISSING_JOURNAL_NEVER_CREATED
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN inspect 0 STATE|notRecorded 
+RUN record-zero 0 ERROR|invalidState 
+RUN record-v1 0 ERROR|invalidState 
+RUN record-bad-variant 0 ERROR|invalidState 
+RUN record 0 RESULT|recorded 
+RUN inspect 0 STATE|recorded(operationID: 00000000-0000-4000-8000-00000000006F) 
+RUN record 0 RESULT|alreadyRecorded 
+RUN record-other 0 ERROR|conflictingOperation 
+RUN create 0 ERROR|invalidState 
+RUN open-check 0 REPOSITORY_STILL_OPENABLE 
+REPLAY_CONFLICT_UUID_AND_NO_CONSUMER_GATE
+START seed-live-hold LIVE_STORE_LOCK_HELD
+RUN create 0 CREATED 
+RUN record 0 ERROR|busy 
+RUN inspect 0 STATE|notRecorded 
+FINISH 0 HOLDER_EXITING 
+RUN record 0 RESULT|recorded 
+LIVE_REPOSITORY_LOCK_AND_PROCESS_EXIT
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create-after-directory 0 ERROR|unavailable 
+RUN inspect 0 ERROR|unavailable 
+RUN create 0 ERROR|invalidState 
+INITIALIZATION_BOUNDARY_PRESERVED create-after-directory
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create-after-lock 0 ERROR|unavailable 
+RUN inspect 0 ERROR|invalidState 
+RUN create 0 ERROR|invalidState 
+INITIALIZATION_BOUNDARY_PRESERVED create-after-lock
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create-after-ready 0 ERROR|indeterminate 
+RUN inspect 0 STATE|notRecorded 
+RUN create 0 ERROR|invalidState 
+INITIALIZATION_BOUNDARY_PRESERVED create-after-ready
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create-after-sync 0 ERROR|indeterminate 
+RUN inspect 0 STATE|notRecorded 
+RUN create 0 ERROR|invalidState 
+INITIALIZATION_BOUNDARY_PRESERVED create-after-sync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record-after-creation 0 ERROR|indeterminate 
+RUN inspect 0 ERROR|uncertain 
+RUN record 0 ERROR|uncertain 
+RECORD_BOUNDARY_RECONCILIATION record-after-creation
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record-after-write 0 ERROR|indeterminate 
+RUN inspect 0 ERROR|uncertain 
+RUN record 0 ERROR|uncertain 
+RECORD_BOUNDARY_RECONCILIATION record-after-write
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record-after-sync 0 ERROR|indeterminate 
+RUN inspect 0 ERROR|uncertain 
+RUN record 0 ERROR|uncertain 
+RECORD_BOUNDARY_RECONCILIATION record-after-sync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record-after-rename 0 ERROR|indeterminate 
+RUN inspect 0 STATE|recorded(operationID: 00000000-0000-4000-8000-00000000006F) 
+RUN record 0 RESULT|alreadyRecorded 
+RECORD_BOUNDARY_RECONCILIATION record-after-rename
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record-after-dir-sync 0 ERROR|indeterminate 
+RUN inspect 0 STATE|recorded(operationID: 00000000-0000-4000-8000-00000000006F) 
+RUN record 0 RESULT|alreadyRecorded 
+RECORD_BOUNDARY_RECONCILIATION record-after-dir-sync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+BOUNDARY_SIGKILL kill-create-directory -9 BOUNDARY_REACHED|kill-create-directory 
+RUN inspect 0 ERROR|unavailable 
+SIGKILL_RELAUNCH_STATE_PRESERVED kill-create-directory
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+BOUNDARY_SIGKILL kill-create-lock -9 BOUNDARY_REACHED|kill-create-lock 
+RUN inspect 0 ERROR|invalidState 
+SIGKILL_RELAUNCH_STATE_PRESERVED kill-create-lock
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+BOUNDARY_SIGKILL kill-create-ready -9 BOUNDARY_REACHED|kill-create-ready 
+RUN inspect 0 STATE|notRecorded 
+SIGKILL_RELAUNCH_STATE_PRESERVED kill-create-ready
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+BOUNDARY_SIGKILL kill-create-sync -9 BOUNDARY_REACHED|kill-create-sync 
+RUN inspect 0 STATE|notRecorded 
+SIGKILL_RELAUNCH_STATE_PRESERVED kill-create-sync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+BOUNDARY_SIGKILL kill-record-creation -9 BOUNDARY_REACHED|kill-record-creation 
+RUN inspect 0 ERROR|uncertain 
+RUN record 0 ERROR|uncertain 
+SIGKILL_RELAUNCH_STATE_PRESERVED kill-record-creation
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+BOUNDARY_SIGKILL kill-record-write -9 BOUNDARY_REACHED|kill-record-write 
+RUN inspect 0 ERROR|uncertain 
+RUN record 0 ERROR|uncertain 
+SIGKILL_RELAUNCH_STATE_PRESERVED kill-record-write
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+BOUNDARY_SIGKILL kill-record-sync -9 BOUNDARY_REACHED|kill-record-sync 
+RUN inspect 0 ERROR|uncertain 
+RUN record 0 ERROR|uncertain 
+SIGKILL_RELAUNCH_STATE_PRESERVED kill-record-sync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+BOUNDARY_SIGKILL kill-record-rename -9 BOUNDARY_REACHED|kill-record-rename 
+RUN inspect 0 STATE|recorded(operationID: 00000000-0000-4000-8000-00000000006F) 
+RUN record 0 RESULT|alreadyRecorded 
+SIGKILL_RELAUNCH_STATE_PRESERVED kill-record-rename
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+BOUNDARY_SIGKILL kill-record-dir-sync -9 BOUNDARY_REACHED|kill-record-dir-sync 
+RUN inspect 0 STATE|recorded(operationID: 00000000-0000-4000-8000-00000000006F) 
+RUN record 0 RESULT|alreadyRecorded 
+SIGKILL_RELAUNCH_STATE_PRESERVED kill-record-dir-sync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+SIGKILL -9 PENDING_EMPTY_LOCKS_HELD 
+RUN inspect 0 ERROR|uncertain 
+RUN record 0 ERROR|uncertain 
+REAL_SIGKILL_PENDING_IS_PRESERVED
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN reject-pending 0 ERROR|indeterminate 
+RUN inspect 0 ERROR|uncertain 
+PENDING_PROTECTION_FAILURE_PRECEDES_WRITE
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+START hold-pending PENDING_EMPTY_LOCKS_HELD
+RUN inspect 0 ERROR|busy 
+RUN record-other 0 ERROR|busy 
+FINISH 0 RESULT|recorded 
+RUN inspect 0 STATE|recorded(operationID: 00000000-0000-4000-8000-00000000006F) 
+JOURNAL_AND_REPOSITORY_LOCK_HELD_DURING_INTENT
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RACE 0 RESULT|recorded 
+RACE 0 ERROR|busy 
+RUN inspect 0 STATE|recorded(operationID: 00000000-0000-4000-8000-00000000006F) 
+COMPETING_OPERATION_IDS_HAVE_ONE_WINNER
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN inspect 0 ERROR|invalidState 
+RUN record 0 ERROR|invalidState 
+TAMPER_REFUSED_AND_PRESERVED future-ready
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN inspect 0 ERROR|invalidState 
+RUN record 0 ERROR|invalidState 
+TAMPER_REFUSED_AND_PRESERVED malformed-ready
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN inspect 0 ERROR|invalidState 
+RUN record 0 ERROR|invalidState 
+TAMPER_REFUSED_AND_PRESERVED unknown-entry
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record 0 RESULT|recorded 
+RUN inspect 0 ERROR|invalidState 
+RUN record 0 ERROR|invalidState 
+TAMPER_REFUSED_AND_PRESERVED active-zero
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record 0 RESULT|recorded 
+RUN inspect 0 ERROR|invalidState 
+RUN record 0 ERROR|invalidState 
+TAMPER_REFUSED_AND_PRESERVED active-v1
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record 0 RESULT|recorded 
+RUN inspect 0 ERROR|invalidState 
+RUN record 0 ERROR|invalidState 
+TAMPER_REFUSED_AND_PRESERVED active-garbage
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN inspect 0 ERROR|unavailable 
+RUN record 0 ERROR|unavailable 
+TAMPER_REFUSED_AND_PRESERVED symlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN inspect 0 ERROR|unavailable 
+RUN record 0 ERROR|unavailable 
+TAMPER_REFUSED_AND_PRESERVED hardlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create-foreign 0 CREATED 
+RUN record-foreign 0 ERROR|invalidState 
+RUN inspect-foreign 0 STATE|notRecorded 
+REPOSITORY_IDENTITY_MISMATCH_PRESERVED
+RUN create 0 CREATED 
+RUN record 0 ERROR|unavailable 
+UNSAFE_REPOSITORY_REFUSED missing
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record 0 ERROR|invalidState 
+UNSAFE_REPOSITORY_REFUSED hardlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record 0 ERROR|invalidState 
+UNSAFE_REPOSITORY_REFUSED symlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN record 0 ERROR|invalidState 
+UNSAFE_REPOSITORY_REFUSED extra
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED 
+RUN inspect-foreign 0 ERROR|invalidState 
+RUN record-foreign 0 ERROR|invalidState 
+WORKSPACE_BINDING_PRESERVED
+TASK_ROOT /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/independent-reset-intent-481b1ce3-407d-4a69-9f1c-3299ec1e3e20

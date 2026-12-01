@@ -30,6 +30,9 @@ targets:
       path: Generated/NavigationStudy-Info.plist
       properties:
         CFBundleDisplayName: Navigation Study
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.local.NavigationStudy.links
+            CFBundleURLSchemes: [prototype-nav]
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

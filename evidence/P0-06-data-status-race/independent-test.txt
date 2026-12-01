@@ -1,0 +1,71 @@
+Independent test: P0-06 Data Status disclosure race
+Result: GREEN for four specific native test executions and retained geometry traces
+Date: 2026-11-29
+Tester: independent agent /root/tester
+
+A fresh frozen copy of Prototypes/Navigation was generated and tested. The copy
+used the original Navigation directory name because XcodeGen puts that name in
+the package reference; generated project and all other files matched the frozen
+source file paths and SHA-256 values. Snapshot matched workspace afterward.
+Snapshot SHA-256:
+b6a958f6e006b7ad3e6c081e13f661dab1a180ee0674e263a14f92a064cc87b6  Prototypes/Navigation/.gitignore
+9a1d79a7f439da62b3f0d4de6594b4663e5f91fbe76bca9b611d519aadeda846  Prototypes/Navigation/Checks/NavigationCheckRunner/Runner.swift
+a2b61d6d9ebcd8ae4bc821a372ffebc076789c4ff162ebdd2b36990cda11de9e  Prototypes/Navigation/Checks/NavigationCheckSuite/NavigationCheckSuite.swift
+96c7bcb8318fda76d1550991dce1e4ec24094cd9ca81dce51c8dc7186ae8eb9b  Prototypes/Navigation/Checks/NavigationCheckSuite/StudyFlowChecks.swift
+cb54a9acfd52bc9701353d1d6ca0dd4741bb51a0feb305320090f0c925e9d83a  Prototypes/Navigation/Checks/NavigationCheckSuite/StudyReceiptChecks.swift
+41cc39c860eaed99a5034b33e79673daaf91d828db00888ad8af5df56dbcab5c  Prototypes/Navigation/Generated/NavigationStudy-Info.plist
+8a916d7fdeefc4eacb47afa260de644efadda359f2f659622252b8a732039ceb  Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift
+8ebe6dda1e78a52f4f717cc633f213f3f4cb32634479a5f83b3deedbcf9b105e  Prototypes/Navigation/NavigationStudy.xcodeproj/project.pbxproj
+7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f  Prototypes/Navigation/NavigationStudy.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+813391c2f83547f92965136472280a8a5cfc29de519159daecd228518c774668  Prototypes/Navigation/NavigationStudy.xcodeproj/xcshareddata/xcschemes/NavigationStudy.xcscheme
+f3f4f750f4b4ea77e324318d9abc542fee6c46739fa4c20b3341434f629f4202  Prototypes/Navigation/Package.swift
+6f64cc1a9bc44f9ef76d55559387fc71b8d73a0e203b56c382bcbe8f3a3e6846  Prototypes/Navigation/PrototypeApp/NavigationStudyApp.swift
+8f669c96e71e4f39e0c0cac83e63d17c8e44b041f18b773800690d31f4968c02  Prototypes/Navigation/README.md
+e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca  Prototypes/Navigation/Sources/NavigationState/NavigationState.swift
+495cdf3e4080d6eabfb7173f669863583591d677ddfd2262a380049811ba5c9d  Prototypes/Navigation/Sources/NavigationState/StudyDismissalReceipt.swift
+e11bdbf3edf59229cf90e5ce711a688c1a7be931f77461583c281b36e823f250  Prototypes/Navigation/Sources/NavigationState/StudyFlowState.swift
+fbc6c18ef6cd97842cd8c27e49431aef8d1b12e51c38983030d425208507cf0b  Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Prototypes/Navigation/Sources/NavigationUI/StudyFlowView.swift
+1686bc8d36f39d4ebaae412370195f2b70710d59b14acb3d376911bc771dfb9f  Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptPresentation.swift
+e6e6093baf58dc06181f3844e9ca03dcda6987e9501480198e0fbdb665fe918c  Prototypes/Navigation/Sources/StudyPersistence/StudyReceiptStore.swift
+349bed0b6e50977b6cdeb819da2db7656b5c31abb6748e349b3a372ad0e5dfc3  Prototypes/Navigation/Tests/NavigationStateTests/NavigationStateTests.swift
+a00dc3a1693c65396b39e354105ae044cfeb4f7704bade11a5413b82e06572df  Prototypes/Navigation/project.yml
+
+Environment: Xcode 27.2 (27B52), pinned XcodeGen 2.46.0; disposable iPhone 17e
+simulator, iOS 27.2 build 24B8117, UDID 1D89AF1E-2356-4878-BAC4-3C83A8240118.
+
+Commands ($workdir is a fresh temporary directory):
+rsync -a --exclude '.build' Prototypes/Navigation/ "$workdir/snapshot/"
+rsync -a --exclude NavigationStudy.xcodeproj "$workdir/snapshot/" "$workdir/isolated/Navigation/"
+cd "$workdir/isolated/Navigation"
+/Users/tim/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen generate
+xcrun simctl create <unique-name> com.apple.CoreSimulator.SimDeviceType.iPhone-17e com.apple.CoreSimulator.SimRuntime.iOS-27-2
+xcrun simctl boot "$sim_id"
+xcrun simctl bootstatus "$sim_id" -b
+xcodebuild -project NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=$sim_id" -derivedDataPath "$workdir/Derived" CODE_SIGNING_ALLOWED=NO build-for-testing
+# Three separate invocations with iteration 1, 2, 3; no retry flags:
+xcodebuild -project NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=$sim_id" -derivedDataPath "$workdir/Derived" -resultBundlePath "$workdir/status-$iteration.xcresult" -parallel-testing-enabled NO -only-testing:NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment CODE_SIGNING_ALLOWED=NO test-without-building
+xcodebuild -project NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=$sim_id" -derivedDataPath "$workdir/Derived" -resultBundlePath "$workdir/adaptation.xcresult" -parallel-testing-enabled NO -only-testing:NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline CODE_SIGNING_ALLOWED=NO test-without-building
+xcrun xcresulttool get test-results summary --path <result.xcresult> --format json
+xcrun xcresulttool export attachments --path <result.xcresult> --output-path <output-directory>
+xcrun simctl shutdown "$sim_id"
+xcrun simctl delete "$sim_id"
+
+Results: build-for-testing exited 0. Each of three distinct, non-retry Data
+Status invocations exited 0, with one passed test and no failures/skips; the
+separate adaptation invocation also exited 0 with one passed and no
+failures/skips. Four xcresult summaries and exported attachments are saved beside
+this report. Each run retained three Stable disclosure geometry attachments.
+Inspection of all 12 traces found their last five frames hittable, within 0.25
+points in every coordinate/dimension, spanning 0.614–0.663 seconds. Some traces
+show earlier motion before settling. The simulator was deleted successfully and
+confirmed absent from the simulator list. No other simulator was deleted.
+
+Build emitted two App Intents metadata warnings for targets with no AppIntents
+framework dependency. Simulator logs contained Apple's duplicate
+UIAccessibilityLoaderWebShared runtime warning. No observed test failure.
+
+Limitations: This exercises specific synthetic prototype flows on one simulator
+runtime and configuration. Three runs do not prove the absence of all races,
+or constitute the full P0 suite, physical VoiceOver/device acceptance, security,
+or product requirement verification.

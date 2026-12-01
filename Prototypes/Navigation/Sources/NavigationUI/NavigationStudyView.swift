@@ -103,10 +103,23 @@ final class StudySession {
 public struct NavigationStudyView: View {
     @State private var session: StudySession?
     @State private var layoutError: String?
+    @State private var pendingLaunchLink: URL?
 
     public init() {}
 
     public var body: some View {
+        content
+            .onOpenURL { url in
+                if let session {
+                    guard !session.identityClearReview else { return }
+                    session.state.receivePrototypeLink(url.absoluteString)
+                } else {
+                    pendingLaunchLink = url
+                }
+            }
+    }
+
+    @ViewBuilder private var content: some View {
         if let session {
             StudyTabs(session: session)
         } else {
@@ -114,6 +127,10 @@ public struct NavigationStudyView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     Text("Navigation study").font(.largeTitle.bold())
                     Text("Synthetic interaction prototype. No health data is recorded.")
+                    if pendingLaunchLink != nil {
+                        Text("Choose a layout to open the study link.")
+                            .accessibilityIdentifier("layout.pendingLink")
+                    }
                     Text("Current source-backed tab order is unknown. Choose an explicitly provisional layout for this review; neither choice freezes the app's order.")
                     Button("Review layout A: Today, Explore, Me; optional Meds last") {
                         choose(label: "Provisional A · order not verified", order: [.today, .explore, .me], insertion: 3)
@@ -128,6 +145,7 @@ public struct NavigationStudyView: View {
                     }
                 }
                 .buttonStyle(.bordered)
+                .tint(.primary)
                 .padding()
             }
         }
@@ -135,8 +153,13 @@ public struct NavigationStudyView: View {
 
     private func choose(label: String, order: [Destination], insertion: Int) {
         do {
-            session = try StudySession(layout: ProvisionalLayout(label: label, baseOrder: order, medicationInsertionIndex: insertion))
-            session?.loadReceipt()
+            let study = try StudySession(layout: ProvisionalLayout(label: label, baseOrder: order, medicationInsertionIndex: insertion))
+            if let pendingLaunchLink {
+                study.state.receivePrototypeLink(pendingLaunchLink.absoluteString)
+                self.pendingLaunchLink = nil
+            }
+            session = study
+            study.loadReceipt()
         } catch {
             layoutError = "The study layout is invalid. Choose another review configuration."
         }
@@ -146,15 +169,21 @@ public struct NavigationStudyView: View {
 @MainActor
 private struct StudyTabs: View {
     @Bindable var session: StudySession
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AccessibilityFocusState private var focused: FocusTarget?
+    @FocusState private var linkFocused: Bool
     @State private var linkText = "prototype-nav://open/history"
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("SYNTHETIC STUDY · UI dismissal receipt only · no health saves or live guidance")
+            Text("Synthetic study · no health data or guidance")
                 .font(.caption.bold()).padding(8).frame(maxWidth: .infinity)
                 .background(.yellow.opacity(0.18))
-            Text(session.state.layout.label).font(.caption).padding(.horizontal)
+            Text(session.state.layout.label)
+                .font(.caption)
+                .padding(.horizontal)
+                .accessibilityIdentifier(layoutAccessibilityIdentifier)
             TabView(selection: Binding(get: { session.state.selected }, set: { session.send(.select($0)) })) {
                 ForEach(session.state.destinations, id: \.self) { destination in
                     NavigationStack(path: Binding(
@@ -164,6 +193,7 @@ private struct StudyTabs: View {
                         root(destination)
                             .navigationDestination(for: Route.self) { route in routeDetail(route) }
                             .navigationTitle(destination.title)
+                            .navigationBarTitleDisplayMode(destination == .today && dynamicTypeSize.isAccessibilitySize ? .inline : .automatic)
                             .toolbar {
                                 ToolbarItem(placement: .primaryAction) {
                                     Button("Add", systemImage: "plus") { session.send(.add) }
@@ -181,7 +211,7 @@ private struct StudyTabs: View {
             if !$0 {
                 session.state.keepDraftAndClose()
             }
-        })) {
+        }), onDismiss: restoreRootFocus) {
             StudySheet(session: session)
                 .interactiveDismissDisabled()
         }
@@ -195,7 +225,7 @@ private struct StudyTabs: View {
         ), titleVisibility: .visible) {
             Button("Confirm clear sample memory and reset UI receipt", role: .destructive) { session.confirmIdentityClear() }
                 .accessibilityIdentifier("study.identity.confirm")
-            Button("Cancel; keep sample state", role: .cancel) { session.cancelIdentityClear() }
+            Button("Cancel; keep sample state") { session.cancelIdentityClear() }
                 .accessibilityIdentifier("study.identity.cancel")
             Button("End sample task instead") { session.send(.syntheticEnd) }
                 .accessibilityIdentifier("study.identity.end")
@@ -203,9 +233,14 @@ private struct StudyTabs: View {
             Text("Clears only synthetic draft/tab/mode/temporary choices. The UI receipt reset remains pending until its write is confirmed. This is not account sign-out, health-history erasure or a domain reset. Cancel keeps sample state; End preserves drafts without resetting identity.")
         }
         .modifier(DraftResolutionPrompt(session: session, inSheet: false))
-        .onChange(of: session.state.focus) { _, target in focused = target }
+        .onChange(of: session.state.focus) { _, _ in restoreRootFocus() }
+        .onChange(of: session.state.presentation != nil) { _, presented in
+            if presented { focused = nil }
+        }
+        .onChange(of: session.state.pending != nil || session.identityClearReview) { _, reviewing in
+            if reviewing { focused = nil } else { restoreRootFocus() }
+        }
         .onChange(of: session.state.studyIdentity) { _, _ in linkText = "prototype-nav://open/history" }
-        .onOpenURL { session.state.receivePrototypeLink($0.absoluteString) }
     }
 
     private func root(_ destination: Destination) -> some View {
@@ -215,10 +250,9 @@ private struct StudyTabs: View {
                     .accessibilityFocused($focused, equals: .root(destination))
                 switch destination {
                 case .today:
-                    Button("End sample fast · navigation task only", role: .destructive) { session.send(.syntheticEnd) }
-                        .buttonStyle(.borderedProminent)
-                        .accessibilityIdentifier("today.endSample")
-                        .accessibilityFocused($focused, equals: .todayEnd)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        sampleEndButton
+                    }
                     Text("No fast is running. The End task only demonstrates access to the control; it does not end or save a record.")
                     Button("Log sample food") { session.send(.food) }
                         .accessibilityIdentifier("today.food")
@@ -251,11 +285,16 @@ private struct StudyTabs: View {
                 Divider()
                 StudyFlowView(session: session).id(session.state.studyIdentity)
                 Divider()
-                Text("Study link input · unregistered prototype scheme").font(.headline)
+                Text("Study link input").font(.headline)
                 TextField("Prototype link", text: $linkText)
                     .textFieldStyle(.roundedBorder)
+                    .focused($linkFocused)
+                    .submitLabel(.go)
+                    .onSubmit(submitStudyLink)
                     .accessibilityIdentifier("study.linkInput")
-                Button("Open allowlisted study route") { session.state.receivePrototypeLink(linkText) }
+                Button("Clear study link") { linkText = "" }
+                    .accessibilityIdentifier("study.clearLink")
+                Button("Open allowlisted study route", action: submitStudyLink)
                     .accessibilityIdentifier("study.openLink")
                 Button("Switch sample identity · review clear and UI receipt reset", role: .destructive) { session.requestIdentityClear() }
                     .accessibilityIdentifier("study.clearIdentity")
@@ -263,6 +302,33 @@ private struct StudyTabs: View {
             .buttonStyle(.bordered)
             .padding()
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if destination == .today && dynamicTypeSize.isAccessibilitySize {
+                sampleEndButton
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .background(.background)
+            }
+        }
+    }
+
+    private var sampleEndButton: some View {
+        Button(role: .destructive) {
+            session.send(.syntheticEnd)
+        } label: {
+            Text("End sample fast").fixedSize(horizontal: false, vertical: true)
+        }
+        .buttonStyle(.borderedProminent)
+        .accessibilityIdentifier("today.endSample")
+        .accessibilityFocused($focused, equals: .todayEnd)
+    }
+
+    private var layoutAccessibilityIdentifier: String {
+        var identifier = "study.layout"
+        if dynamicTypeSize == .accessibility5 { identifier += ".accessibility5" }
+        if colorScheme == .dark { identifier += ".dark" }
+        return identifier
     }
 
     private func routeDetail(_ route: Route) -> some View {
@@ -271,8 +337,7 @@ private struct StudyTabs: View {
                 Text(route.title).font(.title2.bold())
                 switch route {
                 case .settings:
-                    MedicationSetting(session: session)
-                        .accessibilityFocused($focused, equals: .medicationSetting)
+                    MedicationSetting(session: session, accessibilityFocus: $focused)
                     Button("Private medication-data route") { session.send(.open(.medicationData)) }
                 case .profile:
                     Button("Settings") { session.send(.open(.settings)) }
@@ -306,6 +371,17 @@ private struct StudyTabs: View {
             .font(.callout)
             .accessibilityIdentifier("study.notice")
     }
+
+    private func submitStudyLink() {
+        linkFocused = false
+        session.state.receivePrototypeLink(linkText)
+    }
+
+    private func restoreRootFocus() {
+        guard session.state.presentation == nil, session.state.pending == nil,
+              !session.identityClearReview else { return }
+        focused = session.state.focus
+    }
 }
 
 @MainActor
@@ -337,17 +413,27 @@ private struct StudyUnavailableLearning: View {
 @MainActor
 private struct MedicationSetting: View {
     @Bindable var session: StudySession
+    var accessibilityFocus: AccessibilityFocusState<FocusTarget?>.Binding?
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Settings · local study preference").font(.headline)
-            Toggle("Enable optional Meds tab", isOn: Binding(
-                get: { session.state.medicationEnabled },
-                set: { session.state.setMedicationModeFromSettings($0) }
-            ))
-            .accessibilityIdentifier("settings.medsMode")
+            if let accessibilityFocus {
+                modeToggle.accessibilityFocused(accessibilityFocus, equals: .medicationSetting)
+            } else {
+                modeToggle
+            }
             Text("An explicit setting controls this tab. Links and sample identity changes cannot enable it. No consent, reminder or clinical clearance is granted.")
                 .font(.caption)
         }
+    }
+
+    private var modeToggle: some View {
+        Toggle("Enable optional Meds tab", isOn: Binding(
+            get: { session.state.medicationEnabled },
+            set: { session.state.setMedicationModeFromSettings($0) }
+        ))
+        .accessibilityIdentifier("settings.medsMode")
     }
 }
 
@@ -383,14 +469,19 @@ private struct StudySheet: View {
                             .accessibilityIdentifier("editor.saveSession")
                         Button("Discard unsaved changes", role: .destructive) { session.state.discardEditor() }
                         if kind == .medication {
-                            DisclosureGroup("Settings · optional Meds mode") { MedicationSetting(session: session) }
-                                .accessibilityIdentifier("editor.modeSettings")
+                            DisclosureGroup {
+                                MedicationSetting(session: session)
+                            } label: {
+                                Text("Settings · optional Meds mode")
+                                    .accessibilityIdentifier("editor.modeSettings")
+                            }
                         }
                     }
                     Text(session.state.notice.copy).accessibilityIdentifier("sheet.notice")
                 }
                 .buttonStyle(.bordered).padding()
             }
+            .scrollDismissesKeyboard(.immediately)
             .navigationTitle("Synthetic editor")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -400,9 +491,9 @@ private struct StudySheet: View {
             }
         }
         .modifier(DraftResolutionPrompt(session: session, inSheet: true))
-        .onChange(of: session.state.editingKind, initial: true) { _, kind in
-            inputFocused = kind != nil
-            accessibilityInputFocused = kind != nil
+        .onChange(of: session.state.editingKind != nil && session.state.pending == nil, initial: true) { _, editing in
+            inputFocused = editing
+            accessibilityInputFocused = editing
         }
     }
 }

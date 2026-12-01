@@ -1,0 +1,44 @@
+import DomainTypes
+import FastingDomain
+import RunningTimerFeature
+import SwiftUI
+
+@main struct RunningTimerIndependentHost: App {
+    var body: some Scene { WindowGroup { ProbeHost() } }
+}
+
+private struct ProbeHost: View {
+    @State private var callbackCount = 0
+    private let arguments = ProcessInfo.processInfo.arguments
+    private var scenario: String { arguments.first(where: { $0.hasPrefix("--scenario=") }).map { String($0.dropFirst("--scenario=".count)) } ?? "elapsed" }
+    private var state: RunningTimerState {
+        if scenario == "review" { return .clockReview }
+        let start = Instant(millisecondsSince1970: 0)!
+        let elapsed: Int64 = (scenario == "reached" || scenario == "reachedRemaining") ? 7_200_000 : (scenario == "near" ? 7_199_999 : 5_400_123)
+        let target: Int64? = scenario == "unavailable" ? nil : 7_200
+        let projection = try! FastingTimerProjection.project(start: start, observed: Instant(millisecondsSince1970: elapsed)!, targetSeconds: target)
+        return .running(projection: projection, mode: ["remaining", "unavailable", "near", "reachedRemaining"].contains(scenario) ? .remaining : .elapsed)
+    }
+    var body: some View {
+        VStack(spacing: 0) {
+            ProbeHeader(callbackCount: callbackCount)
+            RunningTimerView(state: state) { callbackCount += 1 }
+        }
+        .preferredColorScheme(arguments.contains("--dark") ? .dark : .light)
+        .environment(\.dynamicTypeSize, arguments.contains("--large") ? .accessibility5 : .large)
+        .environment(\.locale, Locale(identifier: arguments.contains("--french") ? "fr_FR" : "en_US"))
+    }
+}
+
+private struct ProbeHeader: View {
+    let callbackCount: Int
+    @Environment(\.accessibilityReduceMotion) private var reducedMotion
+    @Environment(\.dynamicTypeSize) private var dynamicType
+    var body: some View {
+        HStack {
+            Text("Probe callbacks: \(callbackCount)").accessibilityIdentifier("probe.callback")
+            Text("Probe reduced motion: \(reducedMotion ? "on" : "off")").accessibilityIdentifier("probe.reduce")
+            Text("Probe accessibility size: \(dynamicType.isAccessibilitySize ? "on" : "off")").accessibilityIdentifier("probe.size")
+        }.font(.caption2)
+    }
+}

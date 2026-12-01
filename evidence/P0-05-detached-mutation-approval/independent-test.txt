@@ -1,0 +1,46 @@
+P0-05 independent detached mutation approval verification
+2026-11-29, Phoenix time. Python 3.9.6.
+
+The independent workspace was a byte-identical copy of
+weight-loss-approval-implementation.yRw3AcnzNC/workspace, created at:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-detached-approval.CDTuN3JNSb/workspace
+
+Frozen SHA-256:
+f7a1328975e9ea10f6f15622275a1207b1e1b35502f4445bc6bfa06e17b5b580  scripts/phase_gate.py
+bc87d76d54334a641db40f72c6e1b89164cf69b852b7c27bbdc4d22bb8ebea18  scripts/tests/test_mixed_phase_gate.py
+93cc91c2b86f37ec50f1b53249ad90e46f7edca7049d70a2204280936c558aea  scripts/tests/test_phase_gate.py
+3915741d34099538169ca67c93cd4fe06c4df2031fa9ce0e90d0c8808b8af79b  docs/status.json
+058c309528def1609df3e3149784df06b3fd1ecbbf7644845c45034125ed78ec  config/mutation-approval.P0.json
+
+Executed from the independent workspace, all exit 0:
+python3 -m unittest discover -s scripts/tests -v
+169 passed.
+python3 -m unittest discover -s scripts/tests -p 'test*phase_gate.py' -v
+44 passed, including 24 mixed and 20 legacy gate tests.
+python3 scripts/validate_plan.py
+Structural validation passed with 109 requirements, 63 packages, and 265
+local links across 98 Markdown documents.
+python3 scripts/validate_contracts.py
+17 synthetic fixtures passed.
+python3 -m unittest discover -s Resources/Review -v
+14 preparation resource tests passed.
+
+Current pending policy against the real older Python component report:
+python3 scripts/phase_gate.py --phase P0 --plan config/mutation-plan.P0-current-python-core.json --mutations evidence/P0-05-python-core-current/mutations.json
+Exit 1 with "phase requires a mixed-v1 mutation plan" among the blockers.
+
+Supplemental synthetic invocation through python3 -u -:
+The copied MixedPhaseGateTests fixture included docs/status.json in the Python
+component's input fingerprints. Independent SHA-256 of those initial status
+bytes was ec0f8c365c7965c5849ca7d57dd5abb8cdd02888d437faea939b491d8c0fbe1b.
+The pending approval file blocked. Writing only the synthetic detached
+approval allowed the synthetic gate to pass. Both detached digests matched
+actual plan and report bytes, and status stayed byte-identical.
+An altered report, a replaced plan with a rebound report, and a revised
+fingerprinted status each blocked. Replacing the synthetic approval with
+a symlink to valid approval bytes outside its workspace also blocked.
+
+GREEN for this bounded tester scope. The live approval file stayed
+byte-identical with both digests still null. No source, simulator, or real
+approval change was made. Passing a synthetic approval fixture does not
+promote P0 or replace complete-phase evidence.

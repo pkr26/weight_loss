@@ -1,0 +1,130 @@
+import XCTest
+
+@MainActor final class RunningTimerIndependentUITests: XCTestCase {
+    private func open(_ scenario: String, dark: Bool = false, large: Bool = false, reduce: Bool = false, french: Bool = false) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["--scenario=" + scenario] + (dark ? ["--dark"] : []) + (large ? ["--large"] : [])
+            + (reduce ? ["--reduce-motion"] : []) + (french ? ["--french"] : [])
+        app.launch()
+        XCTAssertTrue(app.buttons["timer.end"].waitForExistence(timeout: 12))
+        return app
+    }
+    private func element(_ id: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+    private func capture(_ name: String, app: XCUIApplication) {
+        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = name; shot.lifetime = .keepAlways; add(shot)
+        let tree = XCTAttachment(string: app.debugDescription); tree.name = name + "-accessibility-tree"; tree.lifetime = .keepAlways; add(tree)
+    }
+    private func assertNoAutomaticEndAndTap(_ app: XCUIApplication, label: String) {
+        let callback = app.staticTexts["probe.callback"]
+        XCTAssertTrue(callback.waitForExistence(timeout: 5))
+        XCTAssertEqual(callback.label, "Probe callbacks: 0", label + " must not auto-end")
+        let button = app.buttons["timer.end"]
+        XCTAssertEqual(button.label, "End fast")
+        XCTAssertTrue(button.isHittable, label + " End action must be reachable")
+        XCTAssertGreaterThanOrEqual(button.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(button.frame.height, 44)
+        XCTAssertTrue(app.frame.intersects(button.frame))
+        button.tap()
+        let predicate = NSPredicate(format: "label == %@", "Probe callbacks: 1")
+        expectation(for: predicate, evaluatedWith: callback)
+        waitForExpectations(timeout: 5)
+    }
+    private func assertDuration(_ app: XCUIApplication, label: String, words: [String]) {
+        let value = element("timer.duration", in: app)
+        XCTAssertTrue(value.waitForExistence(timeout: 5))
+        let spoken = String(describing: value.value ?? "").lowercased()
+        print("INDEPENDENT_DURATION_ACCESSIBILITY label=\(value.label) value=\(spoken)")
+        XCTAssertEqual(value.label, label)
+        for word in words { XCTAssertTrue(spoken.contains(word), "missing announced unit \(word) in \(spoken)") }
+    }
+
+    func testElapsedRemainingAndOneMillisecondBoundary() {
+        for (scenario, label, units) in [("elapsed", "Elapsed", ["hour", "minute"]),
+                                          ("remaining", "Remaining", ["minute"]),
+                                          ("near", "Remaining", ["second"])] {
+            let app = open(scenario)
+            assertDuration(app, label: label, words: units)
+            XCTAssertFalse(element("timer.status", in: app).exists)
+            capture("light-" + scenario, app: app)
+            assertNoAutomaticEndAndTap(app, label: scenario)
+            app.terminate()
+        }
+    }
+
+    func testTargetReachedAndZeroRemainingStillRequireExplicitEnd() {
+        for scenario in ["reached", "reachedRemaining"] {
+            let app = open(scenario)
+            let status = element("timer.status", in: app)
+            XCTAssertTrue(status.waitForExistence(timeout: 5)); XCTAssertEqual(status.label, "Target reached")
+            assertDuration(app, label: scenario == "reached" ? "Elapsed" : "Remaining", words: scenario == "reached" ? ["hour"] : ["second"])
+            capture("light-" + scenario, app: app)
+            assertNoAutomaticEndAndTap(app, label: scenario)
+            app.terminate()
+        }
+    }
+
+    func testMissingTargetShowsUnavailableWithoutZero() {
+        let app = open("unavailable")
+        let unavailable = element("timer.unavailable", in: app)
+        XCTAssertTrue(unavailable.waitForExistence(timeout: 5))
+        XCTAssertTrue(unavailable.label.localizedCaseInsensitiveContains("unavailable"))
+        XCTAssertFalse(element("timer.duration", in: app).exists)
+        capture("light-unavailable", app: app)
+        assertNoAutomaticEndAndTap(app, label: "missing target")
+    }
+
+    func testClockReviewAndLargeDarkReducedMotionKeepEndAccessible() {
+        for configuration in [(false, false, false), (true, true, true)] {
+            let app = open("review", dark: configuration.0, large: configuration.1, reduce: configuration.2)
+            let review = element("timer.review", in: app)
+            XCTAssertTrue(review.waitForExistence(timeout: 5))
+            XCTAssertTrue(review.label.localizedCaseInsensitiveContains("review"))
+            XCTAssertTrue(review.label.localizedCaseInsensitiveContains("end"))
+            XCTAssertFalse(element("timer.duration", in: app).exists)
+            print("INDEPENDENT_SYSTEM_REDUCE_MOTION " + app.staticTexts["probe.reduce"].label)
+            XCTAssertEqual(app.staticTexts["probe.size"].label, "Probe accessibility size: " + (configuration.1 ? "on" : "off"))
+            capture(configuration.0 ? "dark-large-review" : "light-review", app: app)
+            assertNoAutomaticEndAndTap(app, label: "clock review")
+            app.terminate()
+        }
+    }
+
+    func testLargeDarkTypeMaintainsEndAcrossTimerStates() {
+        for scenario in ["elapsed", "remaining", "reached", "unavailable"] {
+            let app = open(scenario, dark: true, large: true)
+            XCTAssertEqual(app.staticTexts["probe.size"].label, "Probe accessibility size: on")
+            capture("dark-large-" + scenario, app: app)
+            assertNoAutomaticEndAndTap(app, label: "large " + scenario)
+            app.terminate()
+        }
+    }
+
+    func testFrenchLocaleUsesLocalizedDurationUnits() {
+        let app = open("elapsed", french: true)
+        assertDuration(app, label: "Elapsed", words: ["heure", "minute"])
+        capture("french-elapsed", app: app)
+        assertNoAutomaticEndAndTap(app, label: "French locale")
+    }
+
+    func testSuppliedProjectionDoesNotAutonomouslyAdvance() {
+        let app = open("elapsed")
+        let duration = element("timer.duration", in: app)
+        XCTAssertTrue(duration.waitForExistence(timeout: 5))
+        let initial = String(describing: duration.value ?? "")
+        Thread.sleep(forTimeInterval: 1.2)
+        XCTAssertEqual(String(describing: duration.value ?? ""), initial)
+        assertNoAutomaticEndAndTap(app, label: "unchanged supplied projection")
+    }
+    func testActualSystemReduceMotionAndLargeReview() {
+        let app = open("review", dark: true, large: true)
+        let probe = app.staticTexts["probe.reduce"]
+        XCTAssertEqual(probe.label, "Probe reduced motion: on", "System setting must really reach the SwiftUI environment")
+        let review = element("timer.review", in: app)
+        XCTAssertTrue(review.waitForExistence(timeout: 5))
+        capture("dark-large-system-reduced-review", app: app)
+        assertNoAutomaticEndAndTap(app, label: "system reduce motion with large review")
+    }
+
+}

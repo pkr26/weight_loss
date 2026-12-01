@@ -1,0 +1,52 @@
+name: RunningTimerIndependent
+options:
+  minimumXcodeGenVersion: 2.46.0
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  ProductFeatures:
+    path: ProductFeatures
+  ProductCore:
+    path: ProductCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+targets:
+  RunningTimerIndependent:
+    type: application
+    platform: iOS
+    sources:
+      - path: Host
+    dependencies:
+      - package: ProductFeatures
+        product: RunningTimerFeature
+      - package: ProductCore
+        product: FastingDomain
+      - package: ProductCore
+        product: DomainTypes
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.RunningTimerIndependent
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  RunningTimerIndependentUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: RunningTimerIndependent
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.RunningTimerIndependentUITests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  RunningTimerIndependent:
+    build:
+      targets:
+        RunningTimerIndependent: all
+        RunningTimerIndependentUITests: [test]
+    test:
+      targets:
+        - RunningTimerIndependentUITests

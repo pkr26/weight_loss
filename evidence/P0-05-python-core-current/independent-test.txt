@@ -1,0 +1,49 @@
+P0-05 independent current Python core mutation report audit
+2026-11-29, Phoenix time. Python 3.9.6.
+
+The four exact plan baseline commands were independently executed against
+current source. Each exited 0:
+python3 -m unittest discover -s scripts/tests -p test_validate_contracts.py
+38 passed
+python3 -m unittest discover -s scripts/tests -p test_doctor.py
+9 passed
+python3 -m unittest discover -s scripts/tests -p test_mutation_test.py
+12 passed
+python3 -m unittest discover -s scripts/tests -p 'test*phase_gate.py'
+42 passed, including 22 mixed-gate and 20 legacy-gate tests.
+
+The mixed-gate test file is listed in the phase gate group's tests and matches
+the actual discovery pattern. No duplicate full mutation campaign was run.
+
+Independent AST enumeration matched all source, index, slot, line, operator
+and replacement tuples exactly once. Verified that the plan, source, test
+and input hashes match current bytes and that all four report baseline
+entries match their commands with exit 0.
+
+Source                             Killed  Survived  Expected IDs
+scripts/validate_contracts.py         126         0          126
+scripts/doctor.py                      17         0           17
+scripts/mutation_test.py               65         1           66
+scripts/phase_gate.py                 158         5          163
+Total                                 366         6          372
+
+GREEN for the bounded Python core component. Independently recomputed
+366 / 372 = 98.38709677419355% with zero invalid, timeout or infrastructure
+outcomes. All kills have positive exit codes and all survivors have exit 0.
+The denominator includes all six survivors. The score is strictly above 95%.
+
+Survivors (all have no slot and exit 0):
+scripts/mutation_test.py  index 1450  line 205  bool -> False
+scripts/phase_gate.py      index  220  line  84  Or   -> And
+scripts/phase_gate.py      index  228  line  92  Or   -> And
+scripts/phase_gate.py      index  236  line 100  Or   -> And
+scripts/phase_gate.py      index  541  line  88  Or   -> And
+scripts/phase_gate.py      index 2311  line 156  Add  -> Sub
+
+Plan config/mutation-plan.P0-current-python-core.json SHA-256:
+14470fe57fa225707ecb7cb279443bd08296d3532bf176f6d02c842ba9374f49
+Report evidence/P0-05-python-core-current/mutations.json SHA-256:
+e1d96db9a5c8c0a57f248b75b2eb237b3c58159d789438af560cd74ea96cd27a
+
+The plan declares phase_scope_complete false. This component audit verifies
+the four listed Python prerequisite tools and no other runtime or whole phase.

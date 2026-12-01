@@ -1,0 +1,445 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=B3A7BEB0-C9D5-4C01-8329-BBFD0D32E5F4" -derivedDataPath /tmp/wl-identity-clear-independent.fNMKsl/mutant-build -resultBundlePath /tmp/wl-identity-clear-independent.fNMKsl/mutant.xcresult -parallel-testing-enabled NO "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview" CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  NavigationPrototype: /tmp/wl-identity-clear-independent.fNMKsl/mutant
+
+Writing result bundle at path:
+	/tmp/wl-identity-clear-independent.fNMKsl/mutant.xcresult
+
+2026-11-30 12:37:34.685007-0700 NavigationStudyUITests-Runner[94211:1723231] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-30 12:37:37.730.
+Test Suite 'NavigationStudyUITests.xctest' started at 2026-11-30 12:37:37.730.
+Test Suite 'NavigationStudyUITests' started at 2026-11-30 12:37:37.731.
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview]' started.
+    t =     0.01s Start Test at 2026-11-30 12:37:37.741
+    t =     0.06s Set Up
+    t =     0.07s Terminate dev.local.NavigationStudy:0
+    t =     0.07s Open dev.local.NavigationStudy
+    t =     0.07s     Launch dev.local.NavigationStudy
+2026-11-30 12:37:38.093 xcodebuild[94170:1722683] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 12:37:38.093 xcodebuild[94170:1722683] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[94211]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a0e8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a13c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.79s         Setting up automation session
+    t =     3.25s         Wait for dev.local.NavigationStudy to idle
+    t =     4.62s Checking existence of `"layout.provisionalA" Button`
+    t =     4.67s Find the "layout.provisionalA" Button
+    t =     4.72s Tap "layout.provisionalA" Button
+    t =     4.72s     Wait for dev.local.NavigationStudy to idle
+    t =     4.72s     Find the "layout.provisionalA" Button
+    t =     4.73s     Check for interrupting elements affecting "layout.provisionalA" Button
+    t =     4.74s     Synthesize event
+    t =     5.04s     Wait for dev.local.NavigationStudy to idle
+    t =     5.11s Checking existence of `"editor.endSample" Button`
+    t =     5.19s Checking existence of `"Today" Button`
+    t =     5.21s Find the "Today" Button
+    t =     5.25s Tap "sun.max" Button
+    t =     5.25s     Wait for dev.local.NavigationStudy to idle
+    t =     5.25s     Find the "sun.max" Button
+    t =     5.27s     Check for interrupting elements affecting "sun.max" Button
+    t =     5.29s     Synthesize event
+    t =     5.58s     Wait for dev.local.NavigationStudy to idle
+    t =     7.30s Checking existence of `"study.receipt.status" Any`
+    t =     7.42s Checking existence of `"study.clearIdentity" Button`
+    t =     7.44s Find the "study.clearIdentity" Button
+    t =     7.48s Get all elements bound by index for: Descendants matching type ScrollView
+    t =     7.50s Find the ScrollView (Element at index 0)
+    t =     7.54s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.56s Find the "study.clearIdentity" Button
+    t =     7.59s Find the "study.clearIdentity" Button
+    t =     7.63s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =     7.63s     Wait for dev.local.NavigationStudy to idle
+    t =     7.63s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.65s     Check for interrupting elements affecting ScrollView
+    t =     7.68s     Synthesize event
+    t =     7.68s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.70s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.73s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.75s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.77s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.06s     Wait for dev.local.NavigationStudy to idle
+    t =     9.07s Find the "study.clearIdentity" Button
+    t =     9.10s Get all elements bound by index for: Descendants matching type ScrollView
+    t =     9.12s Find the ScrollView (Element at index 0)
+    t =     9.16s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.18s Find the "study.clearIdentity" Button
+    t =     9.21s Find the "study.clearIdentity" Button
+    t =     9.25s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =     9.25s     Wait for dev.local.NavigationStudy to idle
+    t =     9.26s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.28s     Check for interrupting elements affecting ScrollView
+    t =     9.30s     Synthesize event
+    t =     9.30s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.33s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.36s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.38s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.41s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    10.70s     Wait for dev.local.NavigationStudy to idle
+    t =    11.10s Find the "study.clearIdentity" Button
+    t =    11.17s Tap "study.clearIdentity" Button
+    t =    11.17s     Wait for dev.local.NavigationStudy to idle
+    t =    11.17s     Find the "study.clearIdentity" Button
+    t =    11.21s     Check for interrupting elements affecting "study.clearIdentity" Button
+    t =    11.25s     Synthesize event
+    t =    11.55s     Wait for dev.local.NavigationStudy to idle
+    t =    11.71s Waiting 5.0s for "study.identity.confirm" Button to exist
+    t =    12.80s     Checking `Expect predicate `existsNoRetry == 1` for object "study.identity.confirm" Button`
+    t =    12.80s         Checking existence of `"study.identity.confirm" Button`
+    t =    12.88s Get all elements bound by index for: Elements matching predicate '"study.identity.confirm" IN identifiers'
+    t =    12.92s Find the "study.identity.confirm" Button
+    t =    12.97s Tap "study.identity.confirm" Button
+    t =    12.97s     Wait for dev.local.NavigationStudy to idle
+    t =    12.97s     Find the "study.identity.confirm" Button
+    t =    13.01s     Check for interrupting elements affecting "study.identity.confirm" Button
+    t =    13.05s     Synthesize event
+    t =    13.35s     Wait for dev.local.NavigationStudy to idle
+    t =    13.52s Waiting 5.0s for "Review synthetic identity clear" Sheet to not exist
+    t =    14.61s     Checking `Expect predicate `existsNoRetry == 0` for object "Review synthetic identity clear" Sheet`
+    t =    14.61s         Checking existence of `"Review synthetic identity clear" Sheet`
+    t =    14.67s Checking existence of `"study.receipt.status" Any`
+    t =    14.78s Checking existence of `"study.comeback" Button`
+    t =    14.80s Checking existence of `"study.comeback" Button`
+    t =    14.83s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    14.85s Find the ScrollView (Element at index 0)
+    t =    14.89s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    14.92s Find the "study.comeback" Button
+    t =    14.95s Find the "study.comeback" Button
+    t =    14.98s Find the "study.comeback" Button
+    t =    15.01s Find the "study.comeback" Button
+    t =    15.15s Find the "study.comeback" Button
+    t =    15.19s Find the "study.comeback" Button
+    t =    15.33s Find the "study.comeback" Button
+    t =    15.36s Find the "study.comeback" Button
+    t =    15.50s Find the "study.comeback" Button
+    t =    15.52s Find the "study.comeback" Button
+    t =    15.66s Find the "study.comeback" Button
+    t =    15.69s Find the "study.comeback" Button
+    t =    15.72s Added attachment named 'Stable disclosure geometry'
+    t =    15.73s Tap "study.comeback" Button
+    t =    15.73s     Wait for dev.local.NavigationStudy to idle
+    t =    15.73s     Find the "study.comeback" Button
+    t =    15.75s     Check for interrupting elements affecting "study.comeback" Button
+    t =    15.78s     Synthesize event
+    t =    16.08s     Wait for dev.local.NavigationStudy to idle
+    t =    16.08s Checking existence of `"study.receipt.status" Any`
+    t =    16.18s Find the "study.receipt.status" Any
+    t =    16.27s Checking existence of `"study.receipt.status" Any`
+    t =    16.38s Find the "study.receipt.status" Any
+    t =    17.59s Checking `Expect predicate `label CONTAINS "reset confirmed"` for object "study.receipt.status" StaticText`
+    t =    17.59s     Find the "study.receipt.status" StaticText
+    t =    17.69s Checking existence of `"study.comeback" Button`
+    t =    17.72s Checking existence of `"study.comeback" Button`
+    t =    17.75s Find the "study.comeback" Button
+    t =    17.79s Tap "study.comeback" Button
+    t =    17.79s     Wait for dev.local.NavigationStudy to idle
+    t =    17.80s     Find the "study.comeback" Button
+    t =    17.83s     Check for interrupting elements affecting "study.comeback" Button
+    t =    17.86s     Synthesize event
+    t =    18.15s     Wait for dev.local.NavigationStudy to idle
+    t =    18.15s Checking existence of `"today.food" Button`
+    t =    18.18s Find the "today.food" Button
+    t =    18.21s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    18.24s Find the ScrollView (Element at index 0)
+    t =    18.27s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.30s Find the "today.food" Button
+    t =    18.33s Find the "today.food" Button
+    t =    18.37s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    18.37s     Wait for dev.local.NavigationStudy to idle
+    t =    18.37s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.39s     Check for interrupting elements affecting ScrollView
+    t =    18.42s     Synthesize event
+    t =    18.42s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.47s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.51s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.56s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.59s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    19.87s     Wait for dev.local.NavigationStudy to idle
+    t =    19.87s Find the "today.food" Button
+    t =    19.92s Tap "today.food" Button
+    t =    19.92s     Wait for dev.local.NavigationStudy to idle
+    t =    19.92s     Find the "today.food" Button
+    t =    19.95s     Check for interrupting elements affecting "today.food" Button
+    t =    19.98s     Synthesize event
+    t =    20.27s     Wait for dev.local.NavigationStudy to idle
+    t =    20.62s Checking existence of `"editor.text" Any`
+    t =    20.85s Find the "editor.text" Any
+    t =    21.02s Tap "editor.text" TextField
+    t =    21.02s     Wait for dev.local.NavigationStudy to idle
+    t =    21.13s     Find the "editor.text" TextField
+    t =    21.29s     Check for interrupting elements affecting "editor.text" TextField
+    t =    21.35s     Synthesize event
+    t =    21.64s     Wait for dev.local.NavigationStudy to idle
+    t =    22.10s Type 'synthetic before c...' into "editor.text" TextField
+    t =    22.10s     Wait for dev.local.NavigationStudy to idle
+    t =    22.10s     Find the "editor.text" TextField
+    t =    22.28s     Check for interrupting elements affecting "editor.text" TextField
+    t =    22.36s     Synthesize event
+    t =    22.93s     Wait for dev.local.NavigationStudy to idle
+    t =    22.93s Checking existence of `"editor.keep" Button`
+    t =    22.98s Find the "editor.keep" Button
+    t =    23.03s Tap "editor.keep" Button
+    t =    23.03s     Wait for dev.local.NavigationStudy to idle
+    t =    23.03s     Find the "editor.keep" Button
+    t =    23.08s     Check for interrupting elements affecting "editor.keep" Button
+    t =    23.12s     Synthesize event
+    t =    23.41s     Wait for dev.local.NavigationStudy to idle
+    t =    23.80s Checking existence of `"study.clearIdentity" Button`
+    t =    23.83s Find the "study.clearIdentity" Button
+    t =    23.86s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    23.88s Find the ScrollView (Element at index 0)
+    t =    23.91s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    23.94s Find the "study.clearIdentity" Button
+    t =    23.96s Find the "study.clearIdentity" Button
+    t =    24.00s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    24.00s     Wait for dev.local.NavigationStudy to idle
+    t =    24.00s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    24.02s     Check for interrupting elements affecting ScrollView
+    t =    24.05s     Synthesize event
+    t =    24.05s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    24.07s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    24.10s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    24.12s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    24.15s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    25.42s     Wait for dev.local.NavigationStudy to idle
+    t =    25.43s Find the "study.clearIdentity" Button
+    t =    25.46s Tap "study.clearIdentity" Button
+    t =    25.46s     Wait for dev.local.NavigationStudy to idle
+    t =    25.46s     Find the "study.clearIdentity" Button
+    t =    25.48s     Check for interrupting elements affecting "study.clearIdentity" Button
+    t =    25.51s     Synthesize event
+    t =    25.80s     Wait for dev.local.NavigationStudy to idle
+    t =    25.86s Waiting 5.0s for "study.identity.confirm" Button to exist
+    t =    26.95s     Checking `Expect predicate `existsNoRetry == 1` for object "study.identity.confirm" Button`
+    t =    26.95s         Checking existence of `"study.identity.confirm" Button`
+    t =    26.99s Get all elements bound by index for: Elements matching predicate '"study.identity.confirm" IN identifiers'
+    t =    27.03s Find the "study.identity.confirm" Button
+    t =    27.07s Tap "study.identity.confirm" Button
+    t =    27.08s     Wait for dev.local.NavigationStudy to idle
+    t =    27.08s     Find the "study.identity.confirm" Button
+    t =    27.11s     Check for interrupting elements affecting "study.identity.confirm" Button
+    t =    27.14s     Synthesize event
+    t =    27.43s     Wait for dev.local.NavigationStudy to idle
+    t =    27.60s Waiting 5.0s for "Review synthetic identity clear" Sheet to not exist
+    t =    28.68s     Checking `Expect predicate `existsNoRetry == 0` for object "Review synthetic identity clear" Sheet`
+    t =    28.68s         Checking existence of `"Review synthetic identity clear" Sheet`
+    t =    28.73s Opening default application for URL prototype-nav://open/history
+    t =    28.74s     Wait for dev.local.NavigationStudy to idle
+    t =    29.81s Waiting 5.0s for "History" NavigationBar to exist
+    t =    30.89s     Checking `Expect predicate `existsNoRetry == 1` for object "History" NavigationBar`
+    t =    30.89s         Checking existence of `"History" NavigationBar`
+    t =    30.91s Find the "Me" Button
+    t =    30.93s Checking existence of `"Today" Button`
+    t =    30.94s Find the "Today" Button
+    t =    30.97s Tap "sun.max" Button
+    t =    30.97s     Wait for dev.local.NavigationStudy to idle
+    t =    30.97s     Find the "sun.max" Button
+    t =    30.98s     Check for interrupting elements affecting "sun.max" Button
+    t =    31.00s     Synthesize event
+    t =    31.29s     Wait for dev.local.NavigationStudy to idle
+    t =    33.03s Checking existence of `"today.food" Button`
+    t =    33.06s Find the "today.food" Button
+    t =    33.08s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    33.10s Find the ScrollView (Element at index 0)
+    t =    33.13s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    33.15s Find the "today.food" Button
+    t =    33.18s Find the "today.food" Button
+    t =    33.21s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    33.21s     Wait for dev.local.NavigationStudy to idle
+    t =    33.21s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    33.23s     Check for interrupting elements affecting ScrollView
+    t =    33.25s     Synthesize event
+    t =    33.25s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    33.28s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    33.31s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    33.33s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    33.36s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    34.63s     Wait for dev.local.NavigationStudy to idle
+    t =    34.64s Find the "today.food" Button
+    t =    34.67s Tap "today.food" Button
+    t =    34.67s     Wait for dev.local.NavigationStudy to idle
+    t =    34.67s     Find the "today.food" Button
+    t =    34.70s     Check for interrupting elements affecting "today.food" Button
+    t =    34.72s     Synthesize event
+    t =    35.01s     Wait for dev.local.NavigationStudy to idle
+    t =    35.51s Checking existence of `"editor.text" TextField`
+    t =    35.65s Find the "editor.text" TextField
+    t =    35.81s Find the "editor.text" TextField
+    t =    35.95s Checking existence of `"editor.keep" Button`
+    t =    35.99s Find the "editor.keep" Button
+    t =    36.04s Tap "editor.keep" Button
+    t =    36.04s     Wait for dev.local.NavigationStudy to idle
+    t =    36.23s     Find the "editor.keep" Button
+    t =    36.27s     Check for interrupting elements affecting "editor.keep" Button
+    t =    36.31s     Synthesize event
+    t =    36.60s     Wait for dev.local.NavigationStudy to idle
+    t =    36.97s Checking existence of `"study.clearIdentity" Button`
+    t =    37.00s Find the "study.clearIdentity" Button
+    t =    37.04s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    37.06s Find the ScrollView (Element at index 0)
+    t =    37.09s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    37.11s Find the "study.clearIdentity" Button
+    t =    37.14s Find the "study.clearIdentity" Button
+    t =    37.18s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    37.18s     Wait for dev.local.NavigationStudy to idle
+    t =    37.18s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    37.20s     Check for interrupting elements affecting ScrollView
+    t =    37.23s     Synthesize event
+    t =    37.23s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    37.25s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    37.28s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    37.30s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    37.33s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    38.60s     Wait for dev.local.NavigationStudy to idle
+    t =    38.61s Find the "study.clearIdentity" Button
+    t =    38.64s Tap "study.clearIdentity" Button
+    t =    38.64s     Wait for dev.local.NavigationStudy to idle
+    t =    38.64s     Find the "study.clearIdentity" Button
+    t =    38.67s     Check for interrupting elements affecting "study.clearIdentity" Button
+    t =    38.69s     Synthesize event
+    t =    38.99s     Wait for dev.local.NavigationStudy to idle
+    t =    39.04s Waiting 5.0s for "study.identity.cancel" Button to exist
+    t =    40.07s     Checking `Expect predicate `existsNoRetry == 1` for object "study.identity.cancel" Button`
+    t =    40.07s         Checking existence of `"study.identity.cancel" Button`
+    t =    40.13s Get all elements bound by index for: Elements matching predicate '"study.identity.cancel" IN identifiers'
+    t =    40.16s Find the "study.identity.cancel" Button
+    t =    40.21s Tap "study.identity.cancel" Button
+    t =    40.21s     Wait for dev.local.NavigationStudy to idle
+    t =    40.21s     Find the "study.identity.cancel" Button
+    t =    40.25s     Check for interrupting elements affecting "study.identity.cancel" Button
+    t =    40.28s     Synthesize event
+    t =    40.56s     Wait for dev.local.NavigationStudy to idle
+    t =    40.75s Waiting 5.0s for "Review synthetic identity clear" Sheet to not exist
+    t =    41.80s     Checking `Expect predicate `existsNoRetry == 0` for object "Review synthetic identity clear" Sheet`
+    t =    41.80s         Checking existence of `"Review synthetic identity clear" Sheet`
+    t =    41.86s Checking existence of `"editor.endSample" Button`
+    t =    41.88s Checking existence of `"Today" Button`
+    t =    41.91s Find the "Today" Button
+    t =    41.94s Tap "sun.max" Button
+    t =    41.94s     Wait for dev.local.NavigationStudy to idle
+    t =    41.94s     Find the "sun.max" Button
+    t =    41.97s     Check for interrupting elements affecting "sun.max" Button
+    t =    41.99s     Synthesize event
+    t =    42.28s     Wait for dev.local.NavigationStudy to idle
+    t =    44.00s Checking existence of `"study.receipt.status" Any`
+    t =    44.09s Checking existence of `"study.clearIdentity" Button`
+    t =    44.11s Find the "study.clearIdentity" Button
+    t =    44.15s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    44.17s Find the ScrollView (Element at index 0)
+    t =    44.20s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    44.22s Find the "study.clearIdentity" Button
+    t =    44.25s Find the "study.clearIdentity" Button
+    t =    44.28s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    44.28s     Wait for dev.local.NavigationStudy to idle
+    t =    44.29s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    44.31s     Check for interrupting elements affecting ScrollView
+    t =    44.33s     Synthesize event
+    t =    44.33s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    44.36s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    44.39s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    44.41s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    44.44s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    45.71s     Wait for dev.local.NavigationStudy to idle
+    t =    45.71s Find the "study.clearIdentity" Button
+    t =    45.75s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    45.77s Find the ScrollView (Element at index 0)
+    t =    45.80s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    45.82s Find the "study.clearIdentity" Button
+    t =    45.85s Find the "study.clearIdentity" Button
+    t =    45.88s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    45.88s     Wait for dev.local.NavigationStudy to idle
+    t =    45.89s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    45.91s     Check for interrupting elements affecting ScrollView
+    t =    45.93s     Synthesize event
+    t =    45.93s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    45.95s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    45.98s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    46.00s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    46.03s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    47.30s     Wait for dev.local.NavigationStudy to idle
+    t =    47.78s Find the "study.clearIdentity" Button
+    t =    47.82s Tap "study.clearIdentity" Button
+    t =    47.82s     Wait for dev.local.NavigationStudy to idle
+    t =    47.82s     Find the "study.clearIdentity" Button
+    t =    47.84s     Check for interrupting elements affecting "study.clearIdentity" Button
+    t =    47.87s     Synthesize event
+    t =    48.16s     Wait for dev.local.NavigationStudy to idle
+    t =    48.21s Waiting 5.0s for "study.identity.confirm" Button to exist
+    t =    49.24s     Checking `Expect predicate `existsNoRetry == 1` for object "study.identity.confirm" Button`
+    t =    49.24s         Checking existence of `"study.identity.confirm" Button`
+    t =    49.29s Get all elements bound by index for: Elements matching predicate '"study.identity.confirm" IN identifiers'
+    t =    49.33s Find the "study.identity.confirm" Button
+    t =    49.38s Tap "study.identity.confirm" Button
+    t =    49.38s     Wait for dev.local.NavigationStudy to idle
+    t =    49.38s     Find the "study.identity.confirm" Button
+    t =    49.42s     Check for interrupting elements affecting "study.identity.confirm" Button
+    t =    49.45s     Synthesize event
+    t =    49.74s     Wait for dev.local.NavigationStudy to idle
+    t =    49.92s Waiting 5.0s for "Review synthetic identity clear" Sheet to not exist
+    t =    50.97s     Checking `Expect predicate `existsNoRetry == 0` for object "Review synthetic identity clear" Sheet`
+    t =    50.97s         Checking existence of `"Review synthetic identity clear" Sheet`
+    t =    51.02s Checking existence of `"study.receipt.status" Any`
+    t =    51.12s Checking existence of `"study.comeback" Button`
+    t =    51.15s Checking existence of `"study.comeback" Button`
+    t =    51.17s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    51.19s Find the ScrollView (Element at index 0)
+    t =    51.22s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    51.24s Find the "study.comeback" Button
+    t =    51.27s Find the "study.comeback" Button
+    t =    51.31s Find the "study.comeback" Button
+    t =    51.33s Find the "study.comeback" Button
+    t =    51.47s Find the "study.comeback" Button
+    t =    51.50s Find the "study.comeback" Button
+    t =    51.64s Find the "study.comeback" Button
+    t =    51.66s Find the "study.comeback" Button
+    t =    51.80s Find the "study.comeback" Button
+    t =    51.83s Find the "study.comeback" Button
+    t =    51.97s Find the "study.comeback" Button
+    t =    51.99s Find the "study.comeback" Button
+    t =    52.02s Added attachment named 'Stable disclosure geometry'
+    t =    52.03s Tap "study.comeback" Button
+    t =    52.03s     Wait for dev.local.NavigationStudy to idle
+    t =    52.03s     Find the "study.comeback" Button
+    t =    52.05s     Check for interrupting elements affecting "study.comeback" Button
+    t =    52.08s     Synthesize event
+    t =    52.36s     Wait for dev.local.NavigationStudy to idle
+    t =    52.37s Checking existence of `"study.receipt.status" Any`
+    t =    52.45s Find the "study.receipt.status" Any
+    t =    52.54s Checking existence of `"study.receipt.status" Any`
+    t =    52.62s Find the "study.receipt.status" Any
+    t =    53.76s Checking `Expect predicate `label CONTAINS "reset confirmed"` for object "study.receipt.status" StaticText`
+    t =    53.76s     Find the "study.receipt.status" StaticText
+    t =    53.84s Checking existence of `"study.comeback" Button`
+    t =    53.86s Checking existence of `"study.comeback" Button`
+    t =    53.89s Find the "study.comeback" Button
+    t =    53.92s Tap "study.comeback" Button
+    t =    53.92s     Wait for dev.local.NavigationStudy to idle
+    t =    53.93s     Find the "study.comeback" Button
+    t =    53.95s     Check for interrupting elements affecting "study.comeback" Button
+    t =    53.98s     Synthesize event
+    t =    54.28s     Wait for dev.local.NavigationStudy to idle
+    t =    54.28s Terminate dev.local.NavigationStudy:94232
+    t =    55.37s Tear Down
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview]' passed (55.476 seconds).
+Test Suite 'NavigationStudyUITests' passed at 2026-11-30 12:38:33.217.
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.476 (55.486) seconds
+Test Suite 'NavigationStudyUITests.xctest' passed at 2026-11-30 12:38:33.217.
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.476 (55.486) seconds
+Test Suite 'Selected tests' passed at 2026-11-30 12:38:33.217.
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.476 (55.487) seconds
+2026-11-30 12:38:33.502 xcodebuild[94170:1722683] [MT] IDETestOperationsObserverDebug: 60.316 elapsed -- Testing started completed.
+2026-11-30 12:38:33.503 xcodebuild[94170:1722683] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 12:38:33.503 xcodebuild[94170:1722683] [MT] IDETestOperationsObserverDebug: 60.316 sec, +60.316 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/wl-identity-clear-independent.fNMKsl/mutant.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

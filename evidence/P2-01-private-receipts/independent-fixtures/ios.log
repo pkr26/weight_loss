@@ -1,0 +1,837 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme ProductData -destination "platform=iOS Simulator,id=853661FF-762B-4C3C-9207-60AFA2C95BF4" -derivedDataPath /tmp/wl-private-receipts-independent.0CWV4h/ios-build -resultBundlePath /tmp/wl-private-receipts-independent.0CWV4h/ios.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+2026-11-30 08:37:20.013 xcodebuild[1760:684238] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+
+
+Resolved source packages:
+  ProductCore: /tmp/wl-private-receipts-independent.0CWV4h/ProductCore @ local
+  ProductData: /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+
+Writing result bundle at path:
+	/tmp/wl-private-receipts-independent.0CWV4h/ios.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (5 targets)
+    Target 'ProtectedLocalStore-product' in project 'ProductData'
+        ➜ Explicit dependency on target 'ProtectedLocalStore' in project 'ProductData'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+    Target 'ProtectedLocalStoreTests-product' in project 'ProductData'
+        ➜ Explicit dependency on target 'ProtectedLocalStore' in project 'ProductData'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+    Target 'ProtectedLocalStore' in project 'ProductData'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+    Target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes' in project 'ProductCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: b39b072b3152a8ceecd6de53b06fe7ac
+Build description path: /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/XCBuildData/b39b072b3152a8ceecd6de53b06fe7ac.xcbuilddata
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/CompilationCache.noindex
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/CompilationCache.noindex
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ProtectedLocalStoreTests.DependencyMetadataFileList (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ProtectedLocalStoreTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/empty-ProtectedLocalStoreTests.plist (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/empty-ProtectedLocalStoreTests.plist
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ProtectedLocalStoreTests.DependencyStaticMetadataFileList (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ProtectedLocalStoreTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.DependencyMetadataFileList (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.DependencyStaticMetadataFileList (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.modulemap (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.modulemap
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.LinkFileList (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-OutputFileMap.json (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_const_extract_protocols.json (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftConstValuesFileList (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore_const_extract_protocols.json (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.SwiftFileList (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.SwiftConstValuesFileList (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.LinkFileList (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-OutputFileMap.json (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftConstValuesFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.LinkFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyStaticMetadataFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyMetadataFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    write-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyMetadataFileList
+
+MkDir /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    /bin/mkdir -p /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/ProtectedLocalStore.modulemap /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.modulemap (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.modulemap /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/DomainTypes.modulemap /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+SwiftDriver DomainTypes normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypes -Onone @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -working-directory /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_float-4RJCQ9GUS660TXKIIU6TWD8V7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-9IH8716JG9FXHHI82EG1QYI4Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/ptrcheck-E6YJCOCZN6HNESDMA1MQ79Q72.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/ptrauth-D44DHKEVPGP560GUHI71NUSI8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdarg-CUET4SC3WFI5Z8JXL531J3JL2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_stddef-C1O80QDE5879H4TV0PV2JNMW7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/SwiftShims-2VKTP3I3ZXX8TY71AK18H1IKQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdbool-AURLFNFIL4CV6QS1O3KGRUCSQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_AvailabilityInternal-96PCCLY6YTCEFQAW2RDTZIYEB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_DarwinFoundation1-BIW8QTRWTVMRRRKCJDKVKC32W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_limits-D5V90ZEEY3UQRHB2L5QXWS4EB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_DarwinFoundation2-4977P85T2OMF64JFMLCEOTLXD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/string_h-44R6QPXQEAL4DXGGVJOMARX7P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdint-7HQBLN325NLQK703B690OER5I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/sys_types-D3H7CSAOF21M19KDZBF0XBAZE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_DarwinFoundation3-C877XJF6WK22ME6H2T4RSCANL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_inttypes-A013KY5GO7RYO8ONYG9UMUR2J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/Darwin-82FYKS6VXJ6E25WR5Q69FCMNB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/ObjectiveC-EX5UC9RML4L33U37Y4T24HVZ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/os_object-7V7ENXMXBU7V5FWCB063S63F4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/os_workgroup-16C7ZM2H4SHFET00QDC5PKHYE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/Dispatch-R0BY90XQ4MCIJQJI9VLQQ9XN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CoreFoundation-A6ORXN0D0Z2Q570P0BJ8HFEU3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/XPC-2JBALP6NJ6OVDW8RH8TELL5Z6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/Security-SCXAK68I7R0RRWU0YIJ5W4MA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CFNetwork-D3N2T6G1CO30R9G5RJM0X8GLK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/Foundation-4ES1L54V55GKPU1YPW92AKEV3.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ DomainTypes (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ FastEndCommand.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/FastEndCommand.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/FastEndCommand.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastEndCommand.swift
+
+SwiftCompile normal arm64 Compiling\ Identifiers.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/Identifiers.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/Identifiers.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Identifiers.swift
+
+SwiftCompile normal arm64 Compiling\ Quantity.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/Quantity.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/Quantity.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Quantity.swift
+
+SwiftCompile normal arm64 Compiling\ Clock.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/Clock.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/Clock.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Clock.swift
+
+SwiftCompile normal arm64 Compiling\ LocalCommandMetadata.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/LocalCommandMetadata.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/LocalCommandMetadata.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile LocalCommandMetadata.swift
+
+SwiftCompile normal arm64 Compiling\ Instant.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/Instant.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductCore/Sources/DomainTypes/Instant.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Instant.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for DomainTypes (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriver\ Compilation\ Requirements DomainTypes normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypes -Onone @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -working-directory /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/DomainTypes-Swift.h /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    builtin-swiftHeaderTool -arch arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -o /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/DomainTypes-Swift.h
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftdoc (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftdoc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.abi.json (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.abi.json /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftsourceinfo (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftsourceinfo /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver ProtectedLocalStore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ProtectedLocalStore -Onone @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productdata -emit-const-values -const-gather-protocols-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore_const_extract_protocols.json -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-Swift.h -working-directory /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/SQLite3-3IZ3IARUMR0XXFK4MDKKJXN0G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/MachO-4CR68V0ZLULU6POJT25A0R1LY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/LocalAuthentication-DEL9Z3KQIDPH0CMVD3V62TSZI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CoreData-60ZOYAK15LQYYYPOWWFO3K4UR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdatomic-7Y6NOWQKAL98POQTIDK0B06MZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/os-70J0B22PLP5JWWD0V9V92UT6T.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ProtectedLocalStore (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftCompile normal arm64 (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ FixtureSchema.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/FixtureSchema.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/FixtureSchema.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FixtureSchema.swift
+
+SwiftCompile normal arm64 Compiling\ GuestLocalRepository.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/GuestLocalRepository.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/GuestLocalRepository.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile GuestLocalRepository.swift
+
+SwiftCompile normal arm64 Compiling\ GuestWorkspaceIdentityStore.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/GuestWorkspaceIdentityStore.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/GuestWorkspaceIdentityStore.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile GuestWorkspaceIdentityStore.swift
+
+SwiftCompile normal arm64 Compiling\ ProtectedRecoveryStaging.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/ProtectedRecoveryStaging.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/ProtectedRecoveryStaging.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile ProtectedRecoveryStaging.swift
+
+SwiftCompile normal arm64 Compiling\ ProtectedFixtureStore.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/ProtectedFixtureStore.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/ProtectedFixtureStore.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile ProtectedFixtureStore.swift
+
+SwiftCompile normal arm64 Compiling\ SyntheticAtomicCommandStore.swift /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/SyntheticAtomicCommandStore.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftCompile normal arm64 /private/tmp/wl-private-receipts-independent.0CWV4h/ProductData/Sources/ProtectedLocalStore/SyntheticAtomicCommandStore.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile SyntheticAtomicCommandStore.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling Clock.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for ProtectedLocalStore (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftDriver\ Compilation\ Requirements ProtectedLocalStore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ProtectedLocalStore -Onone @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productdata -emit-const-values -const-gather-protocols-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore_const_extract_protocols.json -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-Swift.h -working-directory /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/ProtectedLocalStore-Swift.h /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-Swift.h (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-swiftHeaderTool -arch arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-Swift.h -o /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/ProtectedLocalStore-Swift.h
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftdoc (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftdoc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.abi.json (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.abi.json /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftmodule (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftmodule /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftsourceinfo (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftsourceinfo /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver ProtectedLocalStoreTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ProtectedLocalStoreTests -Onone @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productdata -emit-const-values -const-gather-protocols-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_const_extract_protocols.json -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_tgmath-EZ4DU1QCS5JH7D4GEYPJDK5EX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/OpenGLES-8K0OSTE8NPCMTQ5F96N08FSWG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/OSLog-5Y8RYHBJL0NJK2269YZR03F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CoreTransferable-5G9QXH8T3YFAGAEOBA3S02AWB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/UIUtilities-2KB8Q9XU14QB1LORJWU21H2AK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_LocationEssentials-F01SZERRNUYOMCBR4ZJZQ6GAK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/IOSurface-8SR5KNQJQNUTT8WT5D48XDPIO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CoreGraphics-97TQXAUH3ZJBDMKW8FZ3MI5VE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/Symbols-8Y7CJ6Z2A2V5MZ35JKOUS3BC3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/_Builtin_intrinsics-5YTA8LLL5W4KWJEGKDR3LOZ4W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/DeveloperToolsSupport-3M3PQULIVTBCX0TQ4WQL3UYIX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/DataDetection-3NMQSNJL6NIBQYX3QCH0Q4W43.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-3FYPFNAJ4LTPQWG7BP50341K5.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling Instant.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/Metal-ES3N0010XNL02VR8C604FP1YH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/UserNotifications-7T8CMEY6SLWPZHE6SMOC8NMN1.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling Quantity.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CoreLocation-2NNZ6N5SOMK1TW8UDPK0LL8EL.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling LocalCommandMetadata.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/Accessibility-2UF0BLXT4YLH62TS6JIYDD4TR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/FileProvider-33O0KGLRIGBU204096JGR2U2C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/ImageIO-869QBYY5FYOVV6R4P0QHB9J6X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CoreText-7ILTXEKW39S8NIOXMKUN1BUOK.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling Identifiers.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CoreMotion-D1DLRH1UEYP4AQJMY3GD15HAH.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling FixtureSchema.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastEndCommand.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriver\ Compilation DomainTypes normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypes -Onone @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -working-directory /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.o normal (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -o /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.o
+
+ExtractAppIntentsMetadata (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name DomainTypes --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.DomainTypes --output /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.appintents --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.o --dependency-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_dependency_info.dat --stringsdata-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList --metadata-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 08:37:28.988 appintentsmetadataprocessor[2276:686833] Starting App Intents metadata extraction
+2026-11-30 08:37:29.180 appintentsmetadataprocessor[2276:686833] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/simd-9GSQZV5OP1OWQUPWPF4BAWYAY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CoreVideo-5KB0OM3KB7A45UTAC8NOEO7QN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/QuartzCore-8748BJ3MNMCV4X90MW2U4X2Z0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/CoreImage-220KVS8P4DXNW97XOU3B27D45.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/SwiftUICore-3X111KGBW448407R1HUO9O7XW.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling ProtectedRecoveryStaging.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftDriverJobDiscovery normal arm64 Compiling GuestWorkspaceIdentityStore.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/UIKit-9R0UXIE2O5BPZHC4X8AMN3NPV.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling ProtectedFixtureStore.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SyntheticAtomicCommandStore.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules/Spatial-BBH7CYKBB60NAUSPE9L4SZH27.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling GuestLocalRepository.swift (in target 'ProtectedLocalStore' from project 'ProductData')
+
+SwiftDriver\ Compilation ProtectedLocalStore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ProtectedLocalStore -Onone @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productdata -emit-const-values -const-gather-protocols-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore_const_extract_protocols.json -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore-Swift.h -working-directory /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.o normal (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.swiftmodule -o /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.o
+
+ExtractAppIntentsMetadata (in target 'ProtectedLocalStore' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name ProtectedLocalStore --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productdata.ProtectedLocalStore --output /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.appintents --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStore.o --dependency-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore_dependency_info.dat --stringsdata-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.SwiftFileList --metadata-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/ProtectedLocalStore.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStore-t.build/Objects-normal/arm64/ProtectedLocalStore.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 08:37:30.508 appintentsmetadataprocessor[2310:687026] Starting App Intents metadata extraction
+2026-11-30 08:37:30.614 appintentsmetadataprocessor[2310:687026] Extracted no relevant App Intents symbols, skipping writing output
+
+ProcessInfoPlistFile /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Info.plist /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/empty-ProtectedLocalStoreTests.plist (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-infoPlistUtility /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/empty-ProtectedLocalStoreTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-5HWQ0MR7L3MNKZO0WAV96GXOC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-9XUIMA2301VAYVUBKPZFGMXD0.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2A4JF195WJ7TW.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2ZC1DLM7U4B2X.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ProtectedLocalStoreTests (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftCompile normal arm64 (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ GuestLocalRepositoryTests.swift /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/GuestLocalRepositoryTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftCompile normal arm64 /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/GuestLocalRepositoryTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile GuestLocalRepositoryTests.swift
+
+SwiftCompile normal arm64 Compiling\ ProtectedFixtureStoreTests.swift /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/ProtectedFixtureStoreTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftCompile normal arm64 /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/ProtectedFixtureStoreTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile ProtectedFixtureStoreTests.swift
+
+SwiftCompile normal arm64 Compiling\ IndependentPrivateReceiptsTests.swift /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/IndependentPrivateReceiptsTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftCompile normal arm64 /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/IndependentPrivateReceiptsTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile IndependentPrivateReceiptsTests.swift
+
+SwiftCompile normal arm64 Compiling\ ProtectedRecoveryStagingTests.swift /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/ProtectedRecoveryStagingTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftCompile normal arm64 /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/ProtectedRecoveryStagingTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile ProtectedRecoveryStagingTests.swift
+
+SwiftCompile normal arm64 Compiling\ GuestWorkspaceIdentityStoreTests.swift /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/GuestWorkspaceIdentityStoreTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftCompile normal arm64 /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/GuestWorkspaceIdentityStoreTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile GuestWorkspaceIdentityStoreTests.swift
+
+SwiftCompile normal arm64 Compiling\ SyntheticAtomicCommandStoreTests.swift /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/SyntheticAtomicCommandStoreTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftCompile normal arm64 /tmp/wl-private-receipts-independent.0CWV4h/ProductData/Tests/ProtectedLocalStoreTests/SyntheticAtomicCommandStoreTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile SyntheticAtomicCommandStoreTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for ProtectedLocalStoreTests (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftDriver\ Compilation\ Requirements ProtectedLocalStoreTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ProtectedLocalStoreTests -Onone @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productdata -emit-const-values -const-gather-protocols-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_const_extract_protocols.json -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.abi.json (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.abi.json /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftdoc (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftdoc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftsourceinfo (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftsourceinfo /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling GuestWorkspaceIdentityStoreTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ProtectedRecoveryStagingTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ProtectedFixtureStoreTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SyntheticAtomicCommandStoreTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftDriverJobDiscovery normal arm64 Compiling IndependentPrivateReceiptsTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftDriverJobDiscovery normal arm64 Compiling GuestLocalRepositoryTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftDriver\ Compilation ProtectedLocalStoreTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ProtectedLocalStoreTests -Onone @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productdata -emit-const-values -const-gather-protocols-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_const_extract_protocols.json -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-private-receipts-independent.0CWV4h/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/ProtectedLocalStoreTests normal (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -Xlinker -bundle -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -Xlinker -no_warn_duplicate_libraries -L/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks @/tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../.. -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_lto.o -Xclang-linker -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_dependency_info.dat -link-objc-runtime -profile-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/ProtectedLocalStoreTests -no-stdlib-rpath
+
+ExtractAppIntentsMetadata (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name ProtectedLocalStoreTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productdata.ProtectedLocalStoreTests --output /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/ProtectedLocalStoreTests --dependency-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_dependency_info.dat --stringsdata-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList --metadata-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ProtectedLocalStoreTests.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ProtectedLocalStoreTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 08:37:44.506 appintentsmetadataprocessor[2573:689127] Starting App Intents metadata extraction
+2026-11-30 08:37:44.512 appintentsmetadataprocessor[2573:689127] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/ProtectedLocalStoreTests --scan-folder /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Frameworks --scan-folder /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/PlugIns --scan-folder /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/SystemExtensions --scan-folder /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Info.plist --temp-dir-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ssu --bundle-id productdata.ProtectedLocalStoreTests --product-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest --extracted-metadata-path /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Metadata.appintents --metadata-file-list /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ProtectedLocalStoreTests.DependencyMetadataFileList --source-file /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Info.plist --archive-ssu-assets
+2026-11-30 08:37:44.558 appintentsnltrainingprocessor[2574:689131] Parsing options for appintentsnltrainingprocessor
+2026-11-30 08:37:44.559 appintentsnltrainingprocessor[2574:689131] Starting AppIntents SSU YAML Generation
+2026-11-30 08:37:44.561 appintentsnltrainingprocessor[2574:689131] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    builtin-RegisterExecutionPolicyException /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest
+
+Touch /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-private-receipts-independent.0CWV4h/ProductData
+    /usr/bin/touch -c /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest
+
+PruneExplicitPrecompiledModules /tmp/wl-private-receipts-independent.0CWV4h/ios-build/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-private-receipts-independent.0CWV4h/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+Test Suite 'All tests' started at 2026-11-30 08:37:52.673.
+Test Suite 'ProtectedLocalStoreTests.xctest' started at 2026-11-30 08:37:52.675.
+Test Suite 'GuestLocalRepositoryTests' started at 2026-11-30 08:37:52.675.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testActualReadOnlySaveFailureReturnsIndeterminate]' started.
+SwiftData.DefaultStore save failed with error: Error Domain=NSCocoaErrorDomain Code=513 "The file couldn’t be saved because you don’t have permission." UserInfo={NSPersistentStoreOptions={
+    NSInferMappingModelAutomaticallyOption = 1;
+    NSMigratePersistentStoresAutomaticallyOption = 1;
+    NSPersistentHistoryTrackingKey = 1;
+    NSPersistentStoreRemoteChangeNotificationOptionKey = 1;
+    NSReadOnlyPersistentStoreOption = 1;
+}, reason=Unable to write to file opened Read Only., storeURL=/Users/tim/Library/Developer/CoreSimulator/Devices/853661FF-762B-4C3C-9207-60AFA2C95BF4/data/tmp/guest-repo-test-7E1098D8-41FD-4EFF-98A1-32F91E9BF40C/store/GuestRepository.sqlite}
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testActualReadOnlySaveFailureReturnsIndeterminate]' passed (0.161 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testConcurrentReplayAndCommandsAreSerialized]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testConcurrentReplayAndCommandsAreSerialized]' passed (0.063 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testConflictsWorkspaceDeviceScopeAndBoundedPayloadFailWithoutAdvancingClock]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testConflictsWorkspaceDeviceScopeAndBoundedPayloadFailWithoutAdvancingClock]' passed (0.090 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testCorruptPageIsRejectedBeforeOpeningOriginal]' started.
+2026-11-30 08:37:53.051878-0700 xctest[2610:689550] [logging] database corruption at line 82571 of [8fa8248e30]
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testCorruptPageIsRejectedBeforeOpeningOriginal]' passed (0.062 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testIdentityMismatchAndAlienSchemaPreserveOriginalBytes]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testIdentityMismatchAndAlienSchemaPreserveOriginalBytes]' passed (0.090 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPlatformVerifierFailsClosedWithoutSimulatorProtectionMetadata]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPlatformVerifierFailsClosedWithoutSimulatorProtectionMetadata]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPostSaveAndReadFailuresRecheckProtectionWithoutMaskingOutcome]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPostSaveAndReadFailuresRecheckProtectionWithoutMaskingOutcome]' passed (0.061 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPostSaveErrorIsIndeterminateAndInvalidatesActor]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPostSaveErrorIsIndeterminateAndInvalidatesActor]' passed (0.012 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPreflightVerifiesDestinationBeforeCopyingAnyBytes]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPreflightVerifiesDestinationBeforeCopyingAnyBytes]' passed (0.032 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPreSaveFailureRollsBackRecordReceiptAndClock]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testPreSaveFailureRollsBackRecordReceiptAndClock]' passed (0.213 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testSecondActorRejectedAndMissingStoreNotCreated]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testSecondActorRejectedAndMissingStoreNotCreated]' passed (0.034 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testSemanticTamperingFailsBeforeReadOrReplay]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testSemanticTamperingFailsBeforeReadOrReplay]' passed (0.679 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testV1SiblingAndMarkerArePreserved]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testV1SiblingAndMarkerArePreserved]' passed (0.037 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testV2ReceiptSchemaHasNoHistoricalPayloadOrTime]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testV2ReceiptSchemaHasNoHistoricalPayloadOrTime]' passed (0.038 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testWorkspaceRevisionAndOriginalReplayAfterLaterChanges]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestLocalRepositoryTests testWorkspaceRevisionAndOriginalReplayAfterLaterChanges]' passed (0.062 seconds).
+Test Suite 'GuestLocalRepositoryTests' passed at 2026-11-30 08:37:54.323.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1.635 (1.648) seconds
+Test Suite 'GuestWorkspaceIdentityStoreTests' started at 2026-11-30 08:37:54.323.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testAbsentLoadDoesNotCreateAnything]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testAbsentLoadDoesNotCreateAnything]' passed (0.002 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testConcurrentCreatorsHaveOneWinner]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testConcurrentCreatorsHaveOneWinner]' passed (0.013 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCorruptionAndUnknownVersionPreserveFile]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCorruptionAndUnknownVersionPreserveFile]' passed (0.021 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCreateAndLoadReturnStableUUIDv4Identifiers]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCreateAndLoadReturnStableUUIDv4Identifiers]' passed (0.007 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPartialAndUnknownItemsFailClosedWithoutChangingIdentity]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPartialAndUnknownItemsFailClosedWithoutChangingIdentity]' passed (0.036 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPlatformVerifierFailsClosedWithoutSimulatorProtectionMetadata]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPlatformVerifierFailsClosedWithoutSimulatorProtectionMetadata]' passed (0.002 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPreRenameFailureLeavesPartialStateAndPostRenameIsIndeterminate]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPreRenameFailureLeavesPartialStateAndPostRenameIsIndeterminate]' passed (0.059 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testProtectionFailureAndRemovedExclusionFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testProtectionFailureAndRemovedExclusionFailClosed]' passed (0.050 seconds).
+Test Suite 'GuestWorkspaceIdentityStoreTests' passed at 2026-11-30 08:37:54.519.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.191 (0.196) seconds
+Test Suite 'IndependentPrivateReceiptsTests' started at 2026-11-30 08:37:54.519.
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testAlienSchemaWithMatchingV2MarkerAndWALRemainsUnchanged]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testAlienSchemaWithMatchingV2MarkerAndWALRemainsUnchanged]' passed (0.151 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testConcurrentIdenticalAndConflictingCommandsHaveOneWinner]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testConcurrentIdenticalAndConflictingCommandsHaveOneWinner]' passed (0.054 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testConflictsScopesAndWorkspaceDoNotMutateCurrentRecord]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testConflictsScopesAndWorkspaceDoNotMutateCurrentRecord]' passed (0.024 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testPlatformVerifierDoesNotInventProtection]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testPlatformVerifierDoesNotInventProtection]' passed (0.030 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testPostSaveIndeterminateRechecksCurrentSidecars]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testPostSaveIndeterminateRechecksCurrentSidecars]' passed (0.019 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testReplayAfterEditReturnsOnlyOpaqueReceiptAndCurrentReadIsSeparate]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testReplayAfterEditReturnsOnlyOpaqueReceiptAndCurrentReadIsSeparate]' passed (0.022 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testRevisionsAndReceiptRollbackRemainAtomicAcrossRecords]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testRevisionsAndReceiptRollbackRemainAtomicAcrossRecords]' passed (0.145 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testSameCommandAndRecordIDsAreIsolatedAcrossWorkspaceStores]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentPrivateReceiptsTests testSameCommandAndRecordIDsAreIsolatedAcrossWorkspaceStores]' passed (0.152 seconds).
+Test Suite 'IndependentPrivateReceiptsTests' passed at 2026-11-30 08:37:55.164.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.598 (0.645) seconds
+Test Suite 'ProtectedFixtureStoreTests' started at 2026-11-30 08:37:55.164.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' passed (0.211 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' started.
+2026-11-30 08:37:55.499721-0700 xctest[2610:689550] [logging] database corruption page 3 of /Users/tim/Library/Developer/CoreSimulator/Devices/853661FF-762B-4C3C-9207-60AFA2C95BF4/data/tmp/protected-store-tests-F63909E6-6B58-4EE2-B6C0-D90CE36D89CE/.schema-preflight-2DDAD5DB-2FB1-4742-9E7F-2C08928B527D/snapshot.sqlite at line 83506 of [8fa8248e30]
+2026-11-30 08:37:55.503731-0700 xctest[2610:689550] [logging] database corruption at line 81550 of [8fa8248e30]
+2026-11-30 08:37:55.508742-0700 xctest[2610:689550] [logging] database corruption page 3 of /Users/tim/Library/Developer/CoreSimulator/Devices/853661FF-762B-4C3C-9207-60AFA2C95BF4/data/tmp/protected-store-tests-F63909E6-6B58-4EE2-B6C0-D90CE36D89CE/.schema-preflight-2DDAD5DB-2FB1-4742-9E7F-2C08928B527D/snapshot.sqlite at line 83660 of [8fa8248e30]
+2026-11-30 08:37:55.516826-0700 xctest[2610:689550] [logging] database corruption at line 81550 of [8fa8248e30]
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' passed (0.152 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' passed (0.096 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' passed (0.100 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' passed (0.083 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPlatformVerifierFailsClosedWhenSimulatorLacksProtectionMetadata]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPlatformVerifierFailsClosedWhenSimulatorLacksProtectionMetadata]' passed (0.017 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' passed (0.055 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' passed (0.149 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' passed (0.105 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' passed (0.078 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' passed (0.002 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' passed (0.055 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' passed (0.042 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' passed (0.059 seconds).
+Test Suite 'ProtectedFixtureStoreTests' passed at 2026-11-30 08:37:56.381.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1.207 (1.216) seconds
+Test Suite 'ProtectedRecoveryStagingTests' started at 2026-11-30 08:37:56.381.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testBackupFlagResetAndMissingRootFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testBackupFlagResetAndMissingRootFailClosed]' passed (0.004 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testPartialStagesArePreservedAndNeverAdopted]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testPartialStagesArePreservedAndNeverAdopted]' passed (0.026 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testPlatformVerifierFailsClosedWhenProtectionMetadataUnavailable]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testPlatformVerifierFailsClosedWhenProtectionMetadataUnavailable]' passed (0.002 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testProtectionFailurePreventsWritingPayload]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testProtectionFailurePreventsWritingPayload]' passed (0.014 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testRootAndStageAreProtectedFromConcurrentCleanup]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testRootAndStageAreProtectedFromConcurrentCleanup]' passed (0.043 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testSyntheticRootRejectsParentSymlinkAndOutsideTemporaryDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testSyntheticRootRejectsParentSymlinkAndOutsideTemporaryDirectory]' passed (0.002 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testUnknownRootEntriesAndSymlinksFailWithoutDeletion]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testUnknownRootEntriesAndSymlinksFailWithoutDeletion]' passed (0.016 seconds).
+Test Suite 'ProtectedRecoveryStagingTests' passed at 2026-11-30 08:37:56.493.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.107 (0.112) seconds
+Test Suite 'SyntheticAtomicCommandStoreTests' started at 2026-11-30 08:37:56.493.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testActualSwiftDataSaveFailureIsIndeterminateAndDoesNotExposeStagedChanges]' started.
+SwiftData.DefaultStore save failed with error: Error Domain=NSCocoaErrorDomain Code=513 "The file couldn’t be saved because you don’t have permission." UserInfo={NSPersistentStoreOptions={
+    NSInferMappingModelAutomaticallyOption = 1;
+    NSMigratePersistentStoresAutomaticallyOption = 1;
+    NSPersistentHistoryTrackingKey = 1;
+    NSPersistentStoreRemoteChangeNotificationOptionKey = 1;
+    NSReadOnlyPersistentStoreOption = 1;
+}, reason=Unable to write to file opened Read Only., storeURL=/Users/tim/Library/Developer/CoreSimulator/Devices/853661FF-762B-4C3C-9207-60AFA2C95BF4/data/tmp/synthetic-atomic-test-0958FFFF-6A35-4FE0-86BD-0A18C042E618/store/AtomicFixture.sqlite}
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testActualSwiftDataSaveFailureIsIndeterminateAndDoesNotExposeStagedChanges]' passed (0.675 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testAlienSchemaWithExpectedMarkerIsRejectedWithoutChangingOriginalFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testAlienSchemaWithExpectedMarkerIsRejectedWithoutChangingOriginalFiles]' passed (0.351 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentConflictingRequestsApplyOnlyOne]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentConflictingRequestsApplyOnlyOne]' passed (0.066 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentIdenticalRequestsProduceOneMutationAndOneReceipt]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentIdenticalRequestsProduceOneMutationAndOneReceipt]' passed (0.019 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testLocalOnlyAndSyntheticRemoteScopesCommitTogether]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testLocalOnlyAndSyntheticRemoteScopesCommitTogether]' passed (0.030 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testPreSaveFailuresRollbackAllStagedChangesAndContextCanBeReused]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testPreSaveFailuresRollbackAllStagedChangesAndContextCanBeReused]' passed (0.171 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testReplayIsIdempotentAndEverySemanticChangeConflicts]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testReplayIsIdempotentAndEverySemanticChangeConflicts]' passed (0.019 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSaveAttemptFailureIsIndeterminateAndAfterSaveRemainsCommitted]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSaveAttemptFailureIsIndeterminateAndAfterSaveRemainsCommitted]' passed (0.014 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSecondActorAndOutOfTempPathFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSecondActorAndOutOfTempPathFailClosed]' passed (0.008 seconds).
+Test Suite 'SyntheticAtomicCommandStoreTests' passed at 2026-11-30 08:37:57.850.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1.352 (1.357) seconds
+Test Suite 'ProtectedLocalStoreTests.xctest' passed at 2026-11-30 08:37:57.850.
+	 Executed 62 tests, with 0 failures (0 unexpected) in 5.090 (5.176) seconds
+Test Suite 'All tests' passed at 2026-11-30 08:37:57.851.
+	 Executed 62 tests, with 0 failures (0 unexpected) in 5.090 (5.178) seconds
+2026-11-30 08:37:58.214 xcodebuild[1760:684238] [MT] IDETestOperationsObserverDebug: 13.384 elapsed -- Testing started completed.
+2026-11-30 08:37:58.214 xcodebuild[1760:684238] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 08:37:58.214 xcodebuild[1760:684238] [MT] IDETestOperationsObserverDebug: 13.384 sec, +13.384 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/wl-private-receipts-independent.0CWV4h/ios.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

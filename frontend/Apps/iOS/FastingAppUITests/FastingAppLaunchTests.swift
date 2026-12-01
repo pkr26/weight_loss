@@ -1,0 +1,196 @@
+import XCTest
+
+final class FastingAppLaunchTests: XCTestCase {
+    @MainActor
+    private func launchShell(_ app: XCUIApplication) {
+        app.launchArguments = ["-welcomeAcknowledged.v1", "YES"] + app.launchArguments.filter { $0 != "-welcomeAcknowledged.v1" && $0 != "YES" }
+        app.launch()
+    }
+
+    @MainActor
+    func testGuestWelcomeContinuesAndSurvivesRelaunch() {
+        let app = XCUIApplication()
+        app.launchEnvironment["FASTING_UI_TEST_RESET_WELCOME"] = "1"
+        app.launch()
+        XCTAssertTrue(app.staticTexts["welcome.title"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Continue without an account. No health information is requested here."].exists)
+        XCTAssertTrue(app.staticTexts["Daily tracking, learning, and progress are being built."].exists)
+        XCTAssertFalse(app.tabBars.firstMatch.exists)
+        let continueButton = app.buttons["welcome.continueAsGuest"]
+        XCTAssertTrue(continueButton.isHittable)
+        continueButton.tap()
+        XCTAssertTrue(app.navigationBars["Today"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Daily tracking is being built."].exists)
+        app.terminate()
+        app.launchEnvironment.removeValue(forKey: "FASTING_UI_TEST_RESET_WELCOME")
+        app.launch()
+        XCTAssertTrue(app.navigationBars["Today"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["welcome.continueAsGuest"].exists)
+    }
+
+    @MainActor
+    func testWelcomeAdaptsToLargestText() {
+        let app = XCUIApplication()
+        app.launchEnvironment["FASTING_UI_TEST_RESET_WELCOME"] = "1"
+        app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
+        app.launch()
+        let title = app.staticTexts["welcome.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        let standardHeight = title.frame.height
+        app.terminate()
+        app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        XCTAssertGreaterThan(title.frame.height, standardHeight)
+        let button = app.buttons["welcome.continueAsGuest"]
+        if !button.isHittable { app.swipeUp() }
+        XCTAssertTrue(button.isHittable)
+        button.tap()
+        XCTAssertTrue(app.navigationBars["Today"].waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testTabOrderAndMedsPreferenceSurvivesRelaunchAndRemoval() {
+        let app = XCUIApplication()
+        app.launchEnvironment["FASTING_UI_TEST_PREFERENCE_STORE"] = "synthetic"
+        launchShell(app)
+        let tabBar = app.tabBars.firstMatch
+        let tabsAppeared = tabBar.waitForExistence(timeout: 10)
+        XCTAssertTrue(tabsAppeared)
+
+        app.tabBars.buttons["Me"].tap()
+        app.buttons["settings.open"].tap()
+        let medsSwitch = app.switches["settings.medsMode"]
+        let switchAppeared = medsSwitch.waitForExistence(timeout: 5)
+        XCTAssertTrue(switchAppeared)
+        if medsSwitch.value as? String == "1" {
+            medsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        let baseTabs = tabBar.buttons.allElementsBoundByIndex.map(\.label)
+        XCTAssertEqual(baseTabs, ["Today", "Explore", "Me"])
+
+        app.tabBars.buttons["Explore"].tap()
+        let exploreAppeared = app.navigationBars["Explore"].waitForExistence(timeout: 5)
+        XCTAssertTrue(exploreAppeared)
+        app.tabBars.buttons["Me"].tap()
+        let settingsPreserved = app.navigationBars["Settings"].waitForExistence(timeout: 5)
+        XCTAssertTrue(settingsPreserved)
+
+        // XCTest exposes the entire toggle row as the switch's frame. Tap the
+        // switch at the trailing edge, not the row's noninteractive midpoint.
+        let switchFrame = medsSwitch.frame
+        let trace = XCTAttachment(string: "Switch frame: \(switchFrame); tap: (\(switchFrame.minX + switchFrame.width * 0.9), \(switchFrame.midY))\n\(app.debugDescription)")
+        trace.name = "Meds switch hierarchy and tap geometry"
+        trace.lifetime = .keepAlways
+        add(trace)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Meds switch before enabling"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        medsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        let enabledValue = medsSwitch.value as? String
+        XCTAssertEqual(enabledValue, "1", "The Meds preference must turn on")
+        guard enabledValue == "1" else {
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = "Meds switch did not enable"
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+            return
+        }
+        let enabledScreenshot = XCTAttachment(screenshot: app.screenshot())
+        enabledScreenshot.name = "Meds switch enabled"
+        enabledScreenshot.lifetime = .keepAlways
+        add(enabledScreenshot)
+        let medsAppeared = app.tabBars.buttons["Meds"].waitForExistence(timeout: 5)
+        let tabsWithMeds = tabBar.buttons.allElementsBoundByIndex.map(\.label)
+        XCTAssertTrue(medsAppeared)
+        XCTAssertEqual(tabsWithMeds, ["Today", "Explore", "Me", "Meds"])
+
+        medsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        let medsHiddenWhileInMe = app.tabBars.buttons["Meds"].waitForNonExistence(timeout: 5)
+        let meStillSelected = app.tabBars.buttons["Me"].isSelected
+        XCTAssertTrue(medsHiddenWhileInMe)
+        XCTAssertTrue(meStillSelected)
+        medsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        let medsReenabled = app.tabBars.buttons["Meds"].waitForExistence(timeout: 5)
+        XCTAssertTrue(medsReenabled)
+        app.terminate()
+        launchShell(app)
+
+        let medsRestored = app.tabBars.buttons["Meds"].waitForExistence(timeout: 10)
+        XCTAssertTrue(medsRestored)
+        app.tabBars.buttons["Meds"].tap()
+        app.buttons["settings.open"].tap()
+        let switchRestored = medsSwitch.waitForExistence(timeout: 5)
+        let switchValue = medsSwitch.value as? String
+        XCTAssertTrue(switchRestored)
+        XCTAssertEqual(switchValue, "1")
+        medsSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        let medsRemoved = app.tabBars.buttons["Meds"].waitForNonExistence(timeout: 5)
+        let todayRestored = app.navigationBars["Today"].waitForExistence(timeout: 5)
+        XCTAssertTrue(medsRemoved)
+        XCTAssertTrue(todayRestored)
+        let todaySelected = app.tabBars.buttons["Today"].isSelected
+        XCTAssertTrue(todaySelected)
+
+        app.terminate()
+        launchShell(app)
+        let tabsRestored = app.tabBars.buttons["Today"].waitForExistence(timeout: 10)
+        let medsStillPresent = app.tabBars.buttons["Meds"].exists
+        XCTAssertTrue(tabsRestored)
+        XCTAssertFalse(medsStillPresent)
+    }
+
+    @MainActor
+    func testUnavailablePreferenceDisablesMedsAndOffersRetry() {
+        let app = XCUIApplication()
+        app.launchEnvironment["FASTING_UI_TEST_PREFERENCE_STORE"] = "unavailable"
+        launchShell(app)
+        app.tabBars.buttons["Me"].tap()
+        app.buttons["settings.open"].tap()
+        let message = app.staticTexts["The Meds setting is unavailable. Try again."]
+        let errorAppeared = message.waitForExistence(timeout: 10)
+        let modeEnabled = app.switches["settings.medsMode"].isEnabled
+        let modeValue = app.switches["settings.medsMode"].value as? String
+        XCTAssertTrue(errorAppeared)
+        XCTAssertFalse(modeEnabled)
+        XCTAssertEqual(modeValue, "Unavailable")
+        app.buttons["Retry"].tap()
+        let errorRemains = message.waitForExistence(timeout: 5)
+        let medsPresent = app.tabBars.buttons["Meds"].exists
+        XCTAssertTrue(errorRemains)
+        XCTAssertFalse(medsPresent)
+    }
+
+    @MainActor
+    func testShellAdaptsToLargestText() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
+        launchShell(app)
+        let title = app.staticTexts["Your daily view"]
+        let message = app.staticTexts["Daily tracking is being built."]
+        let standardAppeared = title.waitForExistence(timeout: 10)
+        let standardHeight = title.frame.height
+        XCTAssertTrue(standardAppeared)
+        let light = XCTAttachment(screenshot: app.screenshot())
+        light.name = "Today, standard text"
+        light.lifetime = .keepAlways
+        add(light)
+        app.terminate()
+
+        app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        launchShell(app)
+        let largeAppeared = title.waitForExistence(timeout: 10)
+        let largeHeight = title.frame.height
+        let messageAppeared = message.exists
+        let titleHittable = title.isHittable
+        XCTAssertTrue(largeAppeared)
+        XCTAssertTrue(messageAppeared)
+        XCTAssertTrue(titleHittable)
+        XCTAssertGreaterThan(largeHeight, standardHeight, "The title must grow at accessibility text sizes")
+        let dark = XCTAttachment(screenshot: app.screenshot())
+        dark.name = "Today, largest accessibility text"
+        dark.lifetime = .keepAlways
+        add(dark)
+    }
+}

@@ -1,0 +1,7 @@
+/tmp/p2-independent-prep/RecoveryReleaseProbe.swift:11:47: error: argument passed to call that takes no arguments
+ 9 | 
+10 | func debugCleanupMustNotExist(_ root: URL, _ id: UUID) throws {
+11 |     let staging = try ProtectedRecoveryStaging(syntheticRoot: root, protectionCheck: { _ in })
+   |                                               `- error: argument passed to call that takes no arguments
+12 |     _ = try staging.createSyntheticStage()
+13 |     try staging.cleanupSyntheticStage(id: id)

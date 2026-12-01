@@ -26,46 +26,47 @@ Use XcodeGen `project.yml` as the reviewed source for app/watch/extension target
 
 ## 3. Proposed repository layout
 
-These paths are implementation targets; they do not imply that files already exist.
+The [frontend](../frontend/README.md) and [backend](../backend/README.md) workspaces use the following production layout. P1 creates the first product targets. Root Contracts is shared and the synthetic study stays under Prototypes.
 
 ```text
-project.yml
-Apps/
-  iOS/FastingApp/                 composition root, lifecycle, routes, entitlements
-  iOS/FastingWidgets/             WidgetKit families, controls, Live Activity views
-  watchOS/FastingWatch/           companion navigation, command queue, snapshots
-  watchOS/FastingComplications/   WidgetKit watch families
-Packages/
-  ProductCore/
-    Sources/DomainTypes/         IDs, quantities, clocks, day policies, provenance
-    Sources/FastingDomain/       sessions, plans, overlap validation, commands
-    Sources/NutritionDomain/     meals, portions, totals, targets, draft revisions
-    Sources/MedicationDomain/    prescribed-course logs, symptom observations, reviewed estimate boundary
-    Sources/HabitsDomain/        water, restoration, goal versions, daily progress
-    Sources/ProgressDomain/      trends, comparisons, chart-ready values
-    Sources/MotivationDomain/    awards, streaks, challenges, qualification rules
-    Sources/GuidanceDomain/      reviewed policy, adaptation, content, coach tools
-  ProductData/
-    Sources/Persistence/         SwiftData models, mapper, store actor, migrations
-    Sources/Sync/                outbox, transport DTOs, cursor, conflicts
-    Sources/Account/             auth adapter, workspace lifecycle, consent state
-    Sources/Media/               protected local files, upload lifecycle, downloads
-  ProductPlatform/
-    Sources/HealthIntegration/   HealthKit queries, import ledger, write jobs
-    Sources/SurfaceIntegration/  widget snapshot, notifications, intent adapters
-    Sources/WatchBridge/         WatchConnectivity protocol and receipts
-    Sources/Intelligence/        Apple/model provider adapters, structured results
-  ProductDesign/
-    Sources/DesignSystem/        tokens, typography, components, motion, badges
-  ProductFeatures/
-    Sources/TodayFeature/
-    Sources/FoodFeature/         nested Today/global Add flow, not a tab
-    Sources/MeFeature/
-    Sources/ExploreFeature/
-    Sources/MedsFeature/          conditional medication root, reports, history and estimate detail
-    Sources/AccountFeature/
-    Sources/SharedLogging/
-Backend/
+frontend/
+  project.yml
+  Apps/
+    iOS/FastingApp/                 composition root, lifecycle, routes, entitlements
+    iOS/FastingWidgets/             WidgetKit families, controls, Live Activity views
+    watchOS/FastingWatch/           companion navigation, command queue, snapshots
+    watchOS/FastingComplications/   WidgetKit watch families
+  Packages/
+    ProductCore/
+      Sources/DomainTypes/         IDs, quantities, clocks, day policies, provenance
+      Sources/FastingDomain/       sessions, plans, overlap validation, commands
+      Sources/NutritionDomain/     meals, portions, totals, targets, draft revisions
+      Sources/MedicationDomain/    prescribed-course logs, symptom observations, reviewed estimate boundary
+      Sources/HabitsDomain/        water, restoration, goal versions, daily progress
+      Sources/ProgressDomain/      trends, comparisons, chart-ready values
+      Sources/MotivationDomain/    awards, streaks, challenges, qualification rules
+      Sources/GuidanceDomain/      reviewed policy, adaptation, content, coach tools
+    ProductData/
+      Sources/Persistence/         SwiftData models, mapper, store actor, migrations
+      Sources/Sync/                outbox, transport DTOs, cursor, conflicts
+      Sources/Account/             auth adapter, workspace lifecycle, consent state
+      Sources/Media/               protected local files, upload lifecycle, downloads
+    ProductPlatform/
+      Sources/HealthIntegration/   HealthKit queries, import ledger, write jobs
+      Sources/SurfaceIntegration/  widget snapshot, notifications, intent adapters
+      Sources/WatchBridge/         WatchConnectivity protocol and receipts
+      Sources/Intelligence/        Apple/model provider adapters, structured results
+    ProductDesign/
+      Sources/DesignSystem/        tokens, typography, components, motion, badges
+    ProductFeatures/
+      Sources/TodayFeature/
+      Sources/FoodFeature/         nested Today/global Add flow, not a tab
+      Sources/MeFeature/
+      Sources/ExploreFeature/
+      Sources/MedsFeature/          conditional medication root, reports, history and estimate detail
+      Sources/AccountFeature/
+      Sources/SharedLogging/
+backend/
   supabase/config.toml
   supabase/migrations/           immutable ordered SQL migrations
   supabase/functions/service/    /v1 route handlers and provider gateway

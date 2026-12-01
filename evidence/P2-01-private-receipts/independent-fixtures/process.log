@@ -1,0 +1,47 @@
+holder POST_SAVE_INDETERMINATE_LOCK_HELD
+holder exit 137 stdout  stderr Child process terminated with signal 9: Killed
+expect-v1-open-refused exit 0 stdout V1_OPEN_REJECTED stderr 
+expect-v1-sibling-refused exit 0 stdout V1_SIBLING_CREATION_REJECTED stderr 
+ACTUAL_V1_STORE_AND_SIDECARS_UNCHANGED ['.guest-repository.lock', 'GuestRepository.sqlite', 'GuestRepository.sqlite-shm', 'GuestRepository.sqlite-wal', 'repository.version']
+holder POST_SAVE_INDETERMINATE_LOCK_HELD
+expect-busy exit 0 stdout EXPECTED_BUSY stderr 
+holder exit 137 stdout  stderr Child process terminated with signal 9: Killed
+recover-and-apply exit 0 stdout CRASH_REPLAY_AND_CURRENT_RECORD_PASSED stderr 
+expect-identity-mismatch exit 0 stdout EXPECTED_IDENTITY_MISMATCH stderr 
+actual-save-failure exit 0 stdout ACTUAL_SAVE_FAILURE_INDETERMINATE_SIDECARS_RECHECKED
+SwiftData.DefaultStore save failed with error: Error Domain=NSCocoaErrorDomain Code=513 "The file couldn’t be saved because you don’t have permission." UserInfo={NSPersistentStoreOptions={
+    NSInferMappingModelAutomaticallyOption = 1;
+    NSMigratePersistentStoresAutomaticallyOption = 1;
+    NSPersistentHistoryTrackingKey = 1;
+    NSPersistentStoreRemoteChangeNotificationOptionKey = 1;
+    NSReadOnlyPersistentStoreOption = 1;
+}, reason=Unable to write to file opened Read Only., storeURL=/Users/tim/Library/Developer/CoreSimulator/Devices/853661FF-762B-4C3C-9207-60AFA2C95BF4/data/tmp/independent-private-receipts-0ee1b6cf-ea53-4e28-8f75-4c6c34bb12cf/normal-v2/GuestLocalRepositoryV2/GuestRepository.sqlite} stderr 
+verify-after-save-failure exit 0 stdout FAILED_SAVE_ROLLBACK_AND_RECONCILIATION_PASSED stderr 
+V2_RECEIPT_COLUMNS_WITHOUT_PAYLOAD_OR_TIME ['Z_PK', 'Z_ENT', 'Z_OPT', 'ZDIGESTVERSION', 'ZRESULTREVISION', 'ZCOMMANDID', 'ZRECORDID', 'ZSTATUS', 'ZWORKSPACEID', 'ZFINGERPRINT']
+NO_OUTBOX_OR_ACCOUNT_GENERATION_TABLE_OR_COLUMN ['ACHANGE', 'ATRANSACTION', 'ATRANSACTIONSTRING', 'ZRECEIPT', 'ZRECORD', 'ZREVISIONCLOCK', 'Z_METADATA', 'Z_MODELCACHE', 'Z_PRIMARYKEY']
+KNOWN_METADATA_AND_GUESSED_SYNTHETIC_PAYLOAD_REPRODUCE_UNKEYED_DIGEST
+prepare-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENCY_REJECTED_ROWS_PRESERVED latest-payload
+prepare-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENCY_REJECTED_ROWS_PRESERVED latest-updated-at
+prepare-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENCY_REJECTED_ROWS_PRESERVED latest-fingerprint
+prepare-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENCY_REJECTED_ROWS_PRESERVED missing-clock
+prepare-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENCY_REJECTED_ROWS_PRESERVED deleted-superseded-receipt
+prepare-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENCY_REJECTED_ROWS_PRESERVED unknown-record-version
+TASK_ROOT /Users/tim/Library/Developer/CoreSimulator/Devices/853661FF-762B-4C3C-9207-60AFA2C95BF4/data/tmp/independent-private-receipts-0ee1b6cf-ea53-4e28-8f75-4c6c34bb12cf

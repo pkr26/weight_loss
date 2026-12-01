@@ -1,0 +1,15 @@
+/tmp/p2-independent-prep/ReleaseSeamProbe.swift:5:34: error: argument passed to call that takes no arguments
+ 3 | 
+ 4 | func mustNotCompile() throws {
+ 5 |     _ = try ProtectedFixtureStore(syntheticDirectory: FileManager.default.temporaryDirectory,
+   |                                  `- error: argument passed to call that takes no arguments
+ 6 |                                   protectionCheck: { _ in })
+ 7 | }
+
+/tmp/p2-independent-prep/ReleaseSeamProbe.swift:10:21: error: value of type 'ProtectedFixtureStore' has no member 'writeSyntheticFixture'
+ 8 | 
+ 9 | func debugWriteMustNotCompile(_ store: ProtectedFixtureStore) async throws {
+10 |     try await store.writeSyntheticFixture(sequence: 1)
+   |                     `- error: value of type 'ProtectedFixtureStore' has no member 'writeSyntheticFixture'
+11 | }
+12 | 

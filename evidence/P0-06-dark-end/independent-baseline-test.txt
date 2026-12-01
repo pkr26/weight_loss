@@ -1,0 +1,50 @@
+P0-06 Dark appearance End independent baseline
+2026-11-29 | Xcode 27.2 (27B52) | macOS 27.0 (26A425)
+iPhone 17e | iOS Simulator 27.2 (24B8117), arm64 | 3B437ACD-676A-42F1-A43A-0FE9B307C4D8
+
+RED for visual acceptance. XCTest passed 2/2 with zero failures and skips.
+The pre-tap screenshot shows white Today surfaces, dark foreground text and
+a visibly truncated End suffix reading “navigation t…”. The screenshot
+invalidates the intended Dark appearance evidence and exposes visual clipping.
+
+Frozen inputs /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-implementation.vJwv0OA4op/Navigation
+Independent source /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent.gJug6wId30/Navigation
+The recursive copy matched the frozen source before build.
+56da7b0cc0e91be213b5549e48cca4e2623841909c016e2e53862e2fd4a62229  NativeUITests/NavigationStudyUITests.swift
+2ea82530e922f64a3e95595b1fb912fa470dfcc97acded9546a14cadf0876643  Sources/NavigationUI/NavigationStudyView.swift
+152807a19755d4f343924f8e0c2a87665bb62819e9ecfdbbd45358e8fd9443ba  PrototypeApp/NavigationStudyApp.swift
+a00dc3a1693c65396b39e354105ae044cfeb4f7704bade11a5413b82e06572df  project.yml
+8ebe6dda1e78a52f4f717cc633f213f3f4cb32634479a5f83b3deedbcf9b105e  NavigationStudy.xcodeproj/project.pbxproj
+
+Serial test command
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent.gJug6wId30/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent.gJug6wId30/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent.gJug6wId30/DarkEnd.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize -only-testing:NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize
+    t =     0.02s Setting appearance mode to Dark
+    t =    18.08s Setting appearance mode to Light
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize]' passed (20.337 seconds).
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testEndRemainsInViewAtLargestAccessibilityTextSize]' passed (14.969 seconds).
+Before xcrun simctl ui 3B437ACD-676A-42F1-A43A-0FE9B307C4D8 appearance
+light
+After xcrun simctl ui 3B437ACD-676A-42F1-A43A-0FE9B307C4D8 appearance
+light
+xcodebuild exit 0
+
+Pre-tap XCTest attachment geometry in points
+Largest-text End: (16.0, 543.6666666666666, 335.6666666666667, 201.33333333333337)
+Visible viewport: (0.0, 535.6666666666666, 390.0, 225.33333333333337)
+The accessibility frame was in the reported viewport. The image revealed
+text clipping inside the control despite passing its frame checks.
+
+Export commands from independent scratch directory
+xcrun xcresulttool get test-results summary --path DarkEnd.xcresult > apple-summary.json
+xcrun xcresulttool export attachments --path DarkEnd.xcresult --output-path exported-attachments --test-id 'NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize()'
+Xcode log /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent.gJug6wId30/xcodebuild.log
+Apple result bundle /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent.gJug6wId30/DarkEnd.xcresult
+
+Archived attachment and summary fingerprints
+699d8848869179c569a53252fa9a6da1e504c4da90882dbb7ca72e0219ceacb2  independent-baseline-apple-summary.json
+0604ded8d9373d38eb9a60899c5a91b3ac2c89dff7c2e795fccb3ac27c425f56  independent-baseline-geometry.txt
+6211924e838bf05cdbab0b6500df983d5ebf63714a4523e642460d0d5aa29b26  independent-baseline-rendered-light.png
+
+Scope was the iPhone 17e simulator in iOS 27.2. The test verifies the resolved
+largest text size against a smaller button baseline. VoiceOver and quantified
+contrast remain outside this test.

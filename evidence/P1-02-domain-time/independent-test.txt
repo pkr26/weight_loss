@@ -1,0 +1,77 @@
+Independent test: P1-02 domain Instant/Clock and proposed timestamp profile 0.2.0
+Result: GREEN for tested time representation, fixture compatibility and profile boundaries
+Date: 2026-11-29
+Tester: independent agent /root/tester
+
+A fresh copy of ProductCore, the complete v1 contracts, validator/test and
+changed decisions/data documentation was tested. All 30 frozen files matched
+workspace files after testing. Snapshot SHA-256:
+45531d6345fb9eb7b6a5fd26ebea63505f3f986b462e138c75b0070a6568737b frontend/Packages/ProductCore/Package.swift
+775b7a61587ddf52242cfcdeaed26932983e034f69fdda614b5153ddff44be6f frontend/Packages/ProductCore/Sources/DomainTypes/Clock.swift
+580ccf3974e8c706684bb3bc1096640a414af3735856449f4a9853e9f1246e6b frontend/Packages/ProductCore/Sources/DomainTypes/Identifiers.swift
+2a1dbf99f6580d652e403f09e06d3a5023b6224a8bc7d1c1db54c753ce071f2f frontend/Packages/ProductCore/Sources/DomainTypes/Instant.swift
+70e406f7e44bfec1d2256a2d7d9fdc1eb9ba0196414651760c26e2bdc0521de3 frontend/Packages/ProductCore/Tests/DomainTypesTests/IdentifierTests.swift
+3916a276e07183934e8f0b1db42a45fe3020914c59f0e02a9ad14a91dc631b40 frontend/Packages/ProductCore/Tests/DomainTypesTests/InstantTests.swift
+82c14e6405798149130c8b494bd87c89e5c53466ad1721000bb46df119559c77 Contracts/v1/fixtures/accepted.json
+0f0ec2f67b6869f48cc271c5913218fab95216dd465c14ee661465dfe0fe667d Contracts/v1/fixtures/account-unavailable.json
+ad6fcb30fc794b7c330f875b2a5f0d7e0130aa5389fd343163cac33becf8b9a0 Contracts/v1/fixtures/already-applied.json
+f67b3938972fcd88c4a6bdaf219cc6a2f22e7132c7750e13ac2752f7154d014e Contracts/v1/fixtures/blocked-dependency.json
+df7673d2fc60827f2110f4b54bbe260453a8f47ebf4745b7a87df2e6d1f75602 Contracts/v1/fixtures/conflict.json
+f02e27a8a72920f4f7b1059bd836de7171254654aff4d25492f4e75bed28d0b1 Contracts/v1/fixtures/consent-grant.json
+0bcaae3612843c5c826505bfbaf49b0c38d4384b39c8fb523a0d10ba4036f8e0 Contracts/v1/fixtures/consent-receipt.json
+dd1bf5492449219b8ea081691b1134be656b2fa05e19763da092ad52f8501261 Contracts/v1/fixtures/consent-required.json
+032647b87f8abacf1303acbe586fbf358e0bfde441a42112ee43e000ed1cd952 Contracts/v1/fixtures/consent-revoke.json
+297b39a88eaa50b72d2ea6c517faf110efeeb1dc767ae615c1b2640e5a93066e Contracts/v1/fixtures/erased-retry.json
+dfe0bba8749f41b54c6b6bbb0248fe61b5744ae871f4c6fcc0c0c433f7b2bd0a Contracts/v1/fixtures/fast-end-identical-retry.json
+0f505ac4efc021cf35044609a20d45a2c883c714f6c25e4bd04c192b2a60ce1c Contracts/v1/fixtures/fast-end-local-dependency.json
+dfe0bba8749f41b54c6b6bbb0248fe61b5744ae871f4c6fcc0c0c433f7b2bd0a Contracts/v1/fixtures/fast-end.json
+1cc1a06ec4e84877e869ab2d29e9b6f7233b988fac7467f1c96613d95e0c81e6 Contracts/v1/fixtures/generation-mismatch.json
+fe69cd2eef3dca682f768c5b7022a3e563e29a0fac87d704e9b92fc7c1ccb7f0 Contracts/v1/fixtures/invalid.json
+2762f237598faa83970cf0ab2ac1a08a5276727c40269f138c0d13a355680732 Contracts/v1/fixtures/safe-denied-error.json
+e2eede87704814db62181312c64d1e60bb6e9815f979eb2668f8056abf0762e2 Contracts/v1/fixtures/safe-retryable-error.json
+bd3b5548dfc0def15bcaee07e02c524848194d6b0e11e3d0ce0a3d7e8754a2e6 Contracts/v1/manifest.json
+49fc16654adcc5738a2afdba98167620b72980ca0b33579be55e3fcb84e8c34e Contracts/v1/openapi.json
+a9a7ea4c67a17f5863d3734cb44984055716b199505671795f8368e53cbc0448 Contracts/v1/service.schema.json
+71e8fabce2385c96c83f5b101716c79a14dec6d1515f2c53d9196f0cba9e8c9f scripts/tests/test_validate_contracts.py
+a673faed530c8a5fd3168bf8d2bfe2fcb03fd741a60dbf9fb84f706c239fde64 scripts/validate_contracts.py
+ed6f1f73d6f4da5501b0744f710cb6cf5113ba29468d0df32f4029b843ce914d docs/data-and-sync.md
+3b56aabd3b62407c9ad56f176e715645771f187ef3ba9f3b3c9860f2c99f8a91 docs/decisions.md
+
+Environment: Apple Swift 6.4.2, macOS host; Python 3 standard library.
+Commands ($workdir is a fresh temporary directory):
+rsync -a frontend/Packages/ProductCore/ "$workdir/package/"
+rsync -a Contracts/v1/ "$workdir/Contracts/v1/"
+# Copy scripts/validate_contracts.py and scripts/tests/test_validate_contracts.py
+# into the corresponding paths under $workdir.
+python3 evidence/P1-02-domain-time/generate-oracle.py "$workdir/dates.tsv"
+# Copy IndependentTimeTests.swift into the copied package's test directory and
+# update its absolute fixture/oracle paths to $workdir; similarly adjust paths in
+# schema-check.py before invoking it from $workdir.
+cd "$workdir/package"
+swift test --scratch-path "$workdir/build"
+cd "$workdir"
+python3 schema-check.py
+python3 -m unittest discover -s scripts/tests -p test_validate_contracts.py
+
+Results:
+- All 11 Swift XCTest cases passed (8 existing, 3 independent). An independent
+  Python datetime/calendar oracle supplied 239,976 first/last-of-month instants
+  over every Gregorian year 0001–9999, including leap and century boundaries.
+  Swift decoded exact epoch milliseconds, initialized from those milliseconds,
+  and encoded the same canonical wire string for each. Additional independent
+  checks covered real fixture timestamps, invalid precision, invalid calendar
+  dates, negative fractional millisecond flooring and a deterministic Clock.
+- The independent schema check and the existing Python schema validator agree
+  on year zero rejection, 0001/9999 acceptance, leap-second rejection, valid and
+  invalid leap-day behavior, non-UTC offsets and fractional precision. The
+  project's fixture suite accepted all 17 fixtures, and 40 contract validator
+  unit tests passed.
+- Manifest and OpenAPI versions and schema title consistently identify 0.2.0;
+  D042 and data-and-sync documentation describe the POSIX-style limitation.
+  A regex alone cannot validate calendar dates: the schema format checker and
+  Swift parser must also be used, as D042 specifies.
+
+Limitations: macOS-host tests only; not iOS/watch runtime, production service,
+all domain model behavior, security, or complete phase acceptance. A prior
+0.1.0 leap-second ambiguity was addressed in the reviewed proposed 0.2.0 profile;
+this result does not itself establish that any deployed client is compatible.

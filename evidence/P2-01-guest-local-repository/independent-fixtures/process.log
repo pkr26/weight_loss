@@ -1,0 +1,63 @@
+holder POST_SAVE_INDETERMINATE_LOCK_HELD
+expect-busy exit 0 stdout EXPECTED_BUSY stderr 
+holder exit 137 stdout  stderr Child process terminated with signal 9: Killed
+recover-and-apply exit 0 stdout CRASH_REPLAY_AND_GLOBAL_REVISION_PASSED stderr 
+expect-workspace-mismatch exit 0 stdout EXPECTED_IDENTITY_MISMATCH stderr 
+expect-device-mismatch exit 0 stdout EXPECTED_IDENTITY_MISMATCH stderr 
+MISMATCH_IDENTITIES_ORIGINAL_BYTES_UNCHANGED
+actual-save-failure exit 0 stdout ACTUAL_SAVE_FAILURE_INDETERMINATE_SIDECARS_RECHECKED
+SwiftData.DefaultStore save failed with error: Error Domain=NSCocoaErrorDomain Code=513 "The file couldn’t be saved because you don’t have permission." UserInfo={NSPersistentStoreOptions={
+    NSInferMappingModelAutomaticallyOption = 1;
+    NSMigratePersistentStoresAutomaticallyOption = 1;
+    NSPersistentHistoryTrackingKey = 1;
+    NSPersistentStoreRemoteChangeNotificationOptionKey = 1;
+    NSReadOnlyPersistentStoreOption = 1;
+}, reason=Unable to write to file opened Read Only., storeURL=/Users/tim/Library/Developer/CoreSimulator/Devices/21068CC8-5C3A-4DF6-92F5-A4E76B94E40F/data/tmp/independent-local-repo-55b9211c-478f-4ec0-9312-350d2a27d744/store/GuestRepository.sqlite} stderr 
+verify-after-save-failure exit 0 stdout FAILED_SAVE_ROLLBACK_AND_RECONCILIATION_PASSED stderr 
+audit-preflight exit 0 stdout PREFLIGHT_OWNER_AND_EXCLUSION_CHECKED|items=24|nil-protection=24 stderr 
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_MAX_CLOCK_RECORD_RECEIPT_UNCHANGED
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED missing-clock
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED clock-too-low
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED receipt-above-clock
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED malformed-command-id
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED malformed-fingerprint
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED unknown-record-version
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED foreign-record-workspace
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED record-receipt-disagree
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED duplicate-receipt-revision
+prepare-synthetic-attributes exit 0 stdout SYNTHETIC_ATTRIBUTES_PREPARED stderr 
+expect-corrupt-read exit 0 stdout INCONSISTENT_READ_REJECTED stderr 
+expect-corrupt-replay exit 0 stdout INCONSISTENT_REPLAY_REJECTED stderr 
+INCONSISTENT_SEMANTICS_REJECTED_WITH_ROWS_PRESERVED deleted-superseded-receipt
+DETACHED_SCHEMA_NO_OUTBOX_OR_ACCOUNT_GENERATION ['ACHANGE', 'ATRANSACTION', 'ATRANSACTIONSTRING', 'ZRECEIPT', 'ZRECORD', 'ZREVISIONCLOCK', 'Z_METADATA', 'Z_MODELCACHE', 'Z_PRIMARYKEY']
+TASK_ROOT /Users/tim/Library/Developer/CoreSimulator/Devices/21068CC8-5C3A-4DF6-92F5-A4E76B94E40F/data/tmp/independent-local-repo-55b9211c-478f-4ec0-9312-350d2a27d744

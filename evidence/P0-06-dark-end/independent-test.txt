@@ -1,0 +1,52 @@
+P0-06 Dark appearance End independent Debug visual retest
+2026-11-29 | Xcode 27.2 (27B52) | macOS 27.0 (26A425)
+iPhone 17e | iOS Simulator 27.2 (24B8117), arm64 | 3B437ACD-676A-42F1-A43A-0FE9B307C4D8
+
+GREEN on the named simulator for Debug Dark rendering and End activation.
+All three selected XCTest cases passed, with zero failures and skips.
+Visual inspection of the exact pre-tap PNG shows a dark Today surface with
+light foreground text. The entire two-line End sample fast label fits inside
+the red button. The earlier visual RED evidence remains archived separately.
+
+Frozen inputs /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-implementation.pi6GBaFmMX/Navigation
+Independent source /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent-visual.oIGU1mGuTm/Navigation
+Recursive comparison of the fresh copy against the frozen source exited 0.
+55e8f29bc29d8293de0d0444d12795fb40cbce7c59732fad44ddee9ef76024d9  NativeUITests/NavigationStudyUITests.swift
+b1b3fc32ab4bf613d8f7c2b1ab73c0d89bb7e544bb2cfcbf8513be01ed79166d  Sources/NavigationUI/NavigationStudyView.swift
+6f64cc1a9bc44f9ef76d55559387fc71b8d73a0e203b56c382bcbe8f3a3e6846  PrototypeApp/NavigationStudyApp.swift
+a00dc3a1693c65396b39e354105ae044cfeb4f7704bade11a5413b82e06572df  project.yml
+8ebe6dda1e78a52f4f717cc633f213f3f4cb32634479a5f83b3deedbcf9b105e  NavigationStudy.xcodeproj/project.pbxproj
+
+Serial test command
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent-visual.oIGU1mGuTm/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent-visual.oIGU1mGuTm/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent-visual.oIGU1mGuTm/DarkEnd.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize -only-testing:NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize -only-testing:NavigationStudyUITests/NavigationStudyUITests/testExplicitLayoutAndSyntheticEndAreDiscoverable
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize]' passed (18.559 seconds).
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testEndRemainsInViewAtLargestAccessibilityTextSize]' passed (17.074 seconds).
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testExplicitLayoutAndSyntheticEndAreDiscoverable]' passed (6.164 seconds).
+Before xcrun simctl ui 3B437ACD-676A-42F1-A43A-0FE9B307C4D8 appearance
+light
+After xcrun simctl ui 3B437ACD-676A-42F1-A43A-0FE9B307C4D8 appearance
+light
+xcodebuild exit 0
+
+Pre-tap XCTest attachment geometry in points
+Largest-text End: (16.0, 390.6666666666667, 316.66666666666663, 139.33333333333331)
+Visible viewport: (0.0, 382.6666666666667, 390.0, 378.3333333333332)
+Independent check confirms 316.67 × 139.33 points and full containment.
+
+Export commands from independent scratch directory
+xcrun xcresulttool get test-results summary --path DarkEnd.xcresult > apple-summary.json
+xcrun xcresulttool export attachments --path DarkEnd.xcresult --output-path exported-attachments --test-id 'NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize()'
+Xcode log /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent-visual.oIGU1mGuTm/xcodebuild.log
+Apple result bundle /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-independent-visual.oIGU1mGuTm/DarkEnd.xcresult
+
+Archived attachment and summary fingerprints
+617bd6682a4d64d07daeafa7058b9045069ecc9eb8f47401c7e44c81297c0b0d  independent-apple-summary.json
+587cbfb7c852a22b2b925c97bdfccc1d88486da80ef7a1b3df86ce0d83edee57  independent-geometry.txt
+cba08c1440d6690ac3f1c2db8a5acb09103aa4600b65ee8a0a71ebc04901d382  independent-dark.png
+
+XCTest used the Debug app launch environment to request Dark. The fixture
+checked effective SwiftUI Dark on both launches and effective accessibility5
+on the largest launch. Button growth was checked against a smaller button
+baseline. simctl reported Light both before and after.
+OS-level appearance propagation, VoiceOver, quantified contrast and physical
+device behavior remain unverified by this run.

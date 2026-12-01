@@ -1,16 +1,20 @@
 {
   "schema_version": "1.0.0",
-  "as_of": "2026-11-14",
+  "as_of": "2026-11-30",
   "project_state": "phase_0_blocked_after_reviewed_tools_and_synthetic_study_components",
   "active_phase": "P0",
-  "next_action": "Continue P0-05/P0-06: make full compatible Xcode, SDKs and runtime available, verify native compatibility, execute the 11 authored native tests and 16 protocol scenarios, obtain actual accessibility and participant findings and current mode-off/mode-on navigation evidence, then qualify the complete phase mutation scope. The CLI result is 136/136 with 46 scenarios and 80,644 assertions; P1-P8 remain not started.",
-  "native_application_exists": false,
+  "next_action": "Complete the remaining actionable P0 evidence and mutation gates before starting new work in P1, under the user clarification D045; keep the D037 VoiceOver deferral at P10-03.",
+  "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
   "phase_gates": [
     {
       "phase_id": "P0",
       "state": "blocked",
+      "mutation_evidence": {
+        "format": "mixed-v1",
+        "approval_file": "config/mutation-approval.P0.json"
+      },
       "required_work_packages": [
         "P0-01",
         "P0-02",
@@ -51,7 +55,33 @@
         "evidence/P0-06-protocol-fixtures/independent-contract-review.json",
         "evidence/P0-06-protocol-fixtures/independent-root-review.json",
         "evidence/P0-05-swift-mutation-repair/full-quality136.independent-review.json",
-        "evidence/P0-06-public-navigation-followup/independent-root-review.json"
+        "evidence/P0-06-public-navigation-followup/independent-root-review.json",
+        "evidence/P0-06-native-execution/toolchain.txt",
+        "evidence/P0-06-native-execution/final-xcresult-summary.json",
+        "evidence/P0-06-native-execution/independent-review.json",
+        "evidence/P0-06-native-focus-return/independent-review.json",
+        "evidence/P0-06-large-text-end/independent-review.json",
+        "evidence/P0-07-frontend-backend-layout/independent-checks.json",
+        "evidence/P0-06-meds-removal/independent-review.json",
+        "evidence/P0-05-local-backend-tools/independent-review.json",
+        "evidence/P0-05-python-core-current/independent-review.json",
+        "evidence/P0-05-minimum-ios-runtime/attempts.txt",
+        "evidence/P0-06-current-native-regression/final-xcresult-summary.json",
+        "evidence/P0-06-os-link-delivery/independent-test.txt",
+        "evidence/P0-05-detached-mutation-approval/independent-test.txt",
+        "evidence/P0-05-python-prerequisites/independent-test.txt",
+        "evidence/P0-06-dark-end/independent-test.txt",
+        "evidence/P0-05-native-mutation-control/independent-test.txt",
+        "evidence/P0-07-map-regressions/independent-test.txt",
+        "evidence/P0-06-latest-native-regression/independent-test.txt",
+        "evidence/P0-05-tool-dependencies/xcode-27-hosted-candidate.json",
+        "evidence/P0-06-system-appearance/independent-test.txt",
+        "evidence/P0-07-validator-current/independent-test.txt",
+        "evidence/P0-05-swiftui-inventory/independent-test.txt",
+        "evidence/P0-05-apple-ci-guard/independent-test.txt",
+        "evidence/P0-06-layout-contrast/independent-test.txt",
+        "evidence/P0-05-swiftui-inventory/active-campaign.json",
+        "evidence/P0-05-supabase-sdk-build/independent-test.txt"
       ],
       "reviewer": null
     },
@@ -342,6 +372,7 @@
     "config/toolchain.json",
     "config/dependency-candidates.json",
     "config/mutation-plan.P0.json",
+    "config/mutation-approval.P0.json",
     "scripts/doctor.py",
     "scripts/mutation_test.py",
     "scripts/phase_gate.py",
@@ -380,15 +411,15 @@
         "Markdown links, fences and gate namespaces"
       ]
     },
-    "native_tests": "not_run_full_Xcode_iOS_SDK_framework_runtime_absent;11_prepared_UI_tests_0_executions",
-    "backend_tests": "not_run_no_backend_schema_or_container_stack; isolated_empty_engine_readiness_verified_then_stopped",
-    "security_controls": "planned_not_implemented",
+    "native_tests": "19/19 passed on the corrected iPhone 17e iOS Simulator 27.2 build in the retained direct coverage run. The earlier two-worker baseline failure is preserved separately. Wider accessibility and participant evidence remain pending.",
+    "backend_tests": "Bounded offline raw-JSON, JWT identity, session-policy, synthetic Postgres schema and local migration checks have passed; see P1-04 component evidence. No deployed backend, request authorization, full RLS or integration acceptance is established.",
+    "security_controls": "Scoped protection, parsing, identity and reset-gate primitives have component evidence. Complete security controls and all full security-scenario acceptance remain unverified.",
     "clinical_review": "not_completed_including_medication_policy_and_models",
     "planning_validator_regressions": {
       "state": "passed",
-      "test_count": 55,
-      "evidence": "evidence/P0-continuation-2/script-tests.txt",
-      "scope": "55 planning-validator tests within134 current Python script tests; no native/backend acceptance"
+      "test_count": 59,
+      "evidence": "evidence/P0-07-validator-current/independent-test.txt",
+      "scope": "59 planning-validator tests, frozen content, and a scoped 168/170 mutation result. Product and whole-phase acceptance pending."
     },
     "p0_new_executable_tooling": {
       "state": "passed_component_scope_only",
@@ -530,6 +561,40 @@
       "root_visually_verified_full_navigation_image": true,
       "current_Meds_or_order_accepted": false,
       "evidence": "evidence/P0-06-public-navigation-followup/independent-root-review.json"
+    },
+    "native_simulator_suite": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "evidence/P0-05-swiftui-inventory/corrected-full-baseline-summary.json",
+      "component_reviews": [
+        "evidence/P0-06-native-execution/independent-review.json",
+        "evidence/P0-06-native-focus-return/independent-review.json",
+        "evidence/P0-06-large-text-end/independent-review.json",
+        "evidence/P0-06-meds-removal/independent-review.json",
+        "evidence/P0-06-os-link-delivery/independent-review.json",
+        "evidence/P0-06-dark-end/independent-review.json",
+        "evidence/P0-06-layout-contrast/independent-review.json"
+      ]
+    },
+    "native_os_link_suite": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "evidence/P0-06-os-link-delivery/independent-test.txt",
+      "review": "evidence/P0-06-os-link-delivery/independent-review.json"
+    },
+    "native_dark_end": {
+      "passed": 3,
+      "failed": 0,
+      "scope": "Largest-text dark rendering under a Debug launch fixture, largest-text default and ordinary End checks, iPhone 17e iOS Simulator 27.2. System-driven Dark appearance at largest text and wider coverage remain pending.",
+      "evidence": "evidence/P0-06-dark-end/independent-test.txt",
+      "screenshot": "evidence/P0-06-dark-end/independent-dark.png"
+    },
+    "native_release_system_appearance": {
+      "state": "passed_for_layout_chooser",
+      "scope": "Release layout chooser on fresh iPhone 17e iOS 27.2. Light baseline, warm flip to Dark and a cold Dark launch. Selected layout at largest text remains separate.",
+      "evidence": "evidence/P0-06-system-appearance/independent-test.txt"
     }
   },
   "notes": [
@@ -537,12 +602,12 @@
     "No production project, provider purchase, external messages, deployment or App Store submission was performed.",
     "Requirements and controls remain unverified until implementation evidence and review exist.",
     "November 14 execution began at P0; contract/threat/policy preparation has independent engineering review. No native/product requirements have implementation evidence.",
-    "The current mutation plan covers four new Python tools, explicitly declares incomplete phase scope, and cannot advance P0 regardless of its score.",
-    "The synthetic SwiftUI navigation study has source and real Foundation CLI invariant evidence; semantic iOS/SwiftUI/test-framework execution is blocked. No product functionality or phase completion is claimed.",
+    "The original four-tool Python plan is historical component evidence. The current native campaign is separate and whole-phase approval is pending.",
+    "The isolated SwiftUI study has host and simulator evidence. Product implementation is assigned to P1 and later phases.",
     "After the frozen planning-validator checkpoint, completed task claims were released and evidence metadata finalized. The exact tested113-input snapshot is archived; no phase gate was passed and complete-phase verification must be refreshed before advancement.",
     "Early continuation2 checkpoint adds fixed study flows and only a three-field UI dismissal receipt. Host43-scenario checks pass; no native process/protection/a11y/participant or production persistence acceptance. P0 OS/Watch requirement is a concrete plan, not prematurely required P9 physical execution.",
     "Current46-scenario host freeze and all136 defaultoperator points pass independent bounded review. Five model/persistence source files unchanged; initial100/136 failed report retained. This cannot pass UI/iOS/participant/source-order/completephase gates.",
-    "Continuation 2 work is handed off with no active path claims. Final checks: 134 script tests, 14 resource tests and 17 fixtures pass; 46 CLI scenarios and 136/136 supported mutations pass. Native execution and the full phase gate remain blocked; the P8 objective is unfinished."
+    "The archived Continuation 2 checkpoint predates Xcode restoration and the native simulator execution. Its 134 script tests and 136 host mutation results record that earlier snapshot."
   ],
   "review_summary": {
     "state": "completed_for_documentation",
@@ -587,15 +652,15 @@
     ]
   },
   "current_environment": {
-    "as_of": "2026-11-14",
-    "native_build_available": false,
-    "reason": "Active developer directory is CommandLineTools; xcodebuild fails. Historical Xcode observation must be re-established in P0-05.",
-    "evidence": "evidence/planning/2026-11-14-zero-research.json"
+    "as_of": "2026-11-29",
+    "native_build_available": true,
+    "reason": "Full Xcode 27.2 (27B52) is selected. Native NavigationStudy simulator build passed. iOS 27.2 runtime available. P0 platform, dependency and study gates remain open.",
+    "evidence": "evidence/P0-06-native-execution/toolchain.txt"
   },
   "navigation_alignment": {
     "as_of": "2026-11-14",
-    "user_choice": "Match features and closely follow Zero\u2019s navigation",
-    "decision_id": "D028",
+    "user_choice": "Match features and closely follow Zero’s navigation",
+    "decision_id": "D039",
     "base_destinations": [
       "Today",
       "Explore",
@@ -604,14 +669,20 @@
     "conditional_destination": "Meds",
     "mode_controls": "local-only explicit Settings preference",
     "source_evidence": "evidence/P0-06-navigation-alignment/sources.json",
-    "state": "documentation_review_completed_native_unverified",
+    "state": "approved_provisional_app_order_with_partial_native_evidence",
     "remaining_evidence": [
-      "Current exact tab order and Meds insertion",
-      "Native routing, draft/focus handling and accessibility/user prototype review"
+      "Exact Zero tab order and Meds insertion at later parity review",
+      "Remaining simulator protocol, accessibility and participant findings"
     ],
     "review_evidence": [
       "evidence/P0-06-navigation-alignment/contract-review.json",
       "evidence/P0-06-navigation-alignment/qa-review.json"
+    ],
+    "approved_provisional_order": [
+      "Today",
+      "Explore",
+      "Me",
+      "Meds when enabled"
     ]
   },
   "product_roadmap": {

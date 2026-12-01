@@ -78,6 +78,37 @@ source exclusion to inflate a score, phase skip, production deployment or paid
 service purchase. Reverting tooling cannot erase historical evidence. See the
 [execution plan](phase-execution.md) for restart and phase boundaries.
 
+## November 29, 2026 product and phase review
+
+**D035 · Accepted planning clarification.** Evaluate whether the app is easier to live with through task-level evidence for offline logging, familiar-meal correction, understandable progress and returning after interruption. The phase checkpoints exercise an account-free non-fasting or maintenance path and optional weight display using the existing `enh.local_guest`, `enh.meal_memory`, `enh.tracking_modes`, `progress.weight_tools` and `enh.weekly_review` requirements. Compare usability on equivalent tasks and document each app's access tier.
+
+The P8-06 dependency on P9-02 contradicted D033. P8-06 now verifies the phone and shared projection contract. P9-05 verifies that contract on signed Watch hardware, preserving Watch scope and P10 coverage. The planning validator rejects mandatory dependencies on later-phase packages. P0-05 owns whole-phase evidence qualification for Python and Swift, with P1-06 extending it to its applicable runtimes. A single complete phase rate strictly greater than 95% still governs advancement.
+
+This is a plan and validator change. Keep component reports archived with their original inputs and refresh affected reports for a future phase gate. See the [review handoff](handoffs/P0-product-plan-review-2026-11-29.md).
+
+**D036 · Execution through P10.** The November 29 request extends D033's implementation sequence to the Apple ecosystem and release readiness phases. Each component needs implementation checks, a separate code reviewer and a separate tester before the next task starts. Phase mutation and evidence gates remain in force. Candidate discovery follows the roadmap promotion process, and external publication and deployment use the documented authorization process. [Execution sequence](phase-execution.md)
+
+**D037 · Defer the physical iPhone VoiceOver walkthrough.** The November 29 request moves physical iPhone setup and the P0-NAV-13 VoiceOver walkthrough to P10-03. P0 still checks the applicable native focus, accessible labels, and simulator interactions. Leave P0-NAV-13 pending until the on-device walkthrough passes. Other P0 criteria and any independently specified earlier device or clinical checks retain their existing scope.
+
+**D038 · Separate production workspaces.** Native Apple projects and Swift packages belong under `frontend/`. Supabase services and migrations belong under `backend/`. The clients and services consume a shared versioned contract in root `Contracts/`. Production implementation uses these boundaries as each phase passes. The synthetic navigation study remains isolated under `Prototypes/`.
+
+**D039 · Approve the provisional app order.** Use Today, Explore, Me and optional last-position Meds in P1. Record exact Zero order and placement later under O013 before claiming that behavior matches. Validate our route behavior, conditional removal, draft recovery and accessibility under the existing criteria.
+
+**D040 · Store mutation approval separately from phase status.** P0 status points to the approval record containing the independently reviewed plan and report digests. The report may fingerprint phase status as a validator input, so recording approval leaves that input unchanged. The mutation threshold, package checks and evidence requirements remain in force. [Approval record](../config/mutation-approval.P0.json)
+
+**D041 · Continue implementation while earlier evidence is pending.** The user directed implementation of every phase without stopping. Implement the next independently testable component in phase order while keeping earlier unmet gates visible. Each component still requires a separate reviewer and tester. Phase completion retains the required evidence and mutation threshold.
+
+**D045 · November 30, 2026 user clarification: complete phases sequentially.**
+This supersedes D041's allowance to start later-phase components while earlier
+gates remain open. Work returns to the earliest unfinished phase, with separate
+implementation, independent review and independent testing for every component.
+Advance only when that phase's required evidence and mutation gate pass, except
+for specific user-approved deferrals such as D037. Preserve existing P1–P3 work
+and its bounded evidence; it does not establish phase completion. This changes
+execution order only and introduces no data migration or reduction in acceptance.
+
+**D042 · Proposed November 29, 2026: version the timestamp contract clarification.** The earlier `0.1.0` timestamp schema could accept RFC 3339 leap seconds in conforming schema validators, while the existing Python fixture validator rejected them. The Swift domain implementation also rejects them. Profile `0.2.0` narrows the proposed wire subset to Gregorian years 0001–9999 and seconds 00–59, with UTC `Z` and exactly three fractional digits. The alternative of accepting leap seconds would require a distinct representation and cross-runtime semantics that the current POSIX-style timestamp does not provide. This affects timestamp fields in the proposed shared fixtures and future consumers; every consumer must validate date-time format and real calendar dates as well as the schema pattern, because the pattern alone is insufficient. There is no deployed API or product data to migrate. Existing valid fixtures remain unchanged; reverting to `0.1.0` would restore the earlier broader schema and require a compatibility review before any consumer adoption. D032 and its historical review remain intact. The narrowed profile and its cross-runtime tests require independent review and testing before they are verified.
+
 ## Open decisions and evidence
 
 | ID | Owner | Required resolution | Latest gate affected |
@@ -103,3 +134,7 @@ service purchase. Reverting tooling cannot erase historical evidence. See the
 Create an ADR entry with a stable ID, status, date, problem, options considered, chosen behavior, affected requirements, migration and rollback consequences, and validation. The lead resolves routine technical tradeoffs within the user's scope. Clinical, security, editorial, and legal gates require evidence from the designated reviewer; an agent must not impersonate that qualification.
 
 Before changing a shared contract, notify its owners, list callers, update the canonical specification, and create compatibility tests. Keep implementation and documentation consistent in the same reviewed change. A later user instruction can supersede these choices; record the change and its downstream effects.
+
+**D043 · Proposed November 29, 2026: reject ambiguous raw JSON members.** The earlier proposed fixture profile did not specify duplicate JSON object names. Swift and Python parsers have been observed to select different duplicate values. Proposed profile `0.3.0` requires unique decoded object member names at every nesting depth and rejects non-JSON numeric constants and fractional or exponent numeric tokens that overflow binary64 to a non-finite value before schema validation. Plain integer tokens are limited to 1,024 decimal digits, excluding a leading minus; endpoint schemas impose their own field-specific bounds. Unpaired UTF-16 surrogate escapes are invalid in all strings and keys. Escaped-equivalent names are duplicates. JSON Schema cannot express this after parsing. The offline fixture harness enforces the rule; the Swift decoder must enforce it before this component is verified, and a future gateway must independently enforce it before authorization and validation. No gateway or deployed API exists in this workspace, and existing valid fixtures remain unchanged. This narrowing requires independent review, cross-runtime tests and refreshed mutation evidence; reverting it would restore ambiguous raw-wire behavior and requires compatibility review.
+
+**D044 · Proposed November 30, 2026: permit stopping without a reason.** The 0.3.0 proposed `fast.end` fixture profile required `end_reason`, while the local fasting-session domain allows an explicit safe stop without a reason. Profile `0.4.0` keeps `end_at` required and accepts an absent `end_reason`; if present, it must be one of the existing enum strings, and explicit null is invalid. No reason is invented, and stopping locally must not be blocked for lack of one. Existing valid fixtures remain unchanged and the command's `schema_version` remains 1. Older strict readers can reject new payloads without a reason, so any future deployment must coordinate acceptance and capability rollout before sending them. The Swift `FastEndPayload.endReason` property becomes optional: existing initializer calls with a reason remain valid, but source readers that assumed a nonoptional value must adapt. This profile has no deployed API, migration or existing real records; no authorization, sync, clinical or phase-gate claim follows. Independent cross-runtime review and testing are required.

@@ -1,0 +1,1041 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme RunningTimerIndependent -destination "platform=iOS Simulator,id=FB2F116B-E724-4339-9685-7BDC03910D88" -derivedDataPath /tmp/p3-history-list-independent/build -resultBundlePath /tmp/p3-history-list-independent/full.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ProductFeatures: /tmp/p3-history-list-independent/ProductFeatures
+  ProductDesign: /tmp/p3-history-list-independent/ProductDesign @ local
+  ProductCore: /tmp/p3-history-list-independent/ProductCore
+
+Writing result bundle at path:
+	/tmp/p3-history-list-independent/full.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (13 targets)
+    Target 'RunningTimerIndependentUITests' in project 'RunningTimerIndependent'
+        ➜ Explicit dependency on target 'RunningTimerIndependent' in project 'RunningTimerIndependent'
+    Target 'RunningTimerIndependent' in project 'RunningTimerIndependent'
+        ➜ Explicit dependency on target 'FastingHistoryFeature-product' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+    Target 'FastingHistoryFeature-product' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingHistoryFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'ProductFeatures_FastingHistoryFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingCorrectionFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DesignSystem-product' in project 'ProductDesign'
+    Target 'FastingHistoryFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'ProductFeatures_FastingHistoryFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingCorrectionFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DesignSystem-product' in project 'ProductDesign'
+    Target 'FastingCorrectionFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'ProductFeatures_FastingCorrectionFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DesignSystem-product' in project 'ProductDesign'
+    Target 'DesignSystem-product' in project 'ProductDesign'
+        ➜ Explicit dependency on target 'DesignSystem' in project 'ProductDesign'
+    Target 'DesignSystem' in project 'ProductDesign' (no dependencies)
+    Target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes' in project 'ProductCore' (no dependencies)
+    Target 'ProductFeatures_FastingCorrectionFeature' in project 'ProductFeatures' (no dependencies)
+    Target 'ProductFeatures_FastingHistoryFeature' in project 'ProductFeatures' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: d5eec5fd5d9e9c92a5368b15d6171dde
+Build description path: /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/XCBuildData/d5eec5fd5d9e9c92a5368b15d6171dde.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /tmp/p3-history-list-independent/build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /tmp/p3-history-list-independent/RunningTimerIndependent.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /tmp/p3-history-list-independent/build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+ProcessInfoPlistFile /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingHistoryFeature.bundle/Info.plist /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/ProductFeatures.build/Debug-iphonesimulator/ProductFeatures_FastingHistoryFeature-b.build/empty-ProductFeatures_FastingHistoryFeature.plist (in target 'ProductFeatures_FastingHistoryFeature' from project 'ProductFeatures')
+    cd /tmp/p3-history-list-independent/ProductFeatures
+    builtin-infoPlistUtility /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/ProductFeatures.build/Debug-iphonesimulator/ProductFeatures_FastingHistoryFeature-b.build/empty-ProductFeatures_FastingHistoryFeature.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingHistoryFeature.bundle/Info.plist
+
+ProcessInfoPlistFile /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle/Info.plist /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/ProductFeatures.build/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature-b.build/empty-ProductFeatures_FastingCorrectionFeature.plist (in target 'ProductFeatures_FastingCorrectionFeature' from project 'ProductFeatures')
+    cd /tmp/p3-history-list-independent/ProductFeatures
+    builtin-infoPlistUtility /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/ProductFeatures.build/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature-b.build/empty-ProductFeatures_FastingCorrectionFeature.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle/Info.plist
+
+Copy /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/ProductFeatures_FastingHistoryFeature.bundle /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingHistoryFeature.bundle (in target 'RunningTimerIndependent' from project 'RunningTimerIndependent')
+    cd /tmp/p3-history-list-independent
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingHistoryFeature.bundle /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app
+
+CopySwiftLibs /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app (in target 'RunningTimerIndependent' from project 'RunningTimerIndependent')
+    cd /tmp/p3-history-list-independent
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/RunningTimerIndependent.debug.dylib --scan-folder /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Frameworks --scan-folder /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/PlugIns --scan-folder /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/SystemExtensions --scan-folder /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependent.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+Copy /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/ProductFeatures_FastingCorrectionFeature.bundle /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle (in target 'RunningTimerIndependent' from project 'RunningTimerIndependent')
+    cd /tmp/p3-history-list-independent
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app
+
+ProcessInfoPlistFile /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Info.plist /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependent.build/empty-RunningTimerIndependent.plist (in target 'RunningTimerIndependent' from project 'RunningTimerIndependent')
+    cd /tmp/p3-history-list-independent
+    builtin-infoPlistUtility /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependent.build/empty-RunningTimerIndependent.plist -producttype com.apple.product-type.application -genpkginfo /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/ProductFeatures_FastingCorrectionFeature.bundle -scanforprivacyfile /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/ProductFeatures_FastingHistoryFeature.bundle -o /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Info.plist
+
+ProcessInfoPlistFile /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/Info.plist /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/empty-RunningTimerIndependentUITests.plist (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-history-list-independent
+    builtin-infoPlistUtility /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/empty-RunningTimerIndependentUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/p3-history-list-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/Info.plist
+
+PruneExplicitPrecompiledModules /tmp/p3-history-list-independent/build/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/p3-history-list-independent/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+2026-11-30 19:51:56.108591-0700 RunningTimerIndependentUITests-Runner[27311:2878483] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-11-30 19:52:03.254.
+Test Suite 'RunningTimerIndependentUITests.xctest' started at 2026-11-30 19:52:03.255.
+Test Suite 'IndependentUITests' started at 2026-11-30 19:52:03.255.
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testActiveEndFromCompletedAndLatestAfterChange]' started.
+    t =     0.01s Start Test at 2026-11-30 19:52:03.263
+    t =     0.06s Set Up
+    t =     0.07s Open dev.local.RunningTimerIndependent
+    t =     0.07s     Launch dev.local.RunningTimerIndependent
+2026-11-30 19:52:03.838 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:52:03.838 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[27311]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1057c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105c0c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.17s         Setting up automation session
+    t =     4.73s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.25s Waiting 8.0s for "history.row.1" Button to exist
+    t =     7.34s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =     7.34s         Checking existence of `"history.row.1" Button`
+    t =     7.46s Find the "history.row.1" Button
+    t =     7.57s Tap "history.row.1" Button
+    t =     7.57s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.57s     Find the "history.row.1" Button
+    t =     7.59s     Check for interrupting elements affecting "history.row.1" Button
+    t =     7.61s     Synthesize event
+    t =     7.91s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.95s Waiting 5.0s for "correction.confirm" Button to exist
+    t =     9.03s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =     9.03s         Checking existence of `"correction.confirm" Button`
+    t =     9.05s Tap "probe.change" Button
+    t =     9.05s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.06s     Find the "probe.change" Button
+    t =     9.08s     Check for interrupting elements affecting "probe.change" Button
+    t =     9.12s     Synthesize event
+    t =     9.43s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.43s Waiting 5.0s for "history.stale" StaticText to exist
+    t =    10.52s     Checking `Expect predicate `existsNoRetry == 1` for object "history.stale" StaticText`
+    t =    10.52s         Checking existence of `"history.stale" StaticText`
+    t =    10.55s Find the "history.end" Button
+    t =    10.59s Tap "history.end" Button
+    t =    10.59s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.59s     Find the "history.end" Button
+    t =    10.61s     Check for interrupting elements affecting "history.end" Button
+    t =    10.63s     Synthesize event
+    t =    10.92s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.93s Find the "probe.counts" StaticText
+    t =    10.96s Find the "probe.counts" StaticText
+    t =    10.96s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testActiveEndFromCompletedAndLatestAfterChange]' passed (11.205 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCancelReturnsToList]' started.
+    t =     0.00s Start Test at 2026-11-30 19:52:14.469
+    t =     0.02s Set Up
+    t =     0.02s Open dev.local.RunningTimerIndependent
+    t =     0.02s     Launch dev.local.RunningTimerIndependent
+    t =     0.02s         Terminate dev.local.RunningTimerIndependent:27564
+2026-11-30 19:52:15.497 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:52:15.497 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.28s         Setting up automation session
+    t =     4.09s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.37s Waiting 8.0s for "history.row.1" Button to exist
+    t =     6.46s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =     6.46s         Checking existence of `"history.row.1" Button`
+    t =     6.51s Find the "history.row.1" Button
+    t =     6.57s Tap "history.row.1" Button
+    t =     6.57s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.57s     Find the "history.row.1" Button
+    t =     6.59s     Check for interrupting elements affecting "history.row.1" Button
+    t =     6.61s     Synthesize event
+    t =     6.92s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.93s Waiting 5.0s for "correction.confirm" Button to exist
+    t =     8.02s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =     8.02s         Checking existence of `"correction.confirm" Button`
+    t =     8.06s Find the "correction.cancel" Button
+    t =     8.11s Swipe up Target Application 'dev.local.RunningTimerIndependent'
+    t =     8.11s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.12s     Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =     8.16s     Check for interrupting elements affecting "RunningTimerIndependent" Application
+    t =     8.19s     Synthesize event
+    t =     8.63s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.32s Tap "correction.cancel" Button
+    t =     9.32s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.32s     Find the "correction.cancel" Button
+    t =     9.35s     Check for interrupting elements affecting "correction.cancel" Button
+    t =     9.37s     Synthesize event
+    t =     9.67s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.68s Waiting 5.0s for "history.row.1" Button to exist
+    t =    10.77s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =    10.77s         Checking existence of `"history.row.1" Button`
+    t =    10.80s Find the "probe.counts" StaticText
+    t =    10.82s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCancelReturnsToList]' passed (11.074 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testEmpty]' started.
+    t =     0.00s Start Test at 2026-11-30 19:52:25.543
+    t =     0.02s Set Up
+    t =     0.02s Open dev.local.RunningTimerIndependent
+    t =     0.02s     Launch dev.local.RunningTimerIndependent
+    t =     0.02s         Terminate dev.local.RunningTimerIndependent:27790
+2026-11-30 19:52:26.627 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:52:26.627 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.30s         Setting up automation session
+    t =     4.18s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.57s Waiting 5.0s for "history.empty" StaticText to exist
+    t =     6.66s     Checking `Expect predicate `existsNoRetry == 1` for object "history.empty" StaticText`
+    t =     6.66s         Checking existence of `"history.empty" StaticText`
+    t =     6.70s Checking existence of `"history.end" Button`
+    t =     6.72s Get number of matches for: Elements matching predicate '"history.row.0" IN identifiers'
+    t =     6.73s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testEmpty]' passed (6.958 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testLargeStaleWarningAndPinnedEnd]' started.
+    t =     0.00s Start Test at 2026-11-30 19:52:32.502
+    t =     0.01s Set Up
+    t =     0.02s Open dev.local.RunningTimerIndependent
+    t =     0.02s     Launch dev.local.RunningTimerIndependent
+    t =     0.02s         Terminate dev.local.RunningTimerIndependent:27860
+2026-11-30 19:52:33.547 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:52:33.547 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.26s         Setting up automation session
+    t =     3.73s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.05s Waiting 8.0s for "history.row.0" Button to exist
+    t =     6.13s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.0" Button`
+    t =     6.13s         Checking existence of `"history.row.0" Button`
+    t =     6.17s Find the "history.row.0" Button
+    t =     6.21s Tap "history.row.0" Button
+    t =     6.21s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.21s     Find the "history.row.0" Button
+    t =     6.23s     Check for interrupting elements affecting "history.row.0" Button
+    t =     6.24s     Synthesize event
+    t =     6.53s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.53s Waiting 5.0s for "correction.confirm" Button to exist
+    t =     7.61s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =     7.61s         Checking existence of `"correction.confirm" Button`
+    t =     7.63s Tap "probe.warning" Button
+    t =     7.63s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.63s     Find the "probe.warning" Button
+    t =     7.65s     Check for interrupting elements affecting "probe.warning" Button
+    t =     7.66s     Synthesize event
+    t =     7.96s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.96s Tap "probe.change" Button
+    t =     7.96s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.96s     Find the "probe.change" Button
+    t =     7.98s     Check for interrupting elements affecting "probe.change" Button
+    t =     8.01s     Synthesize event
+    t =     8.29s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.30s Waiting 5.0s for "history.stale" StaticText to exist
+    t =     9.34s     Checking `Expect predicate `existsNoRetry == 1` for object "history.stale" StaticText`
+    t =     9.34s         Checking existence of `"history.stale" StaticText`
+    t =     9.35s Find the "history.warning" StaticText
+    t =     9.37s Find the "history.end" Button
+    t =     9.39s Find the "history.warning" StaticText
+    t =     9.40s Find the "history.end" Button
+    t =     9.50s Added attachment named 'history-stale-large-warning'
+    t =     9.50s Tap "history.end" Button
+    t =     9.50s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.50s     Find the "history.end" Button
+    t =     9.51s     Check for interrupting elements affecting "history.end" Button
+    t =     9.53s     Synthesize event
+    t =     9.82s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.82s Find the "probe.counts" StaticText
+    t =     9.83s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testLargeStaleWarningAndPinnedEnd]' passed (10.045 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testLargeWarningAndPinnedEnd]' started.
+    t =     0.00s Start Test at 2026-11-30 19:52:42.547
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:27940
+2026-11-30 19:52:43.565 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:52:43.565 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.85s         Setting up automation session
+    t =     4.31s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.66s Tap "probe.warning" Button
+    t =     5.66s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.66s     Find the "probe.warning" Button
+    t =     5.77s     Check for interrupting elements affecting "probe.warning" Button
+    t =     5.79s     Synthesize event
+    t =     6.11s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.11s Tap "probe.warning" Button
+    t =     6.11s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.11s     Find the "probe.warning" Button
+    t =     6.13s     Check for interrupting elements affecting "probe.warning" Button
+    t =     6.15s     Synthesize event
+    t =     6.44s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.45s Waiting 5.0s for "history.warning" StaticText to exist
+    t =     7.53s     Checking `Expect predicate `existsNoRetry == 1` for object "history.warning" StaticText`
+    t =     7.53s         Checking existence of `"history.warning" StaticText`
+    t =     7.54s Find the "history.warning" StaticText
+    t =     7.57s Find the "history.end" Button
+    t =     8.59s     Find the "history.end" Button (retry 1)
+    t =     9.61s     Find the "history.end" Button (retry 2)
+/tmp/p3-history-list-independent/UITests/IndependentUITests.swift:50: error: -[RunningTimerIndependentUITests.IndependentUITests testLargeWarningAndPinnedEnd] : XCTAssertTrue failed
+    t =     9.87s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testLargeWarningAndPinnedEnd]' failed (10.107 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testOrderSelectionAndProposal]' started.
+    t =     0.00s Start Test at 2026-11-30 19:52:52.654
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:28038
+2026-11-30 19:52:53.762 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:52:53.762 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.32s         Setting up automation session
+    t =     3.86s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.21s Waiting 5.0s for "history.row.0" Button to exist
+    t =     6.29s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.0" Button`
+    t =     6.29s         Checking existence of `"history.row.0" Button`
+    t =     6.33s Checking existence of `"history.row.1" Button`
+    t =     6.34s Checking existence of `"history.row.2" Button`
+    t =     6.35s Find the "history.row.0" Button
+    t =     6.36s Find the "history.row.1" Button
+    t =     6.37s Find the "history.row.2" Button
+ROWS: In progress, Start: Jan 15, 2024  16:34:56.789 UTC−05:00:00, Edit times | Completed, Start: Jan 15, 2024  14:34:56.789 UTC−05:00:00, End: Jan 15, 2024  15:34:56.789 UTC−05:00:00, Edit times | Completed, Start: Jan 15, 2024  12:34:56.789 UTC−05:00:00, End: Jan 15, 2024  13:34:56.789 UTC−05:00:00, Edit times
+    t =     6.39s Find the "history.row.0" Button
+    t =     6.40s Find the "history.row.0" Button
+    t =     6.41s Find the "history.row.0" Button
+    t =     6.43s Find the "history.row.0" Button
+    t =     6.44s Find the "history.row.1" Button
+    t =     6.46s Find the "history.row.2" Button
+    t =     6.47s Waiting 8.0s for "history.row.1" Button to exist
+    t =     7.55s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =     7.55s         Checking existence of `"history.row.1" Button`
+    t =     7.58s Find the "history.row.1" Button
+    t =     7.64s Tap "history.row.1" Button
+    t =     7.64s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.65s     Find the "history.row.1" Button
+    t =     7.67s     Check for interrupting elements affecting "history.row.1" Button
+    t =     7.69s     Synthesize event
+    t =     7.99s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.00s Waiting 5.0s for "correction.confirm" Button to exist
+    t =     9.06s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =     9.07s         Checking existence of `"correction.confirm" Button`
+    t =     9.09s Waiting 8.0s for "correction.start.offset" Button to exist
+    t =    10.15s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    10.15s         Checking existence of `"correction.start.offset" Button`
+    t =    10.18s Find the "correction.start.offset" Button
+    t =    10.21s Tap "correction.start.offset" Button
+    t =    10.21s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.21s     Find the "correction.start.offset" Button
+    t =    10.23s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    10.26s     Synthesize event
+    t =    10.56s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.64s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    11.70s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    11.70s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    11.80s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    11.80s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.88s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    11.92s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    11.94s     Synthesize event
+    t =    12.24s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    13.68s Waiting 8.0s for "correction.finish.offset" Button to exist
+    t =    14.76s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.finish.offset" Button`
+    t =    14.76s         Checking existence of `"correction.finish.offset" Button`
+    t =    14.78s Find the "correction.finish.offset" Button
+    t =    14.81s Swipe up Target Application 'dev.local.RunningTimerIndependent'
+    t =    14.81s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    14.81s     Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =    14.83s     Check for interrupting elements affecting "RunningTimerIndependent" Application
+    t =    14.84s     Synthesize event
+    t =    15.26s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    16.00s Tap "correction.finish.offset" Button
+    t =    16.00s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    16.00s     Find the "correction.finish.offset" Button
+    t =    16.02s     Check for interrupting elements affecting "correction.finish.offset" Button
+    t =    16.04s     Synthesize event
+    t =    16.34s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    17.46s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    18.50s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    18.50s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    18.56s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    18.56s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    18.57s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    18.62s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    18.64s     Synthesize event
+    t =    18.93s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    20.36s Find the "correction.confirm" Button
+    t =    20.39s Tap "correction.confirm" Button
+    t =    20.39s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    20.39s     Find the "correction.confirm" Button
+    t =    20.41s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    20.43s     Synthesize event
+    t =    20.73s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    20.73s Waiting 8.0s for "history.submitted" StaticText to exist
+    t =    21.80s     Checking `Expect predicate `existsNoRetry == 1` for object "history.submitted" StaticText`
+    t =    21.80s         Checking existence of `"history.submitted" StaticText`
+    t =    21.81s Find the "probe.counts" StaticText
+    t =    21.82s Find the "history.submitted" StaticText
+    t =    21.83s Tap "history.back" Button
+    t =    21.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    21.83s     Find the "history.back" Button
+    t =    21.85s     Check for interrupting elements affecting "history.back" Button
+    t =    21.86s     Synthesize event
+    t =    22.15s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    22.16s Checking existence of `"history.row.1" Button`
+    t =    22.17s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testOrderSelectionAndProposal]' passed (22.393 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testPendingConfirmInvalidatedByHistoryAndOtherInputs]' started.
+    t =     0.00s Start Test at 2026-11-30 19:53:15.047
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:28115
+2026-11-30 19:53:16.145 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:53:16.145 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.31s         Setting up automation session
+    t =     3.86s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.16s Waiting 8.0s for "history.row.1" Button to exist
+    t =     6.22s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =     6.22s         Checking existence of `"history.row.1" Button`
+    t =     6.31s Find the "history.row.1" Button
+    t =     6.38s Tap "history.row.1" Button
+    t =     6.38s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.38s     Find the "history.row.1" Button
+    t =     6.40s     Check for interrupting elements affecting "history.row.1" Button
+    t =     6.41s     Synthesize event
+    t =     6.71s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.76s Waiting 5.0s for "correction.confirm" Button to exist
+    t =     7.84s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =     7.84s         Checking existence of `"correction.confirm" Button`
+    t =     7.87s Waiting 8.0s for "correction.start.offset" Button to exist
+    t =     8.96s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =     8.96s         Checking existence of `"correction.start.offset" Button`
+    t =     8.97s Find the "correction.start.offset" Button
+    t =     9.01s Tap "correction.start.offset" Button
+    t =     9.01s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.01s     Find the "correction.start.offset" Button
+    t =     9.02s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =     9.04s     Synthesize event
+    t =     9.34s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.53s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    11.59s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    11.59s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    11.65s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    11.65s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.65s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    11.69s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    11.71s     Synthesize event
+    t =    12.00s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    13.43s Waiting 8.0s for "correction.finish.offset" Button to exist
+    t =    14.48s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.finish.offset" Button`
+    t =    14.48s         Checking existence of `"correction.finish.offset" Button`
+    t =    14.50s Find the "correction.finish.offset" Button
+    t =    14.53s Swipe up Target Application 'dev.local.RunningTimerIndependent'
+    t =    14.53s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    14.53s     Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =    14.54s     Check for interrupting elements affecting "RunningTimerIndependent" Application
+    t =    14.55s     Synthesize event
+    t =    14.98s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    15.70s Tap "correction.finish.offset" Button
+    t =    15.70s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    15.70s     Find the "correction.finish.offset" Button
+    t =    15.72s     Check for interrupting elements affecting "correction.finish.offset" Button
+    t =    15.74s     Synthesize event
+    t =    16.04s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    17.13s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    18.20s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    18.20s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    18.25s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    18.25s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    18.25s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    18.30s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    18.32s     Synthesize event
+    t =    18.61s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    20.03s Find the "correction.confirm" Button
+    t =    20.06s Find the "correction.confirm" Button
+    t =    20.08s Tap "correction.confirm" Button
+    t =    20.08s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    20.08s     Find the "correction.confirm" Button
+    t =    20.10s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    20.12s     Synthesize event
+    t =    20.41s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    21.49s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    21.49s     Find the "probe.counts" StaticText
+    t =    21.51s Tap "probe.change" Button
+    t =    21.51s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    21.51s     Find the "probe.change" Button
+    t =    21.53s     Check for interrupting elements affecting "probe.change" Button
+    t =    21.55s     Synthesize event
+    t =    21.84s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    21.84s Tap "probe.revert" Button
+    t =    21.84s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    21.84s     Find the "probe.revert" Button
+    t =    21.85s     Check for interrupting elements affecting "probe.revert" Button
+    t =    21.87s     Synthesize event
+    t =    22.17s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    22.17s Tap "probe.release" Button
+    t =    22.17s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    22.17s     Find the "probe.release" Button
+    t =    22.19s     Check for interrupting elements affecting "probe.release" Button
+    t =    22.20s     Synthesize event
+    t =    22.50s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    24.51s Find the "probe.counts" StaticText
+    t =    24.52s Terminate dev.local.RunningTimerIndependent:28380
+    t =    25.62s Open dev.local.RunningTimerIndependent
+    t =    25.62s     Launch dev.local.RunningTimerIndependent
+2026-11-30 19:53:40.667 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:53:40.667 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    25.83s         Setting up automation session
+    t =    28.53s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    29.88s Waiting 8.0s for "history.row.1" Button to exist
+    t =    30.92s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =    30.92s         Checking existence of `"history.row.1" Button`
+    t =    31.07s Find the "history.row.1" Button
+    t =    31.12s Tap "history.row.1" Button
+    t =    31.12s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    31.12s     Find the "history.row.1" Button
+    t =    31.13s     Check for interrupting elements affecting "history.row.1" Button
+    t =    31.15s     Synthesize event
+    t =    31.44s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    31.44s Waiting 5.0s for "correction.confirm" Button to exist
+    t =    32.50s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =    32.50s         Checking existence of `"correction.confirm" Button`
+    t =    32.52s Waiting 8.0s for "correction.start.offset" Button to exist
+    t =    33.60s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    33.60s         Checking existence of `"correction.start.offset" Button`
+    t =    33.61s Find the "correction.start.offset" Button
+    t =    33.64s Tap "correction.start.offset" Button
+    t =    33.64s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    33.64s     Find the "correction.start.offset" Button
+    t =    33.66s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    33.68s     Synthesize event
+    t =    33.97s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    35.13s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    36.21s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    36.21s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    36.26s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    36.26s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    36.27s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    36.31s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    36.44s     Synthesize event
+    t =    36.73s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    38.15s Waiting 8.0s for "correction.finish.offset" Button to exist
+    t =    39.21s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.finish.offset" Button`
+    t =    39.21s         Checking existence of `"correction.finish.offset" Button`
+    t =    39.23s Find the "correction.finish.offset" Button
+    t =    39.26s Swipe up Target Application 'dev.local.RunningTimerIndependent'
+    t =    39.26s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    39.26s     Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =    39.27s     Check for interrupting elements affecting "RunningTimerIndependent" Application
+    t =    39.29s     Synthesize event
+    t =    39.71s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    40.43s Tap "correction.finish.offset" Button
+    t =    40.43s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    40.43s     Find the "correction.finish.offset" Button
+    t =    40.45s     Check for interrupting elements affecting "correction.finish.offset" Button
+    t =    40.47s     Synthesize event
+    t =    40.76s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    41.86s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    42.92s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    42.92s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    42.97s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    42.97s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    42.97s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    43.01s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    43.03s     Synthesize event
+    t =    43.32s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    44.75s Find the "correction.confirm" Button
+    t =    44.78s Find the "correction.confirm" Button
+    t =    44.79s Tap "correction.confirm" Button
+    t =    44.79s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    44.79s     Find the "correction.confirm" Button
+    t =    44.81s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    44.83s     Synthesize event
+    t =    45.13s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    46.18s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    46.18s     Find the "probe.counts" StaticText
+    t =    46.20s Tap "probe.change" Button
+    t =    46.20s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    46.20s     Find the "probe.change" Button
+    t =    46.22s     Check for interrupting elements affecting "probe.change" Button
+    t =    46.23s     Synthesize event
+    t =    46.53s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    46.53s Tap "probe.revert" Button
+    t =    46.53s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    46.53s     Find the "probe.revert" Button
+    t =    46.55s     Check for interrupting elements affecting "probe.revert" Button
+    t =    46.56s     Synthesize event
+    t =    46.85s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    46.85s Tap "probe.release" Button
+    t =    46.85s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    46.86s     Find the "probe.release" Button
+    t =    46.88s     Check for interrupting elements affecting "probe.release" Button
+    t =    46.90s     Synthesize event
+    t =    47.19s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    49.20s Find the "probe.counts" StaticText
+    t =    49.21s Terminate dev.local.RunningTimerIndependent:28648
+    t =    50.28s Open dev.local.RunningTimerIndependent
+    t =    50.28s     Launch dev.local.RunningTimerIndependent
+2026-11-30 19:54:05.326 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:54:05.326 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    50.48s         Setting up automation session
+    t =    52.77s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    54.04s Waiting 8.0s for "history.row.1" Button to exist
+    t =    55.10s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =    55.10s         Checking existence of `"history.row.1" Button`
+    t =    55.14s Find the "history.row.1" Button
+    t =    55.19s Tap "history.row.1" Button
+    t =    55.19s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    55.19s     Find the "history.row.1" Button
+    t =    55.20s     Check for interrupting elements affecting "history.row.1" Button
+    t =    55.22s     Synthesize event
+    t =    55.52s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    55.52s Waiting 5.0s for "correction.confirm" Button to exist
+    t =    56.60s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =    56.60s         Checking existence of `"correction.confirm" Button`
+    t =    56.62s Waiting 8.0s for "correction.start.offset" Button to exist
+    t =    57.70s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    57.70s         Checking existence of `"correction.start.offset" Button`
+    t =    57.71s Find the "correction.start.offset" Button
+    t =    57.74s Tap "correction.start.offset" Button
+    t =    57.74s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    57.74s     Find the "correction.start.offset" Button
+    t =    57.76s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    57.78s     Synthesize event
+    t =    58.07s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    59.27s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    60.34s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    60.34s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    60.40s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    60.40s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    60.40s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    60.44s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    60.47s     Synthesize event
+    t =    60.76s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    62.18s Waiting 8.0s for "correction.finish.offset" Button to exist
+    t =    63.25s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.finish.offset" Button`
+    t =    63.25s         Checking existence of `"correction.finish.offset" Button`
+    t =    63.27s Find the "correction.finish.offset" Button
+    t =    63.30s Swipe up Target Application 'dev.local.RunningTimerIndependent'
+    t =    63.30s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    63.30s     Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =    63.31s     Check for interrupting elements affecting "RunningTimerIndependent" Application
+    t =    63.33s     Synthesize event
+    t =    63.75s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    64.47s Tap "correction.finish.offset" Button
+    t =    64.47s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    64.47s     Find the "correction.finish.offset" Button
+    t =    64.49s     Check for interrupting elements affecting "correction.finish.offset" Button
+    t =    64.50s     Synthesize event
+    t =    64.80s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    65.90s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    66.96s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    66.96s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    67.01s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    67.01s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    67.01s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    67.06s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    67.08s     Synthesize event
+    t =    67.37s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    68.80s Find the "correction.confirm" Button
+    t =    68.83s Find the "correction.confirm" Button
+    t =    68.85s Tap "correction.confirm" Button
+    t =    68.85s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    68.85s     Find the "correction.confirm" Button
+    t =    68.87s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    68.89s     Synthesize event
+    t =    69.18s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    70.22s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    70.22s     Find the "probe.counts" StaticText
+    t =    70.24s Tap "probe.change" Button
+    t =    70.24s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    70.24s     Find the "probe.change" Button
+    t =    70.26s     Check for interrupting elements affecting "probe.change" Button
+    t =    70.28s     Synthesize event
+    t =    70.57s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    70.57s Tap "probe.revert" Button
+    t =    70.57s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    70.57s     Find the "probe.revert" Button
+    t =    70.60s     Check for interrupting elements affecting "probe.revert" Button
+    t =    70.61s     Synthesize event
+    t =    70.91s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    70.91s Tap "probe.release" Button
+    t =    70.91s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    70.91s     Find the "probe.release" Button
+    t =    70.93s     Check for interrupting elements affecting "probe.release" Button
+    t =    70.96s     Synthesize event
+    t =    71.25s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    73.26s Find the "probe.counts" StaticText
+    t =    73.27s Terminate dev.local.RunningTimerIndependent:28929
+    t =    74.36s Open dev.local.RunningTimerIndependent
+    t =    74.36s     Launch dev.local.RunningTimerIndependent
+2026-11-30 19:54:29.406 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:54:29.406 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    74.57s         Setting up automation session
+    t =    77.13s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    78.41s Waiting 8.0s for "history.row.1" Button to exist
+    t =    79.47s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =    79.47s         Checking existence of `"history.row.1" Button`
+    t =    79.51s Find the "history.row.1" Button
+    t =    79.55s Tap "history.row.1" Button
+    t =    79.55s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    79.55s     Find the "history.row.1" Button
+    t =    79.56s     Check for interrupting elements affecting "history.row.1" Button
+    t =    79.58s     Synthesize event
+    t =    79.87s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    79.87s Waiting 5.0s for "correction.confirm" Button to exist
+    t =    80.94s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =    80.94s         Checking existence of `"correction.confirm" Button`
+    t =    80.96s Waiting 8.0s for "correction.start.offset" Button to exist
+    t =    82.03s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    82.03s         Checking existence of `"correction.start.offset" Button`
+    t =    82.04s Find the "correction.start.offset" Button
+    t =    82.07s Tap "correction.start.offset" Button
+    t =    82.07s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    82.07s     Find the "correction.start.offset" Button
+    t =    82.09s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    82.10s     Synthesize event
+    t =    82.39s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    83.58s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    84.67s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    84.67s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    84.72s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    84.72s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    84.72s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    84.77s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    84.79s     Synthesize event
+    t =    85.08s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    86.50s Waiting 8.0s for "correction.finish.offset" Button to exist
+    t =    87.54s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.finish.offset" Button`
+    t =    87.54s         Checking existence of `"correction.finish.offset" Button`
+    t =    87.56s Find the "correction.finish.offset" Button
+    t =    87.59s Swipe up Target Application 'dev.local.RunningTimerIndependent'
+    t =    87.59s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    87.59s     Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =    87.60s     Check for interrupting elements affecting "RunningTimerIndependent" Application
+    t =    87.62s     Synthesize event
+    t =    88.04s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    88.77s Tap "correction.finish.offset" Button
+    t =    88.77s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    88.77s     Find the "correction.finish.offset" Button
+    t =    88.79s     Check for interrupting elements affecting "correction.finish.offset" Button
+    t =    88.81s     Synthesize event
+    t =    89.10s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    90.20s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    91.25s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    91.25s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    91.30s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    91.30s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    91.31s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    91.36s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    91.38s     Synthesize event
+    t =    91.88s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    93.14s Find the "correction.confirm" Button
+    t =    93.25s Find the "correction.confirm" Button
+    t =    93.27s Tap "correction.confirm" Button
+    t =    93.27s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    93.27s     Find the "correction.confirm" Button
+    t =    93.30s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    93.35s     Synthesize event
+    t =    93.65s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    94.69s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    94.69s     Find the "probe.counts" StaticText
+    t =    94.71s Tap "probe.change" Button
+    t =    94.71s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    94.71s     Find the "probe.change" Button
+    t =    94.73s     Check for interrupting elements affecting "probe.change" Button
+    t =    94.75s     Synthesize event
+    t =    95.05s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    95.05s Tap "probe.revert" Button
+    t =    95.05s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    95.05s     Find the "probe.revert" Button
+    t =    95.24s     Check for interrupting elements affecting "probe.revert" Button
+    t =    95.48s     Synthesize event
+    t =    95.77s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    95.78s Tap "probe.release" Button
+    t =    95.78s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    95.78s     Find the "probe.release" Button
+    t =    95.80s     Check for interrupting elements affecting "probe.release" Button
+    t =    95.82s     Synthesize event
+    t =    96.11s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    98.12s Find the "probe.counts" StaticText
+    t =    98.14s Terminate dev.local.RunningTimerIndependent:29313
+    t =    99.22s Open dev.local.RunningTimerIndependent
+    t =    99.22s     Launch dev.local.RunningTimerIndependent
+2026-11-30 19:54:54.267 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:54:54.267 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    99.43s         Setting up automation session
+    t =   102.21s         Wait for dev.local.RunningTimerIndependent to idle
+    t =   103.72s Waiting 8.0s for "history.row.1" Button to exist
+    t =   104.80s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =   104.80s         Checking existence of `"history.row.1" Button`
+    t =   104.85s Find the "history.row.1" Button
+    t =   104.90s Tap "history.row.1" Button
+    t =   104.90s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   104.90s     Find the "history.row.1" Button
+    t =   104.91s     Check for interrupting elements affecting "history.row.1" Button
+    t =   104.93s     Synthesize event
+    t =   105.23s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   105.23s Waiting 5.0s for "correction.confirm" Button to exist
+    t =   106.30s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =   106.30s         Checking existence of `"correction.confirm" Button`
+    t =   106.32s Waiting 8.0s for "correction.start.offset" Button to exist
+    t =   107.38s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =   107.38s         Checking existence of `"correction.start.offset" Button`
+    t =   107.39s Find the "correction.start.offset" Button
+    t =   107.42s Tap "correction.start.offset" Button
+    t =   107.42s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   107.42s     Find the "correction.start.offset" Button
+    t =   107.44s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =   107.46s     Synthesize event
+    t =   107.75s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   108.92s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =   109.97s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =   109.97s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =   110.05s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =   110.05s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   110.06s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =   110.10s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =   110.12s     Synthesize event
+    t =   110.42s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   111.84s Waiting 8.0s for "correction.finish.offset" Button to exist
+    t =   112.87s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.finish.offset" Button`
+    t =   112.87s         Checking existence of `"correction.finish.offset" Button`
+    t =   112.89s Find the "correction.finish.offset" Button
+    t =   112.92s Swipe up Target Application 'dev.local.RunningTimerIndependent'
+    t =   112.92s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   112.92s     Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =   112.93s     Check for interrupting elements affecting "RunningTimerIndependent" Application
+    t =   112.95s     Synthesize event
+    t =   113.37s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   114.12s Tap "correction.finish.offset" Button
+    t =   114.12s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   114.12s     Find the "correction.finish.offset" Button
+    t =   114.14s     Check for interrupting elements affecting "correction.finish.offset" Button
+    t =   114.15s     Synthesize event
+    t =   114.44s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   115.55s Waiting 4.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =   116.63s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =   116.63s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =   116.70s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =   116.70s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   116.70s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =   116.75s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =   116.77s     Synthesize event
+    t =   117.06s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   118.49s Find the "correction.confirm" Button
+    t =   118.52s Find the "correction.confirm" Button
+    t =   118.54s Tap "correction.confirm" Button
+    t =   118.54s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   118.54s     Find the "correction.confirm" Button
+    t =   118.56s     Check for interrupting elements affecting "correction.confirm" Button
+    t =   118.58s     Synthesize event
+    t =   118.87s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   119.92s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =   119.92s     Find the "probe.counts" StaticText
+    t =   119.94s Tap "probe.change" Button
+    t =   119.94s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   119.94s     Find the "probe.change" Button
+    t =   119.96s     Check for interrupting elements affecting "probe.change" Button
+    t =   119.99s     Synthesize event
+    t =   120.28s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   120.28s Tap "probe.revert" Button
+    t =   120.28s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   120.28s     Find the "probe.revert" Button
+    t =   120.30s     Check for interrupting elements affecting "probe.revert" Button
+    t =   120.32s     Synthesize event
+    t =   120.62s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   120.62s Tap "probe.release" Button
+    t =   120.62s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   120.62s     Find the "probe.release" Button
+    t =   120.67s     Check for interrupting elements affecting "probe.release" Button
+    t =   120.69s     Synthesize event
+    t =   120.99s     Wait for dev.local.RunningTimerIndependent to idle
+    t =   123.00s Find the "probe.counts" StaticText
+    t =   123.03s Terminate dev.local.RunningTimerIndependent:29702
+    t =   124.10s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testPendingConfirmInvalidatedByHistoryAndOtherInputs]' passed (124.203 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testStaleChangesStayLatchedAndReopen]' started.
+    t =     0.00s Start Test at 2026-11-30 19:55:19.251
+    t =     0.01s Set Up
+    t =     0.02s Open dev.local.RunningTimerIndependent
+    t =     0.02s     Launch dev.local.RunningTimerIndependent
+2026-11-30 19:55:19.267 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:55:19.267 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.23s         Setting up automation session
+    t =     2.55s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     3.87s Waiting 8.0s for "history.row.1" Button to exist
+    t =     4.93s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =     4.93s         Checking existence of `"history.row.1" Button`
+    t =     4.97s Find the "history.row.1" Button
+    t =     5.02s Tap "history.row.1" Button
+    t =     5.02s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.02s     Find the "history.row.1" Button
+    t =     5.03s     Check for interrupting elements affecting "history.row.1" Button
+    t =     5.05s     Synthesize event
+    t =     5.34s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.34s Waiting 5.0s for "correction.confirm" Button to exist
+    t =     6.39s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =     6.39s         Checking existence of `"correction.confirm" Button`
+    t =     6.41s Tap "probe.change" Button
+    t =     6.41s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.42s     Find the "probe.change" Button
+    t =     6.43s     Check for interrupting elements affecting "probe.change" Button
+    t =     6.45s     Synthesize event
+    t =     6.75s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.75s Waiting 5.0s for "history.stale" StaticText to exist
+    t =     7.81s     Checking `Expect predicate `existsNoRetry == 1` for object "history.stale" StaticText`
+    t =     7.81s         Checking existence of `"history.stale" StaticText`
+    t =     7.83s Tap "probe.revert" Button
+    t =     7.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.83s     Find the "probe.revert" Button
+    t =     7.84s     Check for interrupting elements affecting "probe.revert" Button
+    t =     7.85s     Synthesize event
+    t =     8.15s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.15s Checking existence of `"history.stale" StaticText`
+    t =     8.16s Tap "history.back" Button
+    t =     8.16s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.16s     Find the "history.back" Button
+    t =     8.17s     Check for interrupting elements affecting "history.back" Button
+    t =     8.18s     Synthesize event
+    t =     8.48s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.48s Waiting 5.0s for "history.row.1" Button to exist
+    t =     9.55s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =     9.55s         Checking existence of `"history.row.1" Button`
+    t =     9.57s Terminate dev.local.RunningTimerIndependent:30076
+    t =    10.64s Open dev.local.RunningTimerIndependent
+    t =    10.64s     Launch dev.local.RunningTimerIndependent
+2026-11-30 19:55:29.887 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:55:29.887 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    10.85s         Setting up automation session
+    t =    13.20s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    14.52s Waiting 8.0s for "history.row.1" Button to exist
+    t =    15.60s     Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =    15.60s         Checking existence of `"history.row.1" Button`
+    t =    15.64s Find the "history.row.1" Button
+    t =    15.68s Tap "history.row.1" Button
+    t =    15.68s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    15.68s     Find the "history.row.1" Button
+    t =    15.69s     Check for interrupting elements affecting "history.row.1" Button
+    t =    15.71s     Synthesize event
+    t =    16.01s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    16.01s Waiting 5.0s for "correction.confirm" Button to exist
+    t =    17.05s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =    17.05s         Checking existence of `"correction.confirm" Button`
+    t =    17.08s Tap "probe.change" Button
+    t =    17.08s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    17.08s     Find the "probe.change" Button
+    t =    17.10s     Check for interrupting elements affecting "probe.change" Button
+    t =    17.11s     Synthesize event
+    t =    17.41s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    17.41s Waiting 5.0s for "history.stale" StaticText to exist
+    t =    18.48s     Checking `Expect predicate `existsNoRetry == 1` for object "history.stale" StaticText`
+    t =    18.48s         Checking existence of `"history.stale" StaticText`
+    t =    18.49s         Capturing element debug description
+    t =    19.44s     Checking `Expect predicate `existsNoRetry == 1` for object "history.stale" StaticText`
+    t =    19.44s         Checking existence of `"history.stale" StaticText`
+    t =    19.45s         Capturing element debug description
+    t =    20.41s     Checking `Expect predicate `existsNoRetry == 1` for object "history.stale" StaticText`
+    t =    20.41s         Checking existence of `"history.stale" StaticText`
+    t =    20.42s         Capturing element debug description
+    t =    21.43s     Checking `Expect predicate `existsNoRetry == 1` for object "history.stale" StaticText`
+    t =    21.43s         Checking existence of `"history.stale" StaticText`
+    t =    21.43s         Capturing element debug description
+    t =    22.41s     Checking `Expect predicate `existsNoRetry == 1` for object "history.stale" StaticText`
+    t =    22.41s         Checking existence of `"history.stale" StaticText`
+    t =    22.42s         Capturing element debug description
+    t =    22.42s     Checking existence of `"history.stale" StaticText`
+<unknown>:0: error: -[RunningTimerIndependentUITests.IndependentUITests testStaleChangesStayLatchedAndReopen] : dev.local.RunningTimerIndependent crashed
+    t =    22.53s Tear Down
+    t =    22.55s     Checking for reports corresponding to termination of 1 app(s).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testStaleChangesStayLatchedAndReopen]' failed (22.564 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testThaiLocaleUsesConsistentGregorianDates]' started.
+    t =     0.00s Start Test at 2026-11-30 19:55:41.815
+    t =     0.01s Set Up
+    t =     0.01s     Open dev.local.RunningTimerIndependent
+2026-11-30 19:55:41.829 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 19:55:41.829 xcodebuild[27170:2877420] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.01s         Launch dev.local.RunningTimerIndependent
+    t =     0.22s             Setting up automation session
+    t =     2.65s             Wait for dev.local.RunningTimerIndependent to idle
+    t =     4.01s     Waiting 5.0s for "history.row.1" Button to exist
+    t =     5.01s         Checking `Expect predicate `existsNoRetry == 1` for object "history.row.1" Button`
+    t =     5.01s             Checking existence of `"history.row.1" Button`
+    t =     5.07s     Find the "history.row.1" Button
+THAI_ROW: Completed, Start: 15 ม.ค. 2024  14:34:56.789 UTC−05:00:00, End: 15 ม.ค. 2024  15:34:56.789 UTC−05:00:00, Edit times
+    t =     5.10s     Tap "history.row.1" Button
+    t =     5.10s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.10s         Find the "history.row.1" Button
+    t =     5.13s         Check for interrupting elements affecting "history.row.1" Button
+    t =     5.16s         Synthesize event
+    t =     5.47s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.48s     Waiting 5.0s for "correction.current" Other to exist
+    t =     6.49s         Checking `Expect predicate `existsNoRetry == 1` for object "correction.current" Other`
+    t =     6.49s             Checking existence of `"correction.current" Other`
+    t =     6.53s             Capturing element debug description
+    t =     7.56s         Checking `Expect predicate `existsNoRetry == 1` for object "correction.current" Other`
+    t =     7.56s             Checking existence of `"correction.current" Other`
+    t =     7.59s             Capturing element debug description
+    t =     8.51s         Checking `Expect predicate `existsNoRetry == 1` for object "correction.current" Other`
+    t =     8.51s             Checking existence of `"correction.current" Other`
+    t =     8.54s             Capturing element debug description
+    t =     9.56s         Checking `Expect predicate `existsNoRetry == 1` for object "correction.current" Other`
+    t =     9.56s             Checking existence of `"correction.current" Other`
+    t =     9.60s             Capturing element debug description
+    t =    10.48s         Checking `Expect predicate `existsNoRetry == 1` for object "correction.current" Other`
+    t =    10.48s             Checking existence of `"correction.current" Other`
+    t =    10.52s             Capturing element debug description
+    t =    10.52s         Checking existence of `"correction.current" Other`
+    t =    10.54s     Collecting debug information to assist test failure triage
+    t =    10.54s         Requesting snapshot of accessibility hierarchy for app with pid 30356
+/tmp/p3-history-list-independent/UITests/IndependentUITests.swift:68: error: -[RunningTimerIndependentUITests.IndependentUITests testThaiLocaleUsesConsistentGregorianDates] : XCTAssertTrue failed
+    t =    10.59s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testThaiLocaleUsesConsistentGregorianDates]' failed (10.816 seconds).
+Test Suite 'IndependentUITests' failed at 2026-11-30 19:55:52.631.
+	 Executed 9 tests, with 3 failures (0 unexpected) in 229.365 (229.376) seconds
+Test Suite 'RunningTimerIndependentUITests.xctest' failed at 2026-11-30 19:55:52.631.
+	 Executed 9 tests, with 3 failures (0 unexpected) in 229.365 (229.377) seconds
+Test Suite 'All tests' failed at 2026-11-30 19:55:52.632.
+	 Executed 9 tests, with 3 failures (0 unexpected) in 229.365 (229.378) seconds
+2026-11-30 19:56:03.957 xcodebuild[27170:2877420] [MT] IDETestOperationsObserverDebug: 249.451 elapsed -- Testing started completed.
+2026-11-30 19:56:03.958 xcodebuild[27170:2877420] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 19:56:03.958 xcodebuild[27170:2877420] [MT] IDETestOperationsObserverDebug: 249.451 sec, +249.451 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/p3-history-list-independent/full.xcresult
+
+Failing tests:
+	IndependentUITests.testLargeWarningAndPinnedEnd()
+	IndependentUITests.testStaleChangesStayLatchedAndReopen()
+	IndependentUITests.testThaiLocaleUsesConsistentGregorianDates()
+
+** TEST FAILED **
+
+Testing started

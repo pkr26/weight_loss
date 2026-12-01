@@ -1,0 +1,101 @@
+{
+  "phase": "P0",
+  "phase_scope_complete": false,
+  "scope": "Current four Python prerequisite tools, including mixed phase gate tests. Component only.",
+  "groups": [
+    {
+      "source": "scripts/validate_contracts.py",
+      "tests": [
+        "scripts/tests/test_validate_contracts.py"
+      ],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_validate_contracts.py"
+      ],
+      "inputs": [
+        "Contracts/v1/fixtures/accepted.json",
+        "Contracts/v1/fixtures/account-unavailable.json",
+        "Contracts/v1/fixtures/already-applied.json",
+        "Contracts/v1/fixtures/blocked-dependency.json",
+        "Contracts/v1/fixtures/conflict.json",
+        "Contracts/v1/fixtures/consent-grant.json",
+        "Contracts/v1/fixtures/consent-receipt.json",
+        "Contracts/v1/fixtures/consent-required.json",
+        "Contracts/v1/fixtures/consent-revoke.json",
+        "Contracts/v1/fixtures/erased-retry.json",
+        "Contracts/v1/fixtures/fast-end-identical-retry.json",
+        "Contracts/v1/fixtures/fast-end-local-dependency.json",
+        "Contracts/v1/fixtures/fast-end.json",
+        "Contracts/v1/fixtures/generation-mismatch.json",
+        "Contracts/v1/fixtures/invalid.json",
+        "Contracts/v1/fixtures/safe-denied-error.json",
+        "Contracts/v1/fixtures/safe-retryable-error.json",
+        "Contracts/v1/manifest.json",
+        "Contracts/v1/openapi.json",
+        "Contracts/v1/service.schema.json"
+      ]
+    },
+    {
+      "source": "scripts/doctor.py",
+      "tests": [
+        "scripts/tests/test_doctor.py"
+      ],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_doctor.py"
+      ],
+      "inputs": [
+        "config/toolchain.json"
+      ]
+    },
+    {
+      "source": "scripts/mutation_test.py",
+      "tests": [
+        "scripts/tests/test_mutation_test.py"
+      ],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_mutation_test.py"
+      ],
+      "inputs": []
+    },
+    {
+      "source": "scripts/phase_gate.py",
+      "tests": [
+        "scripts/tests/test_phase_gate.py",
+        "scripts/tests/test_mixed_phase_gate.py"
+      ],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test*phase_gate.py"
+      ],
+      "inputs": [
+        "scripts/mutation_test.py"
+      ]
+    }
+  ]
+}

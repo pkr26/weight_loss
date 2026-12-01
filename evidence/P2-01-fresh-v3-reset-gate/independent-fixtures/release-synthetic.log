@@ -1,0 +1,13 @@
+/tmp/p2-reset-enforcement-independent/ReleaseSynthetic.swift:5:33: error: extra arguments at positions #1, #3, #4, #5 in call
+3 | import ProtectedLocalStore
+4 | func api(device: DeviceID, directory: URL) throws {
+5 |  _ = try FencedGuestRepositoryV3(syntheticRoot: directory, mode: .createFreshWorkspace(deviceID: device), protectionCheck: { _ in }, barrier: { _ in }, intentBoundary: { _ in })
+  |                                 `- error: extra arguments at positions #1, #3, #4, #5 in call
+6 | }
+7 | 
+
+ProtectedLocalStore.FencedGuestRepositoryV3.init:2:8: note: 'init(mode:)' declared here
+1 | actor FencedGuestRepositoryV3 {
+2 | public init(mode: ProtectedLocalStore.FencedGuestRepositoryOpenMode) throws}
+  |        `- note: 'init(mode:)' declared here
+3 | 

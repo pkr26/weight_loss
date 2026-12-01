@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -28,10 +29,67 @@ FORMS = {"$schema": str, "$id": str, "title": str, "description": str,
          "minimum": int, "maximum": int, "minLength": int, "maxLength": int,
          "minItems": int, "maxItems": int, "minProperties": int}
 SCALARS = (str, int, bool, type(None))
+MAX_JSON_INTEGER_DIGITS = 1024
 
 
 class ContractError(ValueError):
     """Safe contract failure; never includes the rejected document."""
+
+
+def parse_wire_json(raw: str | bytes) -> object:
+    """Reject ambiguous members and numbers that cannot be represented finitely."""
+    def unique_members(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ContractError("duplicate JSON member")
+            result[key] = value
+        return result
+
+    def reject_constant(_value):
+        raise ContractError("invalid JSON constant")
+
+    def finite_float(value):
+        result = float(value)
+        if not math.isfinite(result):
+            raise ContractError("non-finite JSON number")
+        return result
+
+    def bounded_integer(value):
+        negative = value.startswith("-")
+        digits = value[1:] if negative else value
+        if len(digits) > MAX_JSON_INTEGER_DIGITS:
+            raise ContractError("JSON integer too long")
+        # Small chunks avoid the interpreter's configurable integer-string limit.
+        result = 0
+        for offset in range(0, len(digits), 9):
+            chunk = digits[offset:offset + 9]
+            result = result * (10 ** len(chunk)) + int(chunk)
+        return -result if negative else result
+
+    try:
+        text = raw.decode("utf-8") if isinstance(raw, bytes) else raw
+        result = json.loads(text, object_pairs_hook=unique_members, parse_constant=reject_constant,
+                            parse_float=finite_float, parse_int=bounded_integer)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        result = None
+        invalid = True
+    else:
+        invalid = False
+    # Raise outside the handler to avoid retaining the rejected document in __context__.
+    if invalid:
+        raise ContractError("invalid JSON")
+    pending = [result]
+    while pending:
+        value = pending.pop()
+        if isinstance(value, str) and any(0xD800 <= ord(char) <= 0xDFFF for char in value):
+            raise ContractError("invalid JSON string")
+        if isinstance(value, dict):
+            pending.extend(value.keys())
+            pending.extend(value.values())
+        elif isinstance(value, list):
+            pending.extend(value)
+    return result
 
 
 def check_schema(schema: dict, root: dict) -> None:
@@ -160,19 +218,21 @@ def validate(value: object, schema: dict, root: dict, path: str = "$") -> list[s
 
 def validate_suite(directory: Path) -> int:
     """Check all declared fixtures, including identical retry bytes."""
-    schema = json.loads(contained_file(directory, "service.schema.json").read_text())
-    manifest = json.loads(contained_file(directory, "manifest.json").read_text())
+    schema = parse_wire_json(contained_file(directory, "service.schema.json").read_bytes())
+    manifest = parse_wire_json(contained_file(directory, "manifest.json").read_bytes())
     check_schema(schema, schema)
     fixtures = manifest["fixtures"]
     if not fixtures or len({item["name"] for item in fixtures}) != len(fixtures):
         raise ContractError("missing or duplicate fixture names")
     for fixture in fixtures:
-        document = json.loads(contained_file(directory, fixture["path"]).read_text())
+        document = parse_wire_json(contained_file(directory, fixture["path"]).read_bytes())
         errors = validate(document, resolve_reference("#/$defs/" + fixture["schema_definition"], schema), schema)
         if errors:
             raise ContractError(fixture["name"] + ": " + "; ".join(errors))
     if contained_file(directory, "fixtures/fast-end.json").read_bytes() != contained_file(directory, "fixtures/fast-end-identical-retry.json").read_bytes():
         raise ContractError("identical retry fixture changed")
+    if contained_file(directory, "fixtures/fast-end-no-reason.json").read_bytes() != contained_file(directory, "fixtures/fast-end-no-reason-identical-retry.json").read_bytes():
+        raise ContractError("no-reason identical retry fixture changed")
     return len(fixtures)
 
 

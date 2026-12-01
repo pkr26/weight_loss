@@ -1,0 +1,11 @@
+/tmp/p2-recovery-admission-independent/ReleaseInjection.swift:2:88: error: argument passed to call that takes no arguments
+1 | import ProtectedLocalStore
+2 | func debugInjection(value: RecoveryAdmission) throws { _ = try value.admit(injecting: .afterFirstCopy) }
+  |                                                                                        `- error: argument passed to call that takes no arguments
+3 | 
+
+/tmp/p2-recovery-admission-independent/ReleaseInjection.swift:2:88: error: cannot infer contextual base in reference to member 'afterFirstCopy'
+1 | import ProtectedLocalStore
+2 | func debugInjection(value: RecoveryAdmission) throws { _ = try value.admit(injecting: .afterFirstCopy) }
+  |                                                                                        `- error: cannot infer contextual base in reference to member 'afterFirstCopy'
+3 | 

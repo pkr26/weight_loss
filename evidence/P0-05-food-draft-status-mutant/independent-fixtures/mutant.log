@@ -1,0 +1,439 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=6E64E2CC-3BE5-450E-9F61-EBCD103BCC13" -derivedDataPath /tmp/wl-food-status-independent.RhiANA/mutant-build -resultBundlePath /tmp/wl-food-status-independent.RhiANA/mutant.xcresult -parallel-testing-enabled NO "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved" CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  NavigationPrototype: /tmp/wl-food-status-independent.RhiANA/mutant
+
+Writing result bundle at path:
+	/tmp/wl-food-status-independent.RhiANA/mutant.xcresult
+
+2026-11-30 13:26:06.782141-0700 NavigationStudyUITests-Runner[13815:1893355] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-30 13:26:10.211.
+Test Suite 'NavigationStudyUITests.xctest' started at 2026-11-30 13:26:10.214.
+Test Suite 'NavigationStudyUITests' started at 2026-11-30 13:26:10.214.
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testFoodDraftStatusDistinguishesRetainedAndSessionSaved]' started.
+    t =     0.00s Start Test at 2026-11-30 13:26:10.218
+    t =     0.04s Set Up
+    t =     0.04s Terminate dev.local.NavigationStudy:0
+    t =     0.05s Open dev.local.NavigationStudy
+    t =     0.05s     Launch dev.local.NavigationStudy
+2026-11-30 13:26:10.518 xcodebuild[13762:1892773] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 13:26:10.518 xcodebuild[13762:1892773] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[13815]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108558310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10858c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.74s         Setting up automation session
+    t =     3.34s         Wait for dev.local.NavigationStudy to idle
+    t =     4.77s Checking existence of `"layout.provisionalA" Button`
+    t =     4.83s Find the "layout.provisionalA" Button
+    t =     4.87s Tap "layout.provisionalA" Button
+    t =     4.87s     Wait for dev.local.NavigationStudy to idle
+    t =     4.88s     Find the "layout.provisionalA" Button
+    t =     4.88s     Check for interrupting elements affecting "layout.provisionalA" Button
+    t =     4.90s     Synthesize event
+    t =     5.19s     Wait for dev.local.NavigationStudy to idle
+    t =     5.37s Checking existence of `"editor.endSample" Button`
+    t =     5.46s Checking existence of `"Today" Button`
+    t =     5.48s Find the "Today" Button
+    t =     5.51s Tap "sun.max" Button
+    t =     5.51s     Wait for dev.local.NavigationStudy to idle
+    t =     5.51s     Find the "sun.max" Button
+    t =     5.54s     Check for interrupting elements affecting "sun.max" Button
+    t =     5.56s     Synthesize event
+    t =     5.85s     Wait for dev.local.NavigationStudy to idle
+    t =     7.54s Checking existence of `"study.receipt.status" Any`
+    t =     7.63s Checking existence of `"study.clearIdentity" Button`
+    t =     7.65s Find the "study.clearIdentity" Button
+    t =     7.69s Get all elements bound by index for: Descendants matching type ScrollView
+    t =     7.70s Find the ScrollView (Element at index 0)
+    t =     7.73s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.75s Find the "study.clearIdentity" Button
+    t =     7.78s Find the "study.clearIdentity" Button
+    t =     7.81s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =     7.81s     Wait for dev.local.NavigationStudy to idle
+    t =     7.82s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.84s     Check for interrupting elements affecting ScrollView
+    t =     7.86s     Synthesize event
+    t =     7.86s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.88s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.91s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.93s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     7.96s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.23s     Wait for dev.local.NavigationStudy to idle
+    t =     9.24s Find the "study.clearIdentity" Button
+    t =     9.28s Get all elements bound by index for: Descendants matching type ScrollView
+    t =     9.30s Find the ScrollView (Element at index 0)
+    t =     9.33s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.36s Find the "study.clearIdentity" Button
+    t =     9.39s Find the "study.clearIdentity" Button
+    t =     9.43s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =     9.43s     Wait for dev.local.NavigationStudy to idle
+    t =     9.43s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.45s     Check for interrupting elements affecting ScrollView
+    t =     9.48s     Synthesize event
+    t =     9.48s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.51s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.53s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.56s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.58s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    10.86s     Wait for dev.local.NavigationStudy to idle
+    t =    11.25s Find the "study.clearIdentity" Button
+    t =    11.29s Tap "study.clearIdentity" Button
+    t =    11.29s     Wait for dev.local.NavigationStudy to idle
+    t =    11.29s     Find the "study.clearIdentity" Button
+    t =    11.31s     Check for interrupting elements affecting "study.clearIdentity" Button
+    t =    11.34s     Synthesize event
+    t =    11.63s     Wait for dev.local.NavigationStudy to idle
+    t =    11.80s Waiting 5.0s for "study.identity.confirm" Button to exist
+    t =    12.88s     Checking `Expect predicate `existsNoRetry == 1` for object "study.identity.confirm" Button`
+    t =    12.88s         Checking existence of `"study.identity.confirm" Button`
+    t =    12.95s Get all elements bound by index for: Elements matching predicate '"study.identity.confirm" IN identifiers'
+    t =    13.00s Find the "study.identity.confirm" Button
+    t =    13.06s Tap "study.identity.confirm" Button
+    t =    13.06s     Wait for dev.local.NavigationStudy to idle
+    t =    13.07s     Find the "study.identity.confirm" Button
+    t =    13.11s     Check for interrupting elements affecting "study.identity.confirm" Button
+    t =    13.15s     Synthesize event
+    t =    13.45s     Wait for dev.local.NavigationStudy to idle
+    t =    13.62s Waiting 5.0s for "Review synthetic identity clear" Sheet to not exist
+    t =    14.70s     Checking `Expect predicate `existsNoRetry == 0` for object "Review synthetic identity clear" Sheet`
+    t =    14.70s         Checking existence of `"Review synthetic identity clear" Sheet`
+    t =    14.77s Checking existence of `"study.receipt.status" Any`
+    t =    14.89s Checking existence of `"study.comeback" Button`
+    t =    14.92s Checking existence of `"study.comeback" Button`
+    t =    14.95s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    14.98s Find the ScrollView (Element at index 0)
+    t =    15.02s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    15.05s Find the "study.comeback" Button
+    t =    15.09s Find the "study.comeback" Button
+    t =    15.13s Find the "study.comeback" Button
+    t =    15.16s Find the "study.comeback" Button
+    t =    15.32s Find the "study.comeback" Button
+    t =    15.35s Find the "study.comeback" Button
+    t =    15.50s Find the "study.comeback" Button
+    t =    15.53s Find the "study.comeback" Button
+    t =    15.68s Find the "study.comeback" Button
+    t =    15.71s Find the "study.comeback" Button
+    t =    15.86s Find the "study.comeback" Button
+    t =    15.89s Find the "study.comeback" Button
+    t =    15.93s Added attachment named 'Stable disclosure geometry'
+    t =    15.93s Tap "study.comeback" Button
+    t =    15.93s     Wait for dev.local.NavigationStudy to idle
+    t =    15.93s     Find the "study.comeback" Button
+    t =    15.96s     Check for interrupting elements affecting "study.comeback" Button
+    t =    15.99s     Synthesize event
+    t =    16.28s     Wait for dev.local.NavigationStudy to idle
+    t =    16.28s Checking existence of `"study.receipt.status" Any`
+    t =    16.45s Find the "study.receipt.status" Any
+    t =    16.56s Checking existence of `"study.receipt.status" Any`
+    t =    16.65s Find the "study.receipt.status" Any
+    t =    17.82s Checking `Expect predicate `label CONTAINS "reset confirmed"` for object "study.receipt.status" StaticText`
+    t =    17.82s     Find the "study.receipt.status" StaticText
+    t =    17.91s Checking existence of `"study.comeback" Button`
+    t =    17.94s Checking existence of `"study.comeback" Button`
+    t =    17.97s Find the "study.comeback" Button
+    t =    18.01s Tap "study.comeback" Button
+    t =    18.01s     Wait for dev.local.NavigationStudy to idle
+    t =    18.01s     Find the "study.comeback" Button
+    t =    18.04s     Check for interrupting elements affecting "study.comeback" Button
+    t =    18.07s     Synthesize event
+    t =    18.37s     Wait for dev.local.NavigationStudy to idle
+    t =    18.37s Checking existence of `"today.food" Button`
+    t =    18.39s Find the "today.food" Button
+    t =    18.43s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    18.45s Find the ScrollView (Element at index 0)
+    t =    18.48s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.51s Find the "today.food" Button
+    t =    18.54s Find the "today.food" Button
+    t =    18.57s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    18.57s     Wait for dev.local.NavigationStudy to idle
+    t =    18.57s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.60s     Check for interrupting elements affecting ScrollView
+    t =    18.62s     Synthesize event
+    t =    18.63s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.65s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.68s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.71s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.74s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    20.02s     Wait for dev.local.NavigationStudy to idle
+    t =    20.02s Find the "today.food" Button
+    t =    20.05s Tap "today.food" Button
+    t =    20.05s     Wait for dev.local.NavigationStudy to idle
+    t =    20.06s     Find the "today.food" Button
+    t =    20.08s     Check for interrupting elements affecting "today.food" Button
+    t =    20.11s     Synthesize event
+    t =    20.40s     Wait for dev.local.NavigationStudy to idle
+    t =    21.02s Checking existence of `"editor.text" Any`
+    t =    21.21s Find the "editor.text" Any
+    t =    21.38s Tap "editor.text" TextField
+    t =    21.38s     Wait for dev.local.NavigationStudy to idle
+    t =    21.52s     Find the "editor.text" TextField
+    t =    21.74s     Check for interrupting elements affecting "editor.text" TextField
+    t =    21.80s     Synthesize event
+    t =    22.10s     Wait for dev.local.NavigationStudy to idle
+    t =    22.62s Type 'synthetic food sta...' into "editor.text" TextField
+    t =    22.62s     Wait for dev.local.NavigationStudy to idle
+    t =    22.62s     Find the "editor.text" TextField
+    t =    22.79s     Check for interrupting elements affecting "editor.text" TextField
+    t =    22.85s     Synthesize event
+    t =    23.41s     Wait for dev.local.NavigationStudy to idle
+    t =    23.41s Checking existence of `"editor.keep" Button`
+    t =    23.45s Find the "editor.keep" Button
+    t =    23.50s Tap "editor.keep" Button
+    t =    23.51s     Wait for dev.local.NavigationStudy to idle
+    t =    23.51s     Find the "editor.keep" Button
+    t =    23.55s     Check for interrupting elements affecting "editor.keep" Button
+    t =    23.59s     Synthesize event
+    t =    23.88s     Wait for dev.local.NavigationStudy to idle
+    t =    24.25s Waiting 5.0s for "Food study draft retained in this process." StaticText to exist
+    t =    25.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    25.33s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    25.37s         Capturing element debug description
+    t =    26.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    26.34s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    26.37s         Capturing element debug description
+    t =    27.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    27.33s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    27.36s         Capturing element debug description
+    t =    28.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    28.33s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    28.36s         Capturing element debug description
+    t =    29.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    29.26s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    29.28s         Capturing element debug description
+    t =    29.28s     Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    29.31s Collecting debug information to assist test failure triage
+    t =    29.31s     Requesting snapshot of accessibility hierarchy for app with pid 13862
+/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift:103: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodDraftStatusDistinguishesRetainedAndSessionSaved] : XCTAssertTrue failed - An edited food draft kept in memory must show the retained status
+    t =    29.59s Checking existence of `"Food study draft saved for this session only." StaticText`
+/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift:104: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodDraftStatusDistinguishesRetainedAndSessionSaved] : XCTAssertFalse failed - An unsaved edit must not appear saved for the session
+    t =    29.62s Checking existence of `"today.food" Button`
+    t =    29.65s Find the "today.food" Button
+    t =    29.69s Tap "today.food" Button
+    t =    29.69s     Wait for dev.local.NavigationStudy to idle
+    t =    29.69s     Find the "today.food" Button
+    t =    29.72s     Check for interrupting elements affecting "today.food" Button
+    t =    29.75s     Synthesize event
+    t =    30.05s     Wait for dev.local.NavigationStudy to idle
+    t =    30.08s Find the "editor.text" TextField
+    t =    30.27s Checking existence of `"editor.saveSession" Button`
+    t =    30.32s Find the "editor.saveSession" Button
+    t =    30.37s Tap "editor.saveSession" Button
+    t =    30.37s     Wait for dev.local.NavigationStudy to idle
+    t =    30.60s     Find the "editor.saveSession" Button
+    t =    30.65s     Check for interrupting elements affecting "editor.saveSession" Button
+    t =    30.69s     Synthesize event
+    t =    30.99s     Wait for dev.local.NavigationStudy to idle
+    t =    31.34s Waiting 5.0s for "Food study draft saved for this session only." StaticText to exist
+    t =    32.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft saved for this session only." StaticText`
+    t =    32.42s         Checking existence of `"Food study draft saved for this session only." StaticText`
+    t =    32.45s         Capturing element debug description
+    t =    33.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft saved for this session only." StaticText`
+    t =    33.42s         Checking existence of `"Food study draft saved for this session only." StaticText`
+    t =    33.45s         Capturing element debug description
+    t =    34.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft saved for this session only." StaticText`
+    t =    34.42s         Checking existence of `"Food study draft saved for this session only." StaticText`
+    t =    34.45s         Capturing element debug description
+    t =    35.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft saved for this session only." StaticText`
+    t =    35.39s         Checking existence of `"Food study draft saved for this session only." StaticText`
+    t =    35.42s         Capturing element debug description
+    t =    36.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft saved for this session only." StaticText`
+    t =    36.35s         Checking existence of `"Food study draft saved for this session only." StaticText`
+    t =    36.38s         Capturing element debug description
+    t =    36.38s     Checking existence of `"Food study draft saved for this session only." StaticText`
+    t =    36.40s Collecting debug information to assist test failure triage
+    t =    36.40s     Requesting snapshot of accessibility hierarchy for app with pid 13862
+/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift:111: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodDraftStatusDistinguishesRetainedAndSessionSaved] : XCTAssertTrue failed - A session-saved food draft must show the saved status
+    t =    36.44s Checking existence of `"Food study draft retained in this process." StaticText`
+/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift:112: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodDraftStatusDistinguishesRetainedAndSessionSaved] : XCTAssertFalse failed - A saved draft must not appear as an unsaved retained edit
+    t =    36.46s Checking existence of `"today.food" Button`
+    t =    36.48s Find the "today.food" Button
+    t =    36.52s Tap "today.food" Button
+    t =    36.52s     Wait for dev.local.NavigationStudy to idle
+    t =    36.52s     Find the "today.food" Button
+    t =    36.55s     Check for interrupting elements affecting "today.food" Button
+    t =    36.57s     Synthesize event
+    t =    36.88s     Wait for dev.local.NavigationStudy to idle
+    t =    37.35s Find the "editor.text" Any
+    t =    37.52s Checking existence of `"editor.text" TextField`
+    t =    37.67s Find the "editor.text" TextField
+    t =    37.83s Tap "editor.text" TextField
+    t =    37.83s     Wait for dev.local.NavigationStudy to idle
+    t =    37.84s     Find the "editor.text" TextField
+    t =    37.99s     Check for interrupting elements affecting "editor.text" TextField
+    t =    38.06s     Synthesize event
+    t =    38.36s     Wait for dev.local.NavigationStudy to idle
+    t =    38.85s Type ' edited' into "editor.text" TextField
+    t =    38.85s     Wait for dev.local.NavigationStudy to idle
+    t =    38.85s     Find the "editor.text" TextField
+    t =    39.05s     Check for interrupting elements affecting "editor.text" TextField
+    t =    39.11s     Synthesize event
+    t =    39.44s     Wait for dev.local.NavigationStudy to idle
+    t =    39.60s Checking existence of `"editor.keep" Button`
+    t =    39.65s Find the "editor.keep" Button
+    t =    39.70s Tap "editor.keep" Button
+    t =    39.70s     Wait for dev.local.NavigationStudy to idle
+    t =    39.70s     Find the "editor.keep" Button
+    t =    39.76s     Check for interrupting elements affecting "editor.keep" Button
+    t =    39.80s     Synthesize event
+    t =    40.10s     Wait for dev.local.NavigationStudy to idle
+    t =    40.46s Waiting 5.0s for "Food study draft retained in this process." StaticText to exist
+    t =    41.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    41.54s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    41.57s         Capturing element debug description
+    t =    42.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    42.53s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    42.56s         Capturing element debug description
+    t =    43.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    43.50s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    43.53s         Capturing element debug description
+    t =    44.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    44.49s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    44.52s         Capturing element debug description
+    t =    45.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Food study draft retained in this process." StaticText`
+    t =    45.47s         Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    45.49s         Capturing element debug description
+    t =    45.49s     Checking existence of `"Food study draft retained in this process." StaticText`
+    t =    45.51s Collecting debug information to assist test failure triage
+    t =    45.51s     Requesting snapshot of accessibility hierarchy for app with pid 13862
+/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift:121: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodDraftStatusDistinguishesRetainedAndSessionSaved] : XCTAssertTrue failed - Editing a saved draft must restore the retained status
+    t =    45.55s Checking existence of `"Food study draft saved for this session only." StaticText`
+/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift:122: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodDraftStatusDistinguishesRetainedAndSessionSaved] : XCTAssertFalse failed - A new unsaved edit must not keep the saved status
+    t =    45.57s Checking existence of `"editor.endSample" Button`
+    t =    45.60s Checking existence of `"Today" Button`
+    t =    45.62s Find the "Today" Button
+    t =    45.65s Tap "sun.max" Button
+    t =    45.65s     Wait for dev.local.NavigationStudy to idle
+    t =    45.65s     Find the "sun.max" Button
+    t =    45.67s     Check for interrupting elements affecting "sun.max" Button
+    t =    45.70s     Synthesize event
+    t =    46.00s     Wait for dev.local.NavigationStudy to idle
+    t =    47.69s Checking existence of `"study.receipt.status" Any`
+    t =    47.79s Checking existence of `"study.clearIdentity" Button`
+    t =    47.81s Find the "study.clearIdentity" Button
+    t =    47.85s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    47.87s Find the ScrollView (Element at index 0)
+    t =    47.89s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    47.92s Find the "study.clearIdentity" Button
+    t =    47.94s Find the "study.clearIdentity" Button
+    t =    47.98s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    47.98s     Wait for dev.local.NavigationStudy to idle
+    t =    47.98s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    48.00s     Check for interrupting elements affecting ScrollView
+    t =    48.03s     Synthesize event
+    t =    48.03s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    48.06s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    48.08s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    48.11s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    48.14s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.41s     Wait for dev.local.NavigationStudy to idle
+    t =    49.41s Find the "study.clearIdentity" Button
+    t =    49.44s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    49.46s Find the ScrollView (Element at index 0)
+    t =    49.49s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.52s Find the "study.clearIdentity" Button
+    t =    49.54s Find the "study.clearIdentity" Button
+    t =    49.58s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    49.58s     Wait for dev.local.NavigationStudy to idle
+    t =    49.58s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.61s     Check for interrupting elements affecting ScrollView
+    t =    49.63s     Synthesize event
+    t =    49.64s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.66s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.69s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.72s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.74s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    51.02s     Wait for dev.local.NavigationStudy to idle
+    t =    51.47s Find the "study.clearIdentity" Button
+    t =    51.50s Tap "study.clearIdentity" Button
+    t =    51.50s     Wait for dev.local.NavigationStudy to idle
+    t =    51.50s     Find the "study.clearIdentity" Button
+    t =    51.53s     Check for interrupting elements affecting "study.clearIdentity" Button
+    t =    51.55s     Synthesize event
+    t =    51.85s     Wait for dev.local.NavigationStudy to idle
+    t =    51.92s Waiting 5.0s for "study.identity.confirm" Button to exist
+    t =    52.97s     Checking `Expect predicate `existsNoRetry == 1` for object "study.identity.confirm" Button`
+    t =    52.97s         Checking existence of `"study.identity.confirm" Button`
+    t =    53.02s Get all elements bound by index for: Elements matching predicate '"study.identity.confirm" IN identifiers'
+    t =    53.06s Find the "study.identity.confirm" Button
+    t =    53.11s Tap "study.identity.confirm" Button
+    t =    53.11s     Wait for dev.local.NavigationStudy to idle
+    t =    53.11s     Find the "study.identity.confirm" Button
+    t =    53.15s     Check for interrupting elements affecting "study.identity.confirm" Button
+    t =    53.18s     Synthesize event
+    t =    53.48s     Wait for dev.local.NavigationStudy to idle
+    t =    53.66s Waiting 5.0s for "Review synthetic identity clear" Sheet to not exist
+    t =    54.70s     Checking `Expect predicate `existsNoRetry == 0` for object "Review synthetic identity clear" Sheet`
+    t =    54.70s         Checking existence of `"Review synthetic identity clear" Sheet`
+    t =    54.76s Checking existence of `"study.receipt.status" Any`
+    t =    54.88s Checking existence of `"study.comeback" Button`
+    t =    54.90s Checking existence of `"study.comeback" Button`
+    t =    54.93s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    54.95s Find the ScrollView (Element at index 0)
+    t =    54.98s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    55.00s Find the "study.comeback" Button
+    t =    55.03s Find the "study.comeback" Button
+    t =    55.06s Find the "study.comeback" Button
+    t =    55.09s Find the "study.comeback" Button
+    t =    55.24s Find the "study.comeback" Button
+    t =    55.27s Find the "study.comeback" Button
+    t =    55.41s Find the "study.comeback" Button
+    t =    55.44s Find the "study.comeback" Button
+    t =    55.58s Find the "study.comeback" Button
+    t =    55.60s Find the "study.comeback" Button
+    t =    55.75s Find the "study.comeback" Button
+    t =    55.77s Find the "study.comeback" Button
+    t =    55.81s Added attachment named 'Stable disclosure geometry'
+    t =    55.81s Tap "study.comeback" Button
+    t =    55.81s     Wait for dev.local.NavigationStudy to idle
+    t =    55.81s     Find the "study.comeback" Button
+    t =    55.83s     Check for interrupting elements affecting "study.comeback" Button
+    t =    55.86s     Synthesize event
+    t =    56.16s     Wait for dev.local.NavigationStudy to idle
+    t =    56.16s Checking existence of `"study.receipt.status" Any`
+    t =    56.23s Find the "study.receipt.status" Any
+    t =    56.32s Checking existence of `"study.receipt.status" Any`
+    t =    56.39s Find the "study.receipt.status" Any
+    t =    57.52s Checking `Expect predicate `label CONTAINS "reset confirmed"` for object "study.receipt.status" StaticText`
+    t =    57.53s     Find the "study.receipt.status" StaticText
+    t =    57.61s Checking existence of `"study.comeback" Button`
+    t =    57.63s Checking existence of `"study.comeback" Button`
+    t =    57.66s Find the "study.comeback" Button
+    t =    57.69s Tap "study.comeback" Button
+    t =    57.69s     Wait for dev.local.NavigationStudy to idle
+    t =    57.69s     Find the "study.comeback" Button
+    t =    57.72s     Check for interrupting elements affecting "study.comeback" Button
+    t =    57.75s     Synthesize event
+    t =    58.05s     Wait for dev.local.NavigationStudy to idle
+    t =    58.05s Terminate dev.local.NavigationStudy:13862
+    t =    59.15s Tear Down
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testFoodDraftStatusDistinguishesRetainedAndSessionSaved]' failed (59.248 seconds).
+Test Suite 'NavigationStudyUITests' failed at 2026-11-30 13:27:09.466.
+	 Executed 1 test, with 6 failures (0 unexpected) in 59.248 (59.252) seconds
+Test Suite 'NavigationStudyUITests.xctest' failed at 2026-11-30 13:27:09.466.
+	 Executed 1 test, with 6 failures (0 unexpected) in 59.248 (59.253) seconds
+Test Suite 'Selected tests' failed at 2026-11-30 13:27:09.467.
+	 Executed 1 test, with 6 failures (0 unexpected) in 59.248 (59.256) seconds
+2026-11-30 13:27:19.992 xcodebuild[13762:1892773] [MT] IDETestOperationsObserverDebug: 74.859 elapsed -- Testing started completed.
+2026-11-30 13:27:19.992 xcodebuild[13762:1892773] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 13:27:19.992 xcodebuild[13762:1892773] [MT] IDETestOperationsObserverDebug: 74.859 sec, +74.859 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/wl-food-status-independent.RhiANA/mutant.xcresult
+
+Failing tests:
+	NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()
+	NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()
+	NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()
+	NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()
+	NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()
+	NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()
+
+** TEST EXECUTE FAILED **
+
+Testing started

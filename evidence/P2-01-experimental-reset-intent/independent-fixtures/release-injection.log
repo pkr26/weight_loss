@@ -1,0 +1,15 @@
+/tmp/p2-erasure-fence-independent/ReleaseInjection.swift:4:67: error: extra argument 'injecting' in call
+2 | import ProtectedLocalStore
+3 | func api(journal: ExperimentalResetIntentJournal, operation: UUID) throws {
+4 |  _ = try journal.recordIntent(operationID: operation, injecting: .afterRename)
+  |                                                                   `- error: extra argument 'injecting' in call
+5 | }
+6 | 
+
+/tmp/p2-erasure-fence-independent/ReleaseInjection.swift:4:67: error: cannot infer contextual base in reference to member 'afterRename'
+2 | import ProtectedLocalStore
+3 | func api(journal: ExperimentalResetIntentJournal, operation: UUID) throws {
+4 |  _ = try journal.recordIntent(operationID: operation, injecting: .afterRename)
+  |                                                                   `- error: cannot infer contextual base in reference to member 'afterRename'
+5 | }
+6 | 

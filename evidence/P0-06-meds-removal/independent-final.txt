@@ -1,0 +1,40 @@
+P0-06 independent Meds removal checks, reviewed test snapshot
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+Tested source SHA-256, matching the workspace after the run:
+24fdb7fd7cc95024a017a562bf317474a4d050af1c00533ec51fb88fdf18f9d0  NativeUITests/NavigationStudyUITests.swift
+57ead7a0fc9aaaf6a4c12bdb5b38f93e52f312b253971cc6ddfcfd242d462b0d  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal-final.qlJB8yVsFl/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal-final.qlJB8yVsFl/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal-final.qlJB8yVsFl/MedsRemoval.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft -only-testing:NavigationStudyUITests/NavigationStudyUITests/testSaveAndRemoveMedsPreservesDraftAndRestoresToday -only-testing:NavigationStudyUITests/NavigationStudyUITests/testDiscardAndRemoveMedsDropsOnlyUnsavedText
+
+Result: xcodebuild exited 0. xcresult confirms 3 executed, 3 passed, 0 failed,
+0 skipped. Combined XCTest method duration was 109.742 seconds.
+
+PASS testSaveAndRemoveMedsPreservesDraftAndRestoresToday (39.116 s).
+Verified exactly three visible tabs with increasing on-screen x position
+for Today, Explore and Me. Saving in removal review hid Meds, selected Today
+and exposed a hittable End. Explicit re-enable recovered the saved draft.
+Exactly four visible tabs were then present in D039 order, with Meds last.
+
+PASS testDiscardAndRemoveMedsDropsOnlyUnsavedText (46.763 s).
+Seeded the saved draft through removal review Save, reopened after explicit
+re-enable, appended an unsaved suffix and chose Discard on the next removal.
+The app hid Meds and returned to Today. Re-enabling restored exactly the prior
+saved value, without the unsaved suffix.
+
+PASS testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft (23.864 s).
+Cancel closed removal review, preserved Meds, returned keyboard focus, and
+accepted additional typing into the original retained draft.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal-final.qlJB8yVsFl/MedsRemoval.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal-final.qlJB8yVsFl/meds-removal.log
+
+These three targeted checks cover the D039 study layout and local synthetic
+draft behavior on one simulator. Competitor order, physical-device behavior,
+manual VoiceOver and participant findings remain separate evidence.

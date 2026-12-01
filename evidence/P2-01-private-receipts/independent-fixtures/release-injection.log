@@ -1,0 +1,11 @@
+/tmp/wl-guest-repo-independent.8BUopv/ReleaseInjectProbe.swift:2:140: error: extra argument 'injecting' in call
+1 | import ProtectedLocalStore
+2 | func injection(_ repo: GuestLocalRepository, _ mutation: GuestLocalMutation) async throws { _ = try await repo.apply(mutation, injecting: .afterSave) }
+  |                                                                                                                                            `- error: extra argument 'injecting' in call
+3 | 
+
+/tmp/wl-guest-repo-independent.8BUopv/ReleaseInjectProbe.swift:2:140: error: cannot infer contextual base in reference to member 'afterSave'
+1 | import ProtectedLocalStore
+2 | func injection(_ repo: GuestLocalRepository, _ mutation: GuestLocalMutation) async throws { _ = try await repo.apply(mutation, injecting: .afterSave) }
+  |                                                                                                                                            `- error: cannot infer contextual base in reference to member 'afterSave'
+3 | 

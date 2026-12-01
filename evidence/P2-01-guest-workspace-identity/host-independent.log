@@ -1,0 +1,43 @@
+Building for debugging...
+[1 / 5]
+[2 / 6] ProtectedLocalStoreTests-product
+[4 / 8] ProtectedLocalStoreTests-product
+[10 / 12] ProtectedLocalStoreTests-product
+Build complete! (3.63 sec)
+Test Suite 'Selected tests' started at 2026-11-30 07:40:09.300.
+Test Suite 'ProtectedLocalStoreTests.xctest' started at 2026-11-30 07:40:09.302.
+Test Suite 'IndependentGuestIdentityTests' started at 2026-11-30 07:40:09.302.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testAbsentLoadFailsWithoutCreatingAnything]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testAbsentLoadFailsWithoutCreatingAnything]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testChangedBackupExclusionIsObservedThroughFreshURL]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testChangedBackupExclusionIsObservedThroughFreshURL]' passed (0.004 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testCorruptAndUnsupportedIdentityDataAreNotOverwrittenOrLogged]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testCorruptAndUnsupportedIdentityDataAreNotOverwrittenOrLogged]' passed (0.015 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testExplicitFreshCreationAndStableLoad]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testExplicitFreshCreationAndStableLoad]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testLinksToIdentityAreRejectedWithoutModifyingTarget]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testLinksToIdentityAreRejectedWithoutModifyingTarget]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testMissingIdentityOrLockNeverCausesRegeneration]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testMissingIdentityOrLockNeverCausesRegeneration]' passed (0.004 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPendingFilesArePrivateAndExcludedBeforeAnyPayloadWrite]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPendingFilesArePrivateAndExcludedBeforeAnyPayloadWrite]' passed (0.002 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPlatformVerifierOnSimulatorDoesNotInventProtection]' started.
+/private/tmp/wl-guest-independent.GjGcUc/ProductData/Tests/ProtectedLocalStoreTests/IndependentGuestIdentityTests.swift:263: -[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPlatformVerifierOnSimulatorDoesNotInventProtection] : Test skipped - This case records observed iOS simulator metadata behavior.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPlatformVerifierOnSimulatorDoesNotInventProtection]' skipped (0.000 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPostRenameIndeterminateCanBeLoadedWithoutRegeneration]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPostRenameIndeterminateCanBeLoadedWithoutRegeneration]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPrecommitFailureStagesNeverRegenerateAndPreserveResidue]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPrecommitFailureStagesNeverRegenerateAndPreserveResidue]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testTransientVerifierFailurePreservesAndDoesNotRegenerateIdentity]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testTransientVerifierFailurePreservesAndDoesNotRegenerateIdentity]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testWholeDirectoryLossIsNotSilentlyTreatedAsNewIdentity]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testWholeDirectoryLossIsNotSilentlyTreatedAsNewIdentity]' passed (0.002 seconds).
+Test Suite 'IndependentGuestIdentityTests' passed at 2026-11-30 07:40:09.355.
+	 Executed 12 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.052 (0.053) seconds
+Test Suite 'ProtectedLocalStoreTests.xctest' passed at 2026-11-30 07:40:09.355.
+	 Executed 12 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.052 (0.053) seconds
+Test Suite 'Selected tests' passed at 2026-11-30 07:40:09.355.
+	 Executed 12 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.052 (0.056) seconds
+INDEPENDENT_SYNTHETIC_PROTECTION_ATTRIBUTE identity: Optional(NSFileProtectionComplete)
+INDEPENDENT_SYNTHETIC_PROTECTION_ATTRIBUTE .identity.lock: Optional(NSFileProtectionComplete)
+INDEPENDENT_SYNTHETIC_PROTECTION_ATTRIBUTE .identity.pending: Optional(NSFileProtectionComplete)

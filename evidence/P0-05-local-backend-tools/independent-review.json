@@ -1,0 +1,7 @@
+{
+  "scope": "Pinned local backend CLI and Deno smoke checks",
+  "review": {"reviewer": "/root/system_audit", "result": "green"},
+  "testing": {"tester": "/root/phase_audit", "result": "green"},
+  "tools": {"supabase_observed": "2.118.0", "deno": "2.9.8"},
+  "limits": "Scratch CLI init and one cached TypeScript fixture test. No running database, Edge service, provider or production project is verified."
+}

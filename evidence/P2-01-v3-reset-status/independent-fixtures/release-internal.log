@@ -1,0 +1,27 @@
+/tmp/p2-v3-reset-status-independent/ReleaseInternal.swift:4:34: error: 'inspectLocalReset' is inaccessible due to 'internal' protection level
+2 | import ProtectedLocalStore
+3 | func bypass(root:URL,identity:GuestWorkspaceIdentity) throws {
+4 |  _ = try FencedGuestRepositoryV3.inspectLocalReset(root:root,identity:identity,protection:.platform,signal:{ _ in })
+  |                                  `- error: 'inspectLocalReset' is inaccessible due to 'internal' protection level
+5 | }
+6 | 
+
+ProtectedLocalStore.FencedGuestRepositoryV3.inspectLocalReset:2:34: note: 'inspectLocalReset(root:identity:protection:signal:)' declared here
+1 | actor FencedGuestRepositoryV3 {
+2 | nonisolated internal static func inspectLocalReset(root: URL, identity: ProtectedLocalStore.GuestWorkspaceIdentity, protection: ProtectedLocalStore.RepositoryProtection, signal: (ProtectedLocalStore.V3StatusBoundaryInternal) -> Void) throws -> ProtectedLocalStore.V3ResetIntentStatus}
+  |                                  `- note: 'inspectLocalReset(root:identity:protection:signal:)' declared here
+3 | 
+
+/tmp/p2-v3-reset-status-independent/ReleaseInternal.swift:4:92: error: 'platform' is inaccessible due to 'internal' protection level
+2 | import ProtectedLocalStore
+3 | func bypass(root:URL,identity:GuestWorkspaceIdentity) throws {
+4 |  _ = try FencedGuestRepositoryV3.inspectLocalReset(root:root,identity:identity,protection:.platform,signal:{ _ in })
+  |                                                                                            `- error: 'platform' is inaccessible due to 'internal' protection level
+5 | }
+6 | 
+
+ProtectedLocalStore.RepositoryProtection.platform:2:6: note: 'platform' declared here
+1 | enum RepositoryProtection {
+2 | case platform}
+  |      `- note: 'platform' declared here
+3 | 

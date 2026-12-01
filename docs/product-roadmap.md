@@ -10,6 +10,8 @@ Build a free, private fasting and food app that makes an appropriate routine eas
 
 The existing scope already includes photo/text/barcode meals, saved-meal corrections, weekly adaptation, inspectable shared context, a constructive comeback, optional nutrition detail, notification budgets, accessibility, private accounts, learning and Apple surfaces. The upgrades below deepen those promises. Candidate extensions specify additional workflows without silently increasing the mandatory launch barrier.
 
+The [November 29 delivery checkpoints](implementation-plan.md#product-evidence-by-phase) prioritize the experience that connects these upgrades. Start as a guest, log a familiar meal offline, understand optional progress, and return to a useful routine after a missed week. Use the [task comparison protocol](quality-and-testing.md#task-level-comparison-with-zero) to measure whether that experience is easier for its intended users. Use the existing roadmap and promotion rules for additional features.
+
 | Order | Development checkpoint | Product focus and evidence |
 | --- | --- | --- |
 | 1 | P0 preparation and P1–P3 bounded phone build | Resolve canonical contracts and current navigation evidence; demonstrate local start/end, correction, safe stopping and data status. Assess first-use effort and recovery from errors. D030 permits local evidence before later cross-device verification, without closing the parent package. |

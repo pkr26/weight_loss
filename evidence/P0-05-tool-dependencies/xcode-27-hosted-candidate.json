@@ -1,0 +1,22 @@
+{
+  "observed_on": "2026-11-29",
+  "state": "independently_source_verified_candidate_hosted_run_pending",
+  "reviewer": "/root/system_audit",
+  "provider": "GitHub Actions",
+  "runner_label": "xcode-27",
+  "architecture": "arm64",
+  "published_image": "20261123.0387.2",
+  "release": "https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387",
+  "source_commit": "47e4e47888c992309cee867799c417dbb89598f6",
+  "manifest": "https://raw.githubusercontent.com/actions/runner-images/47e4e47888c992309cee867799c417dbb89598f6/images/macos/xcode-27-arm64-Readme.md",
+  "manifest_sha256": "e40c26d35f629805809cccdb3307434bea6a1f54ab848fb808aad51edb85e571",
+  "xcode_version": "27.2",
+  "xcode_build": "27B52",
+  "developer_dir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "listed_sdks": ["iphoneos27.2", "iphonesimulator27.2", "watchos27.2", "watchsimulator27.2"],
+  "listed_simulator": "iPhone 17e, iOS 27.2",
+  "notes": [
+    "The published hosted default was Xcode 27.1. A job needs the explicit developer directory and runtime verification.",
+    "The documented image is a matching candidate. The mutable hosted label is not a version selector and no job was launched."
+  ]
+}

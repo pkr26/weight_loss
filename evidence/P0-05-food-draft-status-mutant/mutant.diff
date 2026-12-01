@@ -1,0 +1,11 @@
+--- baseline/Sources/NavigationUI/NavigationStudyView.swift
++++ mutant/Sources/NavigationUI/NavigationStudyView.swift
+@@ -279,7 +279,7 @@
+                 }
+                 notice
+                 if let draft = session.state.drafts[.food] {
+-                    Text(draft.isDirty ? "Food study draft retained in this process." : "Food study draft saved for this session only.")
++                    Text(draft.isDirty ? "Food study draft saved for this session only." : "Food study draft retained in this process.")
+                         .font(.caption)
+                 }
+                 Divider()

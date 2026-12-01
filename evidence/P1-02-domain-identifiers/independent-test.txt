@@ -1,0 +1,42 @@
+Independent test: P1-02 typed domain identifiers
+Result: GREEN for identifier package and tested contract boundary
+Date: 2026-11-29
+Tester: independent agent /root/tester
+
+A fresh copy of frontend/Packages/ProductCore and Contracts/v1 was tested on
+macOS with Apple Swift 6.4.2. The source package and tested contract files
+matched workspace files after testing. Tested SHA-256:
+45531d6345fb9eb7b6a5fd26ebea63505f3f986b462e138c75b0070a6568737b  frontend/Packages/ProductCore/Package.swift
+580ccf3974e8c706684bb3bc1096640a414af3735856449f4a9853e9f1246e6b  frontend/Packages/ProductCore/Sources/DomainTypes/Identifiers.swift
+70e406f7e44bfec1d2256a2d7d9fdc1eb9ba0196414651760c26e2bdc0521de3  frontend/Packages/ProductCore/Tests/DomainTypesTests/IdentifierTests.swift
+6b49598a47e6bb8e2d5f8f0b43a8bb18bc32e8196fd950962f8f7db9139a9db0  Contracts/v1/service.schema.json
+dfe0bba8749f41b54c6b6bbb0248fe61b5744ae871f4c6fcc0c0c433f7b2bd0a  Contracts/v1/fixtures/fast-end.json
+82c14e6405798149130c8b494bd87c89e5c53466ad1721000bb46df119559c77  Contracts/v1/fixtures/accepted.json
+
+Commands ($workdir is a fresh temporary directory):
+rsync -a frontend/Packages/ProductCore/ "$workdir/package/"
+rsync -a Contracts/v1/ "$workdir/contracts/"
+# Add the independent XCTest source saved alongside this report to the copy's
+# Tests/DomainTypesTests/ directory; adjust its fixture root for $workdir.
+cd "$workdir/package"
+swift test --scratch-path "$workdir/build"
+swiftc -typecheck -I "$workdir/build/out/Products/Debug" "$workdir/cross-type.swift"
+
+Results: swift test exited 0; all 4 existing package tests and 2 independent
+XCTest cases passed. Independent tests decoded actual fast-end and accepted
+fixtures into CommandID, DeviceID and RecordID fields and checked their exact
+values and cross-fixture consistency. For all 256 version/variant hex digit
+combinations and six malformed/noncanonical strings, all four ID types agreed
+with the full-match canonical UUIDv4 regex from service.schema.json (including
+lowercase, valid RFC variant and version). Existing tests additionally reject
+JSON null, number, object, invalid case and invalid raw UUID version/variant.
+
+A separate negative compilation of a RecordID assigned to DeviceID exited 1
+with the expected diagnostic: cannot convert value of type 'RecordID' to
+specified type 'DeviceID'. The independent test source and negative compile
+source are saved alongside this report; the latter intentionally does not compile.
+
+Limitations: Tests ran on the macOS Swift host, not iOS/watchOS runtime; they
+cover the new identifiers only, not all domain records, integration, security,
+or full phase acceptance. WorkspaceID has no fixture in these two wire samples,
+but was tested across the schema matrix.

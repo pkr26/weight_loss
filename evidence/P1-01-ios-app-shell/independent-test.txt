@@ -1,0 +1,47 @@
+Independent test: P1-01 initial iOS app shell
+Result: GREEN for clean generation, target settings and generic simulator build only
+Date: 2026-11-29
+Tester: independent agent /root/tester
+
+Source: /Users/tim/Desktop/zero/weight_loss/frontend, copied to a fresh temporary
+folder before generation and build. Source file hashes were collected before and
+after testing and matched. SHA-256:
+93d474c5a067190d566ce1537da9e4be7a0749d323159fa0e5b8b38ad67fd2c2  frontend/Apps/iOS/FastingApp/AppShellView.swift
+1573be0cc5c7196250f85ee07c414638a50615977cc0d05ecd55c23892ee8e80  frontend/Apps/iOS/FastingApp/FastingApp.swift
+35417391478cb21219e2866216d56c913a1e7989db9139455e01a145ff2eb458  frontend/FastingApp.xcodeproj/project.pbxproj
+7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f  frontend/FastingApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+e6c0c2bb77834f8d6296a8fec1656ac3c17adad673753783a3107a4757764aa3  frontend/FastingApp.xcodeproj/xcshareddata/xcschemes/FastingApp.xcscheme
+c277d1ba98d9576cea9566566c9852f470e57ae91c3f01e412451e4750681fe0  frontend/README.md
+20c9285bcb9e595ef778a7ba8d4e7411f13d254cd53f74411026ad7eb90fb958  frontend/project.yml
+
+Tools: Xcode 27.2 (27B52); XcodeGen 2.46.0 at
+/Users/tim/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen
+
+Commands (in /Users/tim/Desktop/zero/weight_loss unless noted):
+workdir=$(mktemp -d /tmp/p1-01-independent.XXXXXX)
+mkdir -p "$workdir/frontend"
+rsync -a --exclude FastingApp.xcodeproj frontend/ "$workdir/frontend/"
+cd "$workdir/frontend"
+/Users/tim/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen generate
+xcodebuild -project FastingApp.xcodeproj -scheme FastingApp -destination 'generic/platform=iOS Simulator' -derivedDataPath "$workdir/DerivedData" CODE_SIGNING_ALLOWED=NO -showBuildSettings
+xcodebuild -project FastingApp.xcodeproj -scheme FastingApp -destination 'generic/platform=iOS Simulator' -derivedDataPath "$workdir/DerivedData" CODE_SIGNING_ALLOWED=NO clean build
+plutil -p "$workdir/DerivedData/Build/Products/Debug-iphonesimulator/FastingApp.app/Info.plist"
+lipo -archs "$workdir/DerivedData/Build/Products/Debug-iphonesimulator/FastingApp.app/FastingApp"
+
+Results:
+- XcodeGen generated the same three project files, byte-for-byte, as the
+  workspace version. A recursive diff also reported an empty xcshareddata
+  directory in the workspace copy; there was no difference in files.
+- Clean build succeeded, with one App Intents metadata extraction warning
+  because the app does not depend on AppIntents.framework.
+- Resolved target settings: IPHONEOS_DEPLOYMENT_TARGET=18.0,
+  SWIFT_VERSION=6.0, SWIFT_STRICT_CONCURRENCY=complete,
+  TARGETED_DEVICE_FAMILY=1.
+- The built bundle reports dev.local.FastingApp, MinimumOSVersion=18.0,
+  UIDeviceFamily=[1], supported platform iPhoneSimulator; executable contains
+  x86_64 and arm64 slices.
+
+Limitations: No simulator was launched, to avoid interference with the active
+P0 simulator run. This is not visual, accessibility, functionality, device,
+production signing, security, or complete phase acceptance evidence. The shell
+is a placeholder and product flows are not assessed by this test.

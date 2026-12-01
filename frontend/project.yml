@@ -1,0 +1,116 @@
+name: FastingApp
+options:
+  minimumXcodeGenVersion: 2.46.0
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+packages:
+  ProductCore:
+    path: Packages/ProductCore
+  ProductDesign:
+    path: Packages/ProductDesign
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  FastingApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: Apps/iOS/FastingApp
+    dependencies:
+      - target: FastingWatch
+      - target: FastingWidgets
+      - package: ProductCore
+        product: DomainTypes
+      - package: ProductDesign
+        product: DesignSystem
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.FastingApp
+        PRODUCT_NAME: FastingApp
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Fasting & Food
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  FastingWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: Apps/watchOS/FastingWatch
+    dependencies:
+      - target: FastingComplications
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.FastingApp.watchkitapp
+        PRODUCT_NAME: FastingWatch
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0"
+        TARGETED_DEVICE_FAMILY: "4"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Fasting & Food
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: dev.local.FastingApp
+  FastingComplications:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: Apps/watchOS/FastingComplications
+    info:
+      path: Apps/watchOS/FastingComplications/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.FastingApp.watchkitapp.complications
+        PRODUCT_NAME: FastingComplications
+        TARGETED_DEVICE_FAMILY: "4"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        GENERATE_INFOPLIST_FILE: NO
+  FastingWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Apps/iOS/FastingWidgets
+    info:
+      path: Apps/iOS/FastingWidgets/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.FastingApp.widgets
+        PRODUCT_NAME: FastingWidgets
+        TARGETED_DEVICE_FAMILY: "1"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        GENERATE_INFOPLIST_FILE: NO
+  FastingAppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Apps/iOS/FastingAppUITests
+    dependencies:
+      - target: FastingApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.FastingAppUITests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  FastingApp:
+    build:
+      targets:
+        FastingApp: all
+        FastingAppUITests: [test]
+    test:
+      targets:
+        - FastingAppUITests
+  FastingWatch:
+    build:
+      targets:
+        FastingWatch: all

@@ -1,0 +1,49 @@
+# Local, synthetic-only development project. Never link this configuration to a hosted project.
+project_id = "weight-loss-p1-isolated"
+
+[api]
+enabled = false
+port = 55421
+schemas = []
+extra_search_path = []
+auto_expose_new_tables = false
+
+[db]
+port = 55422
+shadow_port = 55420
+major_version = 17
+health_timeout = "2m"
+
+[db.pooler]
+enabled = false
+
+[db.migrations]
+enabled = false
+schema_paths = []
+
+[db.seed]
+enabled = false
+sql_paths = ["./seed.sql"]
+
+[realtime]
+enabled = false
+
+[studio]
+enabled = false
+
+[local_smtp]
+enabled = false
+
+[storage]
+enabled = false
+
+[auth]
+enabled = false
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false

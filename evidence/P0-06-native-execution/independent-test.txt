@@ -1,0 +1,50 @@
+P0-06 independent iPhone 17e simulator test, baseline
+2026-11-29, Phoenix time. Checkout baseline commit 43d46e1.
+Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+Command (from repository root):
+xcodebuild test -project Prototypes/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent.K2uaWXcLKf/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent.K2uaWXcLKf/NavigationStudy.xcresult
+
+Tested source SHA-256:
+35b55ea90afa42bd1d7aaddfd551b810d93269124248b1963eb92d6a9c37a527  NativeUITests/NavigationStudyUITests.swift
+c08fdafedc87c1cbd3325d17c6c4b72d42a10e7e8ba4db3527950414a6fcc952  Sources/NavigationUI/NavigationStudyView.swift
+1bff688533bf7eaf346ba74d4444e9d665a78d89d42f3d34d16e4c730971f739  Sources/NavigationUI/StudyFlowView.swift
+
+Result: app and test bundle compiled, installed and ran. xcodebuild exited 65.
+xcresulttool summary: 11 executed, 2 passed, 9 failed, 0 skipped.
+XCTest recorded 286.637 seconds for test methods.
+
+Passed:
+- testExplicitLayoutAndSyntheticEndAreDiscoverable
+- testGlobalAddPreservesDraftAcrossSupportedTabReturn
+
+Failed during shared identity reset:
+- testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview
+- testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline
+- testDataStatusSeparatesMissingZeroQueueAndAcknowledgment
+- testExploreAndMeShowTheSameOriginalStudyAttempt
+- testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack
+- testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts
+- testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch
+- testUnavailableLearningShowsReviewTruthAndManualEndRecovery
+
+For those eight cases, XCTest reported multiple matching elements at
+NativeUITests/NavigationStudyUITests.swift:318. The captured sheet "Review
+synthetic identity clear" has two nested Buttons with the identifier
+"study.identity.confirm" and the label "Confirm clear sample memory and reset
+UI receipt". The failures occurred before the cases' substantive assertions.
+
+Failed independently:
+- testHiddenMedicationLinkDoesNotEnableTab expected the Settings switch
+  "settings.medsMode" at NativeUITests/NavigationStudyUITests.swift:47. The
+  preceding assertion that the Meds tab stayed hidden passed.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent.K2uaWXcLKf/NavigationStudy.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent.K2uaWXcLKf/xcodebuild.log
+
+This baseline is one simulator configuration of the synthetic study. Separate
+protocol, accessibility and participant findings are still required.

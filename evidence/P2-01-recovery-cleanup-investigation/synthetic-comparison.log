@@ -1,0 +1,29 @@
+WORKER seed-and-exit exit 0 stdout SEED_PROCESS_COMPLETED stderr 
+WORKER create-root exit 0 stdout ROOT_CREATED stderr 
+WORKER admit exit 0 stdout ADMITTED|99d8c99b-fed9-4046-819b-6d578fb1d327|201192 stderr 
+PAIR 0 '' source (90112, 'cd6a35062e2bdd18744be52fdc3f2c3ce5e245b4c9a22ff5978e7ee492d3cd3e') stage (90112, 'cd6a35062e2bdd18744be52fdc3f2c3ce5e245b4c9a22ff5978e7ee492d3cd3e') byte_equal True
+PAIR 0 '-wal' source (78312, '8d8caa9da053c8a273d0658fc9745dae5b6dc5ba5656d1876e67e078b2dc2a71') stage (78312, '8d8caa9da053c8a273d0658fc9745dae5b6dc5ba5656d1876e67e078b2dc2a71') byte_equal True
+PAIR 0 '-shm' source (32768, '4b1beae6774eb97756317d1930278045fe6cef7b0151117f2973d67a90f6af19') stage (32768, 'e1272e0c749baf64b43b5aa34c78dea6b40889c5df9ffb6071fdd304c3b20a89') byte_equal False
+WORKER seed-and-exit exit 0 stdout SEED_PROCESS_COMPLETED stderr 
+WORKER create-root exit 0 stdout ROOT_CREATED stderr 
+WORKER admit exit 0 stdout ADMITTED|32b0f118-2662-4fc6-bdd6-a8504a4160fe|201192 stderr 
+PAIR 1 '' source (90112, '6056dfc20f0c4cf3485d10829b6a19072064ee58d2a08054be71ce14c84eec82') stage (90112, '6056dfc20f0c4cf3485d10829b6a19072064ee58d2a08054be71ce14c84eec82') byte_equal True
+PAIR 1 '-wal' source (78312, 'f59da4067e85a8bd9423c874847d852c843e6a2521b628891fd987185d3323c1') stage (78312, 'f59da4067e85a8bd9423c874847d852c843e6a2521b628891fd987185d3323c1') byte_equal True
+PAIR 1 '-shm' source (32768, '1b011c585ccfc9e0554d38a51c5e011fcacf99c74ef290cda5e90debdbf6ee29') stage (32768, '49028ede0ee75e5de35d9ed0200c9002531b553d8b760b60fdabebf1958d888f') byte_equal False
+WORKER seed-and-exit exit 0 stdout SEED_PROCESS_COMPLETED stderr 
+WORKER create-root exit 0 stdout ROOT_CREATED stderr 
+WORKER admit exit 0 stdout ADMITTED|dd3f655f-a2a9-4669-b0bc-4ad7536ef0f5|201192 stderr 
+PAIR 2 '' source (90112, '1551c807a001a1a4aef23af664c7b1513403bf2cda2a61bdedc8cf832f43cabe') stage (90112, '1551c807a001a1a4aef23af664c7b1513403bf2cda2a61bdedc8cf832f43cabe') byte_equal True
+PAIR 2 '-wal' source (78312, '4c980194431e4d216d38c466787507e04f450628fa8173b0318e3a60595a1612') stage (78312, '4c980194431e4d216d38c466787507e04f450628fa8173b0318e3a60595a1612') byte_equal True
+PAIR 2 '-shm' source (32768, '400bf8da84390e94e0ab897e0620f8ca9c41bb8ae5432dcfd040363544b59d13') stage (32768, '0d49d81ff9f9ddd4bc49fbf04d33ab63ab81ea68f85d2554002dd1ed665203fa') byte_equal False
+ALL_OWNER_PROCESSES_EXITED; FILES_NOT_OPENED_BY_SQLITE; NO_ARTIFACTS_REMOVED
+TASK_ROOT /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/inspection-equality-control-2c4qlr80
+EXACT_BYTE_COMPARISON case-0 '' equal True differing_positions 0
+EXACT_BYTE_COMPARISON case-0 '-wal' equal True differing_positions 0
+EXACT_BYTE_COMPARISON case-0 '-shm' equal False differing_positions 9
+EXACT_BYTE_COMPARISON case-1 '' equal True differing_positions 0
+EXACT_BYTE_COMPARISON case-1 '-wal' equal True differing_positions 0
+EXACT_BYTE_COMPARISON case-1 '-shm' equal False differing_positions 7
+EXACT_BYTE_COMPARISON case-2 '' equal True differing_positions 0
+EXACT_BYTE_COMPARISON case-2 '-wal' equal True differing_positions 0
+EXACT_BYTE_COMPARISON case-2 '-shm' equal False differing_positions 7

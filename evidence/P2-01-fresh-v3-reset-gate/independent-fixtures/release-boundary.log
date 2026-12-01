@@ -1,0 +1,13 @@
+/tmp/p2-reset-enforcement-independent/ReleaseBoundary.swift:2:11: error: cannot find 'FencedGuestOperationBoundary' in scope
+1 | import ProtectedLocalStore
+2 | let one = FencedGuestOperationBoundary.beforeRead
+  |           `- error: cannot find 'FencedGuestOperationBoundary' in scope
+3 | let two = FencedGuestIntentBoundary.afterRename
+4 | 
+
+/tmp/p2-reset-enforcement-independent/ReleaseBoundary.swift:3:11: error: cannot find 'FencedGuestIntentBoundary' in scope
+1 | import ProtectedLocalStore
+2 | let one = FencedGuestOperationBoundary.beforeRead
+3 | let two = FencedGuestIntentBoundary.afterRename
+  |           `- error: cannot find 'FencedGuestIntentBoundary' in scope
+4 | 

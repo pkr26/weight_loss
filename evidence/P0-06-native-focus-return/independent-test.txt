@@ -1,0 +1,30 @@
+P0-06 independent native focus-return test, initial snapshot
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-focus.jleq3C9gG3/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-focus.jleq3C9gG3/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-focus.jleq3C9gG3/FocusReturn.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft
+
+Tested source SHA-256:
+f81e21e7f80799c1ecebf5f1c459fd223e88a3d4cd717cc6f48b6bb6ed8eaf95  NativeUITests/NavigationStudyUITests.swift
+2391a3ed85ac403e0e30271a5e98bf381792875b298f9c8bd3b0a5dec31c6a5d  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Result: app and test bundle built and ran. xcodebuild exited 65. xcresult
+confirms 1 executed, 0 passed, 1 failed, 0 skipped. Test took 45.580 seconds.
+
+Meds was enabled in Me Settings. The editor opened, accepted "original sample"
+and expanded its optional Meds settings. The test could not reach the visible
+switch before the expected removal review (NativeUITests/NavigationStudyUITests.swift:379).
+The hierarchy shows the expanded switch at y553.3–581.3. The software keyboard
+occupies y560–786 with a prediction area starting y516. The editor scroll view
+is y47–844. The upward drag started at normalized y0.66, around screen y573,
+inside the keyboard. The test did not reach Cancel or the focus-return assertion.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-focus.jleq3C9gG3/FocusReturn.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-focus.jleq3C9gG3/focus.log
+Hierarchy in the same run directory:
+attachments/D290FCC4-F835-4165-8275-EE3A213830BE.txt

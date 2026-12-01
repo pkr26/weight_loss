@@ -1,0 +1,53 @@
+P0-06 independent iPhone 17e simulator retest, final identity repair snapshot
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+Tested source SHA-256:
+9ee6e9376d8c9f2fed3153d1fdf37d32f94d37d34a9cd562acaab028e489b84a  NativeUITests/NavigationStudyUITests.swift
+5fe7b8573e03aeba5096c7c877c52e806b3e0232ca3bb68048c55b39f7671b79  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Targeted identity run
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/Identity.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack
+
+Result: xcodebuild exited 0. xcresult confirms 1 executed, 1 passed, 0 failed,
+0 skipped. The identity case took 87.448 seconds and passed review dismissal,
+draft retention, private Settings stack retention, End without reset,
+confirmed identity reset, absence of the previous draft, and teardown.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/Identity.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/identity.log
+
+Full suite on the same snapshot and DerivedData
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/NavigationStudy.xcresult
+
+Result: xcodebuild exited 0. xcresult confirms 11 executed, 11 passed, 0 failed,
+0 skipped. Test methods took 534.877 seconds. All three source SHA-256 hashes
+above matched the workspace again after the suite.
+
+PASS testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview (76.820 s)
+PASS testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline (69.725 s)
+PASS testDataStatusSeparatesMissingZeroQueueAndAcknowledgment (56.550 s)
+PASS testExplicitLayoutAndSyntheticEndAreDiscoverable (5.570 s)
+PASS testExploreAndMeShowTheSameOriginalStudyAttempt (33.328 s)
+PASS testGlobalAddPreservesDraftAcrossSupportedTabReturn (14.828 s)
+PASS testHiddenMedicationLinkDoesNotEnableTab (13.307 s)
+PASS testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack (87.783 s)
+PASS testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts (84.926 s)
+PASS testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch (48.007 s)
+PASS testUnavailableLearningShowsReviewTruthAndManualEndRecovery (44.032 s)
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/NavigationStudy.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-identity.esm8tNDvI4/xcodebuild.log
+
+This result covers the 11 authored XCUITests on one iPhone simulator runtime.
+Physical-device coverage, the separate 16-scenario protocol, manual
+accessibility, participant findings and full-phase mutation evidence have
+separate acceptance criteria.

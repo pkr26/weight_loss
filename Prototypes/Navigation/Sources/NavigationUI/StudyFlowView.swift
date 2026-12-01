@@ -13,14 +13,18 @@ struct StudyFlowView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("More synthetic study tasks").font(.headline)
             Text("Fixed examples only. No plan, fast, reminder, health record or server connection is created. UI receipt storage is labeled separately.").font(.caption)
-            DisclosureGroup("A disrupted sample week") { adaptation }
-                .accessibilityIdentifier("study.disruption")
-            DisclosureGroup("Return or continue a sample break") { comeback }
-                .accessibilityIdentifier("study.comeback")
-            DisclosureGroup("Choose a sample experience") { experience }
-                .accessibilityIdentifier("study.experience")
-            DisclosureGroup("Understand sample data status") { dataStatus }
-                .accessibilityIdentifier("study.dataStatus")
+            DisclosureGroup { adaptation } label: {
+                Text("A disrupted sample week").accessibilityIdentifier("study.disruption")
+            }
+            DisclosureGroup { comeback } label: {
+                Text("Return or continue a sample break").accessibilityIdentifier("study.comeback")
+            }
+            DisclosureGroup { experience } label: {
+                Text("Choose a sample experience").accessibilityIdentifier("study.experience")
+            }
+            DisclosureGroup { dataStatus } label: {
+                Text("Understand sample data status").accessibilityIdentifier("study.dataStatus")
+            }
             Text(session.flow.outcome.studyCopy).accessibilityIdentifier("study.flowOutcome")
         }
     }

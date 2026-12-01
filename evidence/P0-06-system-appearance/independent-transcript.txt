@@ -1,0 +1,172 @@
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0
+BuildVersion:		26A425
+$ xcodebuild -version
+Xcode 27.2
+Build version 27B52
+$ shasum -a 256 /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-implementation.pi6GBaFmMX/ReleaseDerivedData/Build/Products/Release-iphonesimulator/NavigationStudy.app/NavigationStudy /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-implementation.pi6GBaFmMX/ReleaseDerivedData/Build/Products/Release-iphonesimulator/NavigationStudy.app/Info.plist
+0c47bfa5707e6c9c54f2b7541857f19be9b38df38e37d1bce38a5f2de8cb44c3  /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-implementation.pi6GBaFmMX/ReleaseDerivedData/Build/Products/Release-iphonesimulator/NavigationStudy.app/NavigationStudy
+bf48ca50f0b14504f1da8bfed513e94d8d5333440d44125db2149d82940d2f29  /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-implementation.pi6GBaFmMX/ReleaseDerivedData/Build/Products/Release-iphonesimulator/NavigationStudy.app/Info.plist
+$ xcrun simctl create NavigationStudy\ Independent\ Release\ Appearance\ A3C460F6-E408-451F-A1B6-7DC3210CCC6C com.apple.CoreSimulator.SimDeviceType.iPhone-17e com.apple.CoreSimulator.SimRuntime.iOS-27-2
+Created device EC828065-E1D2-403A-A024-3B0DCD7A4D1A
+Verified fresh device: NavigationStudy Independent Release Appearance A3C460F6-E408-451F-A1B6-7DC3210CCC6C com.apple.CoreSimulator.SimDeviceType.iPhone-17e Shutdown
+$ xcrun simctl boot EC828065-E1D2-403A-A024-3B0DCD7A4D1A
+$ xcrun simctl bootstatus EC828065-E1D2-403A-A024-3B0DCD7A4D1A -b
+Monitoring boot status for NavigationStudy Independent Release Appearance A3C460F6-E408-451F-A1B6-7DC3210CCC6C (EC828065-E1D2-403A-A024-3B0DCD7A4D1A).
+[2026-11-29 23:18:45 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-11-29 23:18:45 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-11-29 23:18:45 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:00 seconds
+
+[2026-11-29 23:18:46 +0000] Status=2, isTerminal=NO, Elapsed=00:03.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:01 seconds
+
+[2026-11-29 23:18:47 +0000] Status=2, isTerminal=NO, Elapsed=00:04.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:02 seconds
+
+[2026-11-29 23:18:48 +0000] Status=2, isTerminal=NO, Elapsed=00:05.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:03 seconds
+
+[2026-11-29 23:18:49 +0000] Status=2, isTerminal=NO, Elapsed=00:06.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:04 seconds
+
+[2026-11-29 23:18:50 +0000] Status=2, isTerminal=NO, Elapsed=00:07.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:05 seconds
+
+[2026-11-29 23:18:51 +0000] Status=2, isTerminal=NO, Elapsed=00:08.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:06 seconds
+
+[2026-11-29 23:18:52 +0000] Status=2, isTerminal=NO, Elapsed=00:09.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:07 seconds
+
+[2026-11-29 23:18:53 +0000] Status=2, isTerminal=NO, Elapsed=00:10.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:08 seconds
+
+[2026-11-29 23:18:54 +0000] Status=2, isTerminal=NO, Elapsed=00:11.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:09 seconds
+
+[2026-11-29 23:18:55 +0000] Status=2, isTerminal=NO, Elapsed=00:12.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:10 seconds
+
+[2026-11-29 23:18:56 +0000] Status=2, isTerminal=NO, Elapsed=00:13.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:11 seconds
+
+[2026-11-29 23:18:57 +0000] Status=2, isTerminal=NO, Elapsed=00:14.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:12 seconds
+
+[2026-11-29 23:18:58 +0000] Status=2, isTerminal=NO, Elapsed=00:15.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:13 seconds
+
+[2026-11-29 23:18:59 +0000] Status=2, isTerminal=NO, Elapsed=00:16.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:14 seconds
+
+[2026-11-29 23:19:00 +0000] Status=2, isTerminal=NO, Elapsed=00:17.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic) (Concurrent: Running plugin com.apple.MobileSlideShow (MobileSlideShow.migrator, concurrent after com.apple.accounts.migrator))
+		Migration Elapsed:00:15 seconds
+
+[2026-11-29 23:19:02 +0000] Status=2, isTerminal=NO, Elapsed=00:19.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:17 seconds
+
+[2026-11-29 23:19:02 +0000] Status=2, isTerminal=NO, Elapsed=00:19.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:17 seconds
+
+[2026-11-29 23:19:03 +0000] Status=2, isTerminal=NO, Elapsed=00:20.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)
+		Migration Elapsed:00:18 seconds
+
+[2026-11-29 23:19:04 +0000] Status=2, isTerminal=NO, Elapsed=00:21.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:19 seconds
+
+[2026-11-29 23:19:05 +0000] Status=2, isTerminal=NO, Elapsed=00:22.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.preferences.InternationalSupportMigrator (InternationalSupportMigrator.migrator)
+		Migration Elapsed:00:20 seconds
+
+[2026-11-29 23:19:06 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:23.
+	Finished
+
+$ xcrun simctl install EC828065-E1D2-403A-A024-3B0DCD7A4D1A /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-implementation.pi6GBaFmMX/ReleaseDerivedData/Build/Products/Release-iphonesimulator/NavigationStudy.app
+$ xcrun simctl get_app_container EC828065-E1D2-403A-A024-3B0DCD7A4D1A dev.local.NavigationStudy app
+Installed Release executable and plist byte-matched staged originals.
+$ xcrun simctl ui EC828065-E1D2-403A-A024-3B0DCD7A4D1A appearance light
+$ xcrun simctl launch EC828065-E1D2-403A-A024-3B0DCD7A4D1A dev.local.NavigationStudy
+dev.local.NavigationStudy: 6250
+$ xcrun simctl spawn EC828065-E1D2-403A-A024-3B0DCD7A4D1A launchctl list
+6250	0	UIKitApplication:dev.local.NavigationStudy[12e2][rb-legacy]
+$ xcrun simctl ui EC828065-E1D2-403A-A024-3B0DCD7A4D1A appearance
+light
+$ xcrun simctl io EC828065-E1D2-403A-A024-3B0DCD7A4D1A screenshot /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-independent-release-appearance.6rbQVOi4SL/release-chooser-light.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 70465648-BB19-4D74-91D2-3BBD7FF98738 (screenID: 1, name: LCD)
+Wrote screenshot to: /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-independent-release-appearance.6rbQVOi4SL/release-chooser-light.png
+$ xcrun simctl ui EC828065-E1D2-403A-A024-3B0DCD7A4D1A appearance dark
+$ xcrun simctl spawn EC828065-E1D2-403A-A024-3B0DCD7A4D1A launchctl list
+6250	0	UIKitApplication:dev.local.NavigationStudy[12e2][rb-legacy]
+$ xcrun simctl ui EC828065-E1D2-403A-A024-3B0DCD7A4D1A appearance
+dark
+$ xcrun simctl io EC828065-E1D2-403A-A024-3B0DCD7A4D1A screenshot /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-independent-release-appearance.6rbQVOi4SL/release-chooser-live-dark.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 70465648-BB19-4D74-91D2-3BBD7FF98738 (screenID: 1, name: LCD)
+Wrote screenshot to: /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-independent-release-appearance.6rbQVOi4SL/release-chooser-live-dark.png
+$ xcrun simctl terminate EC828065-E1D2-403A-A024-3B0DCD7A4D1A dev.local.NavigationStudy
+$ xcrun simctl spawn EC828065-E1D2-403A-A024-3B0DCD7A4D1A launchctl list
+
+$ xcrun simctl launch EC828065-E1D2-403A-A024-3B0DCD7A4D1A dev.local.NavigationStudy
+dev.local.NavigationStudy: 6727
+$ xcrun simctl spawn EC828065-E1D2-403A-A024-3B0DCD7A4D1A launchctl list
+6727	0	UIKitApplication:dev.local.NavigationStudy[506b][rb-legacy]
+$ xcrun simctl ui EC828065-E1D2-403A-A024-3B0DCD7A4D1A appearance
+dark
+$ xcrun simctl io EC828065-E1D2-403A-A024-3B0DCD7A4D1A screenshot /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-independent-release-appearance.6rbQVOi4SL/release-chooser-cold-dark.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 70465648-BB19-4D74-91D2-3BBD7FF98738 (screenID: 1, name: LCD)
+Wrote screenshot to: /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-independent-release-appearance.6rbQVOi4SL/release-chooser-cold-dark.png
+Live transition PID 6250. Cold launch PID 6727.
+$ xcrun simctl shutdown EC828065-E1D2-403A-A024-3B0DCD7A4D1A
+$ xcrun simctl delete EC828065-E1D2-403A-A024-3B0DCD7A4D1A
+Confirmed disposable device absent after cleanup: EC828065-E1D2-403A-A024-3B0DCD7A4D1A

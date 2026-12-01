@@ -1,0 +1,32 @@
+P0-06 independent iPhone 17e simulator retest of three failed cases
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-repairs.t8wcNDixCz/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-repairs.t8wcNDixCz/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-repairs.t8wcNDixCz/Repairs.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testHiddenMedicationLinkDoesNotEnableTab -only-testing:NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack -only-testing:NavigationStudyUITests/NavigationStudyUITests/testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch
+
+Tested source SHA-256:
+5aa4e976e174fbf15e7805558172610358c35b1bc6d2e8bb1965c28d12226656  NativeUITests/NavigationStudyUITests.swift
+5fe7b8573e03aeba5096c7c877c52e806b3e0232ca3bb68048c55b39f7671b79  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Result: xcodebuild exited 65. xcresult confirms 3 executed, 2 passed, 1 failed,
+0 skipped. Two assertions failed in the identity case. Test methods took
+102.888 seconds in total.
+
+- PASS testHiddenMedicationLinkDoesNotEnableTab (12.659 s). Verified exact link
+  text followed by keyboard Go, Settings switch visible, and Meds still hidden.
+- FAIL testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack (42.710 s).
+  The explicit Cancel appeared and was tapped, then the Meds-preserved check
+  passed. XCTest tapped the Food button but the editor field did not appear.
+  Lines 202–203 failed while checking or reading the field before the following
+  draft and End assertions. The cause of the missed Food tap is unconfirmed.
+- PASS testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch (47.519 s).
+  Confirmed the write, terminated and relaunched the process, observed the
+  restored dismissal, and completed visible receipt-reset teardown.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-repairs.t8wcNDixCz/Repairs.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-repairs.t8wcNDixCz/repairs.log

@@ -1,0 +1,33 @@
+version: 1
+project:
+  kind: xcodeProject
+  scheme: NavigationStudy
+  destination: "platform=iOS Simulator,id=059FFE88-F2FF-4200-A1D9-C09D45908C70"
+sources:
+  include:
+    - "Sources/NavigationUI/**"
+    - "PrototypeApp/**"
+tests:
+  targets: [NavigationStudyUITests]
+  parallel: false
+operators:
+  profile: default
+execution:
+  profile: reference
+  strategy: isolated
+  workers: 2
+  simulatorPool: true
+  incrementalBuild: true
+  measureCoverage: true
+  selectCoveringTests: true
+timeouts:
+  baseline: 20m
+  mutant:
+    strategy: adaptive
+    multiplier: 3
+    overheadAllowance: 120s
+    minimum: 30s
+    maximum: 30m
+evidence:
+  archive: true
+reports: [json]

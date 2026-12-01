@@ -1,0 +1,50 @@
+P0-06 independent OS delivery of study links
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+The isolated test copy was byte-identical to implementation freeze
+navigation-os-links-implementation.8GowZ0cBX0/Navigation before and after
+testing. No source changes were made.
+
+Tested SHA-256:
+6157ab4b56f11827db9fd8dfc6b9e6248cdb0a527655dba17cdbf548d2b63e2c  NativeUITests/NavigationStudyUITests.swift
+2ea82530e922f64a3e95595b1fb912fa470dfcc97acded9546a14cadf0876643  Sources/NavigationUI/NavigationStudyView.swift
+152807a19755d4f343924f8e0c2a87665bb62819e9ecfdbbd45358e8fd9443ba  PrototypeApp/NavigationStudyApp.swift
+e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca  Sources/NavigationState/NavigationState.swift
+a00dc3a1693c65396b39e354105ae044cfeb4f7704bade11a5413b82e06572df  project.yml
+41cc39c860eaed99a5034b33e79673daaf91d828db00888ad8af5df56dbcab5c  Generated/NavigationStudy-Info.plist
+8ebe6dda1e78a52f4f717cc633f213f3f4cb32634479a5f83b3deedbcf9b105e  NavigationStudy.xcodeproj/project.pbxproj
+813391c2f83547f92965136472280a8a5cfc29de519159daecd228518c774668  NavigationStudy.xcodeproj/xcshareddata/xcschemes/NavigationStudy.xcscheme
+
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-os-links-intended.HOcdsKOrJ9/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-os-links-intended.HOcdsKOrJ9/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-os-links-intended.HOcdsKOrJ9/OSLinks.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testColdOSLinkWaitsForExplicitLayoutChoice -only-testing:NavigationStudyUITests/NavigationStudyUITests/testWarmOSLinkResolvesTheOpenDraftBeforeRouting -only-testing:NavigationStudyUITests/NavigationStudyUITests/testOSLinksRejectMutationParametersAndRecordIDs -only-testing:NavigationStudyUITests/NavigationStudyUITests/testHiddenMedicationLinkDoesNotEnableTab
+
+GREEN. xcodebuild exited 0. xcresult confirms 4 executed, 4 passed, 0 failed,
+0 skipped. Test methods took 65.014 seconds. No retry or simulator interruption.
+
+PASS testColdOSLinkWaitsForExplicitLayoutChoice (8.802 s)
+After verifying the process was not running, the OS opened the study link.
+The queued marker appeared while tabs stayed absent. Choosing the layout
+then opened History in Me without enabling Meds.
+
+PASS testWarmOSLinkResolvesTheOpenDraftBeforeRouting (20.457 s)
+The unsupported OS link changed only the sheet notice. The valid History link
+offered review. Cancel retained the draft and keyboard, accepted further typing,
+and a second History link with Save preserved the text for this study session.
+
+PASS testOSLinksRejectMutationParametersAndRecordIDs (22.832 s)
+The mutation-like query and record-ID path each produced the unsupported-link
+notice while retaining History in Me and leaving Meds hidden.
+
+PASS testHiddenMedicationLinkDoesNotEnableTab (12.923 s)
+Typed synthetic input still reached Settings with Meds hidden.
+
+Apple summary copy: independent-xcresult-summary.json in this directory.
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-os-links-intended.HOcdsKOrJ9/OSLinks.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-os-links-intended.HOcdsKOrJ9/xcodebuild.log
+
+Scope is the synthetic study app on one iPhone simulator. Production URL
+registration, manual accessibility and participant evidence remain separate.

@@ -1,0 +1,27 @@
+Own temporary container has no network, published port, bind or volume: True
+Injected failure leaves no owner/schema/ledger: True
+Preexisting private schema refused and rolled back: True
+Fresh migration first application: True
+Exact repeat is no-op: True
+Row and delegated array types deny all three external roles: True
+PostgreSQL array rights delegate to row type in this probe: True
+Drift rejected and rollback verified: checksum conflict
+Drift rejected and rollback verified: unexpected ledger row
+Drift rejected and rollback verified: third-role schema grant
+Drift rejected and rollback verified: PUBLIC schema grant
+Drift rejected and rollback verified: third-role ledger table grant
+Drift rejected and rollback verified: third-role ledger column grant
+Drift rejected and rollback verified: third-role default function grant
+Drift rejected and rollback verified: PUBLIC default function grant
+Drift rejected and rollback verified: third-role row-type grant
+Drift rejected and rollback verified: PUBLIC row-type grant
+Direct array-type GRANT accepted: False
+Direct array-type GRANT rejected by PostgreSQL: True
+Array catalog ACL tamper rejected and rolled back: third-role array catalog grant
+Array catalog ACL tamper rejected and rolled back: PUBLIC array catalog grant
+Concurrent application waits on advisory lock: True
+Injected repair failure preserves pre-repair state: True
+Exact pre-repair state corrected and audited atomically: True
+Repeated repair refused without changing corrected state: True
+Only own isolated test container removed: True
+Recorded task database and engine still verified: True

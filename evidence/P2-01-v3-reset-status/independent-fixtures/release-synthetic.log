@@ -1,0 +1,7 @@
+/tmp/p2-v3-reset-status-independent/ReleaseSynthetic.swift:5:30: error: argument passed to call that takes no arguments
+3 | import ProtectedLocalStore
+4 | func bypass(root: URL, device: DeviceID) throws {
+5 |  _ = try V3WorkspaceLifecycle(syntheticRoot:root,syntheticWorkspaceRoot:root,deviceID:device,protectionCheck:{ _ in },statusBoundary:{ _ in })
+  |                              `- error: argument passed to call that takes no arguments
+6 | }
+7 | 

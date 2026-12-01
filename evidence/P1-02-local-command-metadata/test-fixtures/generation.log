@@ -1,0 +1,7 @@
+/tmp/p1-local-command-independent/negative-generation.swift:3:112: error: cannot convert value of type 'WorkspaceID' to expected argument type 'AccountGeneration'
+1 | import DomainTypes
+2 | func illegal(_ metadata: LocalCommandMetadata, _ aggregate: RecordID, _ precondition: FastEndPrecondition, _ payload: FastEndPayload) {
+3 |     _ = FastEndCommand(commandID: metadata.commandID, deviceID: metadata.deviceID, accountGeneration: metadata.workspaceID, aggregateID: aggregate, occurredAt: metadata.occurredAt, precondition: precondition, payload: payload)
+  |                                                                                                                `- error: cannot convert value of type 'WorkspaceID' to expected argument type 'AccountGeneration'
+4 | }
+5 | 

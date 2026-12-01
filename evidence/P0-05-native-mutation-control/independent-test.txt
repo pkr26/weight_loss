@@ -1,0 +1,60 @@
+P0-05 native SwiftUI mutation control independent reproduction
+2026-11-29 | Xcode 27.2 (27B52) | macOS 27.0 (26A425)
+iPhone 17e | iOS Simulator 27.2 (24B8117), arm64 | 3B437ACD-676A-42F1-A43A-0FE9B307C4D8
+
+GREEN for one controlled native fault. Baseline exited 0 with one passing
+case. The mutant compiled, launched the same case and exited 65 with one
+failed test. Qualification comes from the intended XCTest assertion.
+
+Frozen baseline /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control.TpjyjuR00P/baseline
+Independent sandbox /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0
+Both initial copies matched the frozen tree recursively. The only variant
+difference before build was the one line below in the isolated mutant.
+Sources/NavigationUI/NavigationStudyView.swift:305
+if destination == .today && dynamicTypeSize.isAccessibilitySize {
+if destination != .today && dynamicTypeSize.isAccessibilitySize {
+
+Source and test fingerprints
+b1b3fc32ab4bf613d8f7c2b1ab73c0d89bb7e544bb2cfcbf8513be01ed79166d  baseline/Sources/NavigationUI/NavigationStudyView.swift
+8402e1def200c58018eafc63a0f19c642165ed588e6854ee79ae1d84f6a2a1c3  mutant/Sources/NavigationUI/NavigationStudyView.swift
+55e8f29bc29d8293de0d0444d12795fb40cbce7c59732fad44ddee9ef76024d9  both variants/NativeUITests/NavigationStudyUITests.swift
+c6db7ac9da8591811e3cbb38a1e92f1ac3755cf9de0d28eafb853c3b94d6c6b6  isolated-operator.diff
+
+Serial run commands
+baseline command exit 0
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/baseline/NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8" -parallel-testing-enabled NO -derivedDataPath /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/baseline-DerivedData -resultBundlePath /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/baseline.xcresult "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize"
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testEndRemainsInViewAtLargestAccessibilityTextSize]' passed (18.335 seconds).
+
+mutant command exit 65
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/mutant/NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8" -parallel-testing-enabled NO -derivedDataPath /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/mutant-DerivedData -resultBundlePath /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/mutant.xcresult "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize"
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testEndRemainsInViewAtLargestAccessibilityTextSize]' failed (24.147 seconds).
+
+Observed mutant assertion
+NativeUITests/NavigationStudyUITests.swift:43  XCTAssertTrue(end.waitForExistence(timeout: 5))
+XCTest passed the comparison launch and reached the second launch, selected
+Provisional A and then reported XCTAssertTrue failed while waiting for End.
+The live hierarchy captured immediately before the assertion shows the Today
+navigation bar and study.layout.accessibility5. The End identifier is absent.
+The later line 48 lookup of the missing button also failed. Its diagnostic
+includes an automation-type hint on a disclosure element. Classification uses
+the earlier existence assertion and its live accessibility hierarchy.
+
+Harvest commands from independent sandbox
+xcrun xcresulttool get test-results summary --path baseline.xcresult > baseline-summary.json
+xcrun xcresulttool get test-results summary --path mutant.xcresult > mutant-summary.json
+xcrun xcresulttool get test-results test-details --path baseline.xcresult --test-id 'NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize()' > baseline-detail.json
+xcrun xcresulttool get test-results test-details --path mutant.xcresult --test-id 'NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize()' > mutant-detail.json
+xcrun xcresulttool get test-results activities --path mutant.xcresult --test-id 'NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize()' > mutant-activities.json
+xcrun xcresulttool export attachments --path mutant.xcresult --output-path mutant-attachments --test-id 'NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize()'
+Hierarchy attachment 71A81A48-A656-459C-B856-8E50AEC110BB.txt
+Full logs and Apple result bundles /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0
+
+Archived evidence fingerprints
+317039939baf59935a4f75496a0ff321fa3d950748021806b6333191a7920301  independent-baseline-summary.json
+927c6d26b241790af2302e8e3f325c8b84fa939e5e667e65539382085aec0cf2  independent-baseline-detail.json
+978baa548d1da000b0dfbbd7e09a0ddba9f2b16cc5e801d837b4e35e19174e58  independent-mutant-summary.json
+a068f2993a49aad756f5742d35f077b0bc0f63cc304dec9ecf1d416daae8d122  independent-mutant-detail.json
+997be0d325333c581028ac82fd9a49205fa9ec26ee633f6b468507abef06f84f  independent-mutant-hierarchy.txt
+
+Scope is one SwiftUI variant and one assertion-observed fault on this simulator.
+The complete operator inventory and P0 phase approval remain pending.

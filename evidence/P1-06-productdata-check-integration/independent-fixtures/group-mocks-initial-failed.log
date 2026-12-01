@@ -1,0 +1,80 @@
+test_all_suite_failures_stop_immediately (__main__.IndependentChecks) ... test_each_lock_tamper_rejected (__main__.IndependentChecks) ... ok
+test_success_runs_all_with_offline_isolation (__main__.IndependentChecks) ... FAIL
+test_wrong_versions_or_unlocked_dependencies_prevent_tests (__main__.IndependentChecks) ... ok
+
+======================================================================
+FAIL: test_all_suite_failures_stop_immediately (__main__.IndependentChecks) (failed='Plan structure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/foundation_independent_groups.py", line 47, in test_all_suite_failures_stop_immediately
+    self.assertEqual(rc,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_all_suite_failures_stop_immediately (__main__.IndependentChecks) (failed='Contract fixtures')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/foundation_independent_groups.py", line 47, in test_all_suite_failures_stop_immediately
+    self.assertEqual(rc,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_all_suite_failures_stop_immediately (__main__.IndependentChecks) (failed='Contract negative tests')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/foundation_independent_groups.py", line 47, in test_all_suite_failures_stop_immediately
+    self.assertEqual(rc,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_all_suite_failures_stop_immediately (__main__.IndependentChecks) (failed='Entrypoint guard tests')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/foundation_independent_groups.py", line 47, in test_all_suite_failures_stop_immediately
+    self.assertEqual(rc,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_all_suite_failures_stop_immediately (__main__.IndependentChecks) (failed='ProductCore')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/foundation_independent_groups.py", line 47, in test_all_suite_failures_stop_immediately
+    self.assertEqual(rc,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_all_suite_failures_stop_immediately (__main__.IndependentChecks) (failed='ProductDesign')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/foundation_independent_groups.py", line 47, in test_all_suite_failures_stop_immediately
+    self.assertEqual(rc,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_all_suite_failures_stop_immediately (__main__.IndependentChecks) (failed='ProductData')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/foundation_independent_groups.py", line 47, in test_all_suite_failures_stop_immediately
+    self.assertEqual(rc,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_all_suite_failures_stop_immediately (__main__.IndependentChecks) (failed='Deno backend unit tests')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/foundation_independent_groups.py", line 47, in test_all_suite_failures_stop_immediately
+    self.assertEqual(rc,1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_success_runs_all_with_offline_isolation (__main__.IndependentChecks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/foundation_independent_groups.py", line 53, in test_success_runs_all_with_offline_isolation
+    self.assertEqual(rc,0)
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.035s
+
+FAILED (failures=9)

@@ -1,0 +1,2 @@
+import ProtectedLocalStore
+let prohibited = V3WorkspaceLifecycleBoundary.afterLocatorSync

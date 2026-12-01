@@ -1,0 +1,2 @@
+import ProtectedLocalStore
+let prohibited = GuestRepositorySchemaV2.versionIdentifier

@@ -1,0 +1,17 @@
+running 7 tests from ./backend/supabase/functions/_shared/raw_json_test.ts
+reads the shared synthetic fast-end fixture without changing numeric tokens ... ok (1ms)
+preserves numeric tokens, including full Int64 and decimal/exponent forms ... ok (152µs)
+rejects repeated decoded keys at every depth, including escape-equivalent names ... ok (571µs)
+bounds plain integer digits without losing valid lexemes or exposing input ... ok (222µs)
+rejects invalid UTF-8, malformed JSON, unpaired surrogates, and unsafe numbers ... ok (5ms)
+enforces byte and nesting limits including exact boundaries ... ok (4ms)
+object keys cannot mutate prototypes and parse errors expose no input ... ok (95µs)
+running 5 tests from ./backend/supabase/functions/_shared/independent_raw_json_test.ts
+independent unique keys, escaping, unicode and prototype safety ... ok (1ms)
+independent exact number lexemes and integer bounds ... ok (5ms)
+independent exact byte and nesting limits ... ok (4ms)
+independent malformed bytes and error canaries ... ok (545µs)
+independent cross-runtime raw input matrix ... ok (11ms)
+
+ok | 12 passed | 0 failed (49ms)
+

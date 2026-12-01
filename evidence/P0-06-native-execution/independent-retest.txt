@@ -1,0 +1,47 @@
+P0-06 independent iPhone 17e simulator retest, patched snapshot
+2026-11-29, Phoenix time. Snapshot of the patched Prototype after baseline.
+Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-retest.jDHzN21ZZd/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-retest.jDHzN21ZZd/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-retest.jDHzN21ZZd/NavigationStudy.xcresult
+
+Tested source SHA-256:
+712e28cd666d799f9b13a3161ed4bf763d0b27b7c0890d6bd71745602146c2f8  NativeUITests/NavigationStudyUITests.swift
+fe5cc1f3ddc82f675cbfb986c60b39db0c1cf4f1e6cff34951eff169eab769b1  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Result: simulator app and XCUITest bundle built successfully. xcodebuild exited 65.
+The xcresult records 0 passes and 3 failure records. Two authored tests started
+and one additional failure record came from the system runner. Nine authored
+tests did not start. The suite aborted before normal completion.
+
+- testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview reached the adaptation
+  screen, applied the accepted preview at the sample date and checked the three
+  projections. It failed later at line 329 because the "Nov 19, 2026 · sample
+  day" Button could not be found. The shared identity and receipt setup no longer
+  blocked this path.
+- testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline was interrupted
+  and xcresult reported signal termination. CoreSimulator then reported
+  SimError 405, "Failed to find service com.apple.CoreSimulator.host_support",
+  with underlying "No such process". The simulator was shut down when checked
+  after the run. The source of that termination is unconfirmed.
+
+The first failed menu query captured a hierarchy before the helper scrolled. It
+contained "Sample future effective day, Nov 16, 2026 · sample day" as a Button at
+y82.7–117.0. The scroll view started at y107.7, the provisional header was at
+y93.3, and the navigation bar spanned y117.7–171.7. The tap log and hierarchy
+show that the option menu did not open while the button was above the normal
+visible interior. No alternate option element type or label was observed.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-retest.jDHzN21ZZd/NavigationStudy.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-retest.jDHzN21ZZd/xcodebuild.log
+Exported hierarchy evidence in the same run directory:
+attachments/0BCF921C-3B1E-4C74-A140-1C049F3BD7A1.txt (before search swipes)
+attachments/43995396-D952-49BB-AD85-96497624DBB1.txt (end of failed reveal)
+
+The full suite remains unverified. Native protocol, accessibility and participant
+findings remain separate from the result above.

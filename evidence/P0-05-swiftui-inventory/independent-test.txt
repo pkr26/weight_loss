@@ -1,0 +1,68 @@
+P0-05 SwiftUI inventory independent qualification
+2026-11-29 | macOS 27.0 (26A425) | Xcode 27.2 (27B52)
+iPhone 17e | iOS Simulator 27.2 (24B8117), arm64 | 3B437ACD-676A-42F1-A43A-0FE9B307C4D8
+
+GREEN for discovery, materialization and one targeted runtime control.
+The tool-generated mutant compiled and ran the unchanged native target.
+Xcode exited 65 after the intended XCTest assertion at line 43.
+
+Frozen template /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory.7eDbyos2OL/Navigation
+Independent template /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation
+Independent MutantKit sandbox /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/.mutantkit/reproduce/sbx_9130454da0d9eb3aae83
+MutantKit 1.3.2 commit 1e345263e36e1658adeed6ae919b7f5875a2601b
+b838653c3eb201e012127d945a236dddfd991c6f034eab69aca792d77ba08be3  verified MutantKit binary
+b329184ed4f7cc20f91033c5f46600d8ea7f612cb6c17e3ebb46b7fca4d681af  mutantkit.yml
+
+Planner and materialization commands
+rsync -a --exclude='.mutantkit' "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory.7eDbyos2OL/Navigation/" "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/"
+diff -rq --exclude=.mutantkit "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory.7eDbyos2OL/Navigation" "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation"
+"/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-native-mutantkit.BmusRdYu3j/mutantkit-macos-arm64/mutantkit" plan --project-root "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation" --config "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/mutantkit.yml" --output "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/plan.json"
+"/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-native-mutantkit.BmusRdYu3j/mutantkit-macos-arm64/mutantkit" verify --project-root "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation" --config "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/mutantkit.yml" --plan "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/plan.json" --json
+"/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-native-mutantkit.BmusRdYu3j/mutantkit-macos-arm64/mutantkit" reproduce --project-root "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation" --config "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/mutantkit.yml" mut_58e93282c2db09dd --plan "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/plan.json"
+
+Plan plan_d212f52c554cec0f verified, 66 distinct entries, zero skips.
+All plan fields including IDs, files, texts, operator versions and anchor
+fingerprints match the reviewed plan except createdAt and projectRoot.
+Independently checked every UTF-8 range and source digest.
+2061bc881639506817e93522609411f9f64150669fbb7b93f53ddae4078e1870  reviewed plan.json
+b4ae63c068d6cd7276862dc36bfd996a9dd811522732f06492218ed147fd70ab  independent plan.json
+
+Candidate counts by file
+ 2  PrototypeApp/NavigationStudyApp.swift
+49  Sources/NavigationUI/NavigationStudyView.swift
+15  Sources/NavigationUI/StudyFlowView.swift
+
+Candidate counts by default operator
+14  swift.core.bool-literal-inversion
+ 5  swift.core.logical-connector-replacement
+28  swift.core.relational-operator-replacement
+ 0  swift.core.return-value-replacement
+13  swift.core.ternary-branch-swap
+ 6  swift.core.unary-not-removal
+
+Only one of 23 sandbox files differed from the original tree.
+mut_58e93282c2db09dd at Sources/NavigationUI/NavigationStudyView.swift:305 changes == to !=.
+Materialized source bytes match both the reviewed tool sandbox and the
+previous independently reproduced native control. The test file is identical.
+8402e1def200c58018eafc63a0f19c642165ed588e6854ee79ae1d84f6a2a1c3  materialized Sources/NavigationUI/NavigationStudyView.swift
+55e8f29bc29d8293de0d0444d12795fb40cbce7c59732fad44ddee9ef76024d9  unchanged NativeUITests/NavigationStudyUITests.swift
+
+Exact serial target command
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/.mutantkit/reproduce/sbx_9130454da0d9eb3aae83/NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8" -parallel-testing-enabled NO -derivedDataPath /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/KnownFaultDerived -resultBundlePath /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/KnownFault.xcresult "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize"
+
+NativeUITests/NavigationStudyUITests.swift:43  XCTAssertTrue(end.waitForExistence(timeout: 5))
+Apple reports one failed test, with no skips. The live captured hierarchy
+shows Today and study.layout.accessibility5. The End identifier is absent.
+The later snapshot lookup at line 48 also fails on the missing button.
+
+Raw result bundle /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/KnownFault.xcresult
+Build and test log /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/known-fault.log
+Exported app hierarchy attachment 31EB20D0-CEC5-4A1E-A54E-2969B128CBD2.txt
+
+Archived evidence SHA-256
+7f9037bf722b894287d0b0577cd1a35f686dc92a0fff277b72eed35529d45a3f  independent-known-fault-summary.json
+2f0826a5802aa40be100665be03bf991bab8f1880555d59cc282b6601ea69c08  independent-known-fault-detail.json
+e9fc44379de0205cf0f2a16ab80408ed9e432cfb7e2f3dcb8c2289d16b6c5135  independent-known-fault-hierarchy.txt
+
+This verifies the 66-entry operator inventory and one assertion-observed
+native control. Remaining native outcomes and P0 approval are pending.

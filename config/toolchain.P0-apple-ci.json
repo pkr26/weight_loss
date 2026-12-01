@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "Apple hosted runner identity and SDK guard",
+  "runner_label": "xcode-27",
+  "published_image_evidence": "evidence/P0-05-tool-dependencies/xcode-27-hosted-candidate.json",
+  "tools": [
+    {"id": "runner_image", "command": ["/usr/bin/printenv", "ImageVersion"], "expected": "20261123.0387.2"},
+    {"id": "architecture", "command": ["/usr/bin/uname", "-m"], "expected": "arm64"},
+    {"id": "developer_directory", "command": ["/usr/bin/printenv", "DEVELOPER_DIR"], "expected": "/Applications/Xcode_27.2.app/Contents/Developer"},
+    {"id": "xcode", "command": ["/usr/bin/xcodebuild", "-version"], "expected": "Xcode 27.2\nBuild version 27B52"},
+    {"id": "iphoneos_sdk", "command": ["/usr/bin/xcrun", "--sdk", "iphoneos", "--show-sdk-version"], "expected": "27.2"},
+    {"id": "iphonesimulator_sdk", "command": ["/usr/bin/xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"], "expected": "27.2"},
+    {"id": "watchos_sdk", "command": ["/usr/bin/xcrun", "--sdk", "watchos", "--show-sdk-version"], "expected": "27.2"},
+    {"id": "watchsimulator_sdk", "command": ["/usr/bin/xcrun", "--sdk", "watchsimulator", "--show-sdk-version"], "expected": "27.2"}
+  ],
+  "unresolved_locks": []
+}

@@ -1,0 +1,350 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme ProductCore-Package -destination "platform=iOS Simulator,id=479F841D-F4AE-45DC-B4F1-EC0BC7095524" -derivedDataPath /tmp/wl-history-correction-independent.bdJhgL/ios-build -resultBundlePath /tmp/wl-history-correction-independent.bdJhgL/ios-final2.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+2026-11-30 14:06:19.533 xcodebuild[28815:2040722] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+
+
+Resolved source packages:
+  ProductCore: /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+
+Writing result bundle at path:
+	/tmp/wl-history-correction-independent.bdJhgL/ios-final2.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (7 targets)
+    Target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypesTests-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'ProductCore_DomainTypesTests' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'ProductCore_DomainTypesTests' in project 'ProductCore' (no dependencies)
+    Target 'FastingDomainTests-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+        ➜ Explicit dependency on target 'FastingDomain' in project 'ProductCore'
+    Target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes' in project 'ProductCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 372f1e8cc78356ea6b3ae7d0ce834da1
+Build description path: /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/XCBuildData/372f1e8cc78356ea6b3ae7d0ce834da1.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /tmp/wl-history-correction-independent.bdJhgL/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore/.swiftpm/xcode
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /tmp/wl-history-correction-independent.bdJhgL/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+ProcessInfoPlistFile /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle/Info.plist /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+    builtin-infoPlistUtility /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle/Info.plist
+
+SwiftDriver FastingDomainTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomainTests -Onone @/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-history-correction-independent.bdJhgL/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-history-correction-independent.bdJhgL/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-history-correction-independent.bdJhgL/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ FastingDomainTests (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ IndependentHistoryCorrectionTests.swift /tmp/wl-history-correction-independent.bdJhgL/ProductCore/Tests/FastingDomainTests/IndependentHistoryCorrectionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-history-correction-independent.bdJhgL/ProductCore/Tests/FastingDomainTests/IndependentHistoryCorrectionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile IndependentHistoryCorrectionTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling IndependentHistoryCorrectionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriver\ Compilation FastingDomainTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomainTests -Onone @/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-history-correction-independent.bdJhgL/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-history-correction-independent.bdJhgL/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-history-correction-independent.bdJhgL/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for FastingDomainTests (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+Ld /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests normal (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -Xlinker -bundle -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -Xlinker -no_warn_duplicate_libraries -L/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks @/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../.. -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_lto.o -Xclang-linker -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_dependency_info.dat -link-objc-runtime -profile-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests -no-stdlib-rpath
+
+SwiftDriver\ Compilation\ Requirements FastingDomainTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomainTests -Onone @/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-history-correction-independent.bdJhgL/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-history-correction-independent.bdJhgL/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-history-correction-independent.bdJhgL/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.abi.json (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.abi.json /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftsourceinfo (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftsourceinfo /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ExtractAppIntentsMetadata (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name FastingDomainTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.FastingDomainTests --output /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests --dependency-file /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_dependency_info.dat --stringsdata-file /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList --metadata-file-list /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 14:06:23.548 appintentsmetadataprocessor[29044:2042161] Starting App Intents metadata extraction
+2026-11-30 14:06:23.556 appintentsmetadataprocessor[29044:2042161] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+ProcessInfoPlistFile /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+    builtin-infoPlistUtility /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist
+
+ProcessInfoPlistFile /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+    builtin-infoPlistUtility /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist
+
+CopySwiftLibs /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/DomainTypesTests --scan-folder /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Frameworks --scan-folder /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/PlugIns --scan-folder /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/SystemExtensions --scan-folder /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+CopySwiftLibs /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-history-correction-independent.bdJhgL/ProductCore
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests --scan-folder /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Frameworks --scan-folder /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/PlugIns --scan-folder /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/SystemExtensions --scan-folder /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+PruneExplicitPrecompiledModules /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-history-correction-independent.bdJhgL/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-history-correction-independent.bdJhgL/ios-build/SDKExplicitPrecompiledModules
+
+Test Suite 'All tests' started at 2026-11-30 14:06:31.799.
+Test Suite 'FastingDomainTests.xctest' started at 2026-11-30 14:06:31.799.
+Test Suite 'FastingClockObservationTests' started at 2026-11-30 14:06:31.799.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testEqualAndIncreasingSamplesPreserveStartAndPrecision]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testEqualAndIncreasingSamplesPreserveStartAndPrecision]' passed (0.005 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testFullInstantRangeAndMaximumBackwardSample]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testFullInstantRangeAndMaximumBackwardSample]' passed (0.007 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testInvalidTargetAndOverflowNeverChangePriorState]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testInvalidTargetAndOverflowNeverChangePriorState]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testSampledBackwardClockChangesRequireReviewWithoutMutation]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testSampledBackwardClockChangesRequireReviewWithoutMutation]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testTargetBoundaryAndForwardSamplesDoNotEndOrRewriteTime]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testTargetBoundaryAndForwardSamplesDoNotEndOrRewriteTime]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testTargetChangePreservesObservationAndCannotHideBackwardSample]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testTargetChangePreservesObservationAndCannotHideBackwardSample]' passed (0.000 seconds).
+Test Suite 'FastingClockObservationTests' passed at 2026-11-30 14:06:31.821.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.016 (0.022) seconds
+Test Suite 'FastingClockReviewLatchTests' started at 2026-11-30 14:06:31.821.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testBackwardClockAfterStartLatchesPriorSampleAndCannotClear]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testBackwardClockAfterStartLatchesPriorSampleAndCannotClear]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testBeforeStartAfterValidSampleAlsoLatches]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testBeforeStartAfterValidSampleAlsoLatches]' passed (0.009 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testFullRangeAndMaximumBoundary]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testFullRangeAndMaximumBoundary]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testInitialBeforeStartLatchesWithoutInventingAcceptedSample]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testInitialBeforeStartLatchesWithoutInventingAcceptedSample]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testInvalidTargetsNeverCreateClockWarningsOrChangeExistingValue]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testInvalidTargetsNeverCreateClockWarningsOrChangeExistingValue]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testMonitoringAcceptsEqualAndIncreasingSamplesWithoutAutoEnd]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testMonitoringAcceptsEqualAndIncreasingSamplesWithoutAutoEnd]' passed (0.000 seconds).
+Test Suite 'FastingClockReviewLatchTests' passed at 2026-11-30 14:06:31.837.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.014 (0.016) seconds
+Test Suite 'FastingHistoryCorrectionTests' started at 2026-11-30 14:06:31.838.
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testActiveStartCorrectionRemainsActiveAndRevalidatesHistory]' started.
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testActiveStartCorrectionRemainsActiveAndRevalidatesHistory]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testCompletedCorrectionPreservesIdentityTargetAndOptionalReason]' started.
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testCompletedCorrectionPreservesIdentityTargetAndOptionalReason]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testCorrectionUsesAbsoluteInstantsAcrossDST]' started.
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testCorrectionUsesAbsoluteInstantsAcrossDST]' passed (0.006 seconds).
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testExplicitRepairCanReplaceAnExistingFutureTimestamp]' started.
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testExplicitRepairCanReplaceAnExistingFutureTimestamp]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testStaleMissingForeignAndWrongKindRejectWithoutChanges]' started.
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testStaleMissingForeignAndWrongKindRejectWithoutChanges]' passed (0.005 seconds).
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testTargetEndMustFitSupportedInstantAndCanEqualMaximum]' started.
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testTargetEndMustFitSupportedInstantAndCanEqualMaximum]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testTimeErrorsAndNeighborOverlapsNeverClipOrModify]' started.
+Test Case '-[FastingDomainTests.FastingHistoryCorrectionTests testTimeErrorsAndNeighborOverlapsNeverClipOrModify]' passed (0.002 seconds).
+Test Suite 'FastingHistoryCorrectionTests' passed at 2026-11-30 14:06:31.857.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.017 (0.020) seconds
+Test Suite 'FastingSessionHistoryTests' started at 2026-11-30 14:06:31.857.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testActiveIsOpenEndedAndMaximumInstantIsNotInfinitySentinel]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testActiveIsOpenEndedAndMaximumInstantIsNotInfinitySentinel]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testAdjacentSessionsAndUnsortedInputPreserveOrder]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testAdjacentSessionsAndUnsortedInputPreserveOrder]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testEndingAnActiveSessionRequiresExplicitReplacement]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testEndingAnActiveSessionRequiresExplicitReplacement]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testIdentityWorkspaceAndMultipleActiveErrorsPreservePriorHistory]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testIdentityWorkspaceAndMultipleActiveErrorsPreservePriorHistory]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testNestedEqualAndPartialIntervalsRejectInBothOrders]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testNestedEqualAndPartialIntervalsRejectInBothOrders]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testReplaceIsExplicitAndRejectsMissingForeignOrOverlappingValues]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testReplaceIsExplicitAndRejectsMissingForeignOrOverlappingValues]' passed (0.001 seconds).
+Test Suite 'FastingSessionHistoryTests' passed at 2026-11-30 14:06:31.865.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.008) seconds
+Test Suite 'FastingSessionTests' started at 2026-11-30 14:06:31.865.
+Test Case '-[FastingDomainTests.FastingSessionTests testCompletedSessionRejectsRepeatedEndAndTargetChanges]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testCompletedSessionRejectsRepeatedEndAndTargetChanges]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testDurationUsesInstantsAcrossDSTAndFullSupportedRange]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testDurationUsesInstantsAcrossDSTAndFullSupportedRange]' passed (0.006 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testExplicitEarlyEndRequiresNoTargetOrReason]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testExplicitEarlyEndRequiresNoTargetOrReason]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidEndAndClockRollbackNeverChangeOriginal]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidEndAndClockRollbackNeverChangeOriginal]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidStartsAndTargetsAreRejectedWithoutChangingExistingValue]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidStartsAndTargetsAreRejectedWithoutChangingExistingValue]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testPriorObservationsAreNotStoredForClockRollbackDetection]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testPriorObservationsAreNotStoredForClockRollbackDetection]' passed (0.006 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testReasonlessLocalStopCanEncodeWithoutInventingAReason]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testReasonlessLocalStopCanEncodeWithoutInventingAReason]' passed (0.003 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testTargetChangePreservesIdentityAndTargetDoesNotEndSession]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testTargetChangePreservesIdentityAndTargetDoesNotEndSession]' passed (0.000 seconds).
+Test Suite 'FastingSessionTests' passed at 2026-11-30 14:06:31.887.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.017 (0.022) seconds
+Test Suite 'FastingTimerProjectionTests' started at 2026-11-30 14:06:31.889.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' passed (0.000 seconds).
+Test Suite 'FastingTimerProjectionTests' passed at 2026-11-30 14:06:31.896.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+Test Suite 'IndependentHistoryCorrectionTests' started at 2026-11-30 14:06:31.897.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testAbsoluteInstantExtremesAndDstOffsetsRemainExact]' started.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testAbsoluteInstantExtremesAndDstOffsetsRemainExact]' passed (0.003 seconds).
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testActiveCorrectionKeepsTargetAndNeverEndsAtOrAfterGoal]' started.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testActiveCorrectionKeepsTargetAndNeverEndsAtOrAfterGoal]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testAdjacentIsAllowedButOverlappingCompletedOrActiveIsRejected]' started.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testAdjacentIsAllowedButOverlappingCompletedOrActiveIsRejected]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testCompletedCorrectionAgainstIndependentDiscreteTickOracle]' started.
+INDEPENDENT_HISTORY_CORRECTION_ORACLE_CASES=1296
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testCompletedCorrectionAgainstIndependentDiscreteTickOracle]' passed (0.019 seconds).
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testCompletedCorrectionPreservesReasonIdentityTargetOrderAndExactValues]' started.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testCompletedCorrectionPreservesReasonIdentityTargetOrderAndExactValues]' passed (0.007 seconds).
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testFutureEqualReversedAndOneMillisecondBoundary]' started.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testFutureEqualReversedAndOneMillisecondBoundary]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testPureCorrectionDoesNotEnforceOrClearIndependentClockReviewLatch]' started.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testPureCorrectionDoesNotEnforceOrClearIndependentClockReviewLatch]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testRepairOfPreviouslyFutureTimestampsDoesNotRequireAcceptingFutureValues]' started.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testRepairOfPreviouslyFutureTimestampsDoesNotRequireAcceptingFutureValues]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testStaleMissingForeignAndWrongKindRejectWithoutChangingHistory]' started.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testStaleMissingForeignAndWrongKindRejectWithoutChangingHistory]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testTargetEndMustRemainRepresentableWithoutClipping]' started.
+Test Case '-[FastingDomainTests.IndependentHistoryCorrectionTests testTargetEndMustRemainRepresentableWithoutClipping]' passed (0.001 seconds).
+Test Suite 'IndependentHistoryCorrectionTests' passed at 2026-11-30 14:06:31.933.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.033 (0.036) seconds
+Test Suite 'FastingDomainTests.xctest' passed at 2026-11-30 14:06:31.933.
+	 Executed 49 tests, with 0 failures (0 unexpected) in 0.107 (0.134) seconds
+Test Suite 'All tests' passed at 2026-11-30 14:06:31.933.
+	 Executed 49 tests, with 0 failures (0 unexpected) in 0.107 (0.134) seconds
+Test Suite 'All tests' started at 2026-11-30 14:06:33.459.
+Test Suite 'DomainTypesTests.xctest' started at 2026-11-30 14:06:33.459.
+Test Suite 'FastEndCommandTests' started at 2026-11-30 14:06:33.459.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAbsentReasonIsOmittedOnEncodingAndRetryIsIdentical]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAbsentReasonIsOmittedOnEncodingAndRetryIsIdentical]' passed (0.008 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' passed (0.004 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' passed (0.003 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' passed (0.003 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testPresentReasonMustBeAValidNonNullString]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testPresentReasonMustBeAValidNonNullString]' passed (0.010 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' passed (0.006 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' passed (0.005 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' passed (0.004 seconds).
+Test Suite 'FastEndCommandTests' passed at 2026-11-30 14:06:33.514.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.047 (0.054) seconds
+Test Suite 'IdentifierTests' started at 2026-11-30 14:06:33.514.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' passed (0.010 seconds).
+Test Suite 'IdentifierTests' passed at 2026-11-30 14:06:33.530.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.013 (0.016) seconds
+Test Suite 'InstantTests' started at 2026-11-30 14:06:33.530.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' started.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' started.
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' started.
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' started.
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' passed (0.000 seconds).
+Test Suite 'InstantTests' passed at 2026-11-30 14:06:33.539.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.009) seconds
+Test Suite 'LocalCommandMetadataTests' started at 2026-11-30 14:06:33.539.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' passed (0.001 seconds).
+Test Suite 'LocalCommandMetadataTests' passed at 2026-11-30 14:06:33.546.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+Test Suite 'QuantityTests' started at 2026-11-30 14:06:33.547.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' started.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' started.
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' started.
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' started.
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' passed (0.001 seconds).
+Test Suite 'QuantityTests' passed at 2026-11-30 14:06:33.569.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.022) seconds
+Test Suite 'DomainTypesTests.xctest' passed at 2026-11-30 14:06:33.570.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.071 (0.111) seconds
+Test Suite 'All tests' passed at 2026-11-30 14:06:33.572.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.071 (0.113) seconds
+2026-11-30 14:06:33.953 xcodebuild[28815:2040722] [MT] IDETestOperationsObserverDebug: 10.053 elapsed -- Testing started completed.
+2026-11-30 14:06:33.953 xcodebuild[28815:2040722] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 14:06:33.953 xcodebuild[28815:2040722] [MT] IDETestOperationsObserverDebug: 10.053 sec, +10.053 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/wl-history-correction-independent.bdJhgL/ios-final2.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

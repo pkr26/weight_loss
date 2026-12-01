@@ -1,0 +1,49 @@
+Independent test: P1-02 domain quantities
+Result: GREEN for quantity encoding, numeric bounds, dimensions and missingness
+Date: 2026-11-29
+Tester: independent agent /root/tester
+
+A fresh ProductCore package copy and data-and-sync documentation were tested on
+the macOS Swift host. Workspace package and documentation matched the frozen
+copies after testing. SHA-256:
+45531d6345fb9eb7b6a5fd26ebea63505f3f986b462e138c75b0070a6568737b  frontend/Packages/ProductCore/Package.swift
+775b7a61587ddf52242cfcdeaed26932983e034f69fdda614b5153ddff44be6f  frontend/Packages/ProductCore/Sources/DomainTypes/Clock.swift
+580ccf3974e8c706684bb3bc1096640a414af3735856449f4a9853e9f1246e6b  frontend/Packages/ProductCore/Sources/DomainTypes/Identifiers.swift
+2a1dbf99f6580d652e403f09e06d3a5023b6224a8bc7d1c1db54c753ce071f2f  frontend/Packages/ProductCore/Sources/DomainTypes/Instant.swift
+e16bac641f04afc1617079e5484fd95cb3570d439ab014f6dd5db5656d696342  frontend/Packages/ProductCore/Sources/DomainTypes/Quantity.swift
+70e406f7e44bfec1d2256a2d7d9fdc1eb9ba0196414651760c26e2bdc0521de3  frontend/Packages/ProductCore/Tests/DomainTypesTests/IdentifierTests.swift
+3916a276e07183934e8f0b1db42a45fe3020914c59f0e02a9ad14a91dc631b40  frontend/Packages/ProductCore/Tests/DomainTypesTests/InstantTests.swift
+958b40e27902b87b30a0c8c52de4131abde885760d963f72f2809d96c2ce1b3d  frontend/Packages/ProductCore/Tests/DomainTypesTests/QuantityTests.swift
+ed6f1f73d6f4da5501b0744f710cb6cf5113ba29468d0df32f4029b843ce914d  docs/data-and-sync.md
+
+Environment: Apple Swift 6.4.2, macOS host; Python 3 standard library.
+Commands ($workdir is a fresh temporary directory):
+rsync -a frontend/Packages/ProductCore/ "$workdir/package/"
+cp docs/data-and-sync.md "$workdir/docs/"
+# Copy generate-oracle.py beside this report to $workdir, adjust its absolute
+# output path to $workdir/cases.tsv, then invoke python3 "$workdir/generate-oracle.py".
+# Copy IndependentQuantityTests.swift into the copied package test directory,
+# adjusting its absolute oracle path to $workdir/cases.tsv.
+cd "$workdir/package"
+swift test --scratch-path "$workdir/build"
+swiftc -typecheck -I "$workdir/build/out/Products/Debug" "$workdir/cross-dimension.swift"
+
+Results: swift test exited 0, 16 XCTest cases passed (12 existing, 4 independent).
+A Python Decimal oracle generated 10,000 deterministic signed input strings with
+0–14 significant integer and 0–6 fraction digits, including leading zeros. The
+Swift quantity's canonical string, Decimal value and Codable round trip agreed
+with the oracle for each. Independent cases additionally checked both numeric
+extremes, over-range magnitudes, excess precision, all other documented canonical
+units and unsupported units against BodyMass, malformed/incorrect wire shapes,
+and missing versus explicit null versus an actual zero quantity. Existing tests
+cover all 10 documented canonical units and more invalid decimal syntax.
+
+An independent negative typecheck exited 1 for assigning Quantity<BodyMass> to
+Quantity<Length>, with the expected cannot-assign-generic-dimension diagnostic.
+The documented canonical units and numeric(20,6) shape were checked against
+section 3 of docs/data-and-sync.md. This primitive does not itself enforce
+metric-specific physiological ranges or convert units; those are future owning
+record/catalog responsibilities. It also does not perform rounding/arithmetic.
+
+Limitations: macOS-host tests; no iOS/watch runtime, metric-catalog validation,
+conversion, broader domain records, security, or full phase acceptance claim.

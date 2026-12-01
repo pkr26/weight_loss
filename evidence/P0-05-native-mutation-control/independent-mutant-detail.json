@@ -1,0 +1,124 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "3B437ACD-676A-42F1-A43A-0FE9B307C4D8",
+      "deviceName" : "iPhone 17e",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "duration" : "Ran for 24 seconds",
+  "durationInSeconds" : 24.146556973457336,
+  "hasMediaAttachments" : false,
+  "hasPerformanceMetrics" : false,
+  "startTime" : 1795992761.822,
+  "testDescription" : "Test case with 1 run",
+  "testIdentifier" : "NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize()",
+  "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize",
+  "testName" : "testEndRemainsInViewAtLargestAccessibilityTextSize()",
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ],
+  "testResult" : "Failed",
+  "testRuns" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "name" : "NavigationStudyUITests.checkEndAtLargestTextSize(darkAppearance:)",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/mutant/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 43
+                  }
+                },
+                {
+                  "name" : "NavigationStudyUITests.testEndRemainsInViewAtLargestAccessibilityTextSize()",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/mutant/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 18
+                  }
+                }
+              ],
+              "name" : "XCTAssertTrue failed",
+              "nodeType" : "Test Case Run",
+              "result" : "Failed",
+              "sourceLocation" : {
+                "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/mutant/NativeUITests/NavigationStudyUITests.swift",
+                "lineNumber" : 43
+              }
+            },
+            {
+              "children" : [
+                {
+                  "name" : "Complete Issue Description.txt",
+                  "nodeIdentifier" : "6744BA09-BD00-41DB-8CBD-9BC4D2DC9A4A",
+                  "nodeType" : "Attachment"
+                },
+                {
+                  "details" : "0~CdHEZ3cl4XPEAV1U1O8Ih1qnRIagWbMMIWM0QfZJCSQgbeSbYE6yFFgHMSQuPMlB-v5zzFW-qBtCC5kin51iTw==",
+                  "name" : "App UI hierarchy for dev.local_0_84C893B8-03FB-4EBD-A8B7-2C17B42A360F.NavigationStudy",
+                  "nodeIdentifier" : "8CAD9B92-8F5F-4948-A50E-852FB2E5C93B",
+                  "nodeType" : "Attachment"
+                },
+                {
+                  "details" : "0~RcI9aNWXnN5QDGcvul3gQc1JfXEouEGUUK-fwQB92kYZrLkM27cf9G_5G0sUq6TTq9DwOY2QQ3wLMsmL5PClfA==",
+                  "name" : "UI Snapshot 2026-11-29 at 03.53.05 PM",
+                  "nodeIdentifier" : "648B6DFD-C274-45F4-A60B-4923CD02A076",
+                  "nodeType" : "Attachment"
+                },
+                {
+                  "name" : "NavigationStudyUITests.checkEndAtLargestTextSize(darkAppearance:)",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/mutant/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 48
+                  }
+                },
+                {
+                  "name" : "NavigationStudyUITests.testEndRemainsInViewAtLargestAccessibilityTextSize()",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/mutant/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 18
+                  }
+                }
+              ],
+              "name" : "Failed to get matching snapshot: No matches found for Elements matching predicate '\"today.endSample\" IN identifiers' from input {(\n    Button, identifier: 'sun.max', label: 'Today', Selected,\n    Button, identifier: 'sparkle.magnifyingglass', label: 'Explore',\n    Button, identifier: 'person.crop.circle', label: 'Me',\n    Button, identifier: 'global.add', label: 'Add',\n    Button, identifier: 'today.food', label: 'Log sample food',\n    Button, label: 'Plan route · unavailable guidance',\n    Button, identifier: 'study.disruption', label: 'A disrupted sample week',\n    Button, identifier: 'study.comeback', label: 'Return or continue a sample break',\n    Button, identifier: 'study.experience', label: 'Choose a sample experience',\n    Button, identifier: 'study.dataStatus', label: 'Understand sample data status',\n    Button, identifier: 'study.clearLink', label: 'Clear study link',\n    Button, identifier: 'study.openLink', label: 'Open allowlisted study route',\n    Button, identifier: 'study.clearIdentity', label: 'Switch sample identity · review clear and UI receipt reset'\n)}\nPossibly caused by runtime issues:\nAutomation type mismatch: computed Button from legacy attributes vs DisclosureTriangle from modern attribute. Input attributes and values: {\n    \"XC_kAXXCAttributeAutomationType\" = 13;\n    \"XC_kAXXCAttributeElementBaseType\" = NSObject;\n    \"XC_kAXXCAttributeElementType\" = \"SwiftUI.AccessibilityNode\";\n    \"XC_kAXXCAttributeTraits\" = 8589934593;\n}\nSee test report attachments for more detail.",
+              "nodeType" : "Test Case Run",
+              "result" : "Failed",
+              "sourceLocation" : {
+                "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-native-mutation-control-independent.9ARdnXwbP0/mutant/NativeUITests/NavigationStudyUITests.swift",
+                "lineNumber" : 48
+              }
+            }
+          ],
+          "duration" : "24s",
+          "durationInSeconds" : 24.146556973457336,
+          "name" : "Test Scheme Action",
+          "nodeIdentifier" : "1",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize",
+          "nodeType" : "Test Plan Configuration",
+          "result" : "Failed"
+        }
+      ],
+      "details" : "iOS Simulator 27.2",
+      "duration" : "24s",
+      "durationInSeconds" : 24.146556973457336,
+      "name" : "iPhone 17e",
+      "nodeIdentifier" : "3B437ACD-676A-42F1-A43A-0FE9B307C4D8",
+      "nodeType" : "Device",
+      "result" : "Failed"
+    }
+  ]
+}

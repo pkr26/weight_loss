@@ -1,0 +1,13 @@
+/tmp/p2-v3-locator-independent/ReleaseDirectV3.swift:4:10: error: 'FencedGuestRepositoryV3' initializer is inaccessible due to 'internal' protection level
+2 | import ProtectedLocalStore
+3 | func bypass(workspace: WorkspaceID, device: DeviceID) throws {
+4 |  _ = try FencedGuestRepositoryV3(mode: .openExistingWorkspace(workspaceID: workspace, deviceID: device))
+  |          `- error: 'FencedGuestRepositoryV3' initializer is inaccessible due to 'internal' protection level
+5 | }
+6 | 
+
+ProtectedLocalStore.FencedGuestRepositoryV3.init:2:10: note: 'init(mode:)' declared here
+1 | actor FencedGuestRepositoryV3 {
+2 | internal init(mode: ProtectedLocalStore.FencedGuestRepositoryOpenMode) throws}
+  |          `- note: 'init(mode:)' declared here
+3 | 

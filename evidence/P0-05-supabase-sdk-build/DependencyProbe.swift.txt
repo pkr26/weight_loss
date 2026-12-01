@@ -1,0 +1,5 @@
+import Supabase
+
+public func linkedSDKTypeName() -> String {
+    String(reflecting: SupabaseClient.self)
+}

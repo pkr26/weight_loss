@@ -1,0 +1,39 @@
+P0-06 independent largest-text End check, accessibility-size-only pinning
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+Tested source SHA-256, matching the workspace after the paired run:
+6713494a10df0dcd250907f07a9861904add75481072369c66bf6ff8c2f152ed  NativeUITests/NavigationStudyUITests.swift
+57ead7a0fc9aaaf6a4c12bdb5b38f93e52f312b253971cc6ddfcfd242d462b0d  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Largest-text End and future-day adaptation command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text-scoped.SmunImUl3Y/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text-scoped.SmunImUl3Y/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text-scoped.SmunImUl3Y/ScopedChecks.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize -only-testing:NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview
+
+Result: xcodebuild exited 0. xcresult confirms 2 executed, 2 passed, 0 failed,
+0 skipped. Combined XCTest method duration was 96.570 seconds.
+
+PASS testEndRemainsInViewAtLargestAccessibilityTextSize (16.828 s).
+The app reported actual accessibility5. End grew relative to default size,
+fit fully between navigation and tab bars before Today scrolling and activated
+to the expected synthetic result.
+PASS testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview (79.743 s).
+The previously obstructed picker opened, displayed the next effective-day
+choice and accepted the test interaction. The full test passed, including
+expired-preview rejection and visible receipt cleanup.
+
+Original default-size End command on the same snapshot:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text-scoped.SmunImUl3Y/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text-scoped.SmunImUl3Y/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text-scoped.SmunImUl3Y/DefaultEnd.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testExplicitLayoutAndSyntheticEndAreDiscoverable
+
+Result: xcodebuild exited 0. PASS testExplicitLayoutAndSyntheticEndAreDiscoverable
+(6.198 s). One case executed, one passed, zero failed.
+
+Local artifact directory:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text-scoped.SmunImUl3Y
+Result bundles: ScopedChecks.xcresult and DefaultEnd.xcresult.
+Console logs: scoped-checks.log and default-end.log.
+
+The final snapshot has targeted evidence for the three named cases on one
+simulator runtime. The prior all-sizes pinned full-suite attempt was interrupted
+and is recorded separately in independent-retest.txt.

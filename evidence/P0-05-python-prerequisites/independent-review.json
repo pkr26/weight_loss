@@ -1,0 +1,19 @@
+{
+  "reviewer": "/root/system_audit",
+  "result": "green",
+  "scope": "Five bounded Python prerequisite groups. Inventory and input review only.",
+  "plan_sha256": "f0acd013300e72629e0d7a52cc1934e7c463a2dd9ffb94cb54986e80142d4807",
+  "group_candidate_counts": {
+    "scripts/validate_contracts.py": 126,
+    "scripts/doctor.py": 17,
+    "scripts/mutation_test.py": 66,
+    "scripts/phase_gate.py": 163,
+    "scripts/adapt_swift_host_evidence.py": 100
+  },
+  "adapter_dependency_paths": 294,
+  "observations": [
+    "The four prior core group definitions are unchanged.",
+    "The adapter pins every normalized archive and source input plus both imported gate helpers.",
+    "Runner exit classifications require evaluation before full-phase behavioral approval."
+  ]
+}

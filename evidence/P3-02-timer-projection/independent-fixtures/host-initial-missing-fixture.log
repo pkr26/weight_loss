@@ -1,0 +1,190 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 182]
+[Planning deferred tasks]
+[44 / 92]
+[45 / 93] DomainTypes
+[55 / 134]
+[57 / 134]
+[62 / 134]
+[63 / 134]
+[64 / 134]
+[67 / 134]
+[68 / 134]
+[70 / 134]
+[71 / 134]
+[73 / 134]
+[76 / 134]
+[77 / 134]
+[78 / 134]
+[79 / 134]
+[86 / 134] DomainTypes
+[95 / 135] FastingDomain
+[97 / 137] FastingDomain
+[105 / 137] DomainTypes
+[105 / 137] FastingDomain
+[106 / 137] DomainTypes
+[117 / 139]
+[117 / 139] FastingDomainTests-product
+[131 / 183]
+[134 / 183]
+[135 / 183]
+[138 / 183]
+[139 / 183]
+[140 / 183]
+[141 / 183]
+[143 / 183]
+[144 / 183]
+[145 / 183]
+[146 / 183]
+[147 / 183]
+[149 / 183]
+[150 / 183]
+[161 / 183] FastingDomainTests-product
+[166 / 183] DomainTypesTests-product
+[171 / 183] DomainTypesTests-product
+[171 / 183] FastingDomainTests-product
+[175 / 183] FastingDomainTests-product
+[177 / 183] FastingDomainTests-product
+[181 / 183] DomainTypesTests-product
+Build complete! (36.00 sec)
+Test Suite 'All tests' started at 2026-11-30 08:51:08.907.
+Test Suite 'FastingDomainTests.xctest' started at 2026-11-30 08:51:08.929.
+Test Suite 'FastingTimerProjectionTests' started at 2026-11-30 08:51:08.929.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' passed (0.006 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' passed (0.003 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' passed (0.000 seconds).
+Test Suite 'FastingTimerProjectionTests' passed at 2026-11-30 08:51:08.939.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+Test Suite 'IndependentTimerProjectionTests' started at 2026-11-30 08:51:08.939.
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testDeterministicPairsAgainstArithmeticOracle]' started.
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testDeterministicPairsAgainstArithmeticOracle]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testDSTSpringAndFallUseAbsoluteUTCInstants]' started.
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testDSTSpringAndFallUseAbsoluteUTCInstants]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testInstantBoundsAndFullSupportedSpan]' started.
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testInstantBoundsAndFullSupportedSpan]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testOptionalZeroNegativeAndOverflowTargets]' started.
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testOptionalZeroNegativeAndOverflowTargets]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testRepeatedObservationsAreStatelessIncludingClockReversalAfterStart]' started.
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testRepeatedObservationsAreStatelessIncludingClockReversalAfterStart]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testStartAndMillisecondPrecisionAcrossUnixEpoch]' started.
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testStartAndMillisecondPrecisionAcrossUnixEpoch]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testTargetBoundaryAndFarBeyondNeverClampElapsed]' started.
+Test Case '-[FastingDomainTests.IndependentTimerProjectionTests testTargetBoundaryAndFarBeyondNeverClampElapsed]' passed (0.000 seconds).
+Test Suite 'IndependentTimerProjectionTests' passed at 2026-11-30 08:51:08.943.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'FastingDomainTests.xctest' passed at 2026-11-30 08:51:08.943.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.012 (0.014) seconds
+Test Suite 'All tests' passed at 2026-11-30 08:51:08.943.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.012 (0.036) seconds
+Test Suite 'All tests' started at 2026-11-30 08:51:09.373.
+Test Suite 'DomainTypesTests.xctest' started at 2026-11-30 08:51:09.374.
+Test Suite 'FastEndCommandTests' started at 2026-11-30 08:51:09.374.
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' started.
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:16: error: -[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad4012670 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' failed (2.173 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' started.
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:168: error: -[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration] : XCTUnwrap failed: threw error "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40127c0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:168: error: -[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40127c0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' failed (0.069 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' started.
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:61: error: -[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel] : XCTUnwrap failed: threw error "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad4012640 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:61: error: -[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad4012640 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' failed (0.067 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' started.
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:113: error: -[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions] : XCTUnwrap failed: threw error "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40125b0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:113: error: -[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40125b0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' failed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' started.
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:40: error: -[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds] : XCTUnwrap failed: threw error "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40127c0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:40: error: -[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40127c0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' failed (0.016 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' started.
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:96: error: -[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly] : XCTUnwrap failed: threw error "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40125b0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:96: error: -[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40125b0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' failed (0.004 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' started.
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:53: error: -[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken] : XCTUnwrap failed: threw error "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad4012670 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:53: error: -[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad4012670 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' failed (0.018 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' started.
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:83: error: -[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed] : XCTUnwrap failed: threw error "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad4012bb0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:83: error: -[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad4012bb0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' failed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' started.
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:142: error: -[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected] : XCTUnwrap failed: threw error "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40125b0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+/private/tmp/wl-timer-independent.vzNfE9/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift:142: error: -[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=260 "The file “fast-end.json” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/Contracts/v1/fixtures/fast-end.json, NSURL=file:///private/Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x7ad40125b0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' failed (0.010 seconds).
+Test Suite 'FastEndCommandTests' failed at 2026-11-30 08:51:11.735.
+	 Executed 11 tests, with 17 failures (17 unexpected) in 2.359 (2.361) seconds
+Test Suite 'IdentifierTests' started at 2026-11-30 08:51:11.735.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' passed (0.000 seconds).
+Test Suite 'IdentifierTests' passed at 2026-11-30 08:51:11.736.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'InstantTests' started at 2026-11-30 08:51:11.736.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' started.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' started.
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' started.
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' started.
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' passed (0.000 seconds).
+Test Suite 'InstantTests' passed at 2026-11-30 08:51:11.739.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'LocalCommandMetadataTests' started at 2026-11-30 08:51:11.739.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' passed (0.001 seconds).
+Test Suite 'LocalCommandMetadataTests' passed at 2026-11-30 08:51:11.742.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'QuantityTests' started at 2026-11-30 08:51:11.742.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' started.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' started.
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' passed (0.009 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' started.
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' passed (0.003 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' started.
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' passed (0.000 seconds).
+Test Suite 'QuantityTests' passed at 2026-11-30 08:51:11.762.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.015 (0.020) seconds
+Test Suite 'DomainTypesTests.xctest' failed at 2026-11-30 08:51:11.762.
+	 Executed 27 tests, with 17 failures (17 unexpected) in 2.380 (2.388) seconds
+Test Suite 'All tests' failed at 2026-11-30 08:51:11.762.
+	 Executed 27 tests, with 17 failures (17 unexpected) in 2.380 (2.389) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+Note: Some test targets reported failures:
+  - DomainTypesTests (XCTest)

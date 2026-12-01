@@ -1,0 +1,16 @@
+{
+  "reviewer": "/root/system_audit",
+  "result": "green",
+  "scope": "Current planning-validator mutation inventory and frozen content closure",
+  "content_inputs": 112,
+  "baseline_tests": 59,
+  "candidates": 170,
+  "plan_sha256": "1c0975c92d320189d96560b31bd020bab0ee086517ef32b472ef0238deb63757",
+  "validator_sha256": "5539855452294a7cc64ccde6721576b8560636c239fe9b84d4e0e9b5f260a32f",
+  "tests_sha256": "c2eb58c1cc7a6207977cf887584f36a5a064ba590e31f7a94e8528ee1903af9d",
+  "observations": [
+    "The manifest matches the validator's frozen textual input closure.",
+    "The detached approval path exists and its mutable bytes are outside the fingerprints.",
+    "The former validator plan and final 55-test report match the historical committed records."
+  ]
+}

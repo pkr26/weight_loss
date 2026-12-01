@@ -1,0 +1,15 @@
+/tmp/p2-independent-prep/AtomicReleaseProbe.swift:6:9: error: cannot find 'SyntheticMutation' in scope
+4 | 
+5 | func atomicFixtureMustNotCompile(_ metadata: LocalCommandMetadata, _ record: RecordID) throws {
+6 |     _ = SyntheticMutation(metadata: metadata, recordID: record, value: 1)
+  |         `- error: cannot find 'SyntheticMutation' in scope
+7 |     _ = try SyntheticAtomicCommandStore(syntheticDirectory: FileManager.default.temporaryDirectory)
+8 | }
+
+/tmp/p2-independent-prep/AtomicReleaseProbe.swift:7:13: error: cannot find 'SyntheticAtomicCommandStore' in scope
+5 | func atomicFixtureMustNotCompile(_ metadata: LocalCommandMetadata, _ record: RecordID) throws {
+6 |     _ = SyntheticMutation(metadata: metadata, recordID: record, value: 1)
+7 |     _ = try SyntheticAtomicCommandStore(syntheticDirectory: FileManager.default.temporaryDirectory)
+  |             `- error: cannot find 'SyntheticAtomicCommandStore' in scope
+8 | }
+9 | 

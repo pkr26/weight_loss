@@ -1,0 +1,125 @@
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 IDENTITY|eda56c26-525c-4d80-9fd6-359d396428fd
+SEEDED 
+RUN open 0 IDENTITY|eda56c26-525c-4d80-9fd6-359d396428fd
+READ|synthetic-v3-11 
+RUN open 0 ERROR|invalidState 
+RUN open-device 0 ERROR|invalidState 
+RUN open 0 ERROR|invalidState 
+RUN reset 0 IDENTITY|eda56c26-525c-4d80-9fd6-359d396428fd
+RESET_COMMITTED 
+RUN open 0 ERROR|fenced 
+RUN open-check 0 REPOSITORY_STILL_OPENABLE 
+FRESH_IDENTITY_V2_PRESERVATION_AND_NON_ENFORCEMENT
+RUN barrier-beforeRead 0 IDENTITY|b002e001-c98e-4955-b8c2-090dc1a724a9
+RESET_BUSY_DURING_INFLIGHT
+RESET_COMMITTED
+READ_FENCED
+APPLY_FENCED 
+RUN open 0 ERROR|fenced 
+ASYNC_OPERATION_SERIALIZED_WITH_RESET beforeRead
+RUN barrier-afterRead 0 IDENTITY|eb4a80d7-2828-4aa7-911b-f2d86bd87217
+RESET_BUSY_DURING_INFLIGHT
+RESET_COMMITTED
+READ_FENCED
+APPLY_FENCED 
+RUN open 0 ERROR|fenced 
+ASYNC_OPERATION_SERIALIZED_WITH_RESET afterRead
+RUN barrier-beforeApply 0 IDENTITY|4715dc65-87d5-4f09-818e-44fb5945fb91
+RESET_BUSY_DURING_INFLIGHT
+RESET_COMMITTED
+READ_FENCED
+APPLY_FENCED 
+RUN open 0 ERROR|fenced 
+ASYNC_OPERATION_SERIALIZED_WITH_RESET beforeApply
+RUN barrier-afterApply 0 IDENTITY|6891b155-7a4d-4f9f-a3ff-7be66f90030c
+RESET_BUSY_DURING_INFLIGHT
+RESET_COMMITTED
+READ_FENCED
+APPLY_FENCED 
+RUN open 0 ERROR|fenced 
+ASYNC_OPERATION_SERIALIZED_WITH_RESET afterApply
+OWNER IDENTITY|f4aa8e9b-5ec0-4f89-8197-19085b5730bb OWNER_HELD
+RUN open 0 ERROR|busy 
+OWNER_EXIT 0  
+RUN open 0 IDENTITY|f4aa8e9b-5ec0-4f89-8197-19085b5730bb
+READ|synthetic-v3-11 
+OWNER_LOCK_HELD_TO_PROCESS_EXIT
+SIGKILL afterPendingCreation 137 IDENTITY|cbac234a-ee63-451b-b067-7ddbce120b90
+INTENT_BOUNDARY|afterPendingCreation V3Worker/V3Worker.swift:43: Fatal error: SIGKILL failed
+Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+POST_CRASH_REOPEN_FAILS_CLOSED afterPendingCreation
+SIGKILL afterPendingWrite 137 IDENTITY|d391f4ab-db53-4aab-8abd-3715a3eefcfe
+INTENT_BOUNDARY|afterPendingWrite Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+POST_CRASH_REOPEN_FAILS_CLOSED afterPendingWrite
+SIGKILL afterPendingSync 137 IDENTITY|01e6c429-36ea-49fa-8d78-affeb18d0dda
+INTENT_BOUNDARY|afterPendingSync V3Worker/V3Worker.swift:43: Fatal error: SIGKILL failed
+Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+POST_CRASH_REOPEN_FAILS_CLOSED afterPendingSync
+SIGKILL afterRename 137 IDENTITY|91ee7680-e008-4823-bd1a-60d9596744eb
+INTENT_BOUNDARY|afterRename Child process terminated with signal 9: Killed
+RUN open 0 ERROR|fenced 
+POST_CRASH_REOPEN_FAILS_CLOSED afterRename
+SIGKILL afterDirectorySync 137 IDENTITY|16ae041e-3f97-4a1e-ab24-765c7b18ce43
+INTENT_BOUNDARY|afterDirectorySync V3Worker/V3Worker.swift:43: Fatal error: SIGKILL failed
+Child process terminated with signal 9: Killed
+RUN open 0 ERROR|fenced 
+POST_CRASH_REOPEN_FAILS_CLOSED afterDirectorySync
+RUN inject-afterRecord 0 IDENTITY|6ca9ac92-1136-48b9-8e0a-1a40c3568ff7
+INJECTED|unavailable
+PRE_SAVE_ROLLED_BACK 
+RUN reconcile 0 IDENTITY|6ca9ac92-1136-48b9-8e0a-1a40c3568ff7
+REPLAY|applied 
+WRAPPER_FAILURE_RELAUNCH_RECONCILED afterRecord
+RUN inject-afterReceipt 0 IDENTITY|a3e1e746-f912-4698-bc54-39ec27ab42bf
+INJECTED|unavailable
+PRE_SAVE_ROLLED_BACK 
+RUN reconcile 0 IDENTITY|a3e1e746-f912-4698-bc54-39ec27ab42bf
+REPLAY|applied 
+WRAPPER_FAILURE_RELAUNCH_RECONCILED afterReceipt
+RUN inject-beforeSave 0 IDENTITY|1bba4a7c-ebec-4e2d-8c57-992ef06e57be
+INJECTED|unavailable
+PRE_SAVE_ROLLED_BACK 
+RUN reconcile 0 IDENTITY|1bba4a7c-ebec-4e2d-8c57-992ef06e57be
+REPLAY|applied 
+WRAPPER_FAILURE_RELAUNCH_RECONCILED beforeSave
+RUN inject-afterSave 0 IDENTITY|e821fbe4-e610-461d-8775-76652f0e703f
+INJECTED|indeterminate
+INDETERMINATE_ACTOR_INVALIDATED 
+RUN reconcile 0 IDENTITY|e821fbe4-e610-461d-8775-76652f0e703f
+REPLAY|alreadyApplied 
+WRAPPER_FAILURE_RELAUNCH_RECONCILED afterSave
+RUN invalid-reset 0 IDENTITY|f3385db4-036c-4dda-8317-94de29a925e0
+INVALID_RESET_REFUSED
+AFTER_INVALID_APPLIED 
+RUN open 0 IDENTITY|f3385db4-036c-4dda-8317-94de29a925e0
+READ|synthetic-v3-11 
+INVALID_INTENT_DOES_NOT_FENCE
+RUN create 0 IDENTITY|f5d11437-eec4-44dd-85a9-1b84fbb5e06e
+SEEDED 
+RUN open 0 ERROR|unavailable 
+TAMPERED_GATE_PRESERVED pending
+RUN create 0 IDENTITY|7e9c7e09-c2bc-4c4d-a79c-8a9ad1902ed5
+SEEDED 
+RUN open 0 ERROR|unavailable 
+TAMPERED_GATE_PRESERVED active-corrupt
+RUN create 0 IDENTITY|37c5eddb-f2f7-416a-92e7-a4b094b9367a
+SEEDED 
+RUN open 0 ERROR|invalidState 
+TAMPERED_GATE_PRESERVED unknown
+RUN create 0 IDENTITY|61da905c-c0b1-476d-954e-72944b0c52d0
+SEEDED 
+RUN open 0 ERROR|invalidState 
+TAMPERED_GATE_PRESERVED ready-corrupt
+RUN create 0 IDENTITY|8b1aafd4-e3a8-4eec-925a-3f4c534c026f
+SEEDED 
+RUN open 0 ERROR|unavailable 
+TAMPERED_GATE_PRESERVED lock-symlink
+RUN create 0 IDENTITY|bd5e26a0-66eb-4dcb-8e94-e0691c6b21a5
+SEEDED 
+RUN open 0 ERROR|unavailable 
+TAMPERED_GATE_PRESERVED ready-hardlink
+TASK_ROOT /Users/tim/Library/Developer/CoreSimulator/Devices/1B940D38-D751-4F13-BC95-C6507B906CE1/data/tmp/independent-v3-fence-1052da71-c39b-495b-ba88-d5a4feec70f3

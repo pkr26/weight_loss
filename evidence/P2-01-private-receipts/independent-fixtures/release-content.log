@@ -1,0 +1,23 @@
+/tmp/p2-independent-prep/PrivateReceiptsReleaseProbe.swift:13:17: error: value of type 'GuestLocalMutationResult' has no member 'record'
+11 | 
+12 | func historicalContentMustNotExist(_ receipt: GuestLocalMutationResult) {
+13 |     _ = receipt.record
+   |                 `- error: value of type 'GuestLocalMutationResult' has no member 'record'
+14 |     _ = receipt.payload
+15 |     _ = receipt.updatedAt
+
+/tmp/p2-independent-prep/PrivateReceiptsReleaseProbe.swift:14:17: error: value of type 'GuestLocalMutationResult' has no member 'payload'
+12 | func historicalContentMustNotExist(_ receipt: GuestLocalMutationResult) {
+13 |     _ = receipt.record
+14 |     _ = receipt.payload
+   |                 `- error: value of type 'GuestLocalMutationResult' has no member 'payload'
+15 |     _ = receipt.updatedAt
+16 | }
+
+/tmp/p2-independent-prep/PrivateReceiptsReleaseProbe.swift:15:17: error: value of type 'GuestLocalMutationResult' has no member 'updatedAt'
+13 |     _ = receipt.record
+14 |     _ = receipt.payload
+15 |     _ = receipt.updatedAt
+   |                 `- error: value of type 'GuestLocalMutationResult' has no member 'updatedAt'
+16 | }
+17 | 

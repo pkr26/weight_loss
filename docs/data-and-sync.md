@@ -34,7 +34,7 @@ Local persistence adds `local_revision` (monotonically increasing within this wo
 
 ## 3. Time and quantity encoding
 
-Wire instants are RFC 3339 UTC strings with exactly millisecond precision and `Z`, for example `2026-10-20T16:00:00.000Z`. Normalize once at ingress. Time-zone identifiers are IANA strings such as `America/Phoenix`; retain `capture_utc_offset_seconds` as supporting metadata. Duration fields are integer seconds. Localized date strings are presentation only.
+Wire instants use a POSIX-compatible subset of RFC 3339: valid Gregorian dates in years `0001` through `9999`, seconds `00` through `59` (leap seconds are not represented), UTC `Z`, and exactly millisecond precision, for example `2026-10-20T16:00:00.000Z`. Normalize once at ingress. Time-zone identifiers are IANA strings such as `America/Phoenix`; retain `capture_utc_offset_seconds` as supporting metadata. Duration fields are integer seconds. Localized date strings are presentation only.
 
 Business day is a Gregorian `DayKey` (`YYYY-MM-DD`) interpreted through profile `reporting_time_zone_id`. Store rule effective dates as DayKeys plus rule-zone/policy metadata; do not derive historical targets from today's settings. Device-zone travel affects only reminder rules explicitly set to `followDevice`. A manual reporting-zone change rebuilds daily grouping with a new reporting-policy revision and a preview. Challenge attempts retain their frozen zone and absolute start/end.
 
@@ -265,6 +265,8 @@ All pull/snapshot/export/result reads enforce current erasure suppression even f
 ## 8. HTTPS API v1
 
 Paths are relative to a configured service base URL. With Supabase Edge Functions the deployment may mount that base at `/functions/v1/service`; clients still consume the same relative `/v1/...` contract. A deployment proxy must preserve authorization and request IDs. Do not hard-code production hosts into domain code.
+
+Raw JSON ingress must reject duplicate decoded object-member names at every nesting depth, non-JSON numeric constants, and fractional or exponent numeric tokens that overflow binary64 to a non-finite value before schema validation, authorization, or processing. Plain integer tokens are limited to 1,024 decimal digits, excluding a leading minus; endpoint schemas impose their own field-specific bounds. Unpaired UTF-16 surrogate escapes are invalid in all strings and keys. Escaped-equivalent member names count as duplicates; schema validation after parsing cannot establish this rule.
 
 All private user-authenticated routes enforce JWT ownership and live `session_id`/revocation state; operation/job/media IDs are not capabilities by themselves. Every mutation includes `account_generation`, a unique idempotency/command ID, and content-type/schema version. JSON field names are snake_case; command type strings preserve the camel segments listed above. Export actual schemas and examples to `Contracts/` in P1 before separate client/backend agents implement them.
 

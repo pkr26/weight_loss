@@ -1,0 +1,21 @@
+create-root exit 0 stdout ROOT_CREATED stderr 
+holder STAGE_HELD|8fcd58fa-34c0-4bfc-8edb-2f5275a20fa4
+expect-busy exit 0 stdout EXPECTED_BUSY stderr 
+create-stage exit 0 stdout STAGE_CREATED|0d985216-82e6-4da3-bc12-f11c7384ea7d stderr 
+cleanup exit 0 stdout CLEANED stderr 
+holder terminated 137 stdout  stderr Child process terminated with signal 9: Killed
+cleanup exit 0 stdout CLEANED stderr 
+LIVE_LOCK_CRASH_AND_SEPARATE_STAGE_CLEANUP_PASSED
+create-partial exit 0 stdout PARTIAL_CREATED stderr 
+expect-invalid exit 0 stdout EXPECTED_INVALID stderr 
+CRASH_EQUIVALENT_PARTIAL_CREATE_PRESERVED
+create-stage exit 0 stdout STAGE_CREATED|9c27de14-a523-4355-8254-2d41634c3a0d stderr 
+cleanup-partial-first exit 0 stdout PARTIAL_CLEANUP stderr 
+expect-invalid exit 0 stdout EXPECTED_INVALID stderr 
+PARTIAL_CLEANUP_PRESERVED cleanup-partial-first
+create-stage exit 0 stdout STAGE_CREATED|da79bb92-d2b5-4bba-9b45-aab55ff1d866 stderr 
+cleanup-partial-payload exit 0 stdout PARTIAL_CLEANUP stderr 
+expect-invalid exit 0 stdout EXPECTED_INVALID stderr 
+PARTIAL_CLEANUP_PRESERVED cleanup-partial-payload
+OUTSIDE_SENTINEL_UNCHANGED
+TASK_ROOT /Users/tim/Library/Developer/CoreSimulator/Devices/4341C68F-D848-4B95-80A3-01048653A519/data/tmp/independent-recovery-39b0722b-a0e9-466a-9fb1-1e4cf9744483

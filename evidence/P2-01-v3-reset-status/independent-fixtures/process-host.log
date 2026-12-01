@@ -1,0 +1,111 @@
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|d24801b2-48e4-4c93-937d-8bc6ae64990d 
+RUN status 0 STATUS|noIntentMarkerObserved 
+RUN status 0 STATUS|noIntentMarkerObserved 
+RUN reject-repository 0 ERROR|unavailable 
+RUN status-foreign-device 0 ERROR|invalidState 
+RUN reset 0 RESET_COMMITTED 
+RUN status 0 STATUS|recorded(operationID: 00000000-0000-4000-8000-00000000004D) 
+RUN reject-active 0 ERROR|unavailable 
+RUN open 0 ERROR|fenced 
+STATUS_OBSERVATION_STALE_AFTER_RESET_AND_NO_DATA_CHANGE
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+OWNER CREATED|fe7d979c-1319-493a-98a4-df7284833b7f OWNER_HELD
+RUN status 0 ERROR|busy 
+OWNER_EXIT 0  
+RUN status 0 STATUS|noIntentMarkerObserved 
+STATUS_BUSY_UNTIL_OWNER_PROCESS_EXIT hold-owner
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+OWNER CREATED|fd87f04c-b2e6-4367-9397-0ad5c402bff3 ACTOR_RELEASED_LEASE_HELD
+RUN status 0 ERROR|busy 
+OWNER_EXIT 0  
+RUN status 0 STATUS|noIntentMarkerObserved 
+STATUS_BUSY_UNTIL_OWNER_PROCESS_EXIT drop-owner
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|dfd98c41-88e9-4451-bdba-6e5e189fe3d8 
+STATUS_HOLDER STATUS_LOCK|afterLocatorLock
+RUN status 0 ERROR|busy 
+HOLDER_EXIT 0 STATUS|noIntentMarkerObserved 
+STATUS_SIGKILL afterLocatorLock -9 STATUS_LOCK|afterLocatorLock 
+RUN status 0 STATUS|noIntentMarkerObserved 
+READ_LOCK_CRASH_RELEASED_WITHOUT_MUTATION afterLocatorLock
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|de033918-e5fd-4b07-9f9b-49dd78fa72f6 
+STATUS_HOLDER STATUS_LOCK|afterOwnerLock
+RUN status 0 ERROR|busy 
+HOLDER_EXIT 0 STATUS|noIntentMarkerObserved 
+STATUS_SIGKILL afterOwnerLock -9 STATUS_LOCK|afterOwnerLock 
+RUN status 0 STATUS|noIntentMarkerObserved 
+READ_LOCK_CRASH_RELEASED_WITHOUT_MUTATION afterOwnerLock
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|1f8f67e6-7f0e-4201-bb21-2ba1ffd3aa02 
+STATUS_HOLDER STATUS_LOCK|afterRepositoryLock
+RUN status 0 ERROR|busy 
+HOLDER_EXIT 0 STATUS|noIntentMarkerObserved 
+STATUS_SIGKILL afterRepositoryLock -9 STATUS_LOCK|afterRepositoryLock 
+RUN status 0 STATUS|noIntentMarkerObserved 
+READ_LOCK_CRASH_RELEASED_WITHOUT_MUTATION afterRepositoryLock
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|390b5a19-fa5b-4e77-85a5-984721092bf3 
+RESET_SIGKILL afterPendingCreation -9 RESET_BOUNDARY|afterPendingCreation StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+RUN status 0 STATUS|pendingNeedsReview 
+RESET_STATUS_AFTER_PROCESS_DEATH afterPendingCreation
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|9da2a703-7180-4ac6-a2ac-2975c577a014 
+RESET_SIGKILL afterPendingWrite -9 RESET_BOUNDARY|afterPendingWrite StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+RUN status 0 STATUS|pendingNeedsReview 
+RESET_STATUS_AFTER_PROCESS_DEATH afterPendingWrite
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|50dd8a8e-849d-40dc-8677-9efed5f37686 
+RESET_SIGKILL afterPendingSync -9 RESET_BOUNDARY|afterPendingSync StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+RUN status 0 STATUS|pendingNeedsReview 
+RESET_STATUS_AFTER_PROCESS_DEATH afterPendingSync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|fe89018e-9814-479b-85a4-0b71b43e4c2b 
+RESET_SIGKILL afterRename -9 RESET_BOUNDARY|afterRename StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+RUN status 0 STATUS|recorded(operationID: 00000000-0000-4000-8000-00000000004D) 
+RESET_STATUS_AFTER_PROCESS_DEATH afterRename
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|a3ed0362-8152-45c4-8baf-51a3bdc9b48f 
+RESET_SIGKILL afterDirectorySync -9 RESET_BOUNDARY|afterDirectorySync StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+RUN status 0 STATUS|recorded(operationID: 00000000-0000-4000-8000-00000000004D) 
+RESET_STATUS_AFTER_PROCESS_DEATH afterDirectorySync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|512c5b4e-5c9c-4eae-9174-f5942fdcb0c3 
+RUN reset 0 RESET_COMMITTED 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED both-markers
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|06e39c50-d306-411c-86c3-1de2c49f5518 
+RUN reset 0 RESET_COMMITTED 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED corrupt-active
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|75bde823-be65-4d2e-bb04-57da514ecdaf 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED unknown
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|c86d13da-d15a-408b-98ee-5d00304163e5 
+RUN status 0 ERROR|unavailable 
+UNSAFE_STATE_REFUSED_UNCHANGED missing-workspace
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|ffb0608b-0736-4c90-a138-238b663c0693 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED foreign-workspace
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|dfae9653-64de-414a-8de1-e08061cdce56 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED missing-store
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|7a1bce1b-fea1-4fed-a2ea-ddaa792d16d4 
+RUN status 0 ERROR|unavailable 
+UNSAFE_STATE_REFUSED_UNCHANGED store-symlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|3cc70acc-9d6a-4017-8d82-5769075c2fba 
+RUN status 0 ERROR|unavailable 
+UNSAFE_STATE_REFUSED_UNCHANGED locator-hardlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|4a1c8f67-cf2d-4711-8a74-1ce76baf63a6 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED future-locator
+TASK_ROOT /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/independent-v3-status-c9e024f3-716e-4ff3-86c8-69bee4e9977f

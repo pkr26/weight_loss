@@ -1,0 +1,9 @@
+running 5 tests from ./supabase/functions/_shared/verify_identity_test.ts
+valid synthetic identity is minimal, immutable, and audience arrays work ... ok (3ms)
+wrong key, signature, algorithm, type, or protected header is rejected ... ok (6ms)
+issuer, audience, UUID identity and required claims fail closed ... ok (5ms)
+expiration, not-before and issued-at reject bad or ambiguous numbers ... ok (7ms)
+duplicates at every depth, malformed encodings and errors never disclose canaries ... ok (3ms)
+
+ok | 5 passed | 0 failed (27ms)
+

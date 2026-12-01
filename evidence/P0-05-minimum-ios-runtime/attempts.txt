@@ -1,0 +1,14 @@
+Xcode 27.2 (27B52), selected local Apple Silicon host.
+Exported to an isolated temporary directory, with no import or runtime changes.
+
+xcodebuild -downloadPlatform iOS -exportPath <scratch> -buildVersion 18.0 -architectureVariant arm64
+Exit 70: iOS 18.0 (arm64Only) is not available for download.
+
+xcodebuild -downloadPlatform iOS -exportPath <scratch> -buildVersion 18.0
+Exit 70: iOS 18.0 is not available for download.
+
+xcodebuild -downloadPlatform iOS -exportPath <scratch> -buildVersion 18.6
+Exit 70: iOS 18.6 is not available for download.
+
+No runtime image was exported. The installed iOS 27.2 runtimes remain available.
+This is an observed catalog result on this host, not a claim iOS 18 is unsupported.

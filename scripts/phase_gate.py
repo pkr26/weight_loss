@@ -12,10 +12,11 @@ from mutation_test import candidates, digest, summary, validate_plan
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check_mutations(root: Path, plan: dict, report: dict, plan_path: Path) -> list[str]:
+def check_mutations(root: Path, plan: dict, report: dict, plan_path: Path, *,
+                    component: bool = False) -> list[str]:
     validate_plan(root, plan)
     errors = []
-    if plan.get("phase_scope_complete") is not True:
+    if not component and plan.get("phase_scope_complete") is not True:
         errors.append("mutation plan does not cover complete phase scope")
     if report["schema_version"] != 1 or report["operator_set"] != "python-ast-v1":
         errors.append("unsupported mutation report version/operator set")
@@ -63,8 +64,105 @@ def check_mutations(root: Path, plan: dict, report: dict, plan_path: Path) -> li
         if not valid_code:
             errors.append("mutant exit code contradicts result")
             break
-    metrics = summary(report["results"])
-    if not metrics["passed"]:
+    if not component and not summary(report["results"])["passed"]:
+        errors.append("complete mutation kill rate must be strictly greater than 95%")
+    return errors
+
+
+def workspace_file(root: Path, name: str) -> Path:
+    path = Path(name)
+    resolved = (root / path).resolve()
+    if path.is_absolute() or ".." in path.parts or not resolved.is_relative_to(root.resolve()):
+        raise ValueError("mutation evidence path must stay in the workspace")
+    if not resolved.is_file():
+        raise ValueError("mutation evidence requires a regular file")
+    return resolved
+
+
+def check_swift(root: Path, plan: dict, report: dict, plan_path: Path) -> list[str]:
+    errors = []
+    if report["operator_set"] != "swift-assertion-v1" or report["plan_sha256"] != digest(plan_path):
+        errors.append("Swift report or inventory version differs")
+    hashes = {}
+    for paths in (plan["sources"], plan["tests"], plan["inputs"]):
+        if not isinstance(paths, list) or len(paths) != len(set(paths)):
+            raise ValueError("invalid Swift input paths")
+        for name in paths:
+            hashes[name] = digest(workspace_file(root, name))
+    if not plan["sources"] or not plan["tests"] or not plan["inputs"]:
+        errors.append("Swift inventory requires source, test, and configuration inputs")
+    if any(not name.endswith(".swift") for name in plan["sources"]):
+        errors.append("Swift inventory requires Swift sources")
+    if plan["input_hashes"] != hashes:
+        errors.append("Swift inventory discovery inputs changed")
+    if report["input_hashes"] != hashes:
+        errors.append("Swift source, test, or configuration changed")
+    if not isinstance(plan["tool_version"], str) or not plan["tool_version"].strip():
+        errors.append("Swift inventory must pin the mutation tool")
+    if report["tool_version"] != plan["tool_version"]:
+        errors.append("Swift mutation tool differs")
+    if report["baseline"] != "passed":
+        errors.append("Swift unmodified baseline did not pass")
+    expected = [(row["source"], row["id"]) for row in plan["inventory"]]
+    actual = [(row["source"], row["id"]) for row in report["results"]]
+    if (not expected or len(set(expected)) != len(expected)
+            or any(not isinstance(identifier, str) or not identifier.strip() for _, identifier in expected)
+            or {source for source, _ in expected} != set(plan["sources"])
+            or len(set(actual)) != len(actual) or set(actual) != set(expected)):
+        errors.append("Swift mutant inventory is incomplete, duplicate, or unexpected")
+    if any(row["state"] not in {"assertion_killed", "survived"} for row in report["results"]):
+        errors.append("Swift run contains non-behavioral or incomplete results")
+    return errors
+
+
+def check_mixed_mutations(root: Path, plan: dict, report: dict, plan_path: Path) -> list[str]:
+    if plan.get("phase_scope_complete") is not True:
+        return ["mutation plan does not cover complete phase scope"]
+    if report["format"] != "mixed-v1" or report["plan_sha256"] != digest(plan_path):
+        return ["mixed mutation report or plan changed"]
+    if report["phase"] != plan["phase"]:
+        return ["mutation phase differs"]
+    components = plan["components"]
+    reports = report["components"]
+    if (not isinstance(components, dict) or not isinstance(reports, dict)
+            or not components or components.keys() != reports.keys()):
+        return ["mixed mutation component set differs or is empty"]
+    scope = [workspace_file(root, path) for path in plan["sources"]]
+    covered = []
+    formats = set()
+    outcomes = []
+    errors = []
+    for name, component in components.items():
+        inventory = workspace_file(root, component["plan"])
+        if component["plan_sha256"] != digest(inventory):
+            errors.append(name + ": approved component inventory changed")
+            continue
+        definition = json.loads(inventory.read_text())
+        result = reports[name]
+        operator = component["operator_set"]
+        formats.add(operator)
+        if definition["phase"] != plan["phase"] or result["phase"] != plan["phase"]:
+            errors.append(name + ": component phase differs")
+        if operator == "python-ast-v1":
+            sources = [group["source"] for group in definition["groups"]]
+            issues = check_mutations(root, definition, result, inventory, component=True)
+            outcomes.extend(result["results"])
+        elif operator == "swift-assertion-v1":
+            sources = definition["sources"]
+            issues = check_swift(root, definition, result, inventory)
+            outcomes.extend({"state": "killed" if row["state"] == "assertion_killed" else row["state"]}
+                            for row in result["results"])
+        else:
+            return [name + ": unsupported mutation component operator"]
+        if not result["results"]:
+            errors.append(name + ": component contains no mutants")
+        covered.extend(workspace_file(root, path) for path in sources)
+        errors.extend(name + ": " + issue for issue in issues)
+    if len(set(scope)) != len(scope) or len(set(covered)) != len(covered) or set(scope) != set(covered):
+        errors.append("mixed mutation source scope is incomplete, overlapping, or unexpected")
+    if formats != {"python-ast-v1", "swift-assertion-v1"}:
+        errors.append("mixed mutation gate requires Python and Swift components")
+    if not summary(outcomes)["passed"]:
         errors.append("complete mutation kill rate must be strictly greater than 95%")
     return errors
 
@@ -105,6 +203,24 @@ def check_packages(root: Path, backlog: dict, status: dict, phase: str) -> list[
     return errors
 
 
+def check_approved_evidence(root: Path, status: dict, phase: str, plan: dict,
+                            plan_path: Path, report_path: Path) -> list[str]:
+    gate = next((item for item in status["phase_gates"] if item["phase_id"] == phase), None)
+    if gate is None or "mutation_evidence" not in gate:
+        return []
+    policy = gate["mutation_evidence"]
+    if policy["format"] != "mixed-v1" or plan.get("format") != policy["format"]:
+        return ["phase requires a mixed-v1 mutation plan"]
+    approvals = json.loads(workspace_file(root, policy["approval_file"]).read_text())
+    if approvals["approved_plan_sha256"] is None or approvals["approved_report_sha256"] is None:
+        return ["phase mutation plan or report is awaiting independent approval"]
+    if approvals["approved_plan_sha256"] != digest(plan_path):
+        return ["mutation plan does not match approved phase inventory"]
+    if approvals["approved_report_sha256"] != digest(report_path):
+        return ["mutation report does not match independently approved evidence"]
+    return []
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", required=True)
@@ -116,13 +232,15 @@ def main(argv=None) -> int:
     try:
         plan = json.loads(args.plan.read_text())
         report = json.loads(args.mutations.read_text())
-        errors = check_mutations(args.root, plan, report, args.plan)
+        check = check_mixed_mutations if plan.get("format") == "mixed-v1" else check_mutations
+        errors = check(args.root, plan, report, args.plan)
         if plan["phase"] != args.phase:
             errors.append("requested phase differs from mutation plan")
         backlog = json.loads((args.root / "docs/backlog.json").read_text())
         status = json.loads((args.root / "docs/status.json").read_text())
+        errors += check_approved_evidence(args.root, status, args.phase, plan, args.plan, args.mutations)
         errors += check_packages(args.root, backlog, status, args.phase)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         errors = ["missing or malformed gate input: " + type(exc).__name__]
     result = {"phase": args.phase, "passed": not errors, "blockers": errors}
     encoded = json.dumps(result, indent=2) + "\n"

@@ -1,0 +1,87 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "026F02F3-662C-4543-ACAD-78CE654E456C",
+      "deviceName" : "P0 Editor Title Independent",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "XCTAssertTrue failed - The food editor must identify its draft as food",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-editor-title-independent.oavukc/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 99
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertFalse failed - The food editor must not display the Meds heading",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-editor-title-independent.oavukc/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 100
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertTrue failed - The Meds editor must identify its draft as Meds",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-editor-title-independent.oavukc/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 109
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertFalse failed - The Meds editor must not display the food heading",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-editor-title-independent.oavukc/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 110
+                      }
+                    }
+                  ],
+                  "duration" : "1m",
+                  "durationInSeconds" : 60.71901297569275,
+                  "name" : "testFoodAndMedicationEditorsIdentifyTheirDrafts()",
+                  "nodeIdentifier" : "NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "NavigationStudyUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            }
+          ],
+          "name" : "NavigationStudyUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "NavigationStudy",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

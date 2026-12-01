@@ -1,0 +1,1040 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme ProductCore-Package -destination "platform=iOS Simulator,id=00B0A098-7CBD-4BD4-BAA9-473F38BFA123" -derivedDataPath /tmp/wl-clock-latch-independent.TMoxIp/ios-build -resultBundlePath /tmp/wl-clock-latch-independent.TMoxIp/ios.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+2026-11-30 09:44:17.536 xcodebuild[36018:1079562] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+
+
+Resolved source packages:
+  ProductCore: /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+
+Writing result bundle at path:
+	/tmp/wl-clock-latch-independent.TMoxIp/ios.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (7 targets)
+    Target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypesTests-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'ProductCore_DomainTypesTests' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'ProductCore_DomainTypesTests' in project 'ProductCore' (no dependencies)
+    Target 'FastingDomainTests-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+        ➜ Explicit dependency on target 'FastingDomain' in project 'ProductCore'
+    Target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes' in project 'ProductCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 76f7e91bb6ac03622e6f72083623de9c
+Build description path: /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/XCBuildData/76f7e91bb6ac03622e6f72083623de9c.xcbuilddata
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/CompilationCache.noindex
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/CompilationCache.noindex
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/ProductCore_DomainTypesTests.DependencyStaticMetadataFileList (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/ProductCore_DomainTypesTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/ProductCore_DomainTypesTests.DependencyMetadataFileList (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/ProductCore_DomainTypesTests.DependencyMetadataFileList
+
+MkDir /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /bin/mkdir -p /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftConstValuesFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.LinkFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyStaticMetadataFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyMetadataFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftConstValuesFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.LinkFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.modulemap (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.modulemap
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyStaticMetadataFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyMetadataFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftConstValuesFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.LinkFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyStaticMetadataFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyMetadataFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/resource_bundle_accessor.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/resource_bundle_accessor.swift
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftConstValuesFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftConstValuesFileList
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/FastingDomain.modulemap /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.modulemap (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.modulemap /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.LinkFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyStaticMetadataFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyMetadataFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    write-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyMetadataFileList
+
+MkDir /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /bin/mkdir -p /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest
+
+MkDir /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /bin/mkdir -p /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/DomainTypes.modulemap /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+ProcessInfoPlistFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle/Info.plist /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-infoPlistUtility /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle/Info.plist
+
+CpResource /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle/Fixtures /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/Fixtures (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/Fixtures /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle
+
+RegisterExecutionPolicyException /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-RegisterExecutionPolicyException /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle
+
+Touch /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /usr/bin/touch -c /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle
+
+SwiftDriver DomainTypes normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypes -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_AvailabilityInternal-6O9FQOQ5QKF7IRGEMR9LVB2D6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/SwiftShims-9653PRUMFCKH9ZO02SCGB3FIH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-EITK8XWOOX87QJ1WUBRHNDUSE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdarg-DSZ3GSBNSW7DJUSY2S2DLLJ8B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_float-DXC8I6ADWERTOVFNDFB3OWOMI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/ptrcheck-81VNPGAU1JULRU79GXOUZQR3Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_stddef-4KBFT8N3QP1APNZPUOH5L7T52.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdbool-4MDNGBA3JUF9REU5ZQ1L6JM3J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/ptrauth-90CWRB3VCEFRGX2COE6U93Q9A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_DarwinFoundation1-ADNTE278ZVFUCT79HRPZ2PN1K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_limits-4TBZ7M39293DH3A6OJPLEHL6O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_DarwinFoundation2-D7BNW3PPQJA2RIEE90UM0D5P7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/sys_types-28KQQ4XK7BER1VGTBK3E1VNEB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/string_h-7LHM5E1FFQW9KC0SU54X2DEQ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdint-3PPEIFMMQ40SYIN4VVROKIKX8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_DarwinFoundation3-5A3ASTVHI43XH90QRSSFSNSQW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_inttypes-9NH3B0QBW1AEAKOUAWIM88NUA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/Darwin-CL8MC3WIXK2LD54MUV9XK2EIV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/ObjectiveC-69AAVO437PCK42D8WGD4F2G4M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/os_object-DVDWO3Z9F2367SBTINTLWCL5Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/os_workgroup-R7P0WY4ZK2YY8DF5IAPVQE1T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/Dispatch-5Q33V1FSFEZPV02278A71O1N4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/CoreFoundation-B8N4FCH2JTCAUL2NATKRK09D2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/XPC-68KMOC4V2FN9UV6786XGLG0S6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/CFNetwork-3H0RLBEJVG0CYCR6R8947DN7G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/Security-C7DI3T2MB6744B4NRO20YAE70.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/Foundation-9HW1YC3Q9PKZ07D7QV35IK7O8.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ DomainTypes (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ LocalCommandMetadata.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/LocalCommandMetadata.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/LocalCommandMetadata.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile LocalCommandMetadata.swift
+
+SwiftCompile normal arm64 Compiling\ FastEndCommand.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/FastEndCommand.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/FastEndCommand.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastEndCommand.swift
+
+SwiftCompile normal arm64 Compiling\ Clock.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/Clock.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/Clock.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Clock.swift
+
+SwiftCompile normal arm64 Compiling\ Instant.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/Instant.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/Instant.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Instant.swift
+
+SwiftCompile normal arm64 Compiling\ Quantity.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/Quantity.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/Quantity.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Quantity.swift
+
+SwiftCompile normal arm64 Compiling\ Identifiers.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/Identifiers.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/DomainTypes/Identifiers.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Identifiers.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for DomainTypes (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriver\ Compilation\ Requirements DomainTypes normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypes -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/DomainTypes-Swift.h /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-swiftHeaderTool -arch arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/DomainTypes-Swift.h
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.abi.json (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.abi.json /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftsourceinfo (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftsourceinfo /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftdoc (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftdoc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+SwiftDriver FastingDomain normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomain -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver DomainTypesTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypesTests -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ FastingDomain (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ FastingSessionHistory.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingSessionHistory.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingSessionHistory.swift (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingSessionHistory.swift
+
+SwiftCompile normal arm64 Compiling\ FastingTimerProjection.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingTimerProjection.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingTimerProjection.swift (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingTimerProjection.swift
+
+SwiftCompile normal arm64 Compiling\ FastingClockObservation.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingClockObservation.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingClockObservation.swift (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingClockObservation.swift
+
+SwiftCompile normal arm64 Compiling\ FastingSession.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingSession.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingSession.swift (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingSession.swift
+
+SwiftCompile normal arm64 Compiling\ FastingClockReviewLatch.swift /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingClockReviewLatch.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Sources/FastingDomain/FastingClockReviewLatch.swift (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingClockReviewLatch.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for FastingDomain (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriver\ Compilation\ Requirements FastingDomain normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomain -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/FastingDomain-Swift.h /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-swiftHeaderTool -arch arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/FastingDomain-Swift.h
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftdoc (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftdoc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.abi.json (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.abi.json /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftsourceinfo (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftsourceinfo /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver FastingDomainTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomainTests -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/IOSurface-DTX2ZPQS1AB9RAD49QPLNC93.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/CoreTransferable-A46PJDJBGVRIZOI839VO22VHZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/CoreGraphics-25OVGMVG2ZYQ1L3L94B3PXVDU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/Symbols-BGIHEENLVTJ7JSV1SKJ7SQL1D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/OpenGLES-AHEAW2QDFL5NWWGBHI8NF459A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/Metal-8VM9VUZX5MSBT5JPF759TWVDW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_tgmath-7X7OGKSCP6E58HWLE9BQ80GU2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/Accessibility-C40C34U9F7226G4YMN4RDJZL1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/CoreText-6UGTV44ZT1CMVJEQ3T1J4PZ9Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/ImageIO-CQG9Y0J2A3U8P7PPR8U1UTD9K.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling Clock.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/MachO-2NJ5L22QRDWV96A9MZCL8CBXO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/DataDetection-88JDXWZ9N09QTWLEHN4JYCM0V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/UserNotifications-5F7IH0PMIQ0TS8CZB5GILB57E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_intrinsics-940IA4PVSHGIKIOZEBYXRQJAM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_LocationEssentials-1XDNRQ2EUK4C0QFMX9SMKVO7J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/FileProvider-5HG5Z9FS4OB5XEHLSIWQFR1QU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/UIUtilities-BTEIWQV1FYTZKCFB5RQBCB435.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/CoreLocation-5NZL068WKS32PTPMFX579PS5W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdatomic-7SPC4L32B5CYGMUYHSY3JITN6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/DeveloperToolsSupport-4O54ZPY1KGY3WPIGX13MQ3HW6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/CoreMotion-2VXRXPKCI1X300167D6COAHM6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-1VYGOHY733HAVXJW83H5LF3MB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/os-65H2GG26C1YZUSRUJN3L700ZW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/CoreVideo-1LAPHAMFSDJP7BMD3RWC0XT89.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/QuartzCore-AG3T9A8AEOVT7Q6C8YVOTE00S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/CoreImage-EV57JVQIE0DVVY9OZOHDWITR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/OSLog-3L2GJO7LMEWZBT6Q9OW59IOI0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/simd-AUWYT941BA05SDVOPDHPC6RGD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/SwiftUICore-CLMLHOCU4QHH2D27SO99PEVPN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/UIKit-8A3ZMKHXPD3SKJ9CNFRV8JI84.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules/Spatial-83C9SPWDS6657EILY991BNOIO.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingClockReviewLatch.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingSessionHistory.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Instant.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Quantity.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LocalCommandMetadata.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingClockObservation.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Identifiers.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingSession.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingTimerProjection.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriver\ Compilation FastingDomain normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomain -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastEndCommand.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriver\ Compilation DomainTypes normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypes -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.o normal (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.o
+
+ExtractAppIntentsMetadata (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name DomainTypes --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.DomainTypes --output /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.appintents --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.o --dependency-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_dependency_info.dat --stringsdata-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList --metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 09:44:29.534 appintentsmetadataprocessor[36429:1082380] Starting App Intents metadata extraction
+2026-11-30 09:44:29.760 appintentsmetadataprocessor[36429:1082380] Extracted no relevant App Intents symbols, skipping writing output
+
+Ld /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.o normal (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.o
+
+ProcessInfoPlistFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-infoPlistUtility /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist
+
+CpResource /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/ProductCore_DomainTypesTests.bundle /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest
+
+ExtractAppIntentsMetadata (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name FastingDomain --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.FastingDomain --output /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.appintents --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.o --dependency-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_dependency_info.dat --stringsdata-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList --metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 09:44:29.820 appintentsmetadataprocessor[36434:1082437] Starting App Intents metadata extraction
+2026-11-30 09:44:29.961 appintentsmetadataprocessor[36434:1082437] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-98VJKUCUI619123G5VNV6D67S.pcm
+
+ProcessInfoPlistFile /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-infoPlistUtility /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-1VRLD4SK0W7YR.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-7FESIB7NHAG826ENSBD0DEGPG.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-3R59DS174L6WZ.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ FastingDomainTests (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ DomainTypesTests (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ FastingClockReviewLatchTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingClockReviewLatchTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingClockReviewLatchTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingClockReviewLatchTests.swift
+
+SwiftCompile normal arm64 Compiling\ IndependentClockReviewLatchTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/IndependentClockReviewLatchTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/IndependentClockReviewLatchTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile IndependentClockReviewLatchTests.swift
+
+SwiftCompile normal arm64 Compiling\ FastingSessionHistoryTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingSessionHistoryTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingSessionHistoryTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingSessionHistoryTests.swift
+
+SwiftCompile normal arm64 Compiling\ FastingSessionTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingSessionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingSessionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingSessionTests.swift
+
+SwiftCompile normal arm64 Compiling\ FastingTimerProjectionTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingTimerProjectionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingTimerProjectionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingTimerProjectionTests.swift
+
+SwiftCompile normal arm64 Compiling\ FastingClockObservationTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingClockObservationTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/FastingDomainTests/FastingClockObservationTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingClockObservationTests.swift
+
+SwiftCompile normal arm64 Compiling\ resource_bundle_accessor.swift /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/resource_bundle_accessor.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/resource_bundle_accessor.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile resource_bundle_accessor.swift
+
+SwiftCompile normal arm64 Compiling\ LocalCommandMetadataTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/LocalCommandMetadataTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/LocalCommandMetadataTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile LocalCommandMetadataTests.swift
+
+SwiftCompile normal arm64 Compiling\ InstantTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/InstantTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/InstantTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile InstantTests.swift
+
+SwiftCompile normal arm64 Compiling\ FastEndCommandTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastEndCommandTests.swift
+
+SwiftCompile normal arm64 Compiling\ IdentifierTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/IdentifierTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/IdentifierTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile IdentifierTests.swift
+
+SwiftCompile normal arm64 Compiling\ QuantityTests.swift /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/QuantityTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/Tests/DomainTypesTests/QuantityTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile QuantityTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling resource_bundle_accessor.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for FastingDomainTests (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriver\ Compilation\ Requirements FastingDomainTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomainTests -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftdoc (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftdoc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.abi.json (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.abi.json /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftsourceinfo (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftsourceinfo /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for DomainTypesTests (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriver\ Compilation\ Requirements DomainTypesTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypesTests -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftdoc (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftdoc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.abi.json (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.abi.json /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftsourceinfo (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftsourceinfo /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling LocalCommandMetadataTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingTimerProjectionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling InstantTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingClockReviewLatchTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingClockObservationTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling IdentifierTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingSessionHistoryTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling QuantityTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling IndependentClockReviewLatchTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingSessionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriver\ Compilation FastingDomainTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomainTests -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests normal (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -Xlinker -bundle -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -Xlinker -no_warn_duplicate_libraries -L/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../.. -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_lto.o -Xclang-linker -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_dependency_info.dat -link-objc-runtime -profile-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests -no-stdlib-rpath
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastEndCommandTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriver\ Compilation DomainTypesTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypesTests -Onone @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-clock-latch-independent.TMoxIp/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/DomainTypesTests normal (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -Xlinker -bundle -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -Xlinker -no_warn_duplicate_libraries -L/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks @/tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../.. -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_lto.o -Xclang-linker -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_dependency_info.dat -link-objc-runtime -profile-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/DomainTypesTests -no-stdlib-rpath
+
+ExtractAppIntentsMetadata (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name DomainTypesTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.DomainTypesTests --output /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/DomainTypesTests --dependency-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_dependency_info.dat --stringsdata-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList --metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 09:44:37.251 appintentsmetadataprocessor[36574:1083792] Starting App Intents metadata extraction
+2026-11-30 09:44:37.256 appintentsmetadataprocessor[36574:1083792] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/DomainTypesTests --scan-folder /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Frameworks --scan-folder /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/PlugIns --scan-folder /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/SystemExtensions --scan-folder /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+CopySwiftLibs /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests --scan-folder /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Frameworks --scan-folder /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/PlugIns --scan-folder /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/SystemExtensions --scan-folder /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name FastingDomainTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.FastingDomainTests --output /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests --dependency-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_dependency_info.dat --stringsdata-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList --metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 09:44:37.251 appintentsmetadataprocessor[36575:1083793] Starting App Intents metadata extraction
+2026-11-30 09:44:37.255 appintentsmetadataprocessor[36575:1083793] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+AppIntentsSSUTraining (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist --temp-dir-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/ssu --bundle-id productcore.FastingDomainTests --product-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest --extracted-metadata-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Metadata.appintents --metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyMetadataFileList --source-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist --archive-ssu-assets
+2026-11-30 09:44:37.300 appintentsnltrainingprocessor[36576:1083797] Parsing options for appintentsnltrainingprocessor
+2026-11-30 09:44:37.301 appintentsnltrainingprocessor[36576:1083797] Starting AppIntents SSU YAML Generation
+2026-11-30 09:44:37.304 appintentsnltrainingprocessor[36576:1083797] No AppShortcuts found - Skipping.
+
+AppIntentsSSUTraining (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist --temp-dir-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/ssu --bundle-id productcore.DomainTypesTests --product-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest --extracted-metadata-path /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Metadata.appintents --metadata-file-list /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyMetadataFileList --source-file /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist --archive-ssu-assets
+2026-11-30 09:44:37.301 appintentsnltrainingprocessor[36577:1083799] Parsing options for appintentsnltrainingprocessor
+2026-11-30 09:44:37.303 appintentsnltrainingprocessor[36577:1083799] Starting AppIntents SSU YAML Generation
+2026-11-30 09:44:37.304 appintentsnltrainingprocessor[36577:1083799] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-RegisterExecutionPolicyException /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest
+
+RegisterExecutionPolicyException /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    builtin-RegisterExecutionPolicyException /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest
+
+Touch /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /usr/bin/touch -c /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest
+
+Touch /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-clock-latch-independent.TMoxIp/ProductCore
+    /usr/bin/touch -c /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest
+
+PruneExplicitPrecompiledModules /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-clock-latch-independent.TMoxIp/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-clock-latch-independent.TMoxIp/ios-build/SDKExplicitPrecompiledModules
+
+Test Suite 'All tests' started at 2026-11-30 09:44:48.007.
+Test Suite 'FastingDomainTests.xctest' started at 2026-11-30 09:44:48.010.
+Test Suite 'FastingClockObservationTests' started at 2026-11-30 09:44:48.010.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testEqualAndIncreasingSamplesPreserveStartAndPrecision]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testEqualAndIncreasingSamplesPreserveStartAndPrecision]' passed (0.006 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testFullInstantRangeAndMaximumBackwardSample]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testFullInstantRangeAndMaximumBackwardSample]' passed (0.004 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testInvalidTargetAndOverflowNeverChangePriorState]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testInvalidTargetAndOverflowNeverChangePriorState]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testSampledBackwardClockChangesRequireReviewWithoutMutation]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testSampledBackwardClockChangesRequireReviewWithoutMutation]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testTargetBoundaryAndForwardSamplesDoNotEndOrRewriteTime]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testTargetBoundaryAndForwardSamplesDoNotEndOrRewriteTime]' passed (0.003 seconds).
+Test Case '-[FastingDomainTests.FastingClockObservationTests testTargetChangePreservesObservationAndCannotHideBackwardSample]' started.
+Test Case '-[FastingDomainTests.FastingClockObservationTests testTargetChangePreservesObservationAndCannotHideBackwardSample]' passed (0.004 seconds).
+Test Suite 'FastingClockObservationTests' passed at 2026-11-30 09:44:48.040.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.021 (0.030) seconds
+Test Suite 'FastingClockReviewLatchTests' started at 2026-11-30 09:44:48.042.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testBackwardClockAfterStartLatchesPriorSampleAndCannotClear]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testBackwardClockAfterStartLatchesPriorSampleAndCannotClear]' passed (0.015 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testBeforeStartAfterValidSampleAlsoLatches]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testBeforeStartAfterValidSampleAlsoLatches]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testFullRangeAndMaximumBoundary]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testFullRangeAndMaximumBoundary]' passed (0.006 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testInitialBeforeStartLatchesWithoutInventingAcceptedSample]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testInitialBeforeStartLatchesWithoutInventingAcceptedSample]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testInvalidTargetsNeverCreateClockWarningsOrChangeExistingValue]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testInvalidTargetsNeverCreateClockWarningsOrChangeExistingValue]' passed (0.003 seconds).
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testMonitoringAcceptsEqualAndIncreasingSamplesWithoutAutoEnd]' started.
+Test Case '-[FastingDomainTests.FastingClockReviewLatchTests testMonitoringAcceptsEqualAndIncreasingSamplesWithoutAutoEnd]' passed (0.002 seconds).
+Test Suite 'FastingClockReviewLatchTests' passed at 2026-11-30 09:44:48.075.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.027 (0.033) seconds
+Test Suite 'FastingSessionHistoryTests' started at 2026-11-30 09:44:48.076.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testActiveIsOpenEndedAndMaximumInstantIsNotInfinitySentinel]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testActiveIsOpenEndedAndMaximumInstantIsNotInfinitySentinel]' passed (0.004 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testAdjacentSessionsAndUnsortedInputPreserveOrder]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testAdjacentSessionsAndUnsortedInputPreserveOrder]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testEndingAnActiveSessionRequiresExplicitReplacement]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testEndingAnActiveSessionRequiresExplicitReplacement]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testIdentityWorkspaceAndMultipleActiveErrorsPreservePriorHistory]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testIdentityWorkspaceAndMultipleActiveErrorsPreservePriorHistory]' passed (0.004 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testNestedEqualAndPartialIntervalsRejectInBothOrders]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testNestedEqualAndPartialIntervalsRejectInBothOrders]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testReplaceIsExplicitAndRejectsMissingForeignOrOverlappingValues]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testReplaceIsExplicitAndRejectsMissingForeignOrOverlappingValues]' passed (0.001 seconds).
+Test Suite 'FastingSessionHistoryTests' passed at 2026-11-30 09:44:48.108.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.014 (0.032) seconds
+Test Suite 'FastingSessionTests' started at 2026-11-30 09:44:48.110.
+Test Case '-[FastingDomainTests.FastingSessionTests testCompletedSessionRejectsRepeatedEndAndTargetChanges]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testCompletedSessionRejectsRepeatedEndAndTargetChanges]' passed (0.005 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testDurationUsesInstantsAcrossDSTAndFullSupportedRange]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testDurationUsesInstantsAcrossDSTAndFullSupportedRange]' passed (0.080 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testExplicitEarlyEndRequiresNoTargetOrReason]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testExplicitEarlyEndRequiresNoTargetOrReason]' passed (0.020 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidEndAndClockRollbackNeverChangeOriginal]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidEndAndClockRollbackNeverChangeOriginal]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidStartsAndTargetsAreRejectedWithoutChangingExistingValue]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidStartsAndTargetsAreRejectedWithoutChangingExistingValue]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testPriorObservationsAreNotStoredForClockRollbackDetection]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testPriorObservationsAreNotStoredForClockRollbackDetection]' passed (0.003 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testReasonlessLocalStopCanEncodeWithoutInventingAReason]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testReasonlessLocalStopCanEncodeWithoutInventingAReason]' passed (0.011 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testTargetChangePreservesIdentityAndTargetDoesNotEndSession]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testTargetChangePreservesIdentityAndTargetDoesNotEndSession]' passed (0.017 seconds).
+Test Suite 'FastingSessionTests' passed at 2026-11-30 09:44:48.263.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.137 (0.153) seconds
+Test Suite 'FastingTimerProjectionTests' started at 2026-11-30 09:44:48.273.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' passed (0.017 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' passed (0.020 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' passed (0.034 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' passed (0.000 seconds).
+Test Suite 'FastingTimerProjectionTests' passed at 2026-11-30 09:44:48.359.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.073 (0.085) seconds
+Test Suite 'IndependentClockReviewLatchTests' started at 2026-11-30 09:44:48.359.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testBackwardAfterStartLatchesAndCatchUpCannotClearIt]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testBackwardAfterStartLatchesAndCatchUpCannotClearIt]' passed (0.016 seconds).
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testBeforeStartAfterAcceptedSamplePreservesPreviousAndReason]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testBeforeStartAfterAcceptedSamplePreservesPreviousAndReason]' passed (0.008 seconds).
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testEqualIncreasingSamplesAndReachedTargetDoNotEndSession]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testEqualIncreasingSamplesAndReachedTargetDoNotEndSession]' passed (0.014 seconds).
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testForwardJumpAndUnsampledRollbackAreNotObservable]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testForwardJumpAndUnsampledRollbackAreNotObservable]' passed (0.010 seconds).
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testInitialBeforeStartLatchesWithoutInventingAcceptedObservation]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testInitialBeforeStartLatchesWithoutInventingAcceptedObservation]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testInstantBoundsAndExplicitReconstructionLimitation]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testInstantBoundsAndExplicitReconstructionLimitation]' passed (0.015 seconds).
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testInvalidTargetsAreInputErrorsNotClockWarnings]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testInvalidTargetsAreInputErrorsNotClockWarnings]' passed (0.005 seconds).
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testOracleForEveryPriorAndSamplePairPreservesStickyState]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testOracleForEveryPriorAndSamplePairPreservesStickyState]' passed (0.045 seconds).
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testReviewReasonAndErrorDoNotIncludeSampleValues]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testReviewReasonAndErrorDoNotIncludeSampleValues]' passed (0.009 seconds).
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testValidTargetChangePreservesAcceptedTimeWithoutChangingOriginal]' started.
+Test Case '-[FastingDomainTests.IndependentClockReviewLatchTests testValidTargetChangePreservesAcceptedTimeWithoutChangingOriginal]' passed (0.002 seconds).
+Test Suite 'IndependentClockReviewLatchTests' passed at 2026-11-30 09:44:48.513.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.124 (0.154) seconds
+Test Suite 'FastingDomainTests.xctest' passed at 2026-11-30 09:44:48.513.
+	 Executed 42 tests, with 0 failures (0 unexpected) in 0.397 (0.503) seconds
+Test Suite 'All tests' passed at 2026-11-30 09:44:48.513.
+	 Executed 42 tests, with 0 failures (0 unexpected) in 0.397 (0.506) seconds
+Test Suite 'All tests' started at 2026-11-30 09:44:50.716.
+Test Suite 'DomainTypesTests.xctest' started at 2026-11-30 09:44:50.717.
+Test Suite 'FastEndCommandTests' started at 2026-11-30 09:44:50.717.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAbsentReasonIsOmittedOnEncodingAndRetryIsIdentical]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAbsentReasonIsOmittedOnEncodingAndRetryIsIdentical]' passed (0.027 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' passed (0.013 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' passed (0.004 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' passed (0.005 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' passed (0.004 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testPresentReasonMustBeAValidNonNullString]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testPresentReasonMustBeAValidNonNullString]' passed (0.004 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' passed (0.014 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' passed (0.006 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' passed (0.004 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' passed (0.003 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' passed (0.004 seconds).
+Test Suite 'FastEndCommandTests' passed at 2026-11-30 09:44:50.817.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.089 (0.100) seconds
+Test Suite 'IdentifierTests' started at 2026-11-30 09:44:50.818.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' passed (0.001 seconds).
+Test Suite 'IdentifierTests' passed at 2026-11-30 09:44:50.827.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.009) seconds
+Test Suite 'InstantTests' started at 2026-11-30 09:44:50.827.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' started.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' started.
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' started.
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' started.
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' passed (0.003 seconds).
+Test Suite 'InstantTests' passed at 2026-11-30 09:44:50.835.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+Test Suite 'LocalCommandMetadataTests' started at 2026-11-30 09:44:50.835.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' passed (0.000 seconds).
+Test Suite 'LocalCommandMetadataTests' passed at 2026-11-30 09:44:50.839.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'QuantityTests' started at 2026-11-30 09:44:50.839.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' started.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' started.
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' started.
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' started.
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' passed (0.001 seconds).
+Test Suite 'QuantityTests' passed at 2026-11-30 09:44:50.845.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'DomainTypesTests.xctest' passed at 2026-11-30 09:44:50.845.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.108 (0.128) seconds
+Test Suite 'All tests' passed at 2026-11-30 09:44:50.846.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.108 (0.129) seconds
+2026-11-30 09:44:51.244 xcodebuild[36018:1079562] [MT] IDETestOperationsObserverDebug: 13.557 elapsed -- Testing started completed.
+2026-11-30 09:44:51.244 xcodebuild[36018:1079562] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 09:44:51.244 xcodebuild[36018:1079562] [MT] IDETestOperationsObserverDebug: 13.557 sec, +13.557 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/wl-clock-latch-independent.TMoxIp/ios.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

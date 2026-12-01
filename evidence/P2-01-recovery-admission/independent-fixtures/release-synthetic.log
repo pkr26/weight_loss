@@ -1,0 +1,13 @@
+/tmp/p2-recovery-admission-independent/ReleaseSynthetic.swift:5:30: error: extra arguments at positions #1, #2, #6 in call
+3 | import ProtectedLocalStore
+4 | func debugAPI(root: URL, source: URL, identity: GuestWorkspaceIdentity) throws {
+5 |     _ = try RecoveryAdmission(syntheticRoot: root, syntheticSource: source, identity: identity, purpose: .repositoryRecoveryCandidate, limits: .init(stages: 2, copiedBytes: 1), protectionCheck: { _ in })
+  |                              `- error: extra arguments at positions #1, #2, #6 in call
+6 | }
+7 | 
+
+ProtectedLocalStore.RecoveryAdmission.init:2:8: note: 'init(identity:purpose:limits:)' declared here
+1 | struct RecoveryAdmission {
+2 | public init(identity: ProtectedLocalStore.GuestWorkspaceIdentity, purpose: ProtectedLocalStore.RecoveryAdmissionPurpose, limits: ProtectedLocalStore.RecoveryAdmissionLimits) throws}
+  |        `- note: 'init(identity:purpose:limits:)' declared here
+3 | 

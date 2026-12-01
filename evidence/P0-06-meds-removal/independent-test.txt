@@ -1,0 +1,28 @@
+P0-06 independent Meds removal checks, first test snapshot
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+Tested source SHA-256:
+62d2bf07540a07eef633689732ccee0913314aa9dc24315bb68c8db64b37d8e7  NativeUITests/NavigationStudyUITests.swift
+57ead7a0fc9aaaf6a4c12bdb5b38f93e52f312b253971cc6ddfcfd242d462b0d  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal.XZzI0BbTGg/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal.XZzI0BbTGg/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal.XZzI0BbTGg/MedsRemoval.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft -only-testing:NavigationStudyUITests/NavigationStudyUITests/testSaveAndRemoveMedsPreservesDraftAndRestoresToday -only-testing:NavigationStudyUITests/NavigationStudyUITests/testDiscardAndRemoveMedsDropsOnlyUnsavedText
+
+Result: xcodebuild exited 0. xcresult confirms 3 executed, 3 passed, 0 failed,
+0 skipped. Combined XCTest method duration was 96.046 seconds.
+
+PASS testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft (22.950 s)
+PASS testDiscardAndRemoveMedsDropsOnlyUnsavedText (33.547 s)
+PASS testSaveAndRemoveMedsPreservesDraftAndRestoresToday (39.550 s)
+
+This initial run is retained separately because review strengthened the
+next snapshot's exact visible tab count and prior-value seeding through
+the removal review itself.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal.XZzI0BbTGg/MedsRemoval.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-meds-removal.XZzI0BbTGg/meds-removal.log

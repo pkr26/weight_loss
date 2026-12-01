@@ -14,6 +14,12 @@ The App Store page lists medication-related tracking, reminders, symptom history
 
 Those observations expand the public baseline. Their implementation in our app follows the independent routes, consent rules, validation and unavailable states below. Public release notes do not reveal a complete medication model, a private scoring equation or all signed-in interactions.
 
+## November 29 follow-up
+
+Apple's U.S. listing and lookup show Zero 8.1.1. The changed public gallery still does not establish a complete tab bar or the placement of Meds in both modes. The GLP-1 illustration depicts injection-site and pain labels. O013 and O015 own verification and disposition of these depicted details before adding fields or behavior. [App Store listing](https://apps.apple.com/us/app/zero-fasting-food-tracker/id1168348542) · [Apple lookup](https://itunes.apple.com/lookup?id=1168348542&country=us)
+
+Zero's help describes basic timer actions offline, meal logging with connectivity, a rolling week of free tracked history, and scrolling to the timer to end a fast. These are task-level baselines for testing the planned offline meal, full free history and stop-discoverability experience. They are published observations and may vary by build or tier. The 91-item inventory remains the baseline. [Offline use](https://zerofasting.zendesk.com/hc/en-us/articles/55737777257115-Using-Zero-Without-an-Internet-Connection) · [Free access](https://zerofasting.zendesk.com/hc/en-us/articles/55193563343003-Is-Zero-still-free-Understanding-the-free-experience-and-Zero-Plus) · [Ending a fast](https://zerofasting.zendesk.com/hc/en-us/articles/56043520326171-Starting-and-Ending-a-Fast)
+
 ## Scope matrix
 
 This matrix groups our planned equivalent; counts match the canonical inventory. Product routes are our design choices.

@@ -1,0 +1,819 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0502058AC580CE40F722E2C0 /* FastingAppLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0F056C0CF52CD8189DD1A18 /* FastingAppLaunchTests.swift */; };
+		272D9AC6396362805FF9CB34 /* WatchWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1DDAA637417B55DCC98D242 /* WatchWelcomeView.swift */; };
+		281AD98BF56AAE6921B38812 /* FastingWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECF0AB70C3B73083033325E9 /* FastingWatchApp.swift */; };
+		3C89170F538936728BF73BA9 /* FastingWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C2EAD0C3B794AB3F450F8D56 /* FastingWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		488B5E6DC12CF22A23E228D7 /* MedsPreferenceModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 370FA14532CBE3E3F8D50ABD /* MedsPreferenceModel.swift */; };
+		7695C3777A35047A39228DF9 /* AppShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D727470BDD452DEA276EF87 /* AppShellView.swift */; };
+		82F28B7CD470DFD582310D76 /* FastingComplications.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4FF2B32C6776A2B29BE192B9 /* FastingComplications.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8765AB9AED624B7AAE8755EB /* FastingWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 19C28D843D15992E92E0FBFB /* FastingWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		934D0E326E8654C0EC13A6C6 /* DomainTypes in Frameworks */ = {isa = PBXBuildFile; productRef = F853D27A1ECF456D2013B3D1 /* DomainTypes */; };
+		96C3377CBAD81C2BFEFE6BF8 /* AppClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6525F30AA9DC6A7D4F22862 /* AppClock.swift */; };
+		999ABDAC7178E69368B31DE2 /* FastingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882158A4058373D535946AC1 /* FastingApp.swift */; };
+		AD323EFEB1911A6C8C9E0CE5 /* FastingComplications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49900AD83204EF60A08DAF16 /* FastingComplications.swift */; };
+		B69451BF44FC94BF925A625A /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 99C0047BE4B1B3D12E45526B /* DesignSystem */; };
+		D043CB6DF858C2A3D0A08265 /* MedsPreferenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9064C6C31449781F676351C9 /* MedsPreferenceStore.swift */; };
+		E980D27246DC5054C24E693A /* FastingWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B567BB330FE82012821694 /* FastingWidgets.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0CA91C3C658E879947C66609 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 914B354D0CDE9C905756D7CE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A7C378F3F17342F4ABE52087;
+			remoteInfo = FastingWidgets;
+		};
+		8404AA024F392A6E6EF27804 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 914B354D0CDE9C905756D7CE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E88593D61BA6ECAC9E9DE755;
+			remoteInfo = FastingComplications;
+		};
+		A9E47DBDA86D35F6BC8DEB28 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 914B354D0CDE9C905756D7CE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8059B670C343B9BEC5955263;
+			remoteInfo = FastingApp;
+		};
+		B8DF97B025BEFF4107B95078 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 914B354D0CDE9C905756D7CE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D711DD9EFEF1555E66C1216F;
+			remoteInfo = FastingWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2E8BDC9C7EA337A257859ACF /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				82F28B7CD470DFD582310D76 /* FastingComplications.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		613C61C9C57ECF68076DB4C9 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8765AB9AED624B7AAE8755EB /* FastingWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6A3CFD919528A118D09E23E /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				3C89170F538936728BF73BA9 /* FastingWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		05C8BD96FDCCB27405B1A72B /* ProductDesign */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ProductDesign; path = Packages/ProductDesign; sourceTree = SOURCE_ROOT; };
+		12B1F17162CC75D3F228771A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		19C28D843D15992E92E0FBFB /* FastingWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FastingWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2881C18110FBAF8F39B16C5E /* FastingAppUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FastingAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		370FA14532CBE3E3F8D50ABD /* MedsPreferenceModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedsPreferenceModel.swift; sourceTree = "<group>"; };
+		47CC819456BB636959FBCF87 /* ProductCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ProductCore; path = Packages/ProductCore; sourceTree = SOURCE_ROOT; };
+		49900AD83204EF60A08DAF16 /* FastingComplications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingComplications.swift; sourceTree = "<group>"; };
+		4D727470BDD452DEA276EF87 /* AppShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellView.swift; sourceTree = "<group>"; };
+		4FF2B32C6776A2B29BE192B9 /* FastingComplications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FastingComplications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		882158A4058373D535946AC1 /* FastingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingApp.swift; sourceTree = "<group>"; };
+		9064C6C31449781F676351C9 /* MedsPreferenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedsPreferenceStore.swift; sourceTree = "<group>"; };
+		B1DDAA637417B55DCC98D242 /* WatchWelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWelcomeView.swift; sourceTree = "<group>"; };
+		BA9744941DB07DF6648562E9 /* FastingApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FastingApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BF415FFF30C802C566B18091 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C2EAD0C3B794AB3F450F8D56 /* FastingWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FastingWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C9B567BB330FE82012821694 /* FastingWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingWidgets.swift; sourceTree = "<group>"; };
+		D0F056C0CF52CD8189DD1A18 /* FastingAppLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingAppLaunchTests.swift; sourceTree = "<group>"; };
+		E6525F30AA9DC6A7D4F22862 /* AppClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppClock.swift; sourceTree = "<group>"; };
+		ECF0AB70C3B73083033325E9 /* FastingWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingWatchApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FC9E35B98A0B94890E30B55D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				934D0E326E8654C0EC13A6C6 /* DomainTypes in Frameworks */,
+				B69451BF44FC94BF925A625A /* DesignSystem in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1F3F24FC925CC6FB3A298E4E /* FastingAppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D0F056C0CF52CD8189DD1A18 /* FastingAppLaunchTests.swift */,
+			);
+			name = FastingAppUITests;
+			path = Apps/iOS/FastingAppUITests;
+			sourceTree = "<group>";
+		};
+		29F57F66DA3E5E6E6B10E364 /* FastingWatch */ = {
+			isa = PBXGroup;
+			children = (
+				ECF0AB70C3B73083033325E9 /* FastingWatchApp.swift */,
+				B1DDAA637417B55DCC98D242 /* WatchWelcomeView.swift */,
+			);
+			name = FastingWatch;
+			path = Apps/watchOS/FastingWatch;
+			sourceTree = "<group>";
+		};
+		4385591937B2D341A571A15E /* FastingComplications */ = {
+			isa = PBXGroup;
+			children = (
+				49900AD83204EF60A08DAF16 /* FastingComplications.swift */,
+				BF415FFF30C802C566B18091 /* Info.plist */,
+			);
+			name = FastingComplications;
+			path = Apps/watchOS/FastingComplications;
+			sourceTree = "<group>";
+		};
+		7D05F936C58195C083796B15 /* FastingWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				C9B567BB330FE82012821694 /* FastingWidgets.swift */,
+				12B1F17162CC75D3F228771A /* Info.plist */,
+			);
+			name = FastingWidgets;
+			path = Apps/iOS/FastingWidgets;
+			sourceTree = "<group>";
+		};
+		D1424C9BB3086D1280D8DDC9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BA9744941DB07DF6648562E9 /* FastingApp.app */,
+				2881C18110FBAF8F39B16C5E /* FastingAppUITests.xctest */,
+				4FF2B32C6776A2B29BE192B9 /* FastingComplications.appex */,
+				C2EAD0C3B794AB3F450F8D56 /* FastingWatch.app */,
+				19C28D843D15992E92E0FBFB /* FastingWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F0601B4DFD4D09CBF391F062 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				47CC819456BB636959FBCF87 /* ProductCore */,
+				05C8BD96FDCCB27405B1A72B /* ProductDesign */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		F6831DD564FDF202C8CEF33B = {
+			isa = PBXGroup;
+			children = (
+				FB40EB0E96845D8C0B24E63F /* FastingApp */,
+				1F3F24FC925CC6FB3A298E4E /* FastingAppUITests */,
+				4385591937B2D341A571A15E /* FastingComplications */,
+				29F57F66DA3E5E6E6B10E364 /* FastingWatch */,
+				7D05F936C58195C083796B15 /* FastingWidgets */,
+				F0601B4DFD4D09CBF391F062 /* Packages */,
+				D1424C9BB3086D1280D8DDC9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FB40EB0E96845D8C0B24E63F /* FastingApp */ = {
+			isa = PBXGroup;
+			children = (
+				E6525F30AA9DC6A7D4F22862 /* AppClock.swift */,
+				4D727470BDD452DEA276EF87 /* AppShellView.swift */,
+				882158A4058373D535946AC1 /* FastingApp.swift */,
+				370FA14532CBE3E3F8D50ABD /* MedsPreferenceModel.swift */,
+				9064C6C31449781F676351C9 /* MedsPreferenceStore.swift */,
+			);
+			name = FastingApp;
+			path = Apps/iOS/FastingApp;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8059B670C343B9BEC5955263 /* FastingApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F30E89BE880403D5E2E02C52 /* Build configuration list for PBXNativeTarget "FastingApp" */;
+			buildPhases = (
+				0E132802BAD5CBB81016DD8F /* Sources */,
+				FC9E35B98A0B94890E30B55D /* Frameworks */,
+				613C61C9C57ECF68076DB4C9 /* Embed Foundation Extensions */,
+				F6A3CFD919528A118D09E23E /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				90C8C11E9D8AEBF9EF870214 /* PBXTargetDependency */,
+				CBBEB625EB7A8315D75E7695 /* PBXTargetDependency */,
+			);
+			name = FastingApp;
+			packageProductDependencies = (
+				F853D27A1ECF456D2013B3D1 /* DomainTypes */,
+				99C0047BE4B1B3D12E45526B /* DesignSystem */,
+			);
+			productName = FastingApp;
+			productReference = BA9744941DB07DF6648562E9 /* FastingApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		961CAAC8EB460F9D470ACE6E /* FastingAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3EE84CB965F80E8F9857C5F5 /* Build configuration list for PBXNativeTarget "FastingAppUITests" */;
+			buildPhases = (
+				0782D508641DD3CC17431640 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6D648B84635AEC10A25489AF /* PBXTargetDependency */,
+			);
+			name = FastingAppUITests;
+			packageProductDependencies = (
+			);
+			productName = FastingAppUITests;
+			productReference = 2881C18110FBAF8F39B16C5E /* FastingAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A7C378F3F17342F4ABE52087 /* FastingWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A2FABC8C5EBD5EFE89117640 /* Build configuration list for PBXNativeTarget "FastingWidgets" */;
+			buildPhases = (
+				4574A91E9F92D50848D46153 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FastingWidgets;
+			packageProductDependencies = (
+			);
+			productName = FastingWidgets;
+			productReference = 19C28D843D15992E92E0FBFB /* FastingWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D711DD9EFEF1555E66C1216F /* FastingWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 636E74D003D8645555C6F1F8 /* Build configuration list for PBXNativeTarget "FastingWatch" */;
+			buildPhases = (
+				0AD2B3292E63E7780D495EE5 /* Sources */,
+				2E8BDC9C7EA337A257859ACF /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9E9F28D9FF74A1FE46DF8C5F /* PBXTargetDependency */,
+			);
+			name = FastingWatch;
+			packageProductDependencies = (
+			);
+			productName = FastingWatch;
+			productReference = C2EAD0C3B794AB3F450F8D56 /* FastingWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E88593D61BA6ECAC9E9DE755 /* FastingComplications */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B196F5CA2A23DBFD65C41E2 /* Build configuration list for PBXNativeTarget "FastingComplications" */;
+			buildPhases = (
+				9BDFEA0EAD1E382EC36E7091 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FastingComplications;
+			packageProductDependencies = (
+			);
+			productName = FastingComplications;
+			productReference = 4FF2B32C6776A2B29BE192B9 /* FastingComplications.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		914B354D0CDE9C905756D7CE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					961CAAC8EB460F9D470ACE6E = {
+						TestTargetID = 8059B670C343B9BEC5955263;
+					};
+				};
+			};
+			buildConfigurationList = 884A316A7A3D5FF3868C9E0A /* Build configuration list for PBXProject "FastingApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F6831DD564FDF202C8CEF33B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A16C19A120FDBD9D8CE4DBD4 /* XCLocalSwiftPackageReference "Packages/ProductCore" */,
+				248DEC8AA31D174F5FBF8EA5 /* XCLocalSwiftPackageReference "Packages/ProductDesign" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D1424C9BB3086D1280D8DDC9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8059B670C343B9BEC5955263 /* FastingApp */,
+				D711DD9EFEF1555E66C1216F /* FastingWatch */,
+				E88593D61BA6ECAC9E9DE755 /* FastingComplications */,
+				A7C378F3F17342F4ABE52087 /* FastingWidgets */,
+				961CAAC8EB460F9D470ACE6E /* FastingAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0782D508641DD3CC17431640 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0502058AC580CE40F722E2C0 /* FastingAppLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0AD2B3292E63E7780D495EE5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				281AD98BF56AAE6921B38812 /* FastingWatchApp.swift in Sources */,
+				272D9AC6396362805FF9CB34 /* WatchWelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0E132802BAD5CBB81016DD8F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96C3377CBAD81C2BFEFE6BF8 /* AppClock.swift in Sources */,
+				7695C3777A35047A39228DF9 /* AppShellView.swift in Sources */,
+				999ABDAC7178E69368B31DE2 /* FastingApp.swift in Sources */,
+				488B5E6DC12CF22A23E228D7 /* MedsPreferenceModel.swift in Sources */,
+				D043CB6DF858C2A3D0A08265 /* MedsPreferenceStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4574A91E9F92D50848D46153 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E980D27246DC5054C24E693A /* FastingWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9BDFEA0EAD1E382EC36E7091 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD323EFEB1911A6C8C9E0CE5 /* FastingComplications.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6D648B84635AEC10A25489AF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8059B670C343B9BEC5955263 /* FastingApp */;
+			targetProxy = A9E47DBDA86D35F6BC8DEB28 /* PBXContainerItemProxy */;
+		};
+		90C8C11E9D8AEBF9EF870214 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D711DD9EFEF1555E66C1216F /* FastingWatch */;
+			targetProxy = B8DF97B025BEFF4107B95078 /* PBXContainerItemProxy */;
+		};
+		9E9F28D9FF74A1FE46DF8C5F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E88593D61BA6ECAC9E9DE755 /* FastingComplications */;
+			targetProxy = 8404AA024F392A6E6EF27804 /* PBXContainerItemProxy */;
+		};
+		CBBEB625EB7A8315D75E7695 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A7C378F3F17342F4ABE52087 /* FastingWidgets */;
+			targetProxy = 0CA91C3C658E879947C66609 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		12B49218E0525CDB4476D209 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingAppUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FastingApp;
+			};
+			name = Release;
+		};
+		2A4DD681FC19DB4B9F9BB3C6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Fasting & Food";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingApp;
+				PRODUCT_NAME = FastingApp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		4491EDAFD9621CA946B216ED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		4AA6609E248564F1534778F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Apps/watchOS/FastingComplications/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingApp.watchkitapp.complications;
+				PRODUCT_NAME = FastingComplications;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		4FB1224584E6B01802F5EC18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Fasting & Food";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = dev.local.FastingApp;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingApp.watchkitapp;
+				PRODUCT_NAME = FastingWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		58949BE180DF83C0845C94D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Fasting & Food";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = dev.local.FastingApp;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingApp.watchkitapp;
+				PRODUCT_NAME = FastingWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		7B6F53ECEAC953915A731203 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Apps/watchOS/FastingComplications/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingApp.watchkitapp.complications;
+				PRODUCT_NAME = FastingComplications;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		A955BE5103456A0BB833EF8C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Fasting & Food";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingApp;
+				PRODUCT_NAME = FastingApp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AF28B977CA32E64086E71954 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Apps/iOS/FastingWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingApp.widgets;
+				PRODUCT_NAME = FastingWidgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C75AECBA57AAD68AC833E452 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Apps/iOS/FastingWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingApp.widgets;
+				PRODUCT_NAME = FastingWidgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		DF59DAED72636E30318264D0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.local.FastingAppUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FastingApp;
+			};
+			name = Debug;
+		};
+		F97D46AE958F89EF9EFDA30C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3EE84CB965F80E8F9857C5F5 /* Build configuration list for PBXNativeTarget "FastingAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF59DAED72636E30318264D0 /* Debug */,
+				12B49218E0525CDB4476D209 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		636E74D003D8645555C6F1F8 /* Build configuration list for PBXNativeTarget "FastingWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4FB1224584E6B01802F5EC18 /* Debug */,
+				58949BE180DF83C0845C94D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		884A316A7A3D5FF3868C9E0A /* Build configuration list for PBXProject "FastingApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4491EDAFD9621CA946B216ED /* Debug */,
+				F97D46AE958F89EF9EFDA30C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8B196F5CA2A23DBFD65C41E2 /* Build configuration list for PBXNativeTarget "FastingComplications" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4AA6609E248564F1534778F4 /* Debug */,
+				7B6F53ECEAC953915A731203 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A2FABC8C5EBD5EFE89117640 /* Build configuration list for PBXNativeTarget "FastingWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF28B977CA32E64086E71954 /* Debug */,
+				C75AECBA57AAD68AC833E452 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F30E89BE880403D5E2E02C52 /* Build configuration list for PBXNativeTarget "FastingApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A955BE5103456A0BB833EF8C /* Debug */,
+				2A4DD681FC19DB4B9F9BB3C6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		248DEC8AA31D174F5FBF8EA5 /* XCLocalSwiftPackageReference "Packages/ProductDesign" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ProductDesign;
+		};
+		A16C19A120FDBD9D8CE4DBD4 /* XCLocalSwiftPackageReference "Packages/ProductCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ProductCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		99C0047BE4B1B3D12E45526B /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
+		};
+		F853D27A1ECF456D2013B3D1 /* DomainTypes */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DomainTypes;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 914B354D0CDE9C905756D7CE /* Project object */;
+}

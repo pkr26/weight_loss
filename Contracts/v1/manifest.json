@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.1.0",
+  "contract_version": "0.4.0",
   "state": "proposed_pending_independent_review",
   "schema": "service.schema.json",
   "fixtures": [
@@ -17,6 +17,16 @@
       "name": "fast-end-local-dependency",
       "schema_definition": "fast_end_command",
       "path": "fixtures/fast-end-local-dependency.json"
+    },
+    {
+      "name": "fast-end-no-reason",
+      "schema_definition": "fast_end_command",
+      "path": "fixtures/fast-end-no-reason.json"
+    },
+    {
+      "name": "fast-end-no-reason-identical-retry",
+      "schema_definition": "fast_end_command",
+      "path": "fixtures/fast-end-no-reason-identical-retry.json"
     },
     {
       "name": "accepted",

@@ -1,6 +1,6 @@
 import XCTest
 
-/// Planned native checks. This source has not run without full Xcode/iOS SDKs.
+/// Native checks for the isolated synthetic study.
 @MainActor
 final class NavigationStudyUITests: XCTestCase {
     private enum MissingControl: Error { case unavailable }
@@ -14,6 +14,61 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["study.notice"].label.contains("No fast exists or was changed"))
     }
 
+    func testEndRemainsInViewAtLargestAccessibilityTextSize() throws {
+        try checkEndAtLargestTextSize()
+    }
+
+    func testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize() throws {
+        try checkEndAtLargestTextSize(darkAppearance: true)
+    }
+
+    private func checkEndAtLargestTextSize(darkAppearance: Bool = false) throws {
+        let app = XCUIApplication()
+        if darkAppearance { app.launchEnvironment["NAVIGATION_STUDY_TEST_APPEARANCE"] = "dark" }
+        app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
+        app.launch()
+        try tap(app.buttons["layout.provisionalA"], in: app)
+        let end = app.buttons["today.endSample"]
+        XCTAssertTrue(end.waitForExistence(timeout: 5))
+        let comparisonLayoutIDs = darkAppearance ? ["study.layout.dark"] : ["study.layout", "study.layout.dark"]
+        let comparisonLayout = app.staticTexts.matching(NSPredicate(format: "identifier IN %@", comparisonLayoutIDs)).firstMatch
+        XCTAssertTrue(comparisonLayout.waitForExistence(timeout: 5))
+        let standardHeight = end.frame.height
+        XCTAssertGreaterThan(standardHeight, 0)
+        app.terminate()
+
+        app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        try tap(app.buttons["layout.provisionalA"], in: app)
+        XCTAssertTrue(end.waitForExistence(timeout: 5))
+        let largestLayoutIDs = darkAppearance
+            ? ["study.layout.accessibility5.dark"] : ["study.layout.accessibility5", "study.layout.accessibility5.dark"]
+        let largestLayout = app.staticTexts.matching(NSPredicate(format: "identifier IN %@", largestLayoutIDs)).firstMatch
+        XCTAssertTrue(largestLayout.waitForExistence(timeout: 5), "The view must resolve the effective text size and requested appearance")
+        XCTAssertGreaterThan(end.frame.height, standardHeight, "The larger setting must actually change the End button")
+        let window = app.windows.firstMatch.frame
+        let top = max(window.minY, app.navigationBars["Today"].frame.maxY)
+        let bottom = min(window.maxY, app.tabBars.firstMatch.frame.minY)
+        let viewport = CGRect(x: window.minX, y: top, width: window.width, height: bottom - top)
+        XCTAssertTrue(viewport.contains(end.frame), "End must fit fully between the navigation and tab bars without scrolling")
+        XCTAssertGreaterThanOrEqual(end.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(end.frame.height, 44)
+        XCTAssertEqual(end.label, "End sample fast")
+        XCTAssertTrue(end.isHittable)
+        if darkAppearance {
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = "Dark appearance, largest text, before End"
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+            let geometry = XCTAttachment(string: "Largest-text End: \(end.frame)\nVisible viewport: \(viewport)")
+            geometry.name = "End geometry in points"
+            geometry.lifetime = .keepAlways
+            add(geometry)
+        }
+        end.tap()
+        XCTAssertTrue(app.staticTexts["study.notice"].label.contains("No fast exists or was changed"))
+    }
+
     func testGlobalAddPreservesDraftAcrossSupportedTabReturn() {
         let app = XCUIApplication()
         app.launch()
@@ -21,7 +76,7 @@ final class NavigationStudyUITests: XCTestCase {
         app.tabBars.buttons["Explore"].tap()
         app.buttons["global.add"].tap()
         app.buttons["add.food"].tap()
-        let field = app.textFields["editor.text"]
+        let field = node(app, "editor.text")
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText("synthetic navigation text")
@@ -29,22 +84,240 @@ final class NavigationStudyUITests: XCTestCase {
         app.tabBars.buttons["Me"].tap()
         app.buttons["global.add"].tap()
         app.buttons["add.food"].tap()
-        XCTAssertEqual(app.textFields["editor.text"].value as? String, "synthetic navigation text")
+        XCTAssertEqual(field.value as? String, "synthetic navigation text")
     }
 
-    func testHiddenMedicationLinkDoesNotEnableTab() {
+    func testFoodAndMedicationEditorsIdentifyTheirDrafts() throws {
+        let app = try launchFreshStudy()
+        defer { finishStudy(app) }
+        try resetStudy(app)
+
+        try tap(app.buttons["today.food"], in: app)
+        let food = app.staticTexts["Synthetic food draft"]
+        let meds = app.staticTexts["Synthetic Meds draft"]
+        let foodVisible = food.waitForExistence(timeout: 5)
+        XCTAssertTrue(foodVisible, "The food editor must identify its draft as food")
+        XCTAssertFalse(meds.exists, "The food editor must not display the Meds heading")
+        if foodVisible { try reveal(food, in: app); XCTAssertTrue(food.isHittable) }
+        let foodField = node(app, "editor.text")
+        try tap(foodField, in: app)
+        foodField.typeText("synthetic food")
+        try tap(app.buttons["editor.keep"], in: app)
+
+        let medsField = try openMedicationEditor(app)
+        let medsVisible = meds.waitForExistence(timeout: 5)
+        XCTAssertTrue(medsVisible, "The Meds editor must identify its draft as Meds")
+        XCTAssertFalse(food.exists, "The Meds editor must not display the food heading")
+        if medsVisible { try reveal(meds, in: app); XCTAssertTrue(meds.isHittable) }
+        try tap(medsField, in: app)
+        medsField.typeText("synthetic Meds")
+        try tap(app.buttons["editor.endSample"], in: app)
+    }
+
+    func testFoodDraftStatusDistinguishesRetainedAndSessionSaved() throws {
+        let app = try launchFreshStudy()
+        defer { finishStudy(app) }
+        try resetStudy(app)
+        let retained = app.staticTexts["Food study draft retained in this process."]
+        let saved = app.staticTexts["Food study draft saved for this session only."]
+
+        try tap(app.buttons["today.food"], in: app)
+        let field = node(app, "editor.text")
+        try tap(field, in: app)
+        field.typeText("synthetic food status")
+        try tap(app.buttons["editor.keep"], in: app)
+        let retainedAfterEdit = retained.waitForExistence(timeout: 5)
+        XCTAssertTrue(retainedAfterEdit, "An edited food draft kept in memory must show the retained status")
+        XCTAssertFalse(saved.exists, "An unsaved edit must not appear saved for the session")
+        if retainedAfterEdit { try reveal(retained, in: app); XCTAssertTrue(retained.isHittable) }
+
+        try tap(app.buttons["today.food"], in: app)
+        XCTAssertEqual(field.value as? String, "synthetic food status")
+        try tap(app.buttons["editor.saveSession"], in: app)
+        let savedAfterSave = saved.waitForExistence(timeout: 5)
+        XCTAssertTrue(savedAfterSave, "A session-saved food draft must show the saved status")
+        XCTAssertFalse(retained.exists, "A saved draft must not appear as an unsaved retained edit")
+        if savedAfterSave { try reveal(saved, in: app); XCTAssertTrue(saved.isHittable) }
+
+        try tap(app.buttons["today.food"], in: app)
+        XCTAssertEqual(field.value as? String, "synthetic food status")
+        try tap(field, in: app)
+        field.typeText(" edited")
+        try tap(app.buttons["editor.keep"], in: app)
+        let retainedAfterSecondEdit = retained.waitForExistence(timeout: 5)
+        XCTAssertTrue(retainedAfterSecondEdit, "Editing a saved draft must restore the retained status")
+        XCTAssertFalse(saved.exists, "A new unsaved edit must not keep the saved status")
+        if retainedAfterSecondEdit { try reveal(retained, in: app); XCTAssertTrue(retained.isHittable) }
+    }
+
+    func testHiddenMedicationLinkDoesNotEnableTab() throws {
+        let app = try launchFreshStudy()
+        let field = node(app, "study.linkInput")
+        try tap(app.buttons["study.clearLink"], in: app)
+        try tap(field, in: app)
+        field.typeText("prototype-nav://open/meds")
+        XCTAssertEqual(field.value as? String, "prototype-nav://open/meds")
+        field.typeText("\n")
+        XCTAssertTrue(app.switches["settings.medsMode"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.tabBars.buttons["Meds"].exists)
+    }
+
+    func testColdOSLinkWaitsForExplicitLayoutChoice() throws {
         let app = XCUIApplication()
         app.launch()
-        app.buttons["layout.provisionalA"].tap()
-        let field = app.textFields["study.linkInput"]
-        field.tap()
-        field.press(forDuration: 1)
-        // Entering a link is a study input, not registering a production URL scheme.
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 100))
-        field.typeText("prototype-nav://open/meds")
-        app.buttons["study.openLink"].tap()
+        XCTAssertTrue(app.buttons["layout.provisionalA"].waitForExistence(timeout: 5))
+        app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
+        try openStudyURL("history")
+        let layout = app.buttons["layout.provisionalA"]
+        XCTAssertTrue(app.staticTexts["layout.pendingLink"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.tabBars.firstMatch.exists)
+        try tap(layout, in: app)
+        XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Me"].isSelected)
         XCTAssertFalse(app.tabBars.buttons["Meds"].exists)
-        XCTAssertTrue(app.switches["settings.medsMode"].exists)
+    }
+
+    func testWarmOSLinkResolvesTheOpenDraftBeforeRouting() throws {
+        let app = try launchFreshStudy()
+        try tap(app.buttons["global.add"], in: app)
+        try tap(app.buttons["add.food"], in: app)
+        let field = node(app, "editor.text")
+        try tap(field, in: app)
+        field.typeText("warm draft")
+
+        let review = app.alerts["Resolve synthetic food draft"].firstMatch
+        try openStudyURL("meds?enable=1")
+        let rejected = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label CONTAINS %@", "Unsupported study link"),
+            object: node(app, "sheet.notice")
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [rejected], timeout: 5), .completed)
+        XCTAssertEqual(field.value as? String, "warm draft")
+        XCTAssertFalse(review.exists)
+        try openStudyURL("history")
+        try tap(review.buttons["Cancel"], in: app)
+        XCTAssertTrue(review.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "warm draft")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.typeText(" kept")
+        XCTAssertEqual(field.value as? String, "warm draft kept")
+
+        try openStudyURL("history")
+        try tap(review.buttons["Save for study session only"], in: app)
+        XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Me"].isSelected)
+        try tap(app.tabBars.buttons["Today"], in: app)
+        try tap(app.buttons["today.food"], in: app)
+        XCTAssertEqual(field.value as? String, "warm draft kept")
+    }
+
+    func testOSLinksRejectMutationParametersAndRecordIDs() throws {
+        let app = try launchFreshStudy()
+        try openStudyURL("history")
+        XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5))
+        let notice = node(app, "study.notice")
+
+        for invalidPath in ["meds?enable=1", "history/sample-old-id"] {
+            try tap(app.tabBars.buttons["Today"], in: app)
+            try tap(app.tabBars.buttons["Me"], in: app)
+            XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5))
+            try expectLabel(notice, contains: "Synthetic interaction state only", in: app)
+            try openStudyURL(invalidPath)
+            try expectLabel(notice, contains: "Unsupported study link", in: app)
+            XCTAssertTrue(app.navigationBars["History"].exists)
+            XCTAssertFalse(app.tabBars.buttons["Meds"].exists)
+        }
+    }
+
+    func testFoodDraftReviewExplainsFoodNavigationAndStorage() throws {
+        let app = try launchFreshStudy()
+        defer { finishStudy(app) }
+        try resetStudy(app)
+        try tap(app.buttons["today.food"], in: app)
+        let field = node(app, "editor.text")
+        try tap(field, in: app)
+        field.typeText("synthetic food draft")
+        try openStudyURL("history")
+
+        let review = app.alerts["Resolve synthetic food draft"].firstMatch
+        XCTAssertTrue(review.waitForExistence(timeout: 5))
+        let expected = "Choose what happens to the synthetic food draft before navigation or mode removal. Nothing is saved to a health record or disk."
+        let wrong = "Choose what happens to the retained synthetic Meds draft before mode removal. Nothing is saved to a health record or disk."
+        XCTAssertTrue(review.staticTexts[expected].waitForExistence(timeout: 5), "Food draft review must explain the food draft and storage boundary")
+        XCTAssertFalse(review.staticTexts[wrong].exists, "Food draft review must not present Meds-specific copy")
+        try tap(review.buttons["Cancel"], in: app)
+        XCTAssertEqual(field.value as? String, "synthetic food draft")
+        try tap(app.buttons["editor.endSample"], in: app)
+    }
+
+    func testMedicationDraftReviewExplainsMedsRemovalAndStorage() throws {
+        let app = try launchFreshStudy()
+        defer { finishStudy(app) }
+        try resetStudy(app)
+        let field = try openMedicationEditor(app)
+        field.typeText("synthetic Meds draft")
+        let review = try requestMedicationRemoval(app)
+        XCTAssertTrue(review.waitForExistence(timeout: 5))
+        let expected = "Choose what happens to the retained synthetic Meds draft before mode removal. Nothing is saved to a health record or disk."
+        let wrong = "Choose what happens to the synthetic food draft before navigation or mode removal. Nothing is saved to a health record or disk."
+        XCTAssertTrue(review.staticTexts[expected].waitForExistence(timeout: 5), "Meds draft review must explain Meds removal and the storage boundary")
+        XCTAssertFalse(review.staticTexts[wrong].exists, "Meds draft review must not present food-specific copy")
+        try tap(review.buttons["Cancel"].firstMatch, in: app)
+        XCTAssertEqual(field.value as? String, "synthetic Meds draft")
+        try tap(app.buttons["editor.endSample"], in: app)
+    }
+
+    func testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft() throws {
+        let app = try launchFreshStudy()
+        let field = try openMedicationEditor(app)
+        field.typeText("original sample")
+        let review = try requestMedicationRemoval(app)
+        try tap(review.buttons["Cancel"].firstMatch, in: app)
+        XCTAssertTrue(review.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.typeText(" continued")
+        XCTAssertEqual(field.value as? String, "original sample continued")
+        try tap(app.buttons["editor.keep"], in: app)
+        XCTAssertTrue(app.tabBars.buttons["Meds"].exists)
+    }
+
+    func testSaveAndRemoveMedsPreservesDraftAndRestoresToday() throws {
+        let app = try launchFreshStudy()
+        try expectTabOrder(["Today", "Explore", "Me"], in: app)
+        XCTAssertFalse(app.tabBars.buttons["Meds"].exists)
+        let field = try openMedicationEditor(app)
+        field.typeText("save synthetic sample")
+        let review = try requestMedicationRemoval(app)
+        try tap(review.buttons["Save for study session only"].firstMatch, in: app)
+        XCTAssertTrue(review.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Meds"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
+        XCTAssertTrue(app.buttons["today.endSample"].isHittable)
+        let reopened = try openMedicationEditor(app)
+        XCTAssertEqual(reopened.value as? String, "save synthetic sample")
+        try tap(app.buttons["editor.keep"], in: app)
+        try expectTabOrder(["Today", "Explore", "Me", "Meds"], in: app)
+    }
+
+    func testDiscardAndRemoveMedsDropsOnlyUnsavedText() throws {
+        let app = try launchFreshStudy()
+        let field = try openMedicationEditor(app)
+        field.typeText("saved synthetic text")
+        let saveReview = try requestMedicationRemoval(app)
+        try tap(saveReview.buttons["Save for study session only"].firstMatch, in: app)
+        XCTAssertTrue(app.tabBars.buttons["Meds"].waitForNonExistence(timeout: 5))
+        let edited = try openMedicationEditor(app)
+        XCTAssertEqual(edited.value as? String, "saved synthetic text")
+        edited.typeText(" unsaved edit")
+        XCTAssertEqual(edited.value as? String, "saved synthetic text unsaved edit")
+        let review = try requestMedicationRemoval(app)
+        try tap(review.buttons["Discard changes"].firstMatch, in: app)
+        XCTAssertTrue(review.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Meds"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
+        let reopened = try openMedicationEditor(app)
+        XCTAssertEqual(reopened.value as? String, "saved synthetic text")
     }
 
     func testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline() throws {
@@ -199,10 +472,10 @@ final class NavigationStudyUITests: XCTestCase {
         field.typeText("synthetic clear-review draft")
         try tap(app.buttons["editor.keep"], in: app)
         try tap(app.buttons["study.clearIdentity"], in: app)
-        try tap(app.buttons["study.identity.cancel"], in: app)
+        try tapIdentityAction("study.identity.cancel", in: app)
         XCTAssertTrue(app.tabBars.buttons["Meds"].exists)
-        try tap(app.buttons["today.food"], in: app)
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        try tap(app.buttons["today.food"], in: app, requireScrollInterior: true)
+        try reveal(field, in: app)
         XCTAssertEqual(field.value as? String, "synthetic clear-review draft")
         try tap(app.buttons["editor.keep"], in: app)
         try tap(app.tabBars.buttons["Me"], in: app)
@@ -210,10 +483,10 @@ final class NavigationStudyUITests: XCTestCase {
         try tap(app.buttons["Return to Today / End task"], in: app)
         try openSection(app, id: "study.comeback", title: "Return or continue a sample break", anchor: "study.receipt.status")
         try tap(app.buttons["study.identity.reviewFromReturn"], in: app)
-        try tap(app.buttons["study.identity.end"], in: app)
+        try tapIdentityAction("study.identity.end", in: app)
         XCTAssertTrue(app.tabBars.buttons["Meds"].exists, "End inside the review must not reset identity/mode")
-        try tap(app.buttons["today.food"], in: app)
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        try tap(app.buttons["today.food"], in: app, requireScrollInterior: true)
+        try reveal(field, in: app)
         XCTAssertEqual(field.value as? String, "synthetic clear-review draft")
         try tap(app.buttons["editor.keep"], in: app)
         try resetStudy(app)
@@ -222,6 +495,32 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         XCTAssertNotEqual(field.value as? String, "synthetic clear-review draft", "Confirmed study clear must not restore the previous draft")
         try tap(app.buttons["editor.endSample"], in: app)
+    }
+
+    func testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview() throws {
+        let app = try launchFreshStudy()
+        defer { finishStudy(app) }
+        try resetStudy(app)
+        try tap(app.buttons["today.food"], in: app)
+        let field = node(app, "editor.text")
+        try tap(field, in: app)
+        field.typeText("synthetic before clear")
+        try tap(app.buttons["editor.keep"], in: app)
+
+        try tap(app.buttons["study.clearIdentity"], in: app)
+        try tapIdentityAction("study.identity.confirm", in: app)
+        try openStudyURL("history")
+        XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5),
+                      "After confirming a clear, a supported study link must reach History")
+        XCTAssertTrue(app.tabBars.buttons["Me"].isSelected)
+
+        try tap(app.tabBars.buttons["Today"], in: app)
+        try tap(app.buttons["today.food"], in: app)
+        try reveal(field, in: app)
+        XCTAssertNotEqual(field.value as? String, "synthetic before clear", "The cleared draft must not return")
+        try tap(app.buttons["editor.keep"], in: app)
+        try tap(app.buttons["study.clearIdentity"], in: app)
+        try tapIdentityAction("study.identity.cancel", in: app)
     }
 
     func testUnavailableLearningShowsReviewTruthAndManualEndRecovery() throws {
@@ -253,15 +552,25 @@ final class NavigationStudyUITests: XCTestCase {
         return app
     }
 
+    private func openStudyURL(_ suffix: String) throws {
+        let url = try XCTUnwrap(URL(string: "prototype-nav://open/\(suffix)"))
+        XCUIDevice.shared.system.open(url)
+    }
+
     private func resetStudy(_ app: XCUIApplication) throws {
         if app.buttons["editor.endSample"].exists {
             try tap(app.buttons["editor.endSample"], in: app)
         }
         try tap(app.tabBars.buttons["Today"], in: app)
+        let receiptStatus = node(app, "study.receipt.status")
+        if receiptStatus.exists {
+            try tap(disclosure(app, id: "study.comeback", title: "Return or continue a sample break"), in: app)
+            XCTAssertTrue(receiptStatus.waitForNonExistence(timeout: 5))
+        }
         try tap(app.buttons["study.clearIdentity"], in: app)
-        try tap(app.buttons["study.identity.confirm"], in: app)
+        try tapIdentityAction("study.identity.confirm", in: app)
         try openSection(app, id: "study.comeback", title: "Return or continue a sample break", anchor: "study.receipt.status")
-        try expectLabel(node(app, "study.receipt.status"), contains: "reset confirmed", in: app)
+        try expectLabel(receiptStatus, contains: "reset confirmed", in: app)
         try tap(disclosure(app, id: "study.comeback", title: "Return or continue a sample break"), in: app)
     }
 
@@ -275,20 +584,128 @@ final class NavigationStudyUITests: XCTestCase {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
     }
 
+    private func expectTabOrder(_ titles: [String], in app: XCUIApplication) throws {
+        let visibleTabs = app.tabBars.firstMatch.buttons.allElementsBoundByIndex.filter(\.isHittable)
+        XCTAssertEqual(visibleTabs.count, titles.count, "Unexpected number of visible tabs")
+        var previousX = -CGFloat.infinity
+        for title in titles {
+            let tab = app.tabBars.buttons[title]
+            guard tab.waitForExistence(timeout: 5) else {
+                try reportUnavailable(tab, in: app)
+                return
+            }
+            XCTAssertGreaterThan(tab.frame.midX, previousX, "Unexpected visual position for \(title)")
+            previousX = tab.frame.midX
+        }
+    }
+
+    private func openMedicationEditor(_ app: XCUIApplication) throws -> XCUIElement {
+        try tap(app.tabBars.buttons["Me"], in: app)
+        let mode = app.switches["settings.medsMode"]
+        if !mode.exists {
+            try tap(app.buttons["me.settings"], in: app)
+        }
+        try tap(mode, in: app)
+        try tap(app.tabBars.buttons["Meds"], in: app)
+        try tap(app.buttons["meds.editor"], in: app)
+        let field = node(app, "editor.text")
+        try tap(field, in: app)
+        return field
+    }
+
+    private func requestMedicationRemoval(_ app: XCUIApplication) throws -> XCUIElement {
+        try tap(disclosure(app, id: "editor.modeSettings", title: "Settings · optional Meds mode"), in: app)
+        let editorScroll = app.scrollViews.containing(.any, identifier: "editor.text").firstMatch
+        XCTAssertTrue(editorScroll.exists)
+        let start = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.48))
+        let end = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.25))
+        start.press(forDuration: 0.05, thenDragTo: end)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+        try tap(app.switches["settings.medsMode"], in: app)
+        return app.alerts["Resolve synthetic Meds draft"].firstMatch
+    }
+
+    private func tapIdentityAction(_ identifier: String, in app: XCUIApplication) throws {
+        let review = app.sheets["Review synthetic identity clear"].firstMatch
+        let buttons = review.buttons.matching(identifier: identifier)
+        guard buttons.firstMatch.waitForExistence(timeout: 5),
+              let action = buttons.allElementsBoundByIndex.reversed().first(where: \.isHittable)
+        else {
+            XCTFail("Expected hittable identity review action: \(identifier)")
+            throw MissingControl.unavailable
+        }
+        action.tap()
+        XCTAssertTrue(review.waitForNonExistence(timeout: 5), "Identity review must close after its action")
+    }
+
     private func disclosure(_ app: XCUIApplication, id: String, title: String) -> XCUIElement {
         app.buttons[id].exists ? app.buttons[id] : app.buttons[title]
     }
 
     private func openSection(_ app: XCUIApplication, id: String, title: String, anchor: String) throws {
         if !node(app, anchor).exists {
-            try tap(disclosure(app, id: id, title: title), in: app)
+            let button = disclosure(app, id: id, title: title)
+            try reveal(button, in: app, requireScrollInterior: true)
+            try waitForStableDisclosure(button)
+            button.tap()
         }
         try reveal(node(app, anchor), in: app)
     }
 
+    private func waitForStableDisclosure(_ element: XCUIElement) throws {
+        let deadline = ProcessInfo.processInfo.systemUptime + 5
+        let tolerance: CGFloat = 0.25
+        var reference: CGRect?
+        var stableSince: TimeInterval?
+        var samples = 0
+        var trace: [String] = []
+
+        while ProcessInfo.processInfo.systemUptime < deadline {
+            let timestamp = ProcessInfo.processInfo.systemUptime
+            let frame = element.frame
+            let hittable = element.isHittable
+            trace.append("\(timestamp): frame=\(frame), hittable=\(hittable)")
+            let close = reference.map {
+                abs($0.minX - frame.minX) <= tolerance && abs($0.minY - frame.minY) <= tolerance
+                    && abs($0.width - frame.width) <= tolerance && abs($0.height - frame.height) <= tolerance
+            } ?? false
+            if hittable && !frame.isEmpty && close {
+                samples += 1
+                if samples >= 3, let stableSince, timestamp - stableSince >= 0.6 {
+                    let attachment = XCTAttachment(string: trace.joined(separator: "\n"))
+                    attachment.name = "Stable disclosure geometry"
+                    attachment.lifetime = .keepAlways
+                    add(attachment)
+                    return
+                }
+            } else {
+                reference = hittable && !frame.isEmpty ? frame : nil
+                stableSince = reference == nil ? nil : timestamp
+                samples = 0
+            }
+            RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.1))
+        }
+
+        let attachment = XCTAttachment(string: trace.joined(separator: "\n"))
+        attachment.name = "Unstable disclosure geometry"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        XCTFail("Disclosure did not remain hittable and geometrically stable within five seconds: \(element)")
+        throw MissingControl.unavailable
+    }
+
     private func selectMenu(_ app: XCUIApplication, control: XCUIElement, option: String) throws {
-        try tap(control, in: app)
-        try tap(app.buttons.matching(identifier: option).firstMatch, in: app)
+        try reveal(control, in: app, requireScrollInterior: true)
+        control.tap()
+        let options = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", option))
+        guard options.firstMatch.waitForExistence(timeout: 5),
+              let selected = options.allElementsBoundByIndex.reversed().first(where: \.isHittable)
+        else {
+            try reportUnavailable(options.firstMatch, in: app)
+            return
+        }
+        selected.tap()
     }
 
     private func menuControl(_ app: XCUIApplication, label: String) -> XCUIElement {
@@ -296,26 +713,41 @@ final class NavigationStudyUITests: XCTestCase {
         return app.buttons.matching(predicate).firstMatch
     }
 
-    private func tap(_ element: XCUIElement, in app: XCUIApplication) throws {
-        try reveal(element, in: app)
+    private func tap(_ element: XCUIElement, in app: XCUIApplication,
+                     requireScrollInterior: Bool = false) throws {
+        try reveal(element, in: app, requireScrollInterior: requireScrollInterior)
         element.tap()
     }
 
-    private func reveal(_ element: XCUIElement, in app: XCUIApplication) throws {
-        _ = element.waitForExistence(timeout: 5)
-        for direction in [true, false] {
-            for _ in 0 ..< 14 {
-                if element.exists, element.isHittable {
-                    return
-                }
-                if direction {
-                    app.swipeUp()
-                } else {
-                    app.swipeDown()
-                }
-            }
+    private func reveal(_ element: XCUIElement, in app: XCUIApplication,
+                        requireScrollInterior: Bool = false) throws {
+        guard element.exists || element.waitForExistence(timeout: 5) else {
+            try reportUnavailable(element, in: app)
+            return
         }
-        XCTFail("Expected visible study control was unavailable: \(element.identifier)")
+        for _ in 0 ..< 16 {
+            if !requireScrollInterior, element.isHittable { return }
+            guard let scroll = app.scrollViews.allElementsBoundByIndex.first(where: \.isHittable) else {
+                break
+            }
+            // The navigation bar and tab bar can cover a control that XCTest
+            // still considers hittable. Open menus only in the safe interior.
+            let viewport = scroll.frame.insetBy(dx: 0, dy: 64)
+            let target = element.frame
+            if element.isHittable, viewport.contains(CGPoint(x: target.midX, y: target.midY)) { return }
+            let upward = target.midY > viewport.midY
+            let start = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: upward ? 0.66 : 0.34))
+            let end = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: upward ? 0.34 : 0.66))
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0)
+        }
+        try reportUnavailable(element, in: app)
+    }
+
+    private func reportUnavailable(_ element: XCUIElement, in app: XCUIApplication) throws {
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "Study accessibility hierarchy for unavailable control"
+        add(hierarchy)
+        XCTFail("Expected visible study control was unavailable: \(element)")
         throw MissingControl.unavailable
     }
 

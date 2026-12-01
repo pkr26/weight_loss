@@ -2,7 +2,7 @@
 
 The release target is a free public iPhone app with the documented Zero Core and Plus feature groups, original design and content, stronger personalization, and an Apple Watch companion. The work is divided into eleven phases with explicit contracts and exit evidence. Phase order expresses dependencies; individual work packages may proceed in parallel when their prerequisites are satisfied.
 
-P0 implementation has started with executable contract fixtures, prerequisite verification tools, independently reviewed preparation artifacts and an isolated synthetic navigation prototype. Its Foundation-only Swift model has CLI invariant checks; actual iOS/SwiftUI execution and all product app/backend functionality remain unverified. The HTML concepts have been inspected as HTML; that result does not satisfy native UI, HealthKit, Watch, AI accuracy, security, or release acceptance criteria. The user's November 14 request covers execution through P8 with testing and a mutation kill rate strictly greater than 95% after each phase; [phase-execution.md](phase-execution.md) defines that additional barrier without weakening the existing gates.
+P0 has executable contract fixtures, prerequisite verification tools, independently reviewed preparation artifacts and an isolated SwiftUI navigation prototype. The native study has bounded Simulator test evidence. Production application and backend implementation are still ahead. The November 29 request covers P0 through P10, with independent review and testing after every component and a mutation kill rate strictly greater than 95% before phase advancement. [Execution sequence](phase-execution.md)
 
 ## Scope and completion
 
@@ -35,7 +35,33 @@ The [product roadmap](product-roadmap.md) specifies twelve audit recommendations
 
 Promotion means a dated decision records the feature boundary, whether it is launch-mandatory or a later enhancement, new requirement IDs, package dependencies, canonical schemas/consent, test ownership and an achievable evidence plan. Update both forward and reverse coverage links and release gates when required. Until then, candidate acceptance scenarios remain discovery criteria rather than passed release tests. Existing free access, original branding, Today/Explore/Me plus optional Meds, and all mandatory baseline commitments remain unchanged.
 
-Success measures focus on task completion, familiar-meal logging effort, accurate corrections, reminder burden, understandable recommendations and voluntary return after a break. P0/P1 task research and the multiweek protocol in quality-and-testing.md supply product evidence. They do not prove health outcomes. Do not optimize fasting duration, rapid weight loss or time spent in the app.
+### Product evidence by phase
+
+Judge the weight-management experience on a full week of normal use, including disruptions and maintenance. The [comparison protocol](quality-and-testing.md#task-level-comparison-with-zero) defines how to measure the daily tasks where we aim to outperform Zero. Work packages remain the source of implementation dependencies and verification.
+
+| Phase | User outcome and evidence to collect |
+| --- | --- |
+| P0 | Review the original native flows for start, early stop, a missed day and choosing a routine without fasting or weigh-ins. Record the comparative tasks and public source limits while P0-05 resolves native tooling and whole-phase mutation coverage. |
+| P1 | In the phone shell, start as a guest and find the first relevant action from Today. Exercise text sizing, VoiceOver and the optional Meds route with synthetic data. |
+| P2 | Prove that a committed local record survives interruption and that its status is understandable without sign-in. Verify account-free export and lifecycle behavior in their existing packages. |
+| P3 | Demonstrate the fastest safe path to start, stop early and correct a fast. Verify relaunch, offline use and reminder cancellation on device. |
+| P4 | Demonstrate optional weight and habit entry, a clean hidden-weight experience and clear source labels. Review Meds separately under its qualified gates. |
+| P5 | Prove that a guest can find, adjust and save a familiar meal in airplane mode and after relaunch. Measure the effort and correctness of repeat logging and preserve the manual route through provider failure. |
+| P6 | Demonstrate how a sparse or corrected weight history changes the chart and the explanation. Complete a week of local food, habit and optional weight tracking without a fast, account or provider call. |
+| P7 | Verify that a return after a missed week offers a relevant next step and preserves prior progress. Check applicable rewards with fasting and weight hidden. |
+| P8 | Close the weekly loop with a review and one optional, editable next step. Verify the phone and shared contract. Signed Watch checks belong to P9-05. |
+| P9 | Verify shared-context propagation, truthful pending and stale states, privacy and authorized controls on paired devices. |
+| P10 | Reconcile usability, operational and release evidence against the full scope. Publish only build-specific claims supported by the evidence and use unresolved findings to prioritize fixes. |
+
+### Internal study and private beta admission
+
+| Build | Evidence and admission boundary |
+| --- | --- |
+| P0/P1 interaction study | DESIGN and QA use synthetic histories on supported devices under the existing study protocol. A navigation result supports only the tested interactions. |
+| Private local tracking build | QA and IOS confirm the relevant real-device cases, protected persistence, offline recovery, accessible End fast where enabled, and a clear list of enabled flows. LEAD resolves O008 for distribution and O005/O012 as applicable to the study and its data. CLINICAL approves the health features exposed to participants. Local studies may collect routine-fit feedback under the approved research protocol. |
+| Private build with connected features | Enable each connected capability only after its own lifecycle/security and operational checks, vendor and territory decisions, current disclosures and applicable purpose consent. O006 gates live AI and O007 gates approved partners. Verify the manual/offline fallback and rehearse disabling the remote path before exposing it. |
+
+LEAD records the build, audience, admitted features, approvals and stop/rollback owners before each study. QA, SECURITY and CLINICAL can pause affected testing for the existing severity and safety findings. P10 governs public release.
 
 ## Technology choices
 
@@ -89,14 +115,16 @@ flowchart TD
     P6 --> P8[P8 Personalization and guidance]
     P7 --> P8
     P3 --> P9[P9 Apple ecosystem]
+    P4 --> P9
     P5 --> P9
+    P8 --> P9
     P6 --> P10[P10 Public release]
     P7 --> P10
     P8 --> P10
     P9 --> P10
 ```
 
-Content planning, clinical review, partner-access investigation, and device procurement begin in P0 and continue alongside engineering. The graph shows integration gates rather than a requirement to leave ready work idle. Individual work-package dependencies in the backlog control eligibility.
+Content planning, clinical review, partner-access investigation, and device procurement begin in P0 and continue alongside engineering. The graph shows integration dependencies. The execution order governs advancement through P10, and work-package dependencies in the backlog govern eligibility within that order. [Execution sequence](phase-execution.md)
 
 ## Phase P0 Evidence and Contracts
 
@@ -110,7 +138,7 @@ Content planning, clinical review, partner-access investigation, and device proc
 | P0-02 | IOS and BACKEND | Review module boundaries, record schemas, commands, endpoint envelopes, error codes, time semantics, and test fixtures. Record accepted contract versions. |
 | P0-03 | SECURITY | Review the threat model, data flows, consent purposes, cloud region proposal, vendor requirements, and release security gates. |
 | P0-04 | CLINICAL and CONTENT | Open the clinical decisions, prepare candidate policies and an original content inventory, identify reviewers, and define the evidence needed for approval. |
-| P0-05 | IOS and BACKEND | Verify Xcode/SDK/CI compatibility and pin XcodeGen, Supabase SDK/CLI, Deno, formatter/linter, actions, and dependencies. Audit licenses. |
+| P0-05 | IOS and BACKEND | Verify Xcode/SDK/CI compatibility, pin dependencies and audit licenses. Qualify the whole-phase mutation gate with independently reviewed Python and Swift inventories and fresh evidence. |
 | P0-06 | DESIGN and QA | Test ordinary-day, disrupted-day, and return-after-break prototypes; choose the native interaction baseline and accessibility priorities. |
 | P0-07 | LEAD with DESIGN, IOS and QA | Incorporate the product audit, twelve-item staged roadmap, canonical contract clarifications, local-task split, evidence validation and independent documentation reviews. Documentation-only completion does not pass the whole P0 gate. |
 
@@ -129,7 +157,9 @@ Content planning, clinical review, partner-access investigation, and device proc
 | P1-03 | DESIGN and IOS | Implement tokens, typography, reusable controls, navigation, sheets, states, accessibility labels, reduced motion, and native preview fixtures. |
 | P1-04 | BACKEND and SECURITY | Bootstrap local Supabase, initial schema and RLS, authenticated gateway skeleton, configuration validation, and migration tests. |
 | P1-05 | IOS and SECURITY | Implement onboarding, purpose-consent interfaces, guest-mode routing, safe feature availability, profile/preferences, and privacy settings against synthetic repository fixtures; durable behavior follows in P2. |
-| P1-06 | QA and LEAD | Add documented build/test entrypoints and CI checks. Verify a fresh checkout using synthetic data and no production secrets. |
+| P1-06 | QA and LEAD | Add build/test entrypoints and CI checks. On a fresh checkout, qualify the applicable Swift, Deno and database mutation evidence for the languages introduced by P1, with synthetic data and no production secrets. |
+
+Before a P2 client or gateway consumes a new record type or endpoint, P1-02/P1-04 version its wire and error shapes and specify shared success, rejection and replay fixtures for Swift, Deno and persistence. The P0 fixture profile covers a subset of those shapes. Validate runtime authorization and storage invariants separately from schema parsing.
 
 **Exit evidence:** clean native build and package tests; the Today/Explore/Me shell and conditional Meds destination work in light/dark and large text, including state restoration and removing a selected optional tab; local RLS denial tests pass; secrets are absent; unsupported services have explicit states; bootstrap works on a second clean environment. The shell is not a finished feature release.
 
@@ -165,7 +195,7 @@ Content planning, clinical review, partner-access investigation, and device proc
 
 **Entry:** P2 local command and lifecycle contracts pass. Live automatic targets require the clinical policy gate; manually exercising synthetic policy fixtures does not constitute clinical approval.
 
-Local milestone: P3-06 depends on P3-02 and P2-01; P3-07 depends on P3-06 and P3-04. Neither waits for P2-03 account synchronization. Foundation work still includes the local backend test harness through P1-06; this is not a promise of a backend-free engineering setup. P3-03 depends on P3-06 and P2-03. P3-05 requires P3-03, P3-04 and P3-07 and remains the complete timer/planning integration check. The same local commands and domain models are used by both tracks; do not implement a throwaway timer or duplicate history model.
+P3-06 depends on P3-02 and P2-01. P3-07 depends on P3-06 and P3-04. These package dependencies let the local suite run independently of the sync service after entry into P3. Under D033, entry still requires P2 to pass, including P2-03. The local backend test harness remains part of P1-06. P3-03 depends on P3-06 and P2-03. P3-05 requires P3-03, P3-04 and P3-07 and owns the complete timer/planning integration check. Use the same local commands and domain models in both tracks.
 
 P3-07 can contribute local evidence to existing QA cases. A case covering additional cross-device behavior stays `not_run` until its full scenario passes. Requirements shared with P3-03/P3-05 remain unverified, and P3 stays open, even after the local milestone passes.
 
@@ -185,7 +215,7 @@ P3-07 can contribute local evidence to existing QA cases. A case covering additi
 | P4-07 | QA and SECURITY | Verify medication units, gaps, cancellation, privacy/consent, exports and deletion; no dose advice or inferred adherence. |
 | P4-05 | QA | Verify no-data/denied/locked-device behavior, duplicate sources, midnight-spanning sleep/workouts, units, retrospective corrections, and journal privacy. |
 
-**Entry:** P3 record/event interfaces are stable. Partner approval may block only P4-04 while other tasks proceed; full integration parity remains incomplete until it is resolved.
+**Entry:** P3 record/event interfaces are stable. Partner approval directly gates P4-04 and its dependents. Independent P4 work can proceed, and D033 still requires full P4 closure before entering P5.
 
 **Exit evidence:** quantities round-trip correctly; imported and local data remain distinguishable; reconnection does not double-count; deletions are reconciled; confirmed exports do not create import loops; no sensitive data appears in logs.
 
@@ -201,7 +231,7 @@ P3-07 can contribute local evidence to existing QA cases. A case covering additi
 | P5-04 | IOS and CLINICAL | Implement reviewed protein targets and a transparent daily summary/score; recalculate after accepted edits and offer reviewed meal guidance. |
 | P5-05 | QA and CLINICAL | Benchmark representative cuisines, mixed dishes, package portions, oils/sauces, adversarial images/text, refusals, and unavailable-model fallbacks. |
 
-**Entry:** local food records can use P2 contracts while P4 proceeds. Live AI requires provider/privacy clearance and explicit consent; live personalized targets require clinical review.
+**Entry:** P4 has passed for the current execution. Local food records use P2 contracts. Live AI requires provider/privacy clearance and explicit consent. Live personalized targets require clinical review.
 
 **Exit evidence:** all entry methods have success, correction, cancellation, and unavailable states; accepted meal edits update totals/charts/awards exactly once; unconfirmed estimates are not written as confirmed HealthKit nutrition; validated performance/quality thresholds and costs are documented.
 
@@ -248,7 +278,7 @@ P3-07 can contribute local evidence to existing QA cases. A case covering additi
 | P8-04 | CONTENT and IOS | Produce and integrate original reviewed articles/audio/video, search/type filters, bookmarks, ratings, transcripts, downloads, and review metadata. |
 | P8-05 | CLINICAL and IOS | Implement the approved educational zone equivalent, uncertainty display, and any separately validated personalized estimate/activity feedback. |
 | P8-07 | CLINICAL and IOS | Implement original reviewed medication education and any separately validated medication-level estimate; safe unavailable state until O015 passes. |
-| P8-06 | QA and CLINICAL | Evaluate context consistency, clinical boundaries, prompt injection, sparse data, correction memory, tone preferences, and unsupported health claims. |
+| P8-06 | QA and CLINICAL | Evaluate context consistency across phone recommendations, reminders and challenge eligibility, plus clinical boundaries, untrusted input, sparse data, correction memory, tone and unsupported health claims. Verify the shared projection contract for later Watch consumption. |
 
 **Entry:** adequate record/insight interfaces exist. Content production begins in P0. The live metabolic-estimate feature stays gated until O004 resolves, and medication estimates/guidance require O015; full parity cannot be claimed by hiding an unresolved mandatory capability.
 
@@ -264,7 +294,7 @@ P3-07 can contribute local evidence to existing QA cases. A case covering additi
 | P9-02 | IOS | Implement Watch timer controls, goal/start edits, accidental-fast deletion, complications, queued offline commands, and reconciliation. |
 | P9-03 | IOS | Implement Siri/App Intents, app-icon meal shortcut, and supported Lock Screen/Control Center/Action button controls. |
 | P9-04 | IOS | Evaluate conditional short-phase Live Activities with lifecycle limits, cancellation, privacy, and dependable fallback. |
-| P9-05 | QA and SECURITY | Test paired/unpaired/locked/offline/reinstalled devices, duplicate commands, stale widgets, consent withdrawal, pending Watch commands, and minimum-OS availability. |
+| P9-05 | QA and SECURITY | Test paired/unpaired/locked/offline/reinstalled devices, duplicate commands, stale widgets, consent withdrawal, pending Watch commands, minimum-OS availability and the signed Watch portion of shared-context and eligibility verification. |
 
 **Entry:** timer contracts are stable for widget/Watch work; meal controls require P5 routes. Live Activities are an enhancement, not a substitute for the main app/widget and not evidence of a complete long-fast timer.
 
@@ -278,9 +308,9 @@ P3-07 can contribute local evidence to existing QA cases. A case covering additi
 | --- | --- | --- |
 | P10-01 | LEAD and QA | Audit the complete baseline and enhancements; reconcile every requirement to implementation, test, and independent review. Resolve source conflicts or record a user-authorized scope change. |
 | P10-02 | SECURITY | Run the security release suite, verify vendor settings/retention/deletion, least-privilege access, backup restore drills, incident contacts, and threat-model changes. |
-| P10-03 | QA and IOS | Run the device matrix, accessibility, performance, long-history, migration, offline, sync, and crash/recovery suites. |
+| P10-03 | QA and IOS | Run the device matrix, accessibility, performance, long-history, migration, offline, sync, and crash/recovery suites. Execute the physical iPhone VoiceOver walkthrough for P0-NAV-13 under D037. |
 | P10-04 | LEAD, CLINICAL, and CONTENT | Complete beta learning, claim/content review, privacy/consumer-health disclosures, support material, metadata, age rating, and review notes/demo access. |
-| P10-05 | BACKEND and LEAD | Establish capacity/cost alerts, feature kill switches, operational dashboards without health payloads, migration rollout/rollback, support process, and staged release. |
+| P10-05 | BACKEND and LEAD | Establish capacity/cost alerts, feature kill switches, operational dashboards without health payloads, migration rollout/rollback, support and staged release. Rehearse degrading or rolling back cloud features while preserving safe local stop/export and data-erasure fences. |
 
 **Entry:** all mandatory feature phases are integrated. Distribution and production changes require the authorization appropriate to the actual action; local implementation and validation continue without repeated approval requests.
 
@@ -333,4 +363,4 @@ Before real-user cloud AI, O006/P5-03/P5-05 must supply an owner-funded model fo
 
 P0-04 must document feasibility and evidence needs for O004 metabolic estimates and O015 medication-related estimates early. A safe unavailable screen protects users while work is incomplete; it does not establish parity for an unresolved mandatory feature. Only a recorded scope decision can change that obligation.
 
-P0-06 must produce a current native interaction prototype with real evidence for tab order/conditional placement. Historical HTML QA cannot close it. DESIGN/QA prepare the multiweek research protocol alongside short usability tests; actual participant work follows appropriate real-data/privacy gates. The protocol includes return after interruption and low-tracking/non-fasting experiences, and reports incomplete participation and limitations honestly.
+P0-06 must verify the approved provisional route hierarchy, including conditional Meds. D039 puts exact Zero ordering confirmation in later parity review. DESIGN and QA prepare the multiweek research protocol alongside short usability tests. Actual participant work follows appropriate real-data and privacy gates. The protocol includes return after interruption and low-tracking or non-fasting experiences, and reports incomplete participation and limitations.

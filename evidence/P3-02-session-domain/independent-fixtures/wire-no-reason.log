@@ -1,0 +1,7 @@
+/tmp/p2-independent-prep/SessionNoReasonWireProbe.swift:4:47: error: 'nil' is not compatible with expected argument type 'FastEndReason'
+2 | 
+3 | func noReasonMustNotCompileAsWirePayload(end: Instant) {
+4 |     _ = FastEndPayload(endAt: end, endReason: nil)
+  |                                               `- error: 'nil' is not compatible with expected argument type 'FastEndReason'
+5 | }
+6 | 

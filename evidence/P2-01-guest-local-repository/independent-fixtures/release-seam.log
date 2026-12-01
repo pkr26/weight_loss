@@ -1,0 +1,13 @@
+/tmp/p2-independent-prep/GuestRepositoryReleaseProbe.swift:12:46: error: extra arguments at positions #1, #4, #5 in call
+10 | 
+11 | func debugSeamMustNotExist(directory: URL, identity: GuestWorkspaceIdentity, mutation: GuestLocalMutation) async throws {
+12 |     let repository = try GuestLocalRepository(syntheticDirectory: directory, identity: identity, mode: .createFresh, allowsSave: false, protectionCheck: { _ in })
+   |                                              `- error: extra arguments at positions #1, #4, #5 in call
+13 |     _ = try await repository.apply(mutation, injecting: .afterSave)
+14 | }
+
+ProtectedLocalStore.GuestLocalRepository.init:2:8: note: 'init(identity:mode:)' declared here
+1 | actor GuestLocalRepository {
+2 | public init(identity: ProtectedLocalStore.GuestWorkspaceIdentity, mode: ProtectedLocalStore.GuestRepositoryOpenMode) throws}
+  |        `- note: 'init(identity:mode:)' declared here
+3 | 

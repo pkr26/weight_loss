@@ -1,0 +1,11 @@
+holder POST_SAVE_INDETERMINATE_LOCK_HELD
+holder exit 137 stdout  stderr Child process terminated with signal 9: Killed
+expect-v1-open-refused exit 0 stdout V1_OPEN_REJECTED stderr 
+expect-v1-sibling-refused exit 133 stdout  stderr Swift/ErrorType.swift:254: Fatal error: Error raised at top level: ProtectedLocalStore.GuestRepositoryError.unsupportedVersion
+Child process terminated with signal 5: Trace/BPT trap
+Traceback (most recent call last):
+  File "/tmp/p2-independent-prep/run_private_receipts_workers.py", line 46, in <module>
+    run(new_worker, 'expect-v1-sibling-refused', v2_sibling, 'V1_SIBLING_CREATION_REJECTED')
+  File "/tmp/p2-independent-prep/run_private_receipts_workers.py", line 26, in run
+    assert p.returncode == 0 and expected in p.stdout, (mode, p.returncode, p.stdout, p.stderr)
+AssertionError: ('expect-v1-sibling-refused', 133, '', 'Swift/ErrorType.swift:254: Fatal error: Error raised at top level: ProtectedLocalStore.GuestRepositoryError.unsupportedVersion\nChild process terminated with signal 5: Trace/BPT trap\n')

@@ -1,0 +1,438 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=026F02F3-662C-4543-ACAD-78CE654E456C" -derivedDataPath /tmp/wl-editor-title-independent.oavukc/mutant-build -resultBundlePath /tmp/wl-editor-title-independent.oavukc/mutant.xcresult -parallel-testing-enabled NO "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts" CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  NavigationPrototype: /tmp/wl-editor-title-independent.oavukc/mutant
+
+Writing result bundle at path:
+	/tmp/wl-editor-title-independent.oavukc/mutant.xcresult
+
+2026-11-30 13:40:16.700949-0700 NavigationStudyUITests-Runner[19539:1946492] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-30 13:40:20.749.
+Test Suite 'NavigationStudyUITests.xctest' started at 2026-11-30 13:40:20.750.
+Test Suite 'NavigationStudyUITests' started at 2026-11-30 13:40:20.750.
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testFoodAndMedicationEditorsIdentifyTheirDrafts]' started.
+    t =     0.01s Start Test at 2026-11-30 13:40:20.757
+    t =     0.04s Set Up
+    t =     0.04s Terminate dev.local.NavigationStudy:0
+    t =     0.04s Open dev.local.NavigationStudy
+    t =     0.04s     Launch dev.local.NavigationStudy
+2026-11-30 13:40:21.096 xcodebuild[19506:1945995] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 13:40:21.096 xcodebuild[19506:1945995] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[19539]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1084c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1084fc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.77s         Setting up automation session
+    t =     3.61s         Wait for dev.local.NavigationStudy to idle
+    t =     5.01s Checking existence of `"layout.provisionalA" Button`
+    t =     5.12s Find the "layout.provisionalA" Button
+    t =     5.18s Tap "layout.provisionalA" Button
+    t =     5.18s     Wait for dev.local.NavigationStudy to idle
+    t =     5.18s     Find the "layout.provisionalA" Button
+    t =     5.19s     Check for interrupting elements affecting "layout.provisionalA" Button
+    t =     5.20s     Synthesize event
+    t =     5.50s     Wait for dev.local.NavigationStudy to idle
+    t =     5.72s Checking existence of `"editor.endSample" Button`
+    t =     5.81s Checking existence of `"Today" Button`
+    t =     5.84s Find the "Today" Button
+    t =     5.91s Tap "sun.max" Button
+    t =     5.91s     Wait for dev.local.NavigationStudy to idle
+    t =     5.91s     Find the "sun.max" Button
+    t =     5.94s     Check for interrupting elements affecting "sun.max" Button
+    t =     5.96s     Synthesize event
+    t =     6.26s     Wait for dev.local.NavigationStudy to idle
+    t =     8.02s Checking existence of `"study.receipt.status" Any`
+    t =     8.20s Checking existence of `"study.clearIdentity" Button`
+    t =     8.23s Find the "study.clearIdentity" Button
+    t =     8.27s Get all elements bound by index for: Descendants matching type ScrollView
+    t =     8.28s Find the ScrollView (Element at index 0)
+    t =     8.31s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     8.34s Find the "study.clearIdentity" Button
+    t =     8.39s Find the "study.clearIdentity" Button
+    t =     8.42s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =     8.42s     Wait for dev.local.NavigationStudy to idle
+    t =     8.43s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     8.45s     Check for interrupting elements affecting ScrollView
+    t =     8.47s     Synthesize event
+    t =     8.47s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     8.49s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     8.52s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     8.54s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     8.56s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.87s     Wait for dev.local.NavigationStudy to idle
+    t =     9.87s Find the "study.clearIdentity" Button
+    t =     9.91s Get all elements bound by index for: Descendants matching type ScrollView
+    t =     9.93s Find the ScrollView (Element at index 0)
+    t =     9.96s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =     9.99s Find the "study.clearIdentity" Button
+    t =    10.02s Find the "study.clearIdentity" Button
+    t =    10.05s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    10.05s     Wait for dev.local.NavigationStudy to idle
+    t =    10.05s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    10.08s     Check for interrupting elements affecting ScrollView
+    t =    10.11s     Synthesize event
+    t =    10.11s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    10.13s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    10.16s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    10.18s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    10.21s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    11.49s     Wait for dev.local.NavigationStudy to idle
+    t =    11.87s Find the "study.clearIdentity" Button
+    t =    11.90s Tap "study.clearIdentity" Button
+    t =    11.90s     Wait for dev.local.NavigationStudy to idle
+    t =    11.90s     Find the "study.clearIdentity" Button
+    t =    11.93s     Check for interrupting elements affecting "study.clearIdentity" Button
+    t =    11.95s     Synthesize event
+    t =    12.25s     Wait for dev.local.NavigationStudy to idle
+    t =    12.41s Waiting 5.0s for "study.identity.confirm" Button to exist
+    t =    13.50s     Checking `Expect predicate `existsNoRetry == 1` for object "study.identity.confirm" Button`
+    t =    13.50s         Checking existence of `"study.identity.confirm" Button`
+    t =    13.56s Get all elements bound by index for: Elements matching predicate '"study.identity.confirm" IN identifiers'
+    t =    13.61s Find the "study.identity.confirm" Button
+    t =    13.66s Tap "study.identity.confirm" Button
+    t =    13.66s     Wait for dev.local.NavigationStudy to idle
+    t =    13.67s     Find the "study.identity.confirm" Button
+    t =    13.70s     Check for interrupting elements affecting "study.identity.confirm" Button
+    t =    13.73s     Synthesize event
+    t =    14.03s     Wait for dev.local.NavigationStudy to idle
+    t =    14.20s Waiting 5.0s for "Review synthetic identity clear" Sheet to not exist
+    t =    15.28s     Checking `Expect predicate `existsNoRetry == 0` for object "Review synthetic identity clear" Sheet`
+    t =    15.28s         Checking existence of `"Review synthetic identity clear" Sheet`
+    t =    15.34s Checking existence of `"study.receipt.status" Any`
+    t =    15.44s Checking existence of `"study.comeback" Button`
+    t =    15.46s Checking existence of `"study.comeback" Button`
+    t =    15.49s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    15.51s Find the ScrollView (Element at index 0)
+    t =    15.54s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    15.56s Find the "study.comeback" Button
+    t =    15.59s Find the "study.comeback" Button
+    t =    15.62s Find the "study.comeback" Button
+    t =    15.65s Find the "study.comeback" Button
+    t =    15.80s Find the "study.comeback" Button
+    t =    15.83s Find the "study.comeback" Button
+    t =    15.97s Find the "study.comeback" Button
+    t =    16.00s Find the "study.comeback" Button
+    t =    16.14s Find the "study.comeback" Button
+    t =    16.16s Find the "study.comeback" Button
+    t =    16.31s Find the "study.comeback" Button
+    t =    16.34s Find the "study.comeback" Button
+    t =    16.37s Added attachment named 'Stable disclosure geometry'
+    t =    16.38s Tap "study.comeback" Button
+    t =    16.38s     Wait for dev.local.NavigationStudy to idle
+    t =    16.38s     Find the "study.comeback" Button
+    t =    16.40s     Check for interrupting elements affecting "study.comeback" Button
+    t =    16.43s     Synthesize event
+    t =    16.73s     Wait for dev.local.NavigationStudy to idle
+    t =    16.73s Checking existence of `"study.receipt.status" Any`
+    t =    16.83s Find the "study.receipt.status" Any
+    t =    16.91s Checking existence of `"study.receipt.status" Any`
+    t =    16.98s Find the "study.receipt.status" Any
+    t =    18.14s Checking `Expect predicate `label CONTAINS "reset confirmed"` for object "study.receipt.status" StaticText`
+    t =    18.14s     Find the "study.receipt.status" StaticText
+    t =    18.22s Checking existence of `"study.comeback" Button`
+    t =    18.25s Checking existence of `"study.comeback" Button`
+    t =    18.28s Find the "study.comeback" Button
+    t =    18.31s Tap "study.comeback" Button
+    t =    18.31s     Wait for dev.local.NavigationStudy to idle
+    t =    18.31s     Find the "study.comeback" Button
+    t =    18.34s     Check for interrupting elements affecting "study.comeback" Button
+    t =    18.37s     Synthesize event
+    t =    18.66s     Wait for dev.local.NavigationStudy to idle
+    t =    18.67s Checking existence of `"today.food" Button`
+    t =    18.69s Find the "today.food" Button
+    t =    18.72s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    18.74s Find the ScrollView (Element at index 0)
+    t =    18.77s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.79s Find the "today.food" Button
+    t =    18.82s Find the "today.food" Button
+    t =    18.85s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    18.85s     Wait for dev.local.NavigationStudy to idle
+    t =    18.85s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.87s     Check for interrupting elements affecting ScrollView
+    t =    18.90s     Synthesize event
+    t =    18.90s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.93s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.95s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    18.98s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    19.00s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    20.28s     Wait for dev.local.NavigationStudy to idle
+    t =    20.28s Find the "today.food" Button
+    t =    20.32s Tap "today.food" Button
+    t =    20.32s     Wait for dev.local.NavigationStudy to idle
+    t =    20.32s     Find the "today.food" Button
+    t =    20.35s     Check for interrupting elements affecting "today.food" Button
+    t =    20.37s     Synthesize event
+    t =    20.67s     Wait for dev.local.NavigationStudy to idle
+    t =    21.14s Waiting 5.0s for "Synthetic food draft" StaticText to exist
+    t =    22.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic food draft" StaticText`
+    t =    22.22s         Checking existence of `"Synthetic food draft" StaticText`
+    t =    22.30s         Capturing element debug description
+    t =    23.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic food draft" StaticText`
+    t =    23.15s         Checking existence of `"Synthetic food draft" StaticText`
+    t =    23.20s         Capturing element debug description
+    t =    24.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic food draft" StaticText`
+    t =    24.17s         Checking existence of `"Synthetic food draft" StaticText`
+    t =    24.22s         Capturing element debug description
+    t =    25.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic food draft" StaticText`
+    t =    25.19s         Checking existence of `"Synthetic food draft" StaticText`
+    t =    25.24s         Capturing element debug description
+    t =    26.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic food draft" StaticText`
+    t =    26.15s         Checking existence of `"Synthetic food draft" StaticText`
+    t =    26.19s         Capturing element debug description
+    t =    26.19s     Checking existence of `"Synthetic food draft" StaticText`
+    t =    26.23s Collecting debug information to assist test failure triage
+    t =    26.23s     Requesting snapshot of accessibility hierarchy for app with pid 19571
+/tmp/wl-editor-title-independent.oavukc/mutant/NativeUITests/NavigationStudyUITests.swift:99: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodAndMedicationEditorsIdentifyTheirDrafts] : XCTAssertTrue failed - The food editor must identify its draft as food
+    t =    26.53s Checking existence of `"Synthetic Meds draft" StaticText`
+/tmp/wl-editor-title-independent.oavukc/mutant/NativeUITests/NavigationStudyUITests.swift:100: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodAndMedicationEditorsIdentifyTheirDrafts] : XCTAssertFalse failed - The food editor must not display the Meds heading
+    t =    26.57s Checking existence of `"editor.text" Any`
+    t =    26.71s Find the "editor.text" Any
+    t =    26.86s Tap "editor.text" TextField
+    t =    26.86s     Wait for dev.local.NavigationStudy to idle
+    t =    26.86s     Find the "editor.text" TextField
+    t =    26.99s     Check for interrupting elements affecting "editor.text" TextField
+    t =    27.04s     Synthesize event
+    t =    27.34s     Wait for dev.local.NavigationStudy to idle
+    t =    27.85s Type 'synthetic food' into "editor.text" TextField
+    t =    27.85s     Wait for dev.local.NavigationStudy to idle
+    t =    27.85s     Find the "editor.text" TextField
+    t =    28.03s     Check for interrupting elements affecting "editor.text" TextField
+    t =    28.09s     Synthesize event
+    t =    28.55s     Wait for dev.local.NavigationStudy to idle
+    t =    28.60s Checking existence of `"editor.keep" Button`
+    t =    28.64s Find the "editor.keep" Button
+    t =    28.69s Tap "editor.keep" Button
+    t =    28.69s     Wait for dev.local.NavigationStudy to idle
+    t =    28.69s     Find the "editor.keep" Button
+    t =    28.74s     Check for interrupting elements affecting "editor.keep" Button
+    t =    28.78s     Synthesize event
+    t =    29.08s     Wait for dev.local.NavigationStudy to idle
+    t =    29.44s Checking existence of `"Me" Button`
+    t =    29.47s Find the "Me" Button
+    t =    29.50s Tap "person.crop.circle" Button
+    t =    29.51s     Wait for dev.local.NavigationStudy to idle
+    t =    29.51s     Find the "person.crop.circle" Button
+    t =    29.53s     Check for interrupting elements affecting "person.crop.circle" Button
+    t =    29.56s     Synthesize event
+    t =    29.86s     Wait for dev.local.NavigationStudy to idle
+    t =    31.59s Checking existence of `"settings.medsMode" Switch`
+    t =    31.61s Checking existence of `"me.settings" Button`
+    t =    31.64s Find the "me.settings" Button
+    t =    31.67s Tap "me.settings" Button
+    t =    31.67s     Wait for dev.local.NavigationStudy to idle
+    t =    31.68s     Find the "me.settings" Button
+    t =    31.70s     Check for interrupting elements affecting "me.settings" Button
+    t =    31.73s     Synthesize event
+    t =    32.04s     Wait for dev.local.NavigationStudy to idle
+    t =    32.40s Checking existence of `"settings.medsMode" Switch`
+    t =    32.43s Find the "settings.medsMode" Switch
+    t =    32.45s Tap "settings.medsMode" Switch
+    t =    32.45s     Wait for dev.local.NavigationStudy to idle
+    t =    32.46s     Find the "settings.medsMode" Switch
+    t =    32.47s     Check for interrupting elements affecting "settings.medsMode" Switch
+    t =    32.50s     Synthesize event
+    t =    32.79s     Wait for dev.local.NavigationStudy to idle
+    t =    34.10s Checking existence of `"Meds" Button`
+    t =    34.12s Find the "Meds" Button
+    t =    34.15s Tap "Meds" Button
+    t =    34.15s     Wait for dev.local.NavigationStudy to idle
+    t =    34.15s     Find the "Meds" Button
+    t =    34.17s     Check for interrupting elements affecting "Meds" Button
+    t =    34.19s     Synthesize event
+    t =    34.50s     Wait for dev.local.NavigationStudy to idle
+    t =    36.20s Checking existence of `"meds.editor" Button`
+    t =    36.23s Find the "meds.editor" Button
+    t =    36.26s Tap "meds.editor" Button
+    t =    36.26s     Wait for dev.local.NavigationStudy to idle
+    t =    36.26s     Find the "meds.editor" Button
+    t =    36.29s     Check for interrupting elements affecting "meds.editor" Button
+    t =    36.31s     Synthesize event
+    t =    36.62s     Wait for dev.local.NavigationStudy to idle
+    t =    37.13s Checking existence of `"editor.text" Any`
+    t =    37.28s Find the "editor.text" Any
+    t =    37.43s Tap "editor.text" TextField
+    t =    37.43s     Wait for dev.local.NavigationStudy to idle
+    t =    37.43s     Find the "editor.text" TextField
+    t =    37.56s     Check for interrupting elements affecting "editor.text" TextField
+    t =    37.62s     Synthesize event
+    t =    37.93s     Wait for dev.local.NavigationStudy to idle
+    t =    38.42s Waiting 5.0s for "Synthetic Meds draft" StaticText to exist
+    t =    39.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic Meds draft" StaticText`
+    t =    39.47s         Checking existence of `"Synthetic Meds draft" StaticText`
+    t =    39.52s         Capturing element debug description
+    t =    40.45s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic Meds draft" StaticText`
+    t =    40.46s         Checking existence of `"Synthetic Meds draft" StaticText`
+    t =    40.50s         Capturing element debug description
+    t =    41.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic Meds draft" StaticText`
+    t =    41.47s         Checking existence of `"Synthetic Meds draft" StaticText`
+    t =    41.52s         Capturing element debug description
+    t =    42.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic Meds draft" StaticText`
+    t =    42.47s         Checking existence of `"Synthetic Meds draft" StaticText`
+    t =    42.52s         Capturing element debug description
+    t =    43.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Synthetic Meds draft" StaticText`
+    t =    43.42s         Checking existence of `"Synthetic Meds draft" StaticText`
+    t =    43.47s         Capturing element debug description
+    t =    43.47s     Checking existence of `"Synthetic Meds draft" StaticText`
+    t =    43.53s Collecting debug information to assist test failure triage
+    t =    43.53s     Requesting snapshot of accessibility hierarchy for app with pid 19571
+/tmp/wl-editor-title-independent.oavukc/mutant/NativeUITests/NavigationStudyUITests.swift:109: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodAndMedicationEditorsIdentifyTheirDrafts] : XCTAssertTrue failed - The Meds editor must identify its draft as Meds
+    t =    43.61s Checking existence of `"Synthetic food draft" StaticText`
+/tmp/wl-editor-title-independent.oavukc/mutant/NativeUITests/NavigationStudyUITests.swift:110: error: -[NavigationStudyUITests.NavigationStudyUITests testFoodAndMedicationEditorsIdentifyTheirDrafts] : XCTAssertFalse failed - The Meds editor must not display the food heading
+    t =    43.67s Checking existence of `"editor.text" TextField`
+    t =    43.83s Find the "editor.text" TextField
+    t =    44.00s Tap "editor.text" TextField
+    t =    44.01s     Wait for dev.local.NavigationStudy to idle
+    t =    44.01s     Find the "editor.text" TextField
+    t =    44.19s     Check for interrupting elements affecting "editor.text" TextField
+    t =    44.25s     Synthesize event
+    t =    44.56s     Wait for dev.local.NavigationStudy to idle
+    t =    45.04s Type 'synthetic Meds' into "editor.text" TextField
+    t =    45.04s     Wait for dev.local.NavigationStudy to idle
+    t =    45.04s     Find the "editor.text" TextField
+    t =    45.23s     Check for interrupting elements affecting "editor.text" TextField
+    t =    45.29s     Synthesize event
+    t =    45.74s     Wait for dev.local.NavigationStudy to idle
+    t =    45.79s Checking existence of `"editor.endSample" Button`
+    t =    45.84s Find the "editor.endSample" Button
+    t =    45.89s Tap "editor.endSample" Button
+    t =    45.89s     Wait for dev.local.NavigationStudy to idle
+    t =    45.89s     Find the "editor.endSample" Button
+    t =    45.94s     Check for interrupting elements affecting "editor.endSample" Button
+    t =    45.98s     Synthesize event
+    t =    46.29s     Wait for dev.local.NavigationStudy to idle
+    t =    47.18s Checking existence of `"editor.endSample" Button`
+    t =    47.20s Checking existence of `"Today" Button`
+    t =    47.23s Find the "Today" Button
+    t =    47.26s Tap "sun.max" Button
+    t =    47.26s     Wait for dev.local.NavigationStudy to idle
+    t =    47.26s     Find the "sun.max" Button
+    t =    47.28s     Check for interrupting elements affecting "sun.max" Button
+    t =    47.30s     Synthesize event
+    t =    47.60s     Wait for dev.local.NavigationStudy to idle
+    t =    49.30s Checking existence of `"study.receipt.status" Any`
+    t =    49.42s Checking existence of `"study.clearIdentity" Button`
+    t =    49.44s Find the "study.clearIdentity" Button
+    t =    49.47s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    49.50s Find the ScrollView (Element at index 0)
+    t =    49.53s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.55s Find the "study.clearIdentity" Button
+    t =    49.58s Find the "study.clearIdentity" Button
+    t =    49.62s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    49.62s     Wait for dev.local.NavigationStudy to idle
+    t =    49.62s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.64s     Check for interrupting elements affecting ScrollView
+    t =    49.66s     Synthesize event
+    t =    49.68s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.70s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.73s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.76s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    49.78s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    51.06s     Wait for dev.local.NavigationStudy to idle
+    t =    51.06s Find the "study.clearIdentity" Button
+    t =    51.09s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    51.11s Find the ScrollView (Element at index 0)
+    t =    51.15s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    51.18s Find the "study.clearIdentity" Button
+    t =    51.21s Find the "study.clearIdentity" Button
+    t =    51.25s Press ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.66] for 0.1 seconds, then drag to ScrollView at {{0.0, 91.7}, {390.0, 752.3}}[0.85, 0.34] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
+    t =    51.25s     Wait for dev.local.NavigationStudy to idle
+    t =    51.25s     Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    51.27s     Check for interrupting elements affecting ScrollView
+    t =    51.29s     Synthesize event
+    t =    51.30s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    51.33s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    51.35s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    51.38s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    51.40s         Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    52.68s     Wait for dev.local.NavigationStudy to idle
+    t =    52.97s Find the "study.clearIdentity" Button
+    t =    53.00s Tap "study.clearIdentity" Button
+    t =    53.00s     Wait for dev.local.NavigationStudy to idle
+    t =    53.00s     Find the "study.clearIdentity" Button
+    t =    53.03s     Check for interrupting elements affecting "study.clearIdentity" Button
+    t =    53.05s     Synthesize event
+    t =    53.36s     Wait for dev.local.NavigationStudy to idle
+    t =    53.43s Waiting 5.0s for "study.identity.confirm" Button to exist
+    t =    54.51s     Checking `Expect predicate `existsNoRetry == 1` for object "study.identity.confirm" Button`
+    t =    54.52s         Checking existence of `"study.identity.confirm" Button`
+    t =    54.56s Get all elements bound by index for: Elements matching predicate '"study.identity.confirm" IN identifiers'
+    t =    54.60s Find the "study.identity.confirm" Button
+    t =    54.64s Tap "study.identity.confirm" Button
+    t =    54.64s     Wait for dev.local.NavigationStudy to idle
+    t =    54.64s     Find the "study.identity.confirm" Button
+    t =    54.68s     Check for interrupting elements affecting "study.identity.confirm" Button
+    t =    54.71s     Synthesize event
+    t =    55.01s     Wait for dev.local.NavigationStudy to idle
+    t =    55.19s Waiting 5.0s for "Review synthetic identity clear" Sheet to not exist
+    t =    56.27s     Checking `Expect predicate `existsNoRetry == 0` for object "Review synthetic identity clear" Sheet`
+    t =    56.27s         Checking existence of `"Review synthetic identity clear" Sheet`
+    t =    56.32s Checking existence of `"study.receipt.status" Any`
+    t =    56.41s Checking existence of `"study.comeback" Button`
+    t =    56.43s Checking existence of `"study.comeback" Button`
+    t =    56.45s Get all elements bound by index for: Descendants matching type ScrollView
+    t =    56.47s Find the ScrollView (Element at index 0)
+    t =    56.50s Find the ScrollView at {{0.0, 91.7}, {390.0, 752.3}}
+    t =    56.52s Find the "study.comeback" Button
+    t =    56.54s Find the "study.comeback" Button
+    t =    56.58s Find the "study.comeback" Button
+    t =    56.60s Find the "study.comeback" Button
+    t =    56.75s Find the "study.comeback" Button
+    t =    56.77s Find the "study.comeback" Button
+    t =    56.91s Find the "study.comeback" Button
+    t =    56.94s Find the "study.comeback" Button
+    t =    57.08s Find the "study.comeback" Button
+    t =    57.10s Find the "study.comeback" Button
+    t =    57.24s Find the "study.comeback" Button
+    t =    57.26s Find the "study.comeback" Button
+    t =    57.30s Added attachment named 'Stable disclosure geometry'
+    t =    57.30s Tap "study.comeback" Button
+    t =    57.30s     Wait for dev.local.NavigationStudy to idle
+    t =    57.30s     Find the "study.comeback" Button
+    t =    57.32s     Check for interrupting elements affecting "study.comeback" Button
+    t =    57.35s     Synthesize event
+    t =    57.65s     Wait for dev.local.NavigationStudy to idle
+    t =    57.65s Checking existence of `"study.receipt.status" Any`
+    t =    57.72s Find the "study.receipt.status" Any
+    t =    57.80s Checking existence of `"study.receipt.status" Any`
+    t =    57.87s Find the "study.receipt.status" Any
+    t =    59.00s Checking `Expect predicate `label CONTAINS "reset confirmed"` for object "study.receipt.status" StaticText`
+    t =    59.00s     Find the "study.receipt.status" StaticText
+    t =    59.09s Checking existence of `"study.comeback" Button`
+    t =    59.11s Checking existence of `"study.comeback" Button`
+    t =    59.14s Find the "study.comeback" Button
+    t =    59.17s Tap "study.comeback" Button
+    t =    59.17s     Wait for dev.local.NavigationStudy to idle
+    t =    59.18s     Find the "study.comeback" Button
+    t =    59.20s     Check for interrupting elements affecting "study.comeback" Button
+    t =    59.23s     Synthesize event
+    t =    59.54s     Wait for dev.local.NavigationStudy to idle
+    t =    59.54s Terminate dev.local.NavigationStudy:19571
+    t =    60.62s Tear Down
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testFoodAndMedicationEditorsIdentifyTheirDrafts]' failed (60.719 seconds).
+Test Suite 'NavigationStudyUITests' failed at 2026-11-30 13:41:21.476.
+	 Executed 1 test, with 4 failures (0 unexpected) in 60.719 (60.725) seconds
+Test Suite 'NavigationStudyUITests.xctest' failed at 2026-11-30 13:41:21.476.
+	 Executed 1 test, with 4 failures (0 unexpected) in 60.719 (60.726) seconds
+Test Suite 'Selected tests' failed at 2026-11-30 13:41:21.476.
+	 Executed 1 test, with 4 failures (0 unexpected) in 60.719 (60.727) seconds
+2026-11-30 13:41:32.099 xcodebuild[19506:1945995] [MT] IDETestOperationsObserverDebug: 76.751 elapsed -- Testing started completed.
+2026-11-30 13:41:32.099 xcodebuild[19506:1945995] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 13:41:32.099 xcodebuild[19506:1945995] [MT] IDETestOperationsObserverDebug: 76.751 sec, +76.751 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/wl-editor-title-independent.oavukc/mutant.xcresult
+
+Failing tests:
+	NavigationStudyUITests.testFoodAndMedicationEditorsIdentifyTheirDrafts()
+	NavigationStudyUITests.testFoodAndMedicationEditorsIdentifyTheirDrafts()
+	NavigationStudyUITests.testFoodAndMedicationEditorsIdentifyTheirDrafts()
+	NavigationStudyUITests.testFoodAndMedicationEditorsIdentifyTheirDrafts()
+
+** TEST EXECUTE FAILED **
+
+Testing started

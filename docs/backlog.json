@@ -29,7 +29,7 @@
       "enh.live_activity"
     ],
     "delivery_order": "iPhone native flows first; Watch and other Apple surfaces follow stable phone contracts. Full mandatory parity release scope remains unchanged except additive observed capabilities.",
-    "navigation": "Closely follow Zero: Today,Explore,Me base destinations, Settings-enabled optional Meds and global Add; current ordering frozen by P0-06/O013 evidence.",
+    "navigation": "D039 provisional app order: Today, Explore, Me, optional Settings-enabled Meds last, plus global Add. Exact Zero order is a later parity check.",
     "roadmap_policy": "D029: seven existing-scope upgrades and five candidate extensions; no automatic launch-scope expansion."
   },
   "phases": [
@@ -183,7 +183,9 @@
       "title": "Apple ecosystem",
       "integration_depends_on": [
         "P3",
-        "P5"
+        "P4",
+        "P5",
+        "P8"
       ],
       "work_packages": [
         "P9-01",
@@ -2956,7 +2958,8 @@
         "Q-SYNC-04",
         "Q-SYNC-05",
         "Q-SYNC-06",
-        "Q-FOOD-09"
+        "Q-FOOD-09",
+        "Q-A11Y-05"
       ],
       "product_acceptance_ids": [
         "R11-A1",
@@ -4192,13 +4195,14 @@
       "mandatory": true,
       "requirement_ids": [],
       "owned_areas": [
-        "project.yml",
+        "frontend/project.yml",
         "scripts/",
         ".github/workflows/"
       ],
       "acceptance_criteria": [
         "Exact tool, dependency and CI image versions are recorded with compatibility and license checks.",
-        "Minimum OS and Watch testing gaps have a concrete coverage plan."
+        "Minimum OS and Watch testing gaps have a concrete coverage plan.",
+        "A reviewed whole-phase gate reconciles fresh Python and Swift reports against the complete P0 inventory, preserving the D033 threshold and keeping component evidence distinct from full phase evidence."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -4227,13 +4231,44 @@
         "evidence/P0-05-swift-mutation-repair/full-quality136.independent-root-review.json",
         "evidence/P0-05-xcode-acquisition/independent-root-review.json",
         "evidence/P0-05-swift-mutation-repair/full-quality136.strict.json",
-        "evidence/P0-05-xcode-acquisition/route-assessment.json"
+        "evidence/P0-05-xcode-acquisition/route-assessment.json",
+        "evidence/P0-05-mixed-mutation-gate/independent-checks.json",
+        "evidence/P0-05-swift-evidence-adapter/independent-checks.json",
+        "evidence/P0-06-native-execution/toolchain.txt",
+        "evidence/P0-06-native-execution/build.txt",
+        "evidence/P0-05-local-xcodegen/independent-review.json",
+        "evidence/P0-05-local-backend-tools/independent-review.json",
+        "evidence/P0-05-python-core-current/independent-review.json",
+        "evidence/P0-05-detached-mutation-approval/independent-review.json",
+        "evidence/P0-05-detached-mutation-approval/independent-test.txt",
+        "evidence/P0-05-python-prerequisites/independent-review.json",
+        "evidence/P0-05-python-prerequisites/independent-test.txt",
+        "evidence/P0-05-native-mutation-control/independent-test.txt",
+        "evidence/P0-05-native-mutation-control/independent-review.json",
+        "evidence/P0-05-swiftui-inventory/independent-review.json",
+        "evidence/P0-05-swiftui-inventory/independent-test.txt",
+        "evidence/P0-05-apple-ci-guard/independent-review.json",
+        "evidence/P0-05-apple-ci-guard/independent-test.txt",
+        "evidence/P0-05-supabase-sdk-build/independent-test.txt",
+        "evidence/P0-05-identity-clear-survivor/independent-review.md",
+        "evidence/P0-05-identity-clear-survivor/independent-test.md",
+        "evidence/P0-05-swiftui-inventory/native-campaign-results.json",
+        "evidence/P0-05-draft-message-mutant/independent-review.md",
+        "evidence/P0-05-draft-message-mutant/independent-test.md",
+        "evidence/P0-05-draft-message-branch-swap/independent-review.md",
+        "evidence/P0-05-draft-message-branch-swap/independent-test.md",
+        "evidence/P0-05-food-draft-status-mutant/independent-review.md",
+        "evidence/P0-05-food-draft-status-mutant/independent-test.md",
+        "evidence/P0-05-editor-title-mutant/independent-review.md",
+        "evidence/P0-05-editor-title-mutant/independent-test.md",
+        "evidence/P0-05-editor-title-condition/independent-review.md",
+        "evidence/P0-05-editor-title-condition/independent-test.md"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "O014: Full compatible Xcode/iPhone/watch SDKs, test frameworks/runtime and native compatibility proof remain absent; complete selected tool/dependency/CI compatibility locks remain unresolved. Four developer pins and isolated Docker readiness are verified components; the concrete OS/Watch coverage-plan criterion is met. P1 owns full product bootstrap/CI execution; future physical Watch/device results are not a P0 planning obligation.",
+      "blocker": "Full native SwiftUI inventory recorded 41 killed, 22 survived, one uncovered and two infrastructure failures. Survivor and unresolved cases, build/dependency/CI compatibility locks and independently approved whole-phase mutation evidence remain open.",
       "component_reviews": [
         {
           "task_id": "P0-05-toolchain",
@@ -4290,6 +4325,125 @@
           "state": "verified",
           "review_evidence": "evidence/P0-05-xcode-acquisition/independent-root-review.json",
           "handoff": "docs/handoffs/P0-05-xcode-acquisition.md"
+        },
+        {
+          "task_id": "P0-05-mixed-mutation-gate",
+          "scope": "Mixed-report reader and P0 evidence admission only. Independent review and testing passed. Current whole-phase inventory/report remain unapproved.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-mixed-mutation-gate/independent-checks.json",
+          "handoff": "docs/handoffs/P0-05-mixed-mutation-gate.md"
+        },
+        {
+          "task_id": "P0-05-swift-evidence-adapter",
+          "scope": "Normalized 136 archived Swift host-only outcomes. Independent review and testing passed. No native or whole-phase qualification.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-swift-evidence-adapter/independent-checks.json",
+          "handoff": "docs/handoffs/P0-05-swift-evidence-adapter.md"
+        },
+        {
+          "task_id": "P0-05-local-xcodegen",
+          "scope": "Pinned XcodeGen and reproducible synthetic project build only.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-local-xcodegen/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-local-xcodegen.md"
+        },
+        {
+          "task_id": "P0-05-local-backend-tools",
+          "scope": "Pinned Deno, observed Supabase CLI and local scratch smoke checks only.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-local-backend-tools/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-local-backend-tools.md"
+        },
+        {
+          "task_id": "P0-05-python-core-current",
+          "scope": "Four current prerequisite tools: 366/372 reported kills, 6 survivors, component-only.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-python-core-current/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-python-core-current.md"
+        },
+        {
+          "task_id": "P0-05-detached-mutation-approval",
+          "scope": "Keep mixed-phase approval separate from status fingerprints. Independent review and 44 gate tests passed. The full phase remains unapproved.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-detached-mutation-approval/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-detached-mutation-approval.md"
+        },
+        {
+          "task_id": "P0-05-python-prerequisites",
+          "scope": "Current five-tool Python component inventory and report independently checked. Runner recorded 449/472 kills. Full P0 scope remains pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-python-prerequisites/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-python-prerequisites.md"
+        },
+        {
+          "task_id": "P0-05-native-mutation-control",
+          "scope": "One independently reproduced native known-fault assertion against largest-text End. Full SwiftUI inventory remains pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-mutation-control/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-native-mutation-control.md"
+        },
+        {
+          "task_id": "P0-05-swiftui-inventory",
+          "scope": "66 discovered native SwiftUI candidates and one independently executed tool-materialized known fault.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-swiftui-inventory/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-swiftui-inventory.md"
+        },
+        {
+          "task_id": "P0-05-apple-ci-guard",
+          "scope": "Apple hosted image, architecture, Xcode and SDK guard verified locally and on drift fixtures. Hosted execution remains pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-apple-ci-guard/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-apple-ci-guard.md"
+        },
+        {
+          "task_id": "P0-05-supabase-sdk-build",
+          "scope": "Pinned 2.55.6 SDK and eight-pin graph compiled in independent generic iOS and watchOS Release builds.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-supabase-sdk-build/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-supabase-sdk-build.md"
+        },
+        {
+          "task_id": "P0-05-identity-clear-survivor",
+          "scope": "Native post-identity-clear behavioral regression test; investigated mutant survives and is not proven equivalent.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-identity-clear-survivor/independent-review.md",
+          "handoff": "docs/handoffs/P0-05-identity-clear-survivor.md"
+        },
+        {
+          "task_id": "P0-05-draft-message-mutant",
+          "scope": "Food and Meds native draft-message coverage and one independently reproduced targeted mutation kill on a later test revision.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-draft-message-mutant/independent-review.md",
+          "handoff": "docs/handoffs/P0-05-draft-message-mutant.md"
+        },
+        {
+          "task_id": "P0-05-draft-message-branch-swap",
+          "scope": "Independently reproduced targeted branch-swap mutation kill using reviewed draft-message UI tests.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-draft-message-branch-swap/independent-review.md",
+          "handoff": "docs/handoffs/P0-05-draft-message-branch-swap.md"
+        },
+        {
+          "task_id": "P0-05-food-draft-status-mutant",
+          "scope": "Food draft retained/saved/edited native UI status and independently reproduced targeted mutation kill.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-food-draft-status-mutant/independent-review.md",
+          "handoff": "docs/handoffs/P0-05-food-draft-status-mutant.md"
+        },
+        {
+          "task_id": "P0-05-editor-title-mutant",
+          "scope": "Native food/Meds editor headings and independently reproduced targeted swap-mutation kill.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-editor-title-mutant/independent-review.md",
+          "handoff": "docs/handoffs/P0-05-editor-title-mutant.md"
+        },
+        {
+          "task_id": "P0-05-editor-title-condition",
+          "scope": "Independently reproduced targeted condition-inversion kill using reviewed editor heading test.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-editor-title-condition/independent-review.md",
+          "handoff": "docs/handoffs/P0-05-editor-title-condition.md"
         }
       ]
     },
@@ -4313,7 +4467,7 @@
       "acceptance_criteria": [
         "Ordinary, disrupted and comeback flows have reviewed interaction findings.",
         "The native design baseline includes large text, VoiceOver, dark mode and unavailable states.",
-        "Current Zero-aligned destination order, conditional Meds placement and global Add routes have evidence; native drafts/focus/deep-link behavior is tested.",
+        "The approved provisional destination order, conditional Meds and global Add routes have native evidence. Draft, focus and deep-link behavior are tested. Exact Zero order is deferred under D039.",
         "Historical HTML tabs are labeled superseded; native prototype tests discoverable adaptation, voluntary non-fasting, return and understandable data states without guessing current Zero ordering."
       ],
       "specifications": [
@@ -4350,7 +4504,24 @@
         "evidence/P0-06-protocol-fixtures/independent-root-review.json",
         "evidence/P0-06-protocol-fixtures/source-hashes.json",
         "evidence/P0-06-public-navigation-followup/independent-root-review.json",
-        "evidence/P0-06-public-navigation-followup/assessment.json"
+        "evidence/P0-06-public-navigation-followup/assessment.json",
+        "evidence/P0-06-native-execution/toolchain.txt",
+        "evidence/P0-06-native-execution/build.txt",
+        "evidence/P0-06-native-execution/independent-review.json",
+        "evidence/P0-06-native-execution/final-xcresult-summary.json",
+        "evidence/P0-06-native-focus-return/independent-review.json",
+        "evidence/P0-06-large-text-end/independent-review.json",
+        "evidence/P0-06-meds-removal/independent-review.json",
+        "evidence/P0-06-current-native-regression/final-xcresult-summary.json",
+        "evidence/P0-06-os-link-delivery/independent-test.txt",
+        "evidence/P0-06-os-link-delivery/independent-review.json",
+        "evidence/P0-06-dark-end/independent-test.txt",
+        "evidence/P0-06-dark-end/independent-review.json",
+        "evidence/P0-06-dark-end/independent-dark.png",
+        "evidence/P0-06-latest-native-regression/independent-test.txt",
+        "evidence/P0-06-layout-contrast/independent-test.txt",
+        "evidence/P0-06-data-status-race/independent-review.json",
+        "evidence/P0-06-data-status-race/independent-test.txt"
       ],
       "handoff": "docs/handoffs/P0-06-prototype-readiness.md",
       "qa_case_ids": [
@@ -4379,7 +4550,7 @@
         "docs/handoffs/P0-06-current-navigation-evidence.md",
         "docs/handoffs/P0-06-native-navigation-prototype.md"
       ],
-      "blocker": "O010/O013/O014: The synthetic routing, flow and receipt code passes 46 CLI scenarios, 80,644 assertions and 136/136 supported mutations. All 16 protocol branches were audited and source preparation reviewed. Eleven native tests are authored, with zero executions. Actual native build, accessibility, participant findings, complete phase mutation scope and current tab/Meds placement evidence remain missing. All 16 full native scenarios remain not run; P1-P8 cannot advance.",
+      "blocker": "O010: The latest 19-test independent synthetic run passed. Wider simulator protocol and moderated participant findings remain open. D037 moves physical VoiceOver to P10-03 and D039 defers exact Zero ordering to parity review.",
       "component_reviews": [
         {
           "task_id": "P0-06-native-navigation-prototype",
@@ -4442,6 +4613,62 @@
           "state": "verified",
           "review_evidence": "evidence/P0-06-public-navigation-followup/independent-root-review.json",
           "handoff": "docs/handoffs/P0-06-public-navigation-followup.md"
+        },
+        {
+          "task_id": "P0-06-native-execution",
+          "scope": "Current Xcode build and 11-case native simulator suite only. Complete protocol, accessibility and participant gates remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-native-execution/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-native-execution.md"
+        },
+        {
+          "task_id": "P0-06-native-focus-return",
+          "scope": "Sheet focus/focus target wiring and simulator keyboard restoration; 12 native tests passed.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-native-focus-return/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-native-focus-return.md"
+        },
+        {
+          "task_id": "P0-06-large-text-end",
+          "scope": "iPhone 17e largest-text End and two standard-size regression checks. Full protocol remains open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-large-text-end/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-large-text-end.md"
+        },
+        {
+          "task_id": "P0-06-meds-removal",
+          "scope": "Current provisional order plus synthetic Save, Discard and Cancel. Three simulator cases verified.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-meds-removal/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-meds-removal.md"
+        },
+        {
+          "task_id": "P0-06-os-link-delivery",
+          "scope": "Study-only OS cold and warm route delivery, malformed and record-ID rejection, and preserved draft with explicit resolution. Four independent focused simulator tests passed.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-os-link-delivery/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-os-link-delivery.md"
+        },
+        {
+          "task_id": "P0-06-dark-end",
+          "scope": "Independent iPhone 17e Debug Dark screenshot and largest-text End plus two regressions. Device appearance delivery remains open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-dark-end/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-dark-end.md"
+        },
+        {
+          "task_id": "P0-06-layout-contrast",
+          "scope": "Measured Release iPhone 17e Light and Dark layout chooser contrast. Two targeted Release UI regressions passed.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-layout-contrast/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-layout-contrast.md"
+        },
+        {
+          "task_id": "P0-06-data-status-race",
+          "scope": "Disclosure geometry stabilization with three independent Data Status runs and an adaptation flow.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-data-status-race/independent-review.json",
+          "handoff": "docs/handoffs/P0-06-data-status-race.md"
         }
       ]
     },
@@ -4457,13 +4684,13 @@
         "P0-02",
         "P0-05"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [],
       "owned_areas": [
-        "project.yml",
-        "Apps/",
-        "Packages/"
+        "frontend/project.yml",
+        "frontend/Apps/",
+        "frontend/Packages/"
       ],
       "acceptance_criteria": [
         "A clean checkout builds the native shell using pinned tooling.",
@@ -4477,11 +4704,69 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P1-01-ios-app-shell/independent-review.json",
+        "evidence/P1-01-ios-app-shell/independent-test.txt",
+        "evidence/P1-01-ios-ui-test-target/independent-review.json",
+        "evidence/P1-01-ios-ui-test-target/independent-test.txt",
+        "evidence/P1-01-watch-app-shell/independent-review.json",
+        "evidence/P1-01-watch-app-shell/independent-test.txt",
+        "evidence/P1-01-ios-widget-target/independent-review.json",
+        "evidence/P1-01-ios-widget-target/independent-test.txt",
+        "evidence/P1-01-watch-widget-target/independent-review.json",
+        "evidence/P1-01-watch-widget-target/independent-test.txt",
+        "evidence/P1-01-domain-integration/independent-review.json",
+        "evidence/P1-01-domain-integration/independent-test.txt"
+      ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Initial iPhone shell component independently reviewed and clean-built. Remaining app, Watch, extension and test targets are pending. P0 acceptance remains open.",
+      "component_reviews": [
+        {
+          "task_id": "P1-01-ios-app-shell",
+          "scope": "Initial iPhone target and welcome composition root; clean simulator build.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-01-ios-app-shell/independent-review.json",
+          "handoff": "docs/handoffs/P1-01-ios-app-shell.md"
+        },
+        {
+          "task_id": "P1-01-ios-ui-test-target",
+          "scope": "Generated iPhone UI-test target and simulator launch smoke test.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-01-ios-ui-test-target/independent-review.json",
+          "handoff": "docs/handoffs/P1-01-ios-ui-test-target.md"
+        },
+        {
+          "task_id": "P1-01-watch-app-shell",
+          "scope": "Initial watchOS 11 companion target and embedded simulator builds.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-01-watch-app-shell/independent-review.json",
+          "handoff": "docs/handoffs/P1-01-watch-app-shell.md"
+        },
+        {
+          "task_id": "P1-01-ios-widget-target",
+          "scope": "Initial iOS WidgetKit target and clean embedded simulator build.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-01-ios-widget-target/independent-review.json",
+          "handoff": "docs/handoffs/P1-01-ios-widget-target.md"
+        },
+        {
+          "task_id": "P1-01-watch-widget-target",
+          "scope": "Initial watchOS WidgetKit target and nested simulator builds.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-01-watch-widget-target/independent-review.json",
+          "handoff": "docs/handoffs/P1-01-watch-widget-target.md"
+        },
+        {
+          "task_id": "P1-01-domain-integration",
+          "scope": "Local DomainTypes linkage and system clock composition in the iPhone shell.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-01-domain-integration/independent-review.json",
+          "handoff": "docs/handoffs/P1-01-domain-integration.md"
+        }
+      ]
     },
     {
       "id": "P1-02",
@@ -4495,11 +4780,11 @@
         "P1-01",
         "P0-02"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [],
       "owned_areas": [
-        "Packages/ProductCore/",
+        "frontend/Packages/ProductCore/",
         "Contracts/"
       ],
       "acceptance_criteria": [
@@ -4514,11 +4799,80 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P1-02-domain-identifiers/independent-review.json",
+        "evidence/P1-02-domain-identifiers/independent-test.txt",
+        "evidence/P1-02-domain-time/independent-review.json",
+        "evidence/P1-02-domain-time/independent-test.txt",
+        "evidence/P1-02-domain-quantities/independent-review.json",
+        "evidence/P1-02-domain-quantities/independent-test.txt",
+        "evidence/P1-02-fast-end-contract/independent-review.md",
+        "evidence/P1-02-fast-end-contract/independent-test.md",
+        "evidence/P1-04-backend-raw-json/independent-review.md",
+        "evidence/P1-04-backend-raw-json/independent-test.md",
+        "evidence/P1-02-local-command-metadata/independent-review.md",
+        "evidence/P1-02-local-command-metadata/independent-test.md",
+        "evidence/P1-02-bundle-contract-fixtures/independent-review.md",
+        "evidence/P1-02-bundle-contract-fixtures/independent-test.md",
+        "evidence/P1-02-optional-end-reason/independent-review.md",
+        "evidence/P1-02-optional-end-reason/independent-test.md"
+      ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Identifiers, clocks, quantities, fast.end and local command metadata passed bounded independent checks. Repository interfaces and P1/P0 prerequisites remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P1-02-domain-identifiers",
+          "scope": "Four typed canonical UUIDv4 identifiers and contract decoding.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-02-domain-identifiers/independent-review.json",
+          "handoff": "docs/handoffs/P1-02-domain-identifiers.md"
+        },
+        {
+          "task_id": "P1-02-domain-time",
+          "scope": "UTC millisecond instant, clock and clarified proposed fixture profile.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-02-domain-time/independent-review.json",
+          "handoff": "docs/handoffs/P1-02-domain-time.md"
+        },
+        {
+          "task_id": "P1-02-domain-quantities",
+          "scope": "Dimension-typed exact decimal quantities and canonical units.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-02-domain-quantities/independent-review.json",
+          "handoff": "docs/handoffs/P1-02-domain-quantities.md"
+        },
+        {
+          "task_id": "P1-02-fast-end-contract",
+          "scope": "Typed fast.end fixture profile and strict Swift/Python raw JSON decoding.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-02-fast-end-contract/independent-review.md",
+          "handoff": "docs/handoffs/P1-02-fast-end-contract.md"
+        },
+        {
+          "task_id": "P1-02-local-command-metadata",
+          "scope": "Guest-local command identity and delivery scope classification.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-02-local-command-metadata/independent-review.md",
+          "handoff": "docs/handoffs/P1-02-local-command-metadata.md"
+        },
+        {
+          "task_id": "P1-02-bundle-contract-fixtures",
+          "scope": "Bundled synthetic contract test fixtures with canonical byte parity guard.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-02-bundle-contract-fixtures/independent-review.md",
+          "handoff": "docs/handoffs/P1-02-bundle-contract-fixtures.md"
+        },
+        {
+          "task_id": "P1-02-optional-end-reason",
+          "scope": "Versioned proposed wire contract allowing omission of a fast-end reason.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-02-optional-end-reason/independent-review.md",
+          "handoff": "docs/handoffs/P1-02-optional-end-reason.md"
+        }
+      ]
     },
     {
       "id": "P1-03",
@@ -4533,16 +4887,16 @@
         "P1-01",
         "P0-06"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "account.language_preferences",
         "enh.accessibility"
       ],
       "owned_areas": [
-        "Packages/ProductDesign/",
-        "Packages/ProductFeatures/",
-        "Apps/iOS/FastingApp/"
+        "frontend/Packages/ProductDesign/",
+        "frontend/Packages/ProductFeatures/",
+        "frontend/Apps/iOS/FastingApp/"
       ],
       "acceptance_criteria": [
         "Today/Explore/Me base navigation, optional Settings-enabled Meds, global Add and nested food flows match the reviewed source-aligned contract; exact ordering is frozen from evidence.",
@@ -4557,15 +4911,51 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P1-03-root-navigation/independent-review.md",
+        "evidence/P1-03-root-navigation/independent-test.md",
+        "evidence/P1-03-design-tokens/independent-review.md",
+        "evidence/P1-03-design-tokens/independent-test.md",
+        "evidence/P1-03-shell-design-integration/independent-review.md",
+        "evidence/P1-03-shell-design-integration/independent-test.md"
+      ],
       "handoff": null,
       "qa_case_ids": [
         "Q-UX-01",
         "Q-UX-02",
-        "Q-MED-01"
+        "Q-MED-01",
+        "Q-A11Y-05"
       ],
-      "security_case_ids": [],
-      "security_control_ids": []
+      "security_case_ids": [
+        "ST-04"
+      ],
+      "security_control_ids": [
+        "SEC-007"
+      ],
+      "blocker": "Base navigation, design tokens and shell integration passed bounded independent review and simulator testing. Hardware protection and VoiceOver, P0/P1 prerequisites and remaining app feature and navigation acceptance remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P1-03-root-navigation",
+          "scope": "Base tabs, optional Meds navigation and protected preference; simulator test seams with hardware verification pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-03-root-navigation/independent-review.md",
+          "handoff": "docs/handoffs/P1-03-root-navigation.md"
+        },
+        {
+          "task_id": "P1-03-design-tokens",
+          "scope": "Standalone semantic colors, spacing and Dynamic Type with measured native preview.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-03-design-tokens/independent-review.md",
+          "handoff": "docs/handoffs/P1-03-design-tokens.md"
+        },
+        {
+          "task_id": "P1-03-shell-design-integration",
+          "scope": "Reviewed palette and type applied to native placeholder tabs and settings with measured simulator contrast.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-03-shell-design-integration/independent-review.md",
+          "handoff": "docs/handoffs/P1-03-shell-design-integration.md"
+        }
+      ]
     },
     {
       "id": "P1-04",
@@ -4580,11 +4970,11 @@
         "P0-03",
         "P0-05"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [],
       "owned_areas": [
-        "Backend/",
+        "backend/",
         "Contracts/"
       ],
       "acceptance_criteria": [
@@ -4599,11 +4989,69 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P1-04-backend-raw-json/independent-review.md",
+        "evidence/P1-04-backend-raw-json/independent-test.md",
+        "evidence/P1-04-local-backend-bootstrap/independent-review.md",
+        "evidence/P1-04-local-backend-bootstrap/independent-test.md",
+        "evidence/P1-04-private-schema-foundation/independent-review.md",
+        "evidence/P1-04-private-schema-foundation/independent-test.md",
+        "evidence/P1-04-local-migration-application/independent-review.md",
+        "evidence/P1-04-local-migration-application/independent-test.md",
+        "evidence/P1-04-jwt-identity-verification/independent-review.md",
+        "evidence/P1-04-jwt-identity-verification/independent-test.md",
+        "evidence/P1-04-session-status-policy/independent-review.md",
+        "evidence/P1-04-session-status-policy/independent-test.md"
+      ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Raw JSON, synthetic DB/schema, JWT and point-in-time session policy passed bounded checks. Real session adapter, transactional object/generation/consent authorization, table RLS, gateway and guest network isolation remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P1-04-backend-raw-json",
+          "scope": "Bounded offline raw JSON parser with lossless numbers and cross-runtime checks.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-04-backend-raw-json/independent-review.md",
+          "handoff": "docs/handoffs/P1-04-backend-raw-json.md"
+        },
+        {
+          "task_id": "P1-04-local-backend-bootstrap",
+          "scope": "Guarded synthetic local Postgres lifecycle and resource ownership, with network isolation limitations.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-04-local-backend-bootstrap/independent-review.md",
+          "handoff": "docs/handoffs/P1-04-local-backend-bootstrap.md"
+        },
+        {
+          "task_id": "P1-04-private-schema-foundation",
+          "scope": "Private health/control schemas and default-deny grants checked in rollback-only synthetic Postgres.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-04-private-schema-foundation/independent-review.md",
+          "handoff": "docs/handoffs/P1-04-private-schema-foundation.md"
+        },
+        {
+          "task_id": "P1-04-local-migration-application",
+          "scope": "Durable guarded synthetic private-schema migration, checksum ledger and drift checks.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-04-local-migration-application/independent-review.md",
+          "handoff": "docs/handoffs/P1-04-local-migration-application.md"
+        },
+        {
+          "task_id": "P1-04-jwt-identity-verification",
+          "scope": "Offline synthetic JWT signature and identity evidence verification.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-04-jwt-identity-verification/independent-review.md",
+          "handoff": "docs/handoffs/P1-04-jwt-identity-verification.md"
+        },
+        {
+          "task_id": "P1-04-session-status-policy",
+          "scope": "Synthetic fail-closed point-in-time session status policy.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-04-session-status-policy/independent-review.md",
+          "handoff": "docs/handoffs/P1-04-session-status-policy.md"
+        }
+      ]
     },
     {
       "id": "P1-05",
@@ -4618,7 +5066,7 @@
         "P1-02",
         "P1-03"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "account.profile",
@@ -4627,9 +5075,9 @@
         "enh.privacy_center"
       ],
       "owned_areas": [
-        "Packages/ProductFeatures/Sources/AccountFeature/",
-        "Packages/ProductCore/Sources/GuidanceDomain/",
-        "Packages/ProductData/Sources/Account/"
+        "frontend/Packages/ProductFeatures/Sources/AccountFeature/",
+        "frontend/Packages/ProductCore/Sources/GuidanceDomain/",
+        "frontend/Packages/ProductData/Sources/Account/"
       ],
       "acceptance_criteria": [
         "Guest onboarding, purpose choices and feature-unavailable routes work in the native shell against synthetic repository fixtures.",
@@ -4644,14 +5092,27 @@
         "docs/quality-and-testing.md",
         "docs/product-roadmap.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P1-05-guest-welcome/independent-review.md",
+        "evidence/P1-05-guest-welcome/independent-test.md"
+      ],
       "handoff": null,
       "qa_case_ids": [
         "Q-ONB-05",
         "Q-DATA-09"
       ],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Guest welcome passed bounded independent review and simulator tests. Complete onboarding, durable profile/consent, tracking and P1 prerequisites remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P1-05-guest-welcome",
+          "scope": "Native welcome and explicit guest entry with nonsensitive acknowledgement.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-05-guest-welcome/independent-review.md",
+          "handoff": "docs/handoffs/P1-05-guest-welcome.md"
+        }
+      ]
     },
     {
       "id": "P1-06",
@@ -4667,7 +5128,7 @@
         "P1-01",
         "P1-04"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "account.language_preferences"
@@ -4679,7 +5140,8 @@
       ],
       "acceptance_criteria": [
         "Documented doctor/generate/lint/test/plan-check entrypoints exist and return meaningful exit codes.",
-        "A clean environment reproduces checks and untrusted jobs cannot access signing or production secrets."
+        "A clean environment reproduces checks and untrusted jobs cannot access signing or production secrets.",
+        "The phase gate qualifies mutation evidence for the Swift, Deno and database behavior introduced in P1, with versioned inventories, behavioral fault controls and separate integration evidence."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -4689,7 +5151,12 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P1-06-foundation-check-entrypoint/independent-review.md",
+        "evidence/P1-06-foundation-check-entrypoint/independent-test.md",
+        "evidence/P1-06-productdata-check-integration/independent-review.md",
+        "evidence/P1-06-productdata-check-integration/independent-test.md"
+      ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [
@@ -4708,6 +5175,23 @@
         "SEC-032",
         "SEC-033",
         "SEC-034"
+      ],
+      "blocker": "Offline foundation check passed bounded independent review and testing. Full CI, UI/device, database integration and P1 mutation qualification remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P1-06-foundation-check-entrypoint",
+          "scope": "Reproducible, network-denied offline foundation checks with documented Swift filesystem limit.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-06-foundation-check-entrypoint/independent-review.md",
+          "handoff": "docs/handoffs/P1-06-foundation-check-entrypoint.md"
+        },
+        {
+          "task_id": "P1-06-productdata-check-integration",
+          "scope": "Include synthetic ProductData package in isolated offline foundation checks.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-06-productdata-check-integration/independent-review.md",
+          "handoff": "docs/handoffs/P1-06-productdata-check-integration.md"
+        }
       ]
     },
     {
@@ -4723,14 +5207,14 @@
         "P1-02",
         "P1-06"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "enh.local_guest"
       ],
       "owned_areas": [
-        "Packages/ProductData/Sources/Persistence/",
-        "Packages/ProductData/Sources/Sync/"
+        "frontend/Packages/ProductData/Sources/Persistence/",
+        "frontend/Packages/ProductData/Sources/Sync/"
       ],
       "acceptance_criteria": [
         "Record changes and local outbox receipts commit atomically.",
@@ -4744,11 +5228,122 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P2-01-protected-store-bootstrap/independent-review.md",
+        "evidence/P2-01-protected-store-bootstrap/independent-test.md",
+        "evidence/P2-01-synthetic-atomic-commands/independent-review.md",
+        "evidence/P2-01-synthetic-atomic-commands/independent-test.md",
+        "evidence/P2-01-guest-workspace-identity/independent-review.md",
+        "evidence/P2-01-guest-workspace-identity/independent-test.md",
+        "evidence/P2-01-recovery-staging-lifecycle/independent-review.md",
+        "evidence/P2-01-recovery-staging-lifecycle/independent-test.md",
+        "evidence/P2-01-guest-local-repository/independent-review.md",
+        "evidence/P2-01-guest-local-repository/independent-test.md",
+        "evidence/P2-01-private-receipts/independent-review.md",
+        "evidence/P2-01-private-receipts/independent-test.md",
+        "evidence/P2-01-recovery-admission/independent-review.md",
+        "evidence/P2-01-recovery-admission/independent-test.md",
+        "evidence/P2-01-experimental-reset-intent/independent-review.md",
+        "evidence/P2-01-experimental-reset-intent/independent-test.md",
+        "evidence/P2-01-fresh-v3-reset-gate/independent-review.md",
+        "evidence/P2-01-fresh-v3-reset-gate/independent-test.md",
+        "evidence/P2-01-v3-workspace-lifecycle/independent-review.md",
+        "evidence/P2-01-v3-workspace-lifecycle/independent-test.md",
+        "evidence/P2-01-v3-reset-status/independent-review.md",
+        "evidence/P2-01-v3-reset-status/independent-test.md"
+      ],
       "handoff": null,
-      "qa_case_ids": [],
-      "security_case_ids": [],
-      "security_control_ids": []
+      "qa_case_ids": [
+        "Q-DATA-08"
+      ],
+      "security_case_ids": [
+        "ST-02",
+        "ST-03"
+      ],
+      "security_control_ids": [
+        "SEC-004",
+        "SEC-006"
+      ],
+      "blocker": "Fresh-only V3 reset gate and workspace lifecycle passed bounded synthetic checks. V2 migration/fencing, actual reset/erasure, real-data cleanup and retention, device lifecycle, app integration, physical protection and full erasure remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P2-01-protected-store-bootstrap",
+          "scope": "Synthetic SwiftData bootstrap, protected paths and process-lifetime locking.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-protected-store-bootstrap/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-protected-store-bootstrap.md"
+        },
+        {
+          "task_id": "P2-01-synthetic-atomic-commands",
+          "scope": "Synthetic SwiftData atomic record, receipt and eligible outbox fixture.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-synthetic-atomic-commands/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-synthetic-atomic-commands.md"
+        },
+        {
+          "task_id": "P2-01-guest-workspace-identity",
+          "scope": "Protected, explicit guest workspace and installation identity creation/loading.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-guest-workspace-identity/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-guest-workspace-identity.md"
+        },
+        {
+          "task_id": "P2-01-recovery-staging-lifecycle",
+          "scope": "Synthetic protected staging, ownership locks and safe cleanup scaffold.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-recovery-staging-lifecycle/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-recovery-staging-lifecycle.md"
+        },
+        {
+          "task_id": "P2-01-guest-local-repository",
+          "scope": "Unintegrated local-only guest record/receipt repository, tested only with synthetic data.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-guest-local-repository/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-guest-local-repository.md"
+        },
+        {
+          "task_id": "P2-01-private-receipts",
+          "scope": "V2 content-minimized replay receipts for unintegrated guest repository.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-private-receipts/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-private-receipts.md"
+        },
+        {
+          "task_id": "P2-01-recovery-admission",
+          "scope": "Bounded protected recovery-stage admission, tested with synthetic stores.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-recovery-admission/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-recovery-admission.md"
+        },
+        {
+          "task_id": "P2-01-experimental-reset-intent",
+          "scope": "Isolated protected reset-intent journal; does not enforce erasure or gate repository access.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-experimental-reset-intent/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-experimental-reset-intent.md"
+        },
+        {
+          "task_id": "P2-01-fresh-v3-reset-gate",
+          "scope": "Fresh-only V3 wrapper serializes repository operations and local reset intent; does not erase or fence V2.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-fresh-v3-reset-gate/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-fresh-v3-reset-gate.md"
+        },
+        {
+          "task_id": "P2-01-v3-workspace-lifecycle",
+          "scope": "Protected fresh V3 workspace creation and bound locator; no migration or rollback resistance.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-v3-workspace-lifecycle/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-v3-workspace-lifecycle.md"
+        },
+        {
+          "task_id": "P2-01-v3-reset-status",
+          "scope": "Read-only protected V3 reset marker observation, not authorization for cleanup.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-v3-reset-status/independent-review.md",
+          "handoff": "docs/handoffs/P2-01-v3-reset-status.md"
+        }
+      ]
     },
     {
       "id": "P2-02",
@@ -4771,9 +5366,9 @@
         "account.household_access"
       ],
       "owned_areas": [
-        "Packages/ProductData/Sources/Account/",
-        "Packages/ProductFeatures/Sources/AccountFeature/",
-        "Backend/supabase/functions/"
+        "frontend/Packages/ProductData/Sources/Account/",
+        "frontend/Packages/ProductFeatures/Sources/AccountFeature/",
+        "backend/supabase/functions/"
       ],
       "acceptance_criteria": [
         "Apple, Google and email/password access plus safe recovery/linking are verified.",
@@ -4812,8 +5407,8 @@
         "account.cloud_sync"
       ],
       "owned_areas": [
-        "Packages/ProductData/Sources/Sync/",
-        "Backend/supabase/",
+        "frontend/Packages/ProductData/Sources/Sync/",
+        "backend/supabase/",
         "Contracts/"
       ],
       "acceptance_criteria": [
@@ -4859,9 +5454,9 @@
         "enh.privacy_center"
       ],
       "owned_areas": [
-        "Packages/ProductFeatures/Sources/AccountFeature/",
-        "Packages/ProductData/",
-        "Backend/supabase/"
+        "frontend/Packages/ProductFeatures/Sources/AccountFeature/",
+        "frontend/Packages/ProductData/",
+        "backend/supabase/"
       ],
       "acceptance_criteria": [
         "Export contains user-owned confirmed records/provenance without secrets.",
@@ -4881,8 +5476,20 @@
       "qa_case_ids": [
         "Q-DATA-09"
       ],
-      "security_case_ids": [],
-      "security_control_ids": []
+      "security_case_ids": [
+        "ST-12",
+        "ST-13",
+        "ST-19",
+        "ST-20"
+      ],
+      "security_control_ids": [
+        "SEC-016",
+        "SEC-017",
+        "SEC-026",
+        "SEC-027",
+        "SEC-028",
+        "SEC-029"
+      ]
     },
     {
       "id": "P2-05",
@@ -4909,8 +5516,8 @@
         "enh.privacy_center"
       ],
       "owned_areas": [
-        "Backend/supabase/tests/",
-        "Packages/ProductData/Tests/",
+        "backend/supabase/tests/",
+        "frontend/Packages/ProductData/Tests/",
         "evidence/"
       ],
       "acceptance_criteria": [
@@ -4991,9 +5598,9 @@
         "enh.adaptive_week"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/FastingDomain/",
-        "Packages/ProductCore/Sources/GuidanceDomain/",
-        "Packages/ProductFeatures/Sources/TodayFeature/"
+        "frontend/Packages/ProductCore/Sources/FastingDomain/",
+        "frontend/Packages/ProductCore/Sources/GuidanceDomain/",
+        "frontend/Packages/ProductFeatures/Sources/TodayFeature/"
       ],
       "acceptance_criteria": [
         "Live eligibility/target rules cite actual qualified review and a versioned policy.",
@@ -5029,7 +5636,7 @@
       "depends_on": [
         "P3-01"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "fasting.start",
@@ -5044,8 +5651,8 @@
         "safety.stop_support"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/FastingDomain/",
-        "Packages/ProductFeatures/Sources/TodayFeature/"
+        "frontend/Packages/ProductCore/Sources/FastingDomain/",
+        "frontend/Packages/ProductFeatures/Sources/TodayFeature/"
       ],
       "acceptance_criteria": [
         "Start/change/end, compact/full display, presets and summaries work offline through durable commands.",
@@ -5059,11 +5666,69 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P3-02-timer-projection/independent-review.md",
+        "evidence/P3-02-timer-projection/independent-test.md",
+        "evidence/P3-02-session-domain/independent-review.md",
+        "evidence/P3-02-session-domain/independent-test.md",
+        "evidence/P3-02-session-history-validation/independent-review.md",
+        "evidence/P3-02-session-history-validation/independent-test.md",
+        "evidence/P3-02-clock-observation/independent-review.md",
+        "evidence/P3-02-clock-observation/independent-test.md",
+        "evidence/P3-02-clock-review-latch/independent-review.md",
+        "evidence/P3-02-clock-review-latch/independent-test.md",
+        "evidence/P3-02-running-timer-view/independent-review.md",
+        "evidence/P3-02-running-timer-view/independent-test.md"
+      ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Pure domain and standalone timer view passed bounded checks. Real-data storage/recovery, persisted latch and safe-stop integration, eligibility, app wiring and P2/P3 gates remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P3-02-timer-projection",
+          "scope": "Pure timestamp-based elapsed and optional target projection, not a live fast.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-02-timer-projection/independent-review.md",
+          "handoff": "docs/handoffs/P3-02-timer-projection.md"
+        },
+        {
+          "task_id": "P3-02-session-domain",
+          "scope": "Pure individual session state and explicit early stopping.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-02-session-domain/independent-review.md",
+          "handoff": "docs/handoffs/P3-02-session-domain.md"
+        },
+        {
+          "task_id": "P3-02-session-history-validation",
+          "scope": "Pure workspace-level half-open interval and single-active validation.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-02-session-history-validation/independent-review.md",
+          "handoff": "docs/handoffs/P3-02-session-history-validation.md"
+        },
+        {
+          "task_id": "P3-02-clock-observation",
+          "scope": "Pure sampled backward-clock observation; caller must handle warning.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-02-clock-observation/independent-review.md",
+          "handoff": "docs/handoffs/P3-02-clock-observation.md"
+        },
+        {
+          "task_id": "P3-02-clock-review-latch",
+          "scope": "Pure sampled-clock review latch, not a persisted or bound recovery flow.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-02-clock-review-latch/independent-review.md",
+          "handoff": "docs/handoffs/P3-02-clock-review-latch.md"
+        },
+        {
+          "task_id": "P3-02-running-timer-view",
+          "scope": "Standalone synthetic running-timer view with accessible End action.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-02-running-timer-view/independent-review.md",
+          "handoff": "docs/handoffs/P3-02-running-timer-view.md"
+        }
+      ]
     },
     {
       "id": "P3-03",
@@ -5085,8 +5750,8 @@
         "fasting.edit_completed"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/FastingDomain/",
-        "Packages/ProductFeatures/Sources/MeFeature/"
+        "frontend/Packages/ProductCore/Sources/FastingDomain/",
+        "frontend/Packages/ProductFeatures/Sources/MeFeature/"
       ],
       "acceptance_criteria": [
         "Integrate P3-06 local commands with server revision preconditions, duplicate delivery and concurrent device changes without a second domain model.",
@@ -5138,8 +5803,8 @@
         "enh.notification_budget"
       ],
       "owned_areas": [
-        "Packages/ProductPlatform/Sources/SurfaceIntegration/",
-        "Packages/ProductFeatures/Sources/AccountFeature/"
+        "frontend/Packages/ProductPlatform/Sources/SurfaceIntegration/",
+        "frontend/Packages/ProductFeatures/Sources/AccountFeature/"
       ],
       "acceptance_criteria": [
         "Local reminders follow selected days, quiet hours, timezone policy and user budget.",
@@ -5199,8 +5864,8 @@
         "enh.local_guest"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Tests/",
-        "Apps/",
+        "frontend/Packages/ProductCore/Tests/",
+        "frontend/Apps/",
         "evidence/"
       ],
       "acceptance_criteria": [
@@ -5277,8 +5942,8 @@
         "habits.daily_recap"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/HabitsDomain/",
-        "Packages/ProductFeatures/Sources/SharedLogging/"
+        "frontend/Packages/ProductCore/Sources/HabitsDomain/",
+        "frontend/Packages/ProductFeatures/Sources/SharedLogging/"
       ],
       "acceptance_criteria": [
         "Selected pillars, reviewed goals, hydration entries/history and mood/restoration are editable.",
@@ -5317,12 +5982,13 @@
         "integration.manual_fallback"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/HabitsDomain/",
-        "Packages/ProductFeatures/Sources/SharedLogging/"
+        "frontend/Packages/ProductCore/Sources/HabitsDomain/",
+        "frontend/Packages/ProductFeatures/Sources/SharedLogging/"
       ],
       "acceptance_criteria": [
         "Supported manual measurements and optional weight goals preserve units, timestamps and source.",
-        "Timeline edits/deletions update derived daily views exactly once."
+        "Timeline edits/deletions update derived daily views exactly once.",
+        "A guest can omit or hide weight as part of their routine; a later voluntary weigh-in or measurement correction uses the same source-labeled ledger."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -5358,8 +6024,8 @@
         "integration.resync_deduplicate"
       ],
       "owned_areas": [
-        "Packages/ProductPlatform/Sources/HealthIntegration/",
-        "Packages/ProductData/"
+        "frontend/Packages/ProductPlatform/Sources/HealthIntegration/",
+        "frontend/Packages/ProductData/"
       ],
       "acceptance_criteria": [
         "Imports, source priorities, anchors/deletions and confirmed write jobs pass framework integration tests.",
@@ -5378,8 +6044,12 @@
       "qa_case_ids": [
         "Q-DATA-09"
       ],
-      "security_case_ids": [],
-      "security_control_ids": []
+      "security_case_ids": [
+        "ST-14"
+      ],
+      "security_control_ids": [
+        "SEC-018"
+      ]
     },
     {
       "id": "P4-04",
@@ -5400,8 +6070,8 @@
         "integration.partner_sources"
       ],
       "owned_areas": [
-        "Backend/supabase/functions/",
-        "Packages/ProductPlatform/Sources/HealthIntegration/"
+        "backend/supabase/functions/",
+        "frontend/Packages/ProductPlatform/Sources/HealthIntegration/"
       ],
       "acceptance_criteria": [
         "Real developer access, scopes, terms and current response fixtures are verified for both partners.",
@@ -5419,7 +6089,9 @@
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [
+        "SEC-019"
+      ]
     },
     {
       "id": "P4-05",
@@ -5452,8 +6124,8 @@
         "habits.daily_recap"
       ],
       "owned_areas": [
-        "Packages/",
-        "Backend/supabase/tests/",
+        "frontend/Packages/",
+        "backend/supabase/tests/",
         "evidence/"
       ],
       "acceptance_criteria": [
@@ -5485,7 +6157,10 @@
       "security_case_ids": [
         "ST-14"
       ],
-      "security_control_ids": []
+      "security_control_ids": [
+        "SEC-018",
+        "SEC-019"
+      ]
     },
     {
       "id": "P5-01",
@@ -5517,9 +6192,9 @@
         "enh.estimate_uncertainty"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/NutritionDomain/",
-        "Packages/ProductData/",
-        "Backend/supabase/functions/"
+        "frontend/Packages/ProductCore/Sources/NutritionDomain/",
+        "frontend/Packages/ProductData/",
+        "backend/supabase/functions/"
       ],
       "acceptance_criteria": [
         "Meal/component/portion values preserve source and estimate state.",
@@ -5573,12 +6248,13 @@
         "enh.tracking_modes"
       ],
       "owned_areas": [
-        "Packages/ProductFeatures/Sources/FoodFeature/",
-        "Packages/ProductCore/Sources/NutritionDomain/"
+        "frontend/Packages/ProductFeatures/Sources/FoodFeature/",
+        "frontend/Packages/ProductCore/Sources/NutritionDomain/"
       ],
       "acceptance_criteria": [
         "Photo/text/barcode/manual/repeat entry have review/cancel/edit and unavailable states.",
-        "Saved meal relogs and natural-language correction previews create correct new IDs/revisions."
+        "Saved meal relogs and natural-language correction previews create correct new IDs/revisions.",
+        "A guest can relog a familiar meal, edit its portion and reopen the saved record after termination in airplane mode, without changing the saved template unless explicitly chosen."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -5622,9 +6298,9 @@
         "enh.budget_controls"
       ],
       "owned_areas": [
-        "Backend/supabase/functions/",
-        "Packages/ProductPlatform/Sources/Intelligence/",
-        "Packages/ProductData/Sources/Media/",
+        "backend/supabase/functions/",
+        "frontend/Packages/ProductPlatform/Sources/Intelligence/",
+        "frontend/Packages/ProductData/Sources/Media/",
         "Contracts/"
       ],
       "acceptance_criteria": [
@@ -5644,8 +6320,18 @@
       "qa_case_ids": [
         "Q-AI-09"
       ],
-      "security_case_ids": [],
-      "security_control_ids": []
+      "security_case_ids": [
+        "ST-10",
+        "ST-13",
+        "ST-15",
+        "ST-16"
+      ],
+      "security_control_ids": [
+        "SEC-017",
+        "SEC-020",
+        "SEC-021",
+        "SEC-022"
+      ]
     },
     {
       "id": "P5-04",
@@ -5670,9 +6356,9 @@
         "enh.tracking_modes"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/NutritionDomain/",
-        "Packages/ProductCore/Sources/GuidanceDomain/",
-        "Packages/ProductFeatures/Sources/FoodFeature/"
+        "frontend/Packages/ProductCore/Sources/NutritionDomain/",
+        "frontend/Packages/ProductCore/Sources/GuidanceDomain/",
+        "frontend/Packages/ProductFeatures/Sources/FoodFeature/"
       ],
       "acceptance_criteria": [
         "Target and score formulas are independently documented and actually reviewed.",
@@ -5808,8 +6494,8 @@
         "progress.recent_fasts"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/ProgressDomain/",
-        "Packages/ProductFeatures/Sources/MeFeature/"
+        "frontend/Packages/ProductCore/Sources/ProgressDomain/",
+        "frontend/Packages/ProductFeatures/Sources/MeFeature/"
       ],
       "acceptance_criteria": [
         "All retained records are reachable through date ranges, day details and source-aware ledgers.",
@@ -5853,8 +6539,8 @@
         "progress.chart_customization"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/ProgressDomain/",
-        "Packages/ProductFeatures/Sources/MeFeature/"
+        "frontend/Packages/ProductCore/Sources/ProgressDomain/",
+        "frontend/Packages/ProductFeatures/Sources/MeFeature/"
       ],
       "acceptance_criteria": [
         "Protein/water/biometric graphs reconcile with underlying records and effective goal versions.",
@@ -5892,8 +6578,8 @@
         "enh.weekly_review"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/ProgressDomain/",
-        "Packages/ProductCore/Sources/GuidanceDomain/"
+        "frontend/Packages/ProductCore/Sources/ProgressDomain/",
+        "frontend/Packages/ProductCore/Sources/GuidanceDomain/"
       ],
       "acceptance_criteria": [
         "Insight rules require explicit sample coverage and reviewed wording.",
@@ -5943,13 +6629,14 @@
         "enh.accessibility"
       ],
       "owned_areas": [
-        "Packages/",
-        "Apps/",
+        "frontend/Packages/",
+        "frontend/Apps/",
         "evidence/"
       ],
       "acceptance_criteria": [
         "Charts, exported fixtures and ledgers reconcile after edits/source deletions/time changes.",
-        "Large history, scrubbing, VoiceOver and large text meet the declared quality targets."
+        "Large history, scrubbing, VoiceOver and large text meet the declared quality targets.",
+        "Exercise a local week of optional weight, meal and habit records without fasting, identity or network. Explain sparse, corrected and hidden weight displays using the accessible timeline and the same source records."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -5993,8 +6680,8 @@
         "enh.award_visibility"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/MotivationDomain/",
-        "Packages/ProductFeatures/Sources/MeFeature/",
+        "frontend/Packages/ProductCore/Sources/MotivationDomain/",
+        "frontend/Packages/ProductFeatures/Sources/MeFeature/",
         "Resources/"
       ],
       "acceptance_criteria": [
@@ -6035,8 +6722,8 @@
         "enh.weekly_consistency"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/MotivationDomain/",
-        "Packages/ProductFeatures/Sources/MeFeature/"
+        "frontend/Packages/ProductCore/Sources/MotivationDomain/",
+        "frontend/Packages/ProductFeatures/Sources/MeFeature/"
       ],
       "acceptance_criteria": [
         "The documented gap streak and planned-week consistency are separately labeled and tested.",
@@ -6086,10 +6773,10 @@
         "notifications.guidance"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/MotivationDomain/",
-        "Backend/supabase/",
-        "Packages/ProductFeatures/Sources/ExploreFeature/",
-        "Packages/ProductFeatures/Sources/MeFeature/"
+        "frontend/Packages/ProductCore/Sources/MotivationDomain/",
+        "backend/supabase/",
+        "frontend/Packages/ProductFeatures/Sources/ExploreFeature/",
+        "frontend/Packages/ProductFeatures/Sources/MeFeature/"
       ],
       "acceptance_criteria": [
         "Versioned challenge membership and qualifying actions respect join/start/end/repeat rules.",
@@ -6128,9 +6815,9 @@
         "challenge.friends"
       ],
       "owned_areas": [
-        "Backend/supabase/",
-        "Packages/ProductFeatures/Sources/ExploreFeature/",
-        "Packages/ProductFeatures/Sources/MeFeature/"
+        "backend/supabase/",
+        "frontend/Packages/ProductFeatures/Sources/ExploreFeature/",
+        "frontend/Packages/ProductFeatures/Sources/MeFeature/"
       ],
       "acceptance_criteria": [
         "Invites are scoped, expiring, revocable and require explicit authenticated acceptance.",
@@ -6147,8 +6834,12 @@
       "evidence": [],
       "handoff": null,
       "qa_case_ids": [],
-      "security_case_ids": [],
-      "security_control_ids": []
+      "security_case_ids": [
+        "ST-21"
+      ],
+      "security_control_ids": [
+        "SEC-030"
+      ]
     },
     {
       "id": "P7-05",
@@ -6182,8 +6873,8 @@
         "enh.weekly_consistency"
       ],
       "owned_areas": [
-        "Packages/",
-        "Backend/supabase/tests/",
+        "frontend/Packages/",
+        "backend/supabase/tests/",
         "evidence/"
       ],
       "acceptance_criteria": [
@@ -6242,9 +6933,9 @@
         "enh.meal_memory"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/GuidanceDomain/",
-        "Packages/ProductFeatures/Sources/ExploreFeature/",
-        "Packages/ProductData/"
+        "frontend/Packages/ProductCore/Sources/GuidanceDomain/",
+        "frontend/Packages/ProductFeatures/Sources/ExploreFeature/",
+        "frontend/Packages/ProductData/"
       ],
       "acceptance_criteria": [
         "Preference memory and temporary constraints are inspectable, editable and purpose-scoped.",
@@ -6289,13 +6980,14 @@
         "enh.weekly_review"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/GuidanceDomain/",
-        "Packages/ProductFeatures/Sources/TodayFeature/",
-        "Packages/ProductFeatures/Sources/ExploreFeature/"
+        "frontend/Packages/ProductCore/Sources/GuidanceDomain/",
+        "frontend/Packages/ProductFeatures/Sources/TodayFeature/",
+        "frontend/Packages/ProductFeatures/Sources/ExploreFeature/"
       ],
       "acceptance_criteria": [
         "A review offers a bounded explainable proposal with coverage and rule version.",
-        "Accept/edit/decline are explicit; rejected or stale proposals never mutate the plan."
+        "Accept/edit/decline are explicit; rejected or stale proposals never mutate the plan.",
+        "A weekly review for an elective non-fasting or maintenance routine keeps or adjusts the user's chosen routine with one optional next action and no compensatory suggestion after a break."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -6339,10 +7031,10 @@
         "enh.coaching_tone"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/GuidanceDomain/",
-        "Packages/ProductPlatform/Sources/Intelligence/",
-        "Packages/ProductFeatures/Sources/ExploreFeature/",
-        "Backend/supabase/functions/"
+        "frontend/Packages/ProductCore/Sources/GuidanceDomain/",
+        "frontend/Packages/ProductPlatform/Sources/Intelligence/",
+        "frontend/Packages/ProductFeatures/Sources/ExploreFeature/",
+        "backend/supabase/functions/"
       ],
       "acceptance_criteria": [
         "Coach uses only permitted context and reviewed tools; plan changes use user-approved commands.",
@@ -6359,8 +7051,17 @@
       "evidence": [],
       "handoff": null,
       "qa_case_ids": [],
-      "security_case_ids": [],
-      "security_control_ids": []
+      "security_case_ids": [
+        "ST-13",
+        "ST-16",
+        "ST-17"
+      ],
+      "security_control_ids": [
+        "SEC-017",
+        "SEC-021",
+        "SEC-022",
+        "SEC-023"
+      ]
     },
     {
       "id": "P8-04",
@@ -6385,8 +7086,8 @@
       ],
       "owned_areas": [
         "Resources/",
-        "Packages/ProductFeatures/Sources/ExploreFeature/",
-        "Backend/supabase/"
+        "frontend/Packages/ProductFeatures/Sources/ExploreFeature/",
+        "backend/supabase/"
       ],
       "acceptance_criteria": [
         "Launch articles/audio/video have original rights, qualified review, captions/transcripts and version metadata.",
@@ -6433,8 +7134,8 @@
         "safety.independent_claims"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/GuidanceDomain/",
-        "Packages/ProductFeatures/Sources/TodayFeature/",
+        "frontend/Packages/ProductCore/Sources/GuidanceDomain/",
+        "frontend/Packages/ProductFeatures/Sources/TodayFeature/",
         "Resources/"
       ],
       "acceptance_criteria": [
@@ -6469,7 +7170,6 @@
         "P8-03",
         "P8-04",
         "P8-05",
-        "P9-02",
         "P7-03",
         "P8-07"
       ],
@@ -6495,11 +7195,11 @@
       ],
       "owned_areas": [
         "Contracts/",
-        "Packages/",
+        "frontend/Packages/",
         "evidence/"
       ],
       "acceptance_criteria": [
-        "Changed circumstances propagate to recommendations, reminders, Watch and challenge eligibility.",
+        "Changed circumstances propagate to phone recommendations, reminders and challenge eligibility; shared projection fixtures preserve the phone authority and availability boundaries expected by Watch.",
         "Sparse data, refused requests, removed memory, revoked consent and unavailable models behave as specified."
       ],
       "specifications": [
@@ -6547,7 +7247,8 @@
         "Q-PLAN-04",
         "Q-ONB-05",
         "Q-COACH-06",
-        "Q-PROG-05"
+        "Q-PROG-05",
+        "Q-ONB-03"
       ],
       "security_case_ids": [
         "ST-13",
@@ -6576,8 +7277,8 @@
         "ios.lock_screen_widgets"
       ],
       "owned_areas": [
-        "Apps/iOS/FastingWidgets/",
-        "Packages/ProductPlatform/Sources/SurfaceIntegration/"
+        "frontend/Apps/iOS/FastingWidgets/",
+        "frontend/Packages/ProductPlatform/Sources/SurfaceIntegration/"
       ],
       "acceptance_criteria": [
         "Supported Home/Lock Screen families show approved live or stale state using minimal shared data.",
@@ -6618,8 +7319,8 @@
         "enh.watch_queue"
       ],
       "owned_areas": [
-        "Apps/watchOS/",
-        "Packages/ProductPlatform/Sources/WatchBridge/"
+        "frontend/Apps/watchOS/",
+        "frontend/Packages/ProductPlatform/Sources/WatchBridge/"
       ],
       "acceptance_criteria": [
         "Watch controls use phone-authoritative idempotent commands and show pending versus confirmed state.",
@@ -6659,8 +7360,8 @@
         "ios.quick_logging_controls"
       ],
       "owned_areas": [
-        "Packages/ProductPlatform/Sources/SurfaceIntegration/",
-        "Apps/iOS/"
+        "frontend/Packages/ProductPlatform/Sources/SurfaceIntegration/",
+        "frontend/Apps/iOS/"
       ],
       "acceptance_criteria": [
         "Start/end/status and supported meal-entry controls route through canonical domain validation.",
@@ -6699,8 +7400,8 @@
         "enh.live_activity"
       ],
       "owned_areas": [
-        "Apps/iOS/FastingWidgets/",
-        "Packages/ProductPlatform/Sources/SurfaceIntegration/"
+        "frontend/Apps/iOS/FastingWidgets/",
+        "frontend/Packages/ProductPlatform/Sources/SurfaceIntegration/"
       ],
       "acceptance_criteria": [
         "Activity lifecycle, duration limit, cancellation and privacy states are explicit.",
@@ -6734,7 +7435,8 @@
       "depends_on": [
         "P9-02",
         "P9-03",
-        "P4-04"
+        "P4-04",
+        "P8-06"
       ],
       "state": "planned",
       "mandatory": true,
@@ -6749,12 +7451,13 @@
         "enh.live_activity"
       ],
       "owned_areas": [
-        "Apps/",
+        "frontend/Apps/",
         "evidence/"
       ],
       "acceptance_criteria": [
         "Named real-device/OS/Watch combinations cover required controls, stale state, lock and offline behavior.",
-        "Extensions cannot bypass eligibility, privacy, user identity or duplicate-command protections."
+        "Extensions cannot bypass eligibility, privacy, user identity or duplicate-command protections.",
+        "Signed real Watch tests verify P8 eligibility and applicable context changes on the current, locked, offline and reconnected surfaces. Start and goal edits rely on current phone policy, and End remains available for the identified active session subject to identity, generation and session checks."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -6783,13 +7486,16 @@
         "Q-APPLE-05",
         "Q-APPLE-06",
         "Q-APPLE-07",
-        "Q-APPLE-08"
+        "Q-APPLE-08",
+        "Q-ONB-03",
+        "Q-PLAN-03"
       ],
       "security_case_ids": [
         "ST-04"
       ],
       "security_control_ids": [
-        "SEC-031"
+        "SEC-031",
+        "SEC-007"
       ]
     },
     {
@@ -6959,7 +7665,7 @@
       "requirement_ids": [],
       "owned_areas": [
         "docs/security-and-privacy.md",
-        "Backend/",
+        "backend/",
         "evidence/"
       ],
       "acceptance_criteria": [
@@ -7094,13 +7800,14 @@
         "enh.accessibility"
       ],
       "owned_areas": [
-        "Apps/",
-        "Packages/",
+        "frontend/Apps/",
+        "frontend/Packages/",
         "evidence/"
       ],
       "acceptance_criteria": [
         "Minimum/supporting device matrix, accessibility, long history, migration and recovery suites pass.",
-        "Performance/AI quality targets are met on named builds or the release remains gated."
+        "Performance/AI quality targets are met on named builds or the release remains gated.",
+        "Complete and independently review the deferred P0-NAV-13 physical iPhone VoiceOver walkthrough, including focus after sheet or tab changes, safe End and readable data statuses."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -7278,7 +7985,8 @@
       "acceptance_criteria": [
         "Actual qualified reviews, privacy/territory decisions and beta findings are resolved.",
         "Store metadata, age rating, support, privacy disclosures and reviewer access match the shipped build.",
-        "The multiweek product study reports logging effort, reminder burden, explanation comprehension and return-after-break observations, with consent, denominators, attrition and no clinical efficacy inference."
+        "The multiweek product study reports logging effort, reminder burden, explanation comprehension and return-after-break observations, with consent, denominators, attrition and no clinical efficacy inference.",
+        "Review the dated task comparison or document which comparisons lack equivalent access or evidence; keep public wording within measured tasks and tested build."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -7313,14 +8021,15 @@
         "enh.budget_controls"
       ],
       "owned_areas": [
-        "Backend/",
+        "backend/",
         ".github/workflows/",
         "docs/",
         "evidence/"
       ],
       "acceptance_criteria": [
         "Budget/capacity alerts, kill switches, safe migrations/rollback and support ownership are exercised.",
-        "Release actions use the authorized environment and record external distribution results accurately."
+        "Release actions use the authorized environment and record external distribution results accurately.",
+        "A rollout/rollback rehearsal keeps supported local End fast and export usable with remote processing disabled and preserves server-side data-erasure fences across compatible versions."
       ],
       "specifications": [
         "docs/implementation-plan.md",
@@ -7363,11 +8072,11 @@
         "medication.history_weight"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/MedicationDomain/",
-        "Packages/ProductData/Sources/Persistence/",
-        "Packages/ProductFeatures/Sources/MedsFeature/",
-        "Packages/ProductFeatures/Sources/MeFeature/",
-        "Packages/ProductFeatures/Sources/AccountFeature/"
+        "frontend/Packages/ProductCore/Sources/MedicationDomain/",
+        "frontend/Packages/ProductData/Sources/Persistence/",
+        "frontend/Packages/ProductFeatures/Sources/MedsFeature/",
+        "frontend/Packages/ProductFeatures/Sources/MeFeature/",
+        "frontend/Packages/ProductFeatures/Sources/AccountFeature/"
       ],
       "acceptance_criteria": [
         "Mode/courses/dose/symptom/history flows preserve timestamps, explicit units, revisions and unknown states locally.",
@@ -7503,10 +8212,10 @@
         "medication.education"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/MedicationDomain/",
-        "Packages/ProductFeatures/Sources/ExploreFeature/",
+        "frontend/Packages/ProductCore/Sources/MedicationDomain/",
+        "frontend/Packages/ProductFeatures/Sources/ExploreFeature/",
         "Resources/",
-        "Packages/ProductFeatures/Sources/MedsFeature/"
+        "frontend/Packages/ProductFeatures/Sources/MedsFeature/"
       ],
       "acceptance_criteria": [
         "Original reviewed medication learning is discoverable without prescribing or missed-dose advice.",
@@ -7583,7 +8292,12 @@
         "evidence/P0-07-product-roadmap/contract-review.json",
         "evidence/P0-07-product-roadmap/qa-review.json",
         "evidence/P0-07-product-roadmap/change-summary.json",
-        "evidence/P0-07-product-roadmap/sources.json"
+        "evidence/P0-07-product-roadmap/sources.json",
+        "evidence/P0-07-frontend-backend-layout/independent-checks.json",
+        "evidence/P0-07-map-regressions/independent-review.json",
+        "evidence/P0-07-map-regressions/independent-test.txt",
+        "evidence/P0-07-validator-current/independent-review.json",
+        "evidence/P0-07-validator-current/independent-test.txt"
       ],
       "handoff": "docs/handoffs/P0-07-product-roadmap.md",
       "qa_case_ids": [],
@@ -7611,6 +8325,29 @@
           "archive": "evidence/P0-07-validator-mutation/frozen-inputs.zip",
           "limits": "Full phase/native acceptance remains blocked; later work-ledger bookkeeping follows this frozen-input checkpoint."
         }
+      ],
+      "component_reviews": [
+        {
+          "task_id": "P0-07-frontend-backend-layout",
+          "scope": "Production directory boundary and ownership validation only.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-07-frontend-backend-layout/independent-checks.json",
+          "handoff": "docs/handoffs/P0-07-frontend-backend-layout.md"
+        },
+        {
+          "task_id": "P0-07-map-regressions",
+          "scope": "Canonical interactive map renderer and browser Security journey independently checked. Scoped runner reported 21/21.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-07-map-regressions/independent-review.json",
+          "handoff": "docs/handoffs/P0-07-map-regressions.md"
+        },
+        {
+          "task_id": "P0-07-validator-current",
+          "scope": "Frozen planning validator and 59 regressions plus a scoped 168/170 mutation result.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-07-validator-current/independent-review.json",
+          "handoff": "docs/handoffs/P0-07-validator-current.md"
+        }
       ]
     },
     {
@@ -7625,7 +8362,7 @@
         "P3-02",
         "P2-01"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "fasting.edit_active_start",
@@ -7633,9 +8370,9 @@
         "fasting.edit_completed"
       ],
       "owned_areas": [
-        "Packages/ProductCore/Sources/FastingDomain/",
-        "Packages/ProductFeatures/Sources/MeFeature/",
-        "Packages/ProductData/Sources/Persistence/"
+        "frontend/Packages/ProductCore/Sources/FastingDomain/",
+        "frontend/Packages/ProductFeatures/Sources/MeFeature/",
+        "frontend/Packages/ProductData/Sources/Persistence/"
       ],
       "acceptance_criteria": [
         "Local active/completed edits, backfill and deletion/undo preserve ordered nonoverlapping intervals, timezone provenance and truthful actual timestamps.",
@@ -7650,7 +8387,16 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P3-06-history-correction/independent-review.md",
+        "evidence/P3-06-history-correction/independent-test.md",
+        "evidence/P3-06-civil-time-resolution/independent-review.md",
+        "evidence/P3-06-civil-time-resolution/independent-test.md",
+        "evidence/P3-06-correction-view/independent-review.md",
+        "evidence/P3-06-correction-view/independent-test.md",
+        "evidence/P3-06-history-view/independent-review.md",
+        "evidence/P3-06-history-view/independent-test.md"
+      ],
       "handoff": null,
       "qa_case_ids": [
         "Q-EDIT-01",
@@ -7660,7 +8406,38 @@
         "Q-TIM-10"
       ],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "component_reviews": [
+        {
+          "task_id": "P3-06-history-correction-domain",
+          "scope": "Pure active-start and completed-interval correction with stale-value and overlap validation.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-06-history-correction/independent-review.md",
+          "handoff": "docs/handoffs/P3-06-history-correction.md"
+        },
+        {
+          "task_id": "P3-06-civil-time-resolution",
+          "scope": "Bounded local civil-time resolution with explicit offset selection and revalidation.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-06-civil-time-resolution/independent-review.md",
+          "handoff": "docs/handoffs/P3-06-civil-time-resolution.md"
+        },
+        {
+          "task_id": "P3-06-correction-view",
+          "scope": "Standalone local-time correction view with explicit choices, clock warning and proposal callbacks; no durable save.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-06-correction-view/independent-review.md",
+          "handoff": "docs/handoffs/P3-06-correction-view.md"
+        },
+        {
+          "task_id": "P3-06-history-view",
+          "scope": "Standalone history list and selection flow using supplied sessions; no app integration or durable save.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-06-history-view/independent-review.md",
+          "handoff": "docs/handoffs/P3-06-history-view.md"
+        }
+      ],
+      "blocker": "Correction domain, civil-time resolver, standalone view and history selection passed bounded checks. Commit-time clock/revision authorization, durable local persistence, backfill, delete/undo and app integration remain open."
     },
     {
       "id": "P3-07",
@@ -7698,8 +8475,8 @@
         "enh.local_guest"
       ],
       "owned_areas": [
-        "Apps/",
-        "Packages/ProductCore/Tests/",
+        "frontend/Apps/",
+        "frontend/Packages/ProductCore/Tests/",
         "evidence/P3-07/"
       ],
       "acceptance_criteria": [
@@ -7792,7 +8569,9 @@
         "definition": "docs/quality-and-testing.md",
         "contributing_work_packages": [
           "P3-05",
-          "P10-03"
+          "P10-03",
+          "P9-05",
+          "P8-06"
         ],
         "final_review_package": "P10-03",
         "review_role": "QA",
@@ -8074,7 +8853,8 @@
           "P3-05",
           "P8-06",
           "P10-03",
-          "P3-07"
+          "P3-07",
+          "P9-05"
         ],
         "final_review_package": "P10-03",
         "review_role": "QA",
@@ -8894,7 +9674,8 @@
         "definition": "docs/quality-and-testing.md",
         "contributing_work_packages": [
           "P2-05",
-          "P10-03"
+          "P10-03",
+          "P2-01"
         ],
         "final_review_package": "P10-03",
         "review_role": "QA",
@@ -9117,7 +9898,8 @@
         "id": "Q-A11Y-05",
         "definition": "docs/quality-and-testing.md",
         "contributing_work_packages": [
-          "P10-03"
+          "P10-03",
+          "P1-03"
         ],
         "final_review_package": "P10-03",
         "review_role": "QA",
@@ -9466,7 +10248,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P1-06",
-          "P10-02"
+          "P10-02",
+          "P2-01"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9478,7 +10261,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P1-06",
-          "P10-02"
+          "P10-02",
+          "P2-01"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9493,7 +10277,8 @@
           "P9-05",
           "P10-02",
           "P4-06",
-          "P4-07"
+          "P4-07",
+          "P1-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9567,7 +10352,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P5-05",
-          "P10-02"
+          "P10-02",
+          "P5-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9593,7 +10379,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P2-05",
-          "P10-02"
+          "P10-02",
+          "P2-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9606,7 +10393,10 @@
         "contributing_work_packages": [
           "P5-05",
           "P8-06",
-          "P10-02"
+          "P10-02",
+          "P2-04",
+          "P5-03",
+          "P8-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9618,7 +10408,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P4-05",
-          "P10-02"
+          "P10-02",
+          "P4-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9631,7 +10422,8 @@
         "contributing_work_packages": [
           "P5-05",
           "P10-02",
-          "P8-07"
+          "P8-07",
+          "P5-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9644,7 +10436,9 @@
         "contributing_work_packages": [
           "P5-05",
           "P8-06",
-          "P10-02"
+          "P10-02",
+          "P5-03",
+          "P8-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9658,7 +10452,8 @@
           "P5-05",
           "P8-06",
           "P10-02",
-          "P8-07"
+          "P8-07",
+          "P8-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9683,7 +10478,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P2-05",
-          "P10-02"
+          "P10-02",
+          "P2-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9695,7 +10491,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P2-05",
-          "P10-02"
+          "P10-02",
+          "P2-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9709,7 +10506,8 @@
           "P7-05",
           "P10-02",
           "P4-06",
-          "P4-07"
+          "P4-07",
+          "P7-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9806,7 +10604,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P1-06",
-          "P4-06"
+          "P4-06",
+          "P2-01"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9828,7 +10627,8 @@
         "id": "SEC-006",
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
-          "P1-06"
+          "P1-06",
+          "P2-01"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9839,7 +10639,9 @@
         "id": "SEC-007",
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
-          "P1-06"
+          "P1-06",
+          "P1-03",
+          "P9-05"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9942,7 +10744,8 @@
         "contributing_work_packages": [
           "P2-05",
           "P4-06",
-          "P4-07"
+          "P4-07",
+          "P2-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9953,7 +10756,10 @@
         "id": "SEC-017",
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
-          "P2-05"
+          "P2-05",
+          "P2-04",
+          "P5-03",
+          "P8-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9964,7 +10770,9 @@
         "id": "SEC-018",
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
-          "P2-05"
+          "P2-05",
+          "P4-03",
+          "P4-05"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9975,7 +10783,9 @@
         "id": "SEC-019",
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
-          "P2-05"
+          "P2-05",
+          "P4-04",
+          "P4-05"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9986,7 +10796,8 @@
         "id": "SEC-020",
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
-          "P5-05"
+          "P5-05",
+          "P5-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -9998,7 +10809,9 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P5-05",
-          "P8-07"
+          "P8-07",
+          "P5-03",
+          "P8-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -10009,7 +10822,9 @@
         "id": "SEC-022",
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
-          "P5-05"
+          "P5-05",
+          "P5-03",
+          "P8-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -10021,7 +10836,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P5-05",
-          "P8-07"
+          "P8-07",
+          "P8-03"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -10054,7 +10870,8 @@
         "id": "SEC-026",
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
-          "P10-02"
+          "P10-02",
+          "P2-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -10067,7 +10884,8 @@
         "contributing_work_packages": [
           "P10-02",
           "P4-06",
-          "P4-07"
+          "P4-07",
+          "P2-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -10079,7 +10897,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P10-02",
-          "P4-07"
+          "P4-07",
+          "P2-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -10091,7 +10910,8 @@
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
           "P10-02",
-          "P4-07"
+          "P4-07",
+          "P2-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",
@@ -10102,7 +10922,8 @@
         "id": "SEC-030",
         "definition": "docs/security-and-privacy.md",
         "contributing_work_packages": [
-          "P7-05"
+          "P7-05",
+          "P7-04"
         ],
         "final_review_package": "P10-02",
         "review_role": "SECURITY",

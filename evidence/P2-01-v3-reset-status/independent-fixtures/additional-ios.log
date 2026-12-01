@@ -1,0 +1,18 @@
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|9e2a0cc7-8368-4eec-a25b-924338c23a6b 
+RUN status 0 ERROR|unavailable 
+CORRUPTION_REFUSED_AND_PRESERVED missing-locator
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|b55ccb6b-b485-4803-a927-6c1a4921719a 
+RUN reset 0 RESET_COMMITTED 
+RUN status 0 ERROR|invalidState 
+CORRUPTION_REFUSED_AND_PRESERVED active-v1
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|03e6aca7-a253-4491-b507-57874badfc8f 
+RUN status 0 ERROR|unavailable 
+CORRUPTION_REFUSED_AND_PRESERVED repository-mismatch
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|e2ba649b-b87b-485d-82c9-54a5eb0242ad 
+RUN status 0 ERROR|unavailable 
+CORRUPTION_REFUSED_AND_PRESERVED repository-extra
+TASK_ROOT /Users/tim/Library/Developer/CoreSimulator/Devices/DC84AA8E-E9E8-4B7F-B992-3487549C2645/data/tmp/v3-status-corruption-d6bf5179-065c-4c74-95d1-e296142310b2

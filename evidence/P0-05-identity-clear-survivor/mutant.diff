@@ -1,0 +1,11 @@
+--- baseline/Sources/NavigationUI/NavigationStudyView.swift
++++ mutant/Sources/NavigationUI/NavigationStudyView.swift
+@@ -45,7 +45,7 @@
+     }
+ 
+     func confirmIdentityClear() {
+-        identityClearReview = false
++        identityClearReview = true
+         receiptTask?.cancel()
+         StudyFlowBridge.clearIdentity(navigation: &state, flow: &flow)
+         let operation = receipt.beginReset(studyIdentity: state.studyIdentity)

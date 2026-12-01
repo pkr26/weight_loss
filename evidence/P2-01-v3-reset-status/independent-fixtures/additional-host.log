@@ -1,0 +1,18 @@
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|466d6776-7bd3-4945-833e-bb1d328a71fb 
+RUN status 0 ERROR|unavailable 
+CORRUPTION_REFUSED_AND_PRESERVED missing-locator
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|a74bdc0b-b645-4a70-a49c-fd2f5fd7c7c7 
+RUN reset 0 RESET_COMMITTED 
+RUN status 0 ERROR|invalidState 
+CORRUPTION_REFUSED_AND_PRESERVED active-v1
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|2bcb9cd2-9657-4809-92d4-5a259d6c78d6 
+RUN status 0 ERROR|unavailable 
+CORRUPTION_REFUSED_AND_PRESERVED repository-mismatch
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|e094b2dd-76ba-4689-98a8-bebbdd5b6fa5 
+RUN status 0 ERROR|unavailable 
+CORRUPTION_REFUSED_AND_PRESERVED repository-extra
+TASK_ROOT /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/v3-status-corruption-78cb3210-7e3a-4733-866d-94d0abf44985

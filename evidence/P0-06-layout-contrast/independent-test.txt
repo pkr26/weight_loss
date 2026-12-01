@@ -1,0 +1,47 @@
+P0-06 layout chooser contrast independent test
+2026-11-29 America/Phoenix | macOS 27.0 (26A425) | Xcode 27.2 (27B52)
+GREEN for the approved provisional-layout chooser contrast component.
+
+Disposable iPhone 17e iOS Simulator 27.2 (24B8117).
+Simulator UDID 8F3A2CAD-416D-4AEE-B015-CCE83A25A55D.
+The source snapshot contained 22 checked files. Approved NavigationStudyView.swift
+SHA-256 fbc6c18ef6cd97842cd8c27e49431aef8d1b12e51c38983030d425208507cf0b.
+The installed Release executable and Info.plist matched their prebuilt bytes.
+Both the independent copy and the upstream frozen snapshot still matched the
+original source manifest after the rebuilt Release test.
+
+Appearance and text contrast
+
+Set system Light and Dark individually and cold-launched the Release app at the
+fresh simulator's standard text size. Neither launch used app appearance or
+Dynamic Type overrides. Inspected the two untouched 1170x2532 sRGB captures.
+Both options display both complete lines, with no clipping or overlap.
+Sampled both lines in each option. The dominant opaque glyph and fill colors are:
+
+  Layout A Light  #000000 on #D1D1D1  13.7519:1
+  Layout B Light  #000000 on #D1D1D1  13.7519:1
+  Layout A Dark   #FFFFFF on #404040  10.3684:1
+  Layout B Dark   #FFFFFF on #404040  10.3684:1
+
+All four exceed 4.5:1. Solid sRGB pixels from the specified label regions and
+WCAG relative luminance reproduce the archived results byte-for-byte with:
+
+  swift - evidence/P0-06-layout-contrast/independent-release-light.png evidence/P0-06-layout-contrast/independent-release-dark.png < evidence/P0-06-layout-contrast/independent-contrast-method.swift.txt
+
+The measured colors, regions and coordinates are in independent-contrast.txt.
+
+Targeted native regression
+
+Both authored XCUITest methods were built and run in Release on the same
+simulator. xcodebuild exited 0. The xcresult summary records 2 total, 2 passed,
+zero failed and zero skipped:
+
+  testExplicitLayoutAndSyntheticEndAreDiscoverable
+  testColdOSLinkWaitsForExplicitLayoutChoice
+
+The command, runtime and removal evidence are in independent-transcript.txt.
+The detailed Xcode log and xcresult summary are included. The disposable
+simulator was shut down and deleted and its absence confirmed. Existing devices
+and campaign seeds/clones were never targeted. This is scoped Release simulator
+evidence for the controls and the two regression paths. Wider accessibility,
+participant testing, physical hardware and mutation evidence are separate.

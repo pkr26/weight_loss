@@ -1,0 +1,46 @@
+P0-06 independent integrated native regression
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+The test compiled and ran a fresh frozen copy of Prototypes/Navigation with
+an isolated DerivedData directory. The workspace still matched the scratch
+snapshot byte-for-byte for all 20 tracked build-related prototype files after
+the test. No code edits were made by this independent test.
+
+Key tested source SHA-256:
+24fdb7fd7cc95024a017a562bf317474a4d050af1c00533ec51fb88fdf18f9d0  NativeUITests/NavigationStudyUITests.swift
+57ead7a0fc9aaaf6a4c12bdb5b38f93e52f312b253971cc6ddfcfd242d462b0d  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-integrated.5uYjo81o5r/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-integrated.5uYjo81o5r/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-integrated.5uYjo81o5r/NavigationStudy.xcresult
+
+GREEN. xcodebuild exited 0. xcresult confirms 15 executed, 15 passed, 0 failed,
+0 skipped, and 0 expected failures on the stated simulator. Test methods took
+651.554 seconds. This is one combined suite run of the exact snapshot.
+
+PASS testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview (74.092 s)
+PASS testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline (69.802 s)
+PASS testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft (23.462 s)
+PASS testDataStatusSeparatesMissingZeroQueueAndAcknowledgment (57.262 s)
+PASS testDiscardAndRemoveMedsDropsOnlyUnsavedText (44.881 s)
+PASS testEndRemainsInViewAtLargestAccessibilityTextSize (15.979 s)
+PASS testExplicitLayoutAndSyntheticEndAreDiscoverable (6.466 s)
+PASS testExploreAndMeShowTheSameOriginalStudyAttempt (33.234 s)
+PASS testGlobalAddPreservesDraftAcrossSupportedTabReturn (14.690 s)
+PASS testHiddenMedicationLinkDoesNotEnableTab (12.866 s)
+PASS testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack (86.332 s)
+PASS testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts (84.782 s)
+PASS testSaveAndRemoveMedsPreservesDraftAndRestoresToday (37.518 s)
+PASS testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch (47.179 s)
+PASS testUnavailableLearningShowsReviewTruthAndManualEndRecovery (43.009 s)
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-integrated.5uYjo81o5r/NavigationStudy.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-integrated.5uYjo81o5r/xcodebuild.log
+
+The result covers all 15 authored XCUITests on one simulator runtime.
+Separate criteria govern the broader study protocol, manual accessibility,
+participant findings, physical-device behavior, and whole-phase mutations.

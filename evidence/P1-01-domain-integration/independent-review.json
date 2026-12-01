@@ -1,0 +1,13 @@
+{
+  "reviewer": "/root/scope",
+  "result": "green",
+  "scope": "Local ProductCore linkage, system clock composition and launch test isolation",
+  "source_sha256": {
+    "frontend/project.yml": "10023b4bae164607ed29ec3a1e07f29d5c80c08ad20142ee089896f89d2a7f1b",
+    "frontend/Apps/iOS/FastingApp/AppClock.swift": "d07e3d478e4ed490ac156a455fdd2698dfb65c836ab6948f6d4e6f95342adcfe",
+    "frontend/Apps/iOS/FastingApp/FastingApp.swift": "c05e5fae0fb9320784503eb3a1b04811f5617dd8adc7fbe9b51982f243835caf",
+    "frontend/Apps/iOS/FastingAppUITests/FastingAppLaunchTests.swift": "e59daba4520fedc4ac9b02798684bd87f31886322fe62ae10c902f49f19ab2c7"
+  },
+  "observation": "The clock is injected at the app boundary. The launch test uses main-actor isolation without suppressing concurrency checks.",
+  "follow_up": "Review implausible device clock recovery before real tracking uses SystemClock."
+}

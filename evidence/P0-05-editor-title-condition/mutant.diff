@@ -1,0 +1,11 @@
+--- baseline/Sources/NavigationUI/NavigationStudyView.swift
++++ mutant/Sources/NavigationUI/NavigationStudyView.swift
+@@ -453,7 +453,7 @@
+                             .accessibilityIdentifier("add.food")
+                         Button("Cancel") { session.state.keepDraftAndClose() }
+                     } else if let kind = session.state.editingKind {
+-                        Text(kind == .food ? "Synthetic food draft" : "Synthetic Meds draft").font(.title2)
++                        Text(kind != .food ? "Synthetic food draft" : "Synthetic Meds draft").font(.title2)
+                         Text("Write sample text only. This editor never creates a food or medication record.")
+                         TextField("Synthetic draft text", text: Binding(
+                             get: { session.state.drafts[kind]?.text ?? "" },

@@ -49,13 +49,13 @@ work and all remaining implementation. Later Swift, TypeScript and SQL work need
 appropriate reviewed mutation tools and invariant tests; the Python runner supplies
 no evidence for those languages. See [phase-execution.md](phase-execution.md).
 
-P0 now also contains Swift prototype source. Its 22-scenario CLI invariant suite
-is actual model evidence, while its iOS UI execution and Swift mutation acceptance
-remain separate. The earlier Python planning validator has an additional full
-candidate mutation plan in `config/mutation-plan.P0-existing-validator.json`.
-Both Python plans deliberately declare incomplete phase scope. Swift mutation-tool
-availability/baseline attempts are recorded separately; a failed unmodified
-framework build supplies no mutation kills or valid mutation score.
+P0's recorded Swift host campaign covers 46 CLI scenarios, 80,644 assertions and
+136/136 supported mutations across its five compiled files. Native UI execution
+remains pending. The planning validator has a separate component mutation plan in
+`config/mutation-plan.P0-existing-validator.json`. Both Python plans declare
+incomplete phase scope. Refresh affected reports against current inputs before
+claiming gate evidence. Keep historical component reports tied to their original
+inputs. See [whole-phase qualification](phase-execution.md#qualifying-the-whole-phase).
 
 ## 2. Feature-group traceability
 
@@ -111,7 +111,7 @@ Every row below is a required planned case. Expected results describe proposed b
 | --- | --- | --- | --- |
 | Q-ONB-01 | Fresh install; skip account, devices, weight and optional questions | Suitable local manual food/habits/history/export remain usable; no payment flow; no invented measurements | UI, D / QA |
 | Q-ONB-02 | Interrupt/relaunch after every committed onboarding step | Resume with saved choices; no duplicate profile or unexpected permission prompt | I, UI / IOS |
-| Q-ONB-03 | Choose each reviewed eligibility branch and unknown/prefer-not-to-answer branch | Same approved status reaches Today, plan, Coach, challenges, reminders and Watch; non-fasting route is available | U, UI, C / CLINICAL |
+| Q-ONB-03 | Choose each reviewed eligibility branch and unknown/prefer-not-to-answer branch | Same approved status reaches Today, plan, Coach, challenges, reminders and Watch. The non-fasting route remains available. | U, UI, D, C / CLINICAL |
 | Q-ONB-04 | Deny camera/notifications/Health; continue onboarding and revisit Settings | No blocking loop; clear manual routes; OS status and app preferences are not conflated | UI, D / QA |
 | Q-ONB-05 | Choose non-fasting use voluntarily, switch while a fast is active, then request fasting again | Food/habits/history remain available without weight/calorie pressure; choosing a mode never silently ends an active record; End remains reachable; inappropriate prompts/challenges stay suppressed and returning to fasting obeys current eligibility | U, I, UI, C / CLINICAL + DESIGN |
 | Q-SAFE-01 | Active fast; request immediate stop and report concern in each coaching tone | One End action commits promptly; no lost habit credit, guilt, delay or continue prompt; reviewed escalation copy | U, UI, A, C / CLINICAL |
@@ -138,7 +138,7 @@ Every row below is a required planned case. Expected results describe proposed b
 | Q-EDIT-04 | Edit/delete a completed record counted in charts/challenge/award; undo where offered | Derived current totals reconcile once; achievement-retention/deletion semantics match lifecycle contract; no duplicate award | U, I, UI / QA |
 | Q-PLAN-01 | Change active goal; rename/recolor/delete a saved preset | Actual start unchanged; expected end agrees with new target; deleting preset does not delete history | U, UI / IOS |
 | Q-PLAN-02 | Add planned breaks and future changes; complete weekly review | Correct goal version on each day; planned break satisfies the schedule-based measure without fabricating a fast or preserving the separate gap streak; no retroactive goal manufacture | U, I, UI / QA |
-| Q-PLAN-03 | Accept, edit or decline a schedule proposal with shift/travel constraint | Only approved changes commit; before/after/rationale/effective date shown; decline stops redundant proposal; other channels use new context | U, I, UI, A / DESIGN |
+| Q-PLAN-03 | Accept, edit or decline a schedule proposal with shift/travel constraint | Only approved changes commit. Show before and after, rationale and effective date. Declining stops redundant proposals. Relevant channels, including paired Watch projections, use the new context. | U, I, UI, A, D / DESIGN |
 | Q-PLAN-04 | Add a temporary shift/travel/social constraint; cross DST, expire it, reject a proposal and receive a stale suggestion | Reviewed options show dates/timezone and before/after explanation; only explicit acceptance changes the plan; constraints expire consistently across reminders/coach; no automatic fasting extension, medical inference or repeated declined proposal | U, I, UI, C / QA + CLINICAL |
 
 ### Food, nutrition, habits and estimates
@@ -266,7 +266,7 @@ Security-specific assertions and exact retention/deletion timing are owned by se
 | Q-SYNC-05 | Reset/delete remotely while second device has stale edits offline | Generation/tombstone rules prevent resurrection; correct visible conflict/deletion outcome | U, I, D / SECURITY |
 | Q-SYNC-06 | Disable sync consent; switch accounts; queued changes exist | No disallowed transmission; per-contract queue disposition explicit; no cross-account import | I, UI, D / SECURITY |
 | Q-APPLE-01 | Watch starts/changes goal/edits start/ends/deletes accidental fast online | Same identity and timestamps on phone; supported actions work in native UI; no duplicate event | I, UI, D / IOS |
-| Q-APPLE-02 | Watch unreachable/offline then simultaneous phone action/reconnect | Pending/stale state truthful; converge using conflict contract; exact progress not falsely current | I, D / IOS |
+| Q-APPLE-02 | Watch unreachable/offline, then simultaneous phone action/reconnect. Change active eligibility or an approved planning constraint on the phone before reconnecting. | Pending/stale state is truthful and reconciles under the conflict contract. Start and goal edits require current phone policy. End remains available for the identified active session subject to identity, generation and session checks. Refreshed visible state and controls agree with phone policy. | I, D / IOS |
 | Q-APPLE-03 | Home/Today and Lock Screen widgets idle/active/ended/edited/protected store unavailable; cold/warm links | Correct Today/Me route and privacy; draft preserved; no hidden Meds enablement; stale/pending explained; refresh evaluated within OS limits | I, D / IOS + SECURITY |
 | Q-APPLE-04 | Each supported complication family; end/edit on phone; watch screen locked | Correct state/route and privacy; no promise of per-second refresh beyond platform behavior | D / IOS |
 | Q-APPLE-05 | Siri/Shortcuts Start/End/Status with active/idle/locked/repeated requests | Clear duplicate/no-active/status response; command authorization and privacy consistent | U, I, D / IOS + SECURITY |
@@ -342,6 +342,20 @@ At entry, document intended routine and task burden in voluntary, minimally iden
 
 Report denominators, missing responses, withdrawals, accessibility/device/cuisine limitations and qualitative counterexamples. Compare completion time and correction burden with each participant's initial tasks; summarize helpfulness and voluntary use without claiming causation, superiority, population retention or health benefit. Publish no individual health histories. Withdrawals stop further collection under the consent policy and preserve ordinary app use. Any dangerous misunderstanding, unsafe recommendation, inability to stop, or serious privacy defect stops affected testing and follows the existing incident/review process. Resolve SEV0/SEV1 findings and record which product hypotheses remain unproven before expanding the study or advancing release evidence.
 
+### Task-level comparison with Zero
+
+DESIGN and QA freeze a short comparison protocol before collecting results. Record both app versions, OS/device, region, Zero access tier, permissions, network and starting state. Use matched synthetic histories and comparable task instructions. Rotate app order across sessions and report the learning effect, participant mix and counts. Record a workflow documented only in public sources separately from a hands-on observation. Use authorized access for any comparison requiring a signed-in or paid account.
+
+| Workflow | Measure and finish line | Existing evidence owners |
+| --- | --- | --- |
+| Stop an active fast | Find and invoke End on a compact supported phone at large text sizes and with VoiceOver. Record unassisted completion, elapsed time, navigation steps and whether exactly one end commits. | P3-07 and P3-05 |
+| Use the app while offline | Start/End or log and edit a familiar meal, terminate and relaunch, then inspect saved history. Record unassisted completion, elapsed time, missing/duplicate records and whether local/pending/synced status is understood. | P3-07 and P5-02, reconciled in P6-04 |
+| Repeat or correct a meal | Relog a familiar meal with an altered portion, verify the date, inspect the total, then confirm which saved template changed. Record task time, interventions, incorrect confirmations and template errors. | P5-02/P5-05 and P6-04 |
+| Understand weight progress | Use a sparse history with a corrected source record and inspect the accessible timeline. Check whether the participant can distinguish reported values from derived trends, explain missing days and continue with weight hidden. | P4-02 and P6-02/P6-04 |
+| Return after a break | After a synthetic missed week, keep or change a maintenance or non-fasting routine and dismiss a proposed adjustment. Record unassisted completion, understandable choices, perceived pressure and mistaken compensatory actions. | P7-02/P7-05 and P8-02/P8-06 |
+
+Freeze task-level improvement margins and decision rules after a feasibility pilot and before the comparative evaluation. Report all attempt counts, time distributions, errors, untested tiers and limitations. Keep failed or unavailable tasks visible. A faster flow with worse critical correctness, accessibility or safety requires rework. P10-04 reviews any public comparative wording against the tested task, population and build. A product usability comparison cannot establish greater weight loss or another clinical outcome.
+
 ## 7. Claim review: observation versus clinical evidence
 
 Observed-association copy may say, for example, “On 8 logged days, your recorded energy was higher on days you ate earlier.” It must show coverage and cannot say the schedule caused better metabolism, treated a condition or proves a personalized medical effect. Do not invent the example's actual numbers in production. Missing data, self-report bias, co-occurring behaviors and insufficient sample size must affect whether an insight is shown.
@@ -366,8 +380,8 @@ Gate status is passed, failed, blocked or not run. “Ready with caveats” is n
 | QG5 Food/AI | P5 | All food/protein criteria; deterministic arithmetic; Q-AI fallback/consent/error cases; model cards and held-out results meet frozen proposed targets; named clinical review |
 | QG6 Progress | P6 | All progress criteria; truthful missing data and observational claims; accessible charts/ledgers; representative F-HISTORY performance |
 | QG7 Motivation/social | P7 | All motivation/challenge criteria; original art; rule/version/deletion/idempotency tests; reviewed incentives; opt-in visibility/withdrawal evidence |
-| QG8 Explore/content | P8 | All education and personalization cases; current claim register; content rights/review metadata; unsafe-output/unsupported-model tests; no unauthorized action path |
-| QG9 Apple ecosystem | P9 | Watch/widget/intents/quick-action criteria proven on signed real devices; supported family/OS matrix; privacy and stale-state evidence; no extension schema crash |
+| QG8 Explore/content | P8 | Education, phone personalization and shared-contract cases pass. Verify the current claim register, content rights/review metadata, unsafe-output and unsupported-model handling, and authorization. |
+| QG9 Apple ecosystem | P9 | Verify Watch, widgets, intents and quick actions on signed real devices across the supported family/OS matrix. Include contextual eligibility, reconnect behavior, privacy, stale state and extension schema compatibility. |
 | QG10 Public release | P10 | Full per-feature ledger; all above applicable gates passed; no unresolved SEV0/SEV1 defects; all critical task/a11y/security/clinical failures closed; device matrix and performance evidence; store claims reflect delivered scope |
 
 Severity definitions: SEV0 is data disclosure/loss, destructive unauthorized action, critical unsafe health recommendation or inability to stop an active fast; SEV1 is core task failure, reproducible record corruption/duplication, inaccessible primary task, erased-data resurrection or a materially false displayed state; SEV2 is recoverable noncritical functional defect; SEV3 is cosmetic/minor copy. Severity is based on impact, not ease of fixing. All SEV0/SEV1 block release. A SEV2 exception requires LEAD plus affected domain owner approval with mitigation and a dated fix; no exception can bypass an unapproved safety/clinical rule or security policy.

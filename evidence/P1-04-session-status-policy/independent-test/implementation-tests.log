@@ -1,0 +1,9 @@
+running 5 tests from ./supabase/functions/_shared/session_status_test.ts
+matching active facts yield minimal immutable point-in-time evidence ... ok (365µs)
+binding, explicit active states, and expiration fail closed ... ok (940µs)
+invalid clocks, malformed identities, lookup errors and accessors deny without leaks ... ok (5ms)
+clock is sampled after delayed lookup, and equality at expiry denies ... ok (67µs)
+time range accepts maximum valid expiry only before it ... ok (109µs)
+
+ok | 5 passed | 0 failed (7ms)
+

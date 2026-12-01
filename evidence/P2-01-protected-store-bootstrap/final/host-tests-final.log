@@ -1,0 +1,75 @@
+Building for debugging...
+[1 / 10]
+[2 / 6] ProtectedLocalStoreTests-product
+[4 / 8] ProtectedLocalStoreTests-product
+[9 / 11] ProtectedLocalStoreTests-product
+Build complete! (1.67 sec)
+Test Suite 'All tests' started at 2026-11-30 07:01:23.618.
+Test Suite 'ProtectedLocalStoreTests.xctest' started at 2026-11-30 07:01:23.618.
+Test Suite 'IndependentProtectedStoreTestsV2' started at 2026-11-30 07:01:23.618.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testCorruptBTreeWithValidMetadataPreservesOriginal]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testCorruptBTreeWithValidMetadataPreservesOriginal]' passed (0.043 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testCorruptDatabaseAndSidecarsPreserved]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testCorruptDatabaseAndSidecarsPreserved]' passed (0.015 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testDifferentSchemaWithLiveWALPreservesAllOriginalFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testDifferentSchemaWithLiveWALPreservesAllOriginalFiles]' passed (0.025 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testDifferentSchemaWithValidMarkerPreservesDetachedDatabase]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testDifferentSchemaWithValidMarkerPreservesDetachedDatabase]' passed (0.029 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testExclusionResetViaDifferentURLInvalidatesOpenStore]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testExclusionResetViaDifferentURLInvalidatesOpenStore]' passed (0.014 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testInjectedRecheckFailureInvalidatesEvenWhenVerifierRecovers]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testInjectedRecheckFailureInvalidatesEvenWhenVerifierRecovers]' passed (0.012 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testMissingMarkerOnDetachedValidDatabasePreservesBytes]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testMissingMarkerOnDetachedValidDatabasePreservesBytes]' passed (0.013 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testScratchSnapshotFilesIndividuallyVerified]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testScratchSnapshotFilesIndividuallyVerified]' passed (0.028 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testSimulatorVerifierNeverBypassesMissingProtectionMetadata]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testSimulatorVerifierNeverBypassesMissingProtectionMetadata]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testSyntheticWriteAndCurrentFilesExcludedAndSameProcessReopenDenied]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testSyntheticWriteAndCurrentFilesExcludedAndSameProcessReopenDenied]' passed (0.016 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testUnexpectedScratchFilePreservedAndDetachedOriginalUntouched]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testUnexpectedScratchFilePreservedAndDetachedOriginalUntouched]' passed (0.023 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testUnknownMarkerOnDetachedValidDatabasePreservesBytes]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTestsV2 testUnknownMarkerOnDetachedValidDatabasePreservesBytes]' passed (0.015 seconds).
+Test Suite 'IndependentProtectedStoreTestsV2' passed at 2026-11-30 07:01:23.863.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.243 (0.244) seconds
+Test Suite 'ProtectedFixtureStoreTests' started at 2026-11-30 07:01:23.863.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' passed (0.020 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' passed (0.027 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' passed (0.022 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' passed (0.019 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' passed (0.008 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' passed (0.008 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' passed (0.020 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' passed (0.009 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' passed (0.008 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' passed (0.000 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' passed (0.015 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' passed (0.009 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' passed (0.013 seconds).
+Test Suite 'ProtectedFixtureStoreTests' passed at 2026-11-30 07:01:24.045.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.181 (0.182) seconds
+Test Suite 'ProtectedLocalStoreTests.xctest' passed at 2026-11-30 07:01:24.045.
+	 Executed 26 tests, with 0 failures (0 unexpected) in 0.424 (0.427) seconds
+Test Suite 'All tests' passed at 2026-11-30 07:01:24.045.
+	 Executed 26 tests, with 0 failures (0 unexpected) in 0.424 (0.428) seconds
+HOST_PLATFORM_DENIAL_LEFT_SYNTHETIC_SQLITE_AND_MARKER
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

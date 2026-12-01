@@ -100,6 +100,38 @@ class PlanningValidatorTests(unittest.TestCase):
         self.assertIn("PASS: implementation playbook structure", result.stdout)
         self.assertIn("This validates planning structure only", result.stdout)
 
+    def test_legacy_production_ownership_roots_fail(self) -> None:
+        work = self.package_without_dependencies()
+        for path in ("Apps/iOS/", "Packages/ProductCore/Sources/Domain/",
+                     "Backend/supabase/migrations/", "project.yml"):
+            with self.subTest(path=path):
+                work["owned_areas"] = [path]
+                self.assert_rejected(f"P0-02 production ownership must use frontend/ or backend/: {path}")
+
+    def test_nested_frontend_swiftpm_ownership_starts_at_sources_or_tests(self) -> None:
+        work = self.package_without_dependencies()
+        invalid = "frontend/Packages/ProductCore/FastingDomain/"
+        work["owned_areas"] = [invalid]
+        self.assert_rejected(f"P0-02 SwiftPM target path omits Sources/Tests: {invalid}")
+        work["owned_areas"] = [
+            "frontend/Packages/ProductCore/Sources/FastingDomain/",
+            "frontend/Packages/ProductCore/Tests/FastingDomainTests/",
+        ]
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_workspace_readmes_are_checked_for_broken_links(self) -> None:
+        broken = "../Contracts/missing-shared-contract.md"
+        for relative in ("frontend/README.md", "backend/README.md"):
+            with self.subTest(readme=relative):
+                readme = self.root / relative
+                original = readme.read_text()
+                try:
+                    readme.write_text(original + f"\n[Missing contract]({broken})\n")
+                    self.assert_rejected(f"Broken local link in {relative}: {broken}")
+                finally:
+                    readme.write_text(original)
+
     def test_implemented_without_evidence_and_handoff_fails(self) -> None:
         work = self.package_without_dependencies()
         work.update(state="implemented", evidence=[], handoff=None)
@@ -252,6 +284,11 @@ class PlanningValidatorTests(unittest.TestCase):
     def test_unknown_dependency_is_reported_without_dag_crash(self) -> None:
         self.package_without_dependencies()["depends_on"] = ["P999-99"]
         self.assert_rejected("P0-02 unknown dependency P999-99")
+
+    def test_mandatory_package_cannot_wait_for_later_phase(self) -> None:
+        work = next(item for item in self.backlog["work_packages"] if item["id"] == "P8-06")
+        work["depends_on"].append("P9-02")
+        self.assert_rejected("P8-06 mandatory work depends on later-phase package P9-02")
 
     def test_optional_dependency_cycle_is_detected(self) -> None:
         first = self.package_without_dependencies()

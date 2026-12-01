@@ -1,0 +1,69 @@
+PASS accept valid generated P-256 signature
+PASS accept valid bounded audience array
+PASS reject too many audiences
+PASS reject mixed audience types
+PASS reject future issued at
+PASS accept not before at boundary
+PASS accept issued at boundary
+PASS reject wrong signing key
+PASS reject alg none
+PASS reject HS256 confusion
+PASS reject HMAC signed with public key as secret
+PASS reject RS256 confusion
+PASS reject missing alg
+PASS reject duplicate alg
+PASS reject escaped duplicate alg
+PASS reject unknown critical header
+PASS reject unencoded payload header
+PASS reject wrong issuer
+PASS reject wrong audience
+PASS reject expired
+PASS reject boundary expiration
+PASS reject future nbf
+PASS reject missing subject
+PASS reject empty subject
+PASS reject wrong subject type
+PASS reject missing session
+PASS reject empty session
+PASS reject wrong session type
+PASS reject missing expiry
+PASS reject string expiry
+PASS reject fractional expiry
+PASS reject unsafe expiry
+PASS reject noncanonical subject
+PASS reject noncanonical session
+PASS reject future exp with negative nbf
+PASS reject fractional iat
+PASS reject private canary issuer
+PASS reject private canary subject
+PASS reject subject trailing LF
+PASS reject session trailing LF
+PASS reject subject trailing CR
+PASS reject session trailing CR
+PASS reject subject trailing CRLF
+PASS reject session trailing CRLF
+PASS reject subject trailing line separator
+PASS reject session trailing line separator
+PASS reject subject trailing paragraph separator
+PASS reject session trailing paragraph separator
+PASS reject duplicate subject
+PASS reject escaped duplicate session
+PASS reject duplicate nested keys
+PASS reject nonfinite number
+PASS reject unpaired surrogate
+PASS reject extra compact segment
+PASS reject missing signature
+PASS reject malformed compact string
+PASS reject oversized token
+PASS reject signature alteration
+PASS reject signature padding
+PASS reject noncanonical unused signature bits
+PASS reject configuration issuer mismatch
+PASS reject configuration audience mismatch
+PASS reject configuration wrong public key
+PASS reject private key configuration
+PASS reject invalid clock
+PASS reject negative clock
+PASS reject empty issuer configuration
+PASS reject empty audience configuration
+Independent adversarial generated-key suite passed

@@ -1,0 +1,11 @@
+/tmp/p2-v3-locator-independent/ReleaseInjection.swift:2:106: error: argument passed to call that takes no arguments
+1 | import ProtectedLocalStore
+2 | func bypass(lifecycle: V3WorkspaceLifecycle) throws { _ = try lifecycle.createFreshWorkspace(injecting: .afterRename) }
+  |                                                                                                          `- error: argument passed to call that takes no arguments
+3 | 
+
+/tmp/p2-v3-locator-independent/ReleaseInjection.swift:2:106: error: cannot infer contextual base in reference to member 'afterRename'
+1 | import ProtectedLocalStore
+2 | func bypass(lifecycle: V3WorkspaceLifecycle) throws { _ = try lifecycle.createFreshWorkspace(injecting: .afterRename) }
+  |                                                                                                          `- error: cannot infer contextual base in reference to member 'afterRename'
+3 | 

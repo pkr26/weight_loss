@@ -1,0 +1,185 @@
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|6f21ea14-8284-4aa1-8168-6c8486b5c5f1
+SEEDED 
+RUN open 0 IDENTITY|6f21ea14-8284-4aa1-8168-6c8486b5c5f1
+READ|synthetic-lifecycle 
+RUN open-foreign-device 0 ERROR|invalidState 
+RUN create 0 ERROR|invalidState 
+RUN reset 0 IDENTITY|6f21ea14-8284-4aa1-8168-6c8486b5c5f1
+RESET_COMMITTED 
+RUN open 0 ERROR|fenced 
+RUN create 0 ERROR|invalidState 
+RUN open-check 0 REPOSITORY_STILL_OPENABLE 
+DURABLE_BINDING_RESET_GATE_AND_UNCHANGED_V2
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterDirectory 137 LIFECYCLE_BOUNDARY|afterDirectory Child process terminated with signal 9: Killed
+RUN open 0 ERROR|unavailable 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterDirectory
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterLock 137 LIFECYCLE_BOUNDARY|afterLock Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterLock
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL beforeStartedCreation 137 LIFECYCLE_BOUNDARY|beforeStartedCreation Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED beforeStartedCreation
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterStartedWrite 137 LIFECYCLE_BOUNDARY|afterStartedWrite Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterStartedWrite
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterStartedSync 137 LIFECYCLE_BOUNDARY|afterStartedSync Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterStartedSync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL beforeWorkspaceCreation 137 LIFECYCLE_BOUNDARY|beforeWorkspaceCreation Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED beforeWorkspaceCreation
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterWorkspaceCreation 137 LIFECYCLE_BOUNDARY|afterWorkspaceCreation Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterWorkspaceCreation
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterLocatorCreation 137 EMPTY_EXCLUDED_LOCATOR
+LIFECYCLE_BOUNDARY|afterLocatorCreation Child process terminated with signal 9: Killed
+RUN open 0 EMPTY_EXCLUDED_LOCATOR
+ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterLocatorCreation
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterLocatorWrite 137 EMPTY_EXCLUDED_LOCATOR
+LIFECYCLE_BOUNDARY|afterLocatorWrite Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterLocatorWrite
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterLocatorSync 137 EMPTY_EXCLUDED_LOCATOR
+LIFECYCLE_BOUNDARY|afterLocatorSync Child process terminated with signal 9: Killed
+RUN open 0 ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterLocatorSync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterRename 137 EMPTY_EXCLUDED_LOCATOR
+LIFECYCLE_BOUNDARY|afterRename Child process terminated with signal 9: Killed
+RUN open 0 IDENTITY|0c9b91bc-3d79-4c36-a94c-b9a681a769b9
+READ| 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterRename
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+SIGKILL afterDirectorySync 137 EMPTY_EXCLUDED_LOCATOR
+LIFECYCLE_BOUNDARY|afterDirectorySync Child process terminated with signal 9: Killed
+RUN open 0 IDENTITY|1a430de0-6a16-43da-964c-c672466d0c5c
+READ| 
+RUN create 0 ERROR|invalidState 
+SIGKILL_BOUNDARY_RECONCILED afterDirectorySync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|871f20dd-0a82-4842-8444-fd02a59d3b9b
+SEEDED 
+RUN open 0 ERROR|unavailable 
+RUN create 0 ERROR|invalidState 
+MISSING_LOCATOR_DOES_NOT_ADOPT_EXISTING_V3
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+CREATOR_HELD LIFECYCLE_BOUNDARY_HELD|afterLocatorSync
+RUN open 0 ERROR|busy 
+RUN create 0 ERROR|invalidState 
+CREATOR_EXIT 0 IDENTITY|6f057364-93c8-41a7-a304-6961c04b2c76
+SEEDED 
+RUN open 0 IDENTITY|6f057364-93c8-41a7-a304-6961c04b2c76
+READ|synthetic-lifecycle 
+LIVE_CREATOR_EXCLUDES_COMPETITORS
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+OWNER ['EMPTY_EXCLUDED_LOCATOR', 'IDENTITY|e38970b5-f411-4c51-8aee-265e743251c5', 'SEEDED', 'OWNER_HELD']
+RUN reset 0 ERROR|busy 
+OWNER_EXIT 0  
+RUN reset 0 IDENTITY|e38970b5-f411-4c51-8aee-265e743251c5
+RESET_COMMITTED 
+RUN open 0 ERROR|fenced 
+LIFECYCLE_OWNER_LEASE_SERIALIZES_RESET
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RACE 0 ERROR|invalidState 
+RACE 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|003a72fe-f317-4e92-b3bb-7dda6d79fb6a
+SEEDED 
+RUN open 0 IDENTITY|003a72fe-f317-4e92-b3bb-7dda6d79fb6a
+READ|synthetic-lifecycle 
+COMPETING_CREATORS_ONE_PUBLISHED_BINDING
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|0a8791bd-bd8d-4aca-8f48-d814631b3d88
+SEEDED 
+RUN open 0 ERROR|unavailable 
+RUN create 0 ERROR|invalidState 
+LOCATOR_TAMPER_REFUSED_AND_PRESERVED pending
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|3143cbc4-4a2a-49c7-bc37-0c92b2280ef7
+SEEDED 
+RUN open 0 ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+LOCATOR_TAMPER_REFUSED_AND_PRESERVED missing-active
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|242692c9-dda4-4613-90f8-49c43a75ea65
+SEEDED 
+RUN open 0 ERROR|invalidState 
+RUN create 0 ERROR|invalidState 
+LOCATOR_TAMPER_REFUSED_AND_PRESERVED corrupt-active
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|a89da973-39d0-403d-9832-c9df76132f6c
+SEEDED 
+RUN open 0 ERROR|invalidState 
+RUN create 0 ERROR|invalidState 
+LOCATOR_TAMPER_REFUSED_AND_PRESERVED future-active
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|0929422f-f44f-47e5-b095-fa48b2578dab
+SEEDED 
+RUN open 0 ERROR|unavailable 
+RUN create 0 ERROR|invalidState 
+LOCATOR_TAMPER_REFUSED_AND_PRESERVED foreign-workspace
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|efce1e92-3329-417e-9d4d-dd5fed215dee
+SEEDED 
+RUN open 0 ERROR|invalidState 
+RUN create 0 ERROR|invalidState 
+LOCATOR_TAMPER_REFUSED_AND_PRESERVED changed-started
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|f752254f-ee8b-45d2-bdb0-5eaf9affb505
+SEEDED 
+RUN open 0 ERROR|invalidState 
+RUN create 0 ERROR|invalidState 
+LOCATOR_TAMPER_REFUSED_AND_PRESERVED unknown
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|0d0bf6b1-6c91-456c-b897-e9943261163c
+SEEDED 
+RUN open 0 ERROR|unavailable 
+RUN create 0 ERROR|invalidState 
+LOCATOR_TAMPER_REFUSED_AND_PRESERVED active-symlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 EMPTY_EXCLUDED_LOCATOR
+IDENTITY|fa2bc21b-4046-459e-8532-4b01989a502c
+SEEDED 
+RUN open 0 ERROR|unavailable 
+RUN create 0 ERROR|invalidState 
+LOCATOR_TAMPER_REFUSED_AND_PRESERVED active-hardlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN reject-pending 0 EMPTY_EXCLUDED_LOCATOR
+ERROR|indeterminate 
+RUN open 0 EMPTY_EXCLUDED_LOCATOR
+ERROR|uncertain 
+RUN create 0 ERROR|invalidState 
+LOCATOR_PROTECTION_FAILURE_BEFORE_CONTENT
+TASK_ROOT /Users/tim/Library/Developer/CoreSimulator/Devices/8E06EDE8-5BD2-4109-B6A1-8B075402B06A/data/tmp/independent-v3-locator-0b6539c8-93f9-4ec1-ab1d-8f4dbdfb9392

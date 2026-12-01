@@ -1,0 +1,103 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "6E64E2CC-3BE5-450E-9F61-EBCD103BCC13",
+      "deviceName" : "P0 Food Status Independent",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "XCTAssertTrue failed - An edited food draft kept in memory must show the retained status",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 103
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertFalse failed - An unsaved edit must not appear saved for the session",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 104
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertTrue failed - A session-saved food draft must show the saved status",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 111
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertFalse failed - A saved draft must not appear as an unsaved retained edit",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 112
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertTrue failed - Editing a saved draft must restore the retained status",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 121
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertFalse failed - A new unsaved edit must not keep the saved status",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-food-status-independent.RhiANA/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 122
+                      }
+                    }
+                  ],
+                  "duration" : "59s",
+                  "durationInSeconds" : 59.24772500991821,
+                  "name" : "testFoodDraftStatusDistinguishesRetainedAndSessionSaved()",
+                  "nodeIdentifier" : "NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "NavigationStudyUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            }
+          ],
+          "name" : "NavigationStudyUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "NavigationStudy",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

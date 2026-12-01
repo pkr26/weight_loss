@@ -1,0 +1,52 @@
+PASS accept exact active session before expiration
+PASS reject wrong subject
+PASS reject wrong session
+PASS reject revoked session
+PASS reject expired session status
+PASS reject disabled account
+PASS reject deleted account
+PASS reject unknown session
+PASS reject unknown account
+PASS reject expiry equal clock
+PASS reject expiry before clock
+PASS reject expiry string
+PASS reject expiry fractional
+PASS reject expiry negative
+PASS reject expiry infinite
+PASS reject expiry unsafe integer
+PASS reject missing subject
+PASS reject missing session
+PASS reject missing account state
+PASS reject missing session state
+PASS reject missing expiry
+PASS reject extra field
+PASS reject subject type
+PASS reject session type
+PASS reject account type
+PASS reject session state type
+PASS reject repository absent
+PASS reject repository undefined
+PASS reject repository boolean
+PASS reject repository array
+PASS reject repository string
+PASS reject repository number
+PASS reject clock equality after lookup
+PASS reject invalid NaN clock
+PASS reject invalid infinite clock
+PASS reject negative clock
+PASS reject fractional clock
+PASS reject unsafe clock
+PASS reject clock throwing private error
+PASS reject expiry beyond supported time
+PASS max valid expiry before boundary
+PASS valid null-prototype facts
+PASS reject invalid identity missing
+PASS extra identity fields not forwarded
+PASS reject accessor fact
+PASS reject symbol field
+PASS reject inherited prototype
+PASS reject throwing proxy
+PASS reject elapsed expiration during repository lookup
+PASS reject safe repository throw
+PASS reject safe repository reject
+Independent session status suite passed

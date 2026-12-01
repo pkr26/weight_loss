@@ -1,0 +1,976 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme ProductCore-Package -destination "platform=iOS Simulator,id=E04114CA-EAB2-4801-BE70-5CAAAE62D54E" -derivedDataPath /tmp/wl-session-history-independent.6uBUCd/ios-build -resultBundlePath /tmp/wl-session-history-independent.6uBUCd/ios.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+2026-11-30 09:27:48.295 xcodebuild[28785:987298] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+
+
+Resolved source packages:
+  ProductCore: /tmp/wl-session-history-independent.6uBUCd/ProductCore
+
+Writing result bundle at path:
+	/tmp/wl-session-history-independent.6uBUCd/ios.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (7 targets)
+    Target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypesTests-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'ProductCore_DomainTypesTests' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'ProductCore_DomainTypesTests' in project 'ProductCore' (no dependencies)
+    Target 'FastingDomainTests-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+        ➜ Explicit dependency on target 'FastingDomain' in project 'ProductCore'
+    Target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes' in project 'ProductCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: fe1c2a4dbe30b634d98ebd8510216f57
+Build description path: /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/XCBuildData/fe1c2a4dbe30b634d98ebd8510216f57.xcbuilddata
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/CompilationCache.noindex
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/CompilationCache.noindex
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-create-build-directory /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/ProductCore_DomainTypesTests.DependencyStaticMetadataFileList (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/ProductCore_DomainTypesTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/ProductCore_DomainTypesTests.DependencyMetadataFileList (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/ProductCore_DomainTypesTests.DependencyMetadataFileList
+
+MkDir /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /bin/mkdir -p /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftConstValuesFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.LinkFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyStaticMetadataFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyMetadataFileList (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftConstValuesFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.LinkFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.modulemap (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.modulemap
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyStaticMetadataFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyMetadataFileList (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftConstValuesFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.LinkFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyStaticMetadataFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyMetadataFileList (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/resource_bundle_accessor.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/resource_bundle_accessor.swift
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftConstValuesFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftConstValuesFileList
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/FastingDomain.modulemap /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.modulemap (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.modulemap /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.LinkFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.LinkFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyStaticMetadataFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyMetadataFileList (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    write-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyMetadataFileList
+
+MkDir /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /bin/mkdir -p /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest
+
+MkDir /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /bin/mkdir -p /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/DomainTypes.modulemap /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.modulemap /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+CpResource /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle/Fixtures /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/Fixtures (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/Fixtures /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle
+
+ProcessInfoPlistFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle/Info.plist /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-infoPlistUtility /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/ProductCore_DomainTypesTests-b.build/empty-ProductCore_DomainTypesTests.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle/Info.plist
+
+RegisterExecutionPolicyException /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-RegisterExecutionPolicyException /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle
+
+Touch /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle (in target 'ProductCore_DomainTypesTests' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /usr/bin/touch -c /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle
+
+SwiftDriver DomainTypes normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypes -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_float-5GSABZ0E19F8IK6PMR06FHCSX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_stddef-ATQSU97PU6HENT1LCC0IHLRIZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdarg-6K8NPQV5UNN7CWO2DNZKOL1DE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/ptrcheck-DHSTXULKNM58OTXO1S5DZPFZT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/SwiftShims-BD0DBR86TBUMY46TFSWL439BM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-5FRIQ67QLVD8WZFYDBKP1LTKT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/ptrauth-DZZQ6R6W5T4RIR42SPYYW878J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_AvailabilityInternal-7PQPRQVMRSEY4QLN8FQ7NOOTA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdbool-CMXZTBOJGJ0GEDGX97Q4PURJ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_DarwinFoundation1-DU07NXEHWJ2MU6YHG6CQ8UNDG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_limits-ESIA2A7QZM9BZW5VYXVQD6H2F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_DarwinFoundation2-9Z1WTCH4IMSZ47C2ZQXPYTUZA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdint-6ZG13AGT05HF2F8MBSKBDTTG7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/string_h-59LEW5C3TTU2PGIL4CE1WKUHE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/sys_types-9HF1RBN8M2S6VVN6754JWNOT6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_DarwinFoundation3-6HXQE570JDNMES401XM21CNZP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_inttypes-962CYU7UMMH02RZWA092VLJ32.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/Darwin-4C7JHKEG5BWKXWFYDM88V6L3G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/ObjectiveC-BL2TCHDV4J5WOGRG14Y4YSCKT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/os_object-APPP3OV0TJ7SPFEPC4J5GR2HH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/os_workgroup-3RCPKEYFNGNCUI5O1FAKBDNIB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/Dispatch-1GWU5D1QW33IXAATDS3PRQDE1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/CoreFoundation-BORVOFHZHQTYI6ULPXD59XH4Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/XPC-7T0VQ38VMG3XE8V4DAD2QXELW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/CFNetwork-6ZU5W1H6865ZPQBZY7KMP7ZSH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/Security-1T0XPMJYA4B5Q919KA7O8FWNY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/Foundation-2WFF7M9Q9X1JO6H9U43ZFLM3I.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ DomainTypes (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ Instant.swift /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/Instant.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/Instant.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Instant.swift
+
+SwiftCompile normal arm64 Compiling\ Identifiers.swift /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/Identifiers.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/Identifiers.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Identifiers.swift
+
+SwiftCompile normal arm64 Compiling\ Clock.swift /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/Clock.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/Clock.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Clock.swift
+
+SwiftCompile normal arm64 Compiling\ LocalCommandMetadata.swift /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/LocalCommandMetadata.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/LocalCommandMetadata.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile LocalCommandMetadata.swift
+
+SwiftCompile normal arm64 Compiling\ Quantity.swift /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/Quantity.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/Quantity.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile Quantity.swift
+
+SwiftCompile normal arm64 Compiling\ FastEndCommand.swift /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/FastEndCommand.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/DomainTypes/FastEndCommand.swift (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastEndCommand.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for DomainTypes (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriver\ Compilation\ Requirements DomainTypes normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypes -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/DomainTypes-Swift.h /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-swiftHeaderTool -arch arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -o /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/DomainTypes-Swift.h
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftdoc (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftdoc /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftsourceinfo (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftsourceinfo /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.abi.json (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.abi.json /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+SwiftDriver FastingDomain normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomain -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver DomainTypesTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypesTests -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ FastingDomain (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ FastingSessionHistory.swift /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/FastingDomain/FastingSessionHistory.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/FastingDomain/FastingSessionHistory.swift (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingSessionHistory.swift
+
+SwiftCompile normal arm64 Compiling\ FastingSession.swift /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/FastingDomain/FastingSession.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/FastingDomain/FastingSession.swift (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingSession.swift
+
+SwiftCompile normal arm64 Compiling\ FastingTimerProjection.swift /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/FastingDomain/FastingTimerProjection.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftCompile normal arm64 /private/tmp/wl-session-history-independent.6uBUCd/ProductCore/Sources/FastingDomain/FastingTimerProjection.swift (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingTimerProjection.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for FastingDomain (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriver\ Compilation\ Requirements FastingDomain normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomain -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/FastingDomain-Swift.h /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-swiftHeaderTool -arch arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h -o /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/FastingDomain-Swift.h
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftdoc (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftdoc /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.abi.json (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.abi.json /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftsourceinfo (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftsourceinfo /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver FastingDomainTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomainTests -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/IOSurface-2TJ9267YFCF2R6NCITIX8P4HK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_stdatomic-BNYROP3TZGU0T0TZW7WGCTF89.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/UserNotifications-A4DATKMQQKTY47FKD4YSSYZYW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/DeveloperToolsSupport-CQTLF4WSMIVX5WREZOZDZFEPA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_tgmath-E4WZ4LSCCHVVVGXUM6BJUA62I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/UIUtilities-71J9C2M0ALKKA1LZEH08WKFAC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/Symbols-5I7RBO2JT0QISD4LV5X354YJ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/CoreGraphics-8HQ1TPBH19SHQX88Z2OXDTCPD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/CoreTransferable-66MMDKS1WYUJPAWU4O3DFUC6C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_Builtin_intrinsics-3IBG1K27JQ7Z9207D2OO1JZ9U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/MachO-48BVX4P8LU9P8BOES21VDZ1EQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/DataDetection-4OU3MBGR75YMACGYJ0VDLPEZZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/OpenGLES-EIQGWACM5D8EFBAMQPLIUXVXW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/Metal-F4EBIECQUAFNK9PK5YLSY5VME.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/ImageIO-AZ748GOTK26ANYSSA0HHBE718.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/CoreText-5BAQQMWA8GZD7C4PEUN5Z0W3R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/Accessibility-6V5Q62FQC2MX39W8RQVAF4B3J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/FileProvider-BJNZPVUMX130JFMOIRB2XNABP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/os-9T0TMX0NT47H3PKFJ3ZAQS8IY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-7TPMWD14MFI6EGNV2YVR8T5UG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/OSLog-5KCYPSY3O55L5SGEDJ71BG9Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/_LocationEssentials-DLAS56ZQGYYZPZB4D36VMYJF8.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling Clock.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/CoreLocation-45CI338SGYM850N2CJL94X5BJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/CoreMotion-7BCLRC9XBKYJ3OUOUXTH6TN21.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/CoreVideo-CSWX9PNEDK4G8FPE4CVHG8XS6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/simd-3K3WK5NDPY86XJJYT0I5P5VQS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/CoreImage-BERCHLJ8DWP267CKQ4E5T2RPT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/QuartzCore-3LY3XJ6FL4FPH3JFG9EYXTQQ5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/SwiftUICore-86QLRYIQLFP1NHR492F1NQHO5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/UIKit-F098N8BHU8P8FLYT3SFMLEX5H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules/Spatial-5GHLIKKQ1K91QHJFZOYGVGBRT.pcm
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingTimerProjection.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Instant.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Identifiers.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingSession.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LocalCommandMetadata.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingSessionHistory.swift (in target 'FastingDomain' from project 'ProductCore')
+
+SwiftDriver\ Compilation FastingDomain normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomain -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain-Swift.h -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Quantity.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastEndCommand.swift (in target 'DomainTypes' from project 'ProductCore')
+
+SwiftDriver\ Compilation DomainTypes normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypes -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes-Swift.h -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.o normal (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.swiftmodule -o /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.o
+
+ExtractAppIntentsMetadata (in target 'DomainTypes' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name DomainTypes --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.DomainTypes --output /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.appintents --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypes.o --dependency-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes_dependency_info.dat --stringsdata-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftFileList --metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/DomainTypes.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypes-t.build/Objects-normal/arm64/DomainTypes.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 09:27:59.300 appintentsmetadataprocessor[29236:990278] Starting App Intents metadata extraction
+2026-11-30 09:27:59.522 appintentsmetadataprocessor[29236:990278] Extracted no relevant App Intents symbols, skipping writing output
+
+Ld /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.o normal (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.swiftmodule -o /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.o
+
+ProcessInfoPlistFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-infoPlistUtility /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/empty-DomainTypesTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist
+
+CpResource /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/ProductCore_DomainTypesTests.bundle /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/ProductCore_DomainTypesTests.bundle /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest
+
+ExtractAppIntentsMetadata (in target 'FastingDomain' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name FastingDomain --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.FastingDomain --output /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.appintents --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomain.o --dependency-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain_dependency_info.dat --stringsdata-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftFileList --metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/FastingDomain.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomain-t.build/Objects-normal/arm64/FastingDomain.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 09:27:59.606 appintentsmetadataprocessor[29244:990314] Starting App Intents metadata extraction
+2026-11-30 09:27:59.664 appintentsmetadataprocessor[29244:990314] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-21L74U4M00RWTPI968CTTL5E.pcm
+
+ProcessInfoPlistFile /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-infoPlistUtility /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/empty-FastingDomainTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2NUJ9GYYDH1ZO.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-9NT5ASK5PM0TT2K4ZVPIEHD6C.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-XQYTP1UJHVNE.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ FastingDomainTests (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ DomainTypesTests (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    
+
+SwiftCompile normal arm64 Compiling\ FastingTimerProjectionTests.swift /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/FastingDomainTests/FastingTimerProjectionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/FastingDomainTests/FastingTimerProjectionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingTimerProjectionTests.swift
+
+SwiftCompile normal arm64 Compiling\ FastingSessionHistoryTests.swift /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/FastingDomainTests/FastingSessionHistoryTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/FastingDomainTests/FastingSessionHistoryTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingSessionHistoryTests.swift
+
+SwiftCompile normal arm64 Compiling\ FastingSessionTests.swift /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/FastingDomainTests/FastingSessionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/FastingDomainTests/FastingSessionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastingSessionTests.swift
+
+SwiftCompile normal arm64 Compiling\ IndependentSessionHistoryTests.swift /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/FastingDomainTests/IndependentSessionHistoryTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/FastingDomainTests/IndependentSessionHistoryTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile IndependentSessionHistoryTests.swift
+
+SwiftCompile normal arm64 Compiling\ QuantityTests.swift /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/QuantityTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/QuantityTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile QuantityTests.swift
+
+SwiftCompile normal arm64 Compiling\ LocalCommandMetadataTests.swift /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/LocalCommandMetadataTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/LocalCommandMetadataTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile LocalCommandMetadataTests.swift
+
+SwiftCompile normal arm64 Compiling\ resource_bundle_accessor.swift /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/resource_bundle_accessor.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/resource_bundle_accessor.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile resource_bundle_accessor.swift
+
+SwiftCompile normal arm64 Compiling\ IdentifierTests.swift /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/IdentifierTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/IdentifierTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile IdentifierTests.swift
+
+SwiftCompile normal arm64 Compiling\ FastEndCommandTests.swift /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile FastEndCommandTests.swift
+
+SwiftCompile normal arm64 Compiling\ InstantTests.swift /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/InstantTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftCompile normal arm64 /tmp/wl-session-history-independent.6uBUCd/ProductCore/Tests/DomainTypesTests/InstantTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-SwiftPerFileCompile InstantTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling resource_bundle_accessor.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for DomainTypesTests (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriver\ Compilation\ Requirements DomainTypesTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypesTests -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.abi.json (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.abi.json /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftdoc (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftdoc /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftsourceinfo (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftsourceinfo /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for FastingDomainTests (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriver\ Compilation\ Requirements FastingDomainTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomainTests -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftdoc (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftdoc /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftsourceinfo (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftsourceinfo /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.abi.json (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.abi.json /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+SwiftDriverJobDiscovery normal arm64 Compiling IdentifierTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingSessionHistoryTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LocalCommandMetadataTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingTimerProjectionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling QuantityTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling InstantTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling IndependentSessionHistoryTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastingSessionTests.swift (in target 'FastingDomainTests-product' from project 'ProductCore')
+
+SwiftDriver\ Compilation FastingDomainTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name FastingDomainTests -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests normal (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -Xlinker -bundle -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -Xlinker -no_warn_duplicate_libraries -L/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../.. -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_lto.o -Xclang-linker -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_dependency_info.dat -link-objc-runtime -profile-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests -no-stdlib-rpath
+
+SwiftDriverJobDiscovery normal arm64 Compiling FastEndCommandTests.swift (in target 'DomainTypesTests-product' from project 'ProductCore')
+
+SwiftDriver\ Compilation DomainTypesTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name DomainTypesTests -Onone @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-session-history-independent.6uBUCd/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productcore -emit-const-values -const-gather-protocols-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_const_extract_protocols.json -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-session-history-independent.6uBUCd/ProductCore/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/DomainTypesTests normal (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -Xlinker -bundle -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -Xlinker -no_warn_duplicate_libraries -L/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks @/tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../.. -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_lto.o -Xclang-linker -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_dependency_info.dat -link-objc-runtime -profile-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/DomainTypesTests -no-stdlib-rpath
+
+CopySwiftLibs /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests --scan-folder /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Frameworks --scan-folder /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/PlugIns --scan-folder /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/SystemExtensions --scan-folder /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name FastingDomainTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.FastingDomainTests --output /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/FastingDomainTests --dependency-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests_dependency_info.dat --stringsdata-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftFileList --metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/Objects-normal/arm64/FastingDomainTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 09:28:08.662 appintentsmetadataprocessor[29395:991677] Starting App Intents metadata extraction
+2026-11-30 09:28:08.678 appintentsmetadataprocessor[29395:991677] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+AppIntentsSSUTraining (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist --temp-dir-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/ssu --bundle-id productcore.FastingDomainTests --product-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest --extracted-metadata-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Metadata.appintents --metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/FastingDomainTests-p.build/FastingDomainTests.DependencyMetadataFileList --source-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest/Info.plist --archive-ssu-assets
+2026-11-30 09:28:09.103 appintentsnltrainingprocessor[29399:991720] Parsing options for appintentsnltrainingprocessor
+2026-11-30 09:28:09.104 appintentsnltrainingprocessor[29399:991720] Starting AppIntents SSU YAML Generation
+2026-11-30 09:28:09.104 appintentsnltrainingprocessor[29399:991720] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-RegisterExecutionPolicyException /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest
+
+Touch /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest (in target 'FastingDomainTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /usr/bin/touch -c /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/FastingDomainTests.xctest
+
+ExtractAppIntentsMetadata (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name DomainTypesTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productcore.DomainTypesTests --output /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/DomainTypesTests --dependency-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests_dependency_info.dat --stringsdata-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftFileList --metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/Objects-normal/arm64/DomainTypesTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 09:28:09.950 appintentsmetadataprocessor[29410:991890] Starting App Intents metadata extraction
+2026-11-30 09:28:09.957 appintentsmetadataprocessor[29410:991890] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/DomainTypesTests --scan-folder /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Frameworks --scan-folder /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/PlugIns --scan-folder /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/SystemExtensions --scan-folder /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist --temp-dir-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/ssu --bundle-id productcore.DomainTypesTests --product-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest --extracted-metadata-path /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Metadata.appintents --metadata-file-list /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ProductCore.build/Debug-iphonesimulator/DomainTypesTests-p.build/DomainTypesTests.DependencyMetadataFileList --source-file /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest/Info.plist --archive-ssu-assets
+2026-11-30 09:28:10.233 appintentsnltrainingprocessor[29411:991895] Parsing options for appintentsnltrainingprocessor
+2026-11-30 09:28:10.237 appintentsnltrainingprocessor[29411:991895] Starting AppIntents SSU YAML Generation
+2026-11-30 09:28:10.238 appintentsnltrainingprocessor[29411:991895] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    builtin-RegisterExecutionPolicyException /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest
+
+Touch /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest (in target 'DomainTypesTests-product' from project 'ProductCore')
+    cd /tmp/wl-session-history-independent.6uBUCd/ProductCore
+    /usr/bin/touch -c /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Products/Debug-iphonesimulator/DomainTypesTests.xctest
+
+PruneExplicitPrecompiledModules /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-session-history-independent.6uBUCd/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-session-history-independent.6uBUCd/ios-build/SDKExplicitPrecompiledModules
+
+Test Suite 'All tests' started at 2026-11-30 09:28:19.833.
+Test Suite 'FastingDomainTests.xctest' started at 2026-11-30 09:28:19.833.
+Test Suite 'FastingSessionHistoryTests' started at 2026-11-30 09:28:19.833.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testActiveIsOpenEndedAndMaximumInstantIsNotInfinitySentinel]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testActiveIsOpenEndedAndMaximumInstantIsNotInfinitySentinel]' passed (0.006 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testAdjacentSessionsAndUnsortedInputPreserveOrder]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testAdjacentSessionsAndUnsortedInputPreserveOrder]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testEndingAnActiveSessionRequiresExplicitReplacement]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testEndingAnActiveSessionRequiresExplicitReplacement]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testIdentityWorkspaceAndMultipleActiveErrorsPreservePriorHistory]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testIdentityWorkspaceAndMultipleActiveErrorsPreservePriorHistory]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testNestedEqualAndPartialIntervalsRejectInBothOrders]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testNestedEqualAndPartialIntervalsRejectInBothOrders]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testReplaceIsExplicitAndRejectsMissingForeignOrOverlappingValues]' started.
+Test Case '-[FastingDomainTests.FastingSessionHistoryTests testReplaceIsExplicitAndRejectsMissingForeignOrOverlappingValues]' passed (0.001 seconds).
+Test Suite 'FastingSessionHistoryTests' passed at 2026-11-30 09:28:19.851.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.009 (0.018) seconds
+Test Suite 'FastingSessionTests' started at 2026-11-30 09:28:19.851.
+Test Case '-[FastingDomainTests.FastingSessionTests testCompletedSessionRejectsRepeatedEndAndTargetChanges]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testCompletedSessionRejectsRepeatedEndAndTargetChanges]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testDurationUsesInstantsAcrossDSTAndFullSupportedRange]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testDurationUsesInstantsAcrossDSTAndFullSupportedRange]' passed (0.008 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testExplicitEarlyEndRequiresNoTargetOrReason]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testExplicitEarlyEndRequiresNoTargetOrReason]' passed (0.029 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidEndAndClockRollbackNeverChangeOriginal]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidEndAndClockRollbackNeverChangeOriginal]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidStartsAndTargetsAreRejectedWithoutChangingExistingValue]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidStartsAndTargetsAreRejectedWithoutChangingExistingValue]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testPriorObservationsAreNotStoredForClockRollbackDetection]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testPriorObservationsAreNotStoredForClockRollbackDetection]' passed (0.005 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testReasonlessLocalStopCanEncodeWithoutInventingAReason]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testReasonlessLocalStopCanEncodeWithoutInventingAReason]' passed (0.004 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testTargetChangePreservesIdentityAndTargetDoesNotEndSession]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testTargetChangePreservesIdentityAndTargetDoesNotEndSession]' passed (0.001 seconds).
+Test Suite 'FastingSessionTests' passed at 2026-11-30 09:28:19.952.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.050 (0.101) seconds
+Test Suite 'FastingTimerProjectionTests' started at 2026-11-30 09:28:19.957.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' passed (0.006 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' passed (0.004 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' passed (0.001 seconds).
+Test Suite 'FastingTimerProjectionTests' passed at 2026-11-30 09:28:19.976.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.015 (0.019) seconds
+Test Suite 'IndependentSessionHistoryTests' started at 2026-11-30 09:28:19.976.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testActiveIsOpenEndedAndOneActiveIsEnforced]' started.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testActiveIsOpenEndedAndOneActiveIsEnforced]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testCallerOrderAndHalfOpenAdjacencyInEitherInputOrder]' started.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testCallerOrderAndHalfOpenAdjacencyInEitherInputOrder]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testDuplicateForeignMissingAndOverlappingEditsPreservePriorValue]' started.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testDuplicateForeignMissingAndOverlappingEditsPreservePriorValue]' passed (0.016 seconds).
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testExhaustiveSmallIntervalsAgainstDiscreteTickOracle]' started.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testExhaustiveSmallIntervalsAgainstDiscreteTickOracle]' passed (0.043 seconds).
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testMaximumInstantIsNotFiniteInfinitySentinel]' started.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testMaximumInstantIsNotFiniteInfinitySentinel]' passed (0.024 seconds).
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testNestedEqualStartEqualEndAndOneMillisecondOverlapAreRejected]' started.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testNestedEqualStartEqualEndAndOneMillisecondOverlapAreRejected]' passed (0.002 seconds).
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testReachedTargetDoesNotSilentlyCloseAnActiveSession]' started.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testReachedTargetDoesNotSilentlyCloseAnActiveSession]' passed (0.004 seconds).
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testReplacementUsesExactSuppliedSessionAndKeepsPosition]' started.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testReplacementUsesExactSuppliedSessionAndKeepsPosition]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testUnsortedNestedHistoryCannotHideOverlaps]' started.
+Test Case '-[FastingDomainTests.IndependentSessionHistoryTests testUnsortedNestedHistoryCannotHideOverlaps]' passed (0.001 seconds).
+Test Suite 'IndependentSessionHistoryTests' passed at 2026-11-30 09:28:20.077.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.094 (0.101) seconds
+Test Suite 'FastingDomainTests.xctest' passed at 2026-11-30 09:28:20.077.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.168 (0.244) seconds
+Test Suite 'All tests' passed at 2026-11-30 09:28:20.078.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.168 (0.245) seconds
+Test Suite 'All tests' started at 2026-11-30 09:28:22.208.
+Test Suite 'DomainTypesTests.xctest' started at 2026-11-30 09:28:22.208.
+Test Suite 'FastEndCommandTests' started at 2026-11-30 09:28:22.208.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAbsentReasonIsOmittedOnEncodingAndRetryIsIdentical]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAbsentReasonIsOmittedOnEncodingAndRetryIsIdentical]' passed (0.022 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' passed (0.011 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' passed (0.005 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' passed (0.006 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' passed (0.004 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testPresentReasonMustBeAValidNonNullString]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testPresentReasonMustBeAValidNonNullString]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' passed (0.053 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' passed (0.003 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' passed (0.008 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' passed (0.002 seconds).
+Test Suite 'FastEndCommandTests' passed at 2026-11-30 09:28:22.339.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.121 (0.131) seconds
+Test Suite 'IdentifierTests' started at 2026-11-30 09:28:22.339.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' passed (0.001 seconds).
+Test Suite 'IdentifierTests' passed at 2026-11-30 09:28:22.344.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'InstantTests' started at 2026-11-30 09:28:22.344.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' started.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' passed (0.033 seconds).
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' started.
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' passed (0.013 seconds).
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' started.
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' started.
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' passed (0.009 seconds).
+Test Suite 'InstantTests' passed at 2026-11-30 09:28:22.414.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.056 (0.069) seconds
+Test Suite 'LocalCommandMetadataTests' started at 2026-11-30 09:28:22.414.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' passed (0.001 seconds).
+Test Suite 'LocalCommandMetadataTests' passed at 2026-11-30 09:28:22.469.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.056) seconds
+Test Suite 'QuantityTests' started at 2026-11-30 09:28:22.471.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' started.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' started.
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' passed (0.014 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' started.
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' passed (0.003 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' started.
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' passed (0.000 seconds).
+Test Suite 'QuantityTests' passed at 2026-11-30 09:28:22.491.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.018 (0.020) seconds
+Test Suite 'DomainTypesTests.xctest' passed at 2026-11-30 09:28:22.491.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.203 (0.283) seconds
+Test Suite 'All tests' passed at 2026-11-30 09:28:22.491.
+	 Executed 29 tests, with 0 failures (0 unexpected) in 0.203 (0.283) seconds
+2026-11-30 09:28:22.805 xcodebuild[28785:987298] [MT] IDETestOperationsObserverDebug: 11.595 elapsed -- Testing started completed.
+2026-11-30 09:28:22.805 xcodebuild[28785:987298] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 09:28:22.805 xcodebuild[28785:987298] [MT] IDETestOperationsObserverDebug: 11.595 sec, +11.595 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/wl-session-history-independent.6uBUCd/ios.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

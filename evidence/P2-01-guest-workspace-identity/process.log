@@ -1,0 +1,16 @@
+holder first output PENDING_LOCK_HELD
+expect-busy exit 0 output EXPECTED_BUSY stderr 
+expect-invalid-create exit 0 output EXPECTED_INVALID_CREATE stderr 
+holder final exit 0 output CREATED|7847c5ca-d159-4901-b362-0879e148602a|854d63fd-1a13-47a3-95fb-5a1d4bb5b3c4 stderr 
+load exit 0 output LOADED|7847c5ca-d159-4901-b362-0879e148602a|854d63fd-1a13-47a3-95fb-5a1d4bb5b3c4 stderr 
+load exit 0 output LOADED|7847c5ca-d159-4901-b362-0879e148602a|854d63fd-1a13-47a3-95fb-5a1d4bb5b3c4 stderr 
+SEPARATE_PROCESS_CREATE_CONTENTION_RELAUNCH_PASSED
+crash-create exit 137 stdout PENDING_LOCK_HELD stderr Child process terminated with signal 9: Killed
+expect-invalid-load exit 0 output EXPECTED_INVALID_LOAD stderr 
+expect-invalid-create exit 0 output EXPECTED_INVALID_CREATE stderr 
+CRASH_PARTIAL_STATE_PRESERVED
+indeterminate exit 0 output EXPECTED_INDETERMINATE stderr 
+load exit 0 output LOADED|007845dc-c33c-48ee-b72a-7348d9460bc1|e763c7b6-8d04-45b8-a53e-bc58633ed270 stderr 
+load exit 0 output LOADED|007845dc-c33c-48ee-b72a-7348d9460bc1|e763c7b6-8d04-45b8-a53e-bc58633ed270 stderr 
+POST_COMMIT_INDETERMINATE_RECOVERED_WITHOUT_REGENERATION
+ROOT /Users/tim/Library/Developer/CoreSimulator/Devices/BE6EFAC6-1648-4781-A7FA-F00AD4DACC93/data/tmp/guest-process-974c14e9-4c99-4cd0-9522-b42163185935

@@ -1,0 +1,15 @@
+# Independent native test: food and Meds editor titles
+
+**Verdict: GREEN for the bounded editor-title regression; campaign mutant `mut_46a997fbcc15ae21` is killed.** The reviewed baseline passed, and the exact mutant failed the intended visible-heading assertions for both editors. This is one mutation result, not complete P0 mutation coverage or a phase-gate result.
+
+## Exact input and results
+
+The frozen native test source SHA-256 was `af70613ecc64dc3802749e4a876e5bb104f10169bfa25dab62f8bf5dcdc33bfe`. Baseline UI source SHA-256 was `fbc6c18ef6cd97842cd8c27e49431aef8d1b12e51c38983030d425208507cf0b`. I applied the campaign plan's exact byte-range replacement in an isolated copy; the mutant source SHA-256 matched the recorded `d7c0de6a0f9b71b9c200050723f6ab13687e30cd4932d7ec2f5c336b8791afac`. The only source change swapped the `Synthetic food draft` and `Synthetic Meds draft` editor-heading branches. The [exact diff](independent-fixtures/mutant.diff) and [mutation script](independent-fixtures/apply_campaign_mutant.py) are retained; shared source was not mutated.
+
+On a dedicated iPhone 17e iOS 27.2 simulator (24B8117), `testFoodAndMedicationEditorsIdentifyTheirDrafts` passed **1/1** on the baseline. It opens the food editor, verifies the food heading and absence of the Meds heading, enters a synthetic draft, then opens the Meds editor and checks the inverse. On the exact mutant it failed the test's four intended heading assertions: the food editor lacked the food heading and showed Meds, and the Meds editor lacked the Meds heading and showed food. The mutant command exited 65 from these assertions, not a build or simulator error.
+
+The baseline app and UI-test runner were both uninstalled before testing the mutant. The installed baseline app matched its build (`d5b6d0d19bfa7536daf62d16707caf2a7419a354d911d40fe3d498d2e56daa15`) and the installed baseline test bundle matched its build (`7fcdd9462238046aea63af3d71fc8efd9c49a63b0f148ed965096922302e576e`). The freshly installed mutant app matched its distinct build (`fbfbab0f0e1872aa8862f18c7f17ecda98883fe10aa7b009c89c5de8dd914cca`), and the installed mutant test bundle matched its own build (`7f69bfabbd2681c74e4fa701561bb256561b1e50a12d2a2c23424b66609f5792`).
+
+Neighboring baseline regressions `testGlobalAddPreservesDraftAcrossSupportedTabReturn` and `testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft` passed **2/2** after another clean install. The baseline Navigation package host XCTest passed **1/1** (its invariant suite).
+
+Full logs, structured summaries, mutation diff, source, binary hashes and baseline/regression result bundles are retained in [independent-fixtures](independent-fixtures/). The independent full mutant result bundle remains at `/tmp/wl-editor-title-independent.oavukc/mutant.xcresult`; its 118 MB media payload is not duplicated into the repository, while its complete execution log and structured failure are retained there. The dedicated simulator was shut down, deleted and confirmed absent. Physical-device VoiceOver, other OS versions, complete mutation coverage and product requirement verification remain outside this result.

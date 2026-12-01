@@ -1,0 +1,7 @@
+# P0-05 Swift host evidence adapter handoff
+
+The adapter passed implementation checks, independent code review by system_audit, and independent testing by phase_audit. It generated a normalized inventory and report from the existing reviewed archive. The result covers 136 assertion kills over five host model sources. [Independent checks](../../evidence/P0-05-swift-evidence-adapter/independent-checks.json) · [Targeted suite](../../evidence/P0-05-swift-evidence-adapter/tests.txt)
+
+The independent tester verified deterministic output and rejections for changed source/harness inputs, altered baselines, archive provenance, reports, logs and receipts. The gate's Swift reader accepts the generated component. The adapter pins the original archive and preserves its host-only boundary. No new Swift mutation campaign, native UI execution, product release approval or app migration occurred. [Inventory](../../evidence/P0-05-swift-evidence-adapter/swift-inventory.json) · [Report](../../evidence/P0-05-swift-evidence-adapter/swift-report.json)
+
+On the current Mac, `xcodebuild -version` fails because Command Line Tools are selected, and `xcrun --find simctl` finds no Simulator CLI. Full Xcode and a compatible runtime are required to build and exercise P0-06 and qualify the complete phase scope, with separate independent review and testing. The full Python evidence also needs a current campaign. P0's approval hashes remain unset.

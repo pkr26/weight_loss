@@ -1,0 +1,5 @@
+/tmp/p2-erasure-fence-independent/ReleaseClear.swift:2:81: error: value of type 'ExperimentalResetIntentJournal' has no member 'clear'
+1 | import ProtectedLocalStore
+2 | func unauthorized(journal: ExperimentalResetIntentJournal) throws { try journal.clear() }
+  |                                                                                 `- error: value of type 'ExperimentalResetIntentJournal' has no member 'clear'
+3 | 

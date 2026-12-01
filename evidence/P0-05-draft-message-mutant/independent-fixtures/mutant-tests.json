@@ -1,0 +1,98 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "BA0CBFBE-50C1-462E-A563-B71D53380F2C",
+      "deviceName" : "P0 Draft Message Independent",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "XCTAssertTrue failed - Food draft review must explain the food draft and storage boundary",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-draft-message-independent.bbaUbU/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 184
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertFalse failed - Food draft review must not present Meds-specific copy",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-draft-message-independent.bbaUbU/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 185
+                      }
+                    }
+                  ],
+                  "duration" : "49s",
+                  "durationInSeconds" : 49.89155101776123,
+                  "name" : "testFoodDraftReviewExplainsFoodNavigationAndStorage()",
+                  "nodeIdentifier" : "NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "XCTAssertTrue failed - Meds draft review must explain Meds removal and the storage boundary",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-draft-message-independent.bbaUbU/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 201
+                      }
+                    },
+                    {
+                      "name" : "XCTAssertFalse failed - Meds draft review must not present food-specific copy",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/tmp/wl-draft-message-independent.bbaUbU/mutant/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 202
+                      }
+                    }
+                  ],
+                  "duration" : "53s",
+                  "durationInSeconds" : 53.31950402259827,
+                  "name" : "testMedicationDraftReviewExplainsMedsRemovalAndStorage()",
+                  "nodeIdentifier" : "NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "NavigationStudyUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            }
+          ],
+          "name" : "NavigationStudyUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "NavigationStudy",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

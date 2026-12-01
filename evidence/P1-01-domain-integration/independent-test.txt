@@ -1,0 +1,68 @@
+Independent test: P1-01 DomainTypes iOS app integration
+Result: GREEN for clean generation, simulator builds, linking, and launch UI test
+Date: 2026-11-29
+Tester: independent agent /root/tester
+
+Fresh frontend snapshot copied separately, excluding SwiftPM build artifacts;
+a generated copy excluded the Xcode project. All snapshot file paths and hashes
+matched the workspace after testing. SHA-256:
+d07e3d478e4ed490ac156a455fdd2698dfb65c836ab6948f6d4e6f95342adcfe  frontend/Apps/iOS/FastingApp/AppClock.swift
+93d474c5a067190d566ce1537da9e4be7a0749d323159fa0e5b8b38ad67fd2c2  frontend/Apps/iOS/FastingApp/AppShellView.swift
+c05e5fae0fb9320784503eb3a1b04811f5617dd8adc7fbe9b51982f243835caf  frontend/Apps/iOS/FastingApp/FastingApp.swift
+e59daba4520fedc4ac9b02798684bd87f31886322fe62ae10c902f49f19ab2c7  frontend/Apps/iOS/FastingAppUITests/FastingAppLaunchTests.swift
+6e36095b315f0b7a38d2ec2b9b1ca45da19d66a07ebdb6e390e72a606959bcd8  frontend/Apps/iOS/FastingWidgets/FastingWidgets.swift
+0a559e0e23fe253eec78404f7b79b6596eb6a9e157b9ba26285f047a85a3384c  frontend/Apps/iOS/FastingWidgets/Info.plist
+03f8eb1a7ede49962f14a4a632d351003c75d7697aadfd885d36bd6f346b5cd1  frontend/Apps/watchOS/FastingComplications/FastingComplications.swift
+0a559e0e23fe253eec78404f7b79b6596eb6a9e157b9ba26285f047a85a3384c  frontend/Apps/watchOS/FastingComplications/Info.plist
+1ec811214b862e584dfb5be211e095e8159d8a145f995cf20e9266f1e355b9eb  frontend/Apps/watchOS/FastingWatch/FastingWatchApp.swift
+369db344a2e25ae7dfe1f8cc71a3383087a9a08dadf947aa23a021a86016abef  frontend/Apps/watchOS/FastingWatch/WatchWelcomeView.swift
+189306205733bb91f5d29a3c2818eaf5481edbb1bb388137c53577edce1adc6f  frontend/FastingApp.xcodeproj/project.pbxproj
+7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f  frontend/FastingApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+2f1f10ce2931c235bda94154016408eeaf2c16b890fe281671784cde32e3f17b  frontend/FastingApp.xcodeproj/xcshareddata/xcschemes/FastingApp.xcscheme
+eebd0774016f36c0e370ee8431ac07bc1d778a70e0a0a241f3a7b75a1371f5a7  frontend/FastingApp.xcodeproj/xcshareddata/xcschemes/FastingWatch.xcscheme
+45531d6345fb9eb7b6a5fd26ebea63505f3f986b462e138c75b0070a6568737b  frontend/Packages/ProductCore/Package.swift
+775b7a61587ddf52242cfcdeaed26932983e034f69fdda614b5153ddff44be6f  frontend/Packages/ProductCore/Sources/DomainTypes/Clock.swift
+580ccf3974e8c706684bb3bc1096640a414af3735856449f4a9853e9f1246e6b  frontend/Packages/ProductCore/Sources/DomainTypes/Identifiers.swift
+2a1dbf99f6580d652e403f09e06d3a5023b6224a8bc7d1c1db54c753ce071f2f  frontend/Packages/ProductCore/Sources/DomainTypes/Instant.swift
+70e406f7e44bfec1d2256a2d7d9fdc1eb9ba0196414651760c26e2bdc0521de3  frontend/Packages/ProductCore/Tests/DomainTypesTests/IdentifierTests.swift
+3916a276e07183934e8f0b1db42a45fe3020914c59f0e02a9ad14a91dc631b40  frontend/Packages/ProductCore/Tests/DomainTypesTests/InstantTests.swift
+512e9122ccf6599baec7d259b86e5c8fd8f24a286072bfa2bf2b2facca786474  frontend/README.md
+10023b4bae164607ed29ec3a1e07f29d5c80c08ad20142ee089896f89d2a7f1b  frontend/project.yml
+
+Tools: Xcode 27.2 (27B52), pinned XcodeGen 2.46.0 at
+/Users/tim/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen.
+Fresh iPhone 17e iOS 27.2 simulator UDID A8173957-AB02-4225-B7AE-0974B253CF6B.
+
+Commands ($workdir is a fresh temporary directory):
+rsync -a --exclude '.build' frontend/ "$workdir/snapshot/"
+rsync -a --exclude FastingApp.xcodeproj "$workdir/snapshot/" "$workdir/generated/"
+cd "$workdir/generated"
+/Users/tim/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen generate
+xcodebuild -project FastingApp.xcodeproj -scheme FastingWatch -destination 'generic/platform=watchOS Simulator' -derivedDataPath "$workdir/WatchDerived" CODE_SIGNING_ALLOWED=NO clean build
+xcodebuild -project FastingApp.xcodeproj -scheme FastingApp -destination 'generic/platform=iOS Simulator' -derivedDataPath "$workdir/IOSDerived" CODE_SIGNING_ALLOWED=NO clean build
+nm -g "$workdir/IOSDerived/Build/Products/Debug-iphonesimulator/FastingApp.app/FastingApp.debug.dylib" | xcrun swift-demangle
+xcrun simctl create <unique-name> com.apple.CoreSimulator.SimDeviceType.iPhone-17e com.apple.CoreSimulator.SimRuntime.iOS-27-2
+xcrun simctl boot "$sim_id"
+xcrun simctl bootstatus "$sim_id" -b
+xcodebuild -project FastingApp.xcodeproj -scheme FastingApp -destination "platform=iOS Simulator,id=$sim_id" -derivedDataPath "$workdir/TestDerived" -resultBundlePath "$workdir/Test.xcresult" CODE_SIGNING_ALLOWED=NO clean test
+xcrun xcresulttool get test-results summary --path "$workdir/Test.xcresult" --format json
+xcrun simctl shutdown "$sim_id"
+xcrun simctl delete "$sim_id"
+
+Results: XcodeGen produced identical complete frontend file paths and hashes to
+the snapshot. Both clean generic builds and the clean simulator test exited 0;
+xcresult summary saved beside this file reports 1 passed, 0 failed and 0 skipped.
+The test checks the existing welcome label, description and navigation title.
+Demangled app binary symbols include FastingApp.SystemClock's DomainTypes.Clock
+conformance and now() returning DomainTypes.Instant, confirming integration and
+linking in the iPhone build. The disposable simulator was deleted and confirmed
+absent from the simulator list. No other simulator was deleted.
+
+Warnings: six App Intents metadata extraction warnings across the watch build,
+iOS build and UI test because some targets have no AppIntents dependency. No
+Swift main-actor isolation warnings on the final revision; 11 such warnings in
+the preceding diagnostic revision were corrected before this final retest.
+
+Limitations: No watch simulator runtime or physical device check; the launch
+test does not test product flows, widget timeline, security, accessibility,
+production signing, or full phase acceptance.

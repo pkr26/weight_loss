@@ -1,0 +1,56 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "5A99903E-745C-44B9-9A9B-BC181F972E07",
+        "deviceName" : "P2 Protected Store Independent",
+        "modelName" : "iPhone 17e",
+        "osBuildNumber" : "24B8117",
+        "osVersion" : "27.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 26,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "ProductData · Built with macOS 27.2.1",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1796046881.429,
+  "passedTests" : 26,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796046855.382,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "XCTAssertEqual failed: (\"14\") is not equal to (\"0\")",
+      "targetName" : "ProtectedLocalStoreTests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "IndependentProtectedStoreTestsV2/testCorruptBTreeWithValidMetadataPreservesOriginal()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductData/ProtectedLocalStoreTests/IndependentProtectedStoreTestsV2/testCorruptBTreeWithValidMetadataPreservesOriginal",
+      "testName" : "testCorruptBTreeWithValidMetadataPreservesOriginal()"
+    }
+  ],
+  "title" : "Test - ProductData",
+  "topInsights" : [
+    {
+      "category" : "Longest Test Runs",
+      "impact" : "27% of duration",
+      "text" : "1 longest test run with outlier durations exceeding 0.13s (three standard deviations)"
+    }
+  ],
+  "totalTestCount" : 27
+}

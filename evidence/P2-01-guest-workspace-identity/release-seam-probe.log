@@ -1,0 +1,7 @@
+/tmp/p2-independent-prep/GuestReleaseProbe.swift:11:48: error: argument passed to call that takes no arguments
+ 9 | 
+10 | func debugSeamMustNotExist(_ directory: URL) throws {
+11 |     let store = try GuestWorkspaceIdentityStore(syntheticDirectory: directory, protectionCheck: { _ in })
+   |                                                `- error: argument passed to call that takes no arguments
+12 |     _ = try store.createFresh(injecting: .afterRename)
+13 | }

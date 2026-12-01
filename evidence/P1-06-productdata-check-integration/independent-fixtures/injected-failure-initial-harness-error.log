@@ -1,0 +1,322 @@
+
+== Plan structure ==
+PASS: implementation playbook structure
+- 91 baseline requirements and 18 improvements mapped
+- 63 work packages across 11 acyclic phases
+- 133 QA scenarios assigned
+- 25 security scenarios and 38 controls assigned
+- 172 Markdown documents and 358 local links checked
+- Mandatory release dependency barrier and optional enhancement separation valid
+- 12 roadmap items with defined acceptance and scope references checked
+- Implemented/verified package evidence and handoff files checked
+- 0 implementation requirements currently verified
+This validates planning structure only. Native/backend/security/clinical readiness is not established.
+
+== Contract fixtures ==
+PASS: 17 synthetic contract fixtures; no runtime authorization verified
+
+== Contract negative tests ==
+
+== Entrypoint guard tests ==
+
+== synthetic ==
+
+== ProductCore ==
+Test Suite 'All tests' started at 2026-11-30 07:51:05.712.
+Test Suite 'DomainTypesTests.xctest' started at 2026-11-30 07:51:05.713.
+Test Suite 'FastEndCommandTests' started at 2026-11-30 07:51:05.713.
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' passed (0.001 seconds).
+Test Suite 'FastEndCommandTests' passed at 2026-11-30 07:51:05.721.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'IdentifierTests' started at 2026-11-30 07:51:05.721.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' passed (0.000 seconds).
+Test Suite 'IdentifierTests' passed at 2026-11-30 07:51:05.721.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'InstantTests' started at 2026-11-30 07:51:05.721.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' started.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' started.
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' started.
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' started.
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' passed (0.000 seconds).
+Test Suite 'InstantTests' passed at 2026-11-30 07:51:05.721.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'LocalCommandMetadataTests' started at 2026-11-30 07:51:05.722.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' passed (0.000 seconds).
+Test Suite 'LocalCommandMetadataTests' passed at 2026-11-30 07:51:05.722.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'QuantityTests' started at 2026-11-30 07:51:05.722.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' started.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' started.
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' started.
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' started.
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' passed (0.000 seconds).
+Test Suite 'QuantityTests' passed at 2026-11-30 07:51:05.724.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'DomainTypesTests.xctest' passed at 2026-11-30 07:51:05.724.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+Test Suite 'All tests' passed at 2026-11-30 07:51:05.724.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+
+== ProductDesign ==
+Test Suite 'All tests' started at 2026-11-30 07:51:15.170.
+Test Suite 'DesignSystemTests.xctest' started at 2026-11-30 07:51:15.170.
+Test Suite 'DesignColorTests' started at 2026-11-30 07:51:15.171.
+Test Case '-[DesignSystemTests.DesignColorTests testKnownLuminanceAndContrastExamples]' started.
+Test Case '-[DesignSystemTests.DesignColorTests testKnownLuminanceAndContrastExamples]' passed (0.001 seconds).
+Test Case '-[DesignSystemTests.DesignColorTests testPreviewTextPairingsMeetProposedNormalTextTarget]' started.
+Test Case '-[DesignSystemTests.DesignColorTests testPreviewTextPairingsMeetProposedNormalTextTarget]' passed (0.000 seconds).
+Test Case '-[DesignSystemTests.DesignColorTests testSpacingAndRadiiMatchProposedScale]' started.
+Test Case '-[DesignSystemTests.DesignColorTests testSpacingAndRadiiMatchProposedScale]' passed (0.000 seconds).
+Test Suite 'DesignColorTests' passed at 2026-11-30 07:51:15.172.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'DesignSystemTests.xctest' passed at 2026-11-30 07:51:15.172.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'All tests' passed at 2026-11-30 07:51:15.172.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+
+== ProductData ==
+Test Suite 'All tests' started at 2026-11-30 07:51:24.233.
+Test Suite 'ProtectedLocalStoreTests.xctest' started at 2026-11-30 07:51:24.233.
+Test Suite 'GuestWorkspaceIdentityStoreTests' started at 2026-11-30 07:51:24.233.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testAbsentLoadDoesNotCreateAnything]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testAbsentLoadDoesNotCreateAnything]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testConcurrentCreatorsHaveOneWinner]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testConcurrentCreatorsHaveOneWinner]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCorruptionAndUnknownVersionPreserveFile]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCorruptionAndUnknownVersionPreserveFile]' passed (0.013 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCreateAndLoadReturnStableUUIDv4Identifiers]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCreateAndLoadReturnStableUUIDv4Identifiers]' passed (0.004 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPartialAndUnknownItemsFailClosedWithoutChangingIdentity]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPartialAndUnknownItemsFailClosedWithoutChangingIdentity]' passed (0.012 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPreRenameFailureLeavesPartialStateAndPostRenameIsIndeterminate]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPreRenameFailureLeavesPartialStateAndPostRenameIsIndeterminate]' passed (0.018 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testProtectionFailureAndRemovedExclusionFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testProtectionFailureAndRemovedExclusionFailClosed]' passed (0.005 seconds).
+Test Suite 'GuestWorkspaceIdentityStoreTests' passed at 2026-11-30 07:51:24.292.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.058 (0.058) seconds
+Test Suite 'IndependentInjectedFoundationFailure' started at 2026-11-30 07:51:24.292.
+Test Case '-[ProtectedLocalStoreTests.IndependentInjectedFoundationFailure testFixtureIsolationThenDeliberatelyFail]' started.
+/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/foundation-independent-copy-x9d2i58t/repo/frontend/Packages/ProductData/Tests/ProtectedLocalStoreTests/IndependentInjectedFoundationFailure.swift:14: error: -[ProtectedLocalStoreTests.IndependentInjectedFoundationFailure testFixtureIsolationThenDeliberatelyFail] : XCTAssertTrue failed
+/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/foundation-independent-copy-x9d2i58t/repo/frontend/Packages/ProductData/Tests/ProtectedLocalStoreTests/IndependentInjectedFoundationFailure.swift:14: error: -[ProtectedLocalStoreTests.IndependentInjectedFoundationFailure testFixtureIsolationThenDeliberatelyFail] : XCTAssertTrue failed
+/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/foundation-independent-copy-x9d2i58t/repo/frontend/Packages/ProductData/Tests/ProtectedLocalStoreTests/IndependentInjectedFoundationFailure.swift:14: error: -[ProtectedLocalStoreTests.IndependentInjectedFoundationFailure testFixtureIsolationThenDeliberatelyFail] : XCTAssertTrue failed
+/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/foundation-independent-copy-x9d2i58t/repo/frontend/Packages/ProductData/Tests/ProtectedLocalStoreTests/IndependentInjectedFoundationFailure.swift:22: error: -[ProtectedLocalStoreTests.IndependentInjectedFoundationFailure testFixtureIsolationThenDeliberatelyFail] : failed - INDEPENDENT_PRODUCTDATA_FAILURE_CANARY
+Test Case '-[ProtectedLocalStoreTests.IndependentInjectedFoundationFailure testFixtureIsolationThenDeliberatelyFail]' failed (0.053 seconds).
+Test Suite 'IndependentInjectedFoundationFailure' failed at 2026-11-30 07:51:24.345.
+	 Executed 1 test, with 4 failures (0 unexpected) in 0.053 (0.053) seconds
+Test Suite 'ProtectedFixtureStoreTests' started at 2026-11-30 07:51:24.345.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' passed (0.035 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' passed (0.029 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' passed (0.024 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' passed (0.024 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' passed (0.009 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' passed (0.023 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' passed (0.012 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' passed (0.000 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' passed (0.023 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' passed (0.010 seconds).
+Test Suite 'ProtectedFixtureStoreTests' passed at 2026-11-30 07:51:24.566.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.220 (0.221) seconds
+Test Suite 'SyntheticAtomicCommandStoreTests' started at 2026-11-30 07:51:24.566.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testActualSwiftDataSaveFailureIsIndeterminateAndDoesNotExposeStagedChanges]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testActualSwiftDataSaveFailureIsIndeterminateAndDoesNotExposeStagedChanges]' passed (0.024 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testAlienSchemaWithExpectedMarkerIsRejectedWithoutChangingOriginalFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testAlienSchemaWithExpectedMarkerIsRejectedWithoutChangingOriginalFiles]' passed (0.018 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentConflictingRequestsApplyOnlyOne]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentConflictingRequestsApplyOnlyOne]' passed (0.006 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentIdenticalRequestsProduceOneMutationAndOneReceipt]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentIdenticalRequestsProduceOneMutationAndOneReceipt]' passed (0.006 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testLocalOnlyAndSyntheticRemoteScopesCommitTogether]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testLocalOnlyAndSyntheticRemoteScopesCommitTogether]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testPreSaveFailuresRollbackAllStagedChangesAndContextCanBeReused]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testPreSaveFailuresRollbackAllStagedChangesAndContextCanBeReused]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testReplayIsIdempotentAndEverySemanticChangeConflicts]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testReplayIsIdempotentAndEverySemanticChangeConflicts]' passed (0.007 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSaveAttemptFailureIsIndeterminateAndAfterSaveRemainsCommitted]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSaveAttemptFailureIsIndeterminateAndAfterSaveRemainsCommitted]' passed (0.006 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSecondActorAndOutOfTempPathFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSecondActorAndOutOfTempPathFailClosed]' passed (0.004 seconds).
+Test Suite 'SyntheticAtomicCommandStoreTests' passed at 2026-11-30 07:51:24.657.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.091 (0.092) seconds
+Test Suite 'ProtectedLocalStoreTests.xctest' failed at 2026-11-30 07:51:24.657.
+	 Executed 31 tests, with 4 failures (0 unexpected) in 0.422 (0.424) seconds
+Test Suite 'All tests' failed at 2026-11-30 07:51:24.657.
+	 Executed 31 tests, with 4 failures (0 unexpected) in 0.422 (0.425) seconds
+INDEPENDENT_FOUNDATION_SCRATCH=/private/tmp/weight-loss-foundation-pijusock
+SwiftData.DefaultStore save failed with error: Error Domain=NSCocoaErrorDomain Code=513 "The file couldn’t be saved because you don’t have permission." UserInfo={NSPersistentStoreOptions={
+    NSInferMappingModelAutomaticallyOption = 1;
+    NSMigratePersistentStoresAutomaticallyOption = 1;
+    NSPersistentHistoryTrackingKey = 1;
+    NSPersistentStoreRemoteChangeNotificationOptionKey = 1;
+    NSReadOnlyPersistentStoreOption = 1;
+}, reason=Unable to write to file opened Read Only., storeURL=/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-foundation-fixtures-mrvmhfe7/atomic-fixtures/synthetic-atomic-test-DA8BA869-30E1-4558-9B9F-C0D135404EA9/store/AtomicFixture.sqlite}
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+Note: Some test targets reported failures:
+  - ProtectedLocalStoreTests (XCTest)
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 0.130s
+
+OK
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.031s
+
+OK
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] DomainTypes
+[39 / 94]
+[44 / 94]
+[47 / 94]
+[48 / 94]
+[52 / 94]
+[55 / 94]
+[60 / 94]
+[62 / 94]
+[63 / 94]
+[70 / 94] DomainTypes
+[78 / 94] DomainTypes
+[84 / 95] DomainTypesTests-product
+[99 / 135]
+[105 / 135]
+[108 / 135]
+[111 / 135]
+[112 / 135]
+[113 / 135]
+[116 / 135]
+[117 / 135]
+[124 / 135] DomainTypesTests-product
+[129 / 135] DomainTypesTests-product
+[131 / 135] DomainTypesTests-product
+Build complete! (8.25 sec)
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] DesignSystem
+[40 / 123]
+[46 / 123]
+[51 / 123]
+[53 / 123]
+[59 / 123]
+[62 / 123]
+[70 / 123]
+[73 / 123]
+[75 / 123]
+[76 / 123]
+[88 / 123]
+[89 / 123]
+[93 / 123]
+[94 / 123]
+[99 / 123] DesignSystem
+[107 / 123] DesignSystem
+[113 / 124] DesignSystemTests-product
+[117 / 132]
+[118 / 132]
+[126 / 132] DesignSystemTests-product
+[128 / 132] DesignSystemTests-product
+Build complete! (8.21 sec)
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Planning deferred tasks]
+[34 / 66]
+[35 / 67] DomainTypes
+[45 / 108]
+[52 / 108]
+[53 / 108]
+[54 / 108]
+[58 / 108]
+[61 / 108]
+[66 / 108]
+[68 / 108]
+[69 / 108]
+[76 / 108] DomainTypes
+[83 / 109] DomainTypes
+[87 / 119]
+[93 / 119] ProtectedLocalStore
+[101 / 119] DomainTypes
+[103 / 119] ProtectedLocalStore
+[109 / 120] ProtectedLocalStoreTests-product
+[124 / 156]
+[129 / 156]
+[132 / 156]
+[135 / 156]
+[138 / 156]
+[139 / 156]
+[145 / 156] ProtectedLocalStoreTests-product
+[150 / 156] ProtectedLocalStoreTests-product
+[152 / 156] ProtectedLocalStoreTests-product
+Build complete! (7.60 sec)
+FAIL: ProductData; subsequent checks were not run.

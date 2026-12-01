@@ -1,0 +1,15 @@
+/tmp/p2-independent-prep/TimerMissingInstantProbe.swift:4:51: error: 'nil' is not compatible with expected argument type 'Instant'
+2 | 
+3 | func missingInputMustNotCompile() throws {
+4 |     _ = try FastingTimerProjection.project(start: nil, observed: nil)
+  |                                                   `- error: 'nil' is not compatible with expected argument type 'Instant'
+5 | }
+6 | 
+
+/tmp/p2-independent-prep/TimerMissingInstantProbe.swift:4:66: error: 'nil' is not compatible with expected argument type 'Instant'
+2 | 
+3 | func missingInputMustNotCompile() throws {
+4 |     _ = try FastingTimerProjection.project(start: nil, observed: nil)
+  |                                                                  `- error: 'nil' is not compatible with expected argument type 'Instant'
+5 | }
+6 | 

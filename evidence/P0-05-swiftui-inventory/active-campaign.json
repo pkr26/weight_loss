@@ -1,0 +1,76 @@
+{
+  "state_at_recording": "finished_inventory_gate_not_passed",
+  "campaign_directory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-stable.0M6lPxzTLp",
+  "source_commit": "63cee6c40bc8a807421d9def7a6cdce91b41f58e",
+  "corrected_view_sha256": "fbc6c18ef6cd97842cd8c27e49431aef8d1b12e51c38983030d425208507cf0b",
+  "plan_id": "plan_6af2495eab79818e",
+  "plan_sha256": "0d1fdd1e0bbc953a08fba70221c162a9d73d8a1739e43bb426f688e13a4819f2",
+  "configuration_sha256": "ee7f0dfd0249d51684cf9ae8a39174b8a58a09e8db037da77b801fd3b55fcb4f",
+  "confirmed_effective_configuration_hash": "sha256:f5cec8e1caa8d46beec17ed2c808508ebbcb6f92edba4e08ac319d87e6e2db9e",
+  "device": "iPhone 17e, iOS Simulator 27.2",
+  "seed_device": "059FFE88-F2FF-4200-A1D9-C09D45908C70",
+  "tool": "MutantKit 1.3.2",
+  "native_candidates": 66,
+  "discovery_skipped": 0,
+  "diagnostics": {
+    "isolated_case_passed": true,
+    "isolated_summary": "evidence/P0-05-swiftui-inventory/isolated-data-status-summary.json",
+    "full_result_bundle": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-data-status-repro.pvjnM2ttyl/FullBaseline.xcresult",
+    "full_console_log": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-data-status-repro.pvjnM2ttyl/full-baseline.log",
+    "full_suite": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "summary": "evidence/P0-05-swiftui-inventory/corrected-full-baseline-summary.json"
+    }
+  },
+  "workers": 1,
+  "execution": "isolated single simulator; measured per-test selection; raw evidence archive enabled",
+  "classification_rule": "Any candidate without a proven outcome remains pending. Candidates without proven coverage must execute against the full suite before closing the inventory.",
+  "initial_attempts": [
+    "Canceled at baseline before any mutation result because captured Light contrast required a source correction.",
+    "Canceled the corrected-source baseline before results after detecting that CLI overrides changed the runner configuration hash. The bound run uses one YAML without CLI setting overrides."
+  ],
+  "previous_failed_baseline": {
+    "build_exit_code": 0,
+    "test_exit_code": 65,
+    "passed": 18,
+    "failed": 1,
+    "failing_test": "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+    "mutation_outcomes_recorded": 0,
+    "report": "evidence/P0-05-swiftui-inventory/bound-baseline-report.json"
+  },
+  "last_attempt": "Prior coordinator ended with baseline 18/19; captured hierarchy led to independently verified test stabilization.",
+  "process_id_at_recording": 1853,
+  "resume": {
+    "recorded_at": "2026-11-30",
+    "previous_process_id": 43928,
+    "checkpoint_records": 19,
+    "killed": 9,
+    "survived": 8,
+    "infrastructure_failures": 2,
+    "log": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-stable.0M6lPxzTLp/campaign-root-resumed.log",
+    "output": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-stable.0M6lPxzTLp/results-root-resumed.json",
+    "note": "A previous resumed coordinator exited unexpectedly; its orphaned Xcode baseline was stopped. The root-supervised run restarted the same checkpoint and configuration. Survivors and infrastructure failures are not kills.",
+    "latest_observation": {
+      "recorded_at": "2026-11-30",
+      "checkpoint_records": 64,
+      "killed": 40,
+      "survived": 21,
+      "infrastructure_failures": 3,
+      "log": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-stable.0M6lPxzTLp/campaign-nov30-resumed.log",
+      "output": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-stable.0M6lPxzTLp/results-nov30-resumed.json",
+      "note": "Running snapshot, not a final campaign result. Counts combine the preceding 32 checkpoint results and the 32 new results shown by the resumed run; survivors and infrastructure failures remain open."
+    }
+  },
+  "final_result": {
+    "finished_at": "2026-11-30T19:13:22Z",
+    "report": "evidence/P0-05-swiftui-inventory/native-campaign-results.json",
+    "candidates": 66,
+    "killed": 41,
+    "survived": 22,
+    "no_coverage": 1,
+    "infrastructure_failures": 2,
+    "note": "Report classifications supersede earlier preliminary checkpoint counts. Inventory is complete but surviving, uncovered and infrastructure-failure candidates require follow-up; the phase gate is not passed."
+  }
+}

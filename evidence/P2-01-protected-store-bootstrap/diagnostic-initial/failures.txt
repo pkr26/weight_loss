@@ -1,0 +1,7 @@
+482:/tmp/p2-independent-run.BbBYw0wm/ProductData/Tests/ProtectedLocalStoreTests/IndependentProtectedStoreTests.swift:318: error: -[ProtectedLocalStoreTests.IndependentProtectedStoreTests testUnexpectedScratchFileIsPreservedAndOriginalIsNotOverwritten] : XCTAssertEqual failed: ("73728 bytes") is not equal to ("73728 bytes")
+483:Test Case '-[ProtectedLocalStoreTests.IndependentProtectedStoreTests testUnexpectedScratchFileIsPreservedAndOriginalIsNotOverwritten]' failed (0.318 seconds).
+487:2026-11-30 06:26:56.956279-0700 xctest[14173:121850] [logging] BUG IN CLIENT OF libsqlite3.dylib: database integrity compromised by API violation: vnode unlinked while in use: /Users/tim/Library/Developer/CoreSimulator/Devices/5A99903E-745C-44B9-9A9B-BC181F972E07/data/tmp/independent-store-6CC0AF55-AACF-458D-A7A9-276CF697BC87/fixture/SyntheticFixture.sqlite-shm
+502:/tmp/p2-independent-run.BbBYw0wm/ProductData/Tests/ProtectedLocalStoreTests/ProtectedFixtureStoreTests.swift:201: error: -[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore] : XCTAssertEqual failed: ("69632 bytes") is not equal to ("69632 bytes")
+503:Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' failed (0.060 seconds).
+529:	 Executed 27 tests, with 2 failures (0 unexpected) in 1.624 (1.635) seconds
+531:	 Executed 27 tests, with 2 failures (0 unexpected) in 1.624 (1.637) seconds

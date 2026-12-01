@@ -1,0 +1,50 @@
+P0-05 Apple CI guard independent QA
+2026-11-29 | macOS 27.0 (26A425) | Python 3.9.6 | arm64
+
+GREEN for the local fail-closed check and synthetic hosted observations.
+Frozen workspace /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-apple-ci-guard.c5cuGN9edX/workspace
+Independent workspace /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-apple-ci-guard-independent.4a1dvmCR1W/workspace
+ditto "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-apple-ci-guard.c5cuGN9edX/workspace" "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-apple-ci-guard-independent.4a1dvmCR1W/workspace"
+diff -rq "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-apple-ci-guard.c5cuGN9edX/workspace" "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-apple-ci-guard-independent.4a1dvmCR1W/workspace"
+The initial comparison returned 0 with identical workspace bytes.
+
+Actual local check from the independent workspace
+env -u ImageVersion -u DEVELOPER_DIR python3 scripts/doctor.py --config config/toolchain.P0-apple-ci.json
+Exit 1. JSON scope toolchain_only and passed false. Stderr empty.
+Local runner_image unavailable exit 1 output ''
+Local architecture passed exit 0 output 'arm64'
+Local developer_directory unavailable exit 1 output ''
+Local xcode passed exit 0 output 'Xcode 27.2\nBuild version 27B52'
+Local iphoneos_sdk passed exit 0 output '27.2'
+Local iphonesimulator_sdk passed exit 0 output '27.2'
+Local watchos_sdk passed exit 0 output '27.2'
+Local watchsimulator_sdk passed exit 0 output '27.2'
+
+Existing tests from the independent workspace
+python3 -m unittest discover -s scripts/tests -p test_doctor.py
+Exit 0. All nine existing doctor tests passed.
+
+Independent synthetic check and CLI return codes with controlled probe outputs
+python3 audit.py '/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-apple-ci-guard.c5cuGN9edX/workspace'
+The test exercised the actual doctor.check and doctor.main code from this
+snapshot. It derived expected observations from the recorded candidate and
+checked that the CLI requested all eight configured commands in order.
+Positive fixture: 8/8 expected observations, passed true, CLI status 0.
+Single mismatch: runner_image '20261123.0387.3'. 7 passed, 1 version_mismatch, CLI status 1.
+Single mismatch: architecture 'x86_64'. 7 passed, 1 version_mismatch, CLI status 1.
+Single mismatch: developer_directory '/Applications/Xcode_27.1.app/Contents/Developer'. 7 passed, 1 version_mismatch, CLI status 1.
+Single mismatch: xcode 'Xcode 27.2\nBuild version 27B51'. 7 passed, 1 version_mismatch, CLI status 1.
+Single mismatch: iphoneos_sdk '27.1'. 7 passed, 1 version_mismatch, CLI status 1.
+Single mismatch: iphonesimulator_sdk '27.1'. 7 passed, 1 version_mismatch, CLI status 1.
+Single mismatch: watchos_sdk '27.1'. 7 passed, 1 version_mismatch, CLI status 1.
+Single mismatch: watchsimulator_sdk '27.1'. 7 passed, 1 version_mismatch, CLI status 1.
+
+SHA-256 of frozen inputs and actual local JSON
+0abe6664726421af84a1ba044ceea6239b01dbdc1f41cd9606e385ab8cec0b8b scripts/doctor.py
+4362fffe1b3b463c15f1e20f4db80baa5a2031d2e1548001a618724d9cb27794 scripts/tests/test_doctor.py
+84a1bcd9accddc17beca60b06b1c14839d16936f4ffd543be42ccf70c767ecc8 config/toolchain.P0-apple-ci.json
+e03379ab33c9c019acefbe8e874a439020de5653ab8e0f3bf3f026b1fd49ea14 evidence/P0-05-tool-dependencies/xcode-27-hosted-candidate.json
+4b9864a61b8fe16dca04330af1e3172598fa4dc92d7c55d093f30e26338dcf32 local-doctor.json
+
+Full local JSON, synthetic audit and transcript /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-apple-ci-guard-independent.4a1dvmCR1W
+A hosted runner and hosted smoke build remain pending.

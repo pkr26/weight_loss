@@ -58,7 +58,7 @@ The sixteen scenario definitions contain exact steps and observable expected res
 | P0-NAV-15 | Sample identity transition clears private routes/drafts and stale links | Q-UX-02 / Q-DATA-07 / Q-MED-06 |
 | P0-NAV-16 | Unknown eligibility, unavailable models, retired content and manual recovery | Q-UX-01 / Q-EST / Q-MED / Q-CONTENT |
 
-Run End, draft cancel, optional-tab removal and data-status interpretation at largest text and with VoiceOver before spending time on cosmetic variants. For keyboard/sheet tests, define how a supported tab switch is reached without bypassing modal rules; do not demand an impossible simultaneous sheet/tab action. Test save/discard/cancel as independent runs from the same fixture. A deep link uses a route name/allowlisted identifier under the future reviewed URL contract; no final scheme, entitlement or identifier is invented here. Parameter strings can never authorize a mutation or enable Meds.
+Run End, draft cancel, optional-tab removal and data-status interpretation at largest text before spending time on cosmetic variants. D037 puts the physical VoiceOver walkthrough for these paths in P10-03. Keep P0-NAV-13 pending until that walkthrough passes. For keyboard/sheet tests, define how a supported tab switch is reached without bypassing modal rules. Test save/discard/cancel as independent runs from the same fixture. A deep link uses a route name or allowlisted identifier under the reviewed URL contract. Parameter strings cannot authorize a mutation or enable Meds.
 
 ## Moderated native task study
 

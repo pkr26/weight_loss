@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "scope": "toolchain_only",
+  "passed": false,
+  "tools": [
+    {
+      "id": "xcode",
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "expected": null,
+      "state": "unpinned",
+      "exit_code": 0,
+      "output": "Xcode 27.2\nBuild version 27B52"
+    },
+    {
+      "id": "swift",
+      "command": [
+        "swift",
+        "--version"
+      ],
+      "expected": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "state": "version_mismatch",
+      "exit_code": 0,
+      "output": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0"
+    },
+    {
+      "id": "ios_sdk",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-version"
+      ],
+      "expected": null,
+      "state": "unpinned",
+      "exit_code": 0,
+      "output": "27.2"
+    },
+    {
+      "id": "watch_sdk",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "watchos",
+        "--show-sdk-version"
+      ],
+      "expected": null,
+      "state": "unpinned",
+      "exit_code": 0,
+      "output": "27.2"
+    },
+    {
+      "id": "simulator",
+      "command": [
+        "xcrun",
+        "simctl",
+        "list",
+        "runtimes",
+        "--json"
+      ],
+      "expected": null,
+      "state": "unpinned",
+      "exit_code": 0,
+      "output": "{\n  \"runtimes\" : [\n    {\n      \"isAvailable\" : true,\n      \"version\" : \"27.2\",\n      \"isInternal\" : false,\n      \"buildversion\" : \"24B8117\",\n      \"supportedArchitectures\" : [\n        \"arm64\"\n      ],\n      \"supportedDeviceTypes\" : [\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 18 Pro.simdevicetype\",\n          \"name\" : \"iPhone 18 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 18 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 18 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17 Pro.simdevicetype\",\n          \"name\" : \"iPhone 17 Pro\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17 Pro Max.simdevicetype\",\n          \"name\" : \"iPhone 17 Pro Max\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone 17e.simdevicetype\",\n          \"name\" : \"iPhone 17e\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17e\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimulator\\/Profiles\\/DeviceTypes\\/iPhone Air.simdevicetype\",\n          \"name\" : \"iPhone Air\",\n          \"productFamily\" : \"iPhone\",\n          \"identifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-Air\"\n        },\n        {\n          \"bundlePath\" : \"\\/Library\\/Developer\\/CoreSimula"
+    },
+    {
+      "id": "xcodegen",
+      "command": [
+        "xcodegen",
+        "--version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "swiftlint",
+      "command": [
+        "swiftlint",
+        "version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "swiftformat",
+      "command": [
+        "swiftformat",
+        "--version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "deno",
+      "command": [
+        "deno",
+        "--version"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "supabase",
+      "command": [
+        "supabase",
+        "--version"
+      ],
+      "expected": "2.118.0",
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "docker_cli",
+      "command": [
+        "docker",
+        "--version"
+      ],
+      "expected": "Docker version 29.8.1, build 4a63305",
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    },
+    {
+      "id": "docker_engine",
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{{.ServerVersion}}"
+      ],
+      "expected": null,
+      "state": "unavailable",
+      "exit_code": null,
+      "output": "tool_not_found"
+    }
+  ],
+  "unresolved_locks": [
+    "Xcode build, SDKs and supported simulator runtime identifiers",
+    "XcodeGen, SwiftLint, SwiftFormat and Deno versions, checksums and licenses",
+    "Supabase Swift exact version and resolved dependency graph",
+    "PostgreSQL image digest and Supabase local backend image digests",
+    "Immutable CI actions and runner image; clean bootstrap and license audit"
+  ]
+}

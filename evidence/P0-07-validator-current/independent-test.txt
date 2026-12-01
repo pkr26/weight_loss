@@ -1,0 +1,111 @@
+P0-07 current planning validator independent component test
+Frozen source: /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-validator-current.OWnRXJsOJf/workspace
+Independent copy: /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/validator-current-independent-yva0a6k3/workspace
+Python 3.9.6, macOS-27.0-arm64-arm-64bit
+Independent regular-file manifest: 1415 files, SHA-256 247d5372c5ad0e3c46b3b114c2de876a293e6ec251ffa483d0e2f3dfd7d20f23
+Plan SHA-256: 1c0975c92d320189d96560b31bd020bab0ee086517ef32b472ef0238deb63757
+scripts/validate_plan.py: 5539855452294a7cc64ccde6721576b8560636c239fe9b84d4e0e9b5f260a32f
+scripts/tests/test_validate_plan.py: c2eb58c1cc7a6207977cf887584f36a5a064ba590e31f7a94e8528ee1903af9d
+Command: python3 -m unittest discover -s scripts/tests -p test_validate_plan.py -v
+test_acceptance_id_must_match_its_item_namespace (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_all_known_roles_are_a_valid_roadmap_review_set (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_definition_wrong_type_and_missing_file_fail_cleanly (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_empty_id_does_not_become_a_valid_index_key_without_error (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_empty_roadmap_is_explicitly_rejected (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_roadmap_acceptance_list_cannot_be_empty (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_roadmap_requires_a_nonblank_scope_policy (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_roadmap_requires_at_least_one_item (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_roadmap_reviewers_must_be_nonempty_and_known (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_roadmap_title_cannot_be_blank (test_validate_plan.PlanningValidatorPrimitiveTests) ... ok
+test_acceptance_definition_cannot_be_empty (test_validate_plan.PlanningValidatorTests) ... ok
+test_acceptance_must_have_a_real_definition (test_validate_plan.PlanningValidatorTests) ... ok
+test_all_defined_qa_cases_form_a_valid_requirement_subset (test_validate_plan.PlanningValidatorTests) ... ok
+test_all_registered_roles_are_a_valid_package_review_set (test_validate_plan.PlanningValidatorTests) ... ok
+test_broken_local_markdown_link_is_rejected (test_validate_plan.PlanningValidatorTests) ... ok
+test_candidate_acceptance_cannot_expand_existing_requirement (test_validate_plan.PlanningValidatorTests) ... ok
+test_candidate_cannot_be_launch_mandatory (test_validate_plan.PlanningValidatorTests) ... ok
+test_current_documentation_baseline_passes (test_validate_plan.PlanningValidatorTests) ... ok
+test_empty_handoff_is_rejected_before_file_lookup (test_validate_plan.PlanningValidatorTests) ... ok
+test_existing_scope_cannot_silently_become_optional (test_validate_plan.PlanningValidatorTests) ... ok
+test_existing_upgrade_acceptance_cannot_attach_to_unrelated_requirement (test_validate_plan.PlanningValidatorTests) ... ok
+test_implemented_with_missing_evidence_file_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_implemented_with_missing_handoff_file_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_implemented_without_evidence_and_handoff_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_incomplete_claim_cannot_pass_on_owner_alone (test_validate_plan.PlanningValidatorTests) ... ok
+test_invalid_json_reports_a_clean_failure (test_validate_plan.PlanningValidatorTests) ... ok
+test_legacy_production_ownership_roots_fail (test_validate_plan.PlanningValidatorTests) ... ok
+test_mandatory_package_cannot_wait_for_later_phase (test_validate_plan.PlanningValidatorTests) ... ok
+test_mandatory_work_cannot_require_an_optional_package (test_validate_plan.PlanningValidatorTests) ... ok
+test_missing_json_reports_a_clean_failure (test_validate_plan.PlanningValidatorTests) ... ok
+test_nested_frontend_swiftpm_ownership_starts_at_sources_or_tests (test_validate_plan.PlanningValidatorTests) ... ok
+test_not_applicable_registry_entry_requires_both_applicability_and_reason (test_validate_plan.PlanningValidatorTests) ... ok
+test_optional_dependency_cycle_is_detected (test_validate_plan.PlanningValidatorTests) ... ok
+test_optional_verified_feature_can_explain_nonapplicable_qa (test_validate_plan.PlanningValidatorTests) ... ok
+test_optional_verified_feature_cannot_skip_an_unrun_qa_case (test_validate_plan.PlanningValidatorTests) ... ok
+test_package_cannot_keep_a_requirement_that_no_longer_references_it (test_validate_plan.PlanningValidatorTests) ... ok
+test_passed_phase_requires_all_verified_packages_and_accepts_complete_fixture (test_validate_plan.PlanningValidatorTests) ... ok
+test_phase_assignment_checks_existing_package_phase (test_validate_plan.PlanningValidatorTests) ... ok
+test_promotion_gate_cannot_be_blank (test_validate_plan.PlanningValidatorTests) ... ok
+test_ready_work_cannot_precede_unverified_dependency (test_validate_plan.PlanningValidatorTests) ... ok
+test_release_cannot_bypass_mandatory_packages (test_validate_plan.PlanningValidatorTests) ... ok
+test_report_cannot_escape_project (test_validate_plan.PlanningValidatorTests) ... ok
+test_report_creates_nested_directories_and_can_replace_its_own_report (test_validate_plan.PlanningValidatorTests) ... ok
+test_required_dependency_cycle_is_reported_without_ancestor_recursion (test_validate_plan.PlanningValidatorTests) ... ok
+test_required_verified_feature_cannot_treat_nonapplicable_qa_as_passed (test_validate_plan.PlanningValidatorTests) ... ok
+test_requirement_cannot_lose_reverse_package_link (test_validate_plan.PlanningValidatorTests) ... ok
+test_roadmap_cannot_claim_native_implementation (test_validate_plan.PlanningValidatorTests) ... ok
+test_roadmap_classification_must_be_known (test_validate_plan.PlanningValidatorTests) ... ok
+test_roadmap_counts_must_match_actual_items (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_dependency_is_reported_without_dag_crash (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_requirement_acceptance_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_roadmap_decision_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_roadmap_package_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_unknown_roadmap_requirement_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_upgrade_cannot_lose_reverse_requirement_coverage (test_validate_plan.PlanningValidatorTests) ... ok
+test_verified_documentation_with_missing_handoff_fails (test_validate_plan.PlanningValidatorTests) ... ok
+test_verified_required_feature_accepts_passed_qa_and_verified_packages (test_validate_plan.PlanningValidatorTests) ... ok
+test_verified_requirement_requires_its_mandatory_package (test_validate_plan.PlanningValidatorTests) ... ok
+test_workspace_readmes_are_checked_for_broken_links (test_validate_plan.PlanningValidatorTests) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 75.407s
+
+OK
+Independent baseline exit status: 0
+Independent copy file hashes unchanged after baseline: True
+
+Main campaign reconciliation
+Checked: 2026-11-29T16:22:26-07:00 (America/Phoenix)
+Command: python3 /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/validator-current-independent-yva0a6k3/reconcile.py
+Input closure: 112 designated paths = 108 Markdown files + three parsed inputs + runner. Detached approval exists and its bytes are intentionally outside the report input closure.
+Independent inventory: 170 candidate keys across 4677 AST nodes. Operator counts: {'Add': 5, 'And': 22, 'Div': 16, 'Eq': 45, 'In': 42, 'Is': 4, 'IsNot': 1, 'LtE': 7, 'Not': 8, 'NotEq': 2, 'NotIn': 5, 'Or': 5, 'bool': 8}
+Main report: /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-validator-current.OWnRXJsOJf/mutations.json
+Main report SHA-256: f8c0bcde42a3b492b1cce0343682e5d30c13c218adfb41d7688f5bc466cc6a36
+Main baseline (exit 0): ...........................................................
+----------------------------------------------------------------------
+Ran 59 tests in 16.487s
+
+OK
+Unique complete candidate coverage: 170/170; no duplicate or missing candidate.
+Source, test, plan and 112 input digests match independent bytes.
+survived: (233, 744, None, 'bool', 'True'), exit 0, OK
+survived: (206, 2997, None, 'And', 'Or'), exit 0, OK
+Independently recalculated summary: {"complete": true, "infrastructure_error": 0, "invalid": 0, "kill_rate": 0.9882352941176471, "killed": 168, "passed": true, "survived": 2, "timeout": 0, "total": 170}
+Discovery/loader faults: 0. Malformed/missing outcomes: 0.
+Completed runs with unittest errors in addition to or instead of assertions: 9
+  ((445, 141, 0, 'Eq', 'NotEq'), 'FAILED (failures=47, errors=11)', ['AssertionError: 0 != 1 : ', 'AssertionError: 0 != 1 : '])
+  ((60, 499, None, 'And', 'Or'), 'FAILED (failures=1, errors=1)', ["KeyError: 'scope_policy'", "AssertionError: 'Product roadmap has no scope policy' not found in []"])
+  ((63, 505, None, 'And', 'Or'), 'FAILED (errors=1)', ["TypeError: unsupported operand type(s) for /: 'PosixPath' and 'int'"])
+  ((63, 506, None, 'Div', 'Mult'), 'FAILED (failures=51, errors=9)', ['AssertionError: \'Broken local link in backend/README.md: ../Contracts/missing-shared-contract.md\' not found in \'Traceback (most recent call last):\\n  File "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-2n8pgovb/project/scripts/validate_plan.py", line 334, in <module>\\n    raise SystemExit(main())\\n  File "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-2n8pgovb/project/scripts/validate_plan.py", line 243, in main\\n    roadmap_items = validate_roadmap(backlog, requirements, packages, roles)\\n  File "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-2n8pgovb/project/scripts/validate_plan.py", line 51, in validate_roadmap\\n    definition_path = ROOT * definition if isinstance(definition, str) and definition else None\\nTypeError: can\\\'t multiply sequence by non-int of type \\\'PosixPath\\\'\\n\''])
+  ((64, 509, None, 'And', 'Or'), 'FAILED (failures=1, errors=2)', ["AssertionError: 'Product roadmap definition file is missing' not found in ['R01 acceptance definition missing: R01-A1', 'R01 acceptance definition missing: R01-A2', 'R01 acceptance definition missing: R01-A3', 'R01 acceptance definition missing: R01-A4', 'R02 acceptance definition missing: R02-A1', 'R02 acceptance definition missing: R02-A2', 'R02 acceptance definition missing: R02-A3', 'R02 acceptance definition missing: R02-A4', 'R03 acceptance definition missing: R03-A1', 'R03 acceptance definition missing: R03-A2', 'R03 acceptance definition missing: R03-A3', 'R03 acceptance definition missing: R03-A4', 'R04 acceptance definition missing: R04-A1', 'R04 acceptance definition missing: R04-A2', 'R04 acceptance definition missing: R04-A3', 'R04 acceptance definition missing: R04-A4', 'R05 acceptance definition missing: R05-A1', 'R05 acceptance definition missing: R05-A2', 'R05 acceptance definition missing: R05-A3', 'R05 acceptance definition missing: R05-A4', 'R06 acceptance definition missing: R06-A1', 'R06 acceptance definition missing: R06-A2', 'R06 acceptance definition missing: R06-A3', 'R06 acceptance definition missing: R06-A4', 'R07 acceptance definition missing: R07-A1', 'R07 acceptance definition missing: R07-A2', 'R07 acceptance definition missing: R07-A3', 'R07 acceptance definition missing: R07-A4', 'R08 acceptance definition missing: R08-A1', 'R08 acceptance definition missing: R08-A2', 'R08 acceptance definition missing: R08-A3', 'R08 acceptance definition missing: R08-A4', 'R09 acceptance definition missing: R09-A1', 'R09 acceptance definition missing: R09-A2', 'R09 acceptance definition missing: R09-A3', 'R09 acceptance definition missing: R09-A4', 'R10 acceptance definition missing: R10-A1', 'R10 acceptance definition missing: R10-A2', 'R10 acceptance definition missing: R10-A3', 'R10 acceptance definition missing: R10-A4', 'R11 acceptance definition missing: R11-A1', 'R11 acceptance definition missing: R11-A2', 'R11 acceptance definition missing: R11-A3', 'R11 acceptance definition missing: R11-A4', 'R12 acceptance definition missing: R12-A1', 'R12 acceptance definition missing: R12-A2', 'R12 acceptance definition missing: R12-A3', 'R12 acceptance definition missing: R12-A4', 'Roadmap acceptance definitions and metadata differ']"])
+  ((66, 512, None, 'And', 'Or'), 'FAILED (errors=3)', ["FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-1lte2txx/project/docs/validator-nonexistent-definition.md'", "AttributeError: 'NoneType' object has no attribute 'is_file'"])
+  ((64, 1090, 0, 'IsNot', 'Is'), 'FAILED (failures=9, errors=2)', ['AssertionError: 1 != 0 : FAIL: 1 playbook validation issue(s)', 'AssertionError: 1 != 0 : FAIL: 1 playbook validation issue(s)'])
+  ((74, 1113, None, 'Div', 'Mult'), 'FAILED (failures=51, errors=11)', ['AssertionError: \'Broken local link in backend/README.md: ../Contracts/missing-shared-contract.md\' not found in \'Traceback (most recent call last):\\n  File "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-cojk0h3q/project/scripts/validate_plan.py", line 334, in <module>\\n    raise SystemExit(main())\\n  File "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-cojk0h3q/project/scripts/validate_plan.py", line 243, in main\\n    roadmap_items = validate_roadmap(backlog, requirements, packages, roles)\\n  File "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-cojk0h3q/project/scripts/validate_plan.py", line 59, in validate_roadmap\\n    decision_text = (ROOT * \\\'docs/decisions.md\\\').read_text()\\nTypeError: can\\\'t multiply sequence by non-int of type \\\'PosixPath\\\'\\n\''])
+  ((118, 4039, None, 'Add', 'Sub'), 'FAILED (failures=51, errors=9)', ['AssertionError: \'Broken local link in backend/README.md: ../Contracts/missing-shared-contract.md\' not found in \'Traceback (most recent call last):\\n  File "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-kbw_eedn/project/scripts/validate_plan.py", line 334, in <module>\\n    raise SystemExit(main())\\n  File "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-kbw_eedn/project/scripts/validate_plan.py", line 243, in main\\n    roadmap_items = validate_roadmap(backlog, requirements, packages, roles)\\n  File "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/plan-validator-case-kbw_eedn/project/scripts/validate_plan.py", line 94, in validate_roadmap\\n    require(isinstance(acceptance, str) and bool(re.fullmatch(re.escape(ident) - \\\'-A\\\\\\\\d+\\\', acceptance)), f\\\'{ident} invalid acceptance ID {acceptance}\\\')\\nTypeError: unsupported operand type(s) for -: \\\'str\\\' and \\\'str\\\'\\n\''])
+These runs completed all 59 tests. Error-test tails can reflect failure of mutated semantics in the focused fixtures, not failed discovery. Stored tails retain only the last 2,500 bytes.
+Component scope only. Native behavior, user study, tooling integration and full-phase gate remain outside this evidence.
+All independently copied files still match the frozen campaign tree.
+Live workspace differences from frozen campaign candidate inputs: ['README.md', 'docs/backlog.json', 'docs/handoffs/P0-05-local-xcodegen.md', 'docs/implementation-map.md', 'docs/status.json']
+Independent component result: GREEN
+Reconciliation exit status: 0
+No duplicate mutation campaign was run.

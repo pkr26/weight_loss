@@ -1,0 +1,126 @@
+P0-05 Python prerequisite mutation component independent QA
+2026-11-29 | macOS 27.0 (26A425) | Python 3.9.6
+Scope and report integrity GREEN. Full P0 approval remains pending.
+
+Frozen campaign workspace /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-python-prerequisites.t6EYpP8890/workspace
+Independent workspace /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-python-prerequisites.WHeebscfHf/workspace
+Snapshot commands
+ditto "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-python-prerequisites.t6EYpP8890/workspace" "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-python-prerequisites.WHeebscfHf/workspace"
+diff -rq "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-python-prerequisites.t6EYpP8890/workspace" "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-python-prerequisites.WHeebscfHf/workspace"
+The recursive comparison returned exit 0 with no differences before testing.
+
+Baseline commands in the independent workspace
+$ python3 -m unittest discover -s scripts/tests -p test_validate_contracts.py
+Ran 38 tests in 0.124s
+Exit 0
+$ python3 -m unittest discover -s scripts/tests -p test_doctor.py
+Ran 9 tests in 0.060s
+Exit 0
+$ python3 -m unittest discover -s scripts/tests -p test_mutation_test.py
+Ran 12 tests in 0.588s
+Exit 0
+$ python3 -m unittest discover -s scripts/tests -p 'test*phase_gate.py'
+Ran 44 tests in 0.390s
+Exit 0
+$ python3 -m unittest discover -s scripts/tests -p test_adapt_swift_host_evidence.py
+Ran 7 tests in 2.241s
+Exit 0
+Total 110 tests and five passing group commands.
+
+Independent report audit from the parent of the independent workspace
+python3 audit.py "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-python-prerequisites.t6EYpP8890"
+shasum -a 256 evidence/P0-05-python-prerequisites/mutations.json
+Parsed frozen sources with an independent breadth-first AST walker.
+Reconciled all 472 (source, node index, comparison slot, line, operator, replacement)
+tuples exactly, with zero omissions, extras or duplicates and full matching fingerprints.
+Compared the source, test and dependency fingerprints against both independent and
+campaign workspaces. Verified each group command, baseline exit and test count
+recorded in the campaign report. The repository report matches the scratch report byte for byte.
+Plan SHA-256: f0acd013300e72629e0d7a52cc1934e7c463a2dd9ffb94cb54986e80142d4807
+Verified fingerprint keys: 5 sources, 6 tests, 315 dependencies
+Source SHA-256: a673faed530c8a5fd3168bf8d2bfe2fcb03fd741a60dbf9fb84f706c239fde64 scripts/validate_contracts.py
+Source SHA-256: 0abe6664726421af84a1ba044ceea6239b01dbdc1f41cd9606e385ab8cec0b8b scripts/doctor.py
+Source SHA-256: afc7f6f33b727e5acc16a5368e534a7ea2db0b6e27d19ec090309414b55d06ea scripts/mutation_test.py
+Source SHA-256: f7a1328975e9ea10f6f15622275a1207b1e1b35502f4445bc6bfa06e17b5b580 scripts/phase_gate.py
+Source SHA-256: 1e9083f9a6d854d5ed4b45e2d13118306099beac90c153050756bfff142eaf89 scripts/adapt_swift_host_evidence.py
+Test SHA-256: 1fd3f0aaa9bf7ebebeaa78ed7f871f9d815ddef1f16b7f74ea37c40fb63780ca scripts/tests/test_validate_contracts.py
+Test SHA-256: 4362fffe1b3b463c15f1e20f4db80baa5a2031d2e1548001a618724d9cb27794 scripts/tests/test_doctor.py
+Test SHA-256: 6d799de9c348d19c163bd98260965cfe5cecdc166abd0f523b7e848e6b25a79d scripts/tests/test_mutation_test.py
+Test SHA-256: 93cc91c2b86f37ec50f1b53249ad90e46f7edca7049d70a2204280936c558aea scripts/tests/test_phase_gate.py
+Test SHA-256: bc87d76d54334a641db40f72c6e1b89164cf69b852b7c27bbdc4d22bb8ebea18 scripts/tests/test_mixed_phase_gate.py
+Test SHA-256: ecd025aef29bd2953c4a977b31ee2bd4a3c854cda1b7b61f210b59e5bd8f8194 scripts/tests/test_adapt_swift_host_evidence.py
+Report SHA-256: 70255c1ddb490356ff51556052a3ef3e081cba1753ac51b9b366c9f0c3cd0243
+
+Results by source                     total  killed  survived  invalid  timeout  infra
+validate_contracts.py                   126      126        0        0        0        0
+doctor.py                                17       17        0        0        0        0
+mutation_test.py                         66       65        1        0        0        0
+phase_gate.py                           163      158        5        0        0        0
+adapt_swift_host_evidence.py            100       83       17        0        0        0
+
+Raw runner report 449/472 killed (95.1271%), 23 survived, zero invalid, timeout
+or infrastructure errors. All 23 survivors exited 0 and ran their full groups.
+All 449 runner kills exited 1 and produced unittest failure summaries; 372
+summaries record at least one assertion failure and 77 record errors only.
+Four error-only rows stop at unittest import (1/1/1/2 loader error cases).
+The other 73 error-only rows ran the full group and raised mutation-related
+exceptions such as type errors, deliberate subprocess exit and fixture path errors.
+Four other kills with assertion failures printed mutated CLI output after the
+unittest summary and ran the full group. These preserved exit 1.
+The assertion-containing result count is 372/472 (78.8136%). The raw rate uses
+the Python runner's positive-exit policy. A behavior-only decision would require
+review of outcome eligibility beyond this scoped report verification.
+
+Independent import-guard replays in four separate transient copies
+python3 replay_import_guards.py
+For each case the replay changed only the listed source line from == to !=.
+Direct import used the corresponding group unittest argv after the Python -c code.
+Guard scripts/validate_contracts.py:203, AST node 122, slot 0
+Verified clean import and deliberate import-time argparse exit. Unittest reports 1 loader case(s), original baseline ran 38.
+Guard scripts/doctor.py:71, AST node 50, slot 0
+Verified clean import and deliberate import-time argparse exit. Unittest reports 1 loader case(s), original baseline ran 9.
+Guard scripts/mutation_test.py:209, AST node 118, slot 0
+Verified clean import and deliberate import-time argparse exit. Unittest reports 1 loader case(s), original baseline ran 12.
+Guard scripts/phase_gate.py:254, AST node 137, slot 0
+Verified clean import and deliberate import-time argparse exit. Unittest reports 2 loader case(s), original baseline ran 44.
+The four unmodified imports exited 0 and printed CLEAN_IMPORT. The four
+single-guard variants entered argparse during import and exited 2. The original
+unittest commands then exited 1, reported exactly the same loader case counts,
+and wrapped each SystemExit in ImportError. This identifies a mutation-induced
+importability regression in each case. The original test bodies were blocked.
+
+Survivors (source, original line, AST node, comparison slot, operator and replacement)
+scripts/mutation_test.py:205  1450  -  bool -> False
+scripts/phase_gate.py:84  221  -  Or -> And
+scripts/phase_gate.py:92  229  -  Or -> And
+scripts/phase_gate.py:100  237  -  Or -> And
+scripts/phase_gate.py:88  545  -  Or -> And
+scripts/phase_gate.py:156  2329  -  Add -> Sub
+scripts/adapt_swift_host_evidence.py:58  144  -  Or -> And
+scripts/adapt_swift_host_evidence.py:69  156  -  Or -> And
+scripts/adapt_swift_host_evidence.py:88  175  -  Or -> And
+scripts/adapt_swift_host_evidence.py:96  181  -  Or -> And
+scripts/adapt_swift_host_evidence.py:128  200  -  Or -> And
+scripts/adapt_swift_host_evidence.py:85  352  -  Or -> And
+scripts/adapt_swift_host_evidence.py:111  396  -  Or -> And
+scripts/adapt_swift_host_evidence.py:145  763  -  bool -> False
+scripts/adapt_swift_host_evidence.py:122  1068  -  And -> Or
+scripts/adapt_swift_host_evidence.py:123  1069  -  And -> Or
+scripts/adapt_swift_host_evidence.py:149  1135  -  bool -> False
+scripts/adapt_swift_host_evidence.py:149  1136  -  bool -> False
+scripts/adapt_swift_host_evidence.py:122  1359  0  Gt -> GtE
+scripts/adapt_swift_host_evidence.py:123  1361  0  Eq -> NotEq
+scripts/adapt_swift_host_evidence.py:123  1362  0  Eq -> NotEq
+scripts/adapt_swift_host_evidence.py:123  1363  0  Eq -> NotEq
+scripts/adapt_swift_host_evidence.py:34  1433  -  bool -> False
+
+Scratch audit materials
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-python-prerequisites.WHeebscfHf/baseline.log
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-python-prerequisites.WHeebscfHf/audit.py
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-python-prerequisites.WHeebscfHf/audit.log
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-python-prerequisites.WHeebscfHf/unittest-errors.json
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-python-prerequisites.WHeebscfHf/replay_import_guards.py
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-independent-python-prerequisites.WHeebscfHf/replay_import_guards.log
+
+The five-group component plan declares phase_scope_complete=false. Its scope
+excludes the planning validator, map renderer and Swift source mutations.

@@ -2,7 +2,7 @@
 
 ## Objective and current state
 
-Build the free public iOS fasting and food app described by this repository. Cover all documented Zero Core and Plus capabilities in the parity baseline and the separately identified improvements. Use original branding, interface assets, content, and independently specified algorithms. The current workspace contains plans and HTML concepts only; do not report native functionality as implemented until code and verification evidence exist.
+Build the free public iOS fasting and food app described by this repository. Cover all documented Zero Core and Plus capabilities in the parity baseline and the separately identified improvements. Use original branding, interface assets, content, and independently specified algorithms. The workspace contains plans, HTML concepts, executable P0 tooling and an isolated synthetic SwiftUI navigation study. Native product functionality requires its own implementation and verification evidence.
 
 Read these files in order before an implementation task:
 
@@ -17,7 +17,7 @@ Read these files in order before an implementation task:
 
 - Keep all launch capabilities free. Do not add purchases, subscriptions, premium flags, advertisements, or payment SDKs unless the user later changes this requirement.
 - Target iPhone first, with the documented Apple ecosystem surfaces and a Watch companion. Android is outside the current implementation scope.
-- Closely follow Zero’s documented navigation: Today, Explore and Me are the base destinations, with an optional Meds tab enabled through Settings. Food logging opens from Today or the global Add action. Learning and challenge discovery belong in Explore; history, charts, achievements and active/completed challenges belong in Me. Coaching is a nested Explore enhancement. Confirm the current tab order and Meds placement through P0-06/O013 evidence rather than guessing. This supersedes the earlier Today/Food/Progress/Guide choice under the user’s November 14 clarification.
+- Use the approved provisional tab order Today, Explore, Me, then Meds when enabled in Settings. Food logging opens from Today or the global Add action. Learning and challenge discovery belong in Explore. History, charts, achievements and active/completed challenges belong in Me. Coaching is a nested Explore enhancement. D039 keeps exact Zero ordering verification in the later parity review.
 - Local tracking, manual food entry, habits, history, and local export work without an account. An optional free account is required for cloud AI, synchronization, and private social features. Separate purpose consent remains required.
 - The HTML concepts use sample data. Rebuild reviewed designs in native SwiftUI; do not embed the concepts as the app.
 - Make stopping a fast accessible. Rewards follow appropriate plans, learning, nourishment, and returning. Do not reward fasting escalation or weight-loss speed.
@@ -47,6 +47,7 @@ Read these files in order before an implementation task:
 ## Execution and collaboration
 
 - Select a ready work package and claim its paths before editing. Work only on the assigned scope; coordinate shared files with the lead agent.
+- Complete phases sequentially under D045. Finish the earliest unfinished phase's gates before starting new implementation in the next phase; keep only explicit user-approved deferrals at their named later gate.
 - Delegate independent tasks when useful. Each delegation needs a work-package ID, owned paths, dependencies, and expected evidence.
 - Use isolated branches or worktrees once Git exists. Inspect changes first; preserve unrelated user work. Do not reset, clean, force-push, or discard another agent's changes.
 - Advance routine reversible work within the user's scope without repeated permission requests. Do not purchase services, publish, deploy to production, send messages to others, or change production data without the appropriate authorization.

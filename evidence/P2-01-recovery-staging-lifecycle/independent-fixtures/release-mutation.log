@@ -1,0 +1,13 @@
+/tmp/wl-recovery-independent.ycMW34/ReleaseMutationProbe.swift:3:87: error: value of type 'ProtectedRecoveryStaging' has no member 'createSyntheticStage'
+1 | import Foundation
+2 | import ProtectedLocalStore
+3 | func notAllowed(_ store: ProtectedRecoveryStaging, _ id: UUID) throws { _ = try store.createSyntheticStage(); try store.cleanupSyntheticStage(id: id) }
+  |                                                                                       `- error: value of type 'ProtectedRecoveryStaging' has no member 'createSyntheticStage'
+4 | 
+
+/tmp/wl-recovery-independent.ycMW34/ReleaseMutationProbe.swift:3:121: error: value of type 'ProtectedRecoveryStaging' has no member 'cleanupSyntheticStage'
+1 | import Foundation
+2 | import ProtectedLocalStore
+3 | func notAllowed(_ store: ProtectedRecoveryStaging, _ id: UUID) throws { _ = try store.createSyntheticStage(); try store.cleanupSyntheticStage(id: id) }
+  |                                                                                                                         `- error: value of type 'ProtectedRecoveryStaging' has no member 'cleanupSyntheticStage'
+4 | 

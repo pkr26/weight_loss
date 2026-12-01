@@ -1,0 +1,160 @@
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[34 / 66]
+[35 / 67] DomainTypes
+[45 / 108]
+[47 / 108]
+[52 / 108]
+[53 / 108]
+[54 / 108]
+[57 / 108]
+[58 / 108]
+[60 / 108]
+[63 / 108]
+[66 / 108]
+[67 / 108]
+[68 / 108]
+[69 / 108]
+[76 / 108] DomainTypes
+[83 / 109] ProtectedLocalStore
+[88 / 119]
+[93 / 119] DomainTypes
+[93 / 119] ProtectedLocalStore
+[101 / 119] DomainTypes
+[103 / 119]
+[105 / 119] ProtectedLocalStore
+[109 / 120] ProtectedLocalStoreTests-product
+[122 / 156]
+[124 / 156]
+[127 / 156]
+[128 / 156]
+[129 / 156]
+[130 / 156]
+[132 / 156]
+[133 / 156]
+[134 / 156]
+[135 / 156]
+[136 / 156]
+[138 / 156]
+[139 / 156]
+[145 / 156] ProtectedLocalStoreTests-product
+[150 / 156] ProtectedLocalStoreTests-product
+[150 / 156] AllIncludingTests
+[150 / 156] ProtectedLocalStoreTests-product
+[152 / 156] ProtectedLocalStoreTests-product
+[153 / 156]
+[154 / 156] ProtectedLocalStoreTests-product
+Build complete! (24.80 sec)
+Test Suite 'All tests' started at 2026-11-30 07:38:18.983.
+Test Suite 'ProtectedLocalStoreTests.xctest' started at 2026-11-30 07:38:18.984.
+Test Suite 'GuestWorkspaceIdentityStoreTests' started at 2026-11-30 07:38:18.984.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testAbsentLoadDoesNotCreateAnything]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testAbsentLoadDoesNotCreateAnything]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testConcurrentCreatorsHaveOneWinner]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testConcurrentCreatorsHaveOneWinner]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCorruptionAndUnknownVersionPreserveFile]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCorruptionAndUnknownVersionPreserveFile]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCreateAndLoadReturnStableUUIDv4Identifiers]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCreateAndLoadReturnStableUUIDv4Identifiers]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPartialAndUnknownItemsFailClosedWithoutChangingIdentity]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPartialAndUnknownItemsFailClosedWithoutChangingIdentity]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPreRenameFailureLeavesPartialStateAndPostRenameIsIndeterminate]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPreRenameFailureLeavesPartialStateAndPostRenameIsIndeterminate]' passed (0.023 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testProtectionFailureAndRemovedExclusionFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testProtectionFailureAndRemovedExclusionFailClosed]' passed (0.003 seconds).
+Test Suite 'GuestWorkspaceIdentityStoreTests' passed at 2026-11-30 07:38:19.042.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.056 (0.058) seconds
+Test Suite 'IndependentGuestIdentityTests' started at 2026-11-30 07:38:19.042.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testAbsentLoadFailsWithoutCreatingAnything]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testAbsentLoadFailsWithoutCreatingAnything]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testChangedBackupExclusionIsObservedThroughFreshURL]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testChangedBackupExclusionIsObservedThroughFreshURL]' passed (0.019 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testCorruptAndUnsupportedIdentityDataAreNotOverwrittenOrLogged]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testCorruptAndUnsupportedIdentityDataAreNotOverwrittenOrLogged]' passed (0.044 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testExplicitFreshCreationAndStableLoad]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testExplicitFreshCreationAndStableLoad]' passed (0.013 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testLinksToIdentityAreRejectedWithoutModifyingTarget]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testLinksToIdentityAreRejectedWithoutModifyingTarget]' passed (0.027 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testMissingIdentityOrLockNeverCausesRegeneration]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testMissingIdentityOrLockNeverCausesRegeneration]' passed (0.015 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPlatformVerifierOnSimulatorDoesNotInventProtection]' started.
+/private/tmp/wl-guest-independent.GjGcUc/ProductData/Tests/ProtectedLocalStoreTests/IndependentGuestIdentityTests.swift:243: -[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPlatformVerifierOnSimulatorDoesNotInventProtection] : Test skipped - This case records observed iOS simulator metadata behavior.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPlatformVerifierOnSimulatorDoesNotInventProtection]' skipped (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPostRenameIndeterminateCanBeLoadedWithoutRegeneration]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPostRenameIndeterminateCanBeLoadedWithoutRegeneration]' passed (0.067 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPrecommitFailureStagesNeverRegenerateAndPreserveResidue]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testPrecommitFailureStagesNeverRegenerateAndPreserveResidue]' passed (0.009 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testTransientVerifierFailurePreservesAndDoesNotRegenerateIdentity]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testTransientVerifierFailurePreservesAndDoesNotRegenerateIdentity]' passed (0.004 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testWholeDirectoryLossIsNotSilentlyTreatedAsNewIdentity]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentGuestIdentityTests testWholeDirectoryLossIsNotSilentlyTreatedAsNewIdentity]' passed (0.010 seconds).
+Test Suite 'IndependentGuestIdentityTests' passed at 2026-11-30 07:38:19.253.
+	 Executed 11 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.210 (0.211) seconds
+Test Suite 'ProtectedFixtureStoreTests' started at 2026-11-30 07:38:19.253.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' passed (0.041 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' passed (0.102 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' passed (0.107 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' passed (0.082 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' passed (0.027 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' passed (0.039 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' passed (0.100 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' passed (0.020 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' passed (0.012 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' passed (0.000 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' passed (0.036 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' passed (0.021 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' passed (0.062 seconds).
+Test Suite 'ProtectedFixtureStoreTests' passed at 2026-11-30 07:38:19.906.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.652 (0.653) seconds
+Test Suite 'SyntheticAtomicCommandStoreTests' started at 2026-11-30 07:38:19.906.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testActualSwiftDataSaveFailureIsIndeterminateAndDoesNotExposeStagedChanges]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testActualSwiftDataSaveFailureIsIndeterminateAndDoesNotExposeStagedChanges]' passed (0.109 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testAlienSchemaWithExpectedMarkerIsRejectedWithoutChangingOriginalFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testAlienSchemaWithExpectedMarkerIsRejectedWithoutChangingOriginalFiles]' passed (0.140 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentConflictingRequestsApplyOnlyOne]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentConflictingRequestsApplyOnlyOne]' passed (0.012 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentIdenticalRequestsProduceOneMutationAndOneReceipt]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentIdenticalRequestsProduceOneMutationAndOneReceipt]' passed (0.009 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testLocalOnlyAndSyntheticRemoteScopesCommitTogether]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testLocalOnlyAndSyntheticRemoteScopesCommitTogether]' passed (0.023 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testPreSaveFailuresRollbackAllStagedChangesAndContextCanBeReused]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testPreSaveFailuresRollbackAllStagedChangesAndContextCanBeReused]' passed (0.019 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testReplayIsIdempotentAndEverySemanticChangeConflicts]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testReplayIsIdempotentAndEverySemanticChangeConflicts]' passed (0.015 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSaveAttemptFailureIsIndeterminateAndAfterSaveRemainsCommitted]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSaveAttemptFailureIsIndeterminateAndAfterSaveRemainsCommitted]' passed (0.009 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSecondActorAndOutOfTempPathFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSecondActorAndOutOfTempPathFailClosed]' passed (0.004 seconds).
+Test Suite 'SyntheticAtomicCommandStoreTests' passed at 2026-11-30 07:38:20.246.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.340 (0.340) seconds
+Test Suite 'ProtectedLocalStoreTests.xctest' passed at 2026-11-30 07:38:20.246.
+	 Executed 41 tests, with 1 test skipped and 0 failures (0 unexpected) in 1.257 (1.262) seconds
+Test Suite 'All tests' passed at 2026-11-30 07:38:20.246.
+	 Executed 41 tests, with 1 test skipped and 0 failures (0 unexpected) in 1.257 (1.263) seconds
+SwiftData.DefaultStore save failed with error: Error Domain=NSCocoaErrorDomain Code=513 "The file couldn’t be saved because you don’t have permission." UserInfo={NSPersistentStoreOptions={
+    NSInferMappingModelAutomaticallyOption = 1;
+    NSMigratePersistentStoresAutomaticallyOption = 1;
+    NSPersistentHistoryTrackingKey = 1;
+    NSPersistentStoreRemoteChangeNotificationOptionKey = 1;
+    NSReadOnlyPersistentStoreOption = 1;
+}, reason=Unable to write to file opened Read Only., storeURL=/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/wl-guest-host.XXXXXX.xFarHZylVy/synthetic-atomic-test-171407A6-C6CD-4C51-8009-4FE021BE4AC7/store/AtomicFixture.sqlite}
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

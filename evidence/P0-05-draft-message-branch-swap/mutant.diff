@@ -1,0 +1,13 @@
+--- baseline/Sources/NavigationUI/NavigationStudyView.swift
++++ mutant/Sources/NavigationUI/NavigationStudyView.swift
+@@ -513,8 +513,8 @@
+             Button("Cancel", role: .cancel) { session.state.resolve(.cancel) }
+         } message: {
+             Text(session.state.pendingDraft == .medication
+-                ? "Choose what happens to the retained synthetic Meds draft before mode removal. Nothing is saved to a health record or disk."
+-                : "Choose what happens to the synthetic food draft before navigation or mode removal. Nothing is saved to a health record or disk.")
++                ? "Choose what happens to the synthetic food draft before navigation or mode removal. Nothing is saved to a health record or disk."
++                : "Choose what happens to the retained synthetic Meds draft before mode removal. Nothing is saved to a health record or disk.")
+         }
+     }
+ }

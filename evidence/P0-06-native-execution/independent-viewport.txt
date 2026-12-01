@@ -1,0 +1,51 @@
+P0-06 independent iPhone 17e simulator retry, viewport-safe test snapshot
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+Explicit simctl boot and bootstatus succeeded before the retry.
+
+Tested source SHA-256:
+c5001b092b7d4064e06004477752dab8ff0370ca0c6fc881363e817a10cbf7f5  NativeUITests/NavigationStudyUITests.swift
+fe5cc1f3ddc82f675cbfb986c60b39db0c1cf4f1e6cff34951eff169eab769b1  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Targeted adaptation run
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/Adaptation.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview
+
+Result: xcodebuild exited 0. xcresult confirms 1 executed, 1 passed, 0 failed,
+0 skipped. Duration of the test method was 71.367 seconds. The test selected
+the previously unavailable future-day option, checked expired-preview rejection
+and completed the visible receipt reset in teardown.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/Adaptation.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/adaptation.log
+
+Full suite on the same snapshot and DerivedData
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/NavigationStudy.xcresult
+
+Result: xcodebuild exited 65. xcresult confirms 11 executed, 8 passed, 3 failed,
+0 skipped. The three failed cases generated 8 assertion records, and the test
+methods took 510.957 seconds in total.
+
+Confirmed failure observations:
+- testHiddenMedicationLinkDoesNotEnableTab entered and verified the complete
+  link. The software keyboard (y560–786) covered Open (y586.3–620.6).
+  Hierarchy: attachments/8EC977D4-33F0-44E7-AFC4-9543BD4C3A6D.txt.
+- testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack presented the
+  review. The sheet hierarchy exposed Confirm and End and no Cancel. The
+  subsequent visible cleanup could not select Today while the review was open.
+  Hierarchy: attachments/AC08D3A5-45BD-4670-98CE-627A1B802F3C.txt.
+- testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch reached the
+  confirmed write, actual process relaunch, restored receipt message and checks
+  for hidden controls. It failed during teardown. After reset, the old receipt
+  anchor disappeared as the comeback disclosure collapsed on the new identity.
+  Hierarchy: attachments/1AFD52D4-A0D3-4A6B-92BB-0E3B51BA636B.txt.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/NavigationStudy.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-viewport.dOKBHPhlUa/xcodebuild.log

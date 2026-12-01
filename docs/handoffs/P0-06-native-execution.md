@@ -1,0 +1,11 @@
+# P0-06 native study execution
+
+LEAD built the synthetic NavigationStudy app with Xcode 27.2 (27B52) and the iOS 27.2 Simulator SDK. The full-Xcode Swift package test also passed. The independent reviewer inspected the compatibility changes. The independent tester ran the 11-case baseline on iPhone 17e with iOS 27.2 (24B8117). [Toolchain](../../evidence/P0-06-native-execution/toolchain.txt) · [Build](../../evidence/P0-06-native-execution/build.txt) · [Baseline](../../evidence/P0-06-native-execution/independent-test.txt)
+
+The baseline recorded two passes and nine failures. Eight paths stopped on a duplicate XCTest confirmation-sheet match. The remaining failure was the original hidden-Meds test's Settings assertion. A second run cleared both the duplicate sheet control and the previously missing expanded-section child identifiers. It then found that XCTest could describe the picker as hittable while it was behind the navigation header. A CoreSimulator service failure interrupted that run. [Interrupted retest](../../evidence/P0-06-native-execution/independent-retest.txt)
+
+The patch scopes identity actions to the named confirmation sheet, keeps Cancel visible, and tests that the review closes before reopening Food. It preserves identifiers on expanded section children, verifies the exact entered Meds link and uses the keyboard Go route. Tests bring pickers into the visible scroll interior, and cleanup waits for the old receipt view to disappear before verifying a new reset.
+
+The final independent run passed all 11 cases on the same iPhone 17e simulator, with zero failures and zero skips. Separate independent code review passed. The planning validator, 164 script tests, 17 contract fixtures and 14 resource preparation tests passed. [Final Xcode test summary](../../evidence/P0-06-native-execution/final-xcresult-summary.json) · [Independent review and testing](../../evidence/P0-06-native-execution/independent-review.json)
+
+This is synthetic app evidence on the named simulator. Physical hardware, minimum iOS, VoiceOver, participant findings, exact source-backed tab order, and current complete mutation evidence remain open. The next native check is actual focus restoration across dismissals and optional-tab removal, followed by the remaining interaction protocol. There is no product migration.

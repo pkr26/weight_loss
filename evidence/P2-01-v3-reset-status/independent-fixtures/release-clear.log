@@ -1,0 +1,5 @@
+/tmp/p2-v3-reset-status-independent/ReleaseClear.swift:2:67: error: value of type 'V3WorkspaceLifecycle' has no member 'clearResetIntent'
+1 | import ProtectedLocalStore
+2 | func erase(lifecycle:V3WorkspaceLifecycle) throws { try lifecycle.clearResetIntent() }
+  |                                                                   `- error: value of type 'V3WorkspaceLifecycle' has no member 'clearResetIntent'
+3 | 

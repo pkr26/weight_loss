@@ -1,0 +1,167 @@
+[
+  {
+    "name": "reason-absent",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\"}}",
+    "accepted": true
+  },
+  {
+    "name": "reason-goal",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"goal\"}}",
+    "accepted": true
+  },
+  {
+    "name": "reason-choseToEat",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"choseToEat\"}}",
+    "accepted": true
+  },
+  {
+    "name": "reason-wellbeing",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"wellbeing\"}}",
+    "accepted": true
+  },
+  {
+    "name": "reason-correction",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"correction\"}}",
+    "accepted": true
+  },
+  {
+    "name": "reason-other",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"other\"}}",
+    "accepted": true
+  },
+  {
+    "name": "invalid-null",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":null}}",
+    "accepted": false
+  },
+  {
+    "name": "invalid-unknown",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"SYNTHETIC_UNREVIEWED_REASON\"}}",
+    "accepted": false
+  },
+  {
+    "name": "invalid-case",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"Goal\"}}",
+    "accepted": false
+  },
+  {
+    "name": "invalid-empty",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"\"}}",
+    "accepted": false
+  },
+  {
+    "name": "invalid-boolean",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":true}}",
+    "accepted": false
+  },
+  {
+    "name": "invalid-integer",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":7}}",
+    "accepted": false
+  },
+  {
+    "name": "invalid-array",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":[]}}",
+    "accepted": false
+  },
+  {
+    "name": "invalid-object",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":{}}}",
+    "accepted": false
+  },
+  {
+    "name": "extra-payload-key",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"synthetic_extra\":1}}",
+    "accepted": false
+  },
+  {
+    "name": "missing-end-at",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{}}",
+    "accepted": false
+  },
+  {
+    "name": "duplicate-escaped-reason",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"goal\",\"\\u0065nd_reason\":\"other\"}}",
+    "accepted": false
+  },
+  {
+    "name": "duplicate-identical-reason",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"goal\",\"end_reason\":\"goal\"}}",
+    "accepted": false
+  },
+  {
+    "name": "schema-decimal",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1.0,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"goal\"}}",
+    "accepted": false
+  },
+  {
+    "name": "schema-bool",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":true,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"goal\"}}",
+    "accepted": false
+  },
+  {
+    "name": "schema-unknown",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":2,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"goal\"}}",
+    "accepted": false
+  },
+  {
+    "name": "revision-decimal",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4.0},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"goal\"}}",
+    "accepted": false
+  },
+  {
+    "name": "revision-exponent",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4e0},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"goal\"}}",
+    "accepted": false
+  },
+  {
+    "name": "revision-bool",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":true},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"goal\"}}",
+    "accepted": false
+  },
+  {
+    "name": "extra-root-key",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"choseToEat\"},\"synthetic_extra\":1}",
+    "accepted": false
+  },
+  {
+    "name": "wrong-command-type",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.start\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00.000Z\",\"end_reason\":\"choseToEat\"}}",
+    "accepted": false
+  },
+  {
+    "name": "timestamp-missing-millis",
+    "raw": "{\"command_id\":\"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\"device_id\":\"d9c44985-2825-49d8-92c1-eac60c19e09e\",\"account_generation\":\"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\"type\":\"fast.end\",\"aggregate_type\":\"fast_session\",\"aggregate_id\":\"eaed786e-6f22-4f80-858c-07cd92876de3\",\"schema_version\":1,\"occurred_at\":\"2026-11-14T16:00:00.000Z\",\"precondition\":{\"kind\":\"revision\",\"revision\":4},\"payload\":{\"end_at\":\"2026-11-14T16:00:00Z\",\"end_reason\":\"choseToEat\"}}",
+    "accepted": false
+  },
+  {
+    "name": "nonobject-root",
+    "raw": "[]",
+    "accepted": false
+  },
+  {
+    "name": "fixture-fast-end.json",
+    "raw": "{\n  \"command_id\": \"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\n  \"device_id\": \"d9c44985-2825-49d8-92c1-eac60c19e09e\",\n  \"account_generation\": \"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\n  \"type\": \"fast.end\",\n  \"aggregate_type\": \"fast_session\",\n  \"aggregate_id\": \"eaed786e-6f22-4f80-858c-07cd92876de3\",\n  \"schema_version\": 1,\n  \"occurred_at\": \"2026-11-14T16:00:00.000Z\",\n  \"precondition\": {\n    \"kind\": \"revision\",\n    \"revision\": 4\n  },\n  \"payload\": {\n    \"end_at\": \"2026-11-14T16:00:00.000Z\",\n    \"end_reason\": \"choseToEat\"\n  }\n}\n",
+    "accepted": true
+  },
+  {
+    "name": "fixture-fast-end-identical-retry.json",
+    "raw": "{\n  \"command_id\": \"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\n  \"device_id\": \"d9c44985-2825-49d8-92c1-eac60c19e09e\",\n  \"account_generation\": \"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\n  \"type\": \"fast.end\",\n  \"aggregate_type\": \"fast_session\",\n  \"aggregate_id\": \"eaed786e-6f22-4f80-858c-07cd92876de3\",\n  \"schema_version\": 1,\n  \"occurred_at\": \"2026-11-14T16:00:00.000Z\",\n  \"precondition\": {\n    \"kind\": \"revision\",\n    \"revision\": 4\n  },\n  \"payload\": {\n    \"end_at\": \"2026-11-14T16:00:00.000Z\",\n    \"end_reason\": \"choseToEat\"\n  }\n}\n",
+    "accepted": true
+  },
+  {
+    "name": "fixture-fast-end-local-dependency.json",
+    "raw": "{\n  \"command_id\": \"3e1471aa-ce01-4df8-b3d0-ea80be764925\",\n  \"device_id\": \"d9c44985-2825-49d8-92c1-eac60c19e09e\",\n  \"account_generation\": \"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\n  \"type\": \"fast.end\",\n  \"aggregate_type\": \"fast_session\",\n  \"aggregate_id\": \"eaed786e-6f22-4f80-858c-07cd92876de3\",\n  \"schema_version\": 1,\n  \"occurred_at\": \"2026-11-14T16:00:00.000Z\",\n  \"precondition\": {\n    \"kind\": \"after_command\",\n    \"command_id\": \"e87b6772-36cc-43be-9a21-487b88090567\"\n  },\n  \"payload\": {\n    \"end_at\": \"2026-11-14T16:00:00.000Z\",\n    \"end_reason\": \"choseToEat\"\n  }\n}\n",
+    "accepted": true
+  },
+  {
+    "name": "fixture-fast-end-no-reason.json",
+    "raw": "{\n  \"command_id\": \"4e1471aa-ce01-4df8-b3d0-ea80be764925\",\n  \"device_id\": \"d9c44985-2825-49d8-92c1-eac60c19e09e\",\n  \"account_generation\": \"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\n  \"type\": \"fast.end\",\n  \"aggregate_type\": \"fast_session\",\n  \"aggregate_id\": \"eaed786e-6f22-4f80-858c-07cd92876de3\",\n  \"schema_version\": 1,\n  \"occurred_at\": \"2026-11-14T16:00:00.000Z\",\n  \"precondition\": {\n    \"kind\": \"revision\",\n    \"revision\": 4\n  },\n  \"payload\": {\n    \"end_at\": \"2026-11-14T16:00:00.000Z\"\n  }\n}\n",
+    "accepted": true
+  },
+  {
+    "name": "fixture-fast-end-no-reason-identical-retry.json",
+    "raw": "{\n  \"command_id\": \"4e1471aa-ce01-4df8-b3d0-ea80be764925\",\n  \"device_id\": \"d9c44985-2825-49d8-92c1-eac60c19e09e\",\n  \"account_generation\": \"7b3ed4aa-83a4-4fb2-9baa-518dcf391b15\",\n  \"type\": \"fast.end\",\n  \"aggregate_type\": \"fast_session\",\n  \"aggregate_id\": \"eaed786e-6f22-4f80-858c-07cd92876de3\",\n  \"schema_version\": 1,\n  \"occurred_at\": \"2026-11-14T16:00:00.000Z\",\n  \"precondition\": {\n    \"kind\": \"revision\",\n    \"revision\": 4\n  },\n  \"payload\": {\n    \"end_at\": \"2026-11-14T16:00:00.000Z\"\n  }\n}\n",
+    "accepted": true
+  }
+]

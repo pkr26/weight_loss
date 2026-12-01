@@ -1,0 +1,201 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 212]
+[Planning deferred tasks]
+[52 / 107] DomainTypes
+[55 / 107] ProductCore_DomainTypesTests
+[58 / 107]
+[59 / 108] DomainTypes
+[68 / 149]
+[69 / 149]
+[71 / 149]
+[76 / 149]
+[78 / 149]
+[81 / 149]
+[82 / 149]
+[84 / 149]
+[85 / 149]
+[87 / 149]
+[90 / 149]
+[92 / 149]
+[93 / 149]
+[100 / 149] DomainTypes
+[109 / 150] FastingDomain
+[112 / 153] FastingDomain
+[120 / 153] DomainTypes
+[120 / 153] FastingDomain
+[120 / 153] DomainTypes
+[121 / 153] DomainTypes
+[133 / 155]
+[133 / 155] FastingDomainTests-product
+[147 / 203]
+[148 / 203]
+[150 / 203]
+[154 / 203]
+[155 / 203]
+[156 / 203]
+[157 / 203]
+[159 / 203]
+[160 / 203]
+[161 / 203]
+[162 / 203]
+[163 / 203]
+[165 / 203]
+[166 / 203]
+[181 / 203] FastingDomainTests-product
+[186 / 203] DomainTypesTests-product
+[191 / 203] DomainTypesTests-product
+[191 / 203] FastingDomainTests-product
+[193 / 203] DomainTypesTests-product
+[195 / 203] DomainTypesTests-product
+[196 / 203] DomainTypesTests-product
+[197 / 203] FastingDomainTests-product
+Build complete! (41.82 sec)
+Test Suite 'All tests' started at 2026-11-30 09:20:36.195.
+Test Suite 'FastingDomainTests.xctest' started at 2026-11-30 09:20:36.199.
+Test Suite 'FastingSessionTests' started at 2026-11-30 09:20:36.199.
+Test Case '-[FastingDomainTests.FastingSessionTests testCompletedSessionRejectsRepeatedEndAndTargetChanges]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testCompletedSessionRejectsRepeatedEndAndTargetChanges]' passed (0.003 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testDurationUsesInstantsAcrossDSTAndFullSupportedRange]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testDurationUsesInstantsAcrossDSTAndFullSupportedRange]' passed (0.433 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testExplicitEarlyEndRequiresNoTargetOrReason]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testExplicitEarlyEndRequiresNoTargetOrReason]' passed (0.120 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidEndAndClockRollbackNeverChangeOriginal]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidEndAndClockRollbackNeverChangeOriginal]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidStartsAndTargetsAreRejectedWithoutChangingExistingValue]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testInvalidStartsAndTargetsAreRejectedWithoutChangingExistingValue]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testPriorObservationsAreNotStoredForClockRollbackDetection]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testPriorObservationsAreNotStoredForClockRollbackDetection]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testReasonlessLocalStopCanEncodeWithoutInventingAReason]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testReasonlessLocalStopCanEncodeWithoutInventingAReason]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingSessionTests testTargetChangePreservesIdentityAndTargetDoesNotEndSession]' started.
+Test Case '-[FastingDomainTests.FastingSessionTests testTargetChangePreservesIdentityAndTargetDoesNotEndSession]' passed (0.000 seconds).
+Test Suite 'FastingSessionTests' passed at 2026-11-30 09:20:36.758.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.558 (0.559) seconds
+Test Suite 'FastingTimerProjectionTests' started at 2026-11-30 09:20:36.758.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testBeforeStartAndInvalidTargetsFailExplicitly]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testDSTOffsetsRepresentAbsoluteElapsedTime]' passed (0.001 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testRepeatedObservationsAreDerivedFromInstants]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTargetBoundariesAndBeyondDoNotStopElapsed]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testTimestampAndTargetIntegerBounds]' passed (0.000 seconds).
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' started.
+Test Case '-[FastingDomainTests.FastingTimerProjectionTests testZeroAndSubsecondElapsedWithoutTarget]' passed (0.000 seconds).
+Test Suite 'FastingTimerProjectionTests' passed at 2026-11-30 09:20:36.760.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'IndependentOptionalReasonDomainTests' started at 2026-11-30 09:20:36.760.
+Test Case '-[FastingDomainTests.IndependentOptionalReasonDomainTests testManualSessionToWireConstructionPreservesMissingReason]' started.
+Test Case '-[FastingDomainTests.IndependentOptionalReasonDomainTests testManualSessionToWireConstructionPreservesMissingReason]' passed (0.001 seconds).
+Test Suite 'IndependentOptionalReasonDomainTests' passed at 2026-11-30 09:20:36.760.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'FastingDomainTests.xctest' passed at 2026-11-30 09:20:36.760.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.559 (0.561) seconds
+Test Suite 'All tests' passed at 2026-11-30 09:20:36.761.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.559 (0.565) seconds
+Test Suite 'All tests' started at 2026-11-30 09:20:37.795.
+Test Suite 'DomainTypesTests.xctest' started at 2026-11-30 09:20:37.796.
+Test Suite 'FastEndCommandTests' started at 2026-11-30 09:20:37.796.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAbsentReasonIsOmittedOnEncodingAndRetryIsIdentical]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAbsentReasonIsOmittedOnEncodingAndRetryIsIdentical]' passed (0.003 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' passed (0.005 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testPresentReasonMustBeAValidNonNullString]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testPresentReasonMustBeAValidNonNullString]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' passed (0.003 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' passed (0.006 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' passed (0.003 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' passed (0.004 seconds).
+Test Suite 'FastEndCommandTests' passed at 2026-11-30 09:20:37.829.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.031 (0.033) seconds
+Test Suite 'IdentifierTests' started at 2026-11-30 09:20:37.829.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' passed (0.000 seconds).
+Test Suite 'IdentifierTests' passed at 2026-11-30 09:20:37.830.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'IndependentOptionalReasonWireTests' started at 2026-11-30 09:20:37.830.
+Test Case '-[DomainTypesTests.IndependentOptionalReasonWireTests testAbsentReasonAndOldFixturesRoundTripWithoutInventingReason]' started.
+Test Case '-[DomainTypesTests.IndependentOptionalReasonWireTests testAbsentReasonAndOldFixturesRoundTripWithoutInventingReason]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.IndependentOptionalReasonWireTests testAllPriorReasonsAcceptedAndInvalidOrNullRejected]' started.
+Test Case '-[DomainTypesTests.IndependentOptionalReasonWireTests testAllPriorReasonsAcceptedAndInvalidOrNullRejected]' passed (0.005 seconds).
+Test Case '-[DomainTypesTests.IndependentOptionalReasonWireTests testPayloadDecoderDistinguishesAbsentFromNullAndRejectsExtraKeys]' started.
+Test Case '-[DomainTypesTests.IndependentOptionalReasonWireTests testPayloadDecoderDistinguishesAbsentFromNullAndRejectsExtraKeys]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.IndependentOptionalReasonWireTests testStrictDuplicateEscapesAndNumericTokensRemainRejected]' started.
+Test Case '-[DomainTypesTests.IndependentOptionalReasonWireTests testStrictDuplicateEscapesAndNumericTokensRemainRejected]' passed (0.001 seconds).
+Test Suite 'IndependentOptionalReasonWireTests' passed at 2026-11-30 09:20:37.840.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+Test Suite 'IndependentSharedReasonCorpusTests' started at 2026-11-30 09:20:37.840.
+Test Case '-[DomainTypesTests.IndependentSharedReasonCorpusTests testSharedWireCorpus]' started.
+Test Case '-[DomainTypesTests.IndependentSharedReasonCorpusTests testSharedWireCorpus]' passed (0.004 seconds).
+Test Suite 'IndependentSharedReasonCorpusTests' passed at 2026-11-30 09:20:37.845.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'InstantTests' started at 2026-11-30 09:20:37.845.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' started.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' started.
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' started.
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' started.
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' passed (0.000 seconds).
+Test Suite 'InstantTests' passed at 2026-11-30 09:20:37.847.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'LocalCommandMetadataTests' started at 2026-11-30 09:20:37.847.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' passed (0.000 seconds).
+Test Suite 'LocalCommandMetadataTests' passed at 2026-11-30 09:20:37.849.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'QuantityTests' started at 2026-11-30 09:20:37.849.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' started.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' started.
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' started.
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' started.
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' passed (0.000 seconds).
+Test Suite 'QuantityTests' passed at 2026-11-30 09:20:37.853.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'DomainTypesTests.xctest' passed at 2026-11-30 09:20:37.853.
+	 Executed 34 tests, with 0 failures (0 unexpected) in 0.052 (0.057) seconds
+Test Suite 'All tests' passed at 2026-11-30 09:20:37.853.
+	 Executed 34 tests, with 0 failures (0 unexpected) in 0.052 (0.058) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

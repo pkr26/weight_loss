@@ -1,0 +1,15 @@
+/tmp/p1-local-command-independent/negative-swapped-ids.swift:3:43: error: cannot convert value of type 'CommandID' to expected argument type 'WorkspaceID'
+1 | import DomainTypes
+2 | func illegal(_ workspace: WorkspaceID, _ command: CommandID, _ device: DeviceID, _ time: Instant) {
+3 |     _ = LocalCommandMetadata(workspaceID: command, commandID: workspace, deviceID: device, occurredAt: time, deliveryScope: .localOnly)
+  |                                           `- error: cannot convert value of type 'CommandID' to expected argument type 'WorkspaceID'
+4 | }
+5 | 
+
+/tmp/p1-local-command-independent/negative-swapped-ids.swift:3:63: error: cannot convert value of type 'WorkspaceID' to expected argument type 'CommandID'
+1 | import DomainTypes
+2 | func illegal(_ workspace: WorkspaceID, _ command: CommandID, _ device: DeviceID, _ time: Instant) {
+3 |     _ = LocalCommandMetadata(workspaceID: command, commandID: workspace, deviceID: device, occurredAt: time, deliveryScope: .localOnly)
+  |                                                               `- error: cannot convert value of type 'WorkspaceID' to expected argument type 'CommandID'
+4 | }
+5 | 

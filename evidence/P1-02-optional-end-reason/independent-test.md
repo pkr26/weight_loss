@@ -1,0 +1,27 @@
+# P1-02 optional fast-end reason: independent test
+
+**Verdict: GREEN for the reviewed proposed 0.4.0 contract profile and local DTO change.** A reason may be omitted; an explicitly present `null`, an unknown value or a wrong type is rejected. Encoding a missing reason omits the key. This work does not implement a sync adapter, server idempotency, authorization, clinical guidance or a usable app timer.
+
+Independent testing used Xcode 27.2 (27B52), Apple Swift 6.4.2, the pinned Deno 2.9.8 and a new iPhone 17e simulator on iOS 27.2. All reviewed files matched the recorded frozen hashes after testing. Key hashes are below; the complete set is [recorded here](independent-fixtures/wl-p1-optional-reason-hashes.txt).
+
+| File | SHA-256 |
+| --- | --- |
+| `Contracts/v1/service.schema.json` | `c56aabef700fd135093f740f8b1d2885ebda5dc177b46d81c5579df11620c661` |
+| `Contracts/v1/manifest.json` | `6cdeb898725c20ffd9be46dc01882f48ccb2aa98b539426ccbbd975023b3c894` |
+| `Contracts/v1/openapi.json` | `4f24b26bd08762bb3175e7684f98064d7657a1b6adf4675136b64a1978c5d167` |
+| `ProductCore/Sources/DomainTypes/FastEndCommand.swift` | `d83b9c6b3f46bd950137d0ab080d354149696af91c5f46ccb2f7967a25868201` |
+| `ProductCore/Tests/DomainTypesTests/FastEndCommandTests.swift` | `f3767ce9910c05de1983b0166dfaacc43ef3f981aa4e31eca99a1c7e7dcc2667` |
+| `scripts/validate_contracts.py` | `dd222ce139dab83f4371c052e3e1b3d0e4311e08dab9910095da6251d92536d5` |
+| `scripts/check_fixture_parity.py` | `578c3ae3352820708bbfa063f6e80267670dd475f9c8d496ede4f827d59b673e` |
+
+The full ProductCore suite passed **49/49 on iOS simulator and 49/49 on host**, including six independent test methods. One independent test generated a **shared 33-case raw JSON corpus** and evaluated the exact same bytes and expected outcomes through Swift's strict decoder and the Python schema/strict-JSON checker. It covered omitted reason, all five existing reasons, null, unknown/case-mismatched/empty values, wrong JSON types, unknown keys, missing `end_at`, duplicate and escape-equivalent reason keys, non-integer or invalid schema/revision tokens, malformed timestamps and old/new fixtures. Swift payload decoding separately distinguished absent from explicit null. Invalid-reason diagnostics did not expose the synthetic canary. [iOS summary](independent-fixtures/ios-summary.json), [iOS log](independent-fixtures/ios.log), [host log](independent-fixtures/host.log), [Python shared-corpus results](independent-fixtures/python-shared.log), [shared corpus](independent-fixtures/cases.json)
+
+An independent synthetic local session ended one millisecond after starting with no reason. The test manually constructed a wire DTO from that completed state; its encoded payload omitted `end_reason` and strict decoding preserved `nil`. This demonstrates the types can be connected without inventing a reason; it is **not** an implemented adapter or permission to sync.
+
+The existing reason-bearing fixture, retry and local-dependency fixture retained their pre-change SHA-256 values. Both the old retry pair and the new no-reason retry pair were byte-identical; the new command ID differed from the old one. Disposable whitespace mutations that remained valid JSON were rejected when either new canonical/bundled fixture changed, and nonidentical retries were rejected for both pairs. Independent byte audits found all five canonical fixtures exactly matched the standalone and XCTest-embedded resource bundles on host and simulator. This tests fixture identity, not server replay behavior. [Retry/parity negatives](independent-fixtures/retry-parity.log), [built-resource audit](independent-fixtures/bundle-audit.log)
+
+Three independent Deno tests confirmed that the existing raw JSON parser preserves absent, null and unknown values distinctly, preserves numeric lexemes, and rejects escape-equivalent duplicate keys. That parser is a lexical boundary; it does **not** decide whether a reason conforms to the schema or authorize a request. [Deno output](independent-fixtures/deno.log)
+
+The explicit-reason Swift initializer still type-checked. A negative compilation confirmed that existing consumers treating `payload.endReason` as a nonoptional `FastEndReason` must update to handle the optional value explicitly; this is a source-compatibility change. The proposed profile version is 0.4.0 while the tested wire `schema_version` remains 1. A watchOS simulator Release **build** and the complete offline foundation check passed; this does not establish a watch runtime or real-device result. [Property compatibility error](independent-fixtures/property-break.log), [Watch build](independent-fixtures/watch.log), [offline check](independent-fixtures/offline.log)
+
+All input was synthetic. The independent simulator was shut down, deleted and confirmed absent after test processes exited. Reproduction sources include the [Swift wire tests](independent-fixtures/IndependentOptionalReasonWireTests.swift), [session-to-wire test](independent-fixtures/IndependentOptionalReasonDomainTests.swift), [shared-corpus generator](independent-fixtures/generate_optional_reason_corpus.py), [Python corpus runner](independent-fixtures/optional_reason_shared_python.py), [Deno lexical test](independent-fixtures/optional_reason_deno_test.ts), [retry/parity probe](independent-fixtures/optional_reason_retry_and_parity_probe.py), and [bundle audit](independent-fixtures/audit_optional_reason_bundles.py). The helper scripts contain local source/scratch paths that need updating on another host.

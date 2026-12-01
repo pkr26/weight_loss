@@ -1,0 +1,25 @@
+schemaVersion: 1
+project:
+  kind: xcodeProject
+  scheme: NavigationStudy
+  destination: "platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8"
+sources:
+  include:
+    - "Sources/NavigationUI/**"
+    - "PrototypeApp/**"
+tests:
+  targets: [NavigationStudyUITests]
+  parallel: false
+operators:
+  profile: default
+execution:
+  strategy: isolated
+  workers: 1
+timeouts:
+  baseline: 20m
+  mutant:
+    strategy: adaptive
+    multiplier: 3
+    overheadAllowance: 120s
+    minimum: 30s
+    maximum: 30m

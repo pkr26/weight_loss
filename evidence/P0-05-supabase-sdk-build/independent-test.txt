@@ -1,0 +1,55 @@
+P0-05 pinned Supabase Swift SDK independent build compatibility test
+2026-11-29T20:21:56-07:00
+ProductName:		macOS
+ProductVersion:		27.0
+BuildVersion:		26A425
+Xcode 27.2
+Build version 27B52
+Frozen input /Users/tim/Library/Caches/weight-loss-dev-tools/p0-supabase-sdk-build.kOxJfRHA4a/Probe
+Independent input /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/Probe
+Input SHA-256 88b339e6470cb83f5d5c3f41b6ba5d6088be582f323298c2a8d78d5987042c98  Package.resolved
+Input SHA-256 9c62cbc934e26b665980cd5f1b6461d886a4e6c414c3c808c639e16917493bba  Package.swift
+Input SHA-256 7f6c75ab6b48f582b5ced260ad0990d926601d4db09bbc7e3e568fc6fb2321ba  Sources/DependencyProbe/DependencyProbe.swift
+Expected pin supabase-swift 2.55.6 63fa5a8c650fad12a14543186024bd3214a65d9c
+Expected pin swift-asn1 1.7.4 917b472dbe53ba699cbb0495f9a95a084bc6364d
+Expected pin swift-clocks 1.1.1 82440fa0a8b1c381a6d1e8e0fc7bbba53ec63204
+Expected pin swift-concurrency-extras 1.4.3 8a4260f7373493435bd21194585c95b72bfdd401
+Expected pin swift-crypto 4.5.2 da9d28d69ebe3894b18376c8f2395c2f37b8448f
+Expected pin swift-http-types 1.8.0 bff4b6903cdc99dda49649dd52f46c11cfd3ed50
+Expected pin swift-issue-reporting 2.1.2 b23bb4493c439d3e05152bc167014235ba3d47fc
+Expected pin xctest-dynamic-overlay 1.13.1 d9308ad679143c26a30dec52daefe82f54af2b82
+iOS build command: xcodebuild -scheme DependencyProbe-Package -configuration Release -destination generic/platform=iOS -sdk iphoneos -jobs 2 -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/derived-ios -clonedSourcePackagesDirPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/checkouts-ios -packageCachePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/cache-ios -onlyUsePackageVersionsFromResolvedFile -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/ios.xcresult CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+iOS exit code 0; raw log /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/ios.log; SHA-256 3811f89e5dc3b51053a22f4f99bb939d82e6148d969bec47adb5f32c582b21a4
+First verification retained at /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/first-verifier.txt (SHA-256 5e46c9dd9243ececccb49624fac7fb5d0dfe415387e018774724fad444c0ecc9).
+The first iOS build exited 0. The log verifier initially required a separate SwiftEmitModule heading, which Release whole-module optimization does not emit. Verification below uses SwiftCompile, Swift driver -emit-module and concrete product module evidence. The original iOS build was not repeated.
+iOS real device target triples: arm64-apple-ios18.0
+  SwiftCompile normal arm64 Compiling DependencyProbe.swift
+  SDK: 27.2
+  Emitted module Build/Products/Release-iphoneos/DependencyProbe.swiftmodule/arm64-apple-ios.swiftmodule; 58364 bytes; SHA-256 f062b20b85bb25a1b35681c371c2495f286348b21ea14294b4535be2fbd467ca
+  Checkout supabase-swift: 63fa5a8c650fad12a14543186024bd3214a65d9c matches lock
+  Checkout swift-asn1: 917b472dbe53ba699cbb0495f9a95a084bc6364d matches lock
+  Checkout swift-clocks: 82440fa0a8b1c381a6d1e8e0fc7bbba53ec63204 matches lock
+  Checkout swift-concurrency-extras: 8a4260f7373493435bd21194585c95b72bfdd401 matches lock
+  Checkout swift-crypto: da9d28d69ebe3894b18376c8f2395c2f37b8448f matches lock
+  Checkout swift-http-types: bff4b6903cdc99dda49649dd52f46c11cfd3ed50 matches lock
+  Checkout swift-issue-reporting: b23bb4493c439d3e05152bc167014235ba3d47fc matches lock
+  Checkout xctest-dynamic-overlay: d9308ad679143c26a30dec52daefe82f54af2b82 matches lock
+iOS pass. All eight checkout revisions and three fixture inputs match frozen bytes.
+watchOS build command: xcodebuild -scheme DependencyProbe-Package -configuration Release -destination generic/platform=watchOS -sdk watchos -jobs 2 -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/derived-watchos -clonedSourcePackagesDirPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/checkouts-watchos -packageCachePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/cache-watchos -onlyUsePackageVersionsFromResolvedFile -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/watchos.xcresult CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+watchOS build exit code 0; raw log /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/p0-supabase-sdk-independent-qw9s3d58/watchos.log; SHA-256 4e7330d74e8f6c1760960a60f177c085c737a8bc8a41bd38ab21ec0a711c8caa
+watchOS real device target triples: arm64-apple-watchos11.0, arm64_32-apple-watchos11.0
+  SwiftCompile normal arm64_32 Compiling DependencyProbe.swift
+  SwiftCompile normal arm64 Compiling DependencyProbe.swift
+  SDK: 27.2
+  Emitted module Build/Products/Release-watchos/DependencyProbe.swiftmodule/arm64-apple-watchos.swiftmodule; 57136 bytes; SHA-256 64235b0b04742324b3dcc48263aad93e9e3d7821b1f8c3665bac9c65284dde85
+  Emitted module Build/Products/Release-watchos/DependencyProbe.swiftmodule/arm64_32-apple-watchos.swiftmodule; 57296 bytes; SHA-256 b7cdcfb7f9469b9cc8318ee6a9f0bcb8b8d6d4b8c4befc67f777f3a57edc548d
+  Checkout supabase-swift: 63fa5a8c650fad12a14543186024bd3214a65d9c matches lock
+  Checkout swift-asn1: 917b472dbe53ba699cbb0495f9a95a084bc6364d matches lock
+  Checkout swift-clocks: 82440fa0a8b1c381a6d1e8e0fc7bbba53ec63204 matches lock
+  Checkout swift-concurrency-extras: 8a4260f7373493435bd21194585c95b72bfdd401 matches lock
+  Checkout swift-crypto: da9d28d69ebe3894b18376c8f2395c2f37b8448f matches lock
+  Checkout swift-http-types: bff4b6903cdc99dda49649dd52f46c11cfd3ed50 matches lock
+  Checkout swift-issue-reporting: b23bb4493c439d3e05152bc167014235ba3d47fc matches lock
+  Checkout xctest-dynamic-overlay: d9308ad679143c26a30dec52daefe82f54af2b82 matches lock
+watchOS pass. All eight checkout revisions and three fixture inputs match frozen bytes.
+GREEN for the independent pinned SDK build probe. SDK package retrieval used upstream Git repositories. No signing, simulator, Supabase service call, hosted CI or physical device test ran. No repository source was edited.

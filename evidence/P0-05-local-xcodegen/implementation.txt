@@ -1,0 +1,8 @@
+Official archive: https://github.com/yonaskolb/XcodeGen/releases/download/2.46.0/xcodegen.zip
+Archive SHA-256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806; matched before extraction.
+Executable SHA-256: 8774da746668bc18fe74e54cbaf10f2631a1fb05947cd374179aa912f14f99db; matched before use.
+Version: 2.46.0.
+Command: xcodegen generate --spec <isolated Navigation copy>/project.yml --project <isolated Navigation copy>
+Command: xcodebuild -project <isolated Navigation copy>/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'generic/platform=iOS Simulator' -derivedDataPath <isolated DerivedData> -quiet build
+Xcode: 27.2 (27B52).
+Both commands exited 0. Tracked sources and project generation files were not overwritten.

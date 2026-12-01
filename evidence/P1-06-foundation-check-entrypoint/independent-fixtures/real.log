@@ -1,0 +1,218 @@
+
+== Plan structure ==
+PASS: implementation playbook structure
+- 91 baseline requirements and 18 improvements mapped
+- 63 work packages across 11 acyclic phases
+- 133 QA scenarios assigned
+- 25 security scenarios and 38 controls assigned
+- 164 Markdown documents and 350 local links checked
+- Mandatory release dependency barrier and optional enhancement separation valid
+- 12 roadmap items with defined acceptance and scope references checked
+- Implemented/verified package evidence and handoff files checked
+- 0 implementation requirements currently verified
+This validates planning structure only. Native/backend/security/clinical readiness is not established.
+
+== Contract fixtures ==
+PASS: 17 synthetic contract fixtures; no runtime authorization verified
+
+== Contract negative tests ==
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 0.112s
+
+OK
+
+== Entrypoint guard tests ==
+
+== synthetic ==
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.018s
+
+OK
+
+== ProductCore ==
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] DomainTypes
+[39 / 94]
+[44 / 94]
+[47 / 94]
+[48 / 94]
+[52 / 94]
+[55 / 94]
+[60 / 94]
+[62 / 94]
+[63 / 94]
+[70 / 94] DomainTypes
+[78 / 94] DomainTypes
+[84 / 95] DomainTypesTests-product
+[99 / 135]
+[107 / 135]
+[108 / 135]
+[112 / 135]
+[113 / 135]
+[116 / 135]
+[117 / 135]
+[124 / 135] DomainTypesTests-product
+[129 / 135] DomainTypesTests-product
+[131 / 135] DomainTypesTests-product
+Build complete! (7.44 sec)
+Test Suite 'All tests' started at 2026-11-30 05:10:56.139.
+Test Suite 'DomainTypesTests.xctest' started at 2026-11-30 05:10:56.140.
+Test Suite 'FastEndCommandTests' started at 2026-11-30 05:10:56.140.
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testActualContractFixturesDecodeAndRoundTrip]' passed (0.002 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testAllSpecifiedReasonsAndDistinctAccountGeneration]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testDuplicateObjectKeysAreRejectedAtEveryContractLevel]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testGenericDecoderCannotBypassStrictWireEntryPoint]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRejectedWireDataNeverAppearsInErrorDescriptions]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testRevisionIntegerTokensAndBounds]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerComparesDecodedUnicodeScalarsExactly]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testScannerDepthCountsRootAtZeroAndEveryChildValue]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testSchemaVersionRequiresExactIntegerToken]' passed (0.001 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testTrailingCommaAndExcessiveNestingFailClosed]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' started.
+Test Case '-[DomainTypesTests.FastEndCommandTests testUnknownMissingAndInvalidFieldsRejected]' passed (0.001 seconds).
+Test Suite 'FastEndCommandTests' passed at 2026-11-30 05:10:56.148.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'IdentifierTests' started at 2026-11-30 05:10:56.148.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testEachIdentifierRoundTripsAsCanonicalSingleJSONString]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testIdentifierTypesRemainDistinctForTheSameUUID]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRawInitializersRejectNonV4AndNonRFCVariantUUIDs]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' started.
+Test Case '-[DomainTypesTests.IdentifierTests testRejectsNoncanonicalAndInvalidWireIdentifiers]' passed (0.000 seconds).
+Test Suite 'IdentifierTests' passed at 2026-11-30 05:10:56.148.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'InstantTests' started at 2026-11-30 05:10:56.148.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' started.
+Test Case '-[DomainTypesTests.InstantTests testCanonicalExamplesAndBoundariesRoundTrip]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' started.
+Test Case '-[DomainTypesTests.InstantTests testDateConversionFloorsFractionalMillisecondsAndRejectsOutOfRange]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' started.
+Test Case '-[DomainTypesTests.InstantTests testInjectedClockSuppliesDeterministicTime]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' started.
+Test Case '-[DomainTypesTests.InstantTests testRejectsInvalidDatesAndNoncanonicalWireFormats]' passed (0.000 seconds).
+Test Suite 'InstantTests' passed at 2026-11-30 05:10:56.149.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'LocalCommandMetadataTests' started at 2026-11-30 05:10:56.149.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testGuestLocalMetadataRetainsDistinctIdentityAndTimestamp]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testLocalOnlyIsProhibitedAndOtherScopesStillRequireChecks]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeAndCommandIdentityAffectEquality]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' started.
+Test Case '-[DomainTypesTests.LocalCommandMetadataTests testScopeNamesMatchLocalPersistenceContract]' passed (0.000 seconds).
+Test Suite 'LocalCommandMetadataTests' passed at 2026-11-30 05:10:56.149.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'QuantityTests' started at 2026-11-30 05:10:56.149.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' started.
+Test Case '-[DomainTypesTests.QuantityTests testCanonicalUnitsRoundTripWithExactDecimals]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' started.
+Test Case '-[DomainTypesTests.QuantityTests testDecimalBoundsNormalizationAndInvalidInput]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' started.
+Test Case '-[DomainTypesTests.QuantityTests testMissingIsNotZeroAndWireValueMustBeAString]' passed (0.000 seconds).
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' started.
+Test Case '-[DomainTypesTests.QuantityTests testWrongAndUnknownUnitsAreRejected]' passed (0.000 seconds).
+Test Suite 'QuantityTests' passed at 2026-11-30 05:10:56.151.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'DomainTypesTests.xctest' passed at 2026-11-30 05:10:56.151.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+Test Suite 'All tests' passed at 2026-11-30 05:10:56.151.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+
+== ProductDesign ==
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] DesignSystem
+[40 / 123]
+[46 / 123]
+[51 / 123]
+[53 / 123]
+[59 / 123]
+[62 / 123]
+[70 / 123]
+[73 / 123]
+[75 / 123]
+[76 / 123]
+[88 / 123]
+[89 / 123]
+[94 / 123]
+[99 / 123] DesignSystem
+[107 / 123] DesignSystem
+[113 / 124] DesignSystemTests-product
+[117 / 132]
+[118 / 132]
+[126 / 132] DesignSystemTests-product
+[128 / 132] DesignSystemTests-product
+Build complete! (7.62 sec)
+Test Suite 'All tests' started at 2026-11-30 05:11:04.984.
+Test Suite 'DesignSystemTests.xctest' started at 2026-11-30 05:11:04.985.
+Test Suite 'DesignColorTests' started at 2026-11-30 05:11:04.985.
+Test Case '-[DesignSystemTests.DesignColorTests testKnownLuminanceAndContrastExamples]' started.
+Test Case '-[DesignSystemTests.DesignColorTests testKnownLuminanceAndContrastExamples]' passed (0.001 seconds).
+Test Case '-[DesignSystemTests.DesignColorTests testPreviewTextPairingsMeetProposedNormalTextTarget]' started.
+Test Case '-[DesignSystemTests.DesignColorTests testPreviewTextPairingsMeetProposedNormalTextTarget]' passed (0.000 seconds).
+Test Case '-[DesignSystemTests.DesignColorTests testSpacingAndRadiiMatchProposedScale]' started.
+Test Case '-[DesignSystemTests.DesignColorTests testSpacingAndRadiiMatchProposedScale]' passed (0.000 seconds).
+Test Suite 'DesignColorTests' passed at 2026-11-30 05:11:04.986.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'DesignSystemTests.xctest' passed at 2026-11-30 05:11:04.986.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'All tests' passed at 2026-11-30 05:11:04.986.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+
+== Deno backend unit tests ==
+[0m[32mCheck[0m supabase/functions/_shared/raw_json_test.ts
+[0m[32mCheck[0m supabase/functions/_shared/verify_identity_test.ts
+[0m[32mCheck[0m supabase/functions/_shared/session_status_test.ts
+[0m[38;5;245mrunning 7 tests from ./supabase/functions/_shared/raw_json_test.ts[0m
+reads the shared synthetic fast-end fixture without changing numeric tokens ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+preserves numeric tokens, including full Int64 and decimal/exponent forms ... [0m[32mok[0m [0m[38;5;245m(515µs)[0m
+rejects repeated decoded keys at every depth, including escape-equivalent names ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+bounds plain integer digits without losing valid lexemes or exposing input ... [0m[32mok[0m [0m[38;5;245m(408µs)[0m
+rejects invalid UTF-8, malformed JSON, unpaired surrogates, and unsafe numbers ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+enforces byte and nesting limits including exact boundaries ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+object keys cannot mutate prototypes and parse errors expose no input ... [0m[32mok[0m [0m[38;5;245m(95µs)[0m
+[0m[38;5;245mrunning 5 tests from ./supabase/functions/_shared/verify_identity_test.ts[0m
+valid synthetic identity is minimal, immutable, and audience arrays work ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+wrong key, signature, algorithm, type, or protected header is rejected ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
+issuer, audience, UUID identity and required claims fail closed ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+expiration, not-before and issued-at reject bad or ambiguous numbers ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
+duplicates at every depth, malformed encodings and errors never disclose canaries ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+[0m[38;5;245mrunning 5 tests from ./supabase/functions/_shared/session_status_test.ts[0m
+matching active facts yield minimal immutable point-in-time evidence ... [0m[32mok[0m [0m[38;5;245m(347µs)[0m
+binding, explicit active states, and expiration fail closed ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+invalid clocks, malformed identities, lookup errors and accessors deny without leaks ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+clock is sampled after delayed lookup, and equality at expiry denies ... [0m[32mok[0m [0m[38;5;245m(99µs)[0m
+time range accepts maximum valid expiry only before it ... [0m[32mok[0m [0m[38;5;245m(152µs)[0m
+
+[0m[32mok[0m | 17 passed | 0 failed [0m[38;5;245m(137ms)[0m
+
+
+PASS: offline foundation checks. UI, device, database integration, mutation and phase gates remain unverified.

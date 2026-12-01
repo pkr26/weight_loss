@@ -1,0 +1,116 @@
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|e4b508e2-bb24-4cb5-9a95-d4b523a41629 
+RUN status 0 STATUS|noIntentMarkerObserved 
+RUN status 0 STATUS|noIntentMarkerObserved 
+RUN reject-repository 0 ERROR|unavailable 
+RUN status-foreign-device 0 ERROR|invalidState 
+RUN reset 0 RESET_COMMITTED 
+RUN status 0 STATUS|recorded(operationID: 00000000-0000-4000-8000-00000000004D) 
+RUN reject-active 0 ERROR|unavailable 
+RUN open 0 ERROR|fenced 
+STATUS_OBSERVATION_STALE_AFTER_RESET_AND_NO_DATA_CHANGE
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+OWNER CREATED|f292a7de-82a3-417b-bbd3-ef868007bfb4 OWNER_HELD
+RUN status 0 ERROR|busy 
+OWNER_EXIT 0  
+RUN status 0 STATUS|noIntentMarkerObserved 
+STATUS_BUSY_UNTIL_OWNER_PROCESS_EXIT hold-owner
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+OWNER CREATED|d37cafa2-c0e5-4b9b-b764-5b4898b66810 ACTOR_RELEASED_LEASE_HELD
+RUN status 0 ERROR|busy 
+OWNER_EXIT 0  
+RUN status 0 STATUS|noIntentMarkerObserved 
+STATUS_BUSY_UNTIL_OWNER_PROCESS_EXIT drop-owner
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|b09f4b78-4133-4f09-badf-b614a7990c15 
+STATUS_HOLDER STATUS_LOCK|afterLocatorLock
+RUN status 0 ERROR|busy 
+HOLDER_EXIT 0 STATUS|noIntentMarkerObserved 
+STATUS_SIGKILL afterLocatorLock 137 STATUS_LOCK|afterLocatorLock Child process terminated with signal 9: Killed
+RUN status 0 STATUS|noIntentMarkerObserved 
+READ_LOCK_CRASH_RELEASED_WITHOUT_MUTATION afterLocatorLock
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|cab55d1c-6b58-4d91-9d21-b7df1d8f9eec 
+STATUS_HOLDER STATUS_LOCK|afterOwnerLock
+RUN status 0 ERROR|busy 
+HOLDER_EXIT 0 STATUS|noIntentMarkerObserved 
+STATUS_SIGKILL afterOwnerLock 137 STATUS_LOCK|afterOwnerLock Child process terminated with signal 9: Killed
+RUN status 0 STATUS|noIntentMarkerObserved 
+READ_LOCK_CRASH_RELEASED_WITHOUT_MUTATION afterOwnerLock
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|1fe836fd-bcc5-4347-bc6e-b98b4b0ca208 
+STATUS_HOLDER STATUS_LOCK|afterRepositoryLock
+RUN status 0 ERROR|busy 
+HOLDER_EXIT 0 STATUS|noIntentMarkerObserved 
+STATUS_SIGKILL afterRepositoryLock 137 STATUS_LOCK|afterRepositoryLock Child process terminated with signal 9: Killed
+RUN status 0 STATUS|noIntentMarkerObserved 
+READ_LOCK_CRASH_RELEASED_WITHOUT_MUTATION afterRepositoryLock
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|8cf1f8af-0739-4c1e-8ca0-d06847d22da4 
+RESET_SIGKILL afterPendingCreation 137 RESET_BOUNDARY|afterPendingCreation StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+Child process terminated with signal 9: Killed
+RUN status 0 STATUS|pendingNeedsReview 
+RESET_STATUS_AFTER_PROCESS_DEATH afterPendingCreation
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|3f868fe6-5366-4eb3-8b5a-733b5d7beeac 
+RESET_SIGKILL afterPendingWrite 137 RESET_BOUNDARY|afterPendingWrite StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+Child process terminated with signal 9: Killed
+RUN status 0 STATUS|pendingNeedsReview 
+RESET_STATUS_AFTER_PROCESS_DEATH afterPendingWrite
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|2bf6958a-fe95-465d-b10b-923f9ad2f0f8 
+RESET_SIGKILL afterPendingSync 137 RESET_BOUNDARY|afterPendingSync StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+Child process terminated with signal 9: Killed
+RUN status 0 STATUS|pendingNeedsReview 
+RESET_STATUS_AFTER_PROCESS_DEATH afterPendingSync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|6d81fdbd-07fe-4b2c-91e0-c2752b423a54 
+RESET_SIGKILL afterRename 137 RESET_BOUNDARY|afterRename StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+Child process terminated with signal 9: Killed
+RUN status 0 STATUS|recorded(operationID: 00000000-0000-4000-8000-00000000004D) 
+RESET_STATUS_AFTER_PROCESS_DEATH afterRename
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|a377404c-744d-40f4-855f-8aed65d59fa2 
+RESET_SIGKILL afterDirectorySync 137 RESET_BOUNDARY|afterDirectorySync StatusWorker/StatusWorker.swift:29: Fatal error: kill failed
+Child process terminated with signal 9: Killed
+RUN status 0 STATUS|recorded(operationID: 00000000-0000-4000-8000-00000000004D) 
+RESET_STATUS_AFTER_PROCESS_DEATH afterDirectorySync
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|2043710f-ecb0-4757-a5a5-fee3f70a3946 
+RUN reset 0 RESET_COMMITTED 
+RUN status 0 ERROR|unavailable 
+UNSAFE_STATE_REFUSED_UNCHANGED both-markers
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|40078f7d-fa52-44c3-abaa-47b84ee58d3d 
+RUN reset 0 RESET_COMMITTED 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED corrupt-active
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|da5490b4-cbdf-4605-b61e-a0a656152858 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED unknown
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|2fdeaeaa-0d55-4b89-9ad9-c54fea28fc41 
+RUN status 0 ERROR|unavailable 
+UNSAFE_STATE_REFUSED_UNCHANGED missing-workspace
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|beb4bac6-d0da-4f41-957e-814e1014a113 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED foreign-workspace
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|384234c6-a7a2-4bf2-8746-bae71e6f4311 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED missing-store
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|3685f50d-5bf3-48cd-bb87-16036578ea7a 
+RUN status 0 ERROR|unavailable 
+UNSAFE_STATE_REFUSED_UNCHANGED store-symlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|b1ceea27-a1f6-4d48-a5ee-e0a3f9e7763b 
+RUN status 0 ERROR|unavailable 
+UNSAFE_STATE_REFUSED_UNCHANGED locator-hardlink
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create 0 CREATED|9642d8a0-e3a0-4bb8-a029-cc2693cb8bda 
+RUN status 0 ERROR|invalidState 
+UNSAFE_STATE_REFUSED_UNCHANGED future-locator
+TASK_ROOT /Users/tim/Library/Developer/CoreSimulator/Devices/DC84AA8E-E9E8-4B7F-B992-3487549C2645/data/tmp/independent-v3-status-ae04bc25-e46c-43ae-9a48-c0cdb6d7f1ec

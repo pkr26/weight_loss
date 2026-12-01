@@ -1,0 +1,51 @@
+P0-05 independent local backend tool preflight
+2026-11-29, Phoenix time. macOS 27.0 (26A425), arm64.
+
+Official archive and executable verification before tool execution:
+- Supabase v2.118.0 arm64 archive SHA-256
+  201a4613c60700c0d6fed07528344c27ad6556cd9c50d2c313c1672094f37477
+  matches evidence/P0-05-tool-dependencies/installed-supabase-cli-release.json.
+- The staged supabase and supabase-go are byte-identical to the tar members.
+  SHA-256 8bcf9b109b24094feaf89e35c2d10d01d3dde50cc2a960116bd151537c2908c4
+  SHA-256 64cb231601136f45dcf3b7809554d160f7842f3b8d198cf79ada312aacd0e3d3
+- Deno v2.9.8 ZIP SHA-256
+  9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e
+  and staged executable SHA-256
+  d1e99265e5e6ee096c5780d88ff7d3e6cfdf33b1953a118b4889cab8ca6980ba
+  match config/prototype-tools.lock.json. The ZIP's deno member also matches.
+
+Exact version probes:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/zero-backend-tools.42diKoXBML/supabase-cli/supabase --version
+2.118.0
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/zero-backend-tools.42diKoXBML/deno --version
+deno 2.9.8 (stable, release, aarch64-apple-darwin)
+v8 15.0.245.2-rusty
+typescript 6.0.3
+
+The independent harness ran with PATH, LANG, scratch XDG config/cache
+directories, scratch DENO_DIR and DENO_NO_UPDATE_CHECK. It did not pass a
+Supabase access token, read or print account configuration, start a stack,
+or run login. The fresh service workdir had no initial config.
+
+Local initialization:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/zero-backend-tools.42diKoXBML/supabase-cli/supabase init --workdir /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/independent-backend-preflight-2anh_j92/service
+Exit 0, "Finished supabase init." Generated supabase/config.toml contained
+the expected service project ID and local [api] and [db] sections.
+Generated config SHA-256:
+5e5ac12667cc5eaa33cf666da2fb64b579318b697708b852976dce76ecf03e27
+
+Deno fixture checks:
+Copied the staged contract_smoke_test.ts and accepted.json into a fresh
+fixture directory. The staged JSON exactly matched Contracts/v1/fixtures/accepted.json.
+Fixture SHA-256 82c14e6405798149130c8b494bd87c89e5c53466ad1721000bb46df119559c77
+Test SHA-256 5ed28c07dc5f5200b60cb465df82454e0a23acf9c91544af51e2db3e1054a46e
+
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/zero-backend-tools.42diKoXBML/deno check --no-config --cached-only /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/independent-backend-preflight-2anh_j92/fixtures/contract_smoke_test.ts
+Exit 0, typecheck passed.
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/zero-backend-tools.42diKoXBML/deno test --no-config --cached-only --no-prompt /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/independent-backend-preflight-2anh_j92/fixtures/contract_smoke_test.ts
+Exit 0, 1 passed and 0 failed. The static JSON import survived a round trip.
+
+GREEN for the bounded CLI preflight. Local scratch directory:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/independent-backend-preflight-2anh_j92
+No tracked source changed. Container startup, migrations, database and
+gateway behavior, and production or CI readiness have separate evidence.

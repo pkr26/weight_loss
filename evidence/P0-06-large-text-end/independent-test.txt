@@ -1,0 +1,27 @@
+P0-06 independent largest-text End check, initial snapshot
+2026-11-29, Phoenix time. Xcode 27.2 (27B52), macOS 27.0 (26A425), arm64.
+Destination: iPhone 17e, iOS Simulator 27.2 (24B8117), arm64.
+Device ID: 3B437ACD-676A-42F1-A43A-0FE9B307C4D8.
+
+Command:
+xcodebuild test -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text.FZbrRG3aE6/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8' -parallel-testing-enabled NO -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text.FZbrRG3aE6/DerivedData -resultBundlePath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text.FZbrRG3aE6/LargeTextEnd.xcresult -only-testing:NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize
+
+Tested source SHA-256:
+f6ed52d2aeffecbc29d10b4893a852e0b6ef690c6acc64e298c81a92d55d2992  NativeUITests/NavigationStudyUITests.swift
+5046bdd2c5f9e2cf5392b2e8776d6ffdd9f3ec31efbd356589ecb19b356333b2  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+
+Result: app and test bundle built and ran. xcodebuild exited 65. xcresult
+confirms 1 executed, 0 passed, 1 failed, 0 skipped. Test took 14.531 seconds.
+
+The launch arguments produced a larger End button, verified by the height
+comparison. On first opening Today at Accessibility XXXL, End's bottom edge
+was y973.0 and the visible bottom above the tab bar was y761.0. The bottom edge
+was 212 points too low, failing the no-scroll frame check at test line 34.
+XCTest nevertheless reported the partly visible control as hittable and
+activated it, reaching the expected synthetic result. The layout still failed.
+
+Local result bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text.FZbrRG3aE6/LargeTextEnd.xcresult
+Local console log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-large-text.FZbrRG3aE6/large-text.log

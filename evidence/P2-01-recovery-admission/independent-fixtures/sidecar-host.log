@@ -1,0 +1,11 @@
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create-root 0 ROOT_CREATED 
+RUN remove-wal 0 REFUSED|invalidState 
+RUN admit 0 REFUSED|invalidState 
+DURING_COPY_SIDECAR_CHANGE_REJECTED_AND_PARTIAL_PRESERVED remove-wal
+RUN seed-and-exit 0 SEED_PROCESS_COMPLETED 
+RUN create-root 0 ROOT_CREATED 
+RUN replace-shm 0 REFUSED|invalidState 
+RUN admit 0 REFUSED|invalidState 
+DURING_COPY_SIDECAR_CHANGE_REJECTED_AND_PARTIAL_PRESERVED replace-shm
+TASK_ROOT /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/admission-sidecar-i4qnfwa3

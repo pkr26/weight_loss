@@ -1,0 +1,11 @@
+/tmp/wl-recovery-independent.ycMW34/ReleaseFailureProbe.swift:2:23: error: cannot find type 'SyntheticStageFailure' in scope
+1 | import ProtectedLocalStore
+2 | func absence(_ stage: SyntheticStageFailure, _ cleanup: SyntheticCleanupFailure) {}
+  |                       `- error: cannot find type 'SyntheticStageFailure' in scope
+3 | 
+
+/tmp/wl-recovery-independent.ycMW34/ReleaseFailureProbe.swift:2:57: error: cannot find type 'SyntheticCleanupFailure' in scope
+1 | import ProtectedLocalStore
+2 | func absence(_ stage: SyntheticStageFailure, _ cleanup: SyntheticCleanupFailure) {}
+  |                                                         `- error: cannot find type 'SyntheticCleanupFailure' in scope
+3 | 

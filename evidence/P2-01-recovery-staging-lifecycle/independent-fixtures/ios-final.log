@@ -1,0 +1,266 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme ProductData -destination "platform=iOS Simulator,id=4341C68F-D848-4B95-80A3-01048653A519" -derivedDataPath /tmp/wl-recovery-independent.ycMW34/ios-build -resultBundlePath /tmp/wl-recovery-independent.ycMW34/ios-final.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+2026-11-30 08:03:59.287 xcodebuild[88676:534015] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+
+
+Resolved source packages:
+  ProductCore: /tmp/wl-recovery-independent.ycMW34/ProductCore @ local
+  ProductData: /tmp/wl-recovery-independent.ycMW34/ProductData
+
+Writing result bundle at path:
+	/tmp/wl-recovery-independent.ycMW34/ios-final.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (5 targets)
+    Target 'ProtectedLocalStore-product' in project 'ProductData'
+        ➜ Explicit dependency on target 'ProtectedLocalStore' in project 'ProductData'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+    Target 'ProtectedLocalStoreTests-product' in project 'ProductData'
+        ➜ Explicit dependency on target 'ProtectedLocalStore' in project 'ProductData'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+    Target 'ProtectedLocalStore' in project 'ProductData'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+    Target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes' in project 'ProductCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: e6c48e0cdc784fa63a5502fd21f5160f
+Build description path: /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/XCBuildData/e6c48e0cdc784fa63a5502fd21f5160f.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /tmp/wl-recovery-independent.ycMW34/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData/.swiftpm/xcode
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /tmp/wl-recovery-independent.ycMW34/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+SwiftDriver ProtectedLocalStoreTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData/.swiftpm/xcode
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ProtectedLocalStoreTests -Onone @/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-recovery-independent.ycMW34/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-recovery-independent.ycMW34/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-recovery-independent.ycMW34/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productdata -emit-const-values -const-gather-protocols-list /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_const_extract_protocols.json -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-recovery-independent.ycMW34/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ IndependentRecoveryStagingTests.swift /tmp/wl-recovery-independent.ycMW34/ProductData/Tests/ProtectedLocalStoreTests/IndependentRecoveryStagingTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftCompile normal arm64 /tmp/wl-recovery-independent.ycMW34/ProductData/Tests/ProtectedLocalStoreTests/IndependentRecoveryStagingTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData/.swiftpm/xcode
+    builtin-SwiftPerFileCompile IndependentRecoveryStagingTests.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ProtectedLocalStoreTests (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftCompile normal arm64 (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData/.swiftpm/xcode
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling IndependentRecoveryStagingTests.swift (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+SwiftDriver\ Compilation ProtectedLocalStoreTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData/.swiftpm/xcode
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ProtectedLocalStoreTests -Onone @/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-recovery-independent.ycMW34/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-recovery-independent.ycMW34/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-recovery-independent.ycMW34/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productdata -emit-const-values -const-gather-protocols-list /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_const_extract_protocols.json -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-recovery-independent.ycMW34/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for ProtectedLocalStoreTests (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+
+Ld /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/ProtectedLocalStoreTests normal (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -Xlinker -bundle -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -Xlinker -no_warn_duplicate_libraries -L/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks @/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../.. -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_lto.o -Xclang-linker -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_dependency_info.dat -link-objc-runtime -profile-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/ProtectedLocalStoreTests -no-stdlib-rpath
+
+SwiftDriver\ Compilation\ Requirements ProtectedLocalStoreTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData/.swiftpm/xcode
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ProtectedLocalStoreTests -Onone @/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /tmp/wl-recovery-independent.ycMW34/ios-build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/wl-recovery-independent.ycMW34/ios-build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/ModuleCache.noindex -sdk-module-cache-path /tmp/wl-recovery-independent.ycMW34/ios-build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/wl-recovery-independent.ycMW34/ios-build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name productdata -emit-const-values -const-gather-protocols-list /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_const_extract_protocols.json -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources-normal/arm64 -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources/arm64 -Xcc -I/tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /tmp/wl-recovery-independent.ycMW34/ProductData/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftmodule /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.abi.json (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.abi.json /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftsourceinfo (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.swiftsourceinfo /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ExtractAppIntentsMetadata (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name ProtectedLocalStoreTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier productdata.ProtectedLocalStoreTests --output /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/ProtectedLocalStoreTests --dependency-file /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests_dependency_info.dat --stringsdata-file /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftFileList --metadata-file-list /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ProtectedLocalStoreTests.DependencyMetadataFileList --static-metadata-file-list /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/ProtectedLocalStoreTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/Objects-normal/arm64/ProtectedLocalStoreTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 08:04:01.157 appintentsmetadataprocessor[88810:534917] Starting App Intents metadata extraction
+2026-11-30 08:04:01.168 appintentsmetadataprocessor[88810:534917] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+ProcessInfoPlistFile /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Info.plist /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/empty-ProtectedLocalStoreTests.plist (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData
+    builtin-infoPlistUtility /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/empty-ProtectedLocalStoreTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Info.plist
+
+CopySwiftLibs /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest (in target 'ProtectedLocalStoreTests-product' from project 'ProductData')
+    cd /tmp/wl-recovery-independent.ycMW34/ProductData
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/ProtectedLocalStoreTests --scan-folder /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Frameworks --scan-folder /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/PlugIns --scan-folder /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/SystemExtensions --scan-folder /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Products/Debug-iphonesimulator/ProtectedLocalStoreTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ProductData.build/Debug-iphonesimulator/ProtectedLocalStoreTests-p.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+PruneExplicitPrecompiledModules /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-recovery-independent.ycMW34/ios-build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/wl-recovery-independent.ycMW34/ios-build/SDKExplicitPrecompiledModules
+
+Test Suite 'All tests' started at 2026-11-30 08:04:03.096.
+Test Suite 'ProtectedLocalStoreTests.xctest' started at 2026-11-30 08:04:03.098.
+Test Suite 'GuestWorkspaceIdentityStoreTests' started at 2026-11-30 08:04:03.098.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testAbsentLoadDoesNotCreateAnything]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testAbsentLoadDoesNotCreateAnything]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testConcurrentCreatorsHaveOneWinner]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testConcurrentCreatorsHaveOneWinner]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCorruptionAndUnknownVersionPreserveFile]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCorruptionAndUnknownVersionPreserveFile]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCreateAndLoadReturnStableUUIDv4Identifiers]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testCreateAndLoadReturnStableUUIDv4Identifiers]' passed (0.002 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPartialAndUnknownItemsFailClosedWithoutChangingIdentity]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPartialAndUnknownItemsFailClosedWithoutChangingIdentity]' passed (0.004 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPlatformVerifierFailsClosedWithoutSimulatorProtectionMetadata]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPlatformVerifierFailsClosedWithoutSimulatorProtectionMetadata]' passed (0.002 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPreRenameFailureLeavesPartialStateAndPostRenameIsIndeterminate]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testPreRenameFailureLeavesPartialStateAndPostRenameIsIndeterminate]' passed (0.007 seconds).
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testProtectionFailureAndRemovedExclusionFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.GuestWorkspaceIdentityStoreTests testProtectionFailureAndRemovedExclusionFailClosed]' passed (0.003 seconds).
+Test Suite 'GuestWorkspaceIdentityStoreTests' passed at 2026-11-30 08:04:03.132.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.031 (0.034) seconds
+Test Suite 'IndependentRecoveryStagingTests' started at 2026-11-30 08:04:03.132.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testBackupResetAndProtectionFailurePreserveDetachedStage]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testBackupResetAndProtectionFailurePreserveDetachedStage]' passed (0.007 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testChildBackupResetWhenEffectiveFailsClosed]' started.
+INDEPENDENT_CHILD_BACKUP_RESET_RESOURCE_VALUE Optional(false)
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testChildBackupResetWhenEffectiveFailsClosed]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testCleanupInterruptionLeavesDetectablePreservedResidue]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testCleanupInterruptionLeavesDetectablePreservedResidue]' passed (0.008 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testCompletedSyntheticStageIsProtectedFromLiveOwnerCleanup]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testCompletedSyntheticStageIsProtectedFromLiveOwnerCleanup]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testExplicitRootCreationAndMissingRoot]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testExplicitRootCreationAndMissingRoot]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testPartialCreationIsPreserved]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testPartialCreationIsPreserved]' passed (0.017 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testSimulatorPlatformVerifierDoesNotInventProtection]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testSimulatorPlatformVerifierDoesNotInventProtection]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testSyntheticRootDoesNotTraverseSymlinkAndLockHardlinksFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testSyntheticRootDoesNotTraverseSymlinkAndLockHardlinksFailClosed]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testUnexpectedRootEntriesAreNotDeletedOrAdopted]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testUnexpectedRootEntriesAreNotDeletedOrAdopted]' passed (0.004 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testUnknownAndAlteredEntriesCannotBeCleaned]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testUnknownAndAlteredEntriesCannotBeCleaned]' passed (0.028 seconds).
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testVerifierRunsBeforeFixtureBytesAreWritten]' started.
+Test Case '-[ProtectedLocalStoreTests.IndependentRecoveryStagingTests testVerifierRunsBeforeFixtureBytesAreWritten]' passed (0.006 seconds).
+Test Suite 'IndependentRecoveryStagingTests' passed at 2026-11-30 08:04:03.224.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.088 (0.091) seconds
+Test Suite 'ProtectedFixtureStoreTests' started at 2026-11-30 08:04:03.224.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testCorruptDatabaseAndSidecarsAreNotDeletedOnFailure]' passed (0.052 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' started.
+2026-11-30 08:04:03.302433-0700 xctest[88811:534937] [logging] database corruption page 3 of /Users/tim/Library/Developer/CoreSimulator/Devices/4341C68F-D848-4B95-80A3-01048653A519/data/tmp/protected-store-tests-C6597C1B-D624-49B6-9EAD-6DADBBAE6966/.schema-preflight-1FAA92DB-4D84-4A53-9154-6D07AA71207C/snapshot.sqlite at line 83506 of [8fa8248e30]
+2026-11-30 08:04:03.302530-0700 xctest[88811:534937] [logging] database corruption at line 81550 of [8fa8248e30]
+2026-11-30 08:04:03.302560-0700 xctest[88811:534937] [logging] database corruption page 3 of /Users/tim/Library/Developer/CoreSimulator/Devices/4341C68F-D848-4B95-80A3-01048653A519/data/tmp/protected-store-tests-C6597C1B-D624-49B6-9EAD-6DADBBAE6966/.schema-preflight-1FAA92DB-4D84-4A53-9154-6D07AA71207C/snapshot.sqlite at line 83660 of [8fa8248e30]
+2026-11-30 08:04:03.302594-0700 xctest[88811:534937] [logging] database corruption at line 81550 of [8fa8248e30]
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testDataPageCorruptionWithIntactMetadataFailsWithoutRewritingOriginal]' passed (0.029 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleActualSchemaWithExpectedMarkerFailsWithoutChangingStore]' passed (0.027 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testIncompatibleStoreWithLiveWALDoesNotRewriteAnyOriginalFile]' passed (0.020 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testInterruptedPreflightDirectoryIsNotAdoptedOrDeleted]' passed (0.011 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPlatformVerifierFailsClosedWhenSimulatorLacksProtectionMetadata]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPlatformVerifierFailsClosedWhenSimulatorLacksProtectionMetadata]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPostOpenVerificationFailureKeepsLeaseUntilProcessExit]' passed (0.007 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testPreflightDoesNotDeleteUnexpectedEntries]' passed (0.017 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testProtectionFailureFailsClosedAndRetainsDirectory]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testRecheckDetectsBackupExclusionRemovedThroughAnotherURL]' passed (0.007 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSecondOpenIsRejectedWhileStoreIsActive]' passed (0.005 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticInjectionRejectsPathOutsideTemporaryDirectory]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testSyntheticStorePersistsInProcessAndExcludesCurrentFiles]' passed (0.015 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownFileIsRejectedWithoutDeletion]' passed (0.011 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedFixtureStoreTests testUnknownVersionIsRejectedWithoutChangingDatabase]' passed (0.011 seconds).
+Test Suite 'ProtectedFixtureStoreTests' passed at 2026-11-30 08:04:03.442.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.214 (0.218) seconds
+Test Suite 'ProtectedRecoveryStagingTests' started at 2026-11-30 08:04:03.442.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testBackupFlagResetAndMissingRootFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testBackupFlagResetAndMissingRootFailClosed]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testPartialStagesArePreservedAndNeverAdopted]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testPartialStagesArePreservedAndNeverAdopted]' passed (0.012 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testPlatformVerifierFailsClosedWhenProtectionMetadataUnavailable]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testPlatformVerifierFailsClosedWhenProtectionMetadataUnavailable]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testProtectionFailurePreventsWritingPayload]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testProtectionFailurePreventsWritingPayload]' passed (0.003 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testRootAndStageAreProtectedFromConcurrentCleanup]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testRootAndStageAreProtectedFromConcurrentCleanup]' passed (0.004 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testSyntheticRootRejectsParentSymlinkAndOutsideTemporaryDirectory]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testSyntheticRootRejectsParentSymlinkAndOutsideTemporaryDirectory]' passed (0.001 seconds).
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testUnknownRootEntriesAndSymlinksFailWithoutDeletion]' started.
+Test Case '-[ProtectedLocalStoreTests.ProtectedRecoveryStagingTests testUnknownRootEntriesAndSymlinksFailWithoutDeletion]' passed (0.004 seconds).
+Test Suite 'ProtectedRecoveryStagingTests' passed at 2026-11-30 08:04:03.473.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.029 (0.031) seconds
+Test Suite 'SyntheticAtomicCommandStoreTests' started at 2026-11-30 08:04:03.473.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testActualSwiftDataSaveFailureIsIndeterminateAndDoesNotExposeStagedChanges]' started.
+SwiftData.DefaultStore save failed with error: Error Domain=NSCocoaErrorDomain Code=513 "The file couldn’t be saved because you don’t have permission." UserInfo={NSPersistentStoreOptions={
+    NSInferMappingModelAutomaticallyOption = 1;
+    NSMigratePersistentStoresAutomaticallyOption = 1;
+    NSPersistentHistoryTrackingKey = 1;
+    NSPersistentStoreRemoteChangeNotificationOptionKey = 1;
+    NSReadOnlyPersistentStoreOption = 1;
+}, reason=Unable to write to file opened Read Only., storeURL=/Users/tim/Library/Developer/CoreSimulator/Devices/4341C68F-D848-4B95-80A3-01048653A519/data/tmp/synthetic-atomic-test-2AA41154-246E-40A8-847C-97B9BA5F3850/store/AtomicFixture.sqlite}
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testActualSwiftDataSaveFailureIsIndeterminateAndDoesNotExposeStagedChanges]' passed (0.043 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testAlienSchemaWithExpectedMarkerIsRejectedWithoutChangingOriginalFiles]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testAlienSchemaWithExpectedMarkerIsRejectedWithoutChangingOriginalFiles]' passed (0.026 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentConflictingRequestsApplyOnlyOne]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentConflictingRequestsApplyOnlyOne]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentIdenticalRequestsProduceOneMutationAndOneReceipt]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testConcurrentIdenticalRequestsProduceOneMutationAndOneReceipt]' passed (0.010 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testLocalOnlyAndSyntheticRemoteScopesCommitTogether]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testLocalOnlyAndSyntheticRemoteScopesCommitTogether]' passed (0.012 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testPreSaveFailuresRollbackAllStagedChangesAndContextCanBeReused]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testPreSaveFailuresRollbackAllStagedChangesAndContextCanBeReused]' passed (0.013 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testReplayIsIdempotentAndEverySemanticChangeConflicts]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testReplayIsIdempotentAndEverySemanticChangeConflicts]' passed (0.009 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSaveAttemptFailureIsIndeterminateAndAfterSaveRemainsCommitted]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSaveAttemptFailureIsIndeterminateAndAfterSaveRemainsCommitted]' passed (0.009 seconds).
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSecondActorAndOutOfTempPathFailClosed]' started.
+Test Case '-[ProtectedLocalStoreTests.SyntheticAtomicCommandStoreTests testSecondActorAndOutOfTempPathFailClosed]' passed (0.005 seconds).
+Test Suite 'SyntheticAtomicCommandStoreTests' passed at 2026-11-30 08:04:03.612.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.136 (0.139) seconds
+Test Suite 'ProtectedLocalStoreTests.xctest' passed at 2026-11-30 08:04:03.612.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 0.496 (0.514) seconds
+Test Suite 'All tests' passed at 2026-11-30 08:04:03.612.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 0.496 (0.516) seconds
+2026-11-30 08:04:03.883 xcodebuild[88676:534015] [MT] IDETestOperationsObserverDebug: 2.646 elapsed -- Testing started completed.
+2026-11-30 08:04:03.883 xcodebuild[88676:534015] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 08:04:03.883 xcodebuild[88676:534015] [MT] IDETestOperationsObserverDebug: 2.646 sec, +2.646 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/wl-recovery-independent.ycMW34/ios-final.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

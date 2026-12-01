@@ -1,0 +1,124 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "3B437ACD-676A-42F1-A43A-0FE9B307C4D8",
+      "deviceName" : "iPhone 17e",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "duration" : "Ran for 22 seconds",
+  "durationInSeconds" : 22.47434401512146,
+  "hasMediaAttachments" : false,
+  "hasPerformanceMetrics" : false,
+  "startTime" : 1795994826.58,
+  "testDescription" : "Test case with 1 run",
+  "testIdentifier" : "NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize()",
+  "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize",
+  "testName" : "testEndRemainsInViewAtLargestAccessibilityTextSize()",
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ],
+  "testResult" : "Failed",
+  "testRuns" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "name" : "NavigationStudyUITests.checkEndAtLargestTextSize(darkAppearance:)",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/.mutantkit/reproduce/sbx_9130454da0d9eb3aae83/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 43
+                  }
+                },
+                {
+                  "name" : "NavigationStudyUITests.testEndRemainsInViewAtLargestAccessibilityTextSize()",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/.mutantkit/reproduce/sbx_9130454da0d9eb3aae83/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 18
+                  }
+                }
+              ],
+              "name" : "XCTAssertTrue failed",
+              "nodeType" : "Test Case Run",
+              "result" : "Failed",
+              "sourceLocation" : {
+                "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/.mutantkit/reproduce/sbx_9130454da0d9eb3aae83/NativeUITests/NavigationStudyUITests.swift",
+                "lineNumber" : 43
+              }
+            },
+            {
+              "children" : [
+                {
+                  "name" : "Complete Issue Description.txt",
+                  "nodeIdentifier" : "418E67C7-78DC-41B6-AD52-332C5F29A841",
+                  "nodeType" : "Attachment"
+                },
+                {
+                  "details" : "0~-hf5uC_VPRqMjqeBrqP-HfgKDrFcIkjWEO4Gu1zeBL7PxWJlsCRYq0wiMUS11RJ1YIj2_t6bnwshWa_gu3-RRQ==",
+                  "name" : "App UI hierarchy for dev.local_0_EC52C398-B595-4766-A083-58D1B380BD90.NavigationStudy",
+                  "nodeIdentifier" : "A574EE11-CFB9-45D4-AC49-93E3C6BD8CF1",
+                  "nodeType" : "Attachment"
+                },
+                {
+                  "details" : "0~c0c9PlY3bDt1xtw71a5A3F3oTSFhvjnadajCUmBeeHX4w9p1Q49wmHZgPhc6iJZW1JWD8SxS5d-NblaBdRl58A==",
+                  "name" : "UI Snapshot 2026-11-29 at 04.27.28 PM",
+                  "nodeIdentifier" : "887B394B-59DC-4A0D-9E34-E91B133940B1",
+                  "nodeType" : "Attachment"
+                },
+                {
+                  "name" : "NavigationStudyUITests.checkEndAtLargestTextSize(darkAppearance:)",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/.mutantkit/reproduce/sbx_9130454da0d9eb3aae83/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 48
+                  }
+                },
+                {
+                  "name" : "NavigationStudyUITests.testEndRemainsInViewAtLargestAccessibilityTextSize()",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/.mutantkit/reproduce/sbx_9130454da0d9eb3aae83/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 18
+                  }
+                }
+              ],
+              "name" : "Failed to get matching snapshot: No matches found for Elements matching predicate '\"today.endSample\" IN identifiers' from input {(\n    Button, identifier: 'sun.max', label: 'Today', Selected,\n    Button, identifier: 'sparkle.magnifyingglass', label: 'Explore',\n    Button, identifier: 'person.crop.circle', label: 'Me',\n    Button, identifier: 'global.add', label: 'Add',\n    Button, identifier: 'today.food', label: 'Log sample food',\n    Button, label: 'Plan route · unavailable guidance',\n    Button, identifier: 'study.disruption', label: 'A disrupted sample week',\n    Button, identifier: 'study.comeback', label: 'Return or continue a sample break',\n    Button, identifier: 'study.experience', label: 'Choose a sample experience',\n    Button, identifier: 'study.dataStatus', label: 'Understand sample data status',\n    Button, identifier: 'study.clearLink', label: 'Clear study link',\n    Button, identifier: 'study.openLink', label: 'Open allowlisted study route',\n    Button, identifier: 'study.clearIdentity', label: 'Switch sample identity · review clear and UI receipt reset'\n)}\nPossibly caused by runtime issues:\nAutomation type mismatch: computed Button from legacy attributes vs DisclosureTriangle from modern attribute. Input attributes and values: {\n    \"XC_kAXXCAttributeAutomationType\" = 13;\n    \"XC_kAXXCAttributeElementBaseType\" = NSObject;\n    \"XC_kAXXCAttributeElementType\" = \"SwiftUI.AccessibilityNode\";\n    \"XC_kAXXCAttributeTraits\" = 8589934593;\n}\nSee test report attachments for more detail.",
+              "nodeType" : "Test Case Run",
+              "result" : "Failed",
+              "sourceLocation" : {
+                "filePath" : "/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory-independent.XQ6ZlBlkl8/Navigation/.mutantkit/reproduce/sbx_9130454da0d9eb3aae83/NativeUITests/NavigationStudyUITests.swift",
+                "lineNumber" : 48
+              }
+            }
+          ],
+          "duration" : "22s",
+          "durationInSeconds" : 22.47434401512146,
+          "name" : "Test Scheme Action",
+          "nodeIdentifier" : "1",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize",
+          "nodeType" : "Test Plan Configuration",
+          "result" : "Failed"
+        }
+      ],
+      "details" : "iOS Simulator 27.2",
+      "duration" : "22s",
+      "durationInSeconds" : 22.47434401512146,
+      "name" : "iPhone 17e",
+      "nodeIdentifier" : "3B437ACD-676A-42F1-A43A-0FE9B307C4D8",
+      "nodeType" : "Device",
+      "result" : "Failed"
+    }
+  ]
+}

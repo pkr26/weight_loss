@@ -36,13 +36,13 @@ Delivery is iPhone first. A bounded early native build can demonstrate the phone
 | safety | 3 | P0 rules; verified throughout / CLINICAL + IOS | Eligibility, safe stopping and evidence/claim boundaries |
 | medication | 7 | P4-06/P4-07 tracking; P8-07 reviewed estimates/guidance / IOS + CLINICAL | Optional Meds destination, private records/history and Explore learning |
 
-These phases are dependency groups, not a waterfall. P4, P5 and P9 can proceed in parallel after the P3 contracts required by their surfaces are stable. P0 records provider-access status, clinical-review owners and data contracts. Live affected capabilities remain gated until their required approvals exist; unrelated foundation work may proceed.
+The package graph describes integration dependencies. Execution through P10 advances after each phase passes. P0 records provider-access status, clinical-review owners and data contracts. Live capabilities depend on their required approvals. [Execution sequence](phase-execution.md)
 
 Explicit exclusions: copied branding/content; subscriptions or Family Sharing purchase entitlements; a clinical diagnosis service; measured autophagy or fat-burning claims; competition on fasting duration, low calorie intake or rapid weight loss; unlimited background execution promises; a public social feed. Separate household users receive independent private accounts with the same free feature set. No shared household data is assumed.
 
 ## 3. Canonical information architecture
 
-The user’s explicit November 14 choice supersedes the earlier Today/Food/Progress/Guide design. Closely follow the source-supported Today, Explore and Me destinations, adding Meds only after the local medication-mode choice in Settings. Each tab preserves its own navigation stack. Me opens Profile/Settings. Global Add presents the shared logging sheet and is an action rather than a content tab. The exact current left-to-right order and Meds insertion position must be confirmed from current screenshots or the O013 walkthrough before the native interaction baseline is frozen; listing names alone do not establish order.
+The approved provisional app order is Today, Explore, Me, then Meds when enabled by a local Settings choice. Each tab preserves its own navigation stack. Me opens Profile/Settings. Global Add presents the shared logging sheet. D039 leaves current Zero order and insertion to the later O013 parity review.
 
 | Destination | Root and hierarchy | Primary action |
 | --- | --- | --- |
@@ -139,6 +139,8 @@ Watch: W01 status/timer; W02 start/goal; W03 end/summary; W04 edit start; W05 ac
 Sequence O01 → O02 → minimal goals/routine → initial plan if eligible → experience preferences → Today. Accounts, devices, weight, extensive questionnaires and remote AI are not prerequisites to using suitable local tools. Ask each permission at its first relevant action, using a clear pre-permission explanation. Denial does not restart onboarding.
 
 Experience selection explicitly offers suitable non-fasting tools and an optional maintenance goal label even when a user is eligible for fasting. Maintenance is not a calculated energy prescription. The selected experience changes relevant pillars, future prompts and recognition consistently; it preserves history and cannot override eligibility. A later change with an active fast or private draft requires explicit resolution rather than silently fabricating an end or discarding input. See [R05 acceptance](product-roadmap.md#r05-elective-non-fasting-and-maintenance).
+
+A guest can choose a meal or habit as their first action and log a named meal in the simple journal with nutrients left unknown. A person who hides weight keeps an intentional route to their existing measurement ledger in Me. Their Today glance, reminders, Coach prompts and recognition respect that choice. When weight is visible, show what was reported, what was derived and which dates lack observations, with a route to inspect or correct the source. A disrupted week can end with keeping the same routine, editing it, or continuing a break. A change in a trend alone does not trigger a more restrictive plan.
 
 The proposed initial audience is adults. CLINICAL review begins in P0 and must approve the screening policy before live fasting guidance. This includes exact age logic, required questions, sensitive-answer storage, categories and copy for pregnancy/breastfeeding, current/past eating disorder concerns, diabetes/glucose-lowering medication, other food-dependent medication, underweight/malnutrition concerns and relevant conditions. This list is a screening-design input, not a clinical protocol. A qualified human reviewer must approve the actual rules and duration/target bounds before fasting recommendations ship. No agent may invent a numeric safe threshold or mark this review complete.
 

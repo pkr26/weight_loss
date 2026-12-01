@@ -1,0 +1,46 @@
+name: ProtectedStoreLifecycle
+options:
+  minimumXcodeGenVersion: 2.46.0
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  ProductData:
+    path: ProductData
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+targets:
+  ProtectedStoreLifecycle:
+    type: application
+    platform: iOS
+    sources:
+      - path: Host
+    dependencies:
+      - package: ProductData
+        product: ProtectedLocalStore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.ProtectedStoreLifecycle
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  ProtectedStoreLifecycleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: ProtectedStoreLifecycle
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.ProtectedStoreLifecycleUITests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  ProtectedStoreLifecycle:
+    build:
+      targets:
+        ProtectedStoreLifecycle: all
+        ProtectedStoreLifecycleUITests: [test]
+    test:
+      targets:
+        - ProtectedStoreLifecycleUITests

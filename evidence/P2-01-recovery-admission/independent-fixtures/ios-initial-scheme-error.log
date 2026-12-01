@@ -1,0 +1,15 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme ProductData -destination "platform=iOS Simulator,id=4B66DDB9-C7E6-4E83-9AAF-2E4CFB1E8F14" -derivedDataPath /tmp/wl-recovery-admission-independent.RdBeGV/ios-build -resultBundlePath /tmp/wl-recovery-admission-independent.RdBeGV/ios.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+2026-11-30 10:40:09.735 xcodebuild[56698:1350955] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+
+
+Resolved source packages:
+  ProductData: /tmp/wl-recovery-admission-independent.RdBeGV/ProductData
+  ProductCore: /tmp/wl-recovery-admission-independent.RdBeGV/ProductCore @ local
+
+xcodebuild: error: The workspace named "ProductData" does not contain a scheme named "ProductData". The "-list" option can be used to find the names of the schemes in the workspace.

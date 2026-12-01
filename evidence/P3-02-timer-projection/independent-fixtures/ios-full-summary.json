@@ -1,0 +1,130 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "A934314C-8506-4B21-9CED-230630F1D387",
+        "deviceName" : "P3 Timer Independent",
+        "modelName" : "iPhone 17e",
+        "osBuildNumber" : "24B8117",
+        "osVersion" : "27.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 9,
+      "passedTests" : 31,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "ProductCore-Package · Built with macOS 27.2.1",
+  "expectedFailures" : 0,
+  "failedTests" : 9,
+  "finishTime" : 1796053889.482,
+  "passedTests" : 31,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796053831.291,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x104493b10 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName" : "DomainTypesTests",
+      "testIdentifier" : 14,
+      "testIdentifierString" : "FastEndCommandTests/testActualContractFixturesDecodeAndRoundTrip()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductCore/DomainTypesTests/FastEndCommandTests/testActualContractFixturesDecodeAndRoundTrip",
+      "testName" : "testActualContractFixturesDecodeAndRoundTrip()"
+    },
+    {
+      "failureText" : "XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f8270 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName" : "DomainTypesTests",
+      "testIdentifier" : 15,
+      "testIdentifierString" : "FastEndCommandTests/testAllSpecifiedReasonsAndDistinctAccountGeneration()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductCore/DomainTypesTests/FastEndCommandTests/testAllSpecifiedReasonsAndDistinctAccountGeneration",
+      "testName" : "testAllSpecifiedReasonsAndDistinctAccountGeneration()"
+    },
+    {
+      "failureText" : "XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f8240 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName" : "DomainTypesTests",
+      "testIdentifier" : 16,
+      "testIdentifierString" : "FastEndCommandTests/testDuplicateObjectKeysAreRejectedAtEveryContractLevel()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductCore/DomainTypesTests/FastEndCommandTests/testDuplicateObjectKeysAreRejectedAtEveryContractLevel",
+      "testName" : "testDuplicateObjectKeysAreRejectedAtEveryContractLevel()"
+    },
+    {
+      "failureText" : "XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f80c0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName" : "DomainTypesTests",
+      "testIdentifier" : 18,
+      "testIdentifierString" : "FastEndCommandTests/testRejectedWireDataNeverAppearsInErrorDescriptions()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductCore/DomainTypesTests/FastEndCommandTests/testRejectedWireDataNeverAppearsInErrorDescriptions",
+      "testName" : "testRejectedWireDataNeverAppearsInErrorDescriptions()"
+    },
+    {
+      "failureText" : "XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f80c0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName" : "DomainTypesTests",
+      "testIdentifier" : 19,
+      "testIdentifierString" : "FastEndCommandTests/testRevisionIntegerTokensAndBounds()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductCore/DomainTypesTests/FastEndCommandTests/testRevisionIntegerTokensAndBounds",
+      "testName" : "testRevisionIntegerTokensAndBounds()"
+    },
+    {
+      "failureText" : "XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f8b10 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName" : "DomainTypesTests",
+      "testIdentifier" : 20,
+      "testIdentifierString" : "FastEndCommandTests/testScannerComparesDecodedUnicodeScalarsExactly()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductCore/DomainTypesTests/FastEndCommandTests/testScannerComparesDecodedUnicodeScalarsExactly",
+      "testName" : "testScannerComparesDecodedUnicodeScalarsExactly()"
+    },
+    {
+      "failureText" : "XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f8840 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName" : "DomainTypesTests",
+      "testIdentifier" : 22,
+      "testIdentifierString" : "FastEndCommandTests/testSchemaVersionRequiresExactIntegerToken()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductCore/DomainTypesTests/FastEndCommandTests/testSchemaVersionRequiresExactIntegerToken",
+      "testName" : "testSchemaVersionRequiresExactIntegerToken()"
+    },
+    {
+      "failureText" : "XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f88d0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName" : "DomainTypesTests",
+      "testIdentifier" : 23,
+      "testIdentifierString" : "FastEndCommandTests/testTrailingCommaAndExcessiveNestingFailClosed()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductCore/DomainTypesTests/FastEndCommandTests/testTrailingCommaAndExcessiveNestingFailClosed",
+      "testName" : "testTrailingCommaAndExcessiveNestingFailClosed()"
+    },
+    {
+      "failureText" : "XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f8390 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName" : "DomainTypesTests",
+      "testIdentifier" : 24,
+      "testIdentifierString" : "FastEndCommandTests/testUnknownMissingAndInvalidFieldsRejected()",
+      "testIdentifierURL" : "test://com.apple.xcode/ProductCore/DomainTypesTests/FastEndCommandTests/testUnknownMissingAndInvalidFieldsRejected",
+      "testName" : "testUnknownMissingAndInvalidFieldsRejected()"
+    }
+  ],
+  "title" : "Test - ProductCore-Package",
+  "topInsights" : [
+    {
+      "category" : "Common Failures",
+      "impact" : "22% of failures",
+      "text" : "2 runs of 2 tests failed with failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f80c0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\""
+    },
+    {
+      "category" : "Common Failures",
+      "impact" : "22% of failures",
+      "text" : "2 runs of 2 tests failed with XCTUnwrap failed: threw error \"Error Domain=NSCocoaErrorDomain Code=260 \"The file “fast-end.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Contracts/v1/fixtures/fast-end.json, NSURL=file:///Contracts/v1/fixtures/fast-end.json, NSUnderlyingError=0x1088f80c0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\""
+    },
+    {
+      "category" : "Longest Test Runs",
+      "impact" : "71% of duration",
+      "text" : "1 longest test run with outlier durations exceeding 0.37s (three standard deviations)"
+    }
+  ],
+  "totalTestCount" : 40
+}

@@ -1,0 +1,68 @@
+P0-06 latest integrated native regression independent QA
+2026-11-29 | Xcode 27.2 (27B52) | macOS 27.0 (26A425)
+iPhone 17e | iOS Simulator 27.2 (24B8117), arm64 | 3B437ACD-676A-42F1-A43A-0FE9B307C4D8
+
+GREEN. xcodebuild exited 0. Apple reports 19 passed, 0 failed,
+0 skipped and 0 expected failures. Count 19 exactly once.
+Test methods total 741.949 s. Apple test-session elapsed 756.342 s.
+
+Frozen sources /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-validator-current.OWnRXJsOJf/workspace/Prototypes/Navigation
+Isolated copy /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-latest-native-regression-independent.OlxSfsdvxd/Navigation
+Recursive comparison exited 0 with no differences before the build. Every
+listed source or project input digest matched both snapshots before and after testing.
+
+Exact serial command
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-latest-native-regression-independent.OlxSfsdvxd/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=3B437ACD-676A-42F1-A43A-0FE9B307C4D8" -parallel-testing-enabled NO -derivedDataPath /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-latest-native-regression-independent.OlxSfsdvxd/DerivedData -resultBundlePath /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-latest-native-regression-independent.OlxSfsdvxd/NavigationStudy.xcresult
+
+Appearance around the suite
+xcrun simctl ui 3B437ACD-676A-42F1-A43A-0FE9B307C4D8 appearance
+Before light
+After light
+
+Apple case results
+PASSED testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview (79.367 s)
+PASSED testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline (72.395 s)
+PASSED testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft (23.080 s)
+PASSED testColdOSLinkWaitsForExplicitLayoutChoice (9.848 s)
+PASSED testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize (17.804 s)
+PASSED testDataStatusSeparatesMissingZeroQueueAndAcknowledgment (60.860 s)
+PASSED testDiscardAndRemoveMedsDropsOnlyUnsavedText (47.315 s)
+PASSED testEndRemainsInViewAtLargestAccessibilityTextSize (18.121 s)
+PASSED testExplicitLayoutAndSyntheticEndAreDiscoverable (6.491 s)
+PASSED testExploreAndMeShowTheSameOriginalStudyAttempt (34.222 s)
+PASSED testGlobalAddPreservesDraftAcrossSupportedTabReturn (14.877 s)
+PASSED testHiddenMedicationLinkDoesNotEnableTab (13.459 s)
+PASSED testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack (83.845 s)
+PASSED testOSLinksRejectMutationParametersAndRecordIDs (20.853 s)
+PASSED testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts (85.387 s)
+PASSED testSaveAndRemoveMedsPreservesDraftAndRestoresToday (38.655 s)
+PASSED testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch (49.861 s)
+PASSED testUnavailableLearningShowsReviewTruthAndManualEndRecovery (46.329 s)
+PASSED testWarmOSLinkResolvesTheOpenDraftBeforeRouting (19.180 s)
+
+SHA-256 fingerprints of frozen build and test inputs
+41cc39c860eaed99a5034b33e79673daaf91d828db00888ad8af5df56dbcab5c  Generated/NavigationStudy-Info.plist
+55e8f29bc29d8293de0d0444d12795fb40cbce7c59732fad44ddee9ef76024d9  NativeUITests/NavigationStudyUITests.swift
+8ebe6dda1e78a52f4f717cc633f213f3f4cb32634479a5f83b3deedbcf9b105e  NavigationStudy.xcodeproj/project.pbxproj
+813391c2f83547f92965136472280a8a5cfc29de519159daecd228518c774668  NavigationStudy.xcodeproj/xcshareddata/xcschemes/NavigationStudy.xcscheme
+6f64cc1a9bc44f9ef76d55559387fc71b8d73a0e203b56c382bcbe8f3a3e6846  PrototypeApp/NavigationStudyApp.swift
+e431f3dacf736ae360690cdfb7bcf567da70be3b137a2f5fd0816415921375ca  Sources/NavigationState/NavigationState.swift
+495cdf3e4080d6eabfb7173f669863583591d677ddfd2262a380049811ba5c9d  Sources/NavigationState/StudyDismissalReceipt.swift
+e11bdbf3edf59229cf90e5ce711a688c1a7be931f77461583c281b36e823f250  Sources/NavigationState/StudyFlowState.swift
+b1b3fc32ab4bf613d8f7c2b1ab73c0d89bb7e544bb2cfcbf8513be01ed79166d  Sources/NavigationUI/NavigationStudyView.swift
+562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412  Sources/NavigationUI/StudyFlowView.swift
+1686bc8d36f39d4ebaae412370195f2b70710d59b14acb3d376911bc771dfb9f  Sources/StudyPersistence/StudyReceiptPresentation.swift
+e6e6093baf58dc06181f3844e9ca03dcda6987e9501480198e0fbdb665fe918c  Sources/StudyPersistence/StudyReceiptStore.swift
+a00dc3a1693c65396b39e354105ae044cfeb4f7704bade11a5413b82e06572df  project.yml
+
+Apple exports from independent scratch directory
+xcrun xcresulttool get test-results summary --path NavigationStudy.xcresult > final-xcresult-summary.json
+xcrun xcresulttool get test-results tests --path NavigationStudy.xcresult > final-xcresult-tests.json
+Apple result bundle /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-latest-native-regression-independent.OlxSfsdvxd/NavigationStudy.xcresult
+Build and execution log /private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-latest-native-regression-independent.OlxSfsdvxd/xcodebuild.log
+f048d40e0daf29c3a6b42f686f6bdcdb5daaa022cd1e69197143dd2d7c01131e  final-xcresult-summary.json
+607b67e713ee28c3f5ca01232596c7adcf18cca772c07d40cf2075cf49ee9713  final-xcresult-tests.json
+
+This suite qualifies the synthetic study on the named simulator. Dark
+appearance comes from the Debug launch fixture. OS appearance propagation,
+physical device behavior and VoiceOver remain outside this evidence.

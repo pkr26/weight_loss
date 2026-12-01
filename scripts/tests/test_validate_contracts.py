@@ -7,6 +7,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import unittest
@@ -34,7 +35,15 @@ class ContractBoundaryTests(unittest.TestCase):
             self.assertIn(keyword, ";".join(errors))
 
     def test_all_synthetic_fixtures_pass(self):
-        self.assertEqual(contracts.validate_suite(DIRECTORY), 17)
+        self.assertEqual(contracts.validate_suite(DIRECTORY), 19)
+
+    def test_proposed_profile_version_matches_all_contract_metadata(self):
+        manifest = json.loads((DIRECTORY / "manifest.json").read_text())
+        openapi = json.loads((DIRECTORY / "openapi.json").read_text())
+        version = manifest["contract_version"]
+        self.assertEqual(version, "0.4.0")
+        self.assertEqual(openapi["info"]["version"], version)
+        self.assertTrue(SCHEMA["title"].endswith(" " + version))
 
     def test_canonical_revision_and_local_dependency_pass(self):
         self.assertEqual(self.check(COMMAND), [])
@@ -69,6 +78,19 @@ class ContractBoundaryTests(unittest.TestCase):
         leap = copy.deepcopy(COMMAND)
         leap["occurred_at"] = "2028-02-29T23:59:59.999Z"
         self.assertEqual(self.check(leap), [])
+
+    def test_instant_schema_excludes_leap_seconds_and_year_zero(self):
+        pattern = SCHEMA["$defs"]["instant"]["pattern"]
+        for candidate in ("2016-12-31T23:59:60.000Z", "0000-01-01T00:00:00.000Z"):
+            with self.subTest(candidate=candidate):
+                self.assertIsNone(re.search(pattern, candidate))
+                self.rejected("occurred_at", candidate)
+        for candidate in ("2016-12-31T23:59:59.999Z", "0001-01-01T00:00:00.000Z"):
+            with self.subTest(candidate=candidate):
+                self.assertIsNotNone(re.search(pattern, candidate))
+                command = copy.deepcopy(COMMAND)
+                command["occurred_at"] = candidate
+                self.assertEqual(self.check(command), [])
 
     def test_revision_int64_boundaries(self):
         for revision in (0, 1, 9223372036854775807):
@@ -118,14 +140,31 @@ class ContractBoundaryTests(unittest.TestCase):
             self.rejected("precondition", precondition, "oneOf")
 
     def test_payload_closed_and_required(self):
-        for payload in ({}, {"end_at": COMMAND["occurred_at"]},
+        for payload in ({}, {"end_at": COMMAND["occurred_at"], "end_reason": None},
                         {"end_at": COMMAND["occurred_at"], "end_reason": "push_harder"},
                         {"end_at": "bad", "end_reason": "goal"}, None, []):
             self.rejected("payload", payload)
+        absent = copy.deepcopy(COMMAND)
+        del absent["payload"]["end_reason"]
+        self.assertEqual(self.check(absent), [])
+        for reason in (True, 1, [], {}, "", "push_harder"):
+            candidate = copy.deepcopy(absent)
+            candidate["payload"]["end_reason"] = reason
+            self.assertTrue(self.check(candidate))
         for reason in ("goal", "choseToEat", "wellbeing", "correction", "other"):
             candidate = copy.deepcopy(COMMAND)
             candidate["payload"]["end_reason"] = reason
             self.assertEqual(self.check(candidate), [])
+
+    def test_no_reason_fixture_and_retry_are_identical(self):
+        fixture = DIRECTORY / "fixtures/fast-end-no-reason.json"
+        retry = DIRECTORY / "fixtures/fast-end-no-reason-identical-retry.json"
+        self.assertEqual(fixture.read_bytes(), retry.read_bytes())
+        document = contracts.parse_wire_json(fixture.read_bytes())
+        self.assertNotIn("end_reason", document["payload"])
+        self.assertEqual(self.check(document), [])
+        with self.assertRaises(contracts.ContractError):
+            contracts.parse_wire_json(r'{"payload":{"end_reason":"goal","\u0065nd_reason":null}}')
 
     def test_accepted_requires_positive_int64_and_snapshot(self):
         accepted = json.loads((DIRECTORY / "fixtures/accepted.json").read_text())
@@ -346,6 +385,52 @@ class ContractSuiteTests(unittest.TestCase):
             with self.assertRaisesRegex(contracts.ContractError, "missing or duplicate fixture names"):
                 contracts.validate_suite(self.directory)
 
+    def test_raw_duplicate_members_and_nonfinite_constants_rejected(self):
+        for raw in ('{"secret":"one","secret":"two"}',
+                    r'{"type":1,"\u0074ype":2}',
+                    '{"outer":[{"nested":1,"nested":2}]}',
+                    '{"number":NaN}', '{"number":Infinity}',
+                    '{"number":1e309}', '{"number":-1e309}'):
+            with self.subTest(raw=raw), self.assertRaises(contracts.ContractError) as caught:
+                contracts.parse_wire_json(raw)
+            self.assertNotIn("secret", str(caught.exception))
+        self.assertEqual(contracts.parse_wire_json('{"a":{"x":1},"b":{"x":2}}'),
+                         {"a": {"x": 1}, "b": {"x": 2}})
+
+    def test_suite_rejects_duplicate_members_before_schema_validation(self):
+        for filename in ("service.schema.json", "manifest.json", "fixtures/fast-end.json"):
+            with self.subTest(filename=filename):
+                path = self.directory / filename
+                original = path.read_text()
+                path.write_text(original.replace("{", '{"sensitive":1,"sensitive":2,', 1))
+                with self.assertRaisesRegex(contracts.ContractError, "duplicate JSON member"):
+                    contracts.validate_suite(self.directory)
+                path.write_text(original)
+
+    def test_raw_invalid_encoding_and_syntax_do_not_expose_input(self):
+        for raw in (b'{"SECRET_CANARY": "\xff"}', b'{"SECRET_CANARY": }'):
+            with self.subTest(raw=raw), self.assertRaises(contracts.ContractError) as caught:
+                contracts.parse_wire_json(raw)
+            self.assertNotIn("SECRET_CANARY", repr(caught.exception))
+            self.assertIsNone(caught.exception.__cause__)
+            self.assertIsNone(caught.exception.__context__)
+
+    def test_raw_strings_require_unicode_scalars(self):
+        for raw in (r'{"x":"\ud800"}', r'{"\udc00":1}',
+                    r'{"x":[{"nested":"\ud800X"}]}'):
+            with self.subTest(raw=raw), self.assertRaises(contracts.ContractError):
+                contracts.parse_wire_json(raw)
+        self.assertEqual(contracts.parse_wire_json(r'{"\ud83d\ude00":"\ud83d\ude00"}'),
+                         {"😀": "😀"})
+
+    def test_raw_integer_digit_bound_is_independent_of_python_limit(self):
+        for sign in ("", "-"):
+            with self.subTest(sign=sign):
+                value = contracts.parse_wire_json('{"x":' + sign + ('9' * 1024) + '}')
+                self.assertIsInstance(value["x"], int)
+                with self.assertRaisesRegex(contracts.ContractError, "integer too long"):
+                    contracts.parse_wire_json('{"x":' + sign + ('9' * 1025) + '}')
+
     def test_unsafe_manifest_paths_rejected(self):
         for unsafe in ("/tmp/private.json", "../private.json", "fixtures/../../private.json"):
             self.manifest(lambda m: m["fixtures"][0].update(path=unsafe))
@@ -399,12 +484,18 @@ class ContractSuiteTests(unittest.TestCase):
         with self.assertRaisesRegex(contracts.ContractError, "identical retry fixture changed"):
             contracts.validate_suite(self.directory)
 
+    def test_mutated_no_reason_retry_bytes_rejected(self):
+        path = self.directory / "fixtures/fast-end-no-reason-identical-retry.json"
+        path.write_text(path.read_text() + "\n")
+        with self.assertRaisesRegex(contracts.ContractError, "no-reason identical retry fixture changed"):
+            contracts.validate_suite(self.directory)
+
     def test_main_success_output_and_exit(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
             result = contracts.main(["--directory", str(self.directory)])
         self.assertEqual(result, 0)
-        self.assertEqual(output.getvalue(), "PASS: 17 synthetic contract fixtures; no runtime authorization verified\n")
+        self.assertEqual(output.getvalue(), "PASS: 19 synthetic contract fixtures; no runtime authorization verified\n")
 
     def test_main_failure_never_prints_raw_values_or_paths(self):
         for exception in (OSError("PRIVATE"), KeyError("PRIVATE"), TypeError("PRIVATE"), ValueError("PRIVATE")):

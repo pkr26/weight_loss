@@ -1,0 +1,92 @@
+Building for debugging...
+[Computing dependencies]
+[Provisioning 2 / 11]
+[Pre-planning 1 / 214]
+[Planning deferred tasks]
+[43 / 109] DesignSystem
+[55 / 109]
+[58 / 109] ProductFeatures_RunningTimerFeature
+[60 / 109]
+[62 / 111] DomainTypes
+[71 / 152]
+[72 / 152]
+[75 / 188]
+[79 / 188]
+[83 / 188]
+[85 / 188]
+[86 / 188]
+[91 / 188]
+[92 / 188]
+[94 / 188]
+[97 / 188]
+[98 / 188]
+[103 / 188]
+[105 / 188]
+[108 / 188]
+[109 / 188]
+[125 / 188] DomainTypes
+[126 / 188] DomainTypes
+[126 / 188]
+[128 / 188]
+[128 / 188] DomainTypes
+[135 / 189]
+[136 / 189]
+[145 / 195]
+[147 / 195]
+[153 / 195] DomainTypes
+[153 / 195]
+[154 / 195]
+[158 / 195] DomainTypes
+[165 / 196] DomainTypes
+[166 / 196] DomainTypes
+[168 / 196] DomainTypes
+[169 / 196] RunningTimerFeature
+[173 / 200] RunningTimerFeature
+[181 / 200] DesignSystem
+[183 / 200] RunningTimerFeature
+[187 / 200] RunningTimerFeature-product
+[190 / 201] RunningTimerFeatureTests-product
+[192 / 210]
+[194 / 210]
+[195 / 210]
+[199 / 210] RunningTimerFeatureTests-product
+[204 / 210] RunningTimerFeatureTests-product
+[206 / 210] RunningTimerFeatureTests-product
+[207 / 210] RunningTimerFeatureTests-product
+[207 / 210]
+[208 / 210] RunningTimerFeatureTests-product
+Build complete! (37.71 sec)
+Test Suite 'All tests' started at 2026-11-30 10:03:48.192.
+Test Suite 'RunningTimerFeatureTests.xctest' started at 2026-11-30 10:03:48.197.
+Test Suite 'IndependentRunningTimerPresentationTests' started at 2026-11-30 10:03:48.199.
+Test Case '-[RunningTimerFeatureTests.IndependentRunningTimerPresentationTests testDurationUnitsRespectRequestedLocale]' started.
+Test Case '-[RunningTimerFeatureTests.IndependentRunningTimerPresentationTests testDurationUnitsRespectRequestedLocale]' passed (0.008 seconds).
+Test Case '-[RunningTimerFeatureTests.IndependentRunningTimerPresentationTests testElapsedFloorsAndRemainingCeilsAtMillisecondBoundaries]' started.
+Test Case '-[RunningTimerFeatureTests.IndependentRunningTimerPresentationTests testElapsedFloorsAndRemainingCeilsAtMillisecondBoundaries]' passed (0.000 seconds).
+Test Case '-[RunningTimerFeatureTests.IndependentRunningTimerPresentationTests testMissingTargetIsNotZeroAndReachedDoesNotLoseElapsedValue]' started.
+Test Case '-[RunningTimerFeatureTests.IndependentRunningTimerPresentationTests testMissingTargetIsNotZeroAndReachedDoesNotLoseElapsedValue]' passed (0.000 seconds).
+Test Case '-[RunningTimerFeatureTests.IndependentRunningTimerPresentationTests testZeroDurationStillHasAnnouncedUnits]' started.
+Test Case '-[RunningTimerFeatureTests.IndependentRunningTimerPresentationTests testZeroDurationStillHasAnnouncedUnits]' passed (0.001 seconds).
+Test Suite 'IndependentRunningTimerPresentationTests' passed at 2026-11-30 10:03:48.209.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+Test Suite 'RunningTimerPresentationTests' started at 2026-11-30 10:03:48.209.
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testAccessibleUnitsAreLocalizedAndPluralized]' started.
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testAccessibleUnitsAreLocalizedAndPluralized]' passed (0.000 seconds).
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testDurationRoundingAndMaximumNeverOverflow]' started.
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testDurationRoundingAndMaximumNeverOverflow]' passed (0.000 seconds).
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testElapsedAndRemainingAreDerivedFromProvidedProjection]' started.
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testElapsedAndRemainingAreDerivedFromProvidedProjection]' passed (0.000 seconds).
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testNoTargetNeverInventsRemainingZero]' started.
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testNoTargetNeverInventsRemainingZero]' passed (0.000 seconds).
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testReachedIsNeutralAndElapsedContinuesAfterTarget]' started.
+Test Case '-[RunningTimerFeatureTests.RunningTimerPresentationTests testReachedIsNeutralAndElapsedContinuesAfterTarget]' passed (0.000 seconds).
+Test Suite 'RunningTimerPresentationTests' passed at 2026-11-30 10:03:48.210.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'RunningTimerFeatureTests.xctest' passed at 2026-11-30 10:03:48.210.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.010 (0.013) seconds
+Test Suite 'All tests' passed at 2026-11-30 10:03:48.210.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.010 (0.018) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

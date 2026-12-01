@@ -1,0 +1,1079 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme RunningTimerIndependent -destination "platform=iOS Simulator,id=F5513636-1CA0-43BA-8138-7FC502428031" -derivedDataPath /tmp/p3-correction-ui-independent/build -resultBundlePath /tmp/p3-correction-ui-independent/reviewed-final.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ProductFeatures: /tmp/p3-correction-ui-independent/ProductFeatures
+  ProductCore: /tmp/p3-correction-ui-independent/ProductCore
+  ProductDesign: /tmp/p3-correction-ui-independent/ProductDesign @ local
+
+Writing result bundle at path:
+	/tmp/p3-correction-ui-independent/reviewed-final.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (11 targets)
+    Target 'RunningTimerIndependentUITests' in project 'RunningTimerIndependent'
+        ➜ Explicit dependency on target 'RunningTimerIndependent' in project 'RunningTimerIndependent'
+    Target 'RunningTimerIndependent' in project 'RunningTimerIndependent'
+        ➜ Explicit dependency on target 'FastingCorrectionFeature-product' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+    Target 'FastingCorrectionFeature-product' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingCorrectionFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'ProductFeatures_FastingCorrectionFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DesignSystem-product' in project 'ProductDesign'
+    Target 'FastingCorrectionFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'ProductFeatures_FastingCorrectionFeature' in project 'ProductFeatures'
+        ➜ Explicit dependency on target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DesignSystem-product' in project 'ProductDesign'
+    Target 'DesignSystem-product' in project 'ProductDesign'
+        ➜ Explicit dependency on target 'DesignSystem' in project 'ProductDesign'
+    Target 'DesignSystem' in project 'ProductDesign' (no dependencies)
+    Target 'DomainTypes-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'FastingDomain-product' in project 'ProductCore'
+        ➜ Explicit dependency on target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'FastingDomain' in project 'ProductCore'
+        ➜ Explicit dependency on target 'DomainTypes' in project 'ProductCore'
+    Target 'DomainTypes' in project 'ProductCore' (no dependencies)
+    Target 'ProductFeatures_FastingCorrectionFeature' in project 'ProductFeatures' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: b7585dd5f5379cccb8328942346eac69
+Build description path: /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/XCBuildData/b7585dd5f5379cccb8328942346eac69.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /tmp/p3-correction-ui-independent/build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /tmp/p3-correction-ui-independent/RunningTimerIndependent.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /tmp/p3-correction-ui-independent/build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+CpResource /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle/en.lproj/Localizable.strings /tmp/p3-correction-ui-independent/ProductFeatures/Sources/FastingCorrectionFeature/Resources/en.lproj/Localizable.strings (in target 'ProductFeatures_FastingCorrectionFeature' from project 'ProductFeatures')
+    cd /tmp/p3-correction-ui-independent/ProductFeatures
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/p3-correction-ui-independent/ProductFeatures/Sources/FastingCorrectionFeature/Resources/en.lproj/Localizable.strings /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle/en.lproj
+
+ProcessInfoPlistFile /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle/Info.plist /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/ProductFeatures.build/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature-b.build/empty-ProductFeatures_FastingCorrectionFeature.plist (in target 'ProductFeatures_FastingCorrectionFeature' from project 'ProductFeatures')
+    cd /tmp/p3-correction-ui-independent/ProductFeatures
+    builtin-infoPlistUtility /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/ProductFeatures.build/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature-b.build/empty-ProductFeatures_FastingCorrectionFeature.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle/Info.plist
+
+SwiftDriver RunningTimerIndependentUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RunningTimerIndependentUITests -Onone @/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/p3-correction-ui-independent/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/p3-correction-ui-independent/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/p3-correction-ui-independent/build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/p3-correction-ui-independent/build/ModuleCache.noindex -sdk-module-cache-path /tmp/p3-correction-ui-independent/build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/p3-correction-ui-independent/build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-generated-files.hmap -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-own-target-headers.hmap -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependent-d7578ce63abb3d009a5d7665a2dc3226-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-project-headers.hmap -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/DerivedSources/arm64 -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests-Swift.h -working-directory /tmp/p3-correction-ui-independent -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/ProductFeatures_FastingCorrectionFeature.bundle /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle (in target 'RunningTimerIndependent' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/ProductFeatures_FastingCorrectionFeature.bundle /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app
+
+ProcessInfoPlistFile /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Info.plist /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependent.build/empty-RunningTimerIndependent.plist (in target 'RunningTimerIndependent' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-infoPlistUtility /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependent.build/empty-RunningTimerIndependent.plist -producttype com.apple.product-type.application -genpkginfo /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/ProductFeatures_FastingCorrectionFeature.bundle -o /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Info.plist
+
+CopySwiftLibs /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app (in target 'RunningTimerIndependent' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/RunningTimerIndependent.debug.dylib --scan-folder /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Frameworks --scan-folder /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/PlugIns --scan-folder /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/SystemExtensions --scan-folder /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependent.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependent.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ RunningTimerIndependentUITests (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+
+SwiftCompile normal arm64 (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    
+
+SwiftCompile normal arm64 Compiling\ IndependentUITests.swift /tmp/p3-correction-ui-independent/UITests/IndependentUITests.swift (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+
+SwiftCompile normal arm64 /tmp/p3-correction-ui-independent/UITests/IndependentUITests.swift (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-SwiftPerFileCompile IndependentUITests.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for RunningTimerIndependentUITests (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+
+SwiftDriver\ Compilation\ Requirements RunningTimerIndependentUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RunningTimerIndependentUITests -Onone @/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/p3-correction-ui-independent/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/p3-correction-ui-independent/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/p3-correction-ui-independent/build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/p3-correction-ui-independent/build/ModuleCache.noindex -sdk-module-cache-path /tmp/p3-correction-ui-independent/build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/p3-correction-ui-independent/build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-generated-files.hmap -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-own-target-headers.hmap -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependent-d7578ce63abb3d009a5d7665a2dc3226-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-project-headers.hmap -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/DerivedSources/arm64 -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests-Swift.h -working-directory /tmp/p3-correction-ui-independent -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.abi.json (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.abi.json /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.swiftsourceinfo (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.swiftsourceinfo /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling IndependentUITests.swift (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+
+SwiftDriver\ Compilation RunningTimerIndependentUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RunningTimerIndependentUITests -Onone @/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/p3-correction-ui-independent/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/p3-correction-ui-independent/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/p3-correction-ui-independent/build/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/p3-correction-ui-independent/build/ModuleCache.noindex -sdk-module-cache-path /tmp/p3-correction-ui-independent/build/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/p3-correction-ui-independent/build/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-generated-files.hmap -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-own-target-headers.hmap -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependent-d7578ce63abb3d009a5d7665a2dc3226-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests-project-headers.hmap -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/DerivedSources/arm64 -Xcc -I/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests-Swift.h -working-directory /tmp/p3-correction-ui-independent -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/Info.plist /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/empty-RunningTimerIndependentUITests.plist (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-infoPlistUtility /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/empty-RunningTimerIndependentUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/Info.plist
+
+Ld /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/RunningTimerIndependentUITests normal (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/RunningTimerIndependentUITests
+
+CopySwiftLibs /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/RunningTimerIndependentUITests --scan-folder /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/Frameworks --scan-folder /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/PlugIns --scan-folder /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/SystemExtensions --scan-folder /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'RunningTimerIndependentUITests' from project 'RunningTimerIndependent')
+    cd /tmp/p3-correction-ui-independent
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name RunningTimerIndependentUITests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.0 --bundle-identifier dev.local.RunningTimerIndependentUITests --output /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/p3-correction-ui-independent/build/Build/Products/Debug-iphonesimulator/RunningTimerIndependentUITests-Runner.app/PlugIns/RunningTimerIndependentUITests.xctest/RunningTimerIndependentUITests --dependency-file /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests_dependency_info.dat --stringsdata-file /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.SwiftFileList --metadata-file-list /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests.DependencyMetadataFileList --static-metadata-file-list /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/RunningTimerIndependentUITests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/RunningTimerIndependent.build/Debug-iphonesimulator/RunningTimerIndependentUITests.build/Objects-normal/arm64/RunningTimerIndependentUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-30 15:01:55.094 appintentsmetadataprocessor[50618:2252764] Starting App Intents metadata extraction
+2026-11-30 15:01:55.096 appintentsmetadataprocessor[50618:2252764] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+PruneExplicitPrecompiledModules /tmp/p3-correction-ui-independent/build/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/p3-correction-ui-independent/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+2026-11-30 15:01:56.367021-0700 RunningTimerIndependentUITests-Runner[50619:2252951] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-11-30 15:01:59.581.
+Test Suite 'RunningTimerIndependentUITests.xctest' started at 2026-11-30 15:01:59.582.
+Test Suite 'IndependentUITests' started at 2026-11-30 15:01:59.582.
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testActiveProposalCancelAndPrecision]' started.
+    t =     0.01s Start Test at 2026-11-30 15:01:59.590
+    t =     0.03s Set Up
+    t =     0.03s Open dev.local.RunningTimerIndependent
+    t =     0.03s     Launch dev.local.RunningTimerIndependent
+2026-11-30 15:01:59.665 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:01:59.665 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[50619]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106338310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10636c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.55s         Setting up automation session
+    t =     3.31s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     4.76s Waiting 10.0s for "correction.confirm" Button to exist
+    t =     5.78s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.confirm" Button`
+    t =     5.78s         Checking existence of `"correction.confirm" Button`
+    t =     5.83s Find the "correction.confirm" Button
+    t =     5.84s Find the "correction.start.precision" StaticText
+PRECISION_LABEL: Seconds and fractions kept: 56 seconds and 789 milliseconds
+    t =     5.85s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =     6.88s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =     6.88s         Checking existence of `"correction.start.offset" Button`
+    t =     6.89s Find the "correction.start.offset" Button
+    t =     6.94s Tap "correction.start.offset" Button
+    t =     6.94s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.94s     Find the "correction.start.offset" Button
+    t =     6.95s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =     6.97s     Synthesize event
+    t =     7.26s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.43s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =     9.44s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     9.44s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     9.49s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     9.49s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.49s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     9.52s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     9.54s     Synthesize event
+    t =     9.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.25s Find the "correction.confirm" Button
+    t =    11.26s Tap "correction.confirm" Button
+    t =    11.26s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.27s     Find the "correction.confirm" Button
+    t =    11.28s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    11.30s     Synthesize event
+    t =    11.60s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.60s Waiting 2.0s for "probe.counts" StaticText to exist
+    t =    12.63s     Checking `Expect predicate `existsNoRetry == 1` for object "probe.counts" StaticText`
+    t =    12.63s         Checking existence of `"probe.counts" StaticText`
+    t =    13.67s Checking `Expect predicate `label CONTAINS "confirm=1"` for object "probe.counts" StaticText`
+    t =    13.67s     Find the "probe.counts" StaticText
+    t =    13.69s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testActiveProposalCancelAndPrecision]' passed (13.894 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCancelDoesNotPropose]' started.
+    t =     0.00s Start Test at 2026-11-30 15:02:13.485
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:50654
+2026-11-30 15:02:14.525 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:02:14.525 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.25s         Setting up automation session
+    t =     3.44s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     4.80s Waiting 5.0s for "correction.cancel" Button to exist
+    t =     5.82s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.cancel" Button`
+    t =     5.82s         Checking existence of `"correction.cancel" Button`
+    t =     5.87s Find the "correction.cancel" Button
+    t =     5.92s Swipe up Target Application 'dev.local.RunningTimerIndependent'
+    t =     5.92s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.92s     Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =     5.93s     Check for interrupting elements affecting "RunningTimerIndependent" Application
+    t =     5.94s     Synthesize event
+    t =     6.36s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.83s Tap "correction.cancel" Button
+    t =     6.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.83s     Find the "correction.cancel" Button
+    t =     6.84s     Check for interrupting elements affecting "correction.cancel" Button
+    t =     6.86s     Synthesize event
+    t =     7.14s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.14s Find the "probe.counts" StaticText
+    t =     7.16s Find the "probe.counts" StaticText
+    t =     7.17s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCancelDoesNotPropose]' passed (7.392 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCancellationAndClockWarningEnd]' started.
+    t =     0.00s Start Test at 2026-11-30 15:02:20.877
+    t =     0.02s Set Up
+    t =     0.02s Open dev.local.RunningTimerIndependent
+    t =     0.02s     Launch dev.local.RunningTimerIndependent
+    t =     0.02s         Terminate dev.local.RunningTimerIndependent:50733
+2026-11-30 15:02:21.942 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:02:21.942 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.27s         Setting up automation session
+    t =     3.44s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     4.84s Tap "probe.warning" Button
+    t =     4.84s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     4.84s     Find the "probe.warning" Button
+    t =     4.92s     Check for interrupting elements affecting "probe.warning" Button
+    t =     4.94s     Synthesize event
+    t =     5.25s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.25s Waiting 3.0s for "correction.warning" StaticText to exist
+    t =     6.27s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.warning" StaticText`
+    t =     6.27s         Checking existence of `"correction.warning" StaticText`
+    t =     6.29s Find the "correction.end" Button
+    t =     6.31s Waiting 3.0s for "correction.end" Button to exist
+    t =     7.33s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.end" Button`
+    t =     7.33s         Checking existence of `"correction.end" Button`
+    t =     7.35s Find the "correction.end" Button
+    t =     7.37s Find the "correction.warning" StaticText
+    t =     7.38s Find the "correction.warning" StaticText
+    t =     7.39s Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =     7.41s Find the "correction.warning" StaticText
+    t =     7.42s Find the "correction.end" Button
+    t =     7.50s Added attachment named 'active-dark-large'
+    t =     7.50s Tap "correction.end" Button
+    t =     7.50s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.50s     Find the "correction.end" Button
+    t =     7.52s     Check for interrupting elements affecting "correction.end" Button
+    t =     7.53s     Synthesize event
+    t =     7.81s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.82s Find the "probe.counts" StaticText
+    t =     7.83s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCancellationAndClockWarningEnd]' passed (8.058 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCompletedEditWithAnotherActiveFastExposesPinnedEnd]' started.
+    t =     0.00s Start Test at 2026-11-30 15:02:28.934
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:50762
+2026-11-30 15:02:29.990 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:02:29.990 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.26s         Setting up automation session
+    t =     3.59s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.03s Tap "probe.warning" Button
+    t =     5.03s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.03s     Find the "probe.warning" Button
+    t =     5.12s     Check for interrupting elements affecting "probe.warning" Button
+    t =     5.14s     Synthesize event
+    t =     5.45s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.45s Waiting 5.0s for "correction.warning" StaticText to exist
+    t =     6.47s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.warning" StaticText`
+    t =     6.47s         Checking existence of `"correction.warning" StaticText`
+    t =     6.49s Find the "correction.warning" StaticText
+    t =     6.52s Waiting 5.0s for "correction.end" Button to exist
+    t =     7.52s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.end" Button`
+    t =     7.52s         Checking existence of `"correction.end" Button`
+    t =     7.54s Find the "correction.end" Button
+    t =     7.57s Find the "correction.warning" StaticText
+    t =     7.58s Find the "correction.warning" StaticText
+    t =     7.60s Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =     7.61s Find the "correction.warning" StaticText
+    t =     7.63s Find the "correction.end" Button
+    t =     7.65s Find the "correction.end" Button
+    t =     7.72s Added attachment named 'completed-active-dark-large'
+    t =     7.73s Tap "correction.end" Button
+    t =     7.73s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.73s     Find the "correction.end" Button
+    t =     7.75s     Check for interrupting elements affecting "correction.end" Button
+    t =     7.76s     Synthesize event
+    t =     8.04s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.04s Find the "probe.counts" StaticText
+    t =     8.06s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCompletedEditWithAnotherActiveFastExposesPinnedEnd]' passed (8.275 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCompletedValidProposalAndStickyWarning]' started.
+    t =     0.00s Start Test at 2026-11-30 15:02:37.210
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:50793
+2026-11-30 15:02:38.257 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:02:38.257 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.25s         Setting up automation session
+    t =     3.74s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.15s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =     6.16s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =     6.17s         Checking existence of `"correction.start.offset" Button`
+    t =     6.20s Find the "correction.start.offset" Button
+    t =     6.25s Tap "correction.start.offset" Button
+    t =     6.25s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.25s     Find the "correction.start.offset" Button
+    t =     6.27s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =     6.28s     Synthesize event
+    t =     6.57s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.75s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =     8.77s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     8.77s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     8.87s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.87s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.87s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.94s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.95s     Synthesize event
+    t =     9.25s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.67s Waiting 10.0s for "correction.finish.offset" Button to exist
+    t =    11.70s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.finish.offset" Button`
+    t =    11.70s         Checking existence of `"correction.finish.offset" Button`
+    t =    11.72s Find the "correction.finish.offset" Button
+    t =    11.75s Swipe up Target Application 'dev.local.RunningTimerIndependent'
+    t =    11.75s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.75s     Find the Target Application 'dev.local.RunningTimerIndependent'
+    t =    11.77s     Check for interrupting elements affecting "RunningTimerIndependent" Application
+    t =    11.79s     Synthesize event
+    t =    12.20s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    12.87s Tap "correction.finish.offset" Button
+    t =    12.87s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    12.87s     Find the "correction.finish.offset" Button
+    t =    12.89s     Check for interrupting elements affecting "correction.finish.offset" Button
+    t =    12.91s     Synthesize event
+    t =    13.20s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    14.30s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    15.31s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    15.31s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    15.36s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    15.36s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    15.36s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    15.40s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    15.42s     Synthesize event
+    t =    15.72s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    17.13s Find the "correction.confirm" Button
+    t =    17.16s Find the "correction.confirm" Button
+    t =    17.18s Tap "correction.confirm" Button
+    t =    17.18s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    17.18s     Find the "correction.confirm" Button
+    t =    17.20s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    17.22s     Synthesize event
+    t =    17.51s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    18.53s Checking `Expect predicate `label CONTAINS "confirm=1"` for object "probe.counts" StaticText`
+    t =    18.53s     Find the "probe.counts" StaticText
+    t =    18.55s Terminate dev.local.RunningTimerIndependent:50819
+    t =    19.58s Open dev.local.RunningTimerIndependent
+2026-11-30 15:02:56.794 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:02:56.794 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    19.58s     Launch dev.local.RunningTimerIndependent
+    t =    19.79s         Setting up automation session
+    t =    22.04s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    23.40s Tap "probe.warning" Button
+    t =    23.40s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    23.40s     Find the "probe.warning" Button
+    t =    23.52s     Check for interrupting elements affecting "probe.warning" Button
+    t =    23.53s     Synthesize event
+    t =    23.85s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    23.85s Tap "probe.warning" Button
+    t =    23.85s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    23.85s     Find the "probe.warning" Button
+    t =    23.87s     Check for interrupting elements affecting "probe.warning" Button
+    t =    23.88s     Synthesize event
+    t =    24.17s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    24.17s Checking existence of `"correction.warning" StaticText`
+    t =    24.18s Find the "correction.confirm" Button
+    t =    24.20s Find the "correction.end" Button
+    t =    24.21s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testCompletedValidProposalAndStickyWarning]' passed (24.443 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testDelayedConfirmationRejectsChangedParentInputs]' started.
+    t =     0.00s Start Test at 2026-11-30 15:03:01.653
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:51042
+2026-11-30 15:03:02.690 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:03:02.690 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.24s         Setting up automation session
+    t =     3.35s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     4.71s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =     5.72s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =     5.72s         Checking existence of `"correction.start.offset" Button`
+    t =     5.76s Find the "correction.start.offset" Button
+    t =     5.80s Tap "correction.start.offset" Button
+    t =     5.80s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.80s     Find the "correction.start.offset" Button
+    t =     5.81s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =     5.83s     Synthesize event
+    t =     6.12s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.29s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =     8.31s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     8.31s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     8.36s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.36s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.36s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.40s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.41s     Synthesize event
+    t =     8.71s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.13s Find the "correction.confirm" Button
+    t =    10.16s Find the "correction.confirm" Button
+    t =    10.17s Tap "correction.confirm" Button
+    t =    10.17s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.17s     Find the "correction.confirm" Button
+    t =    10.18s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    10.20s     Synthesize event
+    t =    10.49s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.52s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    11.52s     Find the "probe.counts" StaticText
+    t =    11.54s Tap "probe.change" Button
+    t =    11.54s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.54s     Find the "probe.change" Button
+    t =    11.55s     Check for interrupting elements affecting "probe.change" Button
+    t =    11.57s     Synthesize event
+    t =    11.86s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.86s Tap "probe.revert" Button
+    t =    11.86s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.86s     Find the "probe.revert" Button
+    t =    11.88s     Check for interrupting elements affecting "probe.revert" Button
+    t =    11.89s     Synthesize event
+    t =    12.18s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    12.18s Tap "probe.release" Button
+    t =    12.18s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    12.18s     Find the "probe.release" Button
+    t =    12.20s     Check for interrupting elements affecting "probe.release" Button
+    t =    12.21s     Synthesize event
+    t =    12.50s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    13.51s Checking `Expect predicate `label == "Propose changes"` for object "correction.confirm" Button`
+    t =    13.51s     Find the "correction.confirm" Button
+    t =    13.53s Find the "probe.counts" StaticText
+    t =    13.54s Terminate dev.local.RunningTimerIndependent:51051
+    t =    14.56s Open dev.local.RunningTimerIndependent
+    t =    14.56s     Launch dev.local.RunningTimerIndependent
+2026-11-30 15:03:16.210 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:03:16.210 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.76s         Setting up automation session
+    t =    17.09s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    18.50s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =    19.52s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    19.52s         Checking existence of `"correction.start.offset" Button`
+    t =    19.56s Find the "correction.start.offset" Button
+    t =    19.60s Tap "correction.start.offset" Button
+    t =    19.60s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    19.60s     Find the "correction.start.offset" Button
+    t =    19.61s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    19.63s     Synthesize event
+    t =    19.91s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    21.09s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    22.10s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    22.10s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    22.15s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    22.15s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    22.15s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    22.19s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    22.20s     Synthesize event
+    t =    22.49s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    23.91s Find the "correction.confirm" Button
+    t =    23.94s Find the "correction.confirm" Button
+    t =    23.95s Tap "correction.confirm" Button
+    t =    23.95s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    23.95s     Find the "correction.confirm" Button
+    t =    23.97s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    23.98s     Synthesize event
+    t =    24.27s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    25.29s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    25.29s     Find the "probe.counts" StaticText
+    t =    25.31s Tap "probe.change" Button
+    t =    25.31s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    25.31s     Find the "probe.change" Button
+    t =    25.32s     Check for interrupting elements affecting "probe.change" Button
+    t =    25.34s     Synthesize event
+    t =    25.62s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    25.62s Tap "probe.revert" Button
+    t =    25.62s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    25.63s     Find the "probe.revert" Button
+    t =    25.64s     Check for interrupting elements affecting "probe.revert" Button
+    t =    25.66s     Synthesize event
+    t =    25.94s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    25.94s Tap "probe.release" Button
+    t =    25.94s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    25.94s     Find the "probe.release" Button
+    t =    25.96s     Check for interrupting elements affecting "probe.release" Button
+    t =    25.98s     Synthesize event
+    t =    26.27s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    27.28s Checking `Expect predicate `label == "Propose changes"` for object "correction.confirm" Button`
+    t =    27.28s     Find the "correction.confirm" Button
+    t =    27.29s Find the "probe.counts" StaticText
+    t =    27.31s Terminate dev.local.RunningTimerIndependent:51096
+    t =    28.34s Open dev.local.RunningTimerIndependent
+    t =    28.34s     Launch dev.local.RunningTimerIndependent
+2026-11-30 15:03:29.992 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:03:29.992 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    28.55s         Setting up automation session
+    t =    30.64s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    31.98s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =    33.00s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    33.00s         Checking existence of `"correction.start.offset" Button`
+    t =    33.05s Find the "correction.start.offset" Button
+    t =    33.11s Tap "correction.start.offset" Button
+    t =    33.12s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    33.12s     Find the "correction.start.offset" Button
+    t =    33.13s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    33.15s     Synthesize event
+    t =    33.44s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    34.62s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    35.64s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    35.64s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    35.68s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    35.68s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    35.68s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    35.72s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    35.74s     Synthesize event
+    t =    36.02s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    37.46s Find the "correction.confirm" Button
+    t =    37.49s Find the "correction.confirm" Button
+    t =    37.50s Tap "correction.confirm" Button
+    t =    37.50s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    37.50s     Find the "correction.confirm" Button
+    t =    37.52s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    37.53s     Synthesize event
+    t =    37.82s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    38.84s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    38.84s     Find the "probe.counts" StaticText
+    t =    38.85s Tap "probe.change" Button
+    t =    38.85s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    38.86s     Find the "probe.change" Button
+    t =    38.87s     Check for interrupting elements affecting "probe.change" Button
+    t =    38.89s     Synthesize event
+    t =    39.18s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    39.18s Tap "probe.revert" Button
+    t =    39.18s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    39.18s     Find the "probe.revert" Button
+    t =    39.20s     Check for interrupting elements affecting "probe.revert" Button
+    t =    39.21s     Synthesize event
+    t =    39.50s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    39.51s Tap "probe.release" Button
+    t =    39.51s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    39.51s     Find the "probe.release" Button
+    t =    39.52s     Check for interrupting elements affecting "probe.release" Button
+    t =    39.54s     Synthesize event
+    t =    39.82s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    40.84s Checking `Expect predicate `label == "Propose changes"` for object "correction.confirm" Button`
+    t =    40.84s     Find the "correction.confirm" Button
+    t =    40.85s Find the "probe.counts" StaticText
+    t =    40.87s Terminate dev.local.RunningTimerIndependent:51131
+    t =    41.87s Open dev.local.RunningTimerIndependent
+    t =    41.87s     Launch dev.local.RunningTimerIndependent
+2026-11-30 15:03:43.524 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:03:43.524 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    42.08s         Setting up automation session
+    t =    44.31s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    45.67s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =    46.69s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    46.69s         Checking existence of `"correction.start.offset" Button`
+    t =    46.74s Find the "correction.start.offset" Button
+    t =    46.78s Tap "correction.start.offset" Button
+    t =    46.78s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    46.78s     Find the "correction.start.offset" Button
+    t =    46.80s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    46.81s     Synthesize event
+    t =    47.11s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    48.27s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    49.29s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    49.29s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    49.34s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    49.34s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    49.35s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    49.38s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    49.40s     Synthesize event
+    t =    49.69s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    51.11s Find the "correction.confirm" Button
+    t =    51.14s Find the "correction.confirm" Button
+    t =    51.15s Tap "correction.confirm" Button
+    t =    51.15s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    51.16s     Find the "correction.confirm" Button
+    t =    51.17s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    51.19s     Synthesize event
+    t =    51.47s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    52.50s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    52.50s     Find the "probe.counts" StaticText
+    t =    52.51s Tap "probe.change" Button
+    t =    52.51s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    52.51s     Find the "probe.change" Button
+    t =    52.53s     Check for interrupting elements affecting "probe.change" Button
+    t =    52.54s     Synthesize event
+    t =    52.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    52.83s Tap "probe.revert" Button
+    t =    52.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    52.83s     Find the "probe.revert" Button
+    t =    52.85s     Check for interrupting elements affecting "probe.revert" Button
+    t =    52.86s     Synthesize event
+    t =    53.16s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    53.16s Tap "probe.release" Button
+    t =    53.16s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    53.16s     Find the "probe.release" Button
+    t =    53.18s     Check for interrupting elements affecting "probe.release" Button
+    t =    53.19s     Synthesize event
+    t =    53.48s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    54.50s Checking `Expect predicate `label == "Propose changes"` for object "correction.confirm" Button`
+    t =    54.50s     Find the "correction.confirm" Button
+    t =    54.52s Find the "probe.counts" StaticText
+    t =    54.53s Terminate dev.local.RunningTimerIndependent:51180
+    t =    55.57s Open dev.local.RunningTimerIndependent
+    t =    55.57s     Launch dev.local.RunningTimerIndependent
+2026-11-30 15:03:57.225 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:03:57.225 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    55.78s         Setting up automation session
+    t =    57.94s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    59.31s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =    60.34s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    60.34s         Checking existence of `"correction.start.offset" Button`
+    t =    60.38s Find the "correction.start.offset" Button
+    t =    60.42s Tap "correction.start.offset" Button
+    t =    60.42s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    60.42s     Find the "correction.start.offset" Button
+    t =    60.44s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    60.45s     Synthesize event
+    t =    60.75s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    61.91s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    62.92s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    62.92s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    62.97s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    62.97s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    62.97s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    63.01s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    63.03s     Synthesize event
+    t =    63.31s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    64.74s Find the "correction.confirm" Button
+    t =    64.77s Find the "correction.confirm" Button
+    t =    64.78s Tap "correction.confirm" Button
+    t =    64.78s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    64.78s     Find the "correction.confirm" Button
+    t =    64.80s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    64.81s     Synthesize event
+    t =    65.10s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    66.12s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    66.12s     Find the "probe.counts" StaticText
+    t =    66.14s Tap "probe.change" Button
+    t =    66.14s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    66.14s     Find the "probe.change" Button
+    t =    66.15s     Check for interrupting elements affecting "probe.change" Button
+    t =    66.17s     Synthesize event
+    t =    66.46s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    66.46s Tap "probe.revert" Button
+    t =    66.46s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    66.46s     Find the "probe.revert" Button
+    t =    66.47s     Check for interrupting elements affecting "probe.revert" Button
+    t =    66.49s     Synthesize event
+    t =    66.77s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    66.78s Tap "probe.release" Button
+    t =    66.78s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    66.78s     Find the "probe.release" Button
+    t =    66.79s     Check for interrupting elements affecting "probe.release" Button
+    t =    66.81s     Synthesize event
+    t =    67.09s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    68.10s Checking `Expect predicate `label == "Propose changes"` for object "correction.confirm" Button`
+    t =    68.10s     Find the "correction.confirm" Button
+    t =    68.12s Find the "probe.counts" StaticText
+    t =    68.13s Terminate dev.local.RunningTimerIndependent:51243
+    t =    69.17s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testDelayedConfirmationRejectsChangedParentInputs]' passed (69.239 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testFoldAndExactHistoricalOffset]' started.
+    t =     0.00s Start Test at 2026-11-30 15:04:10.892
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+2026-11-30 15:04:10.907 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:04:10.907 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.22s         Setting up automation session
+    t =     2.40s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     3.77s Waiting 8.0s for "correction.start.offset" Button to exist
+    t =     4.78s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =     4.78s         Checking existence of `"correction.start.offset" Button`
+    t =     4.83s Tap "correction.start.offset" Button
+    t =     4.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     4.83s     Find the "correction.start.offset" Button
+    t =     4.85s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =     4.86s     Synthesize event
+    t =     5.18s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.35s Checking existence of `"UTC minus, 4 hours, 0 minutes, 0 seconds" Button`
+    t =     6.37s Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     6.39s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     6.39s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.39s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     6.41s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     6.43s     Synthesize event
+    t =     6.72s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.14s Find the "correction.confirm" Button
+    t =     8.15s Terminate dev.local.RunningTimerIndependent:51289
+    t =     9.19s Open dev.local.RunningTimerIndependent
+    t =     9.19s     Launch dev.local.RunningTimerIndependent
+2026-11-30 15:04:20.078 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:04:20.078 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.39s         Setting up automation session
+    t =    11.53s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    12.90s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =    13.92s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    13.92s         Checking existence of `"correction.start.offset" Button`
+    t =    13.95s Find the "correction.start.offset" Button
+    t =    13.99s Tap "correction.start.offset" Button
+    t =    13.99s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    13.99s     Find the "correction.start.offset" Button
+    t =    14.01s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    14.02s     Synthesize event
+    t =    14.31s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    15.49s Waiting 3.0s for "UTC minus, 0 hours, 43 minutes, 8 seconds" Button to exist
+    t =    16.50s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 0 hours, 43 minutes, 8 seconds" Button`
+    t =    16.50s         Checking existence of `"UTC minus, 0 hours, 43 minutes, 8 seconds" Button`
+    t =    16.55s Tap "UTC minus, 0 hours, 43 minutes, 8 seconds" Button
+    t =    16.55s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    16.56s     Find the "UTC minus, 0 hours, 43 minutes, 8 seconds" Button
+    t =    16.60s     Check for interrupting elements affecting "UTC minus, 0 hours, 43 minutes, 8 seconds" Button
+    t =    16.62s     Synthesize event
+    t =    16.91s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    18.34s Find the "correction.start.precision" StaticText
+    t =    18.35s Find the "correction.confirm" Button
+    t =    18.36s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testFoldAndExactHistoricalOffset]' passed (18.589 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testFutureProposalIsRejected]' started.
+    t =     0.00s Start Test at 2026-11-30 15:04:29.481
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:51314
+2026-11-30 15:04:30.529 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:04:30.529 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.25s         Setting up automation session
+    t =     3.69s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.06s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =     6.07s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =     6.07s         Checking existence of `"correction.start.offset" Button`
+    t =     6.11s Find the "correction.start.offset" Button
+    t =     6.16s Tap "correction.start.offset" Button
+    t =     6.16s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.16s     Find the "correction.start.offset" Button
+    t =     6.17s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =     6.19s     Synthesize event
+    t =     6.48s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.66s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =     8.68s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     8.68s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     8.72s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.72s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.73s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.76s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.78s     Synthesize event
+    t =     9.08s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.50s Find the "correction.confirm" Button
+    t =    10.55s Tap "correction.confirm" Button
+    t =    10.55s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.55s     Find the "correction.confirm" Button
+    t =    10.57s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    10.59s     Synthesize event
+    t =    10.89s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.90s Waiting 8.0s for "correction.error" StaticText to exist
+    t =    11.91s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.error" StaticText`
+    t =    11.91s         Checking existence of `"correction.error" StaticText`
+    t =    11.93s Find the "probe.counts" StaticText
+    t =    11.94s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testFutureProposalIsRejected]' passed (12.162 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testNonexistentGapAndHalfHourFold]' started.
+    t =     0.00s Start Test at 2026-11-30 15:04:41.643
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:51362
+2026-11-30 15:04:42.713 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:04:42.713 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.28s         Setting up automation session
+    t =     3.76s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.17s Waiting 5.0s for "correction.start.hour" Button to exist
+    t =     6.18s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.hour" Button`
+    t =     6.18s         Checking existence of `"correction.start.hour" Button`
+    t =     6.22s Tap "correction.start.hour" Button
+    t =     6.22s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     6.22s     Find the "correction.start.hour" Button
+    t =     6.24s     Check for interrupting elements affecting "correction.start.hour" Button
+    t =     6.25s     Synthesize event
+    t =     6.57s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.78s Waiting 3.0s for "02" Button to exist
+    t =     8.80s     Checking `Expect predicate `existsNoRetry == 1` for object "02" Button`
+    t =     8.80s         Checking existence of `"02" Button`
+    t =     8.86s Tap "02" Button
+    t =     8.86s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.86s     Find the "02" Button
+    t =     8.90s     Check for interrupting elements affecting "02" Button
+    t =     8.92s     Synthesize event
+    t =     9.22s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.64s Waiting 10.0s for "correction.start.unavailable" StaticText to exist
+    t =    11.66s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.unavailable" StaticText`
+    t =    11.66s         Checking existence of `"correction.start.unavailable" StaticText`
+    t =    11.67s Find the "correction.confirm" Button
+    t =    11.69s Terminate dev.local.RunningTimerIndependent:51417
+    t =    12.74s Open dev.local.RunningTimerIndependent
+    t =    12.74s     Launch dev.local.RunningTimerIndependent
+2026-11-30 15:04:54.381 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:04:54.381 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    12.95s         Setting up automation session
+    t =    15.32s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    16.73s Waiting 8.0s for "correction.start.offset" Button to exist
+    t =    17.76s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    17.76s         Checking existence of `"correction.start.offset" Button`
+    t =    17.80s Tap "correction.start.offset" Button
+    t =    17.80s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    17.80s     Find the "correction.start.offset" Button
+    t =    17.81s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    17.83s     Synthesize event
+    t =    18.14s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    19.33s Checking existence of `"UTC plus, 11 hours, 0 minutes, 0 seconds" Button`
+    t =    19.36s Checking existence of `"UTC plus, 10 hours, 30 minutes, 0 seconds" Button`
+    t =    19.37s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testNonexistentGapAndHalfHourFold]' passed (19.606 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testOldResolutionCannotReplaceNewZone]' started.
+    t =     0.00s Start Test at 2026-11-30 15:05:01.250
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:51508
+2026-11-30 15:05:02.293 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:05:02.293 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.25s         Setting up automation session
+    t =     3.46s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.89s Checking `Expect predicate `label CONTAINS "resolving=true"` for object "probe.counts" StaticText`
+    t =     5.89s     Find the "probe.counts" StaticText
+    t =     5.93s Tap "probe.change" Button
+    t =     5.93s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.93s     Find the "probe.change" Button
+    t =     5.95s     Check for interrupting elements affecting "probe.change" Button
+    t =     5.96s     Synthesize event
+    t =     6.28s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.31s Checking `Expect predicate `label == "UTC"` for object "correction.zone" StaticText`
+    t =     7.31s     Find the "correction.zone" StaticText
+    t =     7.32s Waiting 8.0s for "correction.start.offset" Button to exist
+    t =     8.34s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =     8.34s         Checking existence of `"correction.start.offset" Button`
+    t =     8.35s Tap "probe.release" Button
+    t =     8.35s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.35s     Find the "probe.release" Button
+    t =     8.37s     Check for interrupting elements affecting "probe.release" Button
+    t =     8.38s     Synthesize event
+    t =     8.67s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.68s Tap "correction.start.offset" Button
+    t =     9.68s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     9.68s     Find the "correction.start.offset" Button
+    t =     9.70s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =     9.71s     Synthesize event
+    t =    10.00s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.18s Waiting 3.0s for "UTC plus, 0 hours, 0 minutes, 0 seconds" Button to exist
+    t =    12.20s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC plus, 0 hours, 0 minutes, 0 seconds" Button`
+    t =    12.20s         Checking existence of `"UTC plus, 0 hours, 0 minutes, 0 seconds" Button`
+    t =    12.22s Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    12.24s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testOldResolutionCannotReplaceNewZone]' passed (12.451 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testOverlapRejectsAndRetainsDraft]' started.
+    t =     0.00s Start Test at 2026-11-30 15:05:13.701
+    t =     0.01s Set Up
+    t =     0.01s Open dev.local.RunningTimerIndependent
+    t =     0.01s     Launch dev.local.RunningTimerIndependent
+    t =     0.01s         Terminate dev.local.RunningTimerIndependent:51582
+2026-11-30 15:05:14.769 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:05:14.769 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.28s         Setting up automation session
+    t =     3.42s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     4.76s Waiting 5.0s for "correction.start.hour" Button to exist
+    t =     5.78s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.hour" Button`
+    t =     5.78s         Checking existence of `"correction.start.hour" Button`
+    t =     5.82s Tap "correction.start.hour" Button
+    t =     5.82s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.82s     Find the "correction.start.hour" Button
+    t =     5.84s     Check for interrupting elements affecting "correction.start.hour" Button
+    t =     5.87s     Synthesize event
+    t =     6.18s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.39s Waiting 3.0s for "11" Button to exist
+    t =     8.42s     Checking `Expect predicate `existsNoRetry == 1` for object "11" Button`
+    t =     8.42s         Checking existence of `"11" Button`
+    t =     8.47s Tap "11" Button
+    t =     8.47s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.47s     Find the "11" Button
+    t =     8.52s     Check for interrupting elements affecting "11" Button
+    t =     8.54s     Synthesize event
+    t =     8.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.26s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =    11.29s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    11.29s         Checking existence of `"correction.start.offset" Button`
+    t =    11.31s Find the "correction.start.offset" Button
+    t =    11.33s Tap "correction.start.offset" Button
+    t =    11.33s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.33s     Find the "correction.start.offset" Button
+    t =    11.34s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    11.36s     Synthesize event
+    t =    11.66s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    12.76s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    13.79s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    13.79s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    13.83s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    13.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    13.83s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    13.87s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    13.89s     Synthesize event
+    t =    14.18s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    15.61s Find the "correction.confirm" Button
+    t =    15.63s Tap "correction.confirm" Button
+    t =    15.63s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    15.64s     Find the "correction.confirm" Button
+    t =    15.65s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    15.67s     Synthesize event
+    t =    15.96s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    15.96s Waiting 8.0s for "correction.error" StaticText to exist
+    t =    16.97s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.error" StaticText`
+    t =    16.97s         Checking existence of `"correction.error" StaticText`
+    t =    16.99s Find the "probe.counts" StaticText
+    t =    17.00s Find the "correction.start.hour" Button
+    t =    17.01s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testOverlapRejectsAndRetainsDraft]' passed (17.233 seconds).
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testWarningAndDismissalInvalidateDelayedConfirmation]' started.
+    t =     0.00s Start Test at 2026-11-30 15:05:30.935
+    t =     0.02s Set Up
+    t =     0.02s Open dev.local.RunningTimerIndependent
+    t =     0.02s     Launch dev.local.RunningTimerIndependent
+    t =     0.02s         Terminate dev.local.RunningTimerIndependent:51656
+2026-11-30 15:05:31.991 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:05:31.991 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.27s         Setting up automation session
+    t =     3.48s         Wait for dev.local.RunningTimerIndependent to idle
+    t =     4.83s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =     5.85s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =     5.85s         Checking existence of `"correction.start.offset" Button`
+    t =     5.89s Find the "correction.start.offset" Button
+    t =     5.94s Tap "correction.start.offset" Button
+    t =     5.94s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     5.94s     Find the "correction.start.offset" Button
+    t =     5.95s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =     5.97s     Synthesize event
+    t =     6.26s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     7.43s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =     8.44s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     8.44s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =     8.49s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.49s     Wait for dev.local.RunningTimerIndependent to idle
+    t =     8.49s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.52s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =     8.54s     Synthesize event
+    t =     8.83s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.26s Find the "correction.confirm" Button
+    t =    10.29s Tap "correction.confirm" Button
+    t =    10.29s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    10.29s     Find the "correction.confirm" Button
+    t =    10.30s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    10.32s     Synthesize event
+    t =    10.61s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.64s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    11.64s     Find the "probe.counts" StaticText
+    t =    11.66s Tap "probe.warning" Button
+    t =    11.66s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.66s     Find the "probe.warning" Button
+    t =    11.67s     Check for interrupting elements affecting "probe.warning" Button
+    t =    11.69s     Synthesize event
+    t =    11.97s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.97s Tap "probe.release" Button
+    t =    11.97s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    11.98s     Find the "probe.release" Button
+    t =    12.00s     Check for interrupting elements affecting "probe.release" Button
+    t =    12.01s     Synthesize event
+    t =    12.31s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    14.31s Find the "probe.counts" StaticText
+    t =    14.33s Find the "correction.end" Button
+    t =    14.35s Tap "correction.end" Button
+    t =    14.35s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    14.35s     Find the "correction.end" Button
+    t =    14.36s     Check for interrupting elements affecting "correction.end" Button
+    t =    14.38s     Synthesize event
+    t =    14.67s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    14.67s Find the "probe.counts" StaticText
+    t =    14.69s Terminate dev.local.RunningTimerIndependent:51738
+    t =    15.72s Open dev.local.RunningTimerIndependent
+    t =    15.72s     Launch dev.local.RunningTimerIndependent
+2026-11-30 15:05:46.657 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 15:05:46.657 xcodebuild[50565:2252347] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    15.93s         Setting up automation session
+    t =    18.12s         Wait for dev.local.RunningTimerIndependent to idle
+    t =    19.52s Waiting 10.0s for "correction.start.offset" Button to exist
+    t =    20.52s     Checking `Expect predicate `existsNoRetry == 1` for object "correction.start.offset" Button`
+    t =    20.52s         Checking existence of `"correction.start.offset" Button`
+    t =    20.57s Find the "correction.start.offset" Button
+    t =    20.63s Tap "correction.start.offset" Button
+    t =    20.63s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    20.64s     Find the "correction.start.offset" Button
+    t =    20.65s     Check for interrupting elements affecting "correction.start.offset" Button
+    t =    20.67s     Synthesize event
+    t =    20.96s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    22.16s Waiting 3.0s for "UTC minus, 5 hours, 0 minutes, 0 seconds" Button to exist
+    t =    23.18s     Checking `Expect predicate `existsNoRetry == 1` for object "UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    23.18s         Checking existence of `"UTC minus, 5 hours, 0 minutes, 0 seconds" Button`
+    t =    23.23s Tap "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    23.23s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    23.23s     Find the "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    23.27s     Check for interrupting elements affecting "UTC minus, 5 hours, 0 minutes, 0 seconds" Button
+    t =    23.29s     Synthesize event
+    t =    23.59s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    25.01s Find the "correction.confirm" Button
+    t =    25.04s Tap "correction.confirm" Button
+    t =    25.04s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    25.04s     Find the "correction.confirm" Button
+    t =    25.05s     Check for interrupting elements affecting "correction.confirm" Button
+    t =    25.07s     Synthesize event
+    t =    25.36s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    26.37s Checking `Expect predicate `label CONTAINS "entered=true"` for object "probe.counts" StaticText`
+    t =    26.37s     Find the "probe.counts" StaticText
+    t =    26.39s Tap "probe.dismiss" Button
+    t =    26.39s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    26.39s     Find the "probe.dismiss" Button
+    t =    26.41s     Check for interrupting elements affecting "probe.dismiss" Button
+    t =    26.42s     Synthesize event
+    t =    26.71s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    26.71s Tap "probe.release" Button
+    t =    26.71s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    26.71s     Find the "probe.release" Button
+    t =    26.72s     Check for interrupting elements affecting "probe.release" Button
+    t =    26.73s     Synthesize event
+    t =    27.02s     Wait for dev.local.RunningTimerIndependent to idle
+    t =    29.02s Find the "probe.counts" StaticText
+    t =    29.03s Terminate dev.local.RunningTimerIndependent:51798
+    t =    30.07s Tear Down
+Test Case '-[RunningTimerIndependentUITests.IndependentUITests testWarningAndDismissalInvalidateDelayedConfirmation]' passed (30.121 seconds).
+Test Suite 'IndependentUITests' passed at 2026-11-30 15:06:01.056.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 241.463 (241.475) seconds
+Test Suite 'RunningTimerIndependentUITests.xctest' passed at 2026-11-30 15:06:01.057.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 241.463 (241.475) seconds
+Test Suite 'All tests' passed at 2026-11-30 15:06:01.057.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 241.463 (241.476) seconds
+2026-11-30 15:06:01.337 xcodebuild[50565:2252347] [MT] IDETestOperationsObserverDebug: 246.232 elapsed -- Testing started completed.
+2026-11-30 15:06:01.337 xcodebuild[50565:2252347] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 15:06:01.337 xcodebuild[50565:2252347] [MT] IDETestOperationsObserverDebug: 246.232 sec, +246.232 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/p3-correction-ui-independent/reviewed-final.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

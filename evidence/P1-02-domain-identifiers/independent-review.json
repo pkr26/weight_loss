@@ -1,0 +1,11 @@
+{
+  "reviewer": "/root/scope",
+  "result": "green",
+  "scope": "Foundation-only nominal UUID identifier types and canonical v1 encoding",
+  "source_sha256": {
+    "frontend/Packages/ProductCore/Package.swift": "45531d6345fb9eb7b6a5fd26ebea63505f3f986b462e138c75b0070a6568737b",
+    "frontend/Packages/ProductCore/Sources/DomainTypes/Identifiers.swift": "580ccf3974e8c706684bb3bc1096640a414af3735856449f4a9853e9f1246e6b",
+    "frontend/Packages/ProductCore/Tests/DomainTypesTests/IdentifierTests.swift": "70e406f7e44bfec1d2256a2d7d9fdc1eb9ba0196414651760c26e2bdc0521de3"
+  },
+  "observation": "The four nominal types encode lowercase UUIDv4 strings and reject values outside the v1 contract."
+}

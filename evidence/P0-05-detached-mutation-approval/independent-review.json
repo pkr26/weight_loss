@@ -1,0 +1,17 @@
+{
+  "reviewer": "/root/system_audit",
+  "result": "green",
+  "scope": "Store mixed-phase approval digests in a separate workspace file so that approval preserves the fingerprinted status input.",
+  "source_sha256": {
+    "scripts/phase_gate.py": "f7a1328975e9ea10f6f15622275a1207b1e1b35502f4445bc6bfa06e17b5b580",
+    "scripts/tests/test_mixed_phase_gate.py": "bc87d76d54334a641db40f72c6e1b89164cf69b852b7c27bbdc4d22bb8ebea18",
+    "docs/status.json": "3915741d34099538169ca67c93cd4fe06c4df2031fa9ce0e90d0c8808b8af79b",
+    "config/mutation-approval.P0.json": "058c309528def1609df3e3149784df06b3fd1ecbbf7644845c45034125ed78ec"
+  },
+  "observations": [
+    "Both exact digests, the strict threshold and verified package evidence remain required.",
+    "A missing or outside-workspace approval file rejects the gate.",
+    "The regression accepts approval with byte-identical status and rejects a later status edit as stale.",
+    "The workspace approval fields were still null. The existing four-tool report predates this gate change."
+  ]
+}

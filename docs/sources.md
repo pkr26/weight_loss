@@ -14,6 +14,8 @@ The [91-requirement evidence inventory](../output/zero-feature-parity.json) reta
 | [Free experience](https://zerofasting.zendesk.com/hc/en-us/articles/55193563343003-Is-Zero-still-free-Understanding-the-free-experience-and-Zero-Plus) | Latest published free access boundary; our app has no corresponding paywalls. |
 | [Plus comparison](https://zerofasting.zendesk.com/hc/en-us/articles/4402552785691-What-are-the-Benefits-of-Zero-Plus) | Premium groups and integrations; some details conflict with newer listing/help. |
 | [Starting and ending a fast](https://zerofasting.zendesk.com/hc/en-us/articles/56043520326171-Starting-and-Ending-a-Fast) | Timer, completion summary and sharing behavior. |
+| [Offline use](https://zerofasting.zendesk.com/hc/en-us/articles/55737777257115-Using-Zero-Without-an-Internet-Connection) | November 29 follow-up. Zero documents offline basic timer actions and a connectivity requirement for meal logging. |
+| [Downloading Zero data](https://zerofasting.zendesk.com/hc/en-us/articles/360005514053-Download-My-Data) | November 29 follow-up. Describes a password and ZIP of JSON files. R04 still needs authorized representative files and schema validation. |
 | [Meal logging and editing](https://zerofasting.zendesk.com/hc/en-us/articles/45202735335451-Meal-Logging-and-Editing) | Logging modes, saved/frequent meals, corrections and quick entry. |
 | [Protein Score](https://zerofasting.zendesk.com/hc/en-us/articles/45241450249115-Protein-Score) | Advertised score behavior, without a complete public equation. |
 | [Fat Burning Mode](https://zerofasting.zendesk.com/hc/en-us/articles/21216678252187-Fat-Burning-Mode) | Vendor-described inputs and displays, not independent biological validation. |

@@ -1,0 +1,9 @@
+/tmp/p2-independent-prep/OptionalReasonPropertyBreakProbe.swift:4:13: error: value of optional type 'FastEndReason?' must be unwrapped to a value of type 'FastEndReason'
+2 | 
+3 | func priorNonoptionalRead(_ payload: FastEndPayload) -> FastEndReason {
+4 |     payload.endReason
+  |             |- error: value of optional type 'FastEndReason?' must be unwrapped to a value of type 'FastEndReason'
+  |             |- note: coalesce using '??' to provide a default when the optional value contains 'nil'
+  |             `- note: force-unwrap using '!' to abort execution if the optional value contains 'nil'
+5 | }
+6 | 

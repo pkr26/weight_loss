@@ -1,0 +1,11 @@
+--- /tmp/wl-identity-clear-independent.fNMKsl/baseline/Sources/NavigationUI/NavigationStudyView.swift	2026-11-29 20:07:42
++++ /tmp/wl-identity-clear-independent.fNMKsl/mutant/Sources/NavigationUI/NavigationStudyView.swift	2026-11-30 12:34:03
+@@ -45,7 +45,7 @@
+     }
+ 
+     func confirmIdentityClear() {
+-        identityClearReview = false
++        identityClearReview = true
+         receiptTask?.cancel()
+         StudyFlowBridge.clearIdentity(navigation: &state, flow: &flow)
+         let operation = receipt.beginReset(studyIdentity: state.studyIdentity)

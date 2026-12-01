@@ -18,41 +18,43 @@ tokens. Missing, corrupt, unsupported and unavailable are distinct from confirme
 dismissal/reset. The file is excluded from backup; iOS protection is declared but
 has not run on iOS. No cross-process storage or production outbox is offered.
 
-`Checks/` is a dependency-free invariant test harness, excluded from the app. The XCTest wrapper in `Tests/` can call the same suite when the framework is available. `NativeUITests/` contains planned native smoke checks, which have **not run**.
+`Checks/` is a dependency-free invariant test harness, excluded from the app. The XCTest wrapper in `Tests/` calls the same suite. `NativeUITests/` runs the synthetic flows with XCUITest. See the [native execution handoff](../../docs/handoffs/P0-06-native-execution.md) for the baseline and current simulator results.
 
-From the repository root, run the available pure-state checks with a scratch directory outside the source workspace:
+Run the pure-state checks from the repository root. The command uses a user-local scratch directory.
 
 ```sh
 swift run --package-path Prototypes/Navigation \
-  --scratch-path /Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/navigation-study/cli-checks \
+  --scratch-path "$HOME/Library/Caches/weight-loss-dev-tools/navigation-study/cli-checks" \
   NavigationChecks
 ```
 
-Current result: 46 named scenarios, 80,644 assertions, zero failures. The original
-22 routing scenarios include all3,375 bounded length-three request combinations;
-14 study-flow scenarios and10 receipt scenarios add failure/lifecycle checks and
+The recorded run passed 46 named scenarios with 80,644 assertions. The original
+22 routing scenarios include all 3,375 bounded length-three request combinations.
+14 study-flow scenarios and 10 receipt scenarios add failure/lifecycle checks and
 actual temporary-file reload through a fresh store instance. This proves host
-model/receipt behavior only. It does not prove native focus/VoiceOver, iOS process
-relaunch/file protection or product persistence. Swift Testing macros and XCTest
-are unavailable in the selected CLT environment. No concurrency suppression is used.
+model/receipt behavior only. Actual native behavior has its own test evidence.
+The package XCTest wrapper passed under full Xcode 27.2.
 
 Generate the prototype-only project with the checksum-verified XcodeGen 2.46.0 cache binary:
 
 ```sh
-/Users/pradeepreddy/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen \
+"$HOME/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen" \
   generate --spec Prototypes/Navigation/project.yml --project Prototypes/Navigation
 ```
 
 Generation and structural checks passed. `NavigationStudy.xcodeproj` includes the native host and UI-test scheme, uses Swift 6 strict concurrency and iOS 18, and points to the local pure-state package. It has no final product identifier/entitlement choice; `dev.local.NavigationStudy` is an unsigned prototype placeholder. Regenerate rather than hand-editing the project.
 
-The SwiftUI/host/UI-test sources parse, but actual native compilation remains
-blocked by missing full Xcode/SDK/framework/macro resources. Full native execution,
-large-text/VoiceOver/appearance checks, participant findings and complete-phase
-mutation acceptance remain required. Current Swift component mutation results
-are recorded separately; historical one-file or Python scores do not cover all
-current source or establish native acceptance.
+The app and UI-test targets build on iOS Simulator under Xcode 27.2. The study
+still needs large-text/VoiceOver/appearance checks, participant findings and
+complete-phase mutation acceptance. The archived Swift component mutation result
+covers its frozen host scope.
 
-The unregistered `prototype-nav://open/...` strings are study text input only. Supported route names are closed in `PrototypeLink`; queries, fragments, record IDs, mutation-like paths, user information and ports are rejected. Hidden Meds links open Settings without enabling mode. A sample identity switch clears routes, drafts, pending actions, local mode and pasted link text, and separately attempts the visibly pending receipt reset. “Save for study session” means memory only; process termination discards drafts and other sample choices. Only an explicitly saved UI-dismissal receipt can be restored.
+The `prototype-nav://open/...` scheme is registered by the synthetic study target. An OS-delivered link waits in memory for the initial layout choice. Once a layout is active, links follow the same draft review and closed `PrototypeLink` route list as the study text input. Queries, fragments, record IDs, mutation-like paths, user information and ports are rejected. Hidden Meds links open Settings with mode still off. A sample identity switch clears routes, drafts, pending actions, local mode and pasted link text, and separately attempts the visibly pending receipt reset. “Save for study session” means memory only. Process termination discards drafts and other sample choices. Only an explicitly saved UI-dismissal receipt can be restored.
+
+The Dark rendering test passes a launch-scoped appearance key to the synthetic
+Debug app. It verifies the actual SwiftUI traits and captures the full End
+label at the largest text size. System appearance delivery remains a separate
+check. [Dark rendering handoff](../../docs/handoffs/P0-06-dark-end.md)
 
 See the [task handoff](../../docs/handoffs/P0-06-native-navigation-prototype.md) and [actual evidence](../../evidence/P0-06-native-navigation-prototype/) for precise limits. No full protocol scenario or product requirement is marked verified by these source checks.
 
@@ -67,7 +69,7 @@ remain unexecuted; their parser/static review does not establish native behavior
 
 The [protocol-fixture handoff](../../docs/handoffs/P0-06-protocol-fixtures.md)
 adds the shared synthetic attempt identity, explicit cancel/confirm/End review and
-retired/unreviewed study cards. The current 11 authored UI tests remain unexecuted.
+retired/unreviewed study cards. The handoff records the earlier source-only checkpoint.
 The [strict host mutation report](../../evidence/P0-05-swift-mutation-repair/full-quality136.strict.json)
 is 136/136 (100%) for the five compiled model/receipt sources and 46-scenario harness;
-it excludes the currently unbuildable SwiftUI/native targets and cannot pass P0.
+it excludes SwiftUI and iOS-only targets and cannot pass P0.

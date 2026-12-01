@@ -1,0 +1,17 @@
+Sandbox: /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/weight-loss-swiftui-inventory.7eDbyos2OL/Navigation/.mutantkit/reproduce/sbx_9130454da0d9eb3aae83 (fresh)
+
+Applied mut_58e93282c2db09dd to Sources/NavigationUI/NavigationStudyView.swift
+
+--- a/Sources/NavigationUI/NavigationStudyView.swift
++++ b/Sources/NavigationUI/NavigationStudyView.swift
+@@ -302,7 +302,7 @@
+             .padding()
+         }
+         .safeAreaInset(edge: .top, spacing: 0) {
+-            if destination == .today && dynamicTypeSize.isAccessibilitySize {
++            if destination != .today && dynamicTypeSize.isAccessibilitySize {
+                 sampleEndButton
+                     .frame(maxWidth: .infinity, alignment: .leading)
+                     .padding(.horizontal)
+
+The sandbox is intact. Investigate it directly, or re-run with --run to build and test the mutant here, or --replay to reproduce the original run's exact destination and timeout.

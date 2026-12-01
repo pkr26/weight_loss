@@ -1,0 +1,21 @@
+baseline exit 0 PASS: bundled FastEnd fixtures match canonical bytes 
+changed-fixtures-fast-end.json exit 1  FAIL: Bundled fixture bytes differ from the canonical fixtures.
+missing-fixtures-fast-end.json exit 1  FAIL: Fixture files are missing or unreadable.
+changed-Fixtures-fast-end.json exit 1  FAIL: Bundled fixture bytes differ from the canonical fixtures.
+missing-Fixtures-fast-end.json exit 1  FAIL: Bundled fixture names do not match the required set.
+changed-fixtures-fast-end-identical-retry.json exit 1  FAIL: Bundled fixture bytes differ from the canonical fixtures.
+missing-fixtures-fast-end-identical-retry.json exit 1  FAIL: Fixture files are missing or unreadable.
+changed-Fixtures-fast-end-identical-retry.json exit 1  FAIL: Bundled fixture bytes differ from the canonical fixtures.
+missing-Fixtures-fast-end-identical-retry.json exit 1  FAIL: Bundled fixture names do not match the required set.
+changed-fixtures-fast-end-local-dependency.json exit 1  FAIL: Bundled fixture bytes differ from the canonical fixtures.
+missing-fixtures-fast-end-local-dependency.json exit 1  FAIL: Fixture files are missing or unreadable.
+changed-Fixtures-fast-end-local-dependency.json exit 1  FAIL: Bundled fixture bytes differ from the canonical fixtures.
+missing-Fixtures-fast-end-local-dependency.json exit 1  FAIL: Bundled fixture names do not match the required set.
+unexpected-extra exit 1  FAIL: Bundled fixture names do not match the required set.
+bundled-symlink exit 1  FAIL: Fixture paths must not contain symlinks.
+canonical-symlink exit 1  FAIL: Fixture paths must not contain symlinks.
+restored exit 0 PASS: bundled FastEnd fixtures match canonical bytes 
+HASH fast-end.json dfe0bba8749f41b54c6b6bbb0248fe61b5744ae871f4c6fcc0c0c433f7b2bd0a
+HASH fast-end-identical-retry.json dfe0bba8749f41b54c6b6bbb0248fe61b5744ae871f4c6fcc0c0c433f7b2bd0a
+HASH fast-end-local-dependency.json 0f505ac4efc021cf35044609a20d45a2c883c714f6c25e4bd04c192b2a60ce1c
+ALL_DISPOSABLE_GUARD_CHECKS_PASSED

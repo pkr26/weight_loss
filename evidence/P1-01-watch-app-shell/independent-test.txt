@@ -1,0 +1,47 @@
+Independent test: P1-01 watch app shell
+Result: GREEN for clean project generation and watchOS/iOS simulator builds
+Date: 2026-11-29
+Tester: independent agent /root/tester
+
+A fresh frontend snapshot was copied separately; a generated copy excluded the
+workspace Xcode project. Snapshot matched workspace file contents after testing.
+Snapshot SHA-256:
+93d474c5a067190d566ce1537da9e4be7a0749d323159fa0e5b8b38ad67fd2c2  frontend/Apps/iOS/FastingApp/AppShellView.swift
+1573be0cc5c7196250f85ee07c414638a50615977cc0d05ecd55c23892ee8e80  frontend/Apps/iOS/FastingApp/FastingApp.swift
+1b1a0bc8ac5471d93172d1620e3d900198051e6c7f032180933cf7f632d526f0  frontend/Apps/iOS/FastingAppUITests/FastingAppLaunchTests.swift
+1ec811214b862e584dfb5be211e095e8159d8a145f995cf20e9266f1e355b9eb  frontend/Apps/watchOS/FastingWatch/FastingWatchApp.swift
+369db344a2e25ae7dfe1f8cc71a3383087a9a08dadf947aa23a021a86016abef  frontend/Apps/watchOS/FastingWatch/WatchWelcomeView.swift
+e5a8d1036900f26707ebf3877354bdc6071ae5804b86ae5f113341cff64edd92  frontend/FastingApp.xcodeproj/project.pbxproj
+7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f  frontend/FastingApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+2f1f10ce2931c235bda94154016408eeaf2c16b890fe281671784cde32e3f17b  frontend/FastingApp.xcodeproj/xcshareddata/xcschemes/FastingApp.xcscheme
+eebd0774016f36c0e370ee8431ac07bc1d778a70e0a0a241f3a7b75a1371f5a7  frontend/FastingApp.xcodeproj/xcshareddata/xcschemes/FastingWatch.xcscheme
+512e9122ccf6599baec7d259b86e5c8fd8f24a286072bfa2bf2b2facca786474  frontend/README.md
+1d382cf461324228d8142c5e2427e80ce38baaa870ce3f2653c2a3064fe2c1db  frontend/project.yml
+
+Tools: Xcode 27.2 (27B52); XcodeGen 2.46.0 at
+/Users/tim/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen.
+
+Commands ($workdir is a fresh temporary directory):
+rsync -a frontend/ "$workdir/snapshot/"
+rsync -a --exclude FastingApp.xcodeproj "$workdir/snapshot/" "$workdir/generated/"
+cd "$workdir/generated"
+/Users/tim/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen generate
+xcodebuild -project FastingApp.xcodeproj -scheme FastingWatch -destination 'generic/platform=watchOS Simulator' -derivedDataPath "$workdir/WatchDerived" CODE_SIGNING_ALLOWED=NO clean build
+xcodebuild -project FastingApp.xcodeproj -scheme FastingApp -destination 'generic/platform=iOS Simulator' -derivedDataPath "$workdir/IOSDerived" CODE_SIGNING_ALLOWED=NO clean build
+plutil -p "$workdir/WatchDerived/Build/Products/Debug-watchsimulator/FastingWatch.app/Info.plist"
+lipo -archs "$workdir/WatchDerived/Build/Products/Debug-watchsimulator/FastingWatch.app/FastingWatch"
+plutil -p "$workdir/IOSDerived/Build/Products/Debug-iphonesimulator/FastingApp.app/Watch/FastingWatch.app/Info.plist"
+lipo -archs "$workdir/IOSDerived/Build/Products/Debug-iphonesimulator/FastingApp.app/Watch/FastingWatch.app/FastingWatch"
+
+Results: Regenerated project file paths and SHA-256 hashes match the snapshot.
+Both clean builds exited 0 and reported BUILD SUCCEEDED. A watch app exists in
+the built iOS app under Watch/FastingWatch.app. Both standalone and embedded
+watch app plists report watchOS minimum 11.0, UIDeviceFamily [4], platform
+WatchSimulator, WKApplication=true, companion bundle dev.local.FastingApp, and
+watch bundle dev.local.FastingApp.watchkitapp. Both watch executables contain
+x86_64 and arm64 architectures. App Intents metadata extraction emitted a
+warning because no AppIntents framework dependency is present.
+
+Limitations: No watch or iPhone simulator was launched and this does not verify
+runtime rendering, pairing, physical devices, signing, accessibility, security,
+or full phase acceptance.

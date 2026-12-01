@@ -1,0 +1,29 @@
+Attributes: Application, 0x109c31900, pid: 44930, label: 'RunningTimerIndependent'
+Element subtree:
+ →Application, 0x109c31900, pid: 44930, label: 'RunningTimerIndependent'
+    Window (Main), 0x109c30a00, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x109c30500, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x109c33e80, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x109c33ac0, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x109c31cc0, {{0.0, 0.0}, {390.0, 844.0}}
+              StaticText, 0x109c31f40, {{18.8, 53.5}, {96.7, 13.3}}, identifier: 'probe.callback', label: 'Probe callbacks: 0'
+              StaticText, 0x109c31e00, {{123.5, 53.5}, {137.7, 13.3}}, identifier: 'probe.reduce', label: 'Probe reduced motion: off'
+              StaticText, 0x109c30b40, {{269.2, 47.0}, {102.0, 26.3}}, identifier: 'probe.size', label: 'Probe accessibility size: off'
+              ScrollView, 0x109c31a40, {{0.0, 73.3}, {390.0, 660.7}}
+                Other, 0x109c31b80, {{0.0, 73.3}, {390.0, 201.3}}
+                  StaticText, 0x109c30c80, {{51.7, 97.3}, {71.0, 20.3}}, label: 'Your fast'
+                  Other, 0x109c31040, {{48.0, 165.7}, {143.3, 61.0}}, identifier: 'timer.duration', label: 'Elapsed', value: 1 hour, 30 minutes
+                    StaticText, 0x109c31400, {{48.0, 165.7}, {57.3, 19.3}}, label: 'Elapsed'
+                    StaticText, 0x109c31180, {{48.0, 193.0}, {143.3, 33.7}}, label: '1 hr, 30 min'
+                Other, 0x109c31540, {{357.0, 73.3}, {30.0, 660.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                  Other, 0x109c33d40, {{384.0, 724.0}, {3.0, 7.0}}
+                Other, 0x109c321c0, {{357.0, 73.3}, {30.0, 660.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                  Other, 0x109c32580, {{384.0, 724.0}, {3.0, 7.0}}
+              Button, 0x109c32a80, {{24.0, 750.0}, {342.0, 44.0}}, identifier: 'timer.end', label: 'End fast'
+Path to element:
+ →Application, 0x109c31900, pid: 44930, label: 'RunningTimerIndependent'
+Query chain:
+ →Find: Target Application 'dev.local.RunningTimerIndependent'
+  Output: {
+    Application, 0x109c32080, pid: 44930, label: 'RunningTimerIndependent'
+  }

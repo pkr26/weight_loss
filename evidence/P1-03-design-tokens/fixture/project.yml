@@ -1,0 +1,45 @@
+name: DesignFixture
+options:
+  minimumXcodeGenVersion: 2.46.0
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  ProductDesign:
+    path: ../ProductDesign
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGNING_ALLOWED: NO
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  DesignFixture:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: ProductDesign
+        product: DesignSystem
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.DesignFixture
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  DesignFixtureUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: DesignFixture
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.DesignFixtureUITests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  DesignFixture:
+    build:
+      targets:
+        DesignFixture: all
+        DesignFixtureUITests: [test]
+    test:
+      targets: [DesignFixtureUITests]

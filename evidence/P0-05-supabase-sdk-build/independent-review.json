@@ -1,0 +1,11 @@
+{
+  "reviewer": "/root/system_audit",
+  "result": "green",
+  "scope": "Pinned synthetic Supabase module import and native compilation",
+  "input_sha256": {
+    "Package.swift": "9c62cbc934e26b665980cd5f1b6461d886a4e6c414c3c808c639e16917493bba",
+    "Package.resolved": "88b339e6470cb83f5d5c3f41b6ba5d6088be582f323298c2a8d78d5987042c98",
+    "Sources/DependencyProbe/DependencyProbe.swift": "7f6c75ab6b48f582b5ced260ad0990d926601d4db09bbc7e3e568fc6fb2321ba"
+  },
+  "observation": "Both package inputs match the prior eight-pin record. The source imports Supabase and reflects SupabaseClient.self without making a request. The initial name error was resolved by the existing DependencyProbe-Package scheme without changing the fixture."
+}

@@ -1,0 +1,287 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project NavigationStudy.xcodeproj -scheme NavigationStudy -destination "platform=iOS Simulator,id=BA0CBFBE-50C1-462E-A563-B71D53380F2C" -derivedDataPath /tmp/wl-draft-message-independent.bbaUbU/baseline-build -resultBundlePath /tmp/wl-draft-message-independent.bbaUbU/regression.xcresult -parallel-testing-enabled NO "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testWarmOSLinkResolvesTheOpenDraftBeforeRouting" "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft" CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  NavigationPrototype: /tmp/wl-draft-message-independent.bbaUbU/baseline
+
+Writing result bundle at path:
+	/tmp/wl-draft-message-independent.bbaUbU/regression.xcresult
+
+2026-11-30 12:57:52.943805-0700 NavigationStudyUITests-Runner[1808:1795965] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-11-30 12:57:56.216.
+Test Suite 'NavigationStudyUITests.xctest' started at 2026-11-30 12:57:56.217.
+Test Suite 'NavigationStudyUITests' started at 2026-11-30 12:57:56.217.
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft]' started.
+    t =     0.00s Start Test at 2026-11-30 12:57:56.220
+    t =     0.02s Set Up
+    t =     0.02s Terminate dev.local.NavigationStudy:0
+    t =     0.02s Open dev.local.NavigationStudy
+    t =     0.02s     Launch dev.local.NavigationStudy
+2026-11-30 12:57:56.297 xcodebuild[1791:1795655] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 12:57:56.297 xcodebuild[1791:1795655] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.50s         Setting up automation session
+objc[1808]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106f14310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.LDqzL8/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106ec8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.88s         Wait for dev.local.NavigationStudy to idle
+    t =     4.17s Checking existence of `"layout.provisionalA" Button`
+    t =     4.21s Find the "layout.provisionalA" Button
+    t =     4.26s Tap "layout.provisionalA" Button
+    t =     4.26s     Wait for dev.local.NavigationStudy to idle
+    t =     4.26s     Find the "layout.provisionalA" Button
+    t =     4.27s     Check for interrupting elements affecting "layout.provisionalA" Button
+    t =     4.28s     Synthesize event
+    t =     4.57s     Wait for dev.local.NavigationStudy to idle
+    t =     4.62s Checking existence of `"Me" Button`
+    t =     4.69s Find the "Me" Button
+    t =     4.72s Tap "person.crop.circle" Button
+    t =     4.72s     Wait for dev.local.NavigationStudy to idle
+    t =     4.72s     Find the "person.crop.circle" Button
+    t =     4.75s     Check for interrupting elements affecting "person.crop.circle" Button
+    t =     4.77s     Synthesize event
+    t =     5.06s     Wait for dev.local.NavigationStudy to idle
+    t =     6.84s Checking existence of `"settings.medsMode" Switch`
+    t =     6.87s Checking existence of `"me.settings" Button`
+    t =     6.89s Find the "me.settings" Button
+    t =     6.92s Tap "me.settings" Button
+    t =     6.92s     Wait for dev.local.NavigationStudy to idle
+    t =     6.92s     Find the "me.settings" Button
+    t =     6.95s     Check for interrupting elements affecting "me.settings" Button
+    t =     6.97s     Synthesize event
+    t =     7.25s     Wait for dev.local.NavigationStudy to idle
+    t =     7.59s Checking existence of `"settings.medsMode" Switch`
+    t =     7.61s Find the "settings.medsMode" Switch
+    t =     7.64s Tap "settings.medsMode" Switch
+    t =     7.64s     Wait for dev.local.NavigationStudy to idle
+    t =     7.64s     Find the "settings.medsMode" Switch
+    t =     7.66s     Check for interrupting elements affecting "settings.medsMode" Switch
+    t =     7.67s     Synthesize event
+    t =     7.97s     Wait for dev.local.NavigationStudy to idle
+    t =     9.25s Checking existence of `"Meds" Button`
+    t =     9.27s Find the "Meds" Button
+    t =     9.29s Tap "Meds" Button
+    t =     9.29s     Wait for dev.local.NavigationStudy to idle
+    t =     9.29s     Find the "Meds" Button
+    t =     9.31s     Check for interrupting elements affecting "Meds" Button
+    t =     9.33s     Synthesize event
+    t =     9.62s     Wait for dev.local.NavigationStudy to idle
+    t =    11.34s Checking existence of `"meds.editor" Button`
+    t =    11.37s Find the "meds.editor" Button
+    t =    11.40s Tap "meds.editor" Button
+    t =    11.40s     Wait for dev.local.NavigationStudy to idle
+    t =    11.40s     Find the "meds.editor" Button
+    t =    11.42s     Check for interrupting elements affecting "meds.editor" Button
+    t =    11.45s     Synthesize event
+    t =    11.74s     Wait for dev.local.NavigationStudy to idle
+    t =    12.07s Checking existence of `"editor.text" Any`
+    t =    12.25s Find the "editor.text" Any
+    t =    12.40s Tap "editor.text" TextField
+    t =    12.40s     Wait for dev.local.NavigationStudy to idle
+    t =    12.57s     Find the "editor.text" TextField
+    t =    12.73s     Check for interrupting elements affecting "editor.text" TextField
+    t =    12.78s     Synthesize event
+    t =    13.07s     Wait for dev.local.NavigationStudy to idle
+    t =    13.11s Type 'original sample' into "editor.text" TextField
+    t =    13.11s     Wait for dev.local.NavigationStudy to idle
+    t =    13.49s     Find the "editor.text" TextField
+    t =    13.65s     Check for interrupting elements affecting "editor.text" TextField
+    t =    13.71s     Synthesize event
+    t =    14.17s     Wait for dev.local.NavigationStudy to idle
+    t =    14.20s Checking existence of `"editor.modeSettings" Button`
+    t =    14.24s Checking existence of `"editor.modeSettings" Button`
+    t =    14.28s Find the "editor.modeSettings" Button
+    t =    14.33s Tap "editor.modeSettings" Button
+    t =    14.33s     Wait for dev.local.NavigationStudy to idle
+    t =    14.33s     Find the "editor.modeSettings" Button
+    t =    14.37s     Check for interrupting elements affecting "editor.modeSettings" Button
+    t =    14.41s     Synthesize event
+    t =    14.70s     Wait for dev.local.NavigationStudy to idle
+    t =    14.70s Checking existence of `ScrollView (First Match)`
+    t =    14.76s Press ScrollView (First Match)[0.85, 0.48] for 0.1 seconds, then drag to ScrollView (First Match)[0.85, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    14.76s     Wait for dev.local.NavigationStudy to idle
+    t =    14.76s     Find the ScrollView (First Match)
+    t =    14.82s     Check for interrupting elements affecting ScrollView
+    t =    14.86s     Synthesize event
+    t =    14.86s         Find the ScrollView at {{0.0, 47.0}, {390.0, 797.0}}
+    t =    14.92s         Find the ScrollView at {{0.0, 47.0}, {390.0, 797.0}}
+    t =    14.98s         Find the ScrollView at {{0.0, 47.0}, {390.0, 797.0}}
+    t =    15.04s         Find the ScrollView at {{0.0, 47.0}, {390.0, 797.0}}
+    t =    15.11s         Find the ScrollView at {{0.0, 47.0}, {390.0, 797.0}}
+    t =    15.83s     Wait for dev.local.NavigationStudy to idle
+    t =    16.54s Waiting 5.0s for Keyboard (First Match) to not exist
+    t =    17.62s     Checking `Expect predicate `existsNoRetry == 0` for object Keyboard (First Match)`
+    t =    17.62s         Checking existence of `Keyboard (First Match)`
+    t =    17.70s Checking existence of `"settings.medsMode" Switch`
+    t =    17.73s Find the "settings.medsMode" Switch
+    t =    17.77s Tap "settings.medsMode" Switch
+    t =    17.77s     Wait for dev.local.NavigationStudy to idle
+    t =    17.77s     Find the "settings.medsMode" Switch
+    t =    17.80s     Check for interrupting elements affecting "settings.medsMode" Switch
+    t =    17.84s     Synthesize event
+    t =    18.12s     Wait for dev.local.NavigationStudy to idle
+    t =    19.43s Checking existence of `"Cancel" Button`
+    t =    19.46s Find the "Cancel" Button
+    t =    19.49s Tap "Cancel" Button
+    t =    19.49s     Wait for dev.local.NavigationStudy to idle
+    t =    19.49s     Find the "Cancel" Button
+    t =    19.51s     Check for interrupting elements affecting "Cancel" Button
+    t =    19.55s     Synthesize event
+    t =    19.84s     Wait for dev.local.NavigationStudy to idle
+    t =    20.16s Waiting 5.0s for "Resolve synthetic Meds draft" Alert to not exist
+    t =    21.24s     Checking `Expect predicate `existsNoRetry == 0` for object "Resolve synthetic Meds draft" Alert`
+    t =    21.24s         Checking existence of `"Resolve synthetic Meds draft" Alert`
+    t =    21.34s Waiting 5.0s for Keyboard (First Match) to exist
+    t =    22.41s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    22.41s         Checking existence of `Keyboard (First Match)`
+    t =    22.43s Type ' continued' into Target Application 'dev.local.NavigationStudy'
+    t =    22.43s     Wait for dev.local.NavigationStudy to idle
+    t =    22.43s     Find the Target Application 'dev.local.NavigationStudy'
+    t =    22.46s     Check for interrupting elements affecting "Navigation Study" Application
+    t =    22.50s     Synthesize event
+    t =    22.50s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    22.90s     Wait for dev.local.NavigationStudy to idle
+    t =    22.91s Find the "editor.text" TextField
+    t =    23.05s Checking existence of `"editor.keep" Button`
+    t =    23.09s Find the "editor.keep" Button
+    t =    23.14s Tap "editor.keep" Button
+    t =    23.14s     Wait for dev.local.NavigationStudy to idle
+    t =    23.14s     Find the "editor.keep" Button
+    t =    23.19s     Check for interrupting elements affecting "editor.keep" Button
+    t =    23.22s     Synthesize event
+    t =    23.52s     Wait for dev.local.NavigationStudy to idle
+    t =    23.89s Checking existence of `"Meds" Button`
+    t =    23.92s Tear Down
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft]' passed (24.182 seconds).
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testWarmOSLinkResolvesTheOpenDraftBeforeRouting]' started.
+    t =     0.00s Start Test at 2026-11-30 12:58:20.403
+    t =     0.01s Set Up
+    t =     0.01s Terminate dev.local.NavigationStudy:1836
+    t =     1.02s Open dev.local.NavigationStudy
+    t =     1.02s     Launch dev.local.NavigationStudy
+2026-11-30 12:58:21.422 xcodebuild[1791:1795655] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-11-30 12:58:21.422 xcodebuild[1791:1795655] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.23s         Setting up automation session
+    t =     3.42s         Wait for dev.local.NavigationStudy to idle
+    t =     4.64s Checking existence of `"layout.provisionalA" Button`
+    t =     4.67s Find the "layout.provisionalA" Button
+    t =     4.71s Tap "layout.provisionalA" Button
+    t =     4.71s     Wait for dev.local.NavigationStudy to idle
+    t =     4.71s     Find the "layout.provisionalA" Button
+    t =     4.72s     Check for interrupting elements affecting "layout.provisionalA" Button
+    t =     4.73s     Synthesize event
+    t =     5.02s     Wait for dev.local.NavigationStudy to idle
+    t =     5.07s Checking existence of `"global.add" Button`
+    t =     5.14s Find the "global.add" Button
+    t =     5.17s Tap "global.add" Button
+    t =     5.17s     Wait for dev.local.NavigationStudy to idle
+    t =     5.17s     Find the "global.add" Button
+    t =     5.20s     Check for interrupting elements affecting "global.add" Button
+    t =     5.22s     Synthesize event
+    t =     5.52s     Wait for dev.local.NavigationStudy to idle
+    t =     5.94s Checking existence of `"add.food" Button`
+    t =     5.97s Find the "add.food" Button
+    t =     6.01s Tap "add.food" Button
+    t =     6.01s     Wait for dev.local.NavigationStudy to idle
+    t =     6.01s     Find the "add.food" Button
+    t =     6.04s     Check for interrupting elements affecting "add.food" Button
+    t =     6.07s     Synthesize event
+    t =     6.37s     Wait for dev.local.NavigationStudy to idle
+    t =     6.51s Checking existence of `"editor.text" Any`
+    t =     6.69s Find the "editor.text" Any
+    t =     6.86s Tap "editor.text" TextField
+    t =     6.86s     Wait for dev.local.NavigationStudy to idle
+    t =     6.90s     Find the "editor.text" TextField
+    t =     7.04s     Check for interrupting elements affecting "editor.text" TextField
+    t =     7.10s     Synthesize event
+    t =     7.39s     Wait for dev.local.NavigationStudy to idle
+    t =     7.89s Type 'warm draft' into "editor.text" TextField
+    t =     7.89s     Wait for dev.local.NavigationStudy to idle
+    t =     7.89s     Find the "editor.text" TextField
+    t =     8.04s     Check for interrupting elements affecting "editor.text" TextField
+    t =     8.10s     Synthesize event
+    t =     8.46s     Wait for dev.local.NavigationStudy to idle
+    t =     8.58s Opening default application for URL prototype-nav://open/meds?enable=1
+    t =     8.60s     Wait for dev.local.NavigationStudy to idle
+    t =     9.69s Checking `Expect predicate `label CONTAINS "Unsupported study link"` for object "sheet.notice" Any`
+    t =     9.69s     Find the "sheet.notice" Any
+    t =     9.83s Find the "editor.text" TextField
+    t =     9.96s Checking existence of `"Resolve synthetic food draft" Alert`
+    t =    10.04s Opening default application for URL prototype-nav://open/history
+    t =    10.05s     Wait for dev.local.NavigationStudy to idle
+    t =    10.22s Checking existence of `"Cancel" Button`
+    t =    10.24s Find the "Cancel" Button
+    t =    10.26s Tap "Cancel" Button
+    t =    10.26s     Wait for dev.local.NavigationStudy to idle
+    t =    10.60s     Find the "Cancel" Button
+    t =    10.63s     Check for interrupting elements affecting "Cancel" Button
+    t =    10.67s     Synthesize event
+    t =    10.96s     Wait for dev.local.NavigationStudy to idle
+    t =    11.25s Waiting 5.0s for "Resolve synthetic food draft" Alert to not exist
+    t =    12.33s     Checking `Expect predicate `existsNoRetry == 0` for object "Resolve synthetic food draft" Alert`
+    t =    12.33s         Checking existence of `"Resolve synthetic food draft" Alert`
+    t =    12.42s Find the "editor.text" TextField
+    t =    12.56s Waiting 5.0s for Keyboard (First Match) to exist
+    t =    13.61s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    13.61s         Checking existence of `Keyboard (First Match)`
+    t =    13.62s Type ' kept' into Target Application 'dev.local.NavigationStudy'
+    t =    13.62s     Wait for dev.local.NavigationStudy to idle
+    t =    13.62s     Find the Target Application 'dev.local.NavigationStudy'
+    t =    13.65s     Check for interrupting elements affecting "Navigation Study" Application
+    t =    13.69s     Synthesize event
+    t =    13.69s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    14.01s     Wait for dev.local.NavigationStudy to idle
+    t =    14.01s Find the "editor.text" TextField
+    t =    14.14s Opening default application for URL prototype-nav://open/history
+    t =    14.15s     Wait for dev.local.NavigationStudy to idle
+    t =    14.25s Checking existence of `"Save for study session only" Button`
+    t =    14.28s Find the "Save for study session only" Button
+    t =    14.30s Tap "Save for study session only" Button
+    t =    14.30s     Wait for dev.local.NavigationStudy to idle
+    t =    14.64s     Find the "Save for study session only" Button
+    t =    14.65s     Check for interrupting elements affecting "Save for study session only" Button
+    t =    14.69s     Synthesize event
+    t =    14.98s     Wait for dev.local.NavigationStudy to idle
+    t =    16.28s Waiting 5.0s for "History" NavigationBar to exist
+    t =    17.37s     Checking `Expect predicate `existsNoRetry == 1` for object "History" NavigationBar`
+    t =    17.37s         Checking existence of `"History" NavigationBar`
+    t =    17.39s Find the "Me" Button
+    t =    17.40s Checking existence of `"Today" Button`
+    t =    17.42s Find the "Today" Button
+    t =    17.45s Tap "sun.max" Button
+    t =    17.45s     Wait for dev.local.NavigationStudy to idle
+    t =    17.45s     Find the "sun.max" Button
+    t =    17.47s     Check for interrupting elements affecting "sun.max" Button
+    t =    17.49s     Synthesize event
+    t =    17.78s     Wait for dev.local.NavigationStudy to idle
+    t =    19.52s Checking existence of `"today.food" Button`
+    t =    19.54s Find the "today.food" Button
+    t =    19.57s Tap "today.food" Button
+    t =    19.58s     Wait for dev.local.NavigationStudy to idle
+    t =    19.58s     Find the "today.food" Button
+    t =    19.60s     Check for interrupting elements affecting "today.food" Button
+    t =    19.62s     Synthesize event
+    t =    19.92s     Wait for dev.local.NavigationStudy to idle
+    t =    20.39s Find the "editor.text" TextField
+    t =    20.52s Tear Down
+Test Case '-[NavigationStudyUITests.NavigationStudyUITests testWarmOSLinkResolvesTheOpenDraftBeforeRouting]' passed (20.770 seconds).
+Test Suite 'NavigationStudyUITests' passed at 2026-11-30 12:58:41.173.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 44.952 (44.956) seconds
+Test Suite 'NavigationStudyUITests.xctest' passed at 2026-11-30 12:58:41.173.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 44.952 (44.956) seconds
+Test Suite 'Selected tests' passed at 2026-11-30 12:58:41.173.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 44.952 (44.957) seconds
+2026-11-30 12:58:41.466 xcodebuild[1791:1795655] [MT] IDETestOperationsObserverDebug: 49.832 elapsed -- Testing started completed.
+2026-11-30 12:58:41.466 xcodebuild[1791:1795655] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 12:58:41.466 xcodebuild[1791:1795655] [MT] IDETestOperationsObserverDebug: 49.832 sec, +49.832 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/wl-draft-message-independent.bbaUbU/regression.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

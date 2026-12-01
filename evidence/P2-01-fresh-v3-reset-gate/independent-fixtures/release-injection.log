@@ -1,0 +1,31 @@
+/tmp/p2-reset-enforcement-independent/ReleaseInjection.swift:4:55: error: extra argument 'injecting' in call
+2 | import ProtectedLocalStore
+3 | func api(repository: FencedGuestRepositoryV3, mutation: GuestLocalMutation) async throws {
+4 |  _ = try await repository.apply(mutation, injecting: .afterSave)
+  |                                                       `- error: extra argument 'injecting' in call
+5 |  try await repository.recordResetIntent(operationID: UUID(), injecting: .afterRename)
+6 | }
+
+/tmp/p2-reset-enforcement-independent/ReleaseInjection.swift:4:55: error: cannot infer contextual base in reference to member 'afterSave'
+2 | import ProtectedLocalStore
+3 | func api(repository: FencedGuestRepositoryV3, mutation: GuestLocalMutation) async throws {
+4 |  _ = try await repository.apply(mutation, injecting: .afterSave)
+  |                                                       `- error: cannot infer contextual base in reference to member 'afterSave'
+5 |  try await repository.recordResetIntent(operationID: UUID(), injecting: .afterRename)
+6 | }
+
+/tmp/p2-reset-enforcement-independent/ReleaseInjection.swift:5:74: error: extra argument 'injecting' in call
+3 | func api(repository: FencedGuestRepositoryV3, mutation: GuestLocalMutation) async throws {
+4 |  _ = try await repository.apply(mutation, injecting: .afterSave)
+5 |  try await repository.recordResetIntent(operationID: UUID(), injecting: .afterRename)
+  |                                                                          `- error: extra argument 'injecting' in call
+6 | }
+7 | 
+
+/tmp/p2-reset-enforcement-independent/ReleaseInjection.swift:5:74: error: cannot infer contextual base in reference to member 'afterRename'
+3 | func api(repository: FencedGuestRepositoryV3, mutation: GuestLocalMutation) async throws {
+4 |  _ = try await repository.apply(mutation, injecting: .afterSave)
+5 |  try await repository.recordResetIntent(operationID: UUID(), injecting: .afterRename)
+  |                                                                          `- error: cannot infer contextual base in reference to member 'afterRename'
+6 | }
+7 | 

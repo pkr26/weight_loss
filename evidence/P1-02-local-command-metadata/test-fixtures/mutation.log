@@ -1,0 +1,7 @@
+/tmp/p1-local-command-independent/negative-mutation.swift:3:14: error: cannot assign to property: 'deliveryScope' is a 'let' constant
+1 | import DomainTypes
+2 | func illegal(_ metadata: inout LocalCommandMetadata) {
+3 |     metadata.deliveryScope = .appSync
+  |              `- error: cannot assign to property: 'deliveryScope' is a 'let' constant
+4 | }
+5 | 

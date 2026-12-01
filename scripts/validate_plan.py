@@ -160,6 +160,7 @@ def main() -> int:
     requirements = unique_index(backlog["requirements"], "requirement")
     packages = unique_index(backlog["work_packages"], "work package")
     phases = unique_index(backlog["phases"], "phase")
+    phase_order = {pid: index for index, pid in enumerate(phases)}
     roles = set(backlog["roles"])
     states = set(backlog["work_states"])
     parity = {k for k, v in requirements.items() if v.get("kind") == "parity"}
@@ -201,6 +202,10 @@ def main() -> int:
                 if dep in packages:
                     require(packages[dep].get("mandatory") is True,
                             f"{wid} mandatory work is blocked by optional {dep}")
+                    dependency_phase = packages[dep]["phase_id"]
+                    if work["phase_id"] in phase_order and dependency_phase in phase_order:
+                        require(phase_order[dependency_phase] <= phase_order[work["phase_id"]],
+                                f"{wid} mandatory work depends on later-phase package {dep}")
         if work["state"] in {"ready", "in_progress", "implemented", "verified"}:
             for dep in work["depends_on"]:
                 if dep in packages:
@@ -218,9 +223,11 @@ def main() -> int:
         for path in work["specifications"]:
             require((ROOT / path).is_file(), f"{wid} missing specification {path}")
         for path in work["owned_areas"]:
-            if path.startswith("Packages/"):
-                parts = Path(path).parts
-                require(len(parts) <= 2 or parts[2] in {"Sources", "Tests"},
+            parts = Path(path).parts
+            require(not parts or parts[0] not in {"Apps", "Packages", "Backend", "project.yml"},
+                    f"{wid} production ownership must use frontend/ or backend/: {path}")
+            if parts[:2] == ("frontend", "Packages"):
+                require(len(parts) <= 3 or parts[3] in {"Sources", "Tests"},
                         f"{wid} SwiftPM target path omits Sources/Tests: {path}")
 
     def check_dag(nodes: dict, dependency_key: str, label: str, optional: bool = False) -> None:
@@ -377,7 +384,11 @@ def main() -> int:
     for key, count in expected_counts.items():
         require(backlog["counts"].get(key) == count, f"Backlog count mismatch: {key}")
 
-    documents = [ROOT / "README.md", ROOT / "AGENTS.md", *sorted((ROOT / "docs").rglob("*.md"))]
+    documents = [
+        ROOT / "README.md", ROOT / "AGENTS.md",
+        ROOT / "frontend/README.md", ROOT / "backend/README.md",
+        *sorted((ROOT / "docs").rglob("*.md")),
+    ]
     local_links = 0
     for document in documents:
         content = document.read_text()

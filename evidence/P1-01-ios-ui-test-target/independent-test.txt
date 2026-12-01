@@ -1,0 +1,50 @@
+Independent test: P1-01 UI-test target
+Result: GREEN for generating the project and running its current launch UI test
+Date: 2026-11-29
+Tester: independent agent /root/tester
+
+Fresh snapshot copied from frontend, then copied again excluding the project for
+regeneration. Snapshot and workspace files matched after execution. SHA-256:
+93d474c5a067190d566ce1537da9e4be7a0749d323159fa0e5b8b38ad67fd2c2  frontend/Apps/iOS/FastingApp/AppShellView.swift
+1573be0cc5c7196250f85ee07c414638a50615977cc0d05ecd55c23892ee8e80  frontend/Apps/iOS/FastingApp/FastingApp.swift
+1b1a0bc8ac5471d93172d1620e3d900198051e6c7f032180933cf7f632d526f0  frontend/Apps/iOS/FastingAppUITests/FastingAppLaunchTests.swift
+18cd77646dcf3783f999d448dfa0479fccb27da32521babed03db6bc636346a7  frontend/FastingApp.xcodeproj/project.pbxproj
+7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f  frontend/FastingApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+2f1f10ce2931c235bda94154016408eeaf2c16b890fe281671784cde32e3f17b  frontend/FastingApp.xcodeproj/xcshareddata/xcschemes/FastingApp.xcscheme
+512e9122ccf6599baec7d259b86e5c8fd8f24a286072bfa2bf2b2facca786474  frontend/README.md
+1aa0a394d2e20e71338aaf2e23649123617e9866c005029f33d10fea6e70fd30  frontend/project.yml
+
+Xcode 27.2 (27B52); XcodeGen 2.46.0 at
+/Users/tim/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen.
+Fresh iPhone 17e iOS 27.2 simulator (UDID 6540E8B9-9984-49EB-9375-C3937F3B3AF7).
+
+Commands (with $workdir as fresh temporary directory):
+rsync -a frontend/ "$workdir/frontend/"
+rsync -a --exclude FastingApp.xcodeproj "$workdir/frontend/" "$workdir/generated/"
+cd "$workdir/generated"
+/Users/tim/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/unpacked/xcodegen/bin/xcodegen generate
+xcrun simctl create <unique-name> com.apple.CoreSimulator.SimDeviceType.iPhone-17e com.apple.CoreSimulator.SimRuntime.iOS-27-2
+xcrun simctl boot "$sim_id"
+xcrun simctl bootstatus "$sim_id" -b
+xcodebuild -project FastingApp.xcodeproj -scheme FastingApp -destination "platform=iOS Simulator,id=$sim_id" -derivedDataPath "$workdir/DerivedData" -resultBundlePath "$workdir/Test.xcresult" CODE_SIGNING_ALLOWED=NO clean test
+xcrun xcresulttool get test-results summary --path "$workdir/Test.xcresult" --format json
+xcrun simctl shutdown "$sim_id"
+xcrun simctl delete "$sim_id"
+
+Results: All generated project files have identical paths and SHA-256 values to
+the snapshot. Xcode reported TEST SUCCEEDED. The xcresult summary saved beside
+this file independently reports Passed, 1 test passed, 0 failures, 0 skipped.
+The test launched the app and checked the welcome text, description, and
+navigation bar. The disposable simulator was deleted successfully and confirmed
+absent from simctl device listing. No other simulator was deleted.
+
+The test-run wrapper attempted to assign the reserved zsh variable `status`
+after xcodebuild had finished and thus exited with a shell error before writing
+its own exit-status file. The Xcode log explicitly reports TEST SUCCEEDED and
+the saved xcresult summary independently confirms the pass. Simulator cleanup
+still ran successfully. This wrapper error does not establish an xcodebuild
+process exit code and is recorded for transparency.
+
+Limitations: This one launch assertion is not complete product, device,
+accessibility, security, or phase acceptance testing. Test bundle is in the
+temporary run directory; the durable machine-readable summary is saved here.

@@ -1,0 +1,15 @@
+# Independent native test: food draft retained/saved status
+
+**Verdict: GREEN for the bounded native regression; campaign mutant `mut_ad36308b37a52b26` is killed.** The reviewed baseline passed and the exact mutant failed the visible retained/saved status assertions. This is one mutant result, not complete P0 mutation coverage or a phase-gate result.
+
+## Exact input and results
+
+The frozen native test source SHA-256 was `e2276d94e0980bf5a5d92d237ae0b6043d4af848a8a76ba3a2019015dce55347`. Baseline UI source SHA-256 was `fbc6c18ef6cd97842cd8c27e49431aef8d1b12e51c38983030d425208507cf0b`. I applied the campaign plan's exact byte-range replacement to an isolated copy; the mutant source SHA-256 matched the recorded `9d65ed5adc69bcd56d1814e00b956c82011c0984f8400b6b0beedfc711f3cc4b`. The only change swapped the dirty-versus-session-saved food status messages. The [exact diff](independent-fixtures/mutant.diff) and [mutation script](independent-fixtures/apply_campaign_mutant.py) are retained; shared source was not mutated.
+
+On a dedicated iPhone 17e iOS 27.2 simulator (24B8117), `testFoodDraftStatusDistinguishesRetainedAndSessionSaved` passed **1/1** on the baseline. It enters a synthetic food draft, keeps an unsaved edit, saves for the session, edits again, and verifies the visible retained/saved message at each stage. The exact mutant failed the test with six intended status assertions: expected retained was missing and saved was displayed after editing, expected saved was missing and retained was displayed after saving, and the edited-again state was reversed. The mutant command exited 65 because of these UI assertions, not a build or simulator error.
+
+Both the baseline app and UI-test runner were uninstalled before the mutant test. The installed baseline app matched its build (`abe08ed99f7268ade41a23f2a71667078db11f9f2ad53c0672798a7e5a5e6787`), and its installed test bundle matched the baseline test build (`ee434893e6203cf73cb805b3aa4e189d1224981d225e810e286ee22b4d6b24c1`). The newly installed mutant app matched its distinct build (`2318b508e3465abe98104209603685e5dedabfc1beae7b4292c4ddf464382169`) and the installed mutant test bundle matched its own build (`fb880768640d952b5535c566bc0b21ff3f6ec8f9ab32bf420f218378a962a0ea`).
+
+Neighboring baseline regressions `testGlobalAddPreservesDraftAcrossSupportedTabReturn` and `testWarmOSLinkResolvesTheOpenDraftBeforeRouting` passed **2/2** after another clean install. The baseline Navigation package host XCTest passed **1/1** (its invariant suite).
+
+Full logs, structured summaries, mutation diff, source, hashes and baseline/regression result bundles are retained in [independent-fixtures](independent-fixtures/). The independent full mutant result bundle is retained at `/tmp/wl-food-status-independent.RhiANA/mutant.xcresult`; its 120 MB media payload is not duplicated into the repository, while its complete log and structured failure result are retained there. The dedicated simulator was shut down, deleted and confirmed absent. Physical-device VoiceOver, other OS versions, complete mutation coverage and product requirement verification remain outside this result.

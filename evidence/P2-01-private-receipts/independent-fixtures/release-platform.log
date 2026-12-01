@@ -1,0 +1,6 @@
+/tmp/wl-guest-repo-independent.8BUopv/ReleasePlatformProbe.swift:3:138: error: extra argument 'syntheticDirectoryWithPlatformVerifier' in call
+1 | import Foundation
+2 | import ProtectedLocalStore
+3 | func noPlatformSeam(_ d: URL, _ i: GuestWorkspaceIdentity) throws { _ = try GuestLocalRepository(syntheticDirectoryWithPlatformVerifier: d, identity: i, mode: .createFresh) }
+  |                                                                                                                                          `- error: extra argument 'syntheticDirectoryWithPlatformVerifier' in call
+4 | 

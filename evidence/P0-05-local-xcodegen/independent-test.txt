@@ -1,0 +1,43 @@
+P0-05 independent XcodeGen and clean simulator build check
+2026-11-29, Phoenix time. macOS 27.0 (26A425), arm64.
+Xcode 27.2 (27B52), selected at /Applications/Xcode.app/Contents/Developer.
+iOS Simulator SDK 27.2, generic build destination.
+
+Verified against config/prototype-tools.lock.json before executing XcodeGen:
+- Release asset SHA-256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
+- Executable SHA-256: 8774da746668bc18fe74e54cbaf10f2631a1fb05947cd374179aa912f14f99db
+- The xcodegen/bin/xcodegen member inside the ZIP also hashes to the executable pin.
+- The pinned executable returned the exact version result: Version: 2.46.0
+
+Version command:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/zero-xcodegen-qualification.IAZhbTdOLB/xcodegen/bin/xcodegen --version
+
+The independent scratch copy of Prototypes/Navigation excluded the tracked
+Xcode project, Generated directory and build caches. The pinned tool generated
+all three checked outputs from project.yml. Each byte hash matched the repository's
+corresponding tracked output.
+
+Generation command:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/zero-xcodegen-qualification.IAZhbTdOLB/xcodegen/bin/xcodegen generate --spec /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-xcodegen-mvcuoq32/Navigation/project.yml --project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-xcodegen-mvcuoq32/Navigation
+
+Fresh generated output SHA-256:
+8ebe6dda1e78a52f4f717cc633f213f3f4cb32634479a5f83b3deedbcf9b105e  NavigationStudy.xcodeproj/project.pbxproj
+813391c2f83547f92965136472280a8a5cfc29de519159daecd228518c774668  NavigationStudy.xcodeproj/xcshareddata/xcschemes/NavigationStudy.xcscheme
+bd24b79818f6f437896da6986aa7fee0c13c66b25dbfdbe02e386e2d83a01b40  Generated/NavigationStudy-Info.plist
+
+Compile command:
+xcodebuild build -project /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-xcodegen-mvcuoq32/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination 'generic/platform=iOS Simulator' -derivedDataPath /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-xcodegen-mvcuoq32/DerivedData
+
+GREEN. xcodebuild exited 0 and reported BUILD SUCCEEDED. The output is a
+universal Mach-O executable with arm64 and x86_64 slices. The build logged
+that AppIntents metadata extraction was skipped because the synthetic study
+has no AppIntents.framework dependency.
+
+Local build log:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-xcodegen-mvcuoq32/xcodebuild.log
+Local app bundle:
+/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-study-independent-xcodegen-mvcuoq32/DerivedData/Build/Products/Debug-iphonesimulator/NavigationStudy.app
+
+The check built the isolated synthetic app without device or account access
+and made no tracked app or generated-project edits. CI, production toolchain
+and whole-phase qualification remain separate.

@@ -1,0 +1,31 @@
+P0-06 system appearance independent Release chooser check
+2026-11-29 | macOS 27.0 (26A425) | Xcode 27.2 (27B52)
+Disposable iPhone 17e | iOS Simulator 27.2 (24B8117) | EC828065-E1D2-403A-A024-3B0DCD7A4D1A
+
+GREEN for system appearance on the prototype chooser. The Light screenshot
+shows a white surface and black text. Both Dark captures show the same chooser
+with a black surface, white text and dark button fills. Screenshots were
+inspected visually and are the untouched simulator PNGs at 1170 × 2532 px.
+
+The live system switch kept PID 6250 active. A terminate and fresh launch
+produced PID 6727 while system appearance remained Dark. The install
+byte-matched the staged Release executable and plist. The test launched the
+app directly with system appearance and supplied no app-specific override.
+
+Installed app /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-dark-end-implementation.pi6GBaFmMX/ReleaseDerivedData/Build/Products/Release-iphonesimulator/NavigationStudy.app
+0c47bfa5707e6c9c54f2b7541857f19be9b38df38e37d1bce38a5f2de8cb44c3  NavigationStudy
+bf48ca50f0b14504f1da8bfed513e94d8d5333440d44125db2149d82940d2f29  Info.plist
+
+Exact commands, mode queries and process evidence in independent-transcript.txt.
+Scratch script and raw captures /var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/navigation-independent-release-appearance.6rbQVOi4SL
+The disposable simulator was shut down and deleted, and absence was checked.
+
+This measures the chooser in the named simulator. Largest Dynamic Type End
+continues to use its separate Debug visual fixture. Physical-device behavior,
+VoiceOver and quantitative contrast remain outside this evidence.
+
+Evidence SHA-256
+b2c290686eef5e405d46c42037717fc3189c8b45ebfeda68ff33d1f55789ca58  independent-transcript.txt
+f36f86726f4d1df1f7a43fca16dffdfcb52767320bced982eb892ecc57392548  independent-light.png
+b8d683d066656e7edf80f3c9b13bd0bbe17aecc3d3c879466d6944a6195aca47  independent-live-dark.png
+b8d683d066656e7edf80f3c9b13bd0bbe17aecc3d3c879466d6944a6195aca47  independent-cold-dark.png
