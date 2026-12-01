@@ -367,6 +367,36 @@ final class NavigationStudyUITests: XCTestCase {
         try expectLabel(app.staticTexts["Earlier sample day · no entry recorded"], contains: "no entry", in: app)
     }
 
+    func testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft() throws {
+        let app = try launchFreshStudy()
+        defer { finishStudy(app) }
+        try resetStudy(app)
+        try openSection(app, id: "study.comeback", title: "Return or continue a sample break", anchor: "study.receipt.status")
+
+        let previewTitles = ["Today preview", "Reminder preview · nothing scheduled", "Coach preview · no model or advice"]
+        for title in previewTitles {
+            XCTAssertTrue(app.staticTexts["\(title): return card offered"].exists,
+                          "\(title) must show that a return is offered before a choice")
+        }
+
+        try tap(app.buttons["study.comeback.break"], in: app, requireScrollInterior: true)
+        let continuedBreak = app.staticTexts["Continue a sample break; restrictive prompts stay hidden"]
+        try reveal(continuedBreak, in: app)
+        let food = app.buttons["Try the existing sample food draft"]
+        XCTAssertFalse(food.exists, "Continuing a break must not offer the small-step food action")
+        for title in previewTitles {
+            XCTAssertTrue(app.staticTexts["\(title): return card not repeated"].exists,
+                          "\(title) must stop offering the card after a choice")
+        }
+
+        try tap(app.buttons["Voluntarily choose one small step instead"], in: app, requireScrollInterior: true)
+        try reveal(app.staticTexts["One small sample action chosen"], in: app)
+        try tap(food, in: app, requireScrollInterior: true)
+        XCTAssertTrue(app.staticTexts["Synthetic food draft"].waitForExistence(timeout: 5))
+        XCTAssertTrue(node(app, "editor.text").exists)
+        try tap(app.buttons["editor.keep"], in: app)
+    }
+
     func testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch() throws {
         let app = try launchFreshStudy()
         defer { finishStudy(app) }
