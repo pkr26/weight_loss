@@ -1,0 +1,55 @@
+{
+  "confirmed_actual_evidence": {
+    "image_source_deriver": "/nix/store/xq06h5d0p953jk1ng3xjw0djyani96hz-source.drv",
+    "inline_pgTAP_notices": {
+      "1.3.1": {
+        "excerpt_sha256": "e8477c23e6a4addfd955ed5cf959da217bd29ebff1b030831ac9f23efaba802c",
+        "lines": [
+          94,
+          113
+        ]
+      },
+      "1.3.3": {
+        "excerpt_sha256": "e8477c23e6a4addfd955ed5cf959da217bd29ebff1b030831ac9f23efaba802c",
+        "lines": [
+          94,
+          113
+        ]
+      }
+    },
+    "nar_cache_deriver": "cb1mqcdgpz8cwk4ymjlm78s11lw6s9b4-source.drv",
+    "notice_files": 29,
+    "observed_initial_200_count": 26,
+    "original_404_count": 2,
+    "safe_cache_compressed_bytes": 3376,
+    "safe_cache_nar_bytes": 10416,
+    "source_trees": 28
+  },
+  "false_accepts_or_boundary_abort": {
+    "TAR excessive nested tree": "unhandled RecursionError",
+    "boolean exit and floating status/exit accepted": "both recovery rows accepted",
+    "unexpected-fixed-output-references": "source_tree_verified",
+    "wrong-compressed-object-url-slug": "source_tree_verified"
+  },
+  "full_real_replay_byte_identical": true,
+  "notice_archive_sha256": "59476393efa61ccbf8acafacc5332aacb4ba7199b4fad6bc470a60cc8e754201",
+  "passing_negative_controls": {
+    "NAR name NUL": "Invalid or unsorted Nix archive entry",
+    "NAR name dotdot": "Invalid or unsorted Nix archive entry",
+    "NAR name empty": "Invalid or unsorted Nix archive entry",
+    "NAR name slash": "Invalid or unsorted Nix archive entry",
+    "NAR names duplicate": "Invalid or unsorted Nix archive entry",
+    "NAR names out of order": "Invalid or unsorted Nix archive entry",
+    "NAR nonzero magic padding": "Nix archive has nonzero field padding",
+    "NAR trailing bytes": "Trailing data after Nix archive",
+    "NAR truncated token": "Nix archive field exceeds its bounds"
+  },
+  "report_sha256": "a8a84d7179d214610c1cc86b22ef1c8506bb1407bb25deddb66a80be5b65a584",
+  "revision": "e4b41188045aa0b74b9b2b555aa98f60b1a345fc",
+  "role": "independent code review",
+  "scope": "Cached acquisition and Nix tree/notice correspondence. No network, derivation evaluation, recipe execution, repository writes, or release conclusion.",
+  "timestamp_utc": "2026-12-01T23:29:57.510061+00:00",
+  "tree": "a6be5dfb73f1a13e8e0620994f0c11fa6f8a3451",
+  "verdict": "RED",
+  "verifier_sha256": "4c012e79ecc40c6f999d3ed4126cb331f22e72872f12b4b34eb9826fe57fc3cf"
+}

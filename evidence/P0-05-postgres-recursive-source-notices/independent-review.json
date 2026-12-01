@@ -1,0 +1,69 @@
+{
+  "confirmed_actual_evidence": {
+    "image_source_deriver": "/nix/store/xq06h5d0p953jk1ng3xjw0djyani96hz-source.drv",
+    "inline_pgTAP_notices": {
+      "1.3.1": {
+        "excerpt_sha256": "e8477c23e6a4addfd955ed5cf959da217bd29ebff1b030831ac9f23efaba802c",
+        "lines": [
+          94,
+          113
+        ]
+      },
+      "1.3.3": {
+        "excerpt_sha256": "e8477c23e6a4addfd955ed5cf959da217bd29ebff1b030831ac9f23efaba802c",
+        "lines": [
+          94,
+          113
+        ]
+      }
+    },
+    "nar_cache_deriver": "cb1mqcdgpz8cwk4ymjlm78s11lw6s9b4-source.drv",
+    "notice_files": 29,
+    "observed_initial_200_count": 26,
+    "original_404_count": 2,
+    "safe_cache_compressed_bytes": 3376,
+    "safe_cache_nar_bytes": 10416,
+    "source_trees": 28
+  },
+  "full_real_replay_byte_identical": true,
+  "initial_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-recursive-source-notices-review.6ce3Ztii/independent-code-review.json",
+  "negative_control_count": 27,
+  "notice_archive_sha256": "59476393efa61ccbf8acafacc5332aacb4ba7199b4fad6bc470a60cc8e754201",
+  "passing_negative_controls": {
+    "NAR excessive depth 128": "Nix archive tree depth unsupported",
+    "NAR name NUL": "Invalid or unsorted Nix archive entry",
+    "NAR name dotdot": "Invalid or unsorted Nix archive entry",
+    "NAR name empty": "Invalid or unsorted Nix archive entry",
+    "NAR name slash": "Invalid or unsorted Nix archive entry",
+    "NAR names duplicate": "Invalid or unsorted Nix archive entry",
+    "NAR names out of order": "Invalid or unsorted Nix archive entry",
+    "NAR nonzero magic padding": "Nix archive has nonzero field padding",
+    "NAR trailing bytes": "Trailing data after Nix archive",
+    "NAR truncated token": "Nix archive field exceeds its bounds",
+    "TAR excessive depth 1030": "unavailable",
+    "TAR excessive depth 129": "unavailable",
+    "contradictory fixed-source outputHash": "Unsupported or changed recursive source recipe",
+    "contradictory fixed-source outputHashAlgo": "Unsupported or changed recursive source recipe",
+    "contradictory fixed-source outputHashMode": "Unsupported or changed recursive source recipe",
+    "different-NarHash": "Nix cache descriptor differs from the frozen source",
+    "duplicate-URL-field": "Nix cache descriptor differs from the frozen source",
+    "recovery typed field vv4rh3qapqasiki1gbg1aaywxw1p9s5w False ['body_bytes']": "Unapproved source recovery observation",
+    "recovery typed field vv4rh3qapqasiki1gbg1aaywxw1p9s5w False ['body_sha256']": "Unapproved source recovery observation",
+    "recovery typed field vv4rh3qapqasiki1gbg1aaywxw1p9s5w False ['exit']": "Recovery record is inconsistent with the original request",
+    "recovery typed field vv4rh3qapqasiki1gbg1aaywxw1p9s5w False ['status']": "Recovery record is inconsistent with the original request",
+    "recovery typed field z7c2kqbk0jk2f1hknycri991q5zpbv8a False ['body_bytes']": "Unapproved source recovery observation",
+    "recovery typed field z7c2kqbk0jk2f1hknycri991q5zpbv8a True ['exit']": "Recovery record is inconsistent with the original request",
+    "recovery typed field z7c2kqbk0jk2f1hknycri991q5zpbv8a True ['status']": "Recovery record is inconsistent with the original request",
+    "unexpected-fixed-output-references": "Nix cache descriptor differs from the frozen source",
+    "unsafe-cache-deriver": "Nix cache descriptor differs from the frozen source",
+    "wrong-compressed-object-url-slug": "Nix cache descriptor differs from the frozen source"
+  },
+  "report_sha256": "4c3578b6d4f95f217ce421ba7ce42ce028f0a9c1e55246c7aece44d64a1b6e51",
+  "revision": "b24f995329245f67d4bb5a0e3a8b0905079d0db9",
+  "role": "independent code review",
+  "scope": "Cached acquisition and Nix tree/notice correspondence. No network, derivation evaluation, recipe execution, repository writes, or release conclusion.",
+  "timestamp_utc": "2026-12-01T23:33:31.447134+00:00",
+  "tree": "53e92d00742ac64c48223f2ab0fb070891ab74e6",
+  "verdict": "GREEN",
+  "verifier_sha256": "74b1f324e3a6df8bb91ebd4ba9ee6365d312c9ec5228495f58e74733235e9409"
+}

@@ -11,9 +11,11 @@ files. The reviewer passed 33 negative controls.
 Twenty-two public source downloads and the previously verified
 PostgreSQL release archive matched their locked flat hashes. The
 archive preserves 38 root files and four ACL and Attr files in their
-direct documentation directories. Complete patched-package license
-attribution, recursive sources and distribution notices remain open.
+direct documentation directories. A separate replay verifies all 28
+recursive sources. Complete patched-package license attribution and
+distribution notices remain open.
 [Source notice artifacts](../../evidence/P0-05-postgres-flat-source-notices/README.md)
+· [Recursive source notices](P0-05-postgres-recursive-source-notices.md)
 
 The earlier verifiers accepted malformed stream endings, incompatible
 archive paths and repeated owner identities. The final replay checks
