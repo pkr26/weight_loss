@@ -9,16 +9,18 @@ positive control on each cache returned its expected descriptor.
 [Survey receipt](observations.json.gz)
 · [Exact image source coordinates](../P0-05-postgres-nix-source-coordinates/verification.json.gz)
 
-The receipt retains response codes, body lengths, hashes and bytes for
-all 114 completed requests, including the positive controls. Its
+The receipt retains response codes, selected transfer headers, body
+lengths, hashes and bytes for all 114 completed requests. Its
 uncompressed SHA-256 is
-`19966f5bcf17d15932d4776a0de9abbb61be26671d9c4ece95032238200a2e38`.
+`659ed236a727ccc8d8c20130583ad448212261c2460e95715bbadf0bd0a3731d`.
+The lookup checks each path and the XZ object URL against its descriptor.
 The 25 candidates describe store objects for later recipe verification.
 Source license attribution and cache signature verification for these
 recipes remain pending.
 
-Replay from the repository root with the system curl and a network
-connection. The live result records its own timestamps and cache status.
+Replay from the repository root with system curl 8.4.0 or newer and a
+network connection. The recorded survey used curl 8.7.1. The live result
+records its own timestamps and cache status.
 
 ```sh
 python3 -I -B -S evidence/P0-05-postgres-missing-derivations/discover.py
