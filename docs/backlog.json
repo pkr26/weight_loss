@@ -4279,6 +4279,7 @@
         "evidence/P0-05-edge-registry-upstream-notices/independent-test.json",
         "evidence/P0-05-edge-git-notices/independent-test.json",
         "evidence/P0-05-edge-rust-toolchain-notices/independent-test.json",
+        "evidence/P0-05-edge-rust-vendored/independent-test.json",
         "evidence/P0-05-python-after-repairs/completed-components.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
@@ -4287,6 +4288,13 @@
       "security_control_ids": [],
       "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. The superseded 66-candidate run retained 15 outcomes and no score. The current 67-candidate run advanced past its baseline gate and completed 29 test profiles. Its terminal results and independent full-phase mutation qualification are pending. The independent stock run passed 29/29 and the vertical-sizing survivor remains in scope. Hosted Apple CI, the minimum Apple simulator runtime, and remaining bundled PostgreSQL and Edge attribution and notices are open.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-edge-rust-vendored",
+          "scope": "Nine checksum-verified registry archives, 54 remapped Rust source-line matches, and seven unresolved alternate Cargo paths with exact conditional compiler-runtime source configuration excerpts.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-edge-rust-vendored/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-edge-rust-vendored.md"
+        },
         {
           "task_id": "P0-05-edge-rust-toolchain-notices",
           "scope": "Six Rust 1.82.0 source witnesses, seven Cargo manifests in the checksum-verified source release and 11 exact Git-bound notices. Detached file bytes were checked and publisher signature authentication remains open, along with full attribution and image notice delivery.",

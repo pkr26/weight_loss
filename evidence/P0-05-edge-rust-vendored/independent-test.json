@@ -1,0 +1,269 @@
+{
+  "actualCacheHits": 8,
+  "actualFetchReacquired": [
+    "compiler_builtins-0.1.123"
+  ],
+  "byteIdenticalOfflineReplay": true,
+  "compilerBlockControls": [
+    {
+      "capturedExactBlocks": {
+        "compiler_call": {
+          "bytes": 326,
+          "lineRange": [
+            59,
+            65
+          ],
+          "sha256": "bc147c93c943c2915e4f41240a7924e9ec5422f481ca3f0ab049d5bedfd699d4"
+        },
+        "source": {
+          "bytes": 973,
+          "lineRange": [
+            591,
+            609
+          ],
+          "sha256": "c39794500ddbcb9c929be0ea4525dd6377b6704b8eca7545e823a425b54398eb"
+        }
+      },
+      "externalRootActuallyUsedVerified": false,
+      "identity": "compiler_builtins-0.1.114",
+      "independentNegativeControls": {
+        "duplicate-compiler-call-marker": "Expected a single external compiler runtime source block for compiler_builtins-0.1.114",
+        "missing-lib-builtins-end": "Expected a single external compiler runtime source block for compiler_builtins-0.1.114",
+        "missing-prefix-remap": "Compiler runtime source remap is absent for compiler_builtins-0.1.114",
+        "missing-root-block-begin": "Expected a single external compiler runtime source block for compiler_builtins-0.1.114",
+        "removed-conditional-c-feature": "Expected a single external compiler runtime source block for compiler_builtins-0.1.114"
+      }
+    },
+    {
+      "capturedExactBlocks": {
+        "compiler_call": {
+          "bytes": 331,
+          "lineRange": [
+            67,
+            73
+          ],
+          "sha256": "fe8880ee25c9127b32863608ed348b4afd8d66e0c74e87ebf017a0a42f501f91"
+        },
+        "source": {
+          "bytes": 973,
+          "lineRange": [
+            597,
+            615
+          ],
+          "sha256": "c39794500ddbcb9c929be0ea4525dd6377b6704b8eca7545e823a425b54398eb"
+        }
+      },
+      "externalRootActuallyUsedVerified": false,
+      "identity": "compiler_builtins-0.1.123",
+      "independentNegativeControls": {
+        "duplicate-compiler-call-marker": "Expected a single external compiler runtime source block for compiler_builtins-0.1.123",
+        "missing-lib-builtins-end": "Expected a single external compiler runtime source block for compiler_builtins-0.1.123",
+        "missing-prefix-remap": "Compiler runtime source remap is absent for compiler_builtins-0.1.123",
+        "missing-root-block-begin": "Expected a single external compiler runtime source block for compiler_builtins-0.1.123",
+        "removed-conditional-c-feature": "Expected a single external compiler runtime source block for compiler_builtins-0.1.123"
+      }
+    }
+  ],
+  "documentedOfflineReplaySHA256": "c774f43e3fc0b65a529bee569ec55fc2d4dbf2b14053d4a957726190614d1bb0",
+  "exactOfflineReplayExit": 0,
+  "exactRevision": "e59feff0cc6427ec5eb47a0f78dee8a81afa6134",
+  "findings": [],
+  "independentControls": [
+    {
+      "case": "index-hash",
+      "diagnostic": "Digest mismatch for registry-index-records.json.gz",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "builder-hash",
+      "diagnostic": "Digest mismatch for rust-builder.rs.gz",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "edge-lock-hash",
+      "diagnostic": "Digest mismatch for Cargo.lock.gz",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "witness-hash",
+      "diagnostic": "Digest mismatch for witnesses.json.gz",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "rust-release-archive-hash",
+      "diagnostic": "Cargo.lock checksum mismatch for rust-src-1.82.0.tar.xz",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "actual-sparse-only-package-archive-hash",
+      "diagnostic": "Cargo.lock checksum mismatch for compiler_builtins-0.1.114.crate",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "reversed-interval",
+      "diagnostic": "Selected Rust path is outside the executable witness scope for /rust/deps/addr2line-0.22.0/src/function.rs",
+      "status": "PASS"
+    },
+    {
+      "case": "outside-elf-text",
+      "diagnostic": "Selected Rust path is outside the executable witness scope for /rust/deps/addr2line-0.22.0/src/function.rs",
+      "status": "PASS"
+    },
+    {
+      "case": "detached-witness-path",
+      "diagnostic": "Selected Rust path is outside the executable witness scope for /rust/deps/addr2line-0.22.0/src/function.rs",
+      "status": "PASS"
+    },
+    {
+      "alternateStillSeparate": 7,
+      "case": "out-of-range-source-line-retained-unresolved",
+      "noticeStatus": "line_absent_from_registry_source",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-library-lock-checksum",
+      "diagnostic": "Rust remapped path has no matching checksum in the library lock for addr2line-0.22.0",
+      "status": "PASS"
+    },
+    {
+      "case": "dropped-vendor-witness-count",
+      "diagnostic": "Selected Rust code witness inventory differs",
+      "status": "PASS"
+    }
+  ],
+  "independentRegistryAndArchiveChecks": {
+    "allNineArchiveAndFreshSparseIndexChecks": {
+      "addr2line-0.22.0": {
+        "archiveSHA256": "6e4503c46a5c0c7844e948c9a4d6acd9f50cccb4de1c48eb9e291ea17470c678",
+        "edgeLock": false,
+        "noticeCount": 2,
+        "publishedIndexScope": "0.22.0",
+        "rustLibraryLock": true,
+        "sparseURL": "https://index.crates.io/ad/dr/addr2line"
+      },
+      "compiler_builtins-0.1.114": {
+        "archiveSHA256": "eb58b199190fcfe0846f55a3b545cd6b07a34bdd5930a476ff856f3ebcc5558a",
+        "edgeLock": false,
+        "noticeCount": 1,
+        "publishedIndexScope": "0.1.114",
+        "rustLibraryLock": false,
+        "sparseURL": "https://index.crates.io/co/mp/compiler_builtins"
+      },
+      "compiler_builtins-0.1.123": {
+        "archiveSHA256": "b47fcbecb558bdad78c7d3a998523c60a50dd6cd046d5fe74163e309e878fff7",
+        "edgeLock": false,
+        "noticeCount": 1,
+        "publishedIndexScope": "0.1.123",
+        "rustLibraryLock": true,
+        "sparseURL": "https://index.crates.io/co/mp/compiler_builtins"
+      },
+      "gimli-0.29.0": {
+        "archiveSHA256": "40ecd4077b5ae9fd2e9e169b102c6c330d0605168eb0e8bf79952b256dbefffd",
+        "edgeLock": false,
+        "noticeCount": 2,
+        "publishedIndexScope": "0.29.0",
+        "rustLibraryLock": true,
+        "sparseURL": "https://index.crates.io/gi/ml/gimli"
+      },
+      "hashbrown-0.14.5": {
+        "archiveSHA256": "e5274423e17b7c9fc20b6e7e208532f9b19825d82dfd615708b70edd83df41f1",
+        "edgeLock": true,
+        "noticeCount": 2,
+        "publishedIndexScope": "0.14.5",
+        "rustLibraryLock": true,
+        "sparseURL": "https://index.crates.io/ha/sh/hashbrown"
+      },
+      "libc-0.2.158": {
+        "archiveSHA256": "d8adc4bb1803a324070e64a98ae98f38934d91957a99cfb3a43dcbc01bc56439",
+        "edgeLock": false,
+        "noticeCount": 2,
+        "publishedIndexScope": "0.2.158",
+        "rustLibraryLock": true,
+        "sparseURL": "https://index.crates.io/li/bc/libc"
+      },
+      "memchr-2.5.0": {
+        "archiveSHA256": "2dffe52ecf27772e601905b7522cb4ef790d2cc203488bbd0e2fe85fcb74566d",
+        "edgeLock": false,
+        "noticeCount": 3,
+        "publishedIndexScope": "2.5.0",
+        "rustLibraryLock": true,
+        "sparseURL": "https://index.crates.io/me/mc/memchr"
+      },
+      "miniz_oxide-0.7.4": {
+        "archiveSHA256": "b8a240ddb74feaf34a79a7add65a741f3167852fba007066dcac1ca548d89c08",
+        "edgeLock": false,
+        "noticeCount": 4,
+        "publishedIndexScope": "0.7.4",
+        "rustLibraryLock": true,
+        "sparseURL": "https://index.crates.io/mi/ni/miniz_oxide"
+      },
+      "object-0.36.2": {
+        "archiveSHA256": "3f203fa8daa7bb185f760ae12bd8e097f63d17041dcdcaf675ac54cdf863170e",
+        "edgeLock": false,
+        "noticeCount": 2,
+        "publishedIndexScope": "0.36.2",
+        "rustLibraryLock": true,
+        "sparseURL": "https://index.crates.io/ob/je/object"
+      }
+    },
+    "builderLines": [
+      597,
+      615
+    ],
+    "builderSourceSHA256": "9c72859ac1877886822bcfa98ca6e1d464c7297cc583e5ed7021f8b3ef4691e0",
+    "cases": {
+      "alternate_cargo_paths": 7,
+      "rust_remapped_paths": 54
+    },
+    "confirmedGitBlobIDs": {
+      "library/Cargo.lock": "54ad052c52322be0425795b006ff7799e4bbb8c8",
+      "src/bootstrap/src/core/builder.rs": "ff0d1f3a725d2bfd37c3f3572a136ef7997f55dd"
+    },
+    "distinctEdgeHashbrownWitness": "/usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/hashbrown-0.14.5/src/raw/mod.rs",
+    "independentBuildScriptChecks": {
+      "compiler_builtins-0.1.114": {
+        "branchCondition": "c enabled and mangled-names disabled",
+        "configLines": [
+          591,
+          609
+        ],
+        "configSnippetSHA256": "c39794500ddbcb9c929be0ea4525dd6377b6704b8eca7545e823a425b54398eb",
+        "configSourceSHA256": "666c050a52920a8eda20d9d2f2e645cb09660d5c17ce549c233a05c53ae6799b",
+        "externalRuntimeRootProven": false,
+        "featureGateLine": 59,
+        "gateSHA256": "26d2b6e5c1eaeb32b7d959a9430148ee08500bbb107c4a2f32db28676e4b1b6a"
+      },
+      "compiler_builtins-0.1.123": {
+        "branchCondition": "c enabled and mangled-names disabled",
+        "configLines": [
+          597,
+          615
+        ],
+        "configSnippetSHA256": "c39794500ddbcb9c929be0ea4525dd6377b6704b8eca7545e823a425b54398eb",
+        "configSourceSHA256": "b279dc902e1c7763dd212f44194307a93a23dac83003f2a45c784803dc0af72d",
+        "externalRuntimeRootProven": false,
+        "featureGateLine": 67,
+        "gateSHA256": "57f0268b05df7096f90f7b85942af8f13b85fa46e973e5c9fc29bb1064b48d41"
+      }
+    },
+    "noticeBlobCount": 14,
+    "noticeCandidateCount": 19,
+    "releaseGitCommit": "f6e511eec7342f59a25f7c0534f1dbea00d01b14",
+    "releaseGitRootTree": "5bc5ad65de78b5992db29ddde10900159d5436e5"
+  },
+  "networkDeniedDuringOfflineReplay": true,
+  "priorReceipt": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-rust-vendored-independent.87zkt9pF/independent-exact-verdict.json",
+    "sha256": "8c1f871ec7ded4674d0b24b85666cc6fe24a82a7ec9b999a9cb677aac72f9957"
+  },
+  "reportSHA256": "0e1dfb06a47904cb79ffc98246db2c6c65cb8a99925f9868e7b561e3fe106c80",
+  "scope": "Source package and notice correspondence, separately preserving alternate compiler builtins paths. External compiler runtime root, complete linked attribution, and notice delivery in the image remain open. No shared source edits, native activity, devices or containers.",
+  "verdict": "GREEN",
+  "verifierSHA256": "e10910046a39fc9447fc04af746562f13cde4df7d2afdbaa3857c14ac25dfb7f"
+}
