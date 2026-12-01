@@ -1,0 +1,161 @@
+{
+  "executable_sha256": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9",
+  "sources": {
+    "rusty-v8": {
+      "revision": "57d783ad71294f2677394e2aaf2db1ae162c16d0",
+      "tree": "fa9fb9bc339e17672304fe97d4c260f99fce0073",
+      "trees_checked": 24,
+      "code_witness": {
+        "kind": "rust",
+        "address": 5553924,
+        "end_address": 5553940,
+        "line": 92,
+        "compilation_unit": 35518933,
+        "file": "/usr/local/cargo/git/checkouts/rusty_v8-aefd17825652ee00/57d783a/src/V8.rs"
+      },
+      "notices": {
+        "LICENSE": {
+          "role": "root",
+          "observed_terms": "MIT",
+          "bytes": 1078,
+          "git_blob_sha1": "5a671244de937cfc449c42d48da7867e4f0a7852",
+          "sha256": "1c6356fb751d45f0c53093ebf8a7f5e580e802f51999178e19d60f3ec39e147d"
+        }
+      }
+    },
+    "v8": {
+      "revision": "44f1318d97f3588f3e5900b4896765cb51d4d757",
+      "tree": "a07dc45a80ea11c8a2fc0ce804475bba34fc65f0",
+      "trees_checked": 1,
+      "code_witness": {
+        "kind": "native",
+        "member": "embedded.o",
+        "symbol": "Builtins_Abort",
+        "linked_address": 64425312,
+        "linked_file_offset": 64425312,
+        "code_sha256": "c97076176f8a08575f95364a02a3579372c209db79f2eca26e0ca2d587b7bbff"
+      },
+      "notices": {
+        "LICENSE": {
+          "role": "root",
+          "observed_terms": "BSD-3-Clause for V8-owned code and references to other notices",
+          "bytes": 3098,
+          "git_blob_sha1": "f665c480d2c169427b4104806fef7a6e3937e38a",
+          "sha256": "81680185f0cb339021e3b73714499264de72f33b17cfdb0c14f400de6d95cf0e"
+        },
+        "LICENSE.v8": {
+          "role": "additional",
+          "observed_terms": "Earlier V8 BSD-3-Clause notice",
+          "bytes": 1527,
+          "git_blob_sha1": "933718a9ef9dae4cb4afa56e490211760d8a949f",
+          "sha256": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca"
+        },
+        "LICENSE.fdlibm": {
+          "role": "additional",
+          "observed_terms": "SunSoft fdlibm preservation notice",
+          "bytes": 250,
+          "git_blob_sha1": "b54cb52278e1847b4f9faa1db09d6b526cd3ddc6",
+          "sha256": "e7115e18444dae09d17f361ddc365fb1d342640fe500796209c63f7c80dfae10"
+        },
+        "LICENSE.strongtalk": {
+          "role": "additional",
+          "observed_terms": "Sun Strongtalk BSD-3-Clause notice",
+          "bytes": 1482,
+          "git_blob_sha1": "9bd62e4f231a357d47073bdece85373325dd732f",
+          "sha256": "6a585a9f466654abc8fc0829d56b1bc987e3a073d31faa03bba37d33640a23cd"
+        }
+      }
+    },
+    "icu": {
+      "revision": "9408c6fd4a39e6fef0e1c4077602e1c83b15f3fb",
+      "tree": "f08b259ecf961bb47d54e61e6e36ebf6142de4bf",
+      "trees_checked": 1,
+      "code_witness": {
+        "kind": "native",
+        "member": "ustring.o",
+        "symbol": "u_countChar32_74",
+        "linked_address": 63527824,
+        "linked_file_offset": 63527824,
+        "code_sha256": "57f843896cd669740aee1731435cbc49298d638b362b8e194087d0895effb3c0"
+      },
+      "notices": {
+        "LICENSE": {
+          "role": "root",
+          "observed_terms": "Unicode License V3 and included downstream software and data notices",
+          "bytes": 25185,
+          "git_blob_sha1": "9f54372febca06e134bbc9d4700a1ebfeda13843",
+          "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee"
+        }
+      }
+    },
+    "libcxx": {
+      "revision": "50ab693ecb611942ce4440d8c9ed707ee65ed5e8",
+      "tree": "1f22239d332ee5eec1280667d6996ce27ac7d7cb",
+      "trees_checked": 1,
+      "code_witness": {
+        "kind": "native",
+        "member": "locale.o",
+        "symbol": "_ZNKSt4__Cr5ctypeIcE8do_widenEPKcS3_Pc",
+        "linked_address": 56531020,
+        "linked_file_offset": 56531020,
+        "code_sha256": "5b754e852f18d625950377477b7cf44ff567d5e8aed986250fcf480bfae03269"
+      },
+      "notices": {
+        "LICENSE.TXT": {
+          "role": "root",
+          "observed_terms": "Apache-2.0 with LLVM exceptions and included legacy and third-party notices",
+          "bytes": 16703,
+          "git_blob_sha1": "e159d283443f92ac78b964d2bccebe8f95d5d445",
+          "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+        }
+      }
+    },
+    "libcxxabi": {
+      "revision": "29b2e9a0f48688da116692cb04758393053d269c",
+      "tree": "aa4dd59c0ee7d31771aadb48d15a2e2efda536d9",
+      "trees_checked": 1,
+      "code_witness": {
+        "kind": "native",
+        "member": "cxa_exception.o",
+        "symbol": "_ZN10__cxxabiv121__isOurExceptionClassEPK17_Unwind_Exception",
+        "linked_address": 56565304,
+        "linked_file_offset": 56565304,
+        "code_sha256": "e4d6fdc185ec1bb26a887279dde6ab7d7a30b5651142c5c0e491ce6909e27244"
+      },
+      "notices": {
+        "LICENSE.TXT": {
+          "role": "root",
+          "observed_terms": "Apache-2.0 with LLVM exceptions and included legacy and third-party notices",
+          "bytes": 16706,
+          "git_blob_sha1": "b75c0441bcd5be32b5a07e2a1ffc7e67b6d99f16",
+          "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+        }
+      }
+    },
+    "abseil": {
+      "revision": "1f7e21e34c3807a8841c9562cfc8b3213eb50bfc",
+      "tree": "5a94ed061c86deaaaa229236b71dec3571e9f008",
+      "trees_checked": 1,
+      "code_witness": {
+        "kind": "native",
+        "member": "raw_hash_set.o",
+        "symbol": "_ZN4absl18container_internal12_GLOBAL__N_136FindInsertPositionWithGrowthOrRehashERNS0_12CommonFieldsEmRKNS0_15PolicyFunctionsE",
+        "linked_address": 62566012,
+        "linked_file_offset": 62566012,
+        "code_sha256": "07c983a4aba3d453639cd565577b701c267fc079822bcbaf13ceea7bf6d6c711"
+      },
+      "notices": {
+        "LICENSE": {
+          "role": "root",
+          "observed_terms": "Apache-2.0",
+          "bytes": 11361,
+          "git_blob_sha1": "ccd61dcfe3dbcdf77a72794d7794b1e112a39e0b",
+          "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+        }
+      }
+    }
+  },
+  "image_notice_delivery_verified": false,
+  "complete_attribution": false,
+  "publisher_signature_verified": false
+}
