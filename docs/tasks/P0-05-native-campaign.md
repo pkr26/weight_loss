@@ -42,11 +42,17 @@ MutantKit SHA-256 against the pin and requires a clean clone list.
 
 ```sh
 set -euo pipefail
-[[ "$device" =~ ^[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12}$ ]]
+[[ "$device" =~ ^[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12}$ ]] || {
+  printf '%s\n' 'A simulator UDID is required.' >&2
+  exit 1
+}
 expected_tool_sha=$(git -C "$repository" show "${revision}:config/swift-mutation-tool.json" |
   jq -er '.binary_sha256')
 actual_tool_sha=$(shasum -a 256 "$mutantkit" | cut -d ' ' -f 1)
-[[ "$actual_tool_sha" == "$expected_tool_sha" ]]
+[[ "$actual_tool_sha" == "$expected_tool_sha" ]] || {
+  printf '%s\n' 'The MutantKit executable does not match the pin.' >&2
+  exit 1
+}
 xcrun simctl list devices -j |
   jq -e '[.devices[][] | select(.name | startswith("mutantkit-clone-"))] | length == 0'
 
@@ -77,7 +83,10 @@ runner's plan compatibility check can omit settings such as test targets.
 expected_config_sha=$(git -C "$repository" show "${revision}:config/mutation-plan.P0-native.yml" |
   sed "s/__P0_SIMULATOR_UDID__/$device/" | shasum -a 256 | cut -d ' ' -f 1)
 actual_config_sha=$(shasum -a 256 "$campaign/mutantkit.yml" | cut -d ' ' -f 1)
-[[ "$actual_config_sha" == "$expected_config_sha" ]]
+[[ "$actual_config_sha" == "$expected_config_sha" ]] || {
+  printf '%s\n' 'The launch configuration differs from the reviewed template and simulator.' >&2
+  exit 1
+}
 
 "$mutantkit" verify --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" --json > "$campaign/pre-run-verification.json"
