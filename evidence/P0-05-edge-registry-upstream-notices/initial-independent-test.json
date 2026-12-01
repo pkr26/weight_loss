@@ -1,0 +1,853 @@
+{
+  "controlResults": [
+    {
+      "actualFailedPath": "LICENSE",
+      "actualSourceBlob": "2c7eabb59093ea117d73b20effdd0414f87b2af2",
+      "case": "git-proven-notice-byte-fetch-failure",
+      "oldDisposition": "no_candidate_in_checked_trees",
+      "status": "FINDING"
+    },
+    {
+      "approvedCargoPath": "crates/base64-simd",
+      "case": "alternate-manifest-with-matching-name-and-bytes",
+      "oldAcceptedManifest": "related-fixture/Cargo.toml",
+      "status": "FINDING"
+    },
+    {
+      "case": "unproven-ancestor-retention",
+      "oldReportOmitted": true,
+      "status": "FINDING",
+      "unproven": "crates/base64-simd"
+    },
+    {
+      "case": "actual-unavailable-package-cannot-be-counted",
+      "diagnostic": "Unavailable source was counted for better_scoped_tls-0.1.1",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-publisher-path-even-with-actual-unavailable-revision",
+      "knownPublisherPath": "crates/better_scoped_tls",
+      "oldAcceptedPath": "crates/some-other-package",
+      "status": "FINDING"
+    },
+    {
+      "case": "actual-unavailable-group-cannot-expose-accepted-files",
+      "diagnostic": "Unavailable source contains accepted files for github/swc-project/swc/ecf7cffa8d3cf7fb66247085acf7aa7841fb0d56",
+      "status": "PASS"
+    },
+    {
+      "case": "self-consistent-child-tree-detached-from-parent",
+      "diagnostic": "Tree parent differs in github/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/crates/base64-simd",
+      "status": "PASS"
+    },
+    {
+      "case": "rehashed-blob-content-still-fails-git-object-binding",
+      "diagnostic": "Blob bytes differ in github/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE",
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-blob-source-url",
+      "diagnostic": "Blob source differs in github/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE",
+      "status": "PASS"
+    },
+    {
+      "case": "rehashed-commit-fields-still-fail-identity",
+      "diagnostic": "Publisher commit or tree differs for github/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a",
+      "status": "PASS"
+    },
+    {
+      "case": "workspace-defaults-outside-checked-ancestors",
+      "oldAcceptedWorkspace": "fixture-elsewhere/Cargo.toml",
+      "status": "FINDING"
+    },
+    {
+      "case": "resolved-license-mismatch-visible",
+      "oldMissingExplicitMatchBit": true,
+      "status": "FINDING"
+    },
+    {
+      "case": "pinned-packet-outer-mismatch",
+      "diagnostic": "Digest mismatch for source-packet.json.gz",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "pinned-registry-report-outer-mismatch",
+      "diagnostic": "Digest mismatch for registry-notices.json.gz",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "changed-first-crate-checksum",
+      "diagnostic": "Cargo.lock checksum mismatch for aead-gcm-stream-0.4.0.crate",
+      "exit": 2,
+      "status": "PASS"
+    },
+    {
+      "case": "missing-first-crate-archive",
+      "diagnostic": "Expected a regular crate archive at aead-gcm-stream-0.4.0.crate",
+      "exit": 2,
+      "status": "PASS"
+    }
+  ],
+  "exactOfflineReplayExit": 0,
+  "exactOfflineReplaySHA256": "8bfc6a77e0f22b9472348368f7facae0cb87c6b3f93f17a2bf2fc31874d82883",
+  "exactRevision": "1547fdc51c986ff9fcfcb0c2f5d9bc3dc3cae93d",
+  "findings": [
+    {
+      "actualFailedPath": "LICENSE",
+      "actualSourceBlob": "2c7eabb59093ea117d73b20effdd0414f87b2af2",
+      "case": "git-proven-notice-byte-fetch-failure",
+      "oldDisposition": "no_candidate_in_checked_trees",
+      "status": "FINDING"
+    },
+    {
+      "approvedCargoPath": "crates/base64-simd",
+      "case": "alternate-manifest-with-matching-name-and-bytes",
+      "oldAcceptedManifest": "related-fixture/Cargo.toml",
+      "status": "FINDING"
+    },
+    {
+      "case": "unproven-ancestor-retention",
+      "oldReportOmitted": true,
+      "status": "FINDING",
+      "unproven": "crates/base64-simd"
+    },
+    {
+      "case": "wrong-publisher-path-even-with-actual-unavailable-revision",
+      "knownPublisherPath": "crates/better_scoped_tls",
+      "oldAcceptedPath": "crates/some-other-package",
+      "status": "FINDING"
+    },
+    {
+      "case": "workspace-defaults-outside-checked-ancestors",
+      "oldAcceptedWorkspace": "fixture-elsewhere/Cargo.toml",
+      "status": "FINDING"
+    },
+    {
+      "case": "resolved-license-mismatch-visible",
+      "oldMissingExplicitMatchBit": true,
+      "status": "FINDING"
+    }
+  ],
+  "frozenReportMatchesByteForByte": true,
+  "independentProviderSpotChecks": {
+    "candidateGitChecks": [
+      {
+        "checkedFiles": [
+          {
+            "gitBlob": "ea8c4bf7f35f6f77f75d92ad8ce8349f6e81ddba",
+            "path": ".gitignore",
+            "sha256": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb"
+          },
+          {
+            "gitBlob": "8e60d0ce6409fa10fd091554f2a9e832eee20c3b",
+            "path": ".rustfmt.toml",
+            "sha256": "3989b808e958c3f44733367c54e5a00db88eada805af139fafd9347e731907d2"
+          },
+          {
+            "gitBlob": "e006bac1493a15d96ca3b37d46a5ffb051d2cfd8",
+            "path": "Cargo.toml",
+            "sha256": "9790f82e372e678626f298fbf666939c03a2b9161084df9821a209738e22676e"
+          },
+          {
+            "gitBlob": "8e26d6ac8e10dd23aa73565f5ef45d1ae874e3ba",
+            "path": "README.md",
+            "sha256": "df417d8ff062346d77f9679811aa936ef5f5ed436aa18ea3a22a6cac8aa8923d"
+          },
+          {
+            "gitBlob": "40c2e69599b175a526ff8161e2a3046d0af959f4",
+            "path": "src/lib.rs",
+            "sha256": "a83a8f46471a15a56c90974fd12466e0679b7b60b1055ac7f4261210ef3222f3"
+          },
+          {
+            "gitBlob": "74f2a3b179ef826111c0a9e152cd50d8ae8e2442",
+            "path": "tests/README.md",
+            "sha256": "5ba5f1cee680471b5b87aef27e9f2810e466744afe935f90c447fa66262767bd"
+          },
+          {
+            "gitBlob": "575ae2cd7bf461dab699f91562f0aacb0ab1665f",
+            "path": "tests/aes128gcm.rs",
+            "sha256": "6ad8f9e09536988e8dca84ec8081c1ef8b575834653b005fef125630d6e5946d"
+          },
+          {
+            "gitBlob": "3d0404c01227bab797e4f426788d92c9143831e6",
+            "path": "tests/aes256gcm.rs",
+            "sha256": "df886d15328b71e66bbd7945aad33d2418f8b4aaa90da33404275f1031b2aab3"
+          },
+          {
+            "gitBlob": "d26794ce0e5aad3ca92b833d9a1e6e9ecc4809d1",
+            "path": "tests/common.rs",
+            "sha256": "9a5578f63c156d5da33c39597d8a435b5758287b3390a43f41b8c9837c133a7e"
+          }
+        ],
+        "freshActualCommitSHA1": "2737345ddbccd5b3e1ae41060b136cfc3e0cb610",
+        "identity": "aead-gcm-stream-0.4.0",
+        "rootTree": "3eb921f6ebb7b17143128d5e7d95b6bb6decccda",
+        "upstream": "https://github.com/littledivy/aead-gcm-stream.git"
+      },
+      {
+        "checkedFiles": [
+          {
+            "gitBlob": "0d86b9078800ea4a1d5319003d084ac52215bd0e",
+            "path": ".gitignore",
+            "sha256": "2a2b7367345dcd09d8c724e9cd17d823d077797467a94f8498475c73a17f713f"
+          },
+          {
+            "gitBlob": "67c1a3d04b1495301356b979255eafe290d22a83",
+            "path": "Cargo.toml",
+            "sha256": "67b2ab8795899e0e15ce8028f39e65010c918deb017ad8a39f33ca3e32dd1be0"
+          },
+          {
+            "gitBlob": "d86e616b05238491c3cb7f65dc3f7e32f4dacdad",
+            "path": "README.md",
+            "sha256": "6173f914047d09304ab609188f48cc94ae2f9042f82884fc86405c13aa228042"
+          },
+          {
+            "gitBlob": "f8c969cdf8047c6e38501981f17fd9a120852b10",
+            "path": "src/check.rs",
+            "sha256": "0865dd324cf470b9b4455b1209ca1378f3c72a470a5ac5665895710044c1c049"
+          },
+          {
+            "gitBlob": "690ff355c6560c646183522267371a54de7a95b6",
+            "path": "src/eqcmp.rs",
+            "sha256": "8de5b30ad792d2a7f7eef3b20b49d2480ef37f505001f1e2d593e987ab8c53d2"
+          },
+          {
+            "gitBlob": "b53bf20fd0e229956f16741d8ca9515b0729168a",
+            "path": "src/fqdn.rs",
+            "sha256": "39b0495fd06a2b265bd88cd6e1653fea617fb572241686103a137bf9462d1c94"
+          },
+          {
+            "gitBlob": "548e35724f2d37c9ba53d67450845f95289c4132",
+            "path": "src/fqdnref.rs",
+            "sha256": "4f636f8172f45e510ea52de69789df04757a3a784e71f47eab0614e59dd2edb2"
+          },
+          {
+            "gitBlob": "ebedcf8b0a31e0fe768e5a3fd4f98cf34b627ab5",
+            "path": "src/lib.rs",
+            "sha256": "506451e835d7e26f14ed9073304828bbd209cd7ca7c79516bc5b4bb593ec40f6"
+          }
+        ],
+        "freshActualCommitSHA1": "8eb5312f579ef2828aa1311053bfe9c492c6e6c6",
+        "identity": "fqdn-0.3.11",
+        "rootTree": "7412bdeb67dc137d3ea4f420e5c7f983388fcf06",
+        "upstream": "https://github.com/Orange-OpenSource/fqdn.git"
+      },
+      {
+        "checkedFiles": [
+          {
+            "gitBlob": "795e64a324990766f909c0e370b1821780938958",
+            "path": ".gitignore",
+            "sha256": "89c358fac86a5eb00bcea9fd3df772fc981998fd14e3cdb92d2273a21d18fcf6"
+          },
+          {
+            "gitBlob": "397710281d2e7dd624b97d54b1093e85505401b9",
+            "path": "Cargo.toml",
+            "sha256": "42f07fb23f8b37acf45914ccb71df077455a353850e148afeabb5c684f8ebaab"
+          },
+          {
+            "gitBlob": "672568ab12c89cf7b14cd4f0f75f146bceb0f5ea",
+            "path": "README.md",
+            "sha256": "7b9227f966b312e221bd372fef79438b2446a21241eb7542520eac29bfbc10d0"
+          },
+          {
+            "gitBlob": "b54395497cb9cba2511e36929c753f66aa0a6fa8",
+            "path": "bench.rs",
+            "sha256": "b4dc3ef9eeb043ffb470b37a0c2a36306a024af808eac8517924359298d3e183"
+          },
+          {
+            "gitBlob": "22eb88c8d2a6bc54fbec93af07a41f1245247f5e",
+            "path": "lib.rs",
+            "sha256": "885b72a1c977dc1c3ff4e0652719e62b6d8c3e713403e571afd581283f72df7b"
+          }
+        ],
+        "freshActualCommitSHA1": "537570af68de22d2f4bbdd5bee5d6e07268e6f42",
+        "identity": "fxhash-0.2.1",
+        "rootTree": "a1d33ddb1ac43436bf461c6e0b99645df826511f",
+        "upstream": "https://github.com/cbreeden/fxhash.git"
+      }
+    ],
+    "freshUnavailableObservations": [
+      {
+        "gitFetchExit": 128,
+        "gitResult": "fatal: remote error: upload-pack: not our ref 1a326ca512771b10952d4a4451789caddce1cba3",
+        "rawNotFound": [
+          {
+            "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+            "status": 404,
+            "url": "https://raw.githubusercontent.com/swc-project/swc/1a326ca512771b10952d4a4451789caddce1cba3/LICENSE"
+          },
+          {
+            "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+            "status": 404,
+            "url": "https://raw.githubusercontent.com/swc-project/swc/1a326ca512771b10952d4a4451789caddce1cba3/crates/swc_common/Cargo.toml"
+          }
+        ],
+        "revision": "1a326ca512771b10952d4a4451789caddce1cba3"
+      },
+      {
+        "gitFetchExit": 128,
+        "gitResult": "fatal: remote error: upload-pack: not our ref ecf7cffa8d3cf7fb66247085acf7aa7841fb0d56",
+        "rawNotFound": [
+          {
+            "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+            "status": 404,
+            "url": "https://raw.githubusercontent.com/swc-project/swc/ecf7cffa8d3cf7fb66247085acf7aa7841fb0d56/LICENSE"
+          },
+          {
+            "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+            "status": 404,
+            "url": "https://raw.githubusercontent.com/swc-project/swc/ecf7cffa8d3cf7fb66247085acf7aa7841fb0d56/crates/better_scoped_tls/Cargo.toml"
+          }
+        ],
+        "revision": "ecf7cffa8d3cf7fb66247085acf7aa7841fb0d56"
+      }
+    ],
+    "selectedPrimaryRawFiles": [
+      {
+        "identity": "base64-simd-0.8.0",
+        "rawFiles": [
+          {
+            "bytes": 1062,
+            "gitBlobSHA1": "2c7eabb59093ea117d73b20effdd0414f87b2af2",
+            "path": "LICENSE",
+            "sha256": "71674605ec4c087fe9eb534e3e4f9e26eb2e4aabcd76a29fd156c6a844d44b3d",
+            "url": "https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE"
+          },
+          {
+            "bytes": 849,
+            "gitBlobSHA1": "037a1ede0197c68364146f3ad5e963702b67d256",
+            "path": "crates/base64-simd/Cargo.toml",
+            "sha256": "ec2d42c2c4b7baaa2eb0796d7179424363f19d37c1e922fbfefe32791d39a651",
+            "url": "https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/crates/base64-simd/Cargo.toml"
+          }
+        ]
+      },
+      {
+        "identity": "deno_broadcast_channel-0.176.0",
+        "rawFiles": [
+          {
+            "bytes": 11382,
+            "gitBlobSHA1": "712bdae8b8904e7d2e9682f1eec3445419b8ff3a",
+            "path": "Cargo.toml",
+            "sha256": "2d51fc7167c0574e11ea3b352248fa6250e68ae157ec9265778e0768f74571f1",
+            "url": "https://raw.githubusercontent.com/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d/Cargo.toml"
+          },
+          {
+            "bytes": 1074,
+            "gitBlobSHA1": "56753af3674dfc7b4d2b85d03ca09171df65bf3e",
+            "path": "LICENSE.md",
+            "sha256": "932ba4f75e7d7cceb4df9f52cc255c5337a6cc534dea3c42ee827c2aa7cdd656",
+            "url": "https://raw.githubusercontent.com/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d/LICENSE.md"
+          },
+          {
+            "bytes": 492,
+            "gitBlobSHA1": "5b238aad259da65fe3c79ab1664529591ba53dff",
+            "path": "ext/broadcast_channel/Cargo.toml",
+            "sha256": "92f39851b438b94467e9e46f1f83ee4152e6c63ae012c796c82d1cbb7526c5a5",
+            "url": "https://raw.githubusercontent.com/denoland/deno/b32ed7516cfdaaff76203ca530796d6a1235568d/ext/broadcast_channel/Cargo.toml"
+          }
+        ]
+      }
+    ]
+  },
+  "independentReconciliation": {
+    "archiveCandidateComparisons": {
+      "aead-gcm-stream-0.4.0": {
+        "archive_only": [],
+        "matched": [
+          ".gitignore",
+          ".rustfmt.toml",
+          "Cargo.toml",
+          "README.md",
+          "src/lib.rs",
+          "tests/README.md",
+          "tests/aes128gcm.rs",
+          "tests/aes256gcm.rs",
+          "tests/common.rs"
+        ],
+        "tree_only": [
+          "Cargo.lock"
+        ]
+      },
+      "fqdn-0.3.11": {
+        "archive_only": [
+          "Cargo.lock",
+          "default_5117376077712243977_0_65259.profraw",
+          "examples/igor.rs",
+          "fqdn.profdata",
+          "json5format.profdata"
+        ],
+        "matched": [
+          ".gitignore",
+          "Cargo.toml",
+          "README.md",
+          "src/check.rs",
+          "src/eqcmp.rs",
+          "src/fqdn.rs",
+          "src/fqdnref.rs",
+          "src/lib.rs"
+        ],
+        "tree_only": []
+      },
+      "fxhash-0.2.1": {
+        "archive_only": [],
+        "matched": [
+          ".gitignore",
+          "Cargo.toml",
+          "README.md",
+          "bench.rs",
+          "lib.rs"
+        ],
+        "tree_only": []
+      }
+    },
+    "archiveChecksums": {
+      "aead-gcm-stream-0.4.0": "e70c8dec860340effb00f6945c49c0daaa6dac963602750db862eabb74bf7886",
+      "alloc-stdlib-0.2.2": "94fb8275041c72129eb51b7d0322c29b8387a0386127718b096429201a5d6ece",
+      "async-scoped-0.9.0": "4042078ea593edffc452eef14e99fdb2b120caa4ad9618bcdeabc4a023b98740",
+      "base64-simd-0.8.0": "339abbe78e73178762e23bea9dfd08e697eb3f3301cd4be981c0f78ba5859195",
+      "better_scoped_tls-0.1.1": "794edcc9b3fb07bb4aecaa11f093fd45663b4feadb782d68303a2268bc2701de",
+      "cache_control-0.2.0": "1bf2a5fb3207c12b5d208ebc145f967fea5cac41a021c37417ccc31ba40f39ee",
+      "codespan-reporting-0.11.1": "3538270d33cc669650c4b093848450d380def10c331d38c768e34cac80576e6e",
+      "crc32c-0.6.8": "3a47af21622d091a8f0fb295b88bc886ac74efcc613efc19f5d0b21de5c89e47",
+      "deno_broadcast_channel-0.176.0": "2474b7ef8825bd0c681a7838021709bcd8171a0763db113422819c1b2622cd32",
+      "deno_cache-0.114.0": "b42af19228be8d04ed6f664266d48ac6ac64364b3952a8ee0346ffa3cbb830cb",
+      "deno_cache_dir-0.14.0": "cca43605c8cbce6c6787e0daf227864487c07c2b31d438c0bf43d1b38da94b7f",
+      "deno_canvas-0.51.0": "3323abbdc2cdcc9640df9761f75ec7cfae88336d482e98d4b2732583f3b9c1a7",
+      "deno_console-0.182.0": "483f2a7ed8128eb02b2e884139e7164f1ba726b42b0706524d5a6f81e878e482",
+      "deno_fs-0.92.0": "7541a4b8758eb91fee50cd78839522bcb517d7c23c3c7f309015a2264142d4ff",
+      "deno_io-0.92.0": "1102f3569fd43b9faaa48b393a14a66828fc54e7f3127d8e5ec44471569e1f82",
+      "deno_native_certs-0.3.0": "c867603d2a5dfea31f55cecebb572554caa395437786d058faa9a2814c8d6eb9",
+      "deno_net-0.174.0": "0b2be4765b89fe4eeec6e934ad1fa8f9f1ff8355d3e9c20325ae155b371c4bfe",
+      "deno_npm_cache-0.2.0": "4c5f2a9b36fd011cec755780a2ca68e0ed5ec829c747b2d4912495641bc74f77",
+      "deno_permissions-0.42.0": "691ed116501bd2c334c6d492548b7519a3f77a956a07d2692e5f28837b7f0c50",
+      "deno_resolver-0.14.0": "fd76a50fda5a5d88d6b969dceed37e11c3d0cc8d60ff48fadac3f795d2669933",
+      "deno_tls-0.169.0": "c2948f68c634d354133a0dc4ce826129c5be354ae9f62b02c52f5f86766e807c",
+      "deno_url-0.182.0": "5cf96d8f64943e95f699fb7d73b51f0c016a930972974f73655e801e1b1a6d25",
+      "deno_web-0.213.0": "7f1486b7a6d5cac668cde67d406a13cdfa3682b12259500f140ef227def805e5",
+      "deno_websocket-0.187.0": "df8528655d3c7ca0ac5a2e7d7b3133474ffd7b6664178c040b54cbafa36a41ff",
+      "dprint-swc-ext-0.20.0": "0ba28c12892aadb751c2ba7001d8460faee4748a04b4edc51c7121cc67ee03db",
+      "ed448-goldilocks-0.8.3": "06924531e9e90130842b012e447f85bdaf9161bc8a0f8092be8cb70b01ebe092",
+      "fqdn-0.3.11": "08b1eaa7dfddeab6036292995620bf0435712e619db6d7690605897e76975eb0",
+      "fxhash-0.2.1": "c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c",
+      "gpu-alloc-0.6.0": "fbcd2dba93594b227a1f57ee09b8b9da8892c34d55aa332e034a228d0fe6a171",
+      "gpu-alloc-types-0.3.0": "98ff03b468aa837d70984d55f5d3f846f6ec31fe34bbb97c4f85219caeee1ca4",
+      "gpu-descriptor-0.3.0": "9c08c1f623a8d0b722b8b99f821eb0ba672a1618f0d3b16ddbee1cedd2dd8557",
+      "gpu-descriptor-types-0.2.0": "fdf242682df893b86f33a73828fb09ca4b2d3bb6cc95249707fc684d27484b91",
+      "hexf-parse-0.2.1": "dfa686283ad6dd069f105e5ab091b04c62850d3e4cf5d67debad1933f55023df",
+      "http-body-1.0.0": "1cac85db508abc24a2e48553ba12a996e87244a0395ce011e62b37158745d643",
+      "import_map-0.20.1": "351a787decc56f38d65d16d32687265045d6d6a4531b4a0e1b649def3590354e",
+      "naga-0.20.0": "e536ae46fcab0876853bd4a632ede5df4b1c2527a58f6c5a4150fe86be858231",
+      "node_resolver-0.21.0": "660943fa818b5bc52e8271864c994bef99a2cae87a9f7573a5ac637f500df8fb",
+      "rustls-tokio-stream-0.3.0": "22557157d7395bc30727745b365d923f1ecc230c4c80b176545f3f4f08c46e33",
+      "seahash-4.1.0": "1c107b6f4780854c8b126e228ea8869f4d7b71260f962fefb57b996b8959ba6b",
+      "spirv-0.3.0+sdk-1.3.268.0": "eda41003dc44290527a59b13432d4a0379379fa074b70174882adfbdfd917844",
+      "swc_atoms-0.6.7": "bb6567e4e67485b3e7662b486f1565bdae54bd5b9d6b16b2ba1a9babb1e42125",
+      "swc_common-0.37.5": "12d0a8eaaf1606c9207077d75828008cb2dfb51b095a766bd2b72ef893576e31",
+      "swc_ecma_ast-0.118.2": "a6f866d12e4d519052b92a0a86d1ac7ff17570da1272ca0c89b3d6f802cd79df",
+      "swc_ecma_codegen-0.155.1": "cc7641608ef117cfbef9581a99d02059b522fcca75e5244fa0cbbd8606689c6f",
+      "swc_ecma_parser-0.149.1": "683dada14722714588b56481399c699378b35b2ba4deb5c4db2fb627a97fb54b",
+      "swc_ecma_transforms_base-0.145.0": "65f21494e75d0bd8ef42010b47cabab9caaed8f2207570e809f6f4eb51a710d1",
+      "swc_ecma_transforms_classes-0.134.0": "3c3d884594385bea9405a2e1721151470d9a14d3ceec5dd773c0ca6894791601",
+      "swc_ecma_transforms_proposal-0.179.0": "79938ff510fc647febd8c6c3ef4143d099fdad87a223680e632623d056dae2dd",
+      "swc_ecma_transforms_react-0.191.0": "76c76d8b9792ce51401d38da0fa62158d61f6d80d16d68fe5b03ce4bf5fba383",
+      "swc_ecma_transforms_typescript-0.198.1": "15455da4768f97186c40523e83600495210c11825d3a44db43383fd81eace88d",
+      "swc_ecma_utils-0.134.2": "029eec7dd485923a75b5a45befd04510288870250270292fc2c1b3a9e7547408",
+      "swc_ecma_visit-0.104.8": "5b1c6802e68e51f336e8bc9644e9ff9da75d7da9c1a6247d532f2e908aa33e81",
+      "swc_visit-0.6.2": "1ceb044142ba2719ef9eb3b6b454fce61ab849eb696c34d190f04651955c613d",
+      "unic-char-property-0.9.0": "a8c57a407d9b6fa02b4795eb81c5b6652060a15a7903ea981f3d723e6c0be221",
+      "unic-char-range-0.9.0": "0398022d5f700414f6b899e10b8348231abf9173fa93144cbc1a43b9793c1fbc",
+      "vsimd-0.8.0": "5c3082ca00d5a5ef149bb8b555a72ae84c9c59f7250f013ac822ac2e49b19c64"
+    },
+    "counts": {
+      "no_candidate_in_checked_trees": 11,
+      "notice_candidates": 41,
+      "source_tree_unavailable": 4
+    },
+    "gitObjectsAndObservations": {
+      "availableGroups": 30,
+      "blobObservations": 97,
+      "githubCommitRecords": 15,
+      "inlineObservations": 120,
+      "rawCommitObjects": 15,
+      "treeObjects": 87,
+      "unavailableGroups": 2
+    },
+    "lockedRegistryReportSHA256": "312ee361e392d26abd94d9276fd7487a34db4baa7cc6d857893a0334895cc1d4",
+    "sourcePacketSHA256": "5dbb38fd185cc9139aa580cb3dab597eec89a530d1cec1db51475290c9f11ff5",
+    "verifiedSourceManifests": {
+      "aead-gcm-stream-0.4.0": {
+        "license": "MIT",
+        "manifestHash": "9790f82e372e678626f298fbf666939c03a2b9161084df9821a209738e22676e",
+        "path": "Cargo.toml",
+        "version": "0.4.0",
+        "workspaceManifest": null
+      },
+      "alloc-stdlib-0.2.2": {
+        "license": "BSD-3-Clause",
+        "manifestHash": "6f9e548b53d4a84c8c6a9c4c671ce5598df1847c074a784f932369150a85da63",
+        "path": "alloc-stdlib/Cargo.toml",
+        "version": "0.2.2",
+        "workspaceManifest": null
+      },
+      "async-scoped-0.9.0": {
+        "license": "Apache-2.0/MIT",
+        "manifestHash": "bf1e27c499e65401d2487f767ec8b1849711315de68a645777206ba53ff97859",
+        "path": "Cargo.toml",
+        "version": "0.9.0",
+        "workspaceManifest": null
+      },
+      "base64-simd-0.8.0": {
+        "license": "MIT",
+        "manifestHash": "ec2d42c2c4b7baaa2eb0796d7179424363f19d37c1e922fbfefe32791d39a651",
+        "path": "crates/base64-simd/Cargo.toml",
+        "version": "0.8.0",
+        "workspaceManifest": null
+      },
+      "cache_control-0.2.0": {
+        "license": "MIT",
+        "manifestHash": "606d1b314ae0b036c89584346b93e7e1001b193a8aecef16eabff27692d619e1",
+        "path": "Cargo.toml",
+        "version": "0.2.0",
+        "workspaceManifest": null
+      },
+      "codespan-reporting-0.11.1": {
+        "license": "Apache-2.0",
+        "manifestHash": "ad256fe2e629e7bc9c1783037c72cb1151ea157e5e5d052896450ded04620f96",
+        "path": "codespan-reporting/Cargo.toml",
+        "version": "0.11.1",
+        "workspaceManifest": null
+      },
+      "crc32c-0.6.8": {
+        "license": "Apache-2.0/MIT",
+        "manifestHash": "99342c77e539bf3d549262dadd7d7ed646ce309b6dabde67a5a35b7c0faaca31",
+        "path": "Cargo.toml",
+        "version": "0.6.8",
+        "workspaceManifest": null
+      },
+      "deno_broadcast_channel-0.176.0": {
+        "license": "MIT",
+        "manifestHash": "92f39851b438b94467e9e46f1f83ee4152e6c63ae012c796c82d1cbb7526c5a5",
+        "path": "ext/broadcast_channel/Cargo.toml",
+        "version": "0.176.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_cache-0.114.0": {
+        "license": "MIT",
+        "manifestHash": "b3939b5fc8c49312bfbe4e4a1816fc9f58f2bbf6e223f12ded380e95e61ff8ef",
+        "path": "ext/cache/Cargo.toml",
+        "version": "0.114.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_cache_dir-0.14.0": {
+        "license": "MIT",
+        "manifestHash": "8e9454aa35236d546d29c1fe6e7ca708b7cee45c284b9f272114bd932b0f9340",
+        "path": "rs_lib/Cargo.toml",
+        "version": "0.14.0",
+        "workspaceManifest": null
+      },
+      "deno_canvas-0.51.0": {
+        "license": "MIT",
+        "manifestHash": "19fa46e3a267a158138017624cc9bb57e949af26855de06f9213fd4572ab379e",
+        "path": "ext/canvas/Cargo.toml",
+        "version": "0.51.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_console-0.182.0": {
+        "license": "MIT",
+        "manifestHash": "14a4bcb949dc83ba5066e6e7c5ba0f5f7e9cfdaaaf41ef4c592a97e1abcc8936",
+        "path": "ext/console/Cargo.toml",
+        "version": "0.182.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_fs-0.92.0": {
+        "license": "MIT",
+        "manifestHash": "a8ebd9a4e2e42bb9cc01b40cd78cd7df7fcc9ba2610b333ef52129f35192d635",
+        "path": "ext/fs/Cargo.toml",
+        "version": "0.92.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_io-0.92.0": {
+        "license": "MIT",
+        "manifestHash": "eb29f9321020963b01501f53726c7b4a067fb4243b92e770003eec638e1540e5",
+        "path": "ext/io/Cargo.toml",
+        "version": "0.92.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_native_certs-0.3.0": {
+        "license": "MIT",
+        "manifestHash": "46d1c1137965fb4e445206dd882bda4e0076824c7c33769e08f4a266d739c928",
+        "path": "Cargo.toml",
+        "version": "0.3.0",
+        "workspaceManifest": null
+      },
+      "deno_net-0.174.0": {
+        "license": "MIT",
+        "manifestHash": "dd8acc4ecbd9cfea8d52da38252a9b5ab1fb9187fe318722148b4abd8c62a10a",
+        "path": "ext/net/Cargo.toml",
+        "version": "0.174.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_npm_cache-0.2.0": {
+        "license": "MIT",
+        "manifestHash": "2e888c9b8d3bdbb8ac7edfd068155a33c9cd24bc5885d3d15aa247963fae09f4",
+        "path": "resolvers/npm_cache/Cargo.toml",
+        "version": "0.2.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_permissions-0.42.0": {
+        "license": "MIT",
+        "manifestHash": "b1d559dc6a52a14670cc30b3e1a48a8c232e52201a395b05b1b8bcc04ba728ed",
+        "path": "runtime/permissions/Cargo.toml",
+        "version": "0.42.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_resolver-0.14.0": {
+        "license": "MIT",
+        "manifestHash": "58a5183f43ac9745d066c233b335cb97957949bfc4a630831e85072e095ce8df",
+        "path": "resolvers/deno/Cargo.toml",
+        "version": "0.14.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_tls-0.169.0": {
+        "license": "MIT",
+        "manifestHash": "c03d28b784a24a1439ff32bf7e6210fed649fea65814ac0be4a31ac39bb711b8",
+        "path": "ext/tls/Cargo.toml",
+        "version": "0.169.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_url-0.182.0": {
+        "license": "MIT",
+        "manifestHash": "1b02a8f9af9a68fb5adc926f78b422e6cb5a803648389c6ab48a7aee875cef4f",
+        "path": "ext/url/Cargo.toml",
+        "version": "0.182.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_web-0.213.0": {
+        "license": "MIT",
+        "manifestHash": "7b02e7e5c2cbd20f8433f172a925ed43f19e3ce8a9d3705f0657518771082833",
+        "path": "ext/web/Cargo.toml",
+        "version": "0.213.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "deno_websocket-0.187.0": {
+        "license": "MIT",
+        "manifestHash": "24a8622eeafdf3fc315f739ccc4cdbfcc9a9259c93e8f4de4fb54a4882874271",
+        "path": "ext/websocket/Cargo.toml",
+        "version": "0.187.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "dprint-swc-ext-0.20.0": {
+        "license": "MIT",
+        "manifestHash": "225dc27c0a5222f82bf59eff41c850268894a324b65a42ac77d390391086124b",
+        "path": "rs-lib/Cargo.toml",
+        "version": "0.20.0",
+        "workspaceManifest": null
+      },
+      "ed448-goldilocks-0.8.3": {
+        "license": "BSD-3-Clause",
+        "manifestHash": "155c434e27cf8c83a2279afbbccdb9ac598e01e26cd0c5c3dfb8f657a1108eb6",
+        "path": "Cargo.toml",
+        "version": "0.8.3",
+        "workspaceManifest": null
+      },
+      "fqdn-0.3.11": {
+        "license": "MIT",
+        "manifestHash": "67b2ab8795899e0e15ce8028f39e65010c918deb017ad8a39f33ca3e32dd1be0",
+        "path": "Cargo.toml",
+        "version": "0.3.11",
+        "workspaceManifest": null
+      },
+      "fxhash-0.2.1": {
+        "license": "Apache-2.0/MIT",
+        "manifestHash": "42f07fb23f8b37acf45914ccb71df077455a353850e148afeabb5c684f8ebaab",
+        "path": "Cargo.toml",
+        "version": "0.2.1",
+        "workspaceManifest": null
+      },
+      "gpu-alloc-0.6.0": {
+        "license": "MIT OR Apache-2.0",
+        "manifestHash": "761f471dc457de03ced828b9ffdfcfae23323a00fb1631813ef3f4b733d2de92",
+        "path": "gpu-alloc/Cargo.toml",
+        "version": "0.6.0",
+        "workspaceManifest": null
+      },
+      "gpu-alloc-types-0.3.0": {
+        "license": "MIT OR Apache-2.0",
+        "manifestHash": "e84b25f1b0a624c605c867ac5b5c8e8a956b8d0820b641eab32690f80066902b",
+        "path": "types/Cargo.toml",
+        "version": "0.3.0",
+        "workspaceManifest": null
+      },
+      "gpu-descriptor-0.3.0": {
+        "license": "MIT OR Apache-2.0",
+        "manifestHash": "50d822718456ebf75d11485e93350bdfbb29a01ab57ef590f7a9fe073c4a75ec",
+        "path": "gpu-descriptor/Cargo.toml",
+        "version": "0.3.0",
+        "workspaceManifest": null
+      },
+      "gpu-descriptor-types-0.2.0": {
+        "license": "MIT OR Apache-2.0",
+        "manifestHash": "90d76cb4f71ef264c9c13dccd1d93700fd6a92abab07d7d95095534c4f31af38",
+        "path": "types/Cargo.toml",
+        "version": "0.2.0",
+        "workspaceManifest": null
+      },
+      "hexf-parse-0.2.1": {
+        "license": "CC0-1.0",
+        "manifestHash": "4a56dbdbc12054fd33b7a2634a45cbbe6fe12f5e6f4081002cbfa527f7220c70",
+        "path": "parse/Cargo.toml",
+        "version": "0.2.1",
+        "workspaceManifest": null
+      },
+      "http-body-1.0.0": {
+        "license": "MIT",
+        "manifestHash": "1f854325162b46499ed864ee4b389441339828ff9dec50adb82691a9bbdaae2a",
+        "path": "http-body/Cargo.toml",
+        "version": "1.0.0",
+        "workspaceManifest": null
+      },
+      "import_map-0.20.1": {
+        "license": "MIT",
+        "manifestHash": "508a2dc278301b58e60760511f5c3f0255b1c22834f482afdf63c2f28e836e71",
+        "path": "rs-lib/Cargo.toml",
+        "version": "0.20.1",
+        "workspaceManifest": null
+      },
+      "naga-0.20.0": {
+        "license": "MIT OR Apache-2.0",
+        "manifestHash": "855201703f26c5d4304cd8e84cd3efe9cc3a1ea6241a122ca066ff9f42e09fca",
+        "path": "naga/Cargo.toml",
+        "version": "0.20.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "node_resolver-0.21.0": {
+        "license": "MIT",
+        "manifestHash": "8bf9ae75ec32ad3f1c7eff7d942182e2cc614fbe3f65a83831ffbac222492e7f",
+        "path": "resolvers/node/Cargo.toml",
+        "version": "0.21.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "rustls-tokio-stream-0.3.0": {
+        "license": "MIT",
+        "manifestHash": "87b26f0292162a58c736ff921767bd538244755f09ee9aaf40fb29c145397b1b",
+        "path": "Cargo.toml",
+        "version": "0.3.0",
+        "workspaceManifest": null
+      },
+      "seahash-4.1.0": {
+        "license": "MIT",
+        "manifestHash": "dd213de338ca98b7ef7a2562bcf4e4214d215d1a8277750a6a72b4e809c8d0dd",
+        "path": "Cargo.toml",
+        "version": "4.1.0",
+        "workspaceManifest": null
+      },
+      "spirv-0.3.0+sdk-1.3.268.0": {
+        "license": "Apache-2.0",
+        "manifestHash": "abd591a7b2b0a53061bbaa2f3d9eddb97b732cad307a0cbcd88d32cf75ae569f",
+        "path": "spirv/Cargo.toml",
+        "version": "0.3.0+sdk-1.3.268.0",
+        "workspaceManifest": null
+      },
+      "swc_atoms-0.6.7": {
+        "license": "Apache-2.0",
+        "manifestHash": "cac604dc1c9af797f8d1849a31466ccb757c1be2b1fb0c08dad14c296da47cea",
+        "path": "crates/swc_atoms/Cargo.toml",
+        "version": "0.6.7",
+        "workspaceManifest": null
+      },
+      "swc_ecma_ast-0.118.2": {
+        "license": "Apache-2.0",
+        "manifestHash": "3438eabd4e1a028f5aba466de773b9f02cfa510f0940576d62af4da3b7825c91",
+        "path": "crates/swc_ecma_ast/Cargo.toml",
+        "version": "0.118.2",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "swc_ecma_codegen-0.155.1": {
+        "license": "Apache-2.0",
+        "manifestHash": "b3bf5dcd4691d07b80aff8082fec4fdd85c5edf992f6609cbfc6944c247cf871",
+        "path": "crates/swc_ecma_codegen/Cargo.toml",
+        "version": "0.155.1",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "swc_ecma_transforms_base-0.145.0": {
+        "license": "Apache-2.0",
+        "manifestHash": "a712ef24754313deba00e659735fc6a84ad57cddd83a6644023b58ce2bc203f2",
+        "path": "crates/swc_ecma_transforms_base/Cargo.toml",
+        "version": "0.145.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "swc_ecma_transforms_classes-0.134.0": {
+        "license": "Apache-2.0",
+        "manifestHash": "1153c9db20b1655a611a5eb072d535fc70173a48fe350e625d005da2b7557836",
+        "path": "crates/swc_ecma_transforms_classes/Cargo.toml",
+        "version": "0.134.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "swc_ecma_transforms_proposal-0.179.0": {
+        "license": "Apache-2.0",
+        "manifestHash": "3b9b43c73f9b2e83bef9108a48150a8abef27c5ccadeee492cd96ac6ff638363",
+        "path": "crates/swc_ecma_transforms_proposal/Cargo.toml",
+        "version": "0.179.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "swc_ecma_transforms_react-0.191.0": {
+        "license": "Apache-2.0",
+        "manifestHash": "9f5f0520c5b3048ad7f5f57242b6ee2976fd4f0f177ab1e1d2c66e0d622937be",
+        "path": "crates/swc_ecma_transforms_react/Cargo.toml",
+        "version": "0.191.0",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "swc_ecma_transforms_typescript-0.198.1": {
+        "license": "Apache-2.0",
+        "manifestHash": "550bbfd482f17e4518f613b9226966866a08d151b28df86604f69dca3fa6d6d3",
+        "path": "crates/swc_ecma_transforms_typescript/Cargo.toml",
+        "version": "0.198.1",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "swc_ecma_utils-0.134.2": {
+        "license": "Apache-2.0",
+        "manifestHash": "b033bbbdf6919715ce3d8aada999e3e2d7bd0f2e4b99d48b013614a644269b69",
+        "path": "crates/swc_ecma_utils/Cargo.toml",
+        "version": "0.134.2",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "swc_visit-0.6.2": {
+        "license": "Apache-2.0",
+        "manifestHash": "63f587a74f4cd6635a71dad7099ba31a0cb418986d7639022bed2c13698926e6",
+        "path": "crates/swc_visit/Cargo.toml",
+        "version": "0.6.2",
+        "workspaceManifest": "Cargo.toml"
+      },
+      "unic-char-property-0.9.0": {
+        "license": "MIT/Apache-2.0",
+        "manifestHash": "132a2ace33bbc5f54a2c4a4b522f96b7260c9e0fdb7756a753b4017e101e86d0",
+        "path": "unic/char/property/Cargo.toml",
+        "version": "0.9.0",
+        "workspaceManifest": null
+      },
+      "unic-char-range-0.9.0": {
+        "license": "MIT/Apache-2.0",
+        "manifestHash": "d176bfd5d70a75b4b8b27ee24e9a8bdd3138aaa3bf0903a7f58497b4e4490f59",
+        "path": "unic/char/range/Cargo.toml",
+        "version": "0.9.0",
+        "workspaceManifest": null
+      },
+      "vsimd-0.8.0": {
+        "license": "MIT",
+        "manifestHash": "cc626a72f9f89509460429bc40702d4b1d65118392790dea3e2cbf852884843d",
+        "path": "crates/vsimd/Cargo.toml",
+        "version": "0.8.0",
+        "workspaceManifest": null
+      }
+    }
+  },
+  "networkDeniedForExactReplay": true,
+  "reportSHA256": "83c0b09b1c5969de69d6febdbcf542cb953600e2d4fa450637b6f8f0609b8156",
+  "scope": "Independent archived source and upstream correspondence evidence. Four exact SWC package sources are unavailable, and complete linked membership, image notice delivery, corresponding-source obligations and publisher signatures remain open. No repo, device, simulator, container, or live native artifacts modified.",
+  "sourcePacketSHA256": "5dbb38fd185cc9139aa580cb3dab597eec89a530d1cec1db51475290c9f11ff5",
+  "verdict": "RED",
+  "verifierSHA256": "f8c30081b5d490067cbfcb7b9116ac861bfbede95fc7be7a1d5b07e1daa8932c"
+}
