@@ -261,7 +261,21 @@ final class NavigationStudyUITests: XCTestCase {
         let wrong = "Choose what happens to the retained synthetic Meds draft before mode removal. Nothing is saved to a health record or disk."
         XCTAssertTrue(review.staticTexts[expected].waitForExistence(timeout: 5), "Food draft review must explain the food draft and storage boundary")
         XCTAssertFalse(review.staticTexts[wrong].exists, "Food draft review must not present Meds-specific copy")
-        try tap(review.buttons["Cancel"], in: app)
+        let cancel = review.buttons["Cancel"]
+        let actions = review.scrollViews.containing(.button, identifier: "Cancel").firstMatch
+        // At the largest size, the system alert scrolls its text and actions separately.
+        if actions.exists {
+            for _ in 0 ..< 8 {
+                if cancel.isHittable { break }
+                actions.swipeUp()
+            }
+        }
+        guard cancel.isHittable else {
+            try reportUnavailable(cancel, in: app)
+            return
+        }
+        cancel.tap()
+        XCTAssertTrue(review.waitForNonExistence(timeout: 5), "Cancel must close the Food draft review")
         XCTAssertEqual(field.value as? String, "synthetic food draft")
         try tap(app.buttons["editor.endSample"], in: app)
     }

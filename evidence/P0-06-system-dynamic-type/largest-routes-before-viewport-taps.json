@@ -1,0 +1,98 @@
+{
+  "configuration": "Release",
+  "findings": [
+    {
+      "case": "routes-largest",
+      "exit_code": 65,
+      "test_failures": [
+        {
+          "failureText": "failed - Expected visible study control was unavailable: \"Inspect active sample in Me\" Button",
+          "targetName": "NavigationStudyUITests",
+          "testIdentifier": 1,
+          "testIdentifierString": "NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt()",
+          "testIdentifierURL": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt",
+          "testName": "testExploreAndMeShowTheSameOriginalStudyAttempt()"
+        },
+        {
+          "failureText": "failed - Expected visible study control was unavailable: \"editor.text\" Any",
+          "targetName": "NavigationStudyUITests",
+          "testIdentifier": 2,
+          "testIdentifierString": "NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage()",
+          "testIdentifierURL": "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage",
+          "testName": "testFoodDraftReviewExplainsFoodNavigationAndStorage()"
+        }
+      ]
+    }
+  ],
+  "fresh_native_mutation_campaign_required": true,
+  "infra_harness_skips_retried": [],
+  "matrix": {
+    "routes-largest": {
+      "raw_xcresult": "/tmp/wldy8.rUHt6slA/results/routes-largest.xcresult",
+      "results": {
+        "testExploreAndMeShowTheSameOriginalStudyAttempt()": "Failed",
+        "testFoodDraftReviewExplainsFoodNavigationAndStorage()": "Failed",
+        "testSaveAndRemoveMedsPreservesDraftAndRestoresToday()": "Passed"
+      },
+      "settings": {
+        "after": {
+          "appearance": "light",
+          "content_size": "accessibility-extra-extra-extra-large",
+          "increase_contrast": "disabled"
+        },
+        "before": {
+          "appearance": "light",
+          "content_size": "accessibility-extra-extra-extra-large",
+          "increase_contrast": "disabled"
+        }
+      },
+      "summary": "/tmp/wldy8.rUHt6slA/observations/routes-largest.summary.json",
+      "xcodebuild_exit": 65
+    },
+    "routes-largest-focused": {
+      "raw_xcresult": "/tmp/wldy8.rUHt6slA/results/routes-largest-focused.xcresult",
+      "results": {
+        "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()": "Passed"
+      },
+      "settings": {
+        "after": {
+          "appearance": "light",
+          "content_size": "accessibility-extra-extra-extra-large",
+          "increase_contrast": "disabled"
+        },
+        "before": {
+          "appearance": "light",
+          "content_size": "accessibility-extra-extra-extra-large",
+          "increase_contrast": "disabled"
+        }
+      },
+      "summary": "/tmp/wldy8.rUHt6slA/observations/routes-largest-focused.summary.json",
+      "xcodebuild_exit": 0
+    }
+  },
+  "older_red_record": {
+    "sha256": "17651d182309ddc25f9d4d6f7de049c9a93001114df691107bd06f9c0fa6bc9d",
+    "width_or_height_assertion": "XCTAssertGreaterThanOrEqual failed: (\"31.0\") is less than (\"44.0\")"
+  },
+  "previous_native_ui_test_sha256": "d3ed7489320f474867f27fc118cb40b8fb6f6c4fb17e47d7c67af34ca6e6a9b6",
+  "prior_native_campaign_app_source_sha256": "fbc6c18ef6cd97842cd8c27e49431aef8d1b12e51c38983030d425208507cf0b",
+  "record_scope": "largest",
+  "revised_app_source_sha256": "d506b477a2baad5a989123005c701bc4b8fdf2ab70e9e90e4bf04f3f2f1e2abd",
+  "revised_native_ui_test_sha256": "a01a42d563358d67d7772f8f835696bbcd2df58b9cb0555108d36b6b37392ed4",
+  "revision": "3f7eb20d9c205c87d3656710f348bdbc112f3c84",
+  "simulator": {
+    "dataPath": "/Users/tim/Library/Developer/CoreSimulator/Devices/71AEE74A-6AD0-4F1E-82C7-8134C1F0AF78/data",
+    "dataPathSize": 304971776,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-13-mini",
+    "isAvailable": true,
+    "lastUsedAt": "2026-12-01T07:49:49Z",
+    "logPath": "/Users/tim/Library/Logs/CoreSimulator/71AEE74A-6AD0-4F1E-82C7-8134C1F0AF78",
+    "logPathSize": 94208,
+    "name": "Weight Loss Independent P0 Typography Data Cleanup",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "state": "Booted",
+    "udid": "71AEE74A-6AD0-4F1E-82C7-8134C1F0AF78"
+  },
+  "test_count": 4,
+  "verdict": "RED"
+}

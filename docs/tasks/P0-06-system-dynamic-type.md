@@ -59,6 +59,10 @@ Food routes then failed to open their destinations after default XCTest
 taps. The Food button's center was inside the pinned End frame. Check these
 scroll controls against the unobstructed viewport before tapping and still
 verify the Food draft and matched challenge identity through their routes.
+Explore then passed. Food opened the editor and the correct draft review.
+At the largest size, the native alert had a separate action scroll view below
+its message. Scroll the actions to Cancel, check that the review closes, and
+keep the existing draft retention and End assertions.
 
 This scope contributes system text-size and key-route evidence. Additional
 appearance, localization, assistive input and moderated study cases remain
