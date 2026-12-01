@@ -1,0 +1,80 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "1369C034-E34F-4067-B460-F1B3AFFF0E76",
+      "deviceName" : "Weight Loss P0 Independent Cardinality mut_34521df3270cea7e",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "duration" : "Ran for 25 seconds",
+  "durationInSeconds" : 25.958838939666748,
+  "hasMediaAttachments" : true,
+  "hasPerformanceMetrics" : false,
+  "startTime" : 1796155659.962,
+  "testDescription" : "Test case with 1 run",
+  "testIdentifier" : "NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize()",
+  "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+  "testName" : "testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize()",
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ],
+  "testResult" : "Failed",
+  "testRuns" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "name" : "NavigationStudyUITests.checkEndAtLargestTextSize(darkAppearance:)",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-end-cardinality-independent.odRJH9u6/mut_34521df3270cea7e/source/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 34
+                  }
+                },
+                {
+                  "name" : "NavigationStudyUITests.testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize()",
+                  "nodeType" : "Source Code Reference",
+                  "sourceLocation" : {
+                    "filePath" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-end-cardinality-independent.odRJH9u6/mut_34521df3270cea7e/source/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber" : 22
+                  }
+                }
+              ],
+              "name" : "XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Today must expose exactly one End button at standard text size",
+              "nodeType" : "Test Case Run",
+              "result" : "Failed",
+              "sourceLocation" : {
+                "filePath" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-end-cardinality-independent.odRJH9u6/mut_34521df3270cea7e/source/NativeUITests/NavigationStudyUITests.swift",
+                "lineNumber" : 34
+              }
+            }
+          ],
+          "duration" : "25s",
+          "durationInSeconds" : 25.958838939666748,
+          "name" : "Test Scheme Action",
+          "nodeIdentifier" : "1",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+          "nodeType" : "Test Plan Configuration",
+          "result" : "Failed"
+        }
+      ],
+      "details" : "iOS Simulator 27.2",
+      "duration" : "25s",
+      "durationInSeconds" : 25.958838939666748,
+      "name" : "iPhone 17e",
+      "nodeIdentifier" : "1369C034-E34F-4067-B460-F1B3AFFF0E76",
+      "nodeType" : "Device",
+      "result" : "Failed"
+    }
+  ]
+}

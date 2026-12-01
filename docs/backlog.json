@@ -4282,6 +4282,7 @@
         "evidence/P0-05-edge-rust-vendored/independent-test.json",
         "evidence/P0-05-edge-compiler-runtime/independent-test.json",
         "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
+        "evidence/P0-05-native-end-control-cardinality/independent-test.json",
         "evidence/P0-05-python-after-repairs/completed-components.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
@@ -4290,6 +4291,13 @@
       "security_control_ids": [],
       "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. The superseded 66-candidate run retained 15 outcomes and no score. The current 67-candidate run sealed 61 engine assertion labels, five survivors and one uncovered point. Tier B matched all 67 classifications. The assertion confirmations and raw engine baseline result are unavailable, and all observations remain unadmitted for phase scoring. The independent stock run passed all 29 methods. Whole-phase mutation qualification, hosted Apple CI, the minimum Apple simulator runtime, and remaining bundled PostgreSQL and Edge attribution and notices are open.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-native-end-control-cardinality",
+          "scope": "Two existing simulator methods assert a single End action and outcome. The stock tests pass and each selected exact mutant fails its named product assertion. The 29-method inventory is preserved and whole-phase results remain unadmitted.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-end-control-cardinality/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-native-end-control-cardinality.md"
+        },
         {
           "task_id": "P0-05-edge-compiler-runtime",
           "scope": "Seven exact line witnesses in the official ARM64 GNU Rust archive and locked Edge ELF, six complete function comparisons, verified LLVM Git source candidates and the compiler-rt notice. The historical build invocation, final relocation values, complete image attribution, delivered notices and signatures remain open.",

@@ -1,0 +1,63 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "1369C034-E34F-4067-B460-F1B3AFFF0E76",
+      "deviceName" : "Weight Loss P0 Independent Cardinality mut_34521df3270cea7e",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Today must expose exactly one End button at standard text size",
+                      "nodeType" : "Failure Message",
+                      "sourceLocation" : {
+                        "filePath" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-end-cardinality-independent.odRJH9u6/mut_34521df3270cea7e/source/NativeUITests/NavigationStudyUITests.swift",
+                        "lineNumber" : 34
+                      }
+                    }
+                  ],
+                  "duration" : "25s",
+                  "durationInSeconds" : 25.958838939666748,
+                  "name" : "testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize()",
+                  "nodeIdentifier" : "NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                }
+              ],
+              "name" : "NavigationStudyUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            }
+          ],
+          "name" : "NavigationStudyUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "NavigationStudy",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

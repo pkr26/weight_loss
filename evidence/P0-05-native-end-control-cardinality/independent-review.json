@@ -1,0 +1,51 @@
+{
+  "role": "independent code review",
+  "revision": "090213fca9cc89b043502538a8eac80179702066",
+  "base": "f2584e24e3b15e64283bce718850de788c126009",
+  "navigation_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "verdict": "GREEN",
+  "sha256": {
+    "swift_xctest": "0e89f1defa81cbb871cf26433d73a7c025ad7db46671fe3235dc878ebdfa92d3",
+    "original_swiftui_source": "126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+    "component_task": "4688ad266742e5d7066b477bafdcc39f151ada099c9f0587ccf895f2819c620c",
+    "plan_json": "001be264ef442be00c4399e1020f44b8bb003c87b0871eac7af1d17c1daddb52",
+    "results_json": "f749d85bee721c16130a7694ba5ac2e0358521f4efcf2332808846bb8924426a",
+    "assertion_exports_gzip": "0e19c84faa071f3c7a6007b28effe619db823cf90fa4bc52f88810b7cf95d8ff",
+    "archived_debug_roster": "d3bc260e773d80c3ee54e7bfdd748401eae1d5a4a5d3ec3a24c1ad1c168acb6d"
+  },
+  "declared_debug_xctests": 29,
+  "retained_terminal_points": 67,
+  "archived_failures": [
+    {
+      "mutation": "mut_34521df3270cea7e",
+      "old_result": "multiple matching elements while resolving a single query",
+      "old_result_qualification": null,
+      "matching_identifier": "today.endSample",
+      "old_xcresult_summary_sha256": "c53a61f67d2ad5b3791434ebf96eb585747b9f33a5513d0667e7808019b9ee51",
+      "old_xcresult_details_sha256": "93c00c60829198a771c9e1e0458a624f568028a740f4317e039961f71a681d22",
+      "source_range": [
+        14714,
+        14716
+      ],
+      "old_source_text": "&&",
+      "replacement": "||",
+      "new_named_assertion": "Today must expose exactly one End button at standard text size"
+    },
+    {
+      "mutation": "mut_24bf24b52603fa95",
+      "old_result": "multiple matching elements while resolving a single query",
+      "old_result_qualification": null,
+      "matching_identifier": "study.notice",
+      "old_xcresult_summary_sha256": "aee47c13e039495ff8c1ce406140561e18540a1629d968240437c3323be30aae",
+      "old_xcresult_details_sha256": "c13acb72a51859d9e3e58abef99ff3635e9f68d56dddfad4fcb5c64e77c5a0da",
+      "source_range": [
+        13233,
+        13235
+      ],
+      "old_source_text": "!=",
+      "replacement": "==",
+      "new_named_assertion": "Today must expose exactly one End outcome"
+    }
+  ],
+  "scope": "Read-only code and archive consistency review. Focused runtime confirmation remains independent. No simulator, product-source edit, phase acceptance or mutation admission."
+}
