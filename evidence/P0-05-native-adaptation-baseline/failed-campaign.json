@@ -1,0 +1,106 @@
+{
+  "baseline" : {
+    "buildCommand" : {
+      "arguments" : [
+        "-project",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-runbook-verified.q_qlnapd/p0-native-campaign.LJzrU0al/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/NavigationStudy.xcodeproj",
+        "build-for-testing",
+        "-scheme",
+        "NavigationStudy",
+        "-destination",
+        "platform=iOS Simulator,id=624DAECF-3F89-4591-9145-D0666B6C2A84",
+        "-derivedDataPath",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-runbook-verified.q_qlnapd/p0-native-campaign.LJzrU0al/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/DerivedData"
+      ],
+      "durationSeconds" : 16.202531099319458,
+      "environmentOverrides" : {
+
+      },
+      "executable" : "/usr/bin/xcodebuild",
+      "exitCode" : 0,
+      "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-runbook-verified.q_qlnapd/p0-native-campaign.LJzrU0al/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd"
+    },
+    "buildDurationSeconds" : 16.218745946884155,
+    "buildProductHash" : "sha256:28aec7c7f600fd1391a05cedc8b986db57559277374714ef6fcdc0b4419bcb2c",
+    "durationSeconds" : 1238.0840669870377,
+    "passed" : false,
+    "testCommand" : {
+      "arguments" : [
+        "test-without-building",
+        "-xctestrun",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-runbook-verified.q_qlnapd/p0-native-campaign.LJzrU0al/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+        "-destination",
+        "platform=iOS Simulator,id=624DAECF-3F89-4591-9145-D0666B6C2A84",
+        "-resultBundlePath",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-runbook-verified.q_qlnapd/p0-native-campaign.LJzrU0al/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/Results/baseline.xcresult",
+        "-collect-test-diagnostics",
+        "never",
+        "-enableCodeCoverage",
+        "YES",
+        "-only-testing:NavigationStudyUITests"
+      ],
+      "durationSeconds" : 1217.331972002983,
+      "environmentOverrides" : {
+
+      },
+      "executable" : "/usr/bin/xcodebuild",
+      "exitCode" : 65,
+      "workingDirectory" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-runbook-verified.q_qlnapd/p0-native-campaign.LJzrU0al/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd"
+    },
+    "testDurationSeconds" : 1221.8653210401535,
+    "testSummary" : {
+      "durationSeconds" : 1210.6039998531342,
+      "failed" : 1,
+      "failingTests" : [
+        "NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()"
+      ],
+      "passed" : 25,
+      "total" : 26
+    }
+  },
+  "evidenceArchive" : {
+    "entryCount" : 0,
+    "manifestHash" : "sha256:001a6b8d187e7c29889d10528813eb59f9eb151261b2e964dae12b95ec9ee12f",
+    "runID" : "ff263f13-8743-4350-9fc7-3ddc4cc66b0d"
+  },
+  "finishedAt" : "2026-12-01T09:19:35Z",
+  "integrity" : {
+    "buildFailures" : 0,
+    "buildObserved" : 0,
+    "classified" : 0,
+    "discovered" : 66,
+    "executed" : 0,
+    "explicitlySkipped" : 0,
+    "planned" : 66,
+    "reported" : 0,
+    "skippedByReason" : [
+
+    ],
+    "sourceApplied" : 0,
+    "violations" : [
+      {
+        "detail" : "The unmutated suite did not pass (failed): 1 of 26 tests failed, including NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline(). Every mutant is measured against this run, so nothing can be concluded until it is green.",
+        "kind" : "baselineMismatch"
+      }
+    ]
+  },
+  "operationalIssues" : [
+
+  ],
+  "planID" : "plan_38b530ef04fdc5f2",
+  "projectRoot" : "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-runbook-verified.q_qlnapd/p0-native-campaign.LJzrU0al/Navigation",
+  "results" : [
+
+  ],
+  "schemaVersion" : 2,
+  "startedAt" : "2026-12-01T08:58:57Z",
+  "toolchain" : {
+    "buildSDKIdentity" : "sdk:iphonesimulator:27.2(24B8118)",
+    "destinationRuntimeIdentity" : "simulator:com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "swiftSyntaxVersion" : "604.0.0",
+    "swiftVersion" : "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "toolCommitSHA" : "1e345263e36e1658adeed6ae919b7f5875a2601b",
+    "toolVersion" : "1.3.2",
+    "xcodeVersion" : "Xcode 27.2"
+  }
+}
