@@ -87,13 +87,15 @@ def descriptor_fields(body, expected):
     relative = fields["URL"][0]
     references = fields["References"][0].split(" ") if fields["References"][0] else []
     deriver = fields.get("Deriver", ["unknown-deriver"])[0]
+    address = fields.get("CA", [None])[0]
     if (not all(NIX_SHA256.fullmatch(fields[name][0]) for name in ("NarHash", "FileHash"))
             or not all(re.fullmatch(r"[1-9][0-9]{0,19}", size) and int(size) < 2**64 for size in sizes)
             or relative != f"nar/{fields['FileHash'][0].removeprefix('sha256:')}.nar.xz"
             or references != sorted(set(references))
             or not all(STORE_PATH.fullmatch("/nix/store/" + ref) for ref in references)
             or (deriver != "unknown-deriver" and (not STORE_PATH.fullmatch("/nix/store/" + deriver) or not deriver.endswith(".drv")))
-            or ("CA" in fields and not re.fullmatch(rf"(?:text|fixed|fixed:r):{NIX_SHA256.pattern}", fields["CA"][0]))
+            or (address is not None and not re.fullmatch(rf"text:{NIX_SHA256.pattern}", address)
+                and (address != "fixed:r:" + fields["NarHash"][0] or references))
             or not all(map(supported_signature, fields.get("Sig", ())))):
         return None
     return {"store_path": expected, "nar_hash_nix32": fields["NarHash"][0],
@@ -117,24 +119,26 @@ def http_metadata(content):
     if len(headers) != len(pairs):
         return status, size, None
     fields = {}
-    for name in ("content-type", "content-encoding", "content-length", "transfer-encoding"):
-        values = headers.get(name, [""])
-        if (not isinstance(values, list) or len(values) != 1 or not isinstance(values[0], str)
+    for name in ("content-type", "content-encoding", "content-length", "transfer-encoding", "content-range"):
+        values = headers.get(name)
+        if name in headers and (not isinstance(values, list) or len(values) != 1 or not isinstance(values[0], str)
                 or not re.fullmatch(r"[ -~]{0,256}", values[0])):
             return status, size, None
-        fields[name.replace("-", "_")] = values[0]
+        fields[name.replace("-", "_")] = values[0] if values is not None else None
     return status, size, {"version": status_line[3].decode("ascii"), **fields}
 
 
 def supported_framing(headers, size):
     version = headers["version"]
-    if version not in {"1.0", "1.1", "2", "3"} or headers["content_encoding"].lower() not in {"", "identity"}:
+    encoding = headers["content_encoding"]
+    if (version not in {"1.0", "1.1", "2", "3"} or (encoding is not None and encoding.lower() != "identity")
+            or headers["content_range"] is not None):
         return False
     length = headers["content_length"]
-    transfer = headers["transfer_encoding"].lower()
-    if transfer:
-        return version == "1.1" and transfer == "chunked" and not length
-    if length:
+    transfer = headers["transfer_encoding"]
+    if transfer is not None:
+        return version == "1.1" and transfer.lower() == "chunked" and length is None
+    if length is not None:
         return re.fullmatch(r"[0-9]{1,16}", length) is not None and int(length) == size
     return version in {"2", "3"}
 
@@ -148,7 +152,8 @@ def response(expected, exit_code, http_status, body, size, headers):
     evidence = {"body_bytes": len(body), "body_sha256": sha256(body).hexdigest(),
                 "body_base64": b64encode(body).decode("ascii")}
     if http_status == 200:
-        fields = descriptor_fields(body, expected) if headers["content_type"].lower() == "text/x-nix-narinfo" else None
+        media_type = (headers["content_type"] or "").lower()
+        fields = descriptor_fields(body, expected) if media_type == "text/x-nix-narinfo" else None
         if fields is not None:
             return {**evidence, "state": "descriptor_present", "descriptor": fields}
         return {**evidence, "state": "descriptor_unrecognized"}

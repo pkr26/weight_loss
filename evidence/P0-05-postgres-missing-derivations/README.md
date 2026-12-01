@@ -12,8 +12,10 @@ positive control on each cache returned its expected descriptor.
 The receipt retains response codes, selected transfer headers, body
 lengths, hashes and bytes for all 114 completed requests. Its
 uncompressed SHA-256 is
-`659ed236a727ccc8d8c20130583ad448212261c2460e95715bbadf0bd0a3731d`.
-The lookup checks each path and the XZ object URL against its descriptor.
+`2d16048f45b7688dac86caaf8e4727d989f1d2b55360950296e5e82ec5950104`.
+The lookup checks each path and XZ object URL against its descriptor.
+It checks the complete representation and the address of the recursive
+positive control.
 The 25 candidates describe store objects for later recipe verification.
 Source license attribution and cache signature verification for these
 recipes remain pending.
