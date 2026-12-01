@@ -1,0 +1,56 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "629A563E-4E05-437B-B465-F94FF15B001E",
+        "deviceName" : "Weight Loss Independent P0 Typography Visible Target",
+        "modelName" : "iPhone 13 mini",
+        "osBuildNumber" : "24B8117",
+        "osVersion" : "27.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "NavigationStudy · Built with macOS 27.2.1",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1796110157.036,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796109873.197,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "failed - Expected visible study control was unavailable: \"study.comeback\" Button",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+      "testName" : "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+    }
+  ],
+  "title" : "Test - NavigationStudy",
+  "topInsights" : [
+    {
+      "category" : "Common Failures",
+      "impact" : "100% of failures",
+      "text" : "2 runs of 1 test failed with failed - Expected visible study control was unavailable: \"study.comeback\" Button"
+    }
+  ],
+  "totalTestCount" : 1
+}

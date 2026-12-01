@@ -620,14 +620,22 @@ final class NavigationStudyUITests: XCTestCase {
         try tap(app.tabBars.buttons["Today"], in: app)
         let receiptStatus = node(app, "study.receipt.status")
         if receiptStatus.exists {
-            try tap(disclosure(app, id: "study.comeback", title: "Return or continue a sample break"), in: app)
-            XCTAssertTrue(receiptStatus.waitForNonExistence(timeout: 5))
+            try closeComebackSection(in: app)
         }
         try tapStudyIdentityClear(in: app)
         try tapIdentityAction("study.identity.confirm", in: app)
         try openSection(app, id: "study.comeback", title: "Return or continue a sample break", anchor: "study.receipt.status")
         try expectLabel(receiptStatus, contains: "reset confirmed", in: app)
-        try tap(disclosure(app, id: "study.comeback", title: "Return or continue a sample break"), in: app)
+        try closeComebackSection(in: app)
+    }
+
+    private func closeComebackSection(in app: XCUIApplication) throws {
+        let button = disclosure(app, id: "study.comeback", title: "Return or continue a sample break")
+        try reveal(button, in: app, requireScrollInterior: true)
+        try waitForStableDisclosure(button)
+        button.tap()
+        XCTAssertTrue(node(app, "study.receipt.status").waitForNonExistence(timeout: 5),
+                      "The expanded return receipt must close before the next route")
     }
 
     private func finishStudy(_ app: XCUIApplication) {

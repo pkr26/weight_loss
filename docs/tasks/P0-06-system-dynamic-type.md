@@ -44,6 +44,9 @@ tap.
 The largest-text Meds row can expose its label while the native toggle is
 below the viewport. Scroll the native switch into the visible content before
 toggling it, with the identified row as the accessibility fallback.
+Before leaving reset setup, close the comeback section from a stable visible
+position and verify the expanded receipt is gone. That keeps the subsequent
+Data Status route independent of an earlier expanded section.
 
 This scope contributes system text-size and key-route evidence. Additional
 appearance, localization, assistive input and moderated study cases remain
