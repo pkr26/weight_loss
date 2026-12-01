@@ -1,0 +1,322 @@
+{
+  "documentationShellSHA256": "73a2f949cb32eb5d4a051814857a39757237c786a7363e670cba7989f2f730f3",
+  "documentedPythonRegressions": 4,
+  "documentedShellExit": 0,
+  "inputChangeControls": [
+    {
+      "argument": "lock",
+      "exit": 2,
+      "expectedError": "Cargo.lock differs from the pinned input digest",
+      "outputEmpty": true
+    },
+    {
+      "argument": "upstream-tree",
+      "exit": 2,
+      "expectedError": "upstream-tree.json differs from the pinned input digest",
+      "outputEmpty": true
+    },
+    {
+      "argument": "elf-receipt",
+      "exit": 2,
+      "expectedError": "closure.json differs from the pinned input digest",
+      "outputEmpty": true
+    },
+    {
+      "argument": "binary",
+      "exit": 2,
+      "expectedError": "Executable or debug companion differs from the locked image receipt",
+      "outputEmpty": true
+    },
+    {
+      "argument": "debug",
+      "exit": 2,
+      "expectedError": "Executable or debug companion differs from the locked image receipt",
+      "outputEmpty": true
+    }
+  ],
+  "llvmChecks": {
+    "addresses": [
+      {
+        "address": "0x54dc3c",
+        "category": "crates_io",
+        "compilerObserved": true,
+        "directXcodeLookup": true,
+        "end": "0x54dc5c",
+        "exactResolvedPathFromLLVMCUAndLineTable": true,
+        "exactXcodeLineRows": true,
+        "label": "aes",
+        "line": 39,
+        "llvmFileDirectoryIndexes": [
+          {
+            "directory": 1,
+            "file": 1
+          }
+        ],
+        "path": "/usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/aes-0.8.3/src/soft/fixslice64.rs"
+      },
+      {
+        "address": "0x4614a8",
+        "category": "edge_workspace",
+        "compilerObserved": true,
+        "directXcodeLookup": false,
+        "end": "0x4614b4",
+        "exactResolvedPathFromLLVMCUAndLineTable": true,
+        "exactXcodeLineRows": true,
+        "label": "workspace",
+        "line": 84,
+        "llvmFileDirectoryIndexes": [
+          {
+            "directory": 56,
+            "file": 81
+          }
+        ],
+        "path": "/usr/src/edge-runtime/vendor/deno_unsync/src/tokio/task.rs"
+      },
+      {
+        "address": "0x43f09c",
+        "category": "rust_toolchain",
+        "compilerObserved": true,
+        "directXcodeLookup": true,
+        "end": "0x43f0a4",
+        "exactResolvedPathFromLLVMCUAndLineTable": true,
+        "exactXcodeLineRows": true,
+        "label": "rust-core",
+        "line": 357,
+        "llvmFileDirectoryIndexes": [
+          {
+            "directory": 2,
+            "file": 45
+          }
+        ],
+        "path": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/core/src/panicking.rs"
+      },
+      {
+        "address": "0x4613c8",
+        "category": "git_revision",
+        "compilerObserved": true,
+        "directXcodeLookup": false,
+        "end": "0x4613d8",
+        "exactResolvedPathFromLLVMCUAndLineTable": true,
+        "exactXcodeLineRows": true,
+        "label": "deno_core",
+        "line": 107,
+        "llvmFileDirectoryIndexes": [
+          {
+            "directory": 51,
+            "file": 72
+          }
+        ],
+        "path": "/usr/local/cargo/git/checkouts/deno_core-1aa117f39acc86a9/59ed635/core/runtime/op_driver/futures_unordered_driver.rs"
+      },
+      {
+        "address": "0x823dd0",
+        "category": "git_revision",
+        "compilerObserved": true,
+        "directXcodeLookup": false,
+        "end": "0x823ddc",
+        "exactResolvedPathFromLLVMCUAndLineTable": true,
+        "exactXcodeLineRows": true,
+        "label": "eszip",
+        "line": 5,
+        "llvmFileDirectoryIndexes": [
+          {
+            "directory": 144,
+            "file": 283
+          }
+        ],
+        "path": "/usr/local/cargo/git/checkouts/eszip-3272b24f14a214b8/45d5a22/src/error.rs"
+      },
+      {
+        "address": "0x54bf04",
+        "category": "git_revision",
+        "compilerObserved": true,
+        "directXcodeLookup": false,
+        "end": "0x54bf14",
+        "exactResolvedPathFromLLVMCUAndLineTable": true,
+        "exactXcodeLineRows": true,
+        "label": "rusty_v8",
+        "line": 92,
+        "llvmFileDirectoryIndexes": [
+          {
+            "directory": 123,
+            "file": 463
+          }
+        ],
+        "path": "/usr/local/cargo/git/checkouts/rusty_v8-aefd17825652ee00/57d783a/src/V8.rs"
+      }
+    ],
+    "auditableSectionPresent": false,
+    "buildIDs": [
+      "130087012f91e60c064e30560e431aa7d0d20797",
+      "130087012f91e60c064e30560e431aa7d0d20797"
+    ],
+    "debuglink": "edge-runtime.debug",
+    "debuglinkCRC32": "b638de8a"
+  },
+  "metadata": {
+    "CargoLockGitBlob": "38f67dae272f0a85d753f077f523d44f07a5690c",
+    "DockerfileGitBlob": "8044ba168b46f28a03d846304cb490d956e384c4",
+    "RustToolchainGitBlob": "3d572e0d698be90237275e096112d7228db9814c",
+    "elf": {
+      "auditable_section": {
+        "debug": false,
+        "executable": false
+      },
+      "debug_sha256": "130b8ba6027c4a6cd37e0fa5e0900c56710d0ff5d3671fd714c433218ab4c8f8",
+      "debuglink_crc32": "b638de8a",
+      "executable_sha256": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9",
+      "gnu_build_id": "130087012f91e60c064e30560e431aa7d0d20797",
+      "text_end": 78551708,
+      "text_start": 4452352
+    },
+    "imageConfig": "sha256:4f0facc86dfcbba641b93f47fd5e6ce568c1a813013ad122cd7d3320e27659b7",
+    "imageManifest": "sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+    "lockPackages": 841,
+    "publisherSignatureVerified": false,
+    "recomputedGitRootTree": "9091dae98476c241ee383ad283a75542bb75f4ea",
+    "registryWithWitness": 430,
+    "registryWithoutWitness": 383,
+    "rustCompilerVersion": "1.82.0",
+    "totalPaths": 5872,
+    "treeEntriesCount": 2182,
+    "treeObjectsReconstructed": 362,
+    "unattributedPaths": 1950,
+    "upstreamCommit": "db47af5264be7a6e649d9488cc4f3f0da16ff875",
+    "witnessGroups": {
+      "crates_io": 430,
+      "edge_workspace": 1,
+      "git_revision": 3,
+      "rust_toolchain": 6
+    },
+    "witnessedIntervals": 7134346
+  },
+  "realDwarfControls": [
+    {
+      "DWARFVersion": 5,
+      "compilationDirectory": "relative-build",
+      "directoryTable": [
+        "relative-build"
+      ],
+      "file": "probe.o",
+      "resolvedPaths": {
+        "0": "relative-build/src/probe.c"
+      }
+    },
+    {
+      "DWARFVersion": 4,
+      "compilationDirectory": "relative-build",
+      "directoryTable": [
+        "src",
+        "include"
+      ],
+      "file": "helper-v4.o",
+      "resolvedPaths": {
+        "1": "relative-build/src/with-helper.c",
+        "2": "relative-build/include/helper.h"
+      }
+    },
+    {
+      "DWARFVersion": 5,
+      "compilationDirectory": "relative-build",
+      "directoryTable": [
+        "relative-build",
+        "include"
+      ],
+      "file": "helper-v5.o",
+      "resolvedPaths": {
+        "0": "relative-build/src/with-helper.c",
+        "1": "relative-build/include/helper.h"
+      }
+    }
+  ],
+  "regressionTestSHA256": "62885809223b2bec504029e91073bd8736222fd02f6589ede0bfa61a6a3a6849",
+  "relativeSymlinkRegression": {
+    "actualPythonImports": {
+      "elftools": {
+        "modulePath": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-rust-independent-final.jMROaY85/canonical-wheel-control/working-directory/wheels/pyelftools-0.32-py3-none-any.whl/elftools/__init__.py",
+        "wheelSHA256": "076d1036a60011454dd6a3257bd65e8583fd56b204978f29180b1ee0f446e4fa"
+      },
+      "tomli": {
+        "modulePath": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-rust-independent-final.jMROaY85/canonical-wheel-control/working-directory/wheels/tomli-2.2.1-py3-none-any.whl/tomli/__init__.py",
+        "wheelSHA256": "1ca947f55889c11ed6b3c35d2bce4eda48025644a92bbaa1e5fd7693260b35bf"
+      }
+    },
+    "checkedWheelsSHA256": {
+      "elftools": "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738",
+      "tomli": "cb55c73c5f4408779d0cf3eef9f762b9c9f147a77de7b258bef0a5628adc85cc"
+    },
+    "distinctPhysicalAndPythonPaths": true,
+    "outcome": "RED",
+    "shellExit": 0
+  },
+  "replayControls": [
+    {
+      "control": "pristine",
+      "diagnostic": "pyelftools-0.32-py3-none-any.whl: OK\ntomli-2.2.1-py3-none-any.whl: OK\n",
+      "exit": 0,
+      "mktempInvoked": true,
+      "pass": true,
+      "pythonCalls": 2
+    },
+    {
+      "control": "bad-wheel",
+      "diagnostic": "pyelftools-0.32-py3-none-any.whl: FAILED\ntomli-2.2.1-py3-none-any.whl: OK\nshasum: WARNING: 1 computed checksum did NOT match\n",
+      "exit": 1,
+      "mktempInvoked": false,
+      "pass": true,
+      "pythonCalls": 0
+    },
+    {
+      "control": "mktemp-fails",
+      "diagnostic": "pyelftools-0.32-py3-none-any.whl: OK\ntomli-2.2.1-py3-none-any.whl: OK\nfixture mktemp denied\n",
+      "exit": 75,
+      "mktempInvoked": true,
+      "pass": true,
+      "pythonCalls": 0
+    },
+    {
+      "control": "truncated-lock",
+      "diagnostic": "pyelftools-0.32-py3-none-any.whl: OK\ntomli-2.2.1-py3-none-any.whl: OK\ngzip: truncated input\ngzip: evidence/P0-05-edge-rust-linkage/Cargo.lock.gz: uncompress failed\n",
+      "exit": 1,
+      "mktempInvoked": true,
+      "pass": true,
+      "pythonCalls": 0
+    },
+    {
+      "control": "truncated-report",
+      "diagnostic": "pyelftools-0.32-py3-none-any.whl: OK\ntomli-2.2.1-py3-none-any.whl: OK\ngzip: truncated input\ngzip: evidence/P0-05-edge-rust-linkage/witnesses.json.gz: uncompress failed\n",
+      "exit": 1,
+      "mktempInvoked": true,
+      "pass": true,
+      "pythonCalls": 2
+    },
+    {
+      "control": "cd-missing",
+      "diagnostic": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-rust-independent-final.jMROaY85/exact-replay.sh: line 6: cd: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-rust-independent-final.jMROaY85/replay-controls/cd-missing/frozen-inputs/missing-wheels: No such file or directory\n",
+      "exit": 1,
+      "mktempInvoked": false,
+      "pass": true,
+      "pythonCalls": 0
+    },
+    {
+      "control": "cdpath-redirect",
+      "diagnostic": "pyelftools-0.32-py3-none-any.whl: FAILED\ntomli-2.2.1-py3-none-any.whl: OK\nshasum: WARNING: 1 computed checksum did NOT match\n",
+      "exit": 1,
+      "mktempInvoked": false,
+      "pass": true,
+      "pythonCalls": 0
+    }
+  ],
+  "replayedByteIdentical": true,
+  "replayedSHA256": "417dc3b3fb3555f04b6ed799091ddcdeb42a4cae14312511fe8a54160492c7a7",
+  "retained494ShellFalseSuccess": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-rust-independent-final.ZjX98ffC/independent-replay-controls.json",
+  "retainedEarlierVerdict": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-rust-independent.KA0dr4O2/independent-exact-verdict.json",
+  "revision": "9f7e8b3a6ec5d9dabed1bd91478d5f733d974170",
+  "scannerSHA256": "99a7600479e875ff36dd2a62a2caa037732da8373d26c46aef70fe9243a9b779",
+  "scope": "one exact documented full replay at nice 15 for 9f7e8b3. Synthetic shell controls use inert data with a real CPython origin check. No native run, container, or device access.",
+  "verdict": "RED",
+  "wheelDigests": [
+    "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738  pyelftools-0.32-py3-none-any.whl",
+    "cb55c73c5f4408779d0cf3eef9f762b9c9f147a77de7b258bef0a5628adc85cc  tomli-2.2.1-py3-none-any.whl"
+  ]
+}

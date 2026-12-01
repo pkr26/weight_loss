@@ -35,10 +35,10 @@ without a witness and 1,950 unattributed paths. The uncompressed report SHA-256 
 ## Replay
 
 Use the two ELF files extracted from the locked image and the two listed
-wheels. Verify wheel hashes before loading either wheel. The scanner
-verifies the uncompressed source metadata and both ELF files. From the
-repository root, set `edge_elf` to the paired ELF directory and `edge_wheels`
-to the verified wheel directory.
+wheels. The replay checks both wheel hashes and passes their absolute
+paths separately to isolated Python. The scanner verifies the uncompressed
+source metadata and both ELF files. From the repository root, set `edge_elf`
+to the paired ELF directory and `edge_wheels` to the wheel directory.
 
 | Wheel | SHA-256 |
 | --- | --- |
@@ -64,10 +64,18 @@ CHECKSUMS
   edge_replay=$(mktemp -d) || exit
   gzip -dc "$edge_evidence/Cargo.lock.gz" > "$edge_replay/Cargo.lock"
   gzip -dc "$edge_evidence/upstream-tree.json.gz" > "$edge_replay/upstream-tree.json"
-  export PYTHONDONTWRITEBYTECODE=1
-  export PYTHONPATH="$edge_wheels/pyelftools-0.32-py3-none-any.whl:$edge_wheels/tomli-2.2.1-py3-none-any.whl"
-  python3 "$edge_evidence/test_edge_rust_witnesses.py"
-  python3 "$edge_evidence/edge-rust-witnesses.py" \
+  edge_python() {
+    python3 -I -B -S -c '
+import runpy
+import sys
+
+sys.path[:0] = sys.argv[1:3]
+sys.argv = sys.argv[3:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+' "$edge_wheels/pyelftools-0.32-py3-none-any.whl" "$edge_wheels/tomli-2.2.1-py3-none-any.whl" "$@"
+  }
+  edge_python "$edge_evidence/test_edge_rust_witnesses.py"
+  edge_python "$edge_evidence/edge-rust-witnesses.py" \
     --binary "$edge_elf/edge-runtime" --debug "$edge_elf/edge-runtime.debug" \
     --lock "$edge_replay/Cargo.lock" --upstream-tree "$edge_replay/upstream-tree.json" \
     --elf-receipt evidence/P0-05-edge-elf-dependencies/closure.json > "$edge_replay/witnesses.json"

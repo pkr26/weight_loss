@@ -1,0 +1,7 @@
+{
+  "revision": "c0bc5d5a4f0316b6ac786872e43daf04aee31edf",
+  "reviewer": "/root/execution_review",
+  "verdict": "RED",
+  "scanner_sha256": "99a7600479e875ff36dd2a62a2caa037732da8373d26c46aef70fe9243a9b779",
+  "finding": "A valid absolute directory containing a colon passes the checksum step but is split into separate Python import paths by PYTHONPATH. An independent system interpreter control reproduced the resulting search paths."
+}
