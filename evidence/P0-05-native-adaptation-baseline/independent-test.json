@@ -1,0 +1,158 @@
+{
+  "revision": "e1a16d309b566c7cddab6f20863dfe3d03369ffd",
+  "result": "Passed",
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "skipped": 0,
+  "runtime_warnings": [],
+  "model": {
+    "architecture": "arm64",
+    "deviceId": "8F370984-1F23-41CC-AC9D-4F66DC0E4B4D",
+    "deviceName": "Weight Loss P0 Independent Adaptation Baseline",
+    "modelName": "iPhone 17e",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "adaptation_checkpoints": [
+    "Tap \"Shift example\" Button",
+    "label CONTAINS \"Circumstances changed\"",
+    "Tap \"study.adaptation.accept\" Button",
+    "label CONTAINS \"Circumstances changed\"",
+    "label CONTAINS \"outdated or unavailable\"",
+    "label CONTAINS \"Declined; no change applied\""
+  ],
+  "executed_order": [
+    {
+      "test": "testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview",
+      "result": "passed",
+      "seconds": 90.618
+    },
+    {
+      "test": "testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline",
+      "result": "passed",
+      "seconds": 87.325
+    },
+    {
+      "test": "testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft",
+      "result": "passed",
+      "seconds": 23.893
+    },
+    {
+      "test": "testColdOSLinkWaitsForExplicitLayoutChoice",
+      "result": "passed",
+      "seconds": 10.149
+    },
+    {
+      "test": "testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview",
+      "result": "passed",
+      "seconds": 70.318
+    },
+    {
+      "test": "testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+      "result": "passed",
+      "seconds": 15.726
+    },
+    {
+      "test": "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+      "result": "passed",
+      "seconds": 63.158
+    },
+    {
+      "test": "testDiscardAndRemoveMedsDropsOnlyUnsavedText",
+      "result": "passed",
+      "seconds": 45.663
+    },
+    {
+      "test": "testEndRemainsInViewAtLargestAccessibilityTextSize",
+      "result": "passed",
+      "seconds": 16.711
+    },
+    {
+      "test": "testExplicitLayoutAndSyntheticEndAreDiscoverable",
+      "result": "passed",
+      "seconds": 6.098
+    },
+    {
+      "test": "testExploreAndMeShowTheSameOriginalStudyAttempt",
+      "result": "passed",
+      "seconds": 42.938
+    },
+    {
+      "test": "testFoodAndMedicationEditorsIdentifyTheirDrafts",
+      "result": "passed",
+      "seconds": 56.572
+    },
+    {
+      "test": "testFoodDraftReviewExplainsFoodNavigationAndStorage",
+      "result": "passed",
+      "seconds": 46.831
+    },
+    {
+      "test": "testFoodDraftStatusDistinguishesRetainedAndSessionSaved",
+      "result": "passed",
+      "seconds": 51.531
+    },
+    {
+      "test": "testGlobalAddPreservesDraftAcrossSupportedTabReturn",
+      "result": "passed",
+      "seconds": 14.197
+    },
+    {
+      "test": "testHiddenMedicationLinkDoesNotEnableTab",
+      "result": "passed",
+      "seconds": 11.492
+    },
+    {
+      "test": "testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack",
+      "result": "passed",
+      "seconds": 108.311
+    },
+    {
+      "test": "testMedicationDraftReviewExplainsMedsRemovalAndStorage",
+      "result": "passed",
+      "seconds": 56.472
+    },
+    {
+      "test": "testOSLinksRejectMutationParametersAndRecordIDs",
+      "result": "passed",
+      "seconds": 21.373
+    },
+    {
+      "test": "testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts",
+      "result": "passed",
+      "seconds": 107.18
+    },
+    {
+      "test": "testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft",
+      "result": "passed",
+      "seconds": 45.07
+    },
+    {
+      "test": "testSaveAndRemoveMedsPreservesDraftAndRestoresToday",
+      "result": "passed",
+      "seconds": 38.523
+    },
+    {
+      "test": "testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch",
+      "result": "passed",
+      "seconds": 61.347
+    },
+    {
+      "test": "testSubmittingUnsupportedStudyLinkReleasesTheKeyboard",
+      "result": "passed",
+      "seconds": 13.296
+    },
+    {
+      "test": "testUnavailableLearningShowsReviewTruthAndManualEndRecovery",
+      "result": "passed",
+      "seconds": 55.863
+    },
+    {
+      "test": "testWarmOSLinkResolvesTheOpenDraftBeforeRouting",
+      "result": "passed",
+      "seconds": 18.616
+    }
+  ]
+}

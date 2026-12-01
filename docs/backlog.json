@@ -4265,6 +4265,7 @@
         "evidence/P0-05-editor-title-condition/independent-test.md",
         "evidence/P0-05-native-receipt-fallback/independent-test.json",
         "evidence/P0-05-native-pool-preflight/independent-preflight.json",
+        "evidence/P0-05-native-adaptation-baseline/independent-test.json",
         "evidence/P0-05-reference-container-engine/independent-test.json",
         "evidence/P0-05-supabase-image-compatibility/independent-test.json",
         "evidence/P0-05-supabase-image-license-inventory/independent-test.json",
@@ -4276,8 +4277,15 @@
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. The latest pooled campaign stopped at a 25/26 clean native baseline with zero mutant observations and no score. The adaptation baseline fix and a complete fresh report are pending. The reference Mac engine, PostgreSQL version and synthetic Edge request passed separate independent checks. Hosted Apple CI and the remaining bundled PostgreSQL and Edge license attribution are open.",
+      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A pooled attempt stopped at a 25/26 clean baseline with zero mutant observations. The reviewed adaptation fix passed a clean independent 26-case baseline, and a fresh 66-candidate campaign has started. Its complete result and the reviewed combined result are pending. Hosted Apple CI and the remaining bundled PostgreSQL and Edge license attribution are open.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-native-adaptation-baseline",
+          "scope": "Exact native adaptation repair and independent 26/26 clean Debug simulator test baseline. The fresh mutation result remains pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-adaptation-baseline/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-native-adaptation-baseline.md"
+        },
         {
           "task_id": "P0-05-edge-debian-notices",
           "scope": "Verified in-image copyright documents and recorded terms for all 15 selected Debian rows. Full Edge license attribution remains open.",

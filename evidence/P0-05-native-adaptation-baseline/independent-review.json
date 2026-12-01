@@ -1,0 +1,16 @@
+{
+  "revision": "e1a16d309b566c7cddab6f20863dfe3d03369ffd",
+  "reviewer": "/root/execution_review",
+  "tester": "/root/native_audit",
+  "verdict": "GREEN",
+  "scope": "Native adaptation replay and complete unmutated Debug baseline",
+  "findings": [],
+  "checks": [
+    "Retained failed campaign reports 25/26 baseline, baselineMismatch and zero observations",
+    "Separate Debug replay shows the Shift target clipped above the usable scroll viewport",
+    "Shift and Accept are revealed and staleness is asserted before acceptance",
+    "The prior canceled edit, rejection, decline and unchanged Today preview checks remain",
+    "Independent complete clean baseline passed all 26 declared native tests with coverage"
+  ],
+  "independent_test_sha256": "47055cd9c525f1a060f2bb5f67c979c1726320a3b98bc0cc0dee110aeb54beeb"
+}
