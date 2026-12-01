@@ -125,9 +125,15 @@ printf '%s\n' "$case_exit" > "$run/exit.txt"
 xcrun xcresulttool get test-results summary --path "$run/result.xcresult" > "$run/summary.json"
 xcrun xcresulttool export attachments --path "$run/result.xcresult" --output-path "$run/attachments" > "$run/attachment-export.log"
 expect_audio volume-after-study "$expected_volume" || exit 1
-if (( case_exit == 0 )); then
-    container=$(xcrun simctl get_app_container "$device" dev.local.NavigationStudy data)
+if container=$(xcrun simctl get_app_container "$device" dev.local.NavigationStudy data 2> "$run/app-container.log") &&
+    test -f "$container/Library/Caches/p0-silent-presentation.json"; then
     cp "$container/Library/Caches/p0-silent-presentation.json" "$run/app-observation.json"
+fi
+if (( case_exit == 0 )); then
+    if ! test -f "$run/app-observation.json"; then
+        printf 'Missing app process observation for simulator %s\n' "$device" >&2
+        exit 1
+    fi
     jq -e --arg mode "$mode" --argjson reduced "$reduced" '
         .configuration == $mode and .supportsHaptics == false and
         .reduceMotionUIKit == $reduced and .reduceMotionSwiftUI == $reduced and

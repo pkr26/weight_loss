@@ -40,7 +40,39 @@ extension NavigationStudyUITests {
             try openSettingsRow("Motion", in: settings)
             try waitForSettingsPage("Motion", in: settings)
         }
-        try checkAccessibilitySwitch("Reduce Motion", expected: reduced, mayChange: mayChange, in: settings)
+        try checkMotionSwitch(in: settings, reduced: reduced, mayChange: mayChange)
+    }
+
+    private func checkMotionSwitch(in settings: XCUIApplication, reduced: Bool, mayChange: Bool) throws {
+        let title = "Reduce Motion"
+        let row = try revealSettingsElement(settings.switches["REDUCE_MOTION"], in: settings, title: title)
+        let desired = reduced ? "1" : "0"
+        guard let before = row.value as? String, ["0", "1"].contains(before) else {
+            try failSettingsNavigation(title, in: settings)
+            return
+        }
+        if before != desired {
+            guard mayChange else {
+                XCTFail("The stock Reduce Motion switch must already be off")
+                throw MissingControl.unavailable
+            }
+            // Settings can consume the first tap while regaining the foreground.
+            for _ in 0 ..< 3 {
+                if row.value as? String == desired { break }
+                let control = row.switches.firstMatch
+                (control.exists ? control : row).tap()
+                let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", desired), object: row)
+                if XCTWaiter.wait(for: [changed], timeout: 2) == .completed { break }
+            }
+        }
+        guard row.value as? String == desired else {
+            try failSettingsNavigation(title, in: settings)
+            return
+        }
+        let evidence = XCTAttachment(string: "\(title): \(before) → \(desired)")
+        evidence.name = "Observed Settings switch"
+        evidence.lifetime = .keepAlways
+        add(evidence)
     }
 
     private func verifyStudyWithAudioConfiguration(_ name: String) throws {
