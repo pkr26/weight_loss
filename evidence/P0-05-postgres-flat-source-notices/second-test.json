@@ -1,0 +1,110 @@
+{
+  "compressed_tail_followup": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/compressed-tail-guidance.json",
+    "sha256": "6687469c9f5eeceaf667a7f58cd4d4a9ec82828634258a6d35301374a2fb2022"
+  },
+  "controls": {
+    "findings": [
+      {
+        "match": false,
+        "name": "bzip2-nonpadding-after-valid-stream-is-unsupported",
+        "observed": "condition_failed"
+      },
+      {
+        "match": false,
+        "name": "xz-nonpadding-after-valid-stream-is-unsupported",
+        "observed": "condition_failed"
+      }
+    ],
+    "matched": 74,
+    "total": 76
+  },
+  "external_archives_redownloaded": 0,
+  "files": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/README.sh",
+      "sha256": "9af91cd6e8748a115a7e62c3f823920ed98376957287ca339165cf207eac0efe"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/readme-replay.trace",
+      "sha256": "f6e8a7216876f07dc862469986a9c61815bb46a1a82acb3b0d66dc2af0b25164"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/readme-command-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/independent.py",
+      "sha256": "c8bd9ea0005311808559036a110b068cc86c469fa5965af36d79602344ca55a6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/verification.json",
+      "sha256": "ef47ecb0b062158bcc6d7f6754d05efd3c655703db8b17480e1521825c4b6693"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/source-notices.tar.gz",
+      "sha256": "b3e7af703c768e5957d8fb6154aa053b828928960d68512762ac10e3cbe09e6d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/independent-reconstruction.json",
+      "sha256": "c83e991100cde607724c4ccf10149c8f5afaf9814099bd52a3c955069d467990"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/controls.py",
+      "sha256": "d56a0ca156e9cc2628332a2a6d75cdece0a4d43e278c7be345407cbec236779c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/controls.json",
+      "sha256": "21da5a3d367ad10326b25f0cd25b76466e81081e1e7d3aaa143bbc48a4249c32"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/frozen/evidence/P0-05-postgres-flat-source-notices/verify.py",
+      "sha256": "bd7976c0171f8b5651612a24c4755c42c938416549b8385de5ca92a90116b28f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/frozen/evidence/P0-05-postgres-flat-source-notices/README.md",
+      "sha256": "2c1b8bd1f0160480a151b3d28ab5e1313386378ec6fd838f815e58928501066f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/frozen/evidence/P0-05-postgres-flat-source-notices/verification.json",
+      "sha256": "ef47ecb0b062158bcc6d7f6754d05efd3c655703db8b17480e1521825c4b6693"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/frozen/evidence/P0-05-postgres-flat-source-notices/source-notices.tar.gz",
+      "sha256": "b3e7af703c768e5957d8fb6154aa053b828928960d68512762ac10e3cbe09e6d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-independent-bb63fd5.CPD53xRB/frozen/evidence/P0-05-postgres-flat-source-notices/download-attempts.json",
+      "sha256": "65c8f7e929a634cfd4aaf87e8e1d6e67bca3da85e55e3fd13266734fe18c22ed"
+    }
+  ],
+  "finding_details": [
+    "The archive verifies CRC and stream termination, but a complete bzip2 or XZ stream followed by non-padding garbage still emits a retained notice. The BZ2File and LZMAFile stream wrappers discard invalid following data."
+  ],
+  "independent_reconstruction": {
+    "archive_mode": "offline_read_only",
+    "artifact_members_in_canonical_order": true,
+    "artifact_regular_mode_uid_gid_timestamp_ok": true,
+    "artifact_sha256": "b3e7af703c768e5957d8fb6154aa053b828928960d68512762ac10e3cbe09e6d",
+    "distinct_original_notices": 42,
+    "distinct_source_owners": 28,
+    "flat_sources": 23,
+    "notices_by_location": {
+      "direct_doc": 4,
+      "release_root": 38
+    },
+    "observed_acquisition_receipts": {
+      "recorded_http_200": 22,
+      "retained_official_archive": 1
+    }
+  },
+  "replay_report_and_tar_byte_identical": true,
+  "repository_edited": false,
+  "revision": "bb63fd5d9530efcca0a0adda15cf4393bc1392b0",
+  "scope": "P0-05 PostgreSQL flat-source upstream notice evidence",
+  "scope_limits": [
+    "Source content digest and original upstream notices. Acquisition HTTP responses were validated from recorded counts, statuses and matched local bytes. Distribution notices, patch and transitive terms remain separate."
+  ],
+  "source_code_executed": false,
+  "verdict": "RED"
+}

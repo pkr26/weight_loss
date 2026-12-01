@@ -14,9 +14,11 @@ All 274 Nix scanner owners remain visible. The 56 resolved rows lead to
 Two retained wrappers lack a source declaration. The image omits 72
 registered derivation files referenced by scanner owners, and 144 rows
 lack a registered deriver. Every exact resolved source output is absent
-from the Nix copy layer. Source retrieval, source-license evidence and
-distribution notice review remain open.
+from the Nix copy layer. The follow-up verifies the 23 flat source
+archives and preserves their upstream notice files. The recursive
+sources and complete license and distribution review remain open.
 [Report and replay](../../evidence/P0-05-postgres-nix-source-coordinates/README.md)
+· [Flat source notices](P0-05-postgres-flat-source-notices.md)
 
 Earlier checks found weak URL, package and hash validation and missed
 uninspected recipe dependencies. The final verifier retains incomplete

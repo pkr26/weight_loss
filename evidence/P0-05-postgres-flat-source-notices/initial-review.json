@@ -1,0 +1,48 @@
+{
+  "actual": {
+    "flat_sources": 23,
+    "member_digests_and_normalized_metadata": 42,
+    "owner_rows": 28,
+    "prior_PostgreSQL_archive": 1,
+    "verified_downloads": 22
+  },
+  "false_accepts": {
+    "compression_failure_cases": {
+      "bz2 midpoint": "archive_notice_scope_unavailable",
+      "bz2 trailer": "source_notices_retained",
+      "gzip midpoint": "unhandled EOFError: Compressed file ended before the end-of-stream marker was reached",
+      "gzip trailer": "source_notices_retained",
+      "xz midpoint": "unhandled EOFError: Compressed file ended before the end-of-stream marker was reached",
+      "xz trailer": "source_notices_retained"
+    },
+    "nonportable_member_paths": {
+      "C:/LICENSE": [
+        "C:/LICENSE"
+      ],
+      "NUL.txt/LICENSE": [
+        "NUL.txt/LICENSE"
+      ],
+      "folder. /LICENSE": [
+        "folder. /LICENSE"
+      ],
+      "release/LICENSE + release/license": [
+        "release/LICENSE",
+        "release/license"
+      ],
+      "release/LICENSE + release/license/COPYING": [
+        "release/LICENSE",
+        "release/license/COPYING"
+      ]
+    }
+  },
+  "full_replay_byte_identical": true,
+  "notice_archive_sha256": "b3e7af703c768e5957d8fb6154aa053b828928960d68512762ac10e3cbe09e6d",
+  "report_sha256": "ef47ecb0b062158bcc6d7f6754d05efd3c655703db8b17480e1521825c4b6693",
+  "revision": "d8342e4e5377297220566cd5ced1642a4f4c700b",
+  "role": "independent code review",
+  "scope": "Cached flat upstream sources. No upstream request, package build, source notice interpretation, or release decision.",
+  "timestamp_utc": "2026-12-01T23:09:29.471920+00:00",
+  "tree": "8adc65925596348a1ac5659bb2518b8edb3df6be",
+  "verdict": "RED",
+  "verifier_sha256": "a2492d88e8d87eebdc18832956156196805feaf3b67b14a704b1c8bd57796197"
+}

@@ -4289,6 +4289,7 @@
         "evidence/P0-05-postgres-binary-ownership/independent-test.json",
         "evidence/P0-05-postgres-server-source-notice/independent-test.json",
         "evidence/P0-05-postgres-nix-source-coordinates/independent-test.json",
+        "evidence/P0-05-postgres-flat-source-notices/independent-test.json",
         "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
         "evidence/P0-05-native-end-control-cardinality/independent-test.json",
         "evidence/P0-05-native-confirmed-campaign/independent-test.json",
@@ -4304,6 +4305,13 @@
       "security_control_ids": [],
       "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A subsequent 66-candidate run retained 15 outcomes and no score. The preceding sealed 67-candidate run retained 61 engine assertion labels, five survivors and one uncovered point without confirmation records. Its observations remain unadmitted for phase scoring. The independent stock suite passed all 29 methods on the revised test tree. The fresh 67-point native run with assertion retesting passed its clean baseline and completed per-test profiling. Terminal mutation evidence, hosted Apple CI, publisher authentication and bundled PostgreSQL and Edge attribution and notices remain open. The current minimum OS and Watch coverage plan is reviewed; unavailable minimum simulator evidence stays pending at the applicable runtime gates.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-postgres-flat-source-notices",
+          "scope": "All 23 exact flat source archives matched the image recipe checksums. Retained 42 upstream notice files across 28 Nix owners. Complete patched-package terms, recursive sources and release notices remain pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-postgres-flat-source-notices/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-postgres-flat-source-notices.md"
+        },
         {
           "task_id": "P0-05-postgres-nix-source-coordinates",
           "scope": "All 274 Nix scanner owners matched to the actual image registry. Recorded 56 declared source associations and 51 distinct fixed source recipes. All unresolved rows remain visible. Source licenses and delivery remain pending.",
