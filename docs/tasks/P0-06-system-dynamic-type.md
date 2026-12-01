@@ -47,6 +47,10 @@ toggling it, with the identified row as the accessibility fallback.
 Before leaving reset setup, close the comeback section from a stable visible
 position and verify the expanded receipt is gone. That keeps the subsequent
 Data Status route independent of an earlier expanded section.
+Data Status then reached the known-zero explanation. At the largest size the
+native picker showed four pages and opened at 77% near the current selection,
+so Pending was outside the rendered rows. Scroll the menu itself and verify
+the selected state and explanation through the existing assertions.
 
 This scope contributes system text-size and key-route evidence. Additional
 appearance, localization, assistive input and moderated study cases remain

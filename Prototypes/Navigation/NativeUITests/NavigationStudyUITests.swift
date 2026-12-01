@@ -785,8 +785,13 @@ final class NavigationStudyUITests: XCTestCase {
     private func selectMenu(_ app: XCUIApplication, control: XCUIElement, option: String) throws {
         try reveal(control, in: app, requireScrollInterior: true)
         control.tap()
-        let options = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label == %@", option))
+        let label = NSPredicate(format: "label == %@", option)
+        let menu = app.collectionViews.firstMatch
+        if menu.exists {
+            try selectScrollableMenuOption(menu.buttons.matching(label), in: menu, app: app)
+            return
+        }
+        let options = app.descendants(matching: .any).matching(label)
         guard options.firstMatch.waitForExistence(timeout: 5),
               let selected = options.allElementsBoundByIndex.reversed().first(where: \.isHittable)
         else {
@@ -794,6 +799,36 @@ final class NavigationStudyUITests: XCTestCase {
             return
         }
         selected.tap()
+    }
+
+    private func selectScrollableMenuOption(_ options: XCUIElementQuery, in menu: XCUIElement,
+                                            app: XCUIApplication) throws {
+        if let selected = options.allElementsBoundByIndex.first(where: \.isHittable) {
+            selected.tap()
+            return
+        }
+        // The system picker starts near the current choice and only exposes nearby rows.
+        // Search toward the beginning first, then traverse toward the end.
+        let bounds = menu.frame
+        let viewport = bounds.intersection(app.windows.firstMatch.frame)
+        guard !viewport.isEmpty else {
+            try reportUnavailable(options.firstMatch, in: app)
+            return
+        }
+        let upper = menu.coordinate(withNormalizedOffset: CGVector(
+            dx: 0.5, dy: (viewport.minY + viewport.height * 0.28 - bounds.minY) / bounds.height))
+        let lower = menu.coordinate(withNormalizedOffset: CGVector(
+            dx: 0.5, dy: (viewport.minY + viewport.height * 0.68 - bounds.minY) / bounds.height))
+        for (start, end) in [(upper, lower), (lower, upper)] {
+            for _ in 0 ..< 6 {
+                start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0)
+                if let selected = options.allElementsBoundByIndex.first(where: \.isHittable) {
+                    selected.tap()
+                    return
+                }
+            }
+        }
+        try reportUnavailable(options.firstMatch, in: app)
     }
 
     private func menuControl(_ app: XCUIApplication, label: String) -> XCUIElement {
