@@ -162,6 +162,21 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertFalse(app.tabBars.buttons["Meds"].exists)
     }
 
+    func testSubmittingUnsupportedStudyLinkReleasesTheKeyboard() throws {
+        let app = try launchFreshStudy()
+        defer { app.terminate() }
+        let field = node(app, "study.linkInput")
+        try tap(app.buttons["study.clearLink"], in: app)
+        try tap(field, in: app, requireScrollInterior: true)
+        field.typeText("prototype-nav://open/unknown-study-route")
+        let keyboard = app.keyboards.firstMatch
+        XCTAssertTrue(keyboard.waitForExistence(timeout: 5), "Typing the link must activate the keyboard")
+        try tap(keyboard.buttons["Go"], in: app)
+        XCTAssertTrue(keyboard.waitForNonExistence(timeout: 5), "Submitting a study link must release text focus")
+        XCTAssertTrue(app.tabBars.buttons["Today"].isSelected, "An unsupported study link must stay on Today")
+        try expectLabel(node(app, "study.notice"), contains: "Unsupported study link", in: app)
+    }
+
     func testColdOSLinkWaitsForExplicitLayoutChoice() throws {
         let app = XCUIApplication()
         app.launch()
