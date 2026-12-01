@@ -96,7 +96,7 @@ def download(path, headers):
             elif transfer is not None and transfer.lower() == "chunked":
                 # The stdlib chunk decoder tolerates a missing final trailer boundary.
                 raw_response = response.fp if isinstance(response, HTTPError) else response
-                if raw_response.fp is None:
+                if raw_response.version != 11 or raw_response.fp is None:
                     return Reply(response.code, {}, b"", "invalid_chunked_response")
                 body, problem = read_chunked(raw_response.fp)
                 if problem:
