@@ -1,0 +1,104 @@
+{
+  "archiveSHA256": "209364d94bbcb5f2303744faaf4f443e8473d649e993f712eeb0e835402f91b7",
+  "driverSHA256": "27e222305296a2680c1c906ad5fa626312e379f8c182da0537260f99eed69949",
+  "gitRevision": "09b9e5de37f0835110a9fb0eea0b192a9f727c43",
+  "hostReadiness": {
+    "cores": 8,
+    "exactThresholdAccepted": true,
+    "initialHotSample": 1,
+    "numberOfSamples": 17,
+    "resetEvents": [
+      {
+        "afterThreeHealthySamples": 5,
+        "cause": "12.01 over threshold 12"
+      },
+      {
+        "afterThreeHealthySamples": 9,
+        "cause": "other device Booting"
+      },
+      {
+        "afterThreeHealthySamples": 13,
+        "cause": "other device Booted"
+      }
+    ],
+    "threshold": 12,
+    "twentySecondWaitRequests": 16
+  },
+  "launcherSHA256": "cc06bea49e8adefc985742c3c25e91b745fe3cf19a345647aa9d465a697d9c9e",
+  "nativeSourceTree": "2527c021aecd6632ed499e017fae2c0e0ec90fc2",
+  "outcomes": [
+    {
+      "case": "startup-resets",
+      "launcherExit": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-launch-independent.zcNOkbCi/startup-resets",
+      "runInvocations": 1,
+      "samplesObserved": 17,
+      "traceSHA256": "62be191bb2f626b076e103e37fecfc96dec7a5195f9900fd925a252365db2d4c"
+    },
+    {
+      "case": "late-source-drift",
+      "launcherExit": 1,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-launch-independent.zcNOkbCi/late-source-drift",
+      "runInvocations": 0,
+      "samplesObserved": 4,
+      "traceSHA256": "89c0d0f6674c018a1a469aec4f36ef11e06688a8d7546b7686579e073e3aef19"
+    },
+    {
+      "case": "late-source-symlink",
+      "launcherExit": 1,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-launch-independent.zcNOkbCi/late-source-symlink",
+      "runInvocations": 0,
+      "samplesObserved": 4,
+      "traceSHA256": "21f8168b7c258d2a38ff1e922866eaf42b52af2871a86d6ae32a38a699d57644"
+    },
+    {
+      "case": "late-foreign-clone",
+      "launcherExit": 4,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-launch-independent.zcNOkbCi/late-foreign-clone",
+      "runInvocations": 0,
+      "samplesObserved": 4,
+      "traceSHA256": "9bd60b7348e1f52806cb8e3415d547a969a5aeb7111befb75afa2bc0981c3556"
+    },
+    {
+      "case": "tampered-manifest-input",
+      "launcherExit": 1,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-launch-independent.zcNOkbCi/tampered-manifest-input",
+      "runInvocations": 0,
+      "samplesObserved": 0,
+      "traceSHA256": "d2db4e4292db370dc64841d52ce700a4a7c8e75d34df9345019250ba0fd25445"
+    },
+    {
+      "case": "reviewed-config-drift",
+      "launcherExit": 1,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-launch-independent.zcNOkbCi/reviewed-config-drift",
+      "runInvocations": 0,
+      "samplesObserved": 0,
+      "traceSHA256": "2f90fe6d390539f8db8f2d85fd1e85300c857ec10ac726a11bec58512e3467d4"
+    },
+    {
+      "case": "engine-exit-preserved",
+      "launcherExit": 7,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-launch-independent.zcNOkbCi/engine-exit-preserved",
+      "runInvocations": 1,
+      "samplesObserved": 4,
+      "traceSHA256": "b226da7d5844f65765ac716f5372b881b63d39f3399d4b6066793993f7111533"
+    }
+  ],
+  "planID": "plan_627a45f4634d7d82",
+  "planSHA256": "001be264ef442be00c4399e1020f44b8bb003c87b0871eac7af1d17c1daddb52",
+  "scope": "exact launcher deterministic inert fixtures; no real simulator or engine operations",
+  "scopeControls": {
+    "actualBash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "fakeSeed": "94B75BF5-BD64-42F4-89E9-97277D5CEEC8",
+    "noLiveResultsRead": true,
+    "osDeniedExecutables": [
+      "/Users/tim/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/unpacked/mutantkit-macos-arm64/mutantkit",
+      "/usr/bin/xcrun",
+      "/usr/bin/xcodebuild",
+      "/usr/sbin/sysctl",
+      "/usr/bin/true"
+    ],
+    "sandboxProcessDenialProbed": true
+  },
+  "verdict": "GREEN"
+}

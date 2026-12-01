@@ -2,16 +2,16 @@
   "frozen_revision": "09b9e5de37f0835110a9fb0eea0b192a9f727c43",
   "native_tree": "2527c021aecd6632ed499e017fae2c0e0ec90fc2",
   "source_archive_sha256": "067ebf0b8bfd8cd290f78467a4686fb48d9c9bb431e08bc06ccecccfeb48b532",
-  "launcher_sha256": "b9e2ad1f6fb1e0262bba5e3483fd80401b0c81016ebd704686c9e7c81088338d",
+  "launcher_sha256": "cc06bea49e8adefc985742c3c25e91b745fe3cf19a345647aa9d465a697d9c9e",
   "tool_sha256": "b838653c3eb201e012127d945a236dddfd991c6f034eab69aca792d77ba08be3",
   "xcode": [
     "Xcode 27.2",
     "Build version 27B52"
   ],
   "plan": {
-    "plan_id": "plan_701deb3e56df4b50",
-    "plan_sha256": "138a001615081e79e2333f0007e4a5215f277d9d4bb3c66ef2a04da2aa771a47",
-    "config_sha256": "3d808c80583cc9973a7e1bd48013995551e889588fa6e16ac7a1f17f88db6869",
+    "plan_id": "plan_627a45f4634d7d82",
+    "plan_sha256": "001be264ef442be00c4399e1020f44b8bb003c87b0871eac7af1d17c1daddb52",
+    "config_sha256": "1028f1f256cd12d3815e1ca71db94cae1b441a957dde44a3aab35d542be90a60",
     "sources": [
       "PrototypeApp/NavigationStudyApp.swift",
       "Sources/NavigationUI/NavigationStudyView.swift",
@@ -20,8 +20,8 @@
     "candidate_count": 67,
     "skipped": 0,
     "retained_historical_candidates": 66,
-    "seed": "E996DB62-AE65-4CC6-A866-8412E192DA09",
-    "private_artifact_directory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-current-exclusive.HckGBaqC",
+    "seed": "BF8C9A4F-26AD-4CF2-BADC-517B31AD979D",
+    "private_artifact_directory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-current-settled.6072gKnc",
     "declared_debug_test_count": 29
   },
   "previous_attempts": [
@@ -48,7 +48,40 @@
       "reason": "Two simulators were booted, including the independent stock-test simulator.",
       "baseline_executed": false,
       "mutation_outcomes": 0
+    },
+    {
+      "plan_id": "plan_701deb3e56df4b50",
+      "seed": "E996DB62-AE65-4CC6-A866-8412E192DA09",
+      "attempted_at": "2026-12-01T15:49:27Z",
+      "terminal_at": "2026-12-01T15:49:27Z",
+      "exit_code": 1,
+      "cleanup_exit": 0,
+      "console_sha256": "ceecaf3317dcf6a49d15abb806e6d1e90930e4ba92d6a31cc0183a272f3f62ee",
+      "reason": "Host load rose from 18.59 immediately after seed boot to 35.93 after launch preparation.",
+      "baseline_executed": false,
+      "mutation_outcomes": 0
     }
   ],
-  "phase_score": null
+  "phase_score": null,
+  "independent_stock": {
+    "tests_passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "report": "independent-full-stock.json",
+    "sha256": "9ce04ca703a03af7da0cab225a2f88154c28fe179406b99a809dca8c21019ba4"
+  },
+  "independent_launcher_test": {
+    "verdict": "GREEN",
+    "sha256": "74372cbb1b64e805b7f3e887d8e87b93da047d4af6c79280ac4176a7c38444f4",
+    "receipt": "independent-launcher-fixtures.json"
+  },
+  "campaign": {
+    "state_at_capture": "running",
+    "started_at": "2026-12-01T15:55:33Z",
+    "worker_slots": 2,
+    "observed_owned_devices": "observed-owned-devices.json",
+    "baseline_state_at_capture": "pending",
+    "terminal_outcomes": null,
+    "checkpoint_reuse": false
+  }
 }

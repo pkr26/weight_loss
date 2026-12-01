@@ -1,0 +1,151 @@
+{
+  "revision": "09b9e5de37f0835110a9fb0eea0b192a9f727c43",
+  "native_tree": "2527c021aecd6632ed499e017fae2c0e0ec90fc2",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "BC2C54B0-1207-4A35-AD5A-5790871F67C5",
+    "deviceName": "Weight Loss P0 Independent Full Native Stock",
+    "modelName": "iPhone 17e",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "result": "Passed",
+  "total": 29,
+  "failed": 0,
+  "skipped": 0,
+  "expected_failures": 0,
+  "coverage_present": true,
+  "runtime_warnings": [],
+  "ordered_roster": [
+    {
+      "name": "testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview",
+      "seconds": 89.371
+    },
+    {
+      "name": "testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline",
+      "seconds": 87.114
+    },
+    {
+      "name": "testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft",
+      "seconds": 23.764
+    },
+    {
+      "name": "testColdOSLinkWaitsForExplicitLayoutChoice",
+      "seconds": 10.284
+    },
+    {
+      "name": "testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview",
+      "seconds": 69.199
+    },
+    {
+      "name": "testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+      "seconds": 20.647
+    },
+    {
+      "name": "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+      "seconds": 64.226
+    },
+    {
+      "name": "testDiscardAndRemoveMedsDropsOnlyUnsavedText",
+      "seconds": 52.641
+    },
+    {
+      "name": "testEndRemainsInViewAtLargestAccessibilityTextSize",
+      "seconds": 21.507
+    },
+    {
+      "name": "testExplicitLayoutAndSyntheticEndAreDiscoverable",
+      "seconds": 6.344
+    },
+    {
+      "name": "testExploreAndMeShowTheSameOriginalStudyAttempt",
+      "seconds": 44.64
+    },
+    {
+      "name": "testFoodAndMedicationEditorsIdentifyTheirDrafts",
+      "seconds": 69.089
+    },
+    {
+      "name": "testFoodDraftReviewExplainsFoodNavigationAndStorage",
+      "seconds": 50.85
+    },
+    {
+      "name": "testFoodDraftStatusDistinguishesRetainedAndSessionSaved",
+      "seconds": 54.231
+    },
+    {
+      "name": "testGlobalAddPreservesDraftAcrossSupportedTabReturn",
+      "seconds": 14.686
+    },
+    {
+      "name": "testGlobalAddRespondsAcrossIts44PointTarget",
+      "seconds": 73.759
+    },
+    {
+      "name": "testHiddenMedicationLinkDoesNotEnableTab",
+      "seconds": 11.078
+    },
+    {
+      "name": "testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack",
+      "seconds": 111.057
+    },
+    {
+      "name": "testLargestTextEndAccommodatesADoubledLabel",
+      "seconds": 28.011
+    },
+    {
+      "name": "testMedicationDraftReviewExplainsMedsRemovalAndStorage",
+      "seconds": 57.379
+    },
+    {
+      "name": "testOSLinksRejectMutationParametersAndRecordIDs",
+      "seconds": 21.516
+    },
+    {
+      "name": "testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts",
+      "seconds": 107.936
+    },
+    {
+      "name": "testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft",
+      "seconds": 45.753
+    },
+    {
+      "name": "testRootFocusRequestsFollowTheSheetAndReviewLifecycle",
+      "seconds": 27.493
+    },
+    {
+      "name": "testSaveAndRemoveMedsPreservesDraftAndRestoresToday",
+      "seconds": 38.908
+    },
+    {
+      "name": "testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch",
+      "seconds": 62.258
+    },
+    {
+      "name": "testSubmittingUnsupportedStudyLinkReleasesTheKeyboard",
+      "seconds": 16.426
+    },
+    {
+      "name": "testUnavailableLearningShowsReviewTruthAndManualEndRecovery",
+      "seconds": 58.577
+    },
+    {
+      "name": "testWarmOSLinkResolvesTheOpenDraftBeforeRouting",
+      "seconds": 18.575
+    }
+  ],
+  "built_installed_binary_sha256": [
+    "0a8c0d79ea0f111e3a9533540b5d37a361cc50c2cb11495b0769359203ac35df",
+    "1038aa549954736c21ac37a66dda477ff4cc9261c9d592ce01d38326000f593a",
+    "7eae7fa216602d3d3f3bfa16c5eb6f6c939bf3d9aa5822ea6a90e225a572d00f",
+    "533d45d7b542c407b014e1e4a601dd7d21ab6dd08ede07b1db48ff53954287a6"
+  ],
+  "source_archive_sha256": "79ce1b47cf785122a0bbb20b9d987a98ebc5819a24daa3fdf627cb672415f6b8",
+  "test_source_sha256": "91e5839c8b85e73399bb48703d5cbeef44eb0ab1d2fb483f51c7c5db2401802e",
+  "summary_sha256": "37fa4958a1b12502c2750265b1a54b3308a67c0555803edcff6e0f9bfc8c0f54",
+  "tests_sha256": "6ce8155600d2a5224900012815e33a311804cca21bdf477f6c158575af938a70",
+  "log_sha256": "23b429a00b95681690e7b87819ac95661d275121e2376b55cc682b529f6cc240",
+  "full_mutation_score_claimed": false,
+  "result_bundle": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-29-independent.4pCyXV8P/result.xcresult"
+}

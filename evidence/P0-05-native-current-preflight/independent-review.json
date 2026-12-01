@@ -3,9 +3,9 @@
   "scope": "Full native campaign frozen inputs and prelaunch safeguards",
   "revision": "09b9e5de37f0835110a9fb0eea0b192a9f727c43",
   "native_tree": "2527c021aecd6632ed499e017fae2c0e0ec90fc2",
-  "launcher_sha256": "b9e2ad1f6fb1e0262bba5e3483fd80401b0c81016ebd704686c9e7c81088338d",
-  "plan_id": "plan_701deb3e56df4b50",
-  "seed": "E996DB62-AE65-4CC6-A866-8412E192DA09",
+  "launcher_sha256": "cc06bea49e8adefc985742c3c25e91b745fe3cf19a345647aa9d465a697d9c9e",
+  "plan_id": "plan_627a45f4634d7d82",
+  "seed": "BF8C9A4F-26AD-4CF2-BADC-517B31AD979D",
   "verdict": "GREEN",
   "checked": [
     "All 22 native build files match the exact frozen archive",
@@ -13,7 +13,8 @@
     "All 66 historical points, unchanged operator scope, and zero skips",
     "Pinned tool, platform and seed-only configuration resolution",
     "Full build-tree comparison after boot and immediate clone check",
-    "Fresh run flags, no inherited outcomes, and owned seed cleanup"
+    "Fresh run flags, no inherited outcomes, and owned seed cleanup",
+    "Four consecutive post-boot and post-Settings host-readiness samples without another active simulator"
   ],
   "initial_launcher_rejection": {
     "sha256": "18846c99174289718200d09a45c7f83f53ffa26a28b50421dbdfd9b725dd6085",
@@ -23,6 +24,7 @@
     ],
     "resolved": true
   },
-  "campaign_execution": "pending",
-  "terminal_outcome_review": "pending"
+  "campaign_execution": "running, terminal verdict pending",
+  "terminal_outcome_review": "pending",
+  "preceding_launcher_sha256": "b9e2ad1f6fb1e0262bba5e3483fd80401b0c81016ebd704686c9e7c81088338d"
 }
