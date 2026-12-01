@@ -1,0 +1,122 @@
+{
+  "scripts/validate_contracts.py": {
+    "baseline": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": ".................................................\n----------------------------------------------------------------------\nRan 49 tests in 0.202s\n\nOK\n",
+      "unittest": {
+        "ran": 49,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    },
+    "mutant": {
+      "index": 141,
+      "slot": 0,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "line": 263,
+      "source": "scripts/validate_contracts.py",
+      "state": "killed",
+      "exit_code": 1,
+      "output_tail": "......................FF.........................\n======================================================================\nFAIL: test_cli_entrypoint_reports_help (test_validate_contracts.ContractEntrypointTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-bek02jyn/project/scripts/tests/cli_subject.py\", line 66, in test_cli_entrypoint_reports_help\n    self.assertIn(\"usage:\", self.invoked.stdout)\nAssertionError: 'usage:' not found in ''\n\n======================================================================\nFAIL: test_library_import_ignores_cli_arguments (test_validate_contracts.ContractEntrypointTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-bek02jyn/project/scripts/tests/cli_subject.py\", line 60, in test_library_import_ignores_cli_arguments\n    self.assertEqual(self.imported.returncode, 0, self.imported.stderr)\nAssertionError: 2 != 0 : usage: -c [-h] [--directory DIRECTORY]\n-c: error: unrecognized arguments: --unrecognized-import-probe\n\n\n----------------------------------------------------------------------\nRan 49 tests in 0.162s\n\nFAILED (failures=2)\n",
+      "unittest": {
+        "ran": 49,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      }
+    }
+  },
+  "scripts/doctor.py": {
+    "baseline": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.120s\n\nOK\n",
+      "unittest": {
+        "ran": 11,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    },
+    "mutant": {
+      "index": 50,
+      "slot": 0,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "line": 71,
+      "source": "scripts/doctor.py",
+      "state": "killed",
+      "exit_code": 1,
+      "output_tail": "FF.........\n======================================================================\nFAIL: test_cli_entrypoint_reports_help (test_doctor.DoctorEntrypointTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-dpmx0jyg/project/scripts/tests/cli_subject.py\", line 66, in test_cli_entrypoint_reports_help\n    self.assertIn(\"usage:\", self.invoked.stdout)\nAssertionError: 'usage:' not found in ''\n\n======================================================================\nFAIL: test_library_import_ignores_cli_arguments (test_doctor.DoctorEntrypointTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-dpmx0jyg/project/scripts/tests/cli_subject.py\", line 60, in test_library_import_ignores_cli_arguments\n    self.assertEqual(self.imported.returncode, 0, self.imported.stderr)\nAssertionError: 2 != 0 : usage: -c [-h] [--config CONFIG] [--output OUTPUT]\n-c: error: unrecognized arguments: --unrecognized-import-probe\n\n\n----------------------------------------------------------------------\nRan 11 tests in 0.108s\n\nFAILED (failures=2)\n",
+      "unittest": {
+        "ran": 11,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      }
+    }
+  },
+  "scripts/mutation_test.py": {
+    "baseline": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": ".....................\n----------------------------------------------------------------------\nRan 21 tests in 1.638s\n\nOK\n",
+      "unittest": {
+        "ran": 21,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    },
+    "mutant": {
+      "index": 140,
+      "slot": 0,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "line": 252,
+      "source": "scripts/mutation_test.py",
+      "state": "killed",
+      "exit_code": 1,
+      "output_tail": "FF...................\n======================================================================\nFAIL: test_cli_entrypoint_reports_help (test_mutation_test.MutationRunnerEntrypointTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-9mjgt373/project/scripts/tests/cli_subject.py\", line 66, in test_cli_entrypoint_reports_help\n    self.assertIn(\"usage:\", self.invoked.stdout)\nAssertionError: 'usage:' not found in ''\n\n======================================================================\nFAIL: test_library_import_ignores_cli_arguments (test_mutation_test.MutationRunnerEntrypointTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-9mjgt373/project/scripts/tests/cli_subject.py\", line 60, in test_library_import_ignores_cli_arguments\n    self.assertEqual(self.imported.returncode, 0, self.imported.stderr)\nAssertionError: 2 != 0 : usage: -c [-h] --plan PLAN --output OUTPUT [--root ROOT] [--jobs JOBS]\n          [--timeout TIMEOUT]\n-c: error: the following arguments are required: --plan, --output\n\n\n----------------------------------------------------------------------\nRan 21 tests in 1.635s\n\nFAILED (failures=2)\n",
+      "unittest": {
+        "ran": 21,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      }
+    }
+  },
+  "scripts/phase_gate.py": {
+    "baseline": {
+      "state": "passed",
+      "exit_code": 0,
+      "output_tail": "...............................................\n----------------------------------------------------------------------\nRan 47 tests in 0.328s\n\nOK\n",
+      "unittest": {
+        "ran": 47,
+        "skipped": 0,
+        "summary": "OK",
+        "fixture_failure": false
+      }
+    },
+    "mutant": {
+      "index": 141,
+      "slot": 0,
+      "operator": "Eq",
+      "replacement": "NotEq",
+      "line": 268,
+      "source": "scripts/phase_gate.py",
+      "state": "killed",
+      "exit_code": 1,
+      "output_tail": "........................FF.....................\n======================================================================\nFAIL: test_cli_entrypoint_reports_help (test_phase_gate.PhaseGateEntrypointTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-xeuapm24/project/scripts/tests/cli_subject.py\", line 66, in test_cli_entrypoint_reports_help\n    self.assertIn(\"usage:\", self.invoked.stdout)\nAssertionError: 'usage:' not found in ''\n\n======================================================================\nFAIL: test_library_import_ignores_cli_arguments (test_phase_gate.PhaseGateEntrypointTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/93/yx5p90f57dj0t8m8qzb0g1sr0000gn/T/fasting-mutant-xeuapm24/project/scripts/tests/cli_subject.py\", line 60, in test_library_import_ignores_cli_arguments\n    self.assertEqual(self.imported.returncode, 0, self.imported.stderr)\nAssertionError: 2 != 0 : usage: -c [-h] --phase PHASE --plan PLAN --mutations MUTATIONS [--root ROOT]\n          [--output OUTPUT]\n-c: error: the following arguments are required: --phase, --plan, --mutations\n\n\n----------------------------------------------------------------------\nRan 47 tests in 0.330s\n\nFAILED (failures=2)\n",
+      "unittest": {
+        "ran": 47,
+        "skipped": 0,
+        "summary": "FAILED",
+        "fixture_failure": false
+      }
+    }
+  }
+}
