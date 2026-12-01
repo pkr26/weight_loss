@@ -1,0 +1,53 @@
+{
+  "commit": "32694c9957de4c1be09824540376600159c1d005",
+  "report_sha256": "619185c32435722e24ae30be08bc31de1aa4eea4cf059919bd099475a5a48e7a",
+  "browser": "Google Chrome 158.0.8127.89",
+  "baseline_checks": 1140,
+  "actual_candidate_count": 20,
+  "reordered_matching_roster": "accepted",
+  "actual_component_admitted": true,
+  "synthetic_controls": {
+    "relabel_signal_exit": [
+      "browser outcome lacks completed DOM assertions: state-labels"
+    ],
+    "relabel_nonzero_exit": [
+      "browser outcome lacks completed DOM assertions: state-labels"
+    ],
+    "relabel_infrastructure": [
+      "browser outcome lacks behavioral classification proof: state-labels"
+    ],
+    "empty_named_assertions": [
+      "browser outcome lacks behavioral classification proof: state-labels"
+    ],
+    "blank_named_assertion": [
+      "browser outcome lacks completed DOM assertions: state-labels"
+    ],
+    "failed_assertions_exceed_checks": [
+      "browser outcome lacks completed DOM assertions: state-labels"
+    ],
+    "viewer_error_missing_name": [
+      "browser outcome lacks completed DOM assertions: state-labels"
+    ],
+    "viewer_error_invalid_message": [
+      "browser outcome lacks completed DOM assertions: state-labels"
+    ],
+    "syntax_error_relabel": [
+      "browser outcome lacks completed DOM assertions: state-labels"
+    ],
+    "wrong_component_phase": [
+      "browser mutation phase differs"
+    ],
+    "duplicate_ID_after_reorder": [
+      "browser mutation inventory is missing, duplicated or unexpected"
+    ],
+    "stale_fixture": [
+      "browser mutation inputs changed or overlap"
+    ],
+    "exact_95_percent_pooled": [
+      "complete mutation kill rate must be strictly greater than 95%"
+    ],
+    "required_browser_omitted": [
+      "phase mutation operator sets differ from the required inventory"
+    ]
+  }
+}
