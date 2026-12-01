@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "P0 isolated Supabase image identity and compatibility on Linux arm64",
+  "supabase_cli": {
+    "version": "2.118.0",
+    "binary_sha256": "8bcf9b109b24094feaf89e35c2d10d01d3dde50cc2a960116bd151537c2908c4"
+  },
+  "registry": "public.ecr.aws",
+  "platform": "linux/arm64",
+  "images": {
+    "postgres": {
+      "repository": "supabase/postgres",
+      "tag": "17.6.1.171",
+      "executable_version": "postgres (PostgreSQL) 17.6",
+      "index": "sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+      "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+      "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+      "source_commit": "18464f5d928cc2bfb2f9d5b018894d808f5c705f",
+      "source_license": "PostgreSQL",
+      "license_git_blob": "ab15a1ed6a7cc34c8c22305d74c818248ca40ea4"
+    },
+    "edge_runtime": {
+      "repository": "supabase/edge-runtime",
+      "tag": "v1.76.2",
+      "executable_version": "edge-runtime 0.1.0\ndeno 2.1.4 (release, aarch64-unknown-linux-gnu)",
+      "index": "sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+      "manifest": "sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+      "config": "sha256:4f0facc86dfcbba641b93f47fd5e6ce568c1a813013ad122cd7d3320e27659b7",
+      "source_commit": "db47af5264be7a6e649d9488cc4f3f0da16ff875",
+      "source_license": "MIT",
+      "license_git_blob": "250eef817304b9e14619a97e1e69c3cdd1fc55c8"
+    }
+  }
+}
