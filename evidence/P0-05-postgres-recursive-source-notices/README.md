@@ -14,8 +14,11 @@ The 26 initial public downloads succeeded. The original Plan Filter
 and Safeupdate URLs both returned HTTP 404. The publisher's renamed
 Plan Filter repository returned the exact commit tree. The Nix cache
 returned the Safeupdate source object. Its NAR size and hash match the
-fixed recursive output. The records retain the original requests and
-both successful recoveries.
+fixed recursive output. Its descriptor identifies the compressed
+object by hash, declares an empty reference set and names a different
+deriver from the image recipe. The result preserves both deriver
+identities and uses the pinned content hash to verify the match. The
+records retain the original requests and both successful recoveries.
 [Original download observations](download-attempts.json)
 · [Recovery observations](recovery-observations.json)
 · [Plan Filter commit](https://github.com/pgexperts/pg_plan_filter/commit/5081a7b5cb890876e67d8e7486b6a64c38c9a492)

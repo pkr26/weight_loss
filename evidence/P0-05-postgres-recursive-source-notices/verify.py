@@ -27,6 +27,7 @@ PGTAP_README = {"1.3.1": "167e1ae93ab05bfc1ae3e69d5b5026e3aea1f8495ae9fd55c5b5da
                 "1.3.3": "25a522869d0c804baadae2f645124596763d444489582721d34140ecb2e48f73"}
 ROOT = ("nix", "store", "source")
 NIX32 = "0123456789abcdfghijklmnpqrsvwxyz"
+MAX_SOURCE_DEPTH = 128
 
 
 def require(condition, message):
@@ -66,6 +67,7 @@ def recipe_groups(report, derivations, coord, reader):
             attrs = coord["attributes"](env)
             require(sha256(drv).hexdigest() == source["deriver_sha256"] and platform == "aarch64-linux"
                     and outputs == {"out": [source["path"], "r:sha256", source["sha256"]]}
+                    and all(source.get(field) == value for field, value in coord["fixed_source"](outputs["out"], env).items())
                     and source["output"] == "out" and attrs["urls"] == source["urls"]
                     and attrs["rev"] == source["revision"] and len(source["urls"]) == 1
                     and attrs["extension"] == "tar.gz" and attrs["stripRoot"] is True
@@ -119,6 +121,7 @@ def source_tree(tree, tools):
             require(not represented_root and member.isdir(), "Invalid initial archive root entry")
             represented_root = True
             continue
+        require(len(name) - 1 < MAX_SOURCE_DEPTH, "Source archive tree depth unsupported")
         prefixes.add(name[0])
         path = ROOT + name[1:]
         require(path not in entries and (member.isdir() or member.issym() or member.isfile() and member.sparse is None),
@@ -188,7 +191,7 @@ class NarReader:
         require(self.field() == token, "Unexpected Nix archive token")
 
     def node(self, path):
-        require(len(path) < 128, "Nix archive tree depth unsupported")
+        require(len(path) < MAX_SOURCE_DEPTH, "Nix archive tree depth unsupported")
         self.expect(b"(")
         self.expect(b"type")
         kind = self.field()
@@ -243,10 +246,14 @@ def cached_tree(path, recovery, evidence, expected, tools, notices):
             "Nix cache metadata bytes differ")
     lines = [line.split(": ", 1) for line in raw_info.decode("ascii").splitlines()]
     info = dict(lines)
+    file_hash = nix_hash(acquisition["body_sha256"])
+    nar_hash = nix_hash(expected)
+    relative_object = f"nar/{file_hash.removeprefix('sha256:')}.nar.xz"
     require(len(info) == len(lines) and info["StorePath"] == recovery["path"] and info["Compression"] == "xz"
-            and "https://cache.nixos.org/" + info["URL"] == acquisition["url"]
-            and info["FileHash"] == nix_hash(acquisition["body_sha256"]) and info["FileSize"] == str(acquisition["body_bytes"])
-            and info["NarHash"] == nix_hash(expected) and info["CA"] == "fixed:r:" + nix_hash(expected),
+            and info["URL"] == relative_object and "https://cache.nixos.org/" + relative_object == acquisition["url"]
+            and info["FileHash"] == file_hash and info["FileSize"] == str(acquisition["body_bytes"])
+            and info["NarHash"] == nar_hash and info["CA"] == "fixed:r:" + nar_hash and info["References"] == ""
+            and re.fullmatch(r"[0-9abcdfghijklmnpqrsvwxyz]{32}-source\.drv", info["Deriver"]),
             "Nix cache descriptor differs from the frozen source")
     with tempfile.TemporaryFile() as snapshot:
         verified_snapshot(path, acquisition["body_sha256"], acquisition["body_bytes"], tools, snapshot)
@@ -267,7 +274,8 @@ def cached_tree(path, recovery, evidence, expected, tools, notices):
         name = "/".join(parts)
         selected[name] = content
         metadata[name] = {"path": name, "kind": "whole_file"}
-    return {"state": "source_tree_verified", "actual_nar": {"hash": "sha256:" + expected, "size": len(raw)}}, selected, metadata
+    return {"state": "source_tree_verified", "actual_nar": {"hash": "sha256:" + expected, "size": len(raw)},
+            "cache_deriver": "/nix/store/" + info["Deriver"]}, selected, metadata
 
 
 def check_recoveries(recovery, downloads):
@@ -277,13 +285,16 @@ def check_recoveries(recovery, downloads):
         acquisition = row["retrieval"]
         require(initial["exit"] == 56 and initial["status"] == 404 and row["deriver"] == initial["deriver"]
                 and row["path"] == initial["store_path"] and row["narinfo_url"] == f"https://cache.nixos.org/{key}.narinfo"
+                and all(type(observation[field]) is int for observation in (row, acquisition) for field in ("exit", "status"))
                 and acquisition["exit"] == 0 and acquisition["status"] == 200 and type(acquisition["body_bytes"]) is int
                 and acquisition["body_bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", acquisition["body_sha256"]),
                 "Recovery record is inconsistent with the original request")
     plan = recovery[PLAN_FILTER]
     cache = recovery[SAFEUPDATE]
-    require(plan["exit"] == 56 and plan["status"] == 404 and plan["retrieval"]["method"] == "publisher_renamed_archive"
+    require(plan["exit"] == 56 and plan["status"] == 404 and "body_bytes" not in plan and "body_sha256" not in plan
+            and plan["retrieval"]["method"] == "publisher_renamed_archive"
             and plan["retrieval"]["url"] == PLAN_FILTER_URL and cache["exit"] == 0 and cache["status"] == 200
+            and type(cache["body_bytes"]) is int and cache["body_bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", cache["body_sha256"])
             and cache["retrieval"]["method"] == "nixos_cached_nar"
             and re.fullmatch(r"https://cache\.nixos\.org/nar/[0-9abcdfghijklmnpqrsvwxyz]{52}\.nar\.xz", cache["retrieval"]["url"]),
             "Unapproved source recovery observation")
