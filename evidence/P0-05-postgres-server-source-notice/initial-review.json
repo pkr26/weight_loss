@@ -1,0 +1,56 @@
+{
+  "actual_archive_nix_roots": {
+    "/nix": "5",
+    "/nix/store": "5"
+  },
+  "actual_regular_patch_targets_and_notice_records": {
+    "postgresql-17.6/COPYRIGHT": "5ed3ce5c9373dff7f98b1fae7a6c7ccd98df7d734d46d24c1bcebf1240be8307",
+    "postgresql-17.6/doc/src/sgml/legal.sgml": "e82c36102dc9226c18f5312cfc33775b641b30190e4989e31f59a7c0568143d2",
+    "postgresql-17.6/src/Makefile.global.in": "ordinary patch target",
+    "postgresql-17.6/src/backend/commands/collationcmds.c": "ordinary patch target",
+    "postgresql-17.6/src/common/config_info.c": "ordinary patch target",
+    "postgresql-17.6/src/common/exec.c": "ordinary patch target",
+    "postgresql-17.6/src/include/fe_utils/print.h": "ordinary patch target",
+    "postgresql-17.6/src/include/pg_config_manual.h": "ordinary patch target",
+    "postgresql-17.6/src/port/path.c": "ordinary patch target"
+  },
+  "byte_identical_full_replay": true,
+  "expected_rejections": {
+    "absolute tar name": "Unsafe tar member name",
+    "canonical and dot-prefixed duplicate selected tar members": "Duplicate or unsupported recipe archive member",
+    "locale template content changed": "Unexpected generated locale template binding",
+    "nested executable expression is not evaluated": "malformed node or string: <ast.Call object at 0x107d45ca0>",
+    "patch headers redirected to upstream COPYRIGHT": "Patch file content or target differs",
+    "relative traversal even when archive member outside selected set": "Unsafe tar member name",
+    "retained copy differs": "Retained notice differs from the official source archive",
+    "selected member itself is a symlink": "Duplicate or unsupported recipe archive member",
+    "source recipe bytes changed": "Image derivation digest differs"
+  },
+  "false_acceptances": {
+    "regular file ancestor for upstream notice": [
+      "/postgresql-17.6/doc/src/sgml/legal.sgml"
+    ],
+    "symlink ancestor for image derivation": [
+      "/nix/store/filvfakcxf0i7gwy9hrmm999ngjya43h-postgresql-17.6.tar.bz2.drv"
+    ],
+    "wrong builder and arguments type": [
+      {},
+      {},
+      [],
+      {}
+    ]
+  },
+  "generated_locale_patch_position": 6,
+  "primary_sources": {
+    "checksum": "https://ftp.postgresql.org/pub/source/v17.6/postgresql-17.6.tar.bz2.sha256",
+    "nix_format": "https://nix.dev/manual/nix/2.34/protocols/derivation-aterm"
+  },
+  "report_sha256": "c0b04c1eaca281fa18979819a0c9b79b7f333dfff2d9a3f2c7a18d0b1a6c16c5",
+  "review_scope": "Recipe and notice correspondence for the verified PostgreSQL owner. No shell evaluation, patch application, binary execution, installation or license clearance.",
+  "revision": "b702e6d4bade574e6f4ff077b60a0bf99ecfc3eb",
+  "role": "independent code review",
+  "timestamp_utc": "2026-12-01T22:38:08.045419+00:00",
+  "tree": "15cfd04558272fcef347f26840b0683bee0fc679",
+  "verdict": "RED",
+  "verifier_sha256": "4852eabe092a4f58d8e39e1bb1cbb2ca258d54da3386a43f2e77ab50a2d026ed"
+}

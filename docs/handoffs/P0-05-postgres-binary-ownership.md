@@ -13,8 +13,10 @@ registered active Nix owners. The shared Kerberos `1.22.1` scanner row
 retains both binary hashes, owner IDs and NAR values. The report records
 the Bash patch-version and older Kerberos naming differences. The
 PostgreSQL owner retains the two NAR hashes and the later symlink outside
-its executable path. License attribution remains open for these owners.
+its executable path. The follow-up binds the PostgreSQL server source
+notice to the registered derivation. Complete attribution remains open.
 [Report and replay](../../evidence/P0-05-postgres-binary-ownership/README.md)
+· [PostgreSQL server source notice](P0-05-postgres-server-source-notice.md)
 
 Earlier checks found malformed ELF load ranges and disagreements
 between scanner location, package and registry evidence. The final code
