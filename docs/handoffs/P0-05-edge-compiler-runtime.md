@@ -19,6 +19,8 @@ identical report. The source packet binds the Rust release's LLVM gitlink
 to nine candidate source and notice files.
 [Evidence and replay](../../evidence/P0-05-edge-compiler-runtime/README.md)
 
-The historical build root and invocation, complete dependency attribution,
-final relocation target values, image notice delivery and publisher
-signature checks remain open. P0-05 remains blocked.
+The subsequent target audit resolved all 14 static relocation values.
+The historical build root and invocation, complete dependency
+attribution, image notice delivery and publisher signature checks
+remain open.
+[Static relocation targets](P0-05-edge-relocation-values.md)

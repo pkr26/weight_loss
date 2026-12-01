@@ -1,0 +1,31 @@
+{
+  "revision": "f9e70d2a9e99a3fd05d78f72136c32e3c75f5040",
+  "verifier_sha256": "6807785a7606f62ced6b2a05ba7122a9927a4a735085acfc9c8a639154834a6d",
+  "report_sha256": "299f6e1b6cfafd3db0cc9955699708ed7bf52d59b21d4304663eaf0dbe941423",
+  "raw_instruction_words": 14,
+  "address_pairs": 5,
+  "calls": 4,
+  "version_requirement": {
+    "elf_hash": 110530967,
+    "version_index": 2,
+    "version_record": 1,
+    "version_flags": 0
+  },
+  "controls": {
+    "contradicted-loader-tables": "rejected",
+    "missing-pt-dynamic": "rejected",
+    "xzr-sp-mismatch": "rejected",
+    "not-global-linked-object": "rejected",
+    "unloaded-linked-object": "rejected",
+    "wrong-required-version-elf-hash": "accepted"
+  },
+  "role": "independent code review",
+  "verdict": "RED",
+  "previous_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-relocation-values-review.v1IykPjC/independent-code-review.json",
+  "remaining_finding": "The static lookup accepted a corrupted selected Vernaux hash without changing the matching version string or index. glibc uses the recorded hash in required-version matching and exact symbol version lookup. The actual image's selected index 2 has Vernaux hash 0x06969197 for GLIBC_2.17 and header version 1.",
+  "primary_references": [
+    "https://raw.githubusercontent.com/bminor/glibc/master/elf/dl-version.c",
+    "https://raw.githubusercontent.com/bminor/glibc/master/elf/dl-lookup.c"
+  ],
+  "scope": "Immutable code review, fixed pinned binary byte ranges, and bounded in-memory controls. No native evidence, app code changes, simulator or loader execution."
+}

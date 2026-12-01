@@ -1,0 +1,34 @@
+{
+  "revision": "d6d49ddbeaacaf8af8a0d300c4639a1a57017017",
+  "verifier_sha256": "0be6462ab93d4592b89cc9502fd07f74fc64909ead735c0931c59a30b70424ea",
+  "report_sha256": "4d2f8e3e9f07709592a21baee21bf858572a34b709e7111a0f8130834b76be46",
+  "raw_instruction_words": 14,
+  "address_pairs": 5,
+  "calls": 4,
+  "version_requirement": {
+    "elf_hash": 110530967,
+    "version_index": 2,
+    "version_record": 1,
+    "version_flags": 0,
+    "file_offsets": {
+      "vn_version": 14144,
+      "vna_hash": 14272,
+      "vna_flags": 14276
+    }
+  },
+  "controls": {
+    "contradicted-loader-tables": "rejected",
+    "missing-pt-dynamic": "rejected",
+    "xzr-sp-mismatch": "rejected",
+    "not-global-linked-object": "rejected",
+    "unloaded-linked-object": "rejected",
+    "one-bit-raw-vn_version": "rejected",
+    "one-bit-raw-vna_hash": "rejected",
+    "one-bit-raw-vna_flags": "rejected"
+  },
+  "role": "independent code review",
+  "verdict": "GREEN",
+  "previous_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-relocation-values-revised-review.T46uNO2w/independent-code-review.json",
+  "report_delta": "Only the retained GNU version index and hash were added, to each of three PLT import rows.",
+  "scope": "Immutable code review, actual pinned archive and ELF byte spans, three raw one-bit read controls. No simulator, active artifacts, loader execution or phase disposition."
+}

@@ -44,3 +44,14 @@ fallback and whole-phase scoring remain pending.
 [Live launch prefix](../../evidence/P0-05-native-confirmed-campaign/live-start/engine-launch.log)
 · [Fresh plan inventory](../../evidence/P0-05-native-confirmed-campaign/live-start/inventory.json)
 · [Verified plan](../../evidence/P0-05-native-confirmed-campaign/live-start/plan-verification.json)
+
+The engine passed its baseline and began uncached per-test coverage.
+At 14:16 MST the approved capture retained all 29 named passes,
+254 raw result files and 29 pristine product files. The independent
+audit re-exported both XCTest inventories byte for byte and rehashed
+the capture and all 22 frozen source blobs. The captured product
+digest is available for comparison after the engine seals.
+[Coverage start](../../evidence/P0-05-native-confirmed-campaign/live-baseline/coverage-start.log)
+· [Capture](../../evidence/P0-05-native-confirmed-campaign/live-baseline/capture.json)
+· [Independent replay](../../evidence/P0-05-native-confirmed-campaign/live-baseline/independent-retained-baseline-verification.json)
+· [Unbound product digest](../../evidence/P0-05-native-confirmed-campaign/live-baseline/baseline-unbound-product-digest.json)

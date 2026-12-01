@@ -1,0 +1,111 @@
+{
+  "role": "independent code review",
+  "revision": "d6ec7e522469421536da1d4705852463ba9b54da",
+  "verdict": "RED",
+  "verifier_sha256": "3ba16aa8728a660bca6161c18e4afaf221340a6192337d8e03c47e5507373ffd",
+  "readme_sha256": "5e3a7ecb6c944e4146fc29a667df530b8b97bf32769adae619d32926b90348cc",
+  "report_sha256_uncompressed": "b8ff64750c94f870d5b1a64171fb4f4e9db47e86d46219515e86a648d77ae1a0",
+  "actual_artifact_checks": {
+    "verifier_sha": "3ba16aa8728a660bca6161c18e4afaf221340a6192337d8e03c47e5507373ffd",
+    "report_sha": "b8ff64750c94f870d5b1a64171fb4f4e9db47e86d46219515e86a648d77ae1a0",
+    "raw_words": 14,
+    "actual_dynamic_tags": {
+      "DT_STRTAB": 9416,
+      "DT_SYMTAB": 752,
+      "DT_STRSZ": 3830,
+      "DT_SYMENT": 24,
+      "DT_PLTGOT": 124628080,
+      "DT_PLTRELSZ": 8280,
+      "DT_PLTREL": 7,
+      "DT_JMPREL": 4434992,
+      "DT_VERNEED": 13968,
+      "DT_VERNEEDNUM": 4,
+      "DT_VERSYM": 13246
+    },
+    "import_count": 3,
+    "both_false_accepts": true,
+    "object_symbols": [
+      [
+        "__init_cpu_features_constructor",
+        "__aarch64_cpu_features",
+        "STB_GLOBAL",
+        "STT_OBJECT",
+        16
+      ],
+      [
+        "__init_cpu_features_constructor",
+        "__aarch64_cpu_features",
+        "STB_GLOBAL",
+        "STT_OBJECT",
+        16
+      ],
+      [
+        "__init_cpu_features",
+        "__aarch64_cpu_features",
+        "STB_GLOBAL",
+        "STT_OBJECT",
+        16
+      ],
+      [
+        "__init_cpu_features",
+        "__aarch64_cpu_features",
+        "STB_GLOBAL",
+        "STT_OBJECT",
+        16
+      ],
+      [
+        "init_have_lse_atomics",
+        "__aarch64_have_lse_atomics",
+        "STB_GLOBAL",
+        "STT_OBJECT",
+        17
+      ],
+      [
+        "init_have_lse_atomics",
+        "__aarch64_have_lse_atomics",
+        "STB_GLOBAL",
+        "STT_OBJECT",
+        17
+      ],
+      [
+        "__floatditf",
+        ".LC0",
+        "STB_LOCAL",
+        "STT_NOTYPE",
+        6
+      ],
+      [
+        "__floatditf",
+        ".LC0",
+        "STB_LOCAL",
+        "STT_NOTYPE",
+        6
+      ],
+      [
+        "__aarch64_cas1_relax",
+        "__aarch64_have_lse_atomics",
+        "STB_GLOBAL",
+        "STT_NOTYPE",
+        "SHN_UNDEF"
+      ],
+      [
+        "__aarch64_cas1_relax",
+        "__aarch64_have_lse_atomics",
+        "STB_GLOBAL",
+        "STT_NOTYPE",
+        "SHN_UNDEF"
+      ]
+    ]
+  },
+  "findings": [
+    "PLT validation trusts section-level symbol/version metadata and accepts even when the actual DT_SYMTAB, DT_STRTAB, DT_VERSYM, DT_VERNEED and DT_VERNEEDNUM tags disagree. Bind these and paired sizes to the file-backed loader sections selected by PT_DYNAMIC.",
+    "Page/offset check accepted ADRP destination encoding 31 and a load base of 31 although these are XZR and SP respectively, so the address was not computed by the pair.",
+    "Object check accepted a local linked symbol without any PT_LOAD memory segment. The confirmed originals and linked definitions are global, and the linked BSS lies in writable load memory."
+  ],
+  "primary_references": [
+    "https://github.com/ARM-software/abi-aa/blob/2025Q4/aaelf64/aaelf64.rst",
+    "https://gabi.xinuos.com/elf/08-dynamic.html",
+    "https://raw.githubusercontent.com/bminor/glibc/master/elf/dl-version.c"
+  ],
+  "scope": "Repository read-only, archived exact ELF/member ranges and bounded in-memory falsification controls. No full campaign, live artifacts, engine executions or phase disposition."
+}
