@@ -1,0 +1,52 @@
+{
+  "configuration_sha256": "945807c2fdde68d5b54ad23d1092c1313dd65f9744af92ced2624aa9d79f2dca",
+  "documented_launch_controls": {
+    "binary-hash-drift": {
+      "exit": 1,
+      "would_run": false
+    },
+    "comparison-gate": {
+      "exit": 1,
+      "would_run": false
+    },
+    "exact_positive_stub": {
+      "exit": 0,
+      "real_campaign": false,
+      "would_run": true
+    },
+    "failed-mktemp": {
+      "archive_called": false,
+      "exit": 71,
+      "would_run": false
+    },
+    "late-clone": {
+      "assumption": "simulated unowned clone at second list probe",
+      "exit": 1,
+      "would_run": false
+    },
+    "malformed-uuid": {
+      "exit": 1,
+      "would_run": false
+    },
+    "plan-id-gate": {
+      "exit": 1,
+      "would_run": false
+    },
+    "source-scope-drift": {
+      "direct_tool_compatibility": "differences",
+      "direct_tool_valid": true,
+      "exit": 1,
+      "would_run": false
+    },
+    "test-target-drift": {
+      "direct_tool_compatibility": "match",
+      "direct_tool_valid": true,
+      "exit": 1,
+      "would_run": false
+    }
+  },
+  "exact_setup_parse_and_plan_verification": true,
+  "performed_actual_campaign": false,
+  "plan_id": "plan_74dab4c074ee8a0f",
+  "revision": "f90f0e2d0fb6d62c68db4b53ac3301612207d7a5"
+}

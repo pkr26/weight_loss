@@ -4264,6 +4264,7 @@
         "evidence/P0-05-editor-title-condition/independent-review.md",
         "evidence/P0-05-editor-title-condition/independent-test.md",
         "evidence/P0-05-native-receipt-fallback/independent-test.json",
+        "evidence/P0-05-native-pool-preflight/independent-preflight.json",
         "evidence/P0-05-reference-container-engine/independent-test.json",
         "evidence/P0-05-supabase-image-compatibility/independent-test.json",
         "evidence/P0-05-supabase-image-license-inventory/independent-test.json",
@@ -4273,8 +4274,15 @@
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The archived native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. The fresh campaign and reviewed combined result are pending. The exact receipt-path fallback recorded a survivor. The reference Mac engine, PostgreSQL version and synthetic Edge request passed separate independent checks. Hosted Apple CI and the remaining bundled PostgreSQL and Edge license attribution are open.",
+      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A subsequent interrupted run has no score. The native campaign on the current source has started from the independently verified 66-point plan. Its complete result and the reviewed combined result are pending. The reference Mac engine, PostgreSQL version and synthetic Edge request passed separate independent checks. Hosted Apple CI and the remaining bundled PostgreSQL and Edge license attribution are open.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-native-pool-preflight",
+          "scope": "Exact pinned MutantKit planning, full native point inventory and fail-closed launch checks. Fresh campaign results remain pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-pool-preflight/independent-preflight.json",
+          "handoff": "docs/handoffs/P0-05-native-pool-preflight.md"
+        },
         {
           "task_id": "P0-05-toolchain",
           "scope": "Four new Python prerequisite tools only; complete package acceptance blocked",

@@ -1,0 +1,138 @@
+{
+  "actual_campaign_run": false,
+  "claimed_planned": 66,
+  "config_mismatch": {
+    "compatibility": "differences",
+    "strict_binding_admits": false,
+    "verification_exit": 0
+  },
+  "configuration": {
+    "evidence": {
+      "archive": true
+    },
+    "execution": {
+      "coverageGranularity": "test",
+      "earlyAbortSelectedTests": true,
+      "incrementalBuild": true,
+      "measureCoverage": true,
+      "profile": "reference",
+      "profileCoverageSkip": false,
+      "selectCoveringTests": true,
+      "simulatorPool": true,
+      "strategy": "isolated",
+      "workers": 2
+    },
+    "operators": {
+      "profile": "default"
+    },
+    "project": {
+      "destination": "platform=iOS Simulator,id=82D82F79-698D-4240-9F87-1B93E6298901",
+      "kind": "xcodeProject",
+      "scheme": "NavigationStudy"
+    },
+    "reports": [
+      "json"
+    ],
+    "sources": {
+      "include": [
+        "Sources/NavigationUI/**",
+        "PrototypeApp/**"
+      ]
+    },
+    "tests": {
+      "parallel": false,
+      "targets": [
+        "NavigationStudyUITests"
+      ]
+    },
+    "timeouts": {
+      "baseline": "40m",
+      "mutant": {
+        "maximum": "35m",
+        "minimum": "22m",
+        "multiplier": 3,
+        "overheadAllowance": "120s",
+        "strategy": "adaptive"
+      }
+    },
+    "version": 1
+  },
+  "effective_destination": "platform=iOS Simulator,id=82D82F79-698D-4240-9F87-1B93E6298901",
+  "exact_config_sha256": "945807c2fdde68d5b54ad23d1092c1313dd65f9744af92ced2624aa9d79f2dca",
+  "frozen_source_sha256": "98b982ac7687efc0b878ee3e7270893bfa31434699e9151c8f9f3a251347cc56",
+  "independent_anchor_byte_checks": 66,
+  "plan_id": "plan_74dab4c074ee8a0f",
+  "plan_sha256": "2326bf5ab7b5283520cac3ee2f2eb09ca9c0715ffcfffe9237f9fb608e8f965d",
+  "points_by_source": {
+    "PrototypeApp/NavigationStudyApp.swift": 2,
+    "Sources/NavigationUI/NavigationStudyView.swift": 49,
+    "Sources/NavigationUI/StudyFlowView.swift": 15
+  },
+  "primary_xctest_method_count": 26,
+  "revised_source_relocated_point_count": 22,
+  "revision": "f90f0e2d0fb6d62c68db4b53ac3301612207d7a5",
+  "scope": "native mutation configuration and preflight",
+  "simulator": {
+    "dataPath": "/Users/tim/Library/Developer/CoreSimulator/Devices/82D82F79-698D-4240-9F87-1B93E6298901/data",
+    "dataPathSize": 18337792,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17e",
+    "isAvailable": true,
+    "logPath": "/Users/tim/Library/Logs/CoreSimulator/82D82F79-698D-4240-9F87-1B93E6298901",
+    "name": "Weight Loss Independent P0 Native Preflight",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "state": "Shutdown",
+    "udid": "82D82F79-698D-4240-9F87-1B93E6298901"
+  },
+  "skipped": 0,
+  "source_drift": {
+    "anchor_violations": 49,
+    "expected_rejection_exit": 2
+  },
+  "superseded_archive": {
+    "manifest_bound_receipts": 26,
+    "missing_outcomes": 40,
+    "old_baseline_tests": 26,
+    "outcomes": {
+      "killedByAssertion": 25,
+      "noCoverage": 1
+    },
+    "terminal_sha256": "de5283fef5fa825351b7d8293cb328514baad28da14eaa5c74d3efcc22102d83"
+  },
+  "test_methods": [
+    "testExplicitLayoutAndSyntheticEndAreDiscoverable",
+    "testEndRemainsInViewAtLargestAccessibilityTextSize",
+    "testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+    "testGlobalAddPreservesDraftAcrossSupportedTabReturn",
+    "testFoodAndMedicationEditorsIdentifyTheirDrafts",
+    "testFoodDraftStatusDistinguishesRetainedAndSessionSaved",
+    "testHiddenMedicationLinkDoesNotEnableTab",
+    "testSubmittingUnsupportedStudyLinkReleasesTheKeyboard",
+    "testColdOSLinkWaitsForExplicitLayoutChoice",
+    "testWarmOSLinkResolvesTheOpenDraftBeforeRouting",
+    "testOSLinksRejectMutationParametersAndRecordIDs",
+    "testFoodDraftReviewExplainsFoodNavigationAndStorage",
+    "testMedicationDraftReviewExplainsMedsRemovalAndStorage",
+    "testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft",
+    "testSaveAndRemoveMedsPreservesDraftAndRestoresToday",
+    "testDiscardAndRemoveMedsDropsOnlyUnsavedText",
+    "testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline",
+    "testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview",
+    "testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft",
+    "testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch",
+    "testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts",
+    "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+    "testExploreAndMeShowTheSameOriginalStudyAttempt",
+    "testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack",
+    "testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview",
+    "testUnavailableLearningShowsReviewTruthAndManualEndRecovery"
+  ],
+  "tool_pin": {
+    "binary_sha256": "b838653c3eb201e012127d945a236dddfd991c6f034eab69aca792d77ba08be3",
+    "version": "1.3.2"
+  },
+  "ui_test_source_sha256": "b2fbe114d1046cd285500fa478ca415ed7fb91cbeb9d6364cce34612c2852eb2",
+  "unchanged_relocation_match": true,
+  "unchanged_source_points_exactly_matched": 17,
+  "unique_ids": 66,
+  "verdict": "GREEN"
+}
