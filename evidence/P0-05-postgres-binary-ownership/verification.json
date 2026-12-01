@@ -1,0 +1,288 @@
+{
+  "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+  "diff_id": "sha256:39fbae7f30f264f0d330cf9c12184cfdafb73ea1bd2704881ac2d4f0c66a5196",
+  "elf_paths": 8,
+  "files": {
+    "/nix/store/9igc4mjxby5fdrgi5rj4ziiwdqd18k5c-zstd-1.5.7-bin/bin/zstd": {
+      "elf_machine": 183,
+      "elf_type": 3,
+      "final_nar": {
+        "hash": "sha256:c8de4b3fecd03437923946d61b2f7f722590ed9b398a18b31ea2f91dc3f715d9",
+        "size": 389472
+      },
+      "initial_nar": {
+        "hash": "sha256:c8de4b3fecd03437923946d61b2f7f722590ed9b398a18b31ea2f91dc3f715d9",
+        "size": 389472
+      },
+      "mode": "0555",
+      "other_owner_tree_changes": [],
+      "owner": {
+        "id": "6eb85124597e3b20",
+        "licenses": [],
+        "name": "zstd",
+        "purl": "pkg:nix/zstd@1.5.7?drvpath=52k9wxfj4zf90rk2nwpp1c6ga17i9is2-zstd-1.5.7.drv&output=bin&outputhash=sha256%3Ac8de4b3fecd03437923946d61b2f7f722590ed9b398a18b31ea2f91dc3f715d9",
+        "type": "nix",
+        "version": "1.5.7"
+      },
+      "owner_store_path": "/nix/store/9igc4mjxby5fdrgi5rj4ziiwdqd18k5c-zstd-1.5.7-bin",
+      "scanner": {
+        "id": "1eb68a1237389b91",
+        "licenses": [],
+        "name": "zstd",
+        "purl": "pkg:generic/zstd@1.5.7",
+        "type": "binary",
+        "version": "1.5.7"
+      },
+      "scanner_name_and_version_match_owner": true,
+      "sha256": "45a9667fd08db8de4baea4b8e70c6b86a3c433162f949837644dcf2096c1f036",
+      "size": 222288
+    },
+    "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/bin/postgres": {
+      "elf_machine": 183,
+      "elf_type": 3,
+      "final_nar": {
+        "hash": "sha256:76faaab7bfa4902f3cf9c21847b126e99f763b1f6dea9efd3c1a2332694baeaa",
+        "size": 29325792
+      },
+      "initial_nar": {
+        "hash": "sha256:eacc9611396aea31f124995df257b0230144d246a61262d19c2a3d41c67fe3c1",
+        "size": 29325544
+      },
+      "mode": "0555",
+      "other_owner_tree_changes": [
+        "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/share/postgresql/timezonesets/timezonesets"
+      ],
+      "owner": {
+        "id": "8e02e7ffd67ba6a9",
+        "licenses": [],
+        "name": "postgresql",
+        "purl": "pkg:nix/postgresql@17.6?drvpath=q9i9a4b4y5a125lwfr6mnx8szy96rjj3-postgresql-17.6.drv&output=out&outputhash=sha256%3Aeacc9611396aea31f124995df257b0230144d246a61262d19c2a3d41c67fe3c1",
+        "type": "nix",
+        "version": "17.6"
+      },
+      "owner_store_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+      "scanner": {
+        "id": "09120b7695d97765",
+        "licenses": [],
+        "name": "postgresql",
+        "purl": "pkg:generic/postgresql@17.6",
+        "type": "binary",
+        "version": "17.6"
+      },
+      "scanner_name_and_version_match_owner": true,
+      "sha256": "c6f1950a6ba2c4079fb7ffdd3d2ffaaf71540007c52de28167fd248a561117ab",
+      "size": 11220480
+    },
+    "/nix/store/jjlds4xk8r6d79gq19pma3f2d0l7c07b-krb5-1.22.1-lib/lib/libkrb5.so.3.3": {
+      "elf_machine": 183,
+      "elf_type": 3,
+      "final_nar": {
+        "hash": "sha256:a8c6969d164455aa7c9514d0a6ef61017bfe6ae399444e202b208f5a75457462",
+        "size": 3400840
+      },
+      "initial_nar": {
+        "hash": "sha256:a8c6969d164455aa7c9514d0a6ef61017bfe6ae399444e202b208f5a75457462",
+        "size": 3400840
+      },
+      "mode": "0555",
+      "other_owner_tree_changes": [],
+      "owner": {
+        "id": "ffbf8502d2907349",
+        "licenses": [],
+        "name": "krb5",
+        "purl": "pkg:nix/krb5@1.22.1?drvpath=lwfpa406990w8s2r4d5plxf3hyp3zsf8-krb5-1.22.1.drv&output=lib&outputhash=sha256%3Aa8c6969d164455aa7c9514d0a6ef61017bfe6ae399444e202b208f5a75457462",
+        "type": "nix",
+        "version": "1.22.1"
+      },
+      "owner_store_path": "/nix/store/jjlds4xk8r6d79gq19pma3f2d0l7c07b-krb5-1.22.1-lib",
+      "scanner": {
+        "id": "96b74d555e293e34",
+        "licenses": [],
+        "name": "krb5",
+        "purl": "pkg:generic/krb5@1.22.1",
+        "type": "binary",
+        "version": "1.22.1"
+      },
+      "scanner_name_and_version_match_owner": true,
+      "sha256": "46cc1332837db0985ffc1fe35ac1d8c6315c88c28222886644b9dba1cd2242ea",
+      "size": 1114544
+    },
+    "/nix/store/pqr04imyirfjh3w8blyd9mw03afv8hc0-krb5-1.22.1-lib/lib/libkrb5.so.3.3": {
+      "elf_machine": 183,
+      "elf_type": 3,
+      "final_nar": {
+        "hash": "sha256:7b07198ea361e20d59a452fbf434f975b374e6f6a8f3346c23d2a210959d8a7c",
+        "size": 3401024
+      },
+      "initial_nar": {
+        "hash": "sha256:7b07198ea361e20d59a452fbf434f975b374e6f6a8f3346c23d2a210959d8a7c",
+        "size": 3401024
+      },
+      "mode": "0555",
+      "other_owner_tree_changes": [],
+      "owner": {
+        "id": "c6bbc26e28abd468",
+        "licenses": [],
+        "name": "krb5",
+        "purl": "pkg:nix/krb5@1.22.1?output=lib&outputhash=sha256%3A7b07198ea361e20d59a452fbf434f975b374e6f6a8f3346c23d2a210959d8a7c",
+        "type": "nix",
+        "version": "1.22.1"
+      },
+      "owner_store_path": "/nix/store/pqr04imyirfjh3w8blyd9mw03afv8hc0-krb5-1.22.1-lib",
+      "scanner": {
+        "id": "96b74d555e293e34",
+        "licenses": [],
+        "name": "krb5",
+        "purl": "pkg:generic/krb5@1.22.1",
+        "type": "binary",
+        "version": "1.22.1"
+      },
+      "scanner_name_and_version_match_owner": true,
+      "sha256": "744de3cef29e3cdf434e9069d4b9b6bf3ac027eee196d5c1c956b17a84fe9e3b",
+      "size": 1114640
+    },
+    "/nix/store/q36009ll4v7ay3xv4na856w715nfrbn8-bash-5.2p26/bin/bash": {
+      "elf_machine": 183,
+      "elf_type": 2,
+      "final_nar": {
+        "hash": "sha256:7280ec02fa3497cc3e4bfb09f16054efdc601b5f9324e850efcfe50086484791",
+        "size": 3586864
+      },
+      "initial_nar": {
+        "hash": "sha256:7280ec02fa3497cc3e4bfb09f16054efdc601b5f9324e850efcfe50086484791",
+        "size": 3586864
+      },
+      "mode": "0555",
+      "other_owner_tree_changes": [],
+      "owner": {
+        "id": "c59ed465442e436e",
+        "licenses": [],
+        "name": "bash",
+        "purl": "pkg:nix/bash@5.2p26?output=out&outputhash=sha256%3A7280ec02fa3497cc3e4bfb09f16054efdc601b5f9324e850efcfe50086484791",
+        "type": "nix",
+        "version": "5.2p26"
+      },
+      "owner_store_path": "/nix/store/q36009ll4v7ay3xv4na856w715nfrbn8-bash-5.2p26",
+      "scanner": {
+        "id": "5a2165f86dedb6d6",
+        "licenses": [],
+        "name": "bash",
+        "purl": "pkg:generic/bash@5.2.26",
+        "type": "binary",
+        "version": "5.2.26"
+      },
+      "scanner_name_and_version_match_owner": false,
+      "sha256": "6f98444580bf4e24ca9582c8867a80df419eb19011f1b5557fed0d76a2242aa8",
+      "size": 1041720
+    },
+    "/nix/store/snvrlxnzmc3y4xwzpmq1jdqwkzxkb67c-openssl-3.6.0-bin/bin/openssl": {
+      "elf_machine": 183,
+      "elf_type": 3,
+      "final_nar": {
+        "hash": "sha256:3b0ab600a9eb9f24f8510edd07310d83dfa125b29fe825b7a12ffcd064f234e4",
+        "size": 1371640
+      },
+      "initial_nar": {
+        "hash": "sha256:3b0ab600a9eb9f24f8510edd07310d83dfa125b29fe825b7a12ffcd064f234e4",
+        "size": 1371640
+      },
+      "mode": "0555",
+      "other_owner_tree_changes": [],
+      "owner": {
+        "id": "35a955af62a6d80f",
+        "licenses": [],
+        "name": "openssl",
+        "purl": "pkg:nix/openssl@3.6.0?drvpath=x9wm93ymj2jk0ipdj9cdbp86fhpa0vg0-openssl-3.6.0.drv&output=bin&outputhash=sha256%3A3b0ab600a9eb9f24f8510edd07310d83dfa125b29fe825b7a12ffcd064f234e4",
+        "type": "nix",
+        "version": "3.6.0"
+      },
+      "owner_store_path": "/nix/store/snvrlxnzmc3y4xwzpmq1jdqwkzxkb67c-openssl-3.6.0-bin",
+      "scanner": {
+        "id": "3577b30243c53884",
+        "licenses": [],
+        "name": "openssl",
+        "purl": "pkg:generic/openssl@3.6.0",
+        "type": "binary",
+        "version": "3.6.0"
+      },
+      "scanner_name_and_version_match_owner": true,
+      "sha256": "9c91669d4e68c47d65870b040309aafc915aa70ba8fcc36b1e520ecb2f6a3caf",
+      "size": 1300592
+    },
+    "/nix/store/vaz0prypndg3y6zxmdcpabinwg9dmmq9-libkrb5-1.21.2/lib/libkrb5.so.3.3": {
+      "elf_machine": 183,
+      "elf_type": 3,
+      "final_nar": {
+        "hash": "sha256:07d1a3d20fb0420f56c7bec345c18f354f9150cd165b4eaa96d86c71a0dd767d",
+        "size": 2657184
+      },
+      "initial_nar": {
+        "hash": "sha256:07d1a3d20fb0420f56c7bec345c18f354f9150cd165b4eaa96d86c71a0dd767d",
+        "size": 2657184
+      },
+      "mode": "0555",
+      "other_owner_tree_changes": [],
+      "owner": {
+        "id": "985ac026d1d355f2",
+        "licenses": [],
+        "name": "libkrb5",
+        "purl": "pkg:nix/libkrb5@1.21.2?output=out&outputhash=sha256%3A07d1a3d20fb0420f56c7bec345c18f354f9150cd165b4eaa96d86c71a0dd767d",
+        "type": "nix",
+        "version": "1.21.2"
+      },
+      "owner_store_path": "/nix/store/vaz0prypndg3y6zxmdcpabinwg9dmmq9-libkrb5-1.21.2",
+      "scanner": {
+        "id": "56c0ed7734321bee",
+        "licenses": [],
+        "name": "krb5",
+        "purl": "pkg:generic/krb5@1.21.2",
+        "type": "binary",
+        "version": "1.21.2"
+      },
+      "scanner_name_and_version_match_owner": false,
+      "sha256": "2a1e3dc47cea14459962eb459309d51292a3fc38073f35f929f8ce6f75d58100",
+      "size": 1112776
+    },
+    "/nix/store/vslb1xrl1vkjf27hp1g4nrk9bzlb6g6j-busybox-1.36.1/bin/busybox": {
+      "elf_machine": 183,
+      "elf_type": 2,
+      "final_nar": {
+        "hash": "sha256:85f6ceaff4843679ea96ebe42843cb45225cf3351224f3a6df4d74f738cb53c7",
+        "size": 324352
+      },
+      "initial_nar": {
+        "hash": "sha256:85f6ceaff4843679ea96ebe42843cb45225cf3351224f3a6df4d74f738cb53c7",
+        "size": 324352
+      },
+      "mode": "0555",
+      "other_owner_tree_changes": [],
+      "owner": {
+        "id": "a8facaa68aef7b7f",
+        "licenses": [],
+        "name": "busybox",
+        "purl": "pkg:nix/busybox@1.36.1?outputhash=sha256%3A85f6ceaff4843679ea96ebe42843cb45225cf3351224f3a6df4d74f738cb53c7",
+        "type": "nix",
+        "version": "1.36.1"
+      },
+      "owner_store_path": "/nix/store/vslb1xrl1vkjf27hp1g4nrk9bzlb6g6j-busybox-1.36.1",
+      "scanner": {
+        "id": "b92d6433f23f37d6",
+        "licenses": [],
+        "name": "busybox",
+        "purl": "pkg:generic/busybox@1.36.1",
+        "type": "binary",
+        "version": "1.36.1"
+      },
+      "scanner_name_and_version_match_owner": true,
+      "sha256": "1a53a6fe629a35d380342abe710cf783fd365b14344a1f18b3af6186e7361825",
+      "size": 321088
+    }
+  },
+  "generic_rows": 7,
+  "image_layer": "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b",
+  "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+  "nar_report_sha256": "87e578cc786cf12ce4ed6a96bc5386e47726196a399522e69d18919f768f08ad",
+  "nix_owner_rows": 8,
+  "raw_syft_sha256": "b00f181705dc288c3e63fdfd5d53021a092a102043fa6254725012b3d4ba9086"
+}
