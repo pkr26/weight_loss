@@ -23,7 +23,9 @@ DATABASE = ("nix", "var", "nix", "db", "db.sqlite")
 STORE_ANCESTORS = {(), ("nix",), ("nix", "store"), ("nix", "var"), ("nix", "var", "nix"), ("nix", "var", "nix", "db")}
 STORE_PATH = re.compile(r"/nix/store/[0-9abcdfghijklmnpqrsvwxyz]{32}-[A-Za-z0-9+._?=-]+")
 HOST_LABEL = re.compile(r"[A-Za-z0-9](?:[-A-Za-z0-9]{0,61}[A-Za-z0-9])?")
-URI_PATH = re.compile(r"/(?:[A-Za-z0-9._~!$&'()*+,;=:@/-]|%[0-9A-Fa-f]{2})*")
+PATH_CHARACTER = r"[A-Za-z0-9._~!$&'()*+,;=:@/-]"
+URI_PATH = re.compile(rf"/(?:{PATH_CHARACTER}|%[0-9A-Fa-f]{{2}})*")
+DECODED_PATH = re.compile(rf"/{PATH_CHARACTER}*")
 
 
 def require(condition, message):
@@ -169,11 +171,16 @@ def usable_origin(url):
         host = value.hostname or ""
         if value.scheme not in {"https", "mirror"} or len(host) > 253 or not all(HOST_LABEL.fullmatch(x) for x in host.split(".")):
             return False
-        if value.netloc.endswith(":") or (value.port is not None and (value.scheme == "mirror" or value.port == 0)):
+        port = value.port
+        authority = host if port is None else f"{host}:{port}"
+        if value.netloc.lower() != authority or (port is not None and (value.scheme == "mirror" or port == 0)):
             return False
         if value.username is not None or value.password is not None or "?" in url or "#" in url:
             return False
-        return URI_PATH.fullmatch(value.path) is not None and not re.search(r"[\x00-\x20\x7f<>\\%]", unquote(value.path, errors="strict"))
+        if value.scheme == "https" and ("." not in host or not host.rsplit(".", 1)[-1].isalpha()
+                or host.endswith((".local", ".localhost", ".internal"))):
+            return False
+        return URI_PATH.fullmatch(value.path) is not None and DECODED_PATH.fullmatch(unquote(value.path, errors="strict")) is not None
     except ValueError:
         return False
 
