@@ -4283,6 +4283,7 @@
         "evidence/P0-05-edge-compiler-runtime/independent-test.json",
         "evidence/P0-05-edge-relocation-values/independent-test.json",
         "evidence/P0-05-oci-signature-discovery/independent-test.json",
+        "evidence/P0-05-postgres-nar-content/independent-test.json",
         "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
         "evidence/P0-05-native-end-control-cardinality/independent-test.json",
         "evidence/P0-05-native-confirmed-campaign/independent-test.json",
@@ -4296,8 +4297,15 @@
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A subsequent 66-candidate run retained 15 outcomes and no score. The preceding sealed 67-candidate run retained 61 engine assertion labels, five survivors and one uncovered point without confirmation records. Its observations remain unadmitted for phase scoring. The independent stock suite passed all 29 methods on the revised test tree. A fresh 67-point native run with assertion retesting has started. Its terminal results, whole-phase mutation qualification, hosted Apple CI, the minimum Apple simulator runtime, and remaining bundled PostgreSQL and Edge attribution and notices are open.",
+      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A subsequent 66-candidate run retained 15 outcomes and no score. The preceding sealed 67-candidate run retained 61 engine assertion labels, five survivors and one uncovered point without confirmation records. Its observations remain unadmitted for phase scoring. The independent stock suite passed all 29 methods on the revised test tree. The fresh 67-point native run with assertion retesting passed its clean baseline and completed per-test profiling. Terminal mutation evidence, hosted Apple CI, publisher authentication and bundled PostgreSQL and Edge attribution and notices remain open. The current minimum OS and Watch coverage plan is reviewed; unavailable minimum simulator evidence stays pending at the applicable runtime gates.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-postgres-nar-content",
+          "scope": "Nix archive hashes and sizes for all 830 registered non-derivation outputs in the initial and final locked ARM64 image. Two final differences correspond to the observed symlink additions. License and publisher authenticity remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-postgres-nar-content/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-postgres-nar-content.md"
+        },
         {
           "task_id": "P0-05-oci-signature-discovery",
           "scope": "Public referrer and legacy signature tag observations for four pinned OCI subjects. Manifests and two BuildKit provenance attachments matched. Publisher authenticity and license attribution remain open.",

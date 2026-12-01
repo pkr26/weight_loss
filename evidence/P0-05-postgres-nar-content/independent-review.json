@@ -1,0 +1,74 @@
+{
+  "role": "independent code review",
+  "revision": "6119cba2aff5cbb05c7e2a7c9fb3b49583fd58a3",
+  "verdict": "GREEN",
+  "verifier_sha256": "ac1da667e6b06ede063b16c1b406ee037aa93f7b8f9f3ad620fe95801978a4a2",
+  "replayed_report_sha256": "87e578cc786cf12ce4ed6a96bc5386e47726196a399522e69d18919f768f08ad",
+  "report_byte_identical": true,
+  "previous_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-nar-review.HRwb6So5/independent-code-review.json",
+  "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+  "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+  "validated_input_sha256": {
+    "binding": "8bc12dd6bb1f21d0c04dbb3742d04c81148b4a5ee2f912b87cbd968a78acf1c3",
+    "store_index": "b48023d27d91b28f8995720940acdb138f71c7f2dee517b76d3d12733f37d9db"
+  },
+  "controls": {
+    "literal-path-preserved": {
+      "hash": "sha256:3f54a4dde2c0805bd4f695a3f7d3775c75908cd165878eef04aff82b84393a63",
+      "size": 120
+    },
+    "byte-order-padding-and-owner-mode": {
+      "hash": "sha256:28c83180d6895105875e3c72b5918d8131fc60a319f234e1193d5adfc9faf47d",
+      "size": 520
+    },
+    "ancestor-whiteout": "rejected",
+    "root-opaque-whiteout": "rejected",
+    "store-whiteout": "rejected",
+    "escape-path": "rejected",
+    "absolute-path": "rejected",
+    "nix-ancestor-symlink": "rejected",
+    "empty-symlink-target": "rejected",
+    "nul-pax-symlink-target": "rejected",
+    "relative-non-ascii-symlink": {
+      "hash": "sha256:5c6d5342966806adefea765f27fbb80dcd8654e861654bbee8762d0930dfd5a1",
+      "size": 120
+    },
+    "simple-literal-overlay": true,
+    "overlay-replaces-link": "rejected",
+    "overlay-traverses-symlink": "rejected",
+    "actual-oci-export-index-sha256": "356428740966c59108de1b1a2e4dfb65f52dd3de7cecf43b6cb2812e7007fb60",
+    "different-index-platform": "rejected",
+    "different-index-size": "rejected",
+    "different-index-media": "rejected",
+    "duplicate-selected-platform-manifest": "rejected",
+    "wrong-oci-layout": "rejected",
+    "changed-archive-digest": "rejected"
+  },
+  "counts": {
+    "all_paths": 830,
+    "all_initial_matches": 830,
+    "all_final_matches": 828,
+    "active_paths": 245,
+    "active_initial_matches": 245,
+    "active_final_matches": 243,
+    "with_cache_keys_paths": 151,
+    "with_cache_keys_initial_matches": 151,
+    "with_cache_keys_final_matches": 150
+  },
+  "store_additions": [
+    {
+      "layer": 9,
+      "digest": "sha256:da93348726d61490703755c2e2e9df19e0b7e0b4cee3a0ba05bf1b8e430625f5",
+      "path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/share/postgresql/timezonesets/timezonesets",
+      "target": "/usr/lib/postgresql/share/postgresql/timezonesets"
+    },
+    {
+      "layer": 29,
+      "digest": "sha256:06a190b584a8a196e6e1d9f348ab9d05363643778b7f77e80d54985faf5e9c05",
+      "path": "/nix/store/0m8mw7vakankk5rqc8ycbna8d0ybdpvy-postgresql-and-plugins-17.6/share/postgresql/extension/pgsodium_getkey",
+      "target": "/usr/lib/postgresql/bin/pgsodium_getkey.sh"
+    }
+  ],
+  "scope": "Actual pinned PostgreSQL ARM64 OCI export byte replay, prior exact Nix index, and bounded synthetic TAR controls. No container or included tools executed, no repository edits, license or publisher qualification."
+}

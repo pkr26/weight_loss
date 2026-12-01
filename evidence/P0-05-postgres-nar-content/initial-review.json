@@ -1,0 +1,71 @@
+{
+  "role": "independent code review",
+  "revision": "942ffc6f132c1945e88f9c07f9d52e76a3fdcba3",
+  "verdict": "RED",
+  "verifier_sha256": "b6bd78d792f4fa6f498bf345222db62d7661de7abfd90482b69a5a55a4c43f49",
+  "report_sha256": "87e578cc786cf12ce4ed6a96bc5386e47726196a399522e69d18919f768f08ad",
+  "full_replay_byte_identical": true,
+  "counts": {
+    "all_paths": 830,
+    "all_initial_matches": 830,
+    "all_final_matches": 828,
+    "active_paths": 245,
+    "active_initial_matches": 245,
+    "active_final_matches": 243,
+    "with_cache_keys_paths": 151,
+    "with_cache_keys_initial_matches": 151,
+    "with_cache_keys_final_matches": 150
+  },
+  "changed_paths": [
+    {
+      "path": "/nix/store/0m8mw7vakankk5rqc8ycbna8d0ybdpvy-postgresql-and-plugins-17.6",
+      "size_difference": 240
+    },
+    {
+      "path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+      "size_difference": 248
+    }
+  ],
+  "layers": [
+    {
+      "layer": 9,
+      "digest": "sha256:da93348726d61490703755c2e2e9df19e0b7e0b4cee3a0ba05bf1b8e430625f5",
+      "path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/share/postgresql/timezonesets/timezonesets",
+      "target": "/usr/lib/postgresql/share/postgresql/timezonesets"
+    },
+    {
+      "layer": 29,
+      "digest": "sha256:06a190b584a8a196e6e1d9f348ab9d05363643778b7f77e80d54985faf5e9c05",
+      "path": "/nix/store/0m8mw7vakankk5rqc8ycbna8d0ybdpvy-postgresql-and-plugins-17.6/share/postgresql/extension/pgsodium_getkey",
+      "target": "/usr/lib/postgresql/bin/pgsodium_getkey.sh"
+    }
+  ],
+  "controls": {
+    "literal-path-preserved": {
+      "hash": "sha256:3f54a4dde2c0805bd4f695a3f7d3775c75908cd165878eef04aff82b84393a63",
+      "size": 120
+    },
+    "byte-order-padding-and-owner-mode": {
+      "hash": "sha256:28c83180d6895105875e3c72b5918d8131fc60a319f234e1193d5adfc9faf47d",
+      "size": 520
+    },
+    "ancestor-whiteout": "rejected",
+    "root-opaque-whiteout": "rejected",
+    "store-whiteout": "rejected",
+    "escape-path": "rejected",
+    "absolute-path": "rejected",
+    "nix-ancestor-symlink": "rejected",
+    "invalid-empty-link-accepted": {
+      "hash": "sha256:66905cda265ac84e32e3775ed6de136d15c01e38128f7b577fc954b1eccaa33c",
+      "size": 112
+    },
+    "invalid-pax-nul-link-accepted": {
+      "hash": "sha256:500baa7552fab07685e832fc8c23fbafd4337c4083c0a7ed0adcfe841318cdda",
+      "size": 128
+    },
+    "actual-oci-export-index-sha256": "356428740966c59108de1b1a2e4dfb65f52dd3de7cecf43b6cb2812e7007fb60"
+  },
+  "finding": "Actual PAX NUL-containing linkpath and a normal empty link target are serialized as if materializable Linux symlinks. They should be rejected at member ingestion; retain valid relative and absolute literals verbatim.",
+  "archive_index_scope": "The overall archive hash was checked; the actual OCI export index separately binds the exact ARM64 platform descriptor, but read_oci only semantically examines the Docker compatibility manifest and pinned manifest/config.",
+  "scope": "Exact pinned archived Docker export and synthetic in-memory TAR cases. No extraction to host file tree, execution of image code, live evidence, or source edits."
+}

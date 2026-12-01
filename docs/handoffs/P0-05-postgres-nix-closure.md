@@ -19,7 +19,9 @@ cannot establish the final per-path contents.
 · [Image binding](../../evidence/P0-05-postgres-nix-closure/binding.json)
 
 The exact image contained 13 potential notice files across seven active
-paths. Full package license attribution, per-path NAR recomputation and
-OCI publisher signature verification remain open. The P0-05 license gate
-and the separate Edge dependency checks remain pending.
+paths. The follow-up NAR replay established the initial and final
+contents of all 830 registered non-derivation paths. Full package license
+attribution, the separate Edge dependency checks, and OCI publisher
+signature verification remain open.
 [Notice candidates](../../evidence/P0-05-postgres-nix-closure/notice-candidates.json)
+· [NAR replay](P0-05-postgres-nar-content.md)

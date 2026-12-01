@@ -15,3 +15,9 @@ and matched the installed Xcode and four SDKs.
 
 The workflow is committed locally. Hosted execution and compatibility
 remain pending. The P1 production CI and app build retain their own scope.
+
+December 1 authenticated reads by the lead and `/root/p0_audit` confirmed
+that Actions is enabled, the remote has zero registered workflows, and
+the qualification path returns HTTP 404 on the default branch `main`.
+Hosted verification still requires an authorized remote workflow and an
+actual job result.
