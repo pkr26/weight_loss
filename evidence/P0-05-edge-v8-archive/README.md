@@ -3,8 +3,8 @@
 The pinned Edge Cargo configuration uses the Supabase Rusty V8 release
 mirror, and its Cargo lock selects `v8` 130.0.7 from commit
 `57d783ad71294f2677394e2aaf2db1ae162c16d0`. The Rusty V8 build script
-configures static linkage and builds the prebuilt archive URL from the
-mirror, package version, target and profile. The published ARM64 release
+configures static linkage and derives the default prebuilt archive URL
+from the mirror, package version, target and profile. The published ARM64
 asset's compressed SHA-256 matches the downloaded bytes. The release is
 marked manual and the checked-in CI publish condition names the denoland
 repository. The actual manual build invocation remains unverified.
@@ -20,16 +20,17 @@ distinct linked addresses. The report includes 3,028 ambiguous archive
 names, 10,549 short functions and 43,418 functions in archive sections
 with relocations. Together the results account for all 61,774 common
 function names. Each accepted row records the archive member payload
-offset in the uncompressed archive, offset and size in the object,
-linked address, and machine-code SHA-256. Every compared range is aligned
-and limited to executable bytes. Function aliases can share an address.
+offset in the uncompressed archive, offset and size in the object, linked
+virtual address and file offset, and machine-code SHA-256. Every compared
+range is aligned and limited to executable bytes. Function aliases can
+share an address.
 [Comparator](compare-v8-code.py) · [Full match report](matches.json.gz)
 
 This establishes code correspondence between the archive and the Edge
 executable. The whole link map, actual origin of every linked object,
 remaining native and third-party license notices, corresponding sources,
 and publisher signatures remain open. The uncompressed match report has
-SHA-256 `9b39a805f95dc51e2d4124fd85c43473b34b8e1568c015c811ffd0b13618bb1d`.
+SHA-256 `28fb7fa386c1677b819820015e32127fd07a09e665a6d15a482b11fddb97661b`.
 [Locked Edge ELF](../P0-05-edge-elf-dependencies/closure.json)
 · [Pinned V8 tree](https://github.com/nyannyacha/v8/tree/44f1318d97f3588f3e5900b4896765cb51d4d757)
 

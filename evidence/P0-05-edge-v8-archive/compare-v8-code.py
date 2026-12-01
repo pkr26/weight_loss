@@ -6,6 +6,7 @@ import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
+from typing import NamedTuple
 
 import elftools
 from elftools.elf.constants import P_FLAGS, SH_FLAGS
@@ -16,6 +17,13 @@ EXECUTABLE_SHA = "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97
 ARCHIVE_SHA = "f18ba92a45b2167f2867e45b13372281d830bc8463cc4e465bb3929e69086075"
 ARCHIVE_SIZE = 139633896
 MINIMUM_FUNCTION_BYTES = 32
+
+
+class LinkedText(NamedTuple):
+    code: bytes
+    virtual_start: int
+    file_offset: int
+    functions: dict[str, list[tuple[int, int]]]
 
 
 def require_digest(stream, expected, description):
@@ -101,10 +109,10 @@ def load_executable(stream):
     for name, section, address, size in function_symbols(elf):
         if section == text_index:
             names[name].append((address, size))
-    return text.data(), start, names
+    return LinkedText(text.data(), start, text["sh_offset"], names)
 
 
-def compare_object(data, member, linked_code, linked_start, linked_symbols, candidates):
+def compare_object(data, member, linked, candidates):
     obj = ELFFile(BytesIO(data))
     if not is_aarch64(obj) or obj["e_type"] != "ET_REL":
         raise ValueError(f"Expected AArch64 relocatable object in {member['name']}")
@@ -113,7 +121,7 @@ def compare_object(data, member, linked_code, linked_start, linked_symbols, cand
         if section["sh_type"] in {"SHT_REL", "SHT_RELA"} and section["sh_size"] > 0
     }
     for name, section_index, offset, size in function_symbols(obj):
-        linked_defs = linked_symbols.get(name)
+        linked_defs = linked.functions.get(name)
         if not linked_defs:
             continue
         row = {"member": member, "section_offset": offset, "object_size": size}
@@ -135,31 +143,32 @@ def compare_object(data, member, linked_code, linked_start, linked_symbols, cand
         section = obj.get_section(section_index)
         row["section"] = section.name
         object_offset = section["sh_offset"] + offset
-        linked_offset = address - linked_start
+        linked_offset = address - linked.virtual_start
         if (not executable_section(section) or not 0 <= offset < offset + size <= section["sh_size"]
                 or not 0 <= object_offset < object_offset + size <= len(data)
-                or not 0 <= linked_offset < linked_offset + size <= len(linked_code)
+                or not 0 <= linked_offset < linked_offset + size <= len(linked.code)
                 or any(value % 4 for value in (size, offset, address))):
             row["result"] = "noncomparable_range"
             continue
         body = data[object_offset:object_offset + size]
-        if body != linked_code[linked_offset:linked_offset + size]:
+        if body != linked.code[linked_offset:linked_offset + size]:
             row["result"] = "different_bytes"
             continue
         row.update(result="exact_bytes", object_file_offset=object_offset,
+                   linked_file_offset=linked.file_offset + linked_offset,
                    code_sha256=hashlib.sha256(body).hexdigest())
 
 
 def compare(executable, compressed):
     require_digest(compressed, ARCHIVE_SHA, "Published Rusty V8 archive")
-    linked_code, linked_start, symbols = load_executable(executable)
+    linked = load_executable(executable)
     candidates = defaultdict(list)
     members = 0
     with gzip.GzipFile(fileobj=compressed) as archive:
         for name, offset, data in archive_members(archive):
             members += 1
             member = {"name": name, "archive_offset": offset, "size": len(data)}
-            compare_object(data, member, linked_code, linked_start, symbols, candidates)
+            compare_object(data, member, linked, candidates)
 
     results = Counter()
     matches = []
@@ -176,7 +185,8 @@ def compare(executable, compressed):
         "published_gzip_sha256": ARCHIVE_SHA,
         "uncompressed_archive_size": ARCHIVE_SIZE,
         "tool": {"pyelftools": elftools.__version__},
-        "linked_text_range": [linked_start, linked_start + len(linked_code)],
+        "linked_text_range": [linked.virtual_start, linked.virtual_start + len(linked.code)],
+        "linked_text_file_offset": linked.file_offset,
         "archive_objects": members,
         "common_function_names": len(candidates),
         "minimum_function_bytes": MINIMUM_FUNCTION_BYTES,

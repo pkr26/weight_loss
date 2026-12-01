@@ -1,0 +1,9 @@
+{
+  "revision": "45fc91465d340cb765933f49af984db431dd8ef0",
+  "reviewer": "/root/execution_review",
+  "verdict": "RED",
+  "scanner_sha256": "8ce433bcc941f50d1257fcfd90fbe3c2e6ab9230e30253755f6ad8a7bee1794e",
+  "report_sha256": "9b39a805f95dc51e2d4124fd85c43473b34b8e1568c015c811ffd0b13618bb1d",
+  "finding": "The first report recorded a linked virtual address but omitted the requested linked file offset. They are numerically equal in the pinned ELF. The evidence needs to report the mapping explicitly so its physical byte ranges can be checked independently.",
+  "other_checks": "Archive and relocation checks passed static review. Four representative raw byte slices and published asset SHA-256 and size matched."
+}
