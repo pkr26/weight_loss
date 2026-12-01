@@ -28,6 +28,19 @@ red verdicts document each correction.
 · [Third review](../../evidence/P0-05-native-confirmed-campaign/third-review.json)
 · [Third test](../../evidence/P0-05-native-confirmed-campaign/third-test.json)
 
-The independent stock run on the unchanged native tree is underway.
-Actual capture, semantic product digest replay, kill confirmations,
-uncovered-point fallback and whole-phase evidence remain pending.
+The independent stock run passed all 29 methods on the same native
+tree. It matched all five installed and built binary hashes before
+and after testing and removed its owned simulator.
+[Stock receipt](../../evidence/P0-05-native-confirmed-campaign/live-start/independent-confirmed-stock.json)
+· [Raw summary](../../evidence/P0-05-native-confirmed-campaign/live-start/raw-summary.json)
+· [Raw method list](../../evidence/P0-05-native-confirmed-campaign/live-start/raw-tests.json)
+
+The started engine passed the host guard and launched at 13:50 MST
+on December 1 on two owned simulator slots. Its fresh configuration
+verified all 67 planned points with zero skips and uses assertion
+retesting. The launch receipt records the initial engine baseline
+stage. Capture, terminal binding, kill confirmations, uncovered
+fallback and whole-phase scoring remain pending.
+[Live launch prefix](../../evidence/P0-05-native-confirmed-campaign/live-start/engine-launch.log)
+· [Fresh plan inventory](../../evidence/P0-05-native-confirmed-campaign/live-start/inventory.json)
+· [Verified plan](../../evidence/P0-05-native-confirmed-campaign/live-start/plan-verification.json)
