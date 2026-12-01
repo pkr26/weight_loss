@@ -1,0 +1,38 @@
+{
+  "role": "independent code review",
+  "revision": "7c0c25530dc95ffa94284c68d503c253b0b1117d",
+  "verdict": "RED",
+  "binder_sha256": "0fdc59b200db9a16d5be8c375e2b1b0b5eec8de2615afdeb9e84b080e651301b",
+  "previous_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-baseline-binding-revised-review.WSz4aNiR/independent-code-review.json",
+  "controls": {
+    "as-staged-fixture": 0,
+    "correct-full-fixture": 0,
+    "old-command-build-override": 2,
+    "old-command-test-override": 2,
+    "old-wrong-sdk-runtime": 2,
+    "subsecond-window": 2,
+    "old-unconfirmed-plan-with-updated-engine-manifest": 2,
+    "out-of-window-engine-manifest": 2,
+    "other-device-failing-preparation": 2,
+    "coordinated-wrong-workunit": 2,
+    "inconsistent-adaptive-timeout": 0,
+    "null-resource-time-uncaught": 1
+  },
+  "findings": [
+    {
+      "behavior": "The pinned configuration is adaptive. The binder accepts reports with no baseline duration or with one inconsistent with the recorded timeout.",
+      "negative_control": "A reported 500 baseline seconds with a run manifest timeout of 2100 publishes baseline_bound true, although the pinned algorithm derives 1620."
+    },
+    {
+      "behavior": "Malformed engine manifest timestamp shapes violate the CLI error contract.",
+      "negative_control": "Setting resourceSnapshot.capturedAt to null raises unhandled AttributeError and exits 1. The documented invalid-input status is 2."
+    }
+  ],
+  "positive_fixture": {
+    "method_count": 29,
+    "product_digest": "sha256:b50dfc8d720f276efde9107c5fdecc4ba2050248bb7f6f47229af672c09e8f6a",
+    "mutants_admitted": 0,
+    "phase_score": null
+  },
+  "scope": "Closed fixture with genuine raw XCTest and baseline product files, exact reviewed code and pinned host tools. No live evidence, simulator, repository edits or phase qualification."
+}

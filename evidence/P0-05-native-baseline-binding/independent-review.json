@@ -1,0 +1,62 @@
+{
+  "role": "independent code review",
+  "revision": "5ed03ffa823c65686a3a4771556e51ec13cea387",
+  "verdict": "GREEN",
+  "file_sha256": {
+    "binder": "b8bf2c28c681fe2f45ecefc08e11e8f810ccf20ee88e843b53f04dca49c3db71",
+    "readme": "e9a4383f1d934faece8cf6b63df2fe0c3e82cf769d38eb37eeb4ddde3fbd9c79",
+    "task": "d318f0af0d73c46d3e71e74ff929c7019662534c77ad6c2cd73110e096acc44b"
+  },
+  "prior_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-baseline-binding-adaptive-review.WIOYRDuL/independent-code-review.json",
+  "controls": {
+    "as-staged-fixture": 0,
+    "correct-full-fixture": 0,
+    "old-command-build-override": 2,
+    "old-command-test-override": 2,
+    "old-wrong-sdk-runtime": 2,
+    "subsecond-window": 2,
+    "old-unconfirmed-plan-with-updated-engine-manifest": 2,
+    "out-of-window-engine-manifest": 2,
+    "other-device-failing-preparation": 2,
+    "coordinated-wrong-workunit": 2,
+    "inconsistent-adaptive-timeout": 2,
+    "null-resource-time-rejects": 2,
+    "matching-timeout-but-impossible-baseline-500": 2,
+    "matching-timeout-but-impossible-baseline-200": 2,
+    "wrong-engine-product-digest": 2,
+    "changed-closed-xcresult-byte": 2
+  },
+  "pure_policy_cases": {
+    "100": 1320,
+    "400": 1320,
+    "400.5": 1321.5,
+    "500": 1620,
+    "659.5": 2098.5,
+    "660": 2100,
+    "1400": 2100
+  },
+  "rejected_unbound_duration_controls": [
+    {
+      "raw_xctest_span": 1373.8889999389648,
+      "baseline_seconds": 500,
+      "matched_timeout": 1620,
+      "published": false
+    },
+    {
+      "raw_xctest_span": 1373.8889999389648,
+      "baseline_seconds": 200,
+      "matched_timeout": 1320,
+      "published": false
+    }
+  ],
+  "positive_fixture": {
+    "passed_methods": 29,
+    "baseline_seconds": 1400,
+    "mutant_timeout_seconds": 2100,
+    "product_digest": "sha256:b50dfc8d720f276efde9107c5fdecc4ba2050248bb7f6f47229af672c09e8f6a",
+    "mutant_outcomes": 0,
+    "phase_score": null,
+    "receipt_sha256": "59b9589b54dd951ec4a3054dfb5ef89903299865839dfba50a51f654c5cf23fb"
+  },
+  "scope": "Immutable review and independent offline cold controls with genuine closed XCTest/product bytes and synthetic terminal receipts. No live reads, simulator, app changes, mutation admission or phase completion."
+}

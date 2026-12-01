@@ -1,0 +1,45 @@
+{
+  "role": "independent code review",
+  "revision": "2765515af3748082b98d1d352bcf9d41b67929cc",
+  "verdict": "RED",
+  "binder_sha256": "54b1aa0db60f9214edabe2acc30746afefa5f13351cc26c5f9baf3624ba90077",
+  "previous_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-baseline-binding-bound-review.YQbJuzOi/independent-code-review.json",
+  "controls": {
+    "as-staged-fixture": 0,
+    "correct-full-fixture": 0,
+    "old-command-build-override": 2,
+    "old-command-test-override": 2,
+    "old-wrong-sdk-runtime": 2,
+    "subsecond-window": 2,
+    "old-unconfirmed-plan-with-updated-engine-manifest": 2,
+    "out-of-window-engine-manifest": 2,
+    "other-device-failing-preparation": 2,
+    "coordinated-wrong-workunit": 2,
+    "inconsistent-adaptive-timeout": 2,
+    "null-resource-time-rejects": 2,
+    "matching-timeout-but-impossible-baseline-500": 0,
+    "matching-timeout-but-impossible-baseline-200": 0
+  },
+  "finding": "The correct adaptive formula is applied to an unbound claimed duration. The accepted engine baseline evidently started before the compiled test and ended after XCTest returns, so its measured duration cannot be shorter than the raw XCTest execution interval. Both same-formula but impossible lower durations were accepted.",
+  "duration_contradictions": [
+    {
+      "raw_xctest_span": 1373.8889999389648,
+      "baseline_seconds": 500,
+      "matched_timeout": 1620,
+      "bound": true
+    },
+    {
+      "raw_xctest_span": 1373.8889999389648,
+      "baseline_seconds": 200,
+      "matched_timeout": 1320,
+      "bound": true
+    }
+  ],
+  "positive_fixture": {
+    "methods": 29,
+    "product_digest": "sha256:b50dfc8d720f276efde9107c5fdecc4ba2050248bb7f6f47229af672c09e8f6a",
+    "admitted_mutant_outcomes": 0,
+    "phase_score": null
+  },
+  "scope": "Synthetic terminal inputs and genuine closed XCTest/product bytes. No live artifacts, simulator, repository edits or phase acceptance."
+}

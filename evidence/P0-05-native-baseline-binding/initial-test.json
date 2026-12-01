@@ -1,0 +1,63 @@
+{
+  "actual_archived_engine_command_vector_rebased": true,
+  "actual_baseline_admitted": false,
+  "controls_sha256": "66cd2375d21c88779ed1a4d517d9dea9b85abf8d119d2e919d36b0e833a25cdd",
+  "findings": [
+    {
+      "exit": 0,
+      "expected_exit": 2,
+      "matched_expectation": false,
+      "name": "subsecond-baseline-before-engine-start",
+      "published": true
+    },
+    {
+      "exit": 2,
+      "expected_exit": 0,
+      "matched_expectation": false,
+      "name": "subsecond-valid-engine-finish",
+      "published": false
+    },
+    {
+      "exit": 0,
+      "expected_exit": 2,
+      "matched_expectation": false,
+      "name": "release-override-build-command",
+      "published": true
+    },
+    {
+      "exit": 0,
+      "expected_exit": 2,
+      "matched_expectation": false,
+      "name": "alternate-test-plan-override",
+      "published": true
+    },
+    {
+      "exit": 0,
+      "expected_exit": 2,
+      "matched_expectation": false,
+      "name": "unexpected-coverage-off",
+      "published": true
+    },
+    {
+      "exit": 0,
+      "expected_exit": 2,
+      "matched_expectation": false,
+      "name": "coordinated-unconfirmed-inputs",
+      "published": true
+    }
+  ],
+  "matched_controls": 37,
+  "mutant_outcomes_admitted": 0,
+  "positive": {
+    "captured_product_files": 29,
+    "report_sha256": "8d5b264e9c621db62c8a8afa2c489a18c581f1b37f9c7d9dff016dffa4d1ccfa",
+    "result_bundle_files": 264,
+    "stock_method_passes": 29,
+    "verified_product_digest": "sha256:b50dfc8d720f276efde9107c5fdecc4ba2050248bb7f6f47229af672c09e8f6a"
+  },
+  "revision": "3e516623fccd8f9db83ce3c2475961783686c592",
+  "scope": "P0-05 terminal native baseline binding, synthetic terminal fixture with genuine Xcode results and executables",
+  "script_sha256": "a1758b4a257d0678c87ec4871a087f2a82aad715c19f832d4eaa8da108cb4d6b",
+  "tested_controls": 43,
+  "verdict": "RED"
+}

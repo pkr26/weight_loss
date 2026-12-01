@@ -1,0 +1,39 @@
+{
+  "role": "independent code review",
+  "revision": "53397fab312415c152642bab6eede12de623b553",
+  "verdict": "RED",
+  "binder_sha256": "4c721647133b9a6f36d27a5fe0de79a7b204cdfbd7987fd958772d72d83faff3",
+  "previous_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-baseline-binding-review.xvptvZQp/independent-code-review.json",
+  "controls": {
+    "as-staged-fixture": 0,
+    "correct-full-fixture": 0,
+    "old-command-build-override": 2,
+    "old-command-test-override": 2,
+    "old-wrong-sdk-runtime": 2,
+    "subsecond-window": 2,
+    "old-unconfirmed-plan-with-updated-engine-manifest": 2,
+    "out-of-window-engine-manifest": 0,
+    "other-device-failing-preparation": 0,
+    "coordinated-wrong-workunit": 0
+  },
+  "observed_input_mismatches": {
+    "recorded_seed": "BC2C54B0-1207-4A35-AD5A-5790871F67C5",
+    "launcher_exit": "2026-12-01T15:44:19.090000Z",
+    "engine_final_manifest_at": "2026-12-01T15:44:19.090000Z",
+    "engine_prepared_seed": "BC2C54B0-1207-4A35-AD5A-5790871F67C5",
+    "fixture_sealed_workunit": "1083d3ec8227a810",
+    "derived_workunit": "1083d3ec8227a810"
+  },
+  "gaps": [
+    "The recorded run manifest can be dated before the report or after the launcher. Pinned MutantKit rewrites the final run manifest after the baseline-passing engine report finishes and before exit.",
+    "Simulator preparation evidence can document a different device and failed readiness while the manifest resolved destination still matches.",
+    "The two manifest workUnitID values can agree but differ from the ID recomputed from the frozen plan ID and ordered mutation IDs."
+  ],
+  "positive_fixture": {
+    "methods": 29,
+    "mutants_admitted": 0,
+    "phase_score": null,
+    "product_digest": "sha256:b50dfc8d720f276efde9107c5fdecc4ba2050248bb7f6f47229af672c09e8f6a"
+  },
+  "scope": "Cold fixture with genuine raw XCTest and product files, pinned plan and host digest tools. No live artifacts, simulator, repository edits or phase qualification."
+}

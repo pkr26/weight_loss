@@ -1,0 +1,59 @@
+{
+  "role": "independent code review",
+  "revision": "3e516623fccd8f9db83ce3c2475961783686c592",
+  "verdict": "RED",
+  "sha256": {
+    "bind_terminal_baseline": "a1758b4a257d0678c87ec4871a087f2a82aad715c19f832d4eaa8da108cb4d6b",
+    "readme": "12b76d0c812a701fd0858cfe4fac238985cf9ef250ab52b8c6f15f455cb78f46",
+    "task": "5765307dbe003222242ac8c218658ed4937dec85a36b53a0c05254648d061f5f",
+    "archived_engine_report_uncompressed": "f749d85bee721c16130a7694ba5ac2e0358521f4efcf2332808846bb8924426a"
+  },
+  "controls": {
+    "canonical": 0,
+    "extra-build-options-and-environment-accepted": 0,
+    "different-test-plan-configuration-accepted": 0,
+    "wrong-sdk-and-runtime-metadata-accepted": 0,
+    "existing-method-selector-guard": 2,
+    "unconfirmed-full-config-same-id-accepted": 0
+  },
+  "archived_reference": {
+    "sdk_identity": "sdk:iphonesimulator:27.2(24B8118)",
+    "runtime_identity": "simulator:com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "build_argv": [
+      "-project",
+      "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-current-settled.6072gKnc/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/NavigationStudy.xcodeproj",
+      "build-for-testing",
+      "-scheme",
+      "NavigationStudy",
+      "-destination",
+      "platform=iOS Simulator,id=BF8C9A4F-26AD-4CF2-BADC-517B31AD979D",
+      "-derivedDataPath",
+      "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-current-settled.6072gKnc/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/DerivedData"
+    ],
+    "test_argv": [
+      "test-without-building",
+      "-xctestrun",
+      "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-current-settled.6072gKnc/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+      "-destination",
+      "platform=iOS Simulator,id=BF8C9A4F-26AD-4CF2-BADC-517B31AD979D",
+      "-resultBundlePath",
+      "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-current-settled.6072gKnc/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/Results/baseline.xcresult",
+      "-collect-test-diagnostics",
+      "never",
+      "-enableCodeCoverage",
+      "YES",
+      "-only-testing:NavigationStudyUITests"
+    ]
+  },
+  "findings": [
+    "Partial baseline argument matching accepts different build configuration, altered settings, arbitrary environment overrides and an additional only-test-configuration switch.",
+    "Toolchain comparison inherits fields from the plan, which lacks report-only build SDK and simulator runtime identities. A different reported SDK and runtime can pass.",
+    "A real no-retest configuration produced the same plan ID and a different full configuration hash. Updating the copied capture's input digests and plan digest made the unchanged binder publish a bound baseline while the sealed fixture still recorded confirmations enabled."
+  ],
+  "positive_fixture": {
+    "baseline_matches": 29,
+    "admitted_mutant_outcomes": 0,
+    "phase_score": null
+  },
+  "scope": "Exact cold code review and synthetic terminal receipt controls against genuine archived XCTest/product bytes. No simulator, live artifacts, repo writes or phase admission."
+}
