@@ -27,31 +27,42 @@ the latest reviewed source and start with no resumed outcomes.
 Keep the reference profile, isolated strategy, two workers and simulator
 pool enabled. Omit `testBatchSize` so the pinned runner can provide a second
 owned simulator. Use a dedicated iPhone 17e seed in the iOS 27.2 runtime.
-Check for pre-existing `mutantkit-clone-` simulators. The runner can reap
-orphan clones, so establish ownership of any listed clone before running
-this configuration. Confirm allocation using the console and distinct
+The runner can reap orphan clones. Stop before launching it if any
+`mutantkit-clone-` simulator that could be reaped is unowned or its ownership
+is unverified. Confirm allocation using the console and distinct
 simulator destinations in the actual run evidence. Retain a single-lane
 fallback as observed if the runner cannot create the pool.
 
 Set `repository` to the repository root, `revision` to its reviewed commit,
 `device` to the seed UDID and `mutantkit` to the pinned 1.3.2 binary.
-Use a new scratch directory for each attempt. Check the MutantKit SHA-256
-against [the tool pin](../../config/swift-mutation-tool.json).
+Run the blocks in a dedicated Bash script, preserving the variables between
+steps. Use a new scratch directory for each attempt. The example checks the
+MutantKit SHA-256 against the pin and requires a clean clone list.
+[Tool pin](../../config/swift-mutation-tool.json)
 
 ```sh
+set -euo pipefail
+[[ "$device" =~ ^[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12}$ ]]
+expected_tool_sha=$(git -C "$repository" show "${revision}:config/swift-mutation-tool.json" |
+  jq -er '.binary_sha256')
+actual_tool_sha=$(shasum -a 256 "$mutantkit" | cut -d ' ' -f 1)
+[[ "$actual_tool_sha" == "$expected_tool_sha" ]]
+xcrun simctl list devices -j |
+  jq -e '[.devices[][] | select(.name | startswith("mutantkit-clone-"))] | length == 0'
+
 campaign=$(mktemp -d "${TMPDIR:-/tmp}/p0-native-campaign.XXXXXXXX")
 git -C "$repository" archive "${revision}:Prototypes/Navigation" > "$campaign/source.tar"
 mkdir "$campaign/Navigation"
 tar -xf "$campaign/source.tar" -C "$campaign/Navigation"
-git -C "$repository" show "${revision}:config/mutation-plan.P0-native.yml" \
-  | sed "s/__P0_SIMULATOR_UDID__/$device/" > "$campaign/mutantkit.yml"
+git -C "$repository" show "${revision}:config/mutation-plan.P0-native.yml" > "$campaign/template.yml"
+sed "s/__P0_SIMULATOR_UDID__/$device/" "$campaign/template.yml" > "$campaign/mutantkit.yml"
 
 "$mutantkit" config --project-root "$campaign/Navigation" \
-  --config "$campaign/mutantkit.yml" --json
+  --config "$campaign/mutantkit.yml" --json > "$campaign/config-validation.json"
 "$mutantkit" plan --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" --output "$campaign/plan.json"
 "$mutantkit" verify --project-root "$campaign/Navigation" \
-  --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" --json
+  --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" --json > "$campaign/plan-verification.json"
 ```
 
 Before the run, review the three source paths and all discovered IDs, source
@@ -61,6 +72,8 @@ The revised navigation view requires freshly resolved points. Start the run
 after the inventory review and successful plan verification.
 
 ```sh
+jq -e --arg plan_id "$(jq -er '.planID' "$campaign/plan.json")" \
+  '.valid == true and .planID == $plan_id' "$campaign/plan-verification.json"
 "$mutantkit" run --project-root "$campaign/Navigation" \
   --config "$campaign/mutantkit.yml" --plan "$campaign/plan.json" \
   --output "$campaign/results.json" --no-resume --require-healthy-host
