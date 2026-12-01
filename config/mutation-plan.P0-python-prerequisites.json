@@ -1,7 +1,7 @@
 {
   "phase": "P0",
   "phase_scope_complete": false,
-  "scope": "Five P0 Python prerequisite tools, including detached gate approval and Swift archive normalization. Component only.",
+  "scope": "Six P0 Python prerequisite tools, including structured unittest observation. Component only.",
   "groups": [
     {
       "source": "scripts/validate_contracts.py",
@@ -38,7 +38,8 @@
         "Contracts/v1/fixtures/safe-retryable-error.json",
         "Contracts/v1/manifest.json",
         "Contracts/v1/openapi.json",
-        "Contracts/v1/service.schema.json"
+        "Contracts/v1/service.schema.json",
+        "scripts/mutation_unittest.py"
       ]
     },
     {
@@ -57,7 +58,8 @@
         "test_doctor.py"
       ],
       "inputs": [
-        "config/toolchain.json"
+        "config/toolchain.json",
+        "scripts/mutation_unittest.py"
       ]
     },
     {
@@ -75,7 +77,9 @@
         "-p",
         "test_mutation_test.py"
       ],
-      "inputs": []
+      "inputs": [
+        "scripts/mutation_unittest.py"
+      ]
     },
     {
       "source": "scripts/phase_gate.py",
@@ -94,7 +98,8 @@
         "test*phase_gate.py"
       ],
       "inputs": [
-        "scripts/mutation_test.py"
+        "scripts/mutation_test.py",
+        "scripts/mutation_unittest.py"
       ]
     },
     {
@@ -406,7 +411,27 @@
         "evidence/P0-05-swift-mutation-repair/full-quality136.strict.json",
         "evidence/P0-05-swift-mutation-repair/quality136-qualification/source-freeze.json",
         "scripts/mutation_test.py",
-        "scripts/phase_gate.py"
+        "scripts/phase_gate.py",
+        "scripts/mutation_unittest.py"
+      ]
+    },
+    {
+      "source": "scripts/mutation_unittest.py",
+      "tests": [
+        "scripts/tests/test_mutation_test.py"
+      ],
+      "inputs": [
+        "scripts/mutation_test.py"
+      ],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_mutation_test.py"
       ]
     }
   ]

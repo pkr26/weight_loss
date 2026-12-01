@@ -95,6 +95,28 @@ class PhaseGateTests(unittest.TestCase):
             self.report["results"][0].update(state=state, exit_code=code)
             self.assertIn("mutant exit code contradicts", " ".join(self.errors()))
 
+    def test_unittest_evidence_cannot_qualify_a_discovery_abort_or_empty_run(self):
+        command = ["python3", "-m", "unittest", "tests"]
+        self.plan["groups"][0]["command"] = command
+        self.plan_path.write_text(json.dumps(self.plan))
+        self.report["plan_sha256"] = mutation.digest(self.plan_path)
+        baseline, = self.report["baselines"]
+        baseline["command"] = command
+        self.assertIn("unittest baseline lacks completed test evidence", " ".join(self.errors()))
+        baseline["unittest"] = {"ran": 1, "skipped": 0, "fixture_failure": False, "summary": "OK"}
+        for row in self.report["results"]:
+            row["unittest"] = {**baseline["unittest"], "summary": "FAILED"}
+        self.assertEqual(self.errors(), [])
+
+        receipt = self.report["results"][0]["unittest"]
+        for changes in (
+            {"ran": 0}, {"ran": 2}, {"skipped": 1},
+            {"fixture_failure": True}, {"summary": "OK"},
+        ):
+            with self.subTest(changes=changes):
+                self.report["results"][0]["unittest"] = {**receipt, **changes}
+                self.assertIn("unittest mutant lacks completed test evidence", " ".join(self.errors()))
+
     def test_dependencies_are_hashed_and_stale_inputs_rejected(self):
         self.plan["groups"][0]["inputs"] = ["evidence.txt"]
         self.assertIn("mutation dependency inputs differ", self.errors())

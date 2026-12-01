@@ -145,6 +145,152 @@ class MutationRunnerTests(unittest.TestCase):
             with patch.object(mutation, "run_command", return_value={"state": state}):
                 self.assertEqual(mutation.evaluate(self.root, self.group, candidate, 5)["state"], state)
 
+    def test_unittest_import_abort_is_not_a_kill(self):
+        self.source.write_text(
+            "if __name__ == '__main__':\n    raise SystemExit(2)\n"
+        )
+        self.test.write_text(
+            "import atexit\n"
+            "import unittest\n"
+            "atexit.register(lambda: print('x' * 3000))\n"
+            "import subject\n"
+            "class Probe(unittest.TestCase):\n"
+            "    def test_loaded(self):\n"
+            "        self.assertIsNotNone(subject)\n"
+        )
+        self.group["command"] = [sys.executable, "-m", "unittest", "discover", "-p", "verify.py"]
+        report = mutation.execute(self.root, self.plan, 5, 1)
+        self.assertTrue(report["baselines_passed"])
+        outcome, = report["results"]
+        self.assertEqual(outcome["state"], "infrastructure_error")
+        self.assertEqual(outcome["unittest"]["ran"], 1)
+        self.assertTrue(outcome["unittest"]["fixture_failure"])
+        self.assertNotIn("_FailedTest", outcome["output_tail"])
+        self.assertEqual(report["summary"]["killed"], 0)
+
+    def test_unittest_empty_skipped_or_fixture_failure_is_incomplete(self):
+        command = [sys.executable, "-m", "unittest", "verify"]
+        cases = (
+            ("pass\n", 0),
+            ("import unittest\n"
+             "class Probe(unittest.TestCase):\n"
+             "    @unittest.skip('fixture not available')\n"
+             "    def test_fixture(self):\n"
+             "        pass\n", 0),
+            ("import unittest\n"
+             "class Probe(unittest.TestCase):\n"
+             "    @classmethod\n"
+             "    def tearDownClass(cls):\n"
+             "        raise OSError('fixture cleanup failed')\n"
+             "    def test_behavior(self):\n"
+             "        pass\n", 1),
+        )
+        for code, exit_code in cases:
+            with self.subTest(exit_code=exit_code):
+                self.test.write_text(code)
+                result = mutation.run_command(command, self.root, 5)
+                self.assertEqual(result["exit_code"], exit_code)
+                self.assertEqual(result["state"], "infrastructure_error")
+
+    def test_unittest_behavioral_failures_and_errors_remain_kills(self):
+        self.group["command"] = [sys.executable, "-m", "unittest", "verify"]
+        candidate, = mutation.candidates(self.source.read_text())
+        for body in (
+            "self.assertFalse(allows(0))",
+            "if allows(0):\n            raise TypeError('invalid result')",
+            "with self.subTest(boundary=0):\n            self.assertFalse(allows(0))",
+            "with self.subTest(boundary=1):\n            self.skipTest('optional check')\n"
+            "        with self.subTest(boundary=0):\n            self.assertFalse(allows(0))",
+        ):
+            with self.subTest(body=body):
+                self.test.write_text(
+                    "import unittest\n"
+                    "from subject import allows\n"
+                    "class Probe(unittest.TestCase):\n"
+                    "    def test_boundary(self):\n"
+                    f"        {body}\n"
+                )
+                baseline = mutation.run_command(self.group["command"], self.root, 5)
+                self.assertEqual(baseline["state"], "passed")
+                outcome = mutation.evaluate(self.root, self.group, candidate, 5)
+                self.assertEqual(outcome["state"], "killed")
+                self.assertEqual(outcome["unittest"], {
+                    "ran": 1, "skipped": 0, "summary": "FAILED", "fixture_failure": False,
+                })
+
+    def test_unittest_per_test_fixtures_are_not_behavioral_outcomes(self):
+        command = [sys.executable, "-m", "unittest", "verify"]
+        for hook, body in (
+            ("setUp", "raise OSError('setup failed')"),
+            ("setUp", "self.fail('setup assertion failed')"),
+            ("setUp", "with self.subTest(fixture=True):\n            self.fail('fixture failed')"),
+            ("tearDown", "raise OSError('teardown failed')"),
+            ("setUp", "self.addCleanup(self.fail, 'cleanup failed')"),
+        ):
+            with self.subTest(hook=hook, body=body):
+                self.test.write_text(
+                    "import unittest\n"
+                    "class Probe(unittest.TestCase):\n"
+                    f"    def {hook}(self):\n"
+                    f"        {body}\n"
+                    "    def test_behavior(self):\n"
+                    "        pass\n"
+                )
+                outcome = mutation.run_command(command, self.root, 5)
+                self.assertEqual(outcome["state"], "infrastructure_error")
+                self.assertTrue(outcome["unittest"]["fixture_failure"])
+
+    def test_unittest_partial_fixture_skip_is_incomplete(self):
+        self.test.write_text(
+            "import unittest\n"
+            "class MissingFixture(unittest.TestCase):\n"
+            "    @classmethod\n"
+            "    def setUpClass(cls):\n"
+            "        raise unittest.SkipTest('required fixture unavailable')\n"
+            "    def test_skipped(self):\n"
+            "        pass\n"
+            "class Other(unittest.TestCase):\n"
+            "    def test_pass(self):\n"
+            "        pass\n"
+            "    def test_fail(self):\n"
+            "        self.fail('behavior fails')\n"
+        )
+        result = mutation.run_command([sys.executable, "-m", "unittest", "verify"], self.root, 5)
+        self.assertEqual(result["state"], "infrastructure_error")
+        self.assertTrue(result["unittest"]["fixture_failure"])
+        self.assertEqual(result["unittest"]["ran"], 2)
+
+    def test_unittest_mutant_cannot_change_executed_test_count(self):
+        self.source.write_text("available = True\n")
+        self.test.write_text(
+            "import unittest\n"
+            "from subject import available\n"
+            "class Probe(unittest.TestCase):\n"
+            "    @unittest.skipUnless(available, 'fixture unavailable')\n"
+            "    def test_skippable(self):\n"
+            "        pass\n"
+            "    def test_always_runs(self):\n"
+            "        pass\n"
+        )
+        self.group["command"] = [sys.executable, "-m", "unittest", "verify"]
+        report = mutation.execute(self.root, self.plan, 5, 1)
+        self.assertTrue(report["baselines_passed"])
+        outcome, = report["results"]
+        self.assertEqual(outcome["unittest"]["skipped"], 1)
+        self.assertEqual(outcome["state"], "infrastructure_error")
+        self.assertFalse(report["summary"]["complete"])
+
+    def test_unittest_observer_comes_from_selected_root(self):
+        observer = self.root / mutation.UNITTEST_OBSERVER
+        observer.parent.mkdir()
+        observer.write_text("raise SystemExit(11)\n")
+        self.group.update(command=[sys.executable, "-m", "unittest", "verify"],
+                          inputs=[mutation.UNITTEST_OBSERVER.as_posix()])
+        report = mutation.execute(self.root, self.plan, 5, 1)
+        self.assertFalse(report["baselines_passed"])
+        self.assertEqual(report["baselines"][0]["exit_code"], 11)
+        self.assertEqual(report["input_hashes"], {mutation.UNITTEST_OBSERVER.as_posix(): mutation.digest(observer)})
+
     def test_baseline_failure_aborts_and_empty_plan_fails(self):
         self.test.write_text("raise SystemExit(1)")
         report = mutation.execute(self.root, self.plan, 5, 1)

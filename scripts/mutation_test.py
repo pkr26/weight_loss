@@ -15,6 +15,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+UNITTEST_OBSERVER = Path("scripts/mutation_unittest.py")
 OPERATORS = {
     ast.Eq: ast.NotEq, ast.NotEq: ast.Eq,
     ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt,
@@ -101,25 +102,57 @@ def mutate(source: str, candidate: dict) -> str:
     return ast.unparse(changed) + "\n"
 
 
-def run_command(command: list[str], root: Path, timeout: int) -> dict:
+def uses_unittest(command: list[str]) -> bool:
+    return command[1:3] == ["-m", "unittest"]
+
+
+def completed_unittest(receipt: dict | None, exit_code: int) -> bool:
+    return (
+        isinstance(receipt, dict)
+        and receipt.get("fixture_failure") is False
+        and type(receipt.get("ran")) is int
+        and type(receipt.get("skipped")) is int
+        and 0 <= receipt["skipped"] < receipt["ran"]
+        and (exit_code, receipt.get("summary")) in ((0, "OK"), (1, "FAILED"))
+    )
+
+
+def same_unittest_counts(baseline: dict, receipt: dict) -> bool:
+    return baseline["ran"] == receipt["ran"] and baseline["skipped"] == receipt["skipped"]
+
+
+def run_command(command: list[str], root: Path, timeout: int, *, observer: Path | None = None) -> dict:
+    observe_unittest = uses_unittest(command)
+    receipt = None
     try:
-        with tempfile.TemporaryFile() as output:
-            result = subprocess.run(command, cwd=root, stdout=output, stderr=subprocess.STDOUT,
+        with tempfile.TemporaryDirectory(prefix="fasting-test-receipt-") as directory, \
+                tempfile.TemporaryFile() as output:
+            run = command
+            if observe_unittest:
+                receipt_path = Path(directory) / "unittest.json"
+                runner_path = observer or ROOT / UNITTEST_OBSERVER
+                run = [command[0], str(runner_path), str(receipt_path), *command[3:]]
+            result = subprocess.run(run, cwd=root, stdout=output, stderr=subprocess.STDOUT,
                                     timeout=timeout, check=False)
+            if observe_unittest and receipt_path.is_file():
+                receipt = json.loads(receipt_path.read_text())
             output.seek(0, 2)
             size = output.tell()
             output.seek(max(0, size - 2500))
             output_tail = output.read().decode("utf-8", errors="replace")
     except subprocess.TimeoutExpired:
         return {"state": "timeout"}
-    except OSError:
+    except (OSError, ValueError):
         return {"state": "infrastructure_error"}
     state = "passed" if result.returncode == 0 else "failed"
     if result.returncode < 0:
         state = "infrastructure_error"
-    return {"state": state,
-            "exit_code": result.returncode,
-            "output_tail": output_tail}
+    observation = {"state": state, "exit_code": result.returncode, "output_tail": output_tail}
+    if observe_unittest:
+        observation["unittest"] = receipt
+        if not completed_unittest(receipt, result.returncode):
+            observation["state"] = "infrastructure_error"
+    return observation
 
 
 def clone(root: Path, target: Path) -> None:
@@ -127,7 +160,8 @@ def clone(root: Path, target: Path) -> None:
         ".git", "__pycache__", ".DS_Store", ".build", ".venv", "node_modules"))
 
 
-def evaluate(root: Path, group: dict, candidate: dict, timeout: int) -> dict:
+def evaluate(root: Path, group: dict, candidate: dict, timeout: int, *,
+             observer: Path | None = None, baseline_unittest: dict | None = None) -> dict:
     relative = group["source"]
     with tempfile.TemporaryDirectory(prefix="fasting-mutant-") as directory:
         sandbox = Path(directory) / "project"
@@ -139,7 +173,10 @@ def evaluate(root: Path, group: dict, candidate: dict, timeout: int) -> dict:
         except SyntaxError:
             return {**candidate, "source": relative, "state": "invalid"}
         path.write_text(changed)
-        result = run_command(group["command"], sandbox, timeout)
+        result = run_command(group["command"], sandbox, timeout, observer=observer)
+    if baseline_unittest and result["state"] in {"passed", "failed"}:
+        if not same_unittest_counts(baseline_unittest, result["unittest"]):
+            result["state"] = "infrastructure_error"
     state = {"passed": "survived", "failed": "killed"}.get(result["state"], result["state"])
     return {**candidate, "source": relative, **result, "state": state}
 
@@ -157,6 +194,8 @@ def summary(results: list[dict]) -> dict:
 def execute(root: Path, plan: dict, timeout: int, jobs: int) -> dict:
     validate_plan(root, plan)
     groups = plan["groups"]
+    selected_observer = (root / UNITTEST_OBSERVER).resolve()
+    observer = selected_observer if selected_observer.is_file() else None
     baselines, results, sources, tests, inputs = [], [], {}, {}, {}
     for group in groups:
         relative = group["source"]
@@ -168,13 +207,17 @@ def execute(root: Path, plan: dict, timeout: int, jobs: int) -> dict:
         with tempfile.TemporaryDirectory(prefix="fasting-mutation-baseline-") as directory:
             sandbox = Path(directory) / "project"
             clone(root, sandbox)
-            baseline = run_command(group["command"], sandbox, timeout)
+            baseline = run_command(group["command"], sandbox, timeout, observer=observer)
         baselines.append({"source": relative, "command": group["command"], **baseline})
         if baseline["state"] != "passed":
             break
         all_candidates = candidates((root / relative).read_text())
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            results.extend(pool.map(lambda item: evaluate(root, group, item, timeout), all_candidates))
+            results.extend(pool.map(
+                lambda item: evaluate(root, group, item, timeout, observer=observer,
+                                      baseline_unittest=baseline.get("unittest")),
+                all_candidates,
+            ))
     complete_baseline = bool(groups) and len(baselines) == len(groups)
     complete_baseline = complete_baseline and all(item["state"] == "passed" for item in baselines)
     metrics = summary(results)

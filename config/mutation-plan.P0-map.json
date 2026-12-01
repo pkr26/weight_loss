@@ -5,8 +5,19 @@
   "groups": [
     {
       "source": "scripts/render_implementation_map.py",
-      "tests": ["scripts/tests/test_render_implementation_map.py"],
-      "command": ["python3", "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_render_implementation_map.py"],
+      "tests": [
+        "scripts/tests/test_render_implementation_map.py"
+      ],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_render_implementation_map.py"
+      ],
       "inputs": [
         "docs/backlog.json",
         "docs/implementation-map.md",
@@ -14,7 +25,8 @@
         "docs/quality-and-testing.md",
         "docs/security-and-privacy.md",
         "docs/status.json",
-        "output/ios-implementation-map.html"
+        "output/ios-implementation-map.html",
+        "scripts/mutation_unittest.py"
       ]
     }
   ]

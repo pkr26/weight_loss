@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 import sys
 
-from mutation_test import candidates, digest, summary, validate_plan
+from mutation_test import (candidates, completed_unittest, digest, same_unittest_counts,
+                           summary, uses_unittest, validate_plan)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,9 +48,16 @@ def check_mutations(root: Path, plan: dict, report: dict, plan_path: Path, *,
     if any(type(item["exit_code"]) is not int or item["exit_code"] != 0
            for item in report["baselines"]):
         errors.append("baseline exit code contradicts test result")
+    unittest_baselines = {}
     for group, baseline in zip(plan["groups"], report["baselines"]):
         if baseline["command"] != group["command"]:
             errors.append("baseline test command differs")
+        if uses_unittest(group["command"]):
+            receipt = baseline.get("unittest")
+            if completed_unittest(receipt, 0):
+                unittest_baselines[group["source"]] = receipt
+            else:
+                errors.append("unittest baseline lacks completed test evidence: " + group["source"])
     expected = {(group["source"], item["index"], item.get("slot"), item["operator"], item["replacement"])
                 for group in plan["groups"]
                 for item in candidates((root / group["source"]).read_text())}
@@ -64,6 +72,12 @@ def check_mutations(root: Path, plan: dict, report: dict, plan_path: Path, *,
         if not valid_code:
             errors.append("mutant exit code contradicts result")
             break
+        baseline = unittest_baselines.get(item["source"])
+        if baseline:
+            receipt = item.get("unittest")
+            if not completed_unittest(receipt, code) or not same_unittest_counts(baseline, receipt):
+                errors.append("unittest mutant lacks completed test evidence: " + item["source"])
+                break
     if not component and not summary(report["results"])["passed"]:
         errors.append("complete mutation kill rate must be strictly greater than 95%")
     return errors
