@@ -428,6 +428,12 @@ final class NavigationStudyUITests: XCTestCase {
         try tap(app.buttons["editor.keep"], in: app)
         try openSection(app, id: "study.experience", title: "Choose a sample experience", anchor: "study.experience.choice")
         try selectMenu(app, control: node(app, "study.experience.choice"), option: "Non-fasting preference")
+        let activeCardReview = app.staticTexts[
+            "An illustrative active-fast card is present. Changing a preference does not end it."
+        ]
+        let endedCardReview = app.staticTexts["The End navigation task remains available."]
+        XCTAssertTrue(activeCardReview.waitForExistence(timeout: 5), "Review must say the active card is retained")
+        XCTAssertFalse(endedCardReview.exists)
         try tap(app.buttons["study.experience.cancel"], in: app)
         try tap(app.buttons["today.food"], in: app)
         XCTAssertTrue(field.waitForExistence(timeout: 5))
@@ -446,6 +452,11 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertTrue(app.buttons["study.experience.cancel"].exists)
         try tap(app.buttons["today.endSample"], in: app)
         try expectLabel(node(app, "study.notice"), contains: "No fast exists or was changed", in: app)
+        try openSection(app, id: "study.experience", title: "Choose a sample experience", anchor: "study.experience.choice")
+        try selectMenu(app, control: node(app, "study.experience.choice"), option: "Maintenance preference · no calculated prescription")
+        XCTAssertTrue(endedCardReview.waitForExistence(timeout: 5), "Draft review after End must show the available End route")
+        XCTAssertFalse(activeCardReview.exists, "A preference review after End must not announce an active card")
+        try tap(app.buttons["study.experience.cancel"], in: app)
         try tap(app.buttons["today.food"], in: app)
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         XCTAssertEqual(field.value as? String, "synthetic native retained draft")
