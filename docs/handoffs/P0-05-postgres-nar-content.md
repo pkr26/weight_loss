@@ -22,5 +22,6 @@ acceptance of empty and NUL-containing archive symlink targets. The
 final code verifies the selected descriptor and rejects those fixtures.
 Complete license attribution, delivered notices and publisher
 authentication remain open.
+[Retained image notices](P0-05-postgres-shipped-notices.md)
 [Initial review](../../evidence/P0-05-postgres-nar-content/initial-review.json)
 · [Initial test](../../evidence/P0-05-postgres-nar-content/initial-test.json)

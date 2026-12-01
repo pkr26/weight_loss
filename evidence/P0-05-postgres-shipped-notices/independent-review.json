@@ -1,0 +1,43 @@
+{
+  "role": "independent code review",
+  "revision": "7e2cb78aef0a52b7a132cad19236a4ac39d7462d",
+  "verdict": "GREEN",
+  "collector_sha256": "e63436642da1ea5ab9a3d54a7c4fb66dda4429c497ce3638f6c138a62d3dee59",
+  "verification_sha256": "1112b9f63732e4552bcd4510c1f016bb25962762835c1fda22595e6df2740d10",
+  "notice_archive_sha256": "39258117d13d0e323cf96c2a14393f7f86f5c93c6d4d69afde2867c2c85fe79f",
+  "archive_and_report_byte_identical": true,
+  "pinned_inputs": {
+    "candidates": "b8ff78c71edbe0addd7d217f52c0e473ffaa18577800ab0ffee651f28d37ba47",
+    "nar_report": "87e578cc786cf12ce4ed6a96bc5386e47726196a399522e69d18919f768f08ad",
+    "nar_tool": "ac1da667e6b06ede063b16c1b406ee037aa93f7b8f9f3ad620fe95801978a4a2",
+    "scanner": "8ef627dba2cb57a04b3a7a6aeee568f4d46249e4dc5026bde41df3c39e5614fa"
+  },
+  "image_archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "source_layer": "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b",
+  "controls": {
+    "proof_supported_notices": 13,
+    "verified_package_mapping": 7,
+    "ustar_attributes_checked": true,
+    "changed-source-layer": "rejected",
+    "duplicate-notice-path": "rejected",
+    "missing-notice": "rejected",
+    "wrong-scanner-id": "rejected",
+    "wrong-owner": "rejected",
+    "unsafe-parent-traversal": "rejected",
+    "different-final-nar": "rejected",
+    "changed-scanner-outputhash": "rejected",
+    "changed-file-hash": "rejected",
+    "different-file-size": "rejected",
+    "non-regular-file": "rejected",
+    "duplicate-layer-file": "rejected",
+    "file-absent-from-layer": "rejected",
+    "changed-image-bytes": "rejected",
+    "changed-locked-evidence": "rejected",
+    "actual_oci_index_layer_4": true,
+    "no-overwrite-existing-link": "rejected"
+  },
+  "notices": 13,
+  "covered_outputs": 7,
+  "other_nix_rows": 267,
+  "scope": "Exact locked PostgreSQL ARM64 image export and 13 previously identified files. No repository edits, image/tool execution, notice distribution, additional license attribution, or release verification."
+}
