@@ -106,6 +106,7 @@ def verify(area):
     for key, group in groups.items():
         project = group["project"]
         witness = targets[key]
+        require(group["commit"]["method"] == "git_object", f"Expected a raw Git commit for {project}")
         trees, accepted = upstream["verify_group"](key, group, blobs, git_tools["git_hash"], git_tools["tree_hash"])
         named = []
         for parent, entries in trees.items():
