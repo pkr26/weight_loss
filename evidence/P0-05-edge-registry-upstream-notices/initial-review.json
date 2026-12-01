@@ -1,0 +1,11 @@
+{
+  "revision": "1547fdc51c986ff9fcfcb0c2f5d9bc3dc3cae93d",
+  "reviewer": "/root/execution_review",
+  "verdict": "RED",
+  "verifier_sha256": "f8c30081b5d490067cbfcb7b9116ac861bfbede95fc7be7a1d5b07e1daa8932c",
+  "findings": [
+    "A Git-proven named notice with a failed byte retrieval could be reported as having no candidate. Preserve the path, Git identity and retrieval status.",
+    "The selected manifest should be constrained to a supplied Cargo path_in_vcs. Retain the checked and unproven ancestor paths in the report."
+  ],
+  "retained_capture": "All 97 actual file responses were verified. The 56 package rows, 87 tree proofs, 119 blob digests and four unavailable SWC packages reconciled."
+}

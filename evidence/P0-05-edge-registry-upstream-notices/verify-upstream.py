@@ -158,34 +158,39 @@ def inline_hints(archived):
 
 def verify_package(identity, package, row, group, trees, accepted, archived, collector, git_hash):
     provider, project, revision, method = source_identity(identity, package)
+    vcs = (package["packaged_vcs_info"] or {}).get("publisher_fields") or {}
+    publisher_path = vcs.get("path_in_vcs")
     require(row["group"] == "/".join((provider, project, revision)) and row["method"] == method
             and row["publisher_repository"] == package["repository"]
+            and row["publisher_path"] == publisher_path
             and row["cargo_archive_sha256"] == package["archive_sha256"]
             and row["published_license_expression"] == package["license_expression"],
             f"Source observation is detached from the archived package {identity}")
     report = {
         "group": row["group"], "provenance": method, "published_license_expression": package["license_expression"],
-        "inline_hints": inline_hints(archived),
+        "publisher_path": publisher_path, "inline_hints": inline_hints(archived),
     }
     if method != "packaged_vcs":
         report["archive_content_comparison"] = compare_archive_content(archived, trees, git_hash)
     if not trees:
         require(row["disposition"] == "source_tree_unavailable" and not row["notice_paths"],
                 f"Unavailable source was counted for {identity}")
-        report.update(disposition=row["disposition"], notice_candidates=[], source_manifest_verified=False)
+        report.update(disposition=row["disposition"], notice_candidates=[], unavailable_notice_bytes=[],
+                      searched_tree_paths=[], unproven_tree_paths=[], source_manifest_verified=False)
         return report
 
-    vcs = (package["packaged_vcs_info"] or {}).get("publisher_fields") or {}
-    require(row["publisher_path"] == vcs.get("path_in_vcs"), f"Published source path differs for {identity}")
     manifest_path = row.get("manifest_path")
     searched = row["searched_tree_paths"]
-    directory = manifest_path.rpartition("/")[0] if manifest_path else row["publisher_path"] or ""
+    directory = manifest_path.rpartition("/")[0] if manifest_path else publisher_path or ""
     parts = PurePosixPath(directory).parts
     ancestors = ["/".join(parts[:index]) for index in range(len(parts) + 1)]
     require(searched == [path for path in ancestors if path in trees]
             and row["unproven_tree_paths"] == [path for path in ancestors if path not in trees],
             f"Incomplete source search accounting for {identity}")
     if manifest_path:
+        if publisher_path is not None:
+            expected_manifest = f"{publisher_path}/Cargo.toml" if publisher_path else "Cargo.toml"
+            require(manifest_path == expected_manifest, f"Source manifest leaves the published path for {identity}")
         source = tomli.loads(accepted[manifest_path].decode())["package"]
         require(source["name"] == package["name"] == row["source_name"]
                 and source.get("version") == row["source_version"] and source.get("license") == row["source_license"],
@@ -194,6 +199,8 @@ def verify_package(identity, package, row, group, trees, accepted, archived, col
         license_expression = source.get("license")
         workspace_path = row.get("workspace_manifest_path")
         if workspace_path:
+            allowed_workspaces = {f"{path}/Cargo.toml" if path else "Cargo.toml" for path in searched}
+            require(workspace_path in allowed_workspaces, f"Workspace manifest leaves the checked ancestors for {identity}")
             defaults = tomli.loads(accepted[workspace_path].decode())["workspace"]["package"]
             if version == {"workspace": True}:
                 version = defaults.get("version")
@@ -202,9 +209,11 @@ def verify_package(identity, package, row, group, trees, accepted, archived, col
                 license_expression = defaults.get("license")
                 require(license_expression == row.get("workspace_license"), f"Workspace license differs for {identity}")
         report.update(source_manifest=manifest_path, source_version=version, source_license_expression=license_expression,
-                      source_version_matches=version == package["version"])
+                      source_version_matches=version == package["version"],
+                      source_license_matches=license_expression == package["license_expression"])
 
     candidates = []
+    unavailable = []
     for directory in searched:
         for name, (mode, _) in trees[directory].items():
             path = f"{directory}/{name}" if directory else name
@@ -212,12 +221,23 @@ def verify_package(identity, package, row, group, trees, accepted, archived, col
                 require(path in group["file_observations"], f"Unrecorded notice lookup for {identity}/{path}")
                 if path in accepted:
                     candidates.append({"path": path, "sha256": sha256(accepted[path])})
+                else:
+                    observation = group["file_observations"][path]
+                    unavailable.append({"path": path, "http_status": observation["http_status"],
+                                        "git_blob": observation["git_blob"]})
     expected_paths = sorted(item["path"] for item in candidates)
-    disposition = "notice_candidates" if candidates else "no_candidate_in_checked_trees"
+    if candidates:
+        disposition = "notice_candidates"
+    elif unavailable:
+        disposition = "candidate_bytes_unavailable"
+    else:
+        disposition = "no_candidate_in_checked_trees"
     require(expected_paths == row["notice_paths"] and disposition == row["disposition"],
             f"Notice candidate accounting differs for {identity}")
     report.update(disposition=disposition, source_manifest_verified=bool(manifest_path),
-                  notice_candidates=sorted(candidates, key=lambda item: item["path"]))
+                  notice_candidates=sorted(candidates, key=lambda item: item["path"]),
+                  unavailable_notice_bytes=sorted(unavailable, key=lambda item: item["path"]),
+                  searched_tree_paths=searched, unproven_tree_paths=row["unproven_tree_paths"])
     return report
 
 

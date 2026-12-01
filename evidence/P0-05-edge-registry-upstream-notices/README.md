@@ -14,6 +14,8 @@ license expressions. The report captures notice candidates for 41
 packages and finds none by the matching rule in the checked package and
 ancestor directories for 11 others. It preserves four packages whose
 two exact SWC revisions failed publisher API and Git fetch checks.
+The report retains checked ancestors, unproven paths and Git-proven
+notice names whose bytes were unavailable.
 Inline marker results identify paths, matched line numbers and a digest
 for the first 32 lines of each selected Rust or README file. These
 markers leave the scope of terms and any full notice text open.
@@ -58,14 +60,18 @@ CHECKSUMS
   ) || exit
   edge_evidence=evidence/P0-05-edge-registry-upstream-notices
   edge_replay=$(mktemp -d) || exit
-  python3 -I -B -S -c '
+  edge_upstream_python() {
+    python3 -I -B -S -c '
 import runpy
 import sys
 
 sys.path.insert(0, sys.argv[1])
 sys.argv = sys.argv[2:]
 runpy.run_path(sys.argv[0], run_name="__main__")
-' "$edge_wheels/tomli-2.2.1-py3-none-any.whl" "$edge_evidence/verify-upstream.py" \
+' "$edge_wheels/tomli-2.2.1-py3-none-any.whl" "$@"
+  }
+  edge_upstream_python "$edge_evidence/test_upstream_notices.py"
+  edge_upstream_python "$edge_evidence/verify-upstream.py" \
     --crate-cache "$edge_crates" > "$edge_replay/verification.json"
   cmp "$edge_evidence/verification.json" "$edge_replay/verification.json"
 )
