@@ -1,0 +1,166 @@
+{
+  "addressControls": [
+    {
+      "address": "0x54dc3c",
+      "category": "crates_io",
+      "compilerObserved": true,
+      "directXcodeLookup": true,
+      "end": "0x54dc5c",
+      "exactXcodeLineRows": true,
+      "label": "aes",
+      "line": 39,
+      "path": "/usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/aes-0.8.3/src/soft/fixslice64.rs"
+    },
+    {
+      "address": "0x4614a8",
+      "category": "edge_workspace",
+      "compilerObserved": true,
+      "directXcodeLookup": false,
+      "end": "0x4614b4",
+      "exactXcodeLineRows": true,
+      "label": "workspace",
+      "line": 84,
+      "path": "/usr/src/edge-runtime/vendor/deno_unsync/src/tokio/task.rs"
+    },
+    {
+      "address": "0x43f09c",
+      "category": "rust_toolchain",
+      "compilerObserved": true,
+      "directXcodeLookup": true,
+      "end": "0x43f0a4",
+      "exactXcodeLineRows": true,
+      "label": "rust-core",
+      "line": 357,
+      "path": "/rustc/f6e511eec7342f59a25f7c0534f1dbea00d01b14/library/core/src/panicking.rs"
+    },
+    {
+      "address": "0x4613c8",
+      "category": "git_revision",
+      "compilerObserved": true,
+      "directXcodeLookup": false,
+      "end": "0x4613d8",
+      "exactXcodeLineRows": true,
+      "label": "deno_core",
+      "line": 107,
+      "path": "/usr/local/cargo/git/checkouts/deno_core-1aa117f39acc86a9/59ed635/core/runtime/op_driver/futures_unordered_driver.rs"
+    },
+    {
+      "address": "0x823dd0",
+      "category": "git_revision",
+      "compilerObserved": true,
+      "directXcodeLookup": false,
+      "end": "0x823ddc",
+      "exactXcodeLineRows": true,
+      "label": "eszip",
+      "line": 5,
+      "path": "/usr/local/cargo/git/checkouts/eszip-3272b24f14a214b8/45d5a22/src/error.rs"
+    },
+    {
+      "address": "0x54bf04",
+      "category": "git_revision",
+      "compilerObserved": true,
+      "directXcodeLookup": false,
+      "end": "0x54bf14",
+      "exactXcodeLineRows": true,
+      "label": "rusty_v8",
+      "line": 92,
+      "path": "/usr/local/cargo/git/checkouts/rusty_v8-aefd17825652ee00/57d783a/src/V8.rs"
+    }
+  ],
+  "inputChangeControls": [
+    {
+      "argument": "lock",
+      "exit": 2,
+      "expectedError": "Cargo.lock differs from the pinned input digest",
+      "outputEmpty": true
+    },
+    {
+      "argument": "upstream-tree",
+      "exit": 2,
+      "expectedError": "upstream-tree.json differs from the pinned input digest",
+      "outputEmpty": true
+    },
+    {
+      "argument": "elf-receipt",
+      "exit": 2,
+      "expectedError": "closure.json differs from the pinned input digest",
+      "outputEmpty": true
+    },
+    {
+      "argument": "binary",
+      "exit": 2,
+      "expectedError": "Executable or debug companion differs from the locked image receipt",
+      "outputEmpty": true
+    },
+    {
+      "argument": "debug",
+      "exit": 2,
+      "expectedError": "Executable or debug companion differs from the locked image receipt",
+      "outputEmpty": true
+    }
+  ],
+  "metadata": {
+    "CargoLockGitBlob": "38f67dae272f0a85d753f077f523d44f07a5690c",
+    "DockerfileGitBlob": "8044ba168b46f28a03d846304cb490d956e384c4",
+    "RustToolchainGitBlob": "3d572e0d698be90237275e096112d7228db9814c",
+    "elf": {
+      "auditable_section": {
+        "debug": false,
+        "executable": false
+      },
+      "debug_sha256": "130b8ba6027c4a6cd37e0fa5e0900c56710d0ff5d3671fd714c433218ab4c8f8",
+      "debuglink_crc32": "b638de8a",
+      "executable_sha256": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9",
+      "gnu_build_id": "130087012f91e60c064e30560e431aa7d0d20797",
+      "text_end": 78551708,
+      "text_start": 4452352
+    },
+    "imageConfig": "sha256:4f0facc86dfcbba641b93f47fd5e6ce568c1a813013ad122cd7d3320e27659b7",
+    "imageManifest": "sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+    "lockPackages": 841,
+    "publisherSignatureVerified": false,
+    "recomputedGitRootTree": "9091dae98476c241ee383ad283a75542bb75f4ea",
+    "registryWithWitness": 430,
+    "registryWithoutWitness": 383,
+    "rustCompilerVersion": "1.82.0",
+    "totalPaths": 5872,
+    "treeEntriesCount": 2182,
+    "treeObjectsReconstructed": 362,
+    "unattributedPaths": 1950,
+    "upstreamCommit": "db47af5264be7a6e649d9488cc4f3f0da16ff875",
+    "witnessGroups": {
+      "crates_io": 430,
+      "edge_workspace": 1,
+      "git_revision": 3,
+      "rust_toolchain": 6
+    },
+    "witnessedIntervals": 7134346
+  },
+  "regressions": {
+    "DWARFVersion": 5,
+    "compilationDirectory": "relative-build",
+    "directories": [
+      "relative-build"
+    ],
+    "expectedPath": "relative-build/src/probe.c",
+    "files": [
+      "src/probe.c"
+    ],
+    "result": "RED",
+    "scannerPaths": {
+      "0": "relative-build/relative-build/src/probe.c"
+    },
+    "truncatedGzipBashPipefailExit": 1,
+    "truncatedGzipDocumentedExit": 0
+  },
+  "replayedByteIdentical": true,
+  "replayedSHA256": "417dc3b3fb3555f04b6ed799091ddcdeb42a4cae14312511fe8a54160492c7a7",
+  "revision": "56f68983f571c7f3a18ade6b025ea8167fa800ca",
+  "scannerSHA256": "1249a9f6ebefec96267afc2c043d10d703d1a47912790bfb04da0e0434282799",
+  "scope": "one nice-15 full replay of exact archived bytes, actual provider and direct Xcode spot-checks, private scratch only; no live campaign, simulator, or container use",
+  "verdict": "RED",
+  "wheelDigests": [
+    "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738  pyelftools-0.32-py3-none-any.whl",
+    "cb55c73c5f4408779d0cf3eef9f762b9c9f147a77de7b258bef0a5628adc85cc  tomli-2.2.1-py3-none-any.whl"
+  ]
+}

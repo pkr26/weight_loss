@@ -98,16 +98,21 @@ def display_string(value):
 
 def file_paths(program, comp_dir):
     zero_based = program.header.version >= 5
-    directories = dict(enumerate(program.header.include_directory, start=0 if zero_based else 1))
+    start = 0 if zero_based else 1
+    directories = {index: display_string(directory) for index, directory
+                   in enumerate(program.header.include_directory, start=start)}
+    if zero_based:
+        comp_dir = directories.get(0, "")
+        if 0 in directories:
+            directories[0] = ""
+    else:
+        directories[0] = ""
     files = {}
-    for index, item in enumerate(program.header.file_entry, start=0 if zero_based else 1):
+    for index, item in enumerate(program.header.file_entry, start=start):
         name = display_string(item.name)
         if not name.startswith("/"):
-            if item.dir_index in directories:
-                directory = display_string(directories[item.dir_index])
-            elif not zero_based and item.dir_index == 0:
-                directory = ""
-            else:
+            directory = directories.get(item.dir_index)
+            if directory is None:
                 continue
             name = posixpath.join(comp_dir, directory, name)
         files[index] = posixpath.normpath(name)

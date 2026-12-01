@@ -1,0 +1,17 @@
+{
+  "revision": "56f68983f571c7f3a18ade6b025ea8167fa800ca",
+  "scanner_sha256": "1249a9f6ebefec96267afc2c043d10d703d1a47912790bfb04da0e0434282799",
+  "reviewer": "/root/execution_review",
+  "review_verdict": "RED",
+  "tester": "/root/native_audit",
+  "test_verdict": "RED",
+  "findings": [
+    "The DWARF 5 path resolver repeated the relative compilation directory and dropped the header base when a compilation-unit attribute was absent. The independent tester reproduced the repeated prefix with Xcode-generated ARM64 DWARF.",
+    "The replay could continue after temporary-directory allocation failed and did not verify wheel digests in the shell block.",
+    "The replay pipeline could return success when gzip reported a truncated archive. The independent tester reproduced this with a private changed copy."
+  ],
+  "unchanged_input_scan": {
+    "replayed_exactly": true,
+    "report_sha256": "417dc3b3fb3555f04b6ed799091ddcdeb42a4cae14312511fe8a54160492c7a7"
+  }
+}

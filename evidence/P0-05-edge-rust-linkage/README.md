@@ -27,9 +27,9 @@ source, binaries and notices still need separate attribution.
 · [Paired ELF receipt](../P0-05-edge-elf-dependencies/closure.json)
 
 The scan recorded 430 of 813 crates.io package versions, all three Git
-repositories represented in the lock, six toolchain library paths and
-197 tracked workspace paths. It retains 383 registry entries without a
-witness and 1,950 unattributed paths. The uncompressed report SHA-256 is
+repositories represented in the lock, six toolchain library groups with
+334 paths and 197 tracked workspace paths. It retains 383 registry entries
+without a witness and 1,950 unattributed paths. The uncompressed report SHA-256 is
 `417dc3b3fb3555f04b6ed799091ddcdeb42a4cae14312511fe8a54160492c7a7`.
 
 ## Replay
@@ -49,15 +49,28 @@ to the verified wheel directory.
 · [Tomli files](https://pypi.org/project/tomli/2.2.1/#files)
 
 ```sh
-edge_evidence=evidence/P0-05-edge-rust-linkage
-edge_replay=$(mktemp -d)
-gzip -dc "$edge_evidence/Cargo.lock.gz" > "$edge_replay/Cargo.lock"
-gzip -dc "$edge_evidence/upstream-tree.json.gz" > "$edge_replay/upstream-tree.json"
-export PYTHONDONTWRITEBYTECODE=1
-PYTHONPATH="$edge_wheels/pyelftools-0.32-py3-none-any.whl:$edge_wheels/tomli-2.2.1-py3-none-any.whl" \
+(
+  set -eu
+  : "${edge_elf:?Set the ELF directory}" "${edge_wheels:?Set the wheel directory}"
+  edge_evidence=evidence/P0-05-edge-rust-linkage
+  edge_replay=$(mktemp -d) || exit
+  (
+    cd "$edge_wheels"
+    shasum -a 256 -c <<'CHECKSUMS'
+013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738  pyelftools-0.32-py3-none-any.whl
+cb55c73c5f4408779d0cf3eef9f762b9c9f147a77de7b258bef0a5628adc85cc  tomli-2.2.1-py3-none-any.whl
+CHECKSUMS
+  ) || exit
+  gzip -dc "$edge_evidence/Cargo.lock.gz" > "$edge_replay/Cargo.lock"
+  gzip -dc "$edge_evidence/upstream-tree.json.gz" > "$edge_replay/upstream-tree.json"
+  export PYTHONDONTWRITEBYTECODE=1
+  export PYTHONPATH="$edge_wheels/pyelftools-0.32-py3-none-any.whl:$edge_wheels/tomli-2.2.1-py3-none-any.whl"
+  python3 "$edge_evidence/test_edge_rust_witnesses.py"
   python3 "$edge_evidence/edge-rust-witnesses.py" \
     --binary "$edge_elf/edge-runtime" --debug "$edge_elf/edge-runtime.debug" \
     --lock "$edge_replay/Cargo.lock" --upstream-tree "$edge_replay/upstream-tree.json" \
     --elf-receipt evidence/P0-05-edge-elf-dependencies/closure.json > "$edge_replay/witnesses.json"
-gzip -dc "$edge_evidence/witnesses.json.gz" | cmp - "$edge_replay/witnesses.json"
+  gzip -dc "$edge_evidence/witnesses.json.gz" > "$edge_replay/expected.json"
+  cmp "$edge_replay/expected.json" "$edge_replay/witnesses.json"
+)
 ```

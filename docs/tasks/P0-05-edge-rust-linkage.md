@@ -12,13 +12,14 @@ tree for resolving paths. Record the BuildKit statement's signature status.
 
 Use positive DWARF line intervals contained in file-backed executable text.
 Resolve source paths through the line table and compilation directory. Match
-crates.io name and version against the lock checksum. Require matching
+crates.io name and version against the lock and record its checksum. Require matching
 repository stem and an unambiguous revision prefix for Git checkout paths.
 Record repository-level witnesses with their possible Cargo packages.
 Require a regular tracked path for workspace witnesses and keep Rust toolchain
 paths separate. Retain every unmatched normalized path and each registry lock
 entry without a witness. Report address and source line for each group.
 [DWARF standard](https://dwarfstd.org/dwarf5std.html)
+· [DWARF directory clarification](https://dwarfstd.org/errata-dwarf5.html)
 · [LLVM DWARF tools](https://llvm.org/docs/CommandGuide/llvm-dwarfdump.html)
 
 Require independent review and testing on the same exact revision. The
