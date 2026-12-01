@@ -1,0 +1,372 @@
+{
+  "archivedReportSHA256": "ec17b22e9c350c01588113db4a8081bce6a34499996c83cb1b550d9010654d4e",
+  "deeperGitAndNoticeChecks": {
+    "directLowerChecks": [
+      {
+        "case": "rehash-tree-gitlink",
+        "diagnostic": "Tree content mismatch in rusty-v8/third_party",
+        "status": "PASS"
+      },
+      {
+        "case": "rehash-tree-notice-blob",
+        "diagnostic": "Tree content mismatch in icu/",
+        "status": "PASS"
+      },
+      {
+        "case": "rehash-gitiles-commit-tree",
+        "diagnostic": "Gitiles commit or tree identity mismatch for abseil",
+        "status": "PASS"
+      },
+      {
+        "case": "rehash-malformed-gitiles",
+        "diagnostic": "Expected the Gitiles JSON prefix",
+        "status": "PASS"
+      },
+      {
+        "case": "rehash-edited-notice",
+        "diagnostic": "Notice Git blob mismatch for v8/LICENSE.fdlibm",
+        "status": "PASS"
+      }
+    ],
+    "selectedDirectVerifiedTrees": 29,
+    "testedVerifier": "ccf82fd25232f268d125230416537caad9f4260c"
+  },
+  "exactFreshProviderResponses": 12,
+  "exactReadmeReplayByteIdentical": true,
+  "exactRevision": "ccf82fd25232f268d125230416537caad9f4260c",
+  "findings": [],
+  "independentCodeWitnesses": [
+    {
+      "checkedActualLLVM": true,
+      "family": "rusty-v8",
+      "witness": {
+        "address": 5553924,
+        "compilation_unit": 35518933,
+        "end_address": 5553940,
+        "file": "/usr/local/cargo/git/checkouts/rusty_v8-aefd17825652ee00/57d783a/src/V8.rs",
+        "kind": "rust",
+        "line": 92
+      }
+    },
+    {
+      "archiveCodeOffset": 137265204,
+      "family": "v8",
+      "linkedFileOffset": 64425312,
+      "matchedBytes": 36,
+      "member": "embedded.o",
+      "sha256": "c97076176f8a08575f95364a02a3579372c209db79f2eca26e0ca2d587b7bbff",
+      "symbol": "Builtins_Abort"
+    },
+    {
+      "archiveCodeOffset": 90437948,
+      "family": "icu",
+      "linkedFileOffset": 63527824,
+      "matchedBytes": 216,
+      "member": "ustring.o",
+      "sha256": "57f843896cd669740aee1731435cbc49298d638b362b8e194087d0895effb3c0",
+      "symbol": "u_countChar32_74"
+    },
+    {
+      "archiveCodeOffset": 15180768,
+      "family": "libcxx",
+      "linkedFileOffset": 56531020,
+      "matchedBytes": 132,
+      "member": "locale.o",
+      "sha256": "5b754e852f18d625950377477b7cf44ff567d5e8aed986250fcf480bfae03269",
+      "symbol": "_ZNKSt4__Cr5ctypeIcE8do_widenEPKcS3_Pc"
+    },
+    {
+      "archiveCodeOffset": 16688152,
+      "family": "libcxxabi",
+      "linkedFileOffset": 56565304,
+      "matchedBytes": 36,
+      "member": "cxa_exception.o",
+      "sha256": "e4d6fdc185ec1bb26a887279dde6ab7d7a30b5651142c5c0e491ce6909e27244",
+      "symbol": "_ZN10__cxxabiv121__isOurExceptionClassEPK17_Unwind_Exception"
+    },
+    {
+      "archiveCodeOffset": 75544164,
+      "family": "abseil",
+      "linkedFileOffset": 62566012,
+      "matchedBytes": 1008,
+      "member": "raw_hash_set.o",
+      "sha256": "07c983a4aba3d453639cd565577b701c267fc079822bcbaf13ceea7bf6d6c711",
+      "symbol": "_ZN4absl18container_internal12_GLOBAL__N_136FindInsertPositionWithGrowthOrRehashERNS0_12CommonFieldsEmRKNS0_15PolicyFunctionsE"
+    }
+  ],
+  "independentPrimary": {
+    "gitlinks": {
+      "third_party/abseil-cpp": {
+        "oid": "1f7e21e34c3807a8841c9562cfc8b3213eb50bfc",
+        "url": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git"
+      },
+      "third_party/icu": {
+        "oid": "9408c6fd4a39e6fef0e1c4077602e1c83b15f3fb",
+        "url": "https://chromium.googlesource.com/chromium/deps/icu.git"
+      },
+      "third_party/libc++/src": {
+        "oid": "50ab693ecb611942ce4440d8c9ed707ee65ed5e8",
+        "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git"
+      },
+      "third_party/libc++abi/src": {
+        "oid": "29b2e9a0f48688da116692cb04758393053d269c",
+        "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git"
+      },
+      "v8": {
+        "oid": "44f1318d97f3588f3e5900b4896765cb51d4d757",
+        "url": "https://github.com/nyannyacha/v8.git"
+      }
+    },
+    "modulesGitBlobSHA1": "9982e5e7917ec5f321c6b13e434f668aa1f968f3",
+    "modulesRawSHA256": "e7412d8e9adef64cddf95f2381ad64ba15d18ddd0737977d5a4bdb27569a42fa",
+    "noticeCount": 9,
+    "reconstructedGitTrees": 29,
+    "sources": {
+      "abseil": {
+        "commitURL": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git/+/1f7e21e34c3807a8841c9562cfc8b3213eb50bfc?format=JSON",
+        "freshCommitResponseSHA256": "682eda18d8248ff2055cfb6e719b52680458b9250852124a111c9a0b5067bb1b",
+        "freshTreeResponseSHA256": "12d728e19fc95fef362c9c9c95324d16e12e4a43c8655968fc7bd1b2d17d6b79",
+        "notices": [
+          {
+            "bytes": 11361,
+            "gitBlobSHA1": "ccd61dcfe3dbcdf77a72794d7794b1e112a39e0b",
+            "name": "LICENSE",
+            "providerURL": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git/+/1f7e21e34c3807a8841c9562cfc8b3213eb50bfc/LICENSE?format=TEXT",
+            "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+          }
+        ],
+        "provider": "gitiles",
+        "reconstructedTrees": 1,
+        "repository": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git",
+        "revision": "1f7e21e34c3807a8841c9562cfc8b3213eb50bfc",
+        "tree": "5a94ed061c86deaaaa229236b71dec3571e9f008",
+        "treeURL": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git/+/1f7e21e34c3807a8841c9562cfc8b3213eb50bfc/?format=JSON"
+      },
+      "icu": {
+        "commitURL": "https://chromium.googlesource.com/chromium/deps/icu.git/+/9408c6fd4a39e6fef0e1c4077602e1c83b15f3fb?format=JSON",
+        "freshCommitResponseSHA256": "33fba07fd25ea3c479b17fcd88f0effb8ab55678457af5f9d3a2d38a0c7b0a3a",
+        "freshTreeResponseSHA256": "9a2f3e682269266f65795ee34671f97c999c7dd0f11c121c411a952de32e953b",
+        "notices": [
+          {
+            "bytes": 25185,
+            "gitBlobSHA1": "9f54372febca06e134bbc9d4700a1ebfeda13843",
+            "name": "LICENSE",
+            "providerURL": "https://chromium.googlesource.com/chromium/deps/icu.git/+/9408c6fd4a39e6fef0e1c4077602e1c83b15f3fb/LICENSE?format=TEXT",
+            "sha256": "17510cf7a58b4879b887ec05a45d72cf1b73544dd9ec7e72f20110ed104229ee"
+          }
+        ],
+        "provider": "gitiles",
+        "reconstructedTrees": 1,
+        "repository": "https://chromium.googlesource.com/chromium/deps/icu.git",
+        "revision": "9408c6fd4a39e6fef0e1c4077602e1c83b15f3fb",
+        "tree": "f08b259ecf961bb47d54e61e6e36ebf6142de4bf",
+        "treeURL": "https://chromium.googlesource.com/chromium/deps/icu.git/+/9408c6fd4a39e6fef0e1c4077602e1c83b15f3fb/?format=JSON"
+      },
+      "libcxx": {
+        "commitURL": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git/+/50ab693ecb611942ce4440d8c9ed707ee65ed5e8?format=JSON",
+        "freshCommitResponseSHA256": "44b801d3be4b52e4757f8f6eb781f01728244a35dc15b8829df1df7d4cee506b",
+        "freshTreeResponseSHA256": "7d94a256182bc9e14ac709c8ee3da06ee1e9de13a6fcfcadf2a92fcda29de510",
+        "notices": [
+          {
+            "bytes": 16703,
+            "gitBlobSHA1": "e159d283443f92ac78b964d2bccebe8f95d5d445",
+            "name": "LICENSE.TXT",
+            "providerURL": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git/+/50ab693ecb611942ce4440d8c9ed707ee65ed5e8/LICENSE.TXT?format=TEXT",
+            "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+          }
+        ],
+        "provider": "gitiles",
+        "reconstructedTrees": 1,
+        "repository": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git",
+        "revision": "50ab693ecb611942ce4440d8c9ed707ee65ed5e8",
+        "tree": "1f22239d332ee5eec1280667d6996ce27ac7d7cb",
+        "treeURL": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git/+/50ab693ecb611942ce4440d8c9ed707ee65ed5e8/?format=JSON"
+      },
+      "libcxxabi": {
+        "commitURL": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git/+/29b2e9a0f48688da116692cb04758393053d269c?format=JSON",
+        "freshCommitResponseSHA256": "b95da037de42aa7a83d71315d7ce5f5bbb58edc6cb999eff77468f0ec7e5a476",
+        "freshTreeResponseSHA256": "a2932993412d266be43159dcebae70a365d9fea75f118a1d90855988f7e3e226",
+        "notices": [
+          {
+            "bytes": 16706,
+            "gitBlobSHA1": "b75c0441bcd5be32b5a07e2a1ffc7e67b6d99f16",
+            "name": "LICENSE.TXT",
+            "providerURL": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git/+/29b2e9a0f48688da116692cb04758393053d269c/LICENSE.TXT?format=TEXT",
+            "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+          }
+        ],
+        "provider": "gitiles",
+        "reconstructedTrees": 1,
+        "repository": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git",
+        "revision": "29b2e9a0f48688da116692cb04758393053d269c",
+        "tree": "aa4dd59c0ee7d31771aadb48d15a2e2efda536d9",
+        "treeURL": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git/+/29b2e9a0f48688da116692cb04758393053d269c/?format=JSON"
+      },
+      "rusty-v8": {
+        "commitURL": "https://api.github.com/repos/supabase/rusty_v8/git/commits/57d783ad71294f2677394e2aaf2db1ae162c16d0",
+        "freshCommitResponseSHA256": "ff021d70023fd4c0f72ee4a46e76d2392a072ee571e1d3df82a87c5db1030a9d",
+        "freshTreeResponseSHA256": "5cf0e3c8956b0db16ac63425f5d037a5f7539db63775b16c345b038f5f91d186",
+        "notices": [
+          {
+            "bytes": 1078,
+            "gitBlobSHA1": "5a671244de937cfc449c42d48da7867e4f0a7852",
+            "name": "LICENSE",
+            "providerURL": "https://raw.githubusercontent.com/supabase/rusty_v8/57d783ad71294f2677394e2aaf2db1ae162c16d0/LICENSE",
+            "sha256": "1c6356fb751d45f0c53093ebf8a7f5e580e802f51999178e19d60f3ec39e147d"
+          }
+        ],
+        "provider": "github",
+        "reconstructedTrees": 24,
+        "repository": "https://github.com/supabase/rusty_v8.git",
+        "revision": "57d783ad71294f2677394e2aaf2db1ae162c16d0",
+        "tree": "fa9fb9bc339e17672304fe97d4c260f99fce0073",
+        "treeURL": "https://api.github.com/repos/supabase/rusty_v8/git/trees/fa9fb9bc339e17672304fe97d4c260f99fce0073?recursive=1"
+      },
+      "v8": {
+        "commitURL": "https://api.github.com/repos/nyannyacha/v8/git/commits/44f1318d97f3588f3e5900b4896765cb51d4d757",
+        "freshCommitResponseSHA256": "7def81822ec7a7b26c64426e2f99e133a6fec095fb7e1500ac48e0412f0c1c3a",
+        "freshTreeResponseSHA256": "4af1bf4b5c858fe92e5f27559cabe30b6e21bef017bcb7f3ea5d463a62a9b3df",
+        "notices": [
+          {
+            "bytes": 3098,
+            "gitBlobSHA1": "f665c480d2c169427b4104806fef7a6e3937e38a",
+            "name": "LICENSE",
+            "providerURL": "https://raw.githubusercontent.com/nyannyacha/v8/44f1318d97f3588f3e5900b4896765cb51d4d757/LICENSE",
+            "sha256": "81680185f0cb339021e3b73714499264de72f33b17cfdb0c14f400de6d95cf0e"
+          },
+          {
+            "bytes": 1527,
+            "gitBlobSHA1": "933718a9ef9dae4cb4afa56e490211760d8a949f",
+            "name": "LICENSE.v8",
+            "providerURL": "https://raw.githubusercontent.com/nyannyacha/v8/44f1318d97f3588f3e5900b4896765cb51d4d757/LICENSE.v8",
+            "sha256": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca"
+          },
+          {
+            "bytes": 250,
+            "gitBlobSHA1": "b54cb52278e1847b4f9faa1db09d6b526cd3ddc6",
+            "name": "LICENSE.fdlibm",
+            "providerURL": "https://raw.githubusercontent.com/nyannyacha/v8/44f1318d97f3588f3e5900b4896765cb51d4d757/LICENSE.fdlibm",
+            "sha256": "e7115e18444dae09d17f361ddc365fb1d342640fe500796209c63f7c80dfae10"
+          },
+          {
+            "bytes": 1482,
+            "gitBlobSHA1": "9bd62e4f231a357d47073bdece85373325dd732f",
+            "name": "LICENSE.strongtalk",
+            "providerURL": "https://raw.githubusercontent.com/nyannyacha/v8/44f1318d97f3588f3e5900b4896765cb51d4d757/LICENSE.strongtalk",
+            "sha256": "6a585a9f466654abc8fc0829d56b1bc987e3a073d31faa03bba37d33640a23cd"
+          }
+        ],
+        "provider": "github",
+        "reconstructedTrees": 1,
+        "repository": "https://github.com/nyannyacha/v8.git",
+        "revision": "44f1318d97f3588f3e5900b4896765cb51d4d757",
+        "tree": "a07dc45a80ea11c8a2fc0ce804475bba34fc65f0",
+        "treeURL": "https://api.github.com/repos/nyannyacha/v8/git/trees/a07dc45a80ea11c8a2fc0ce804475bba34fc65f0"
+      }
+    }
+  },
+  "scope": "Pinned original V8-family source notice bytes, source Git objects, and positive code witnesses. Complete attribution, image notice delivery and publisher signatures remain open. No live native data, device, simulator, container or source checkout modifications.",
+  "sourceManifestSHA256": "e41d924c77e18a2320c775e5c46acd019f3e24b83ede831d8bf986673ab28661",
+  "supersededReceipt": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-edge-v8-notices-independent.ZkvO2eaR/independent-exact-verdict.json",
+    "sha256": "b4999f3561cb0931f4f6feee67296f469e5d00d0d8357f6db32a5036de8ce82f"
+  },
+  "tamperControls": [
+    {
+      "case": "edited-notice",
+      "diagnostic": "Notice byte mismatch for v8/LICENSE.fdlibm",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "rehash-edited-notice",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "rehash-tree-gitlink",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "rehashedProviderOuterDigest": "21bf2e4765f42370c0b29660a0a921dd30ed658592e5bb68d188aeb6a1bc171d",
+      "status": "PASS"
+    },
+    {
+      "case": "rehash-tree-notice-blob",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "rehashedProviderOuterDigest": "26f4136940118ef3dec3623501280d3c5f1e78aa7dfa27d28aa012d010e31b57",
+      "status": "PASS"
+    },
+    {
+      "case": "rehash-gitiles-commit-tree",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "rehashedProviderOuterDigest": "3f8168684e78124940b6b5d0920e37ed12c506d9d2c4b298295e36e16d10de5b",
+      "status": "PASS"
+    },
+    {
+      "case": "rehash-malformed-gitiles",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "rehashedProviderOuterDigest": "13c3a9025a2d8c62d001c279cd711f440cc42786df6bbc26021e5a1c7867ebc3",
+      "status": "PASS"
+    },
+    {
+      "case": "corrupt-provider-without-rehash",
+      "diagnostic": "Digest mismatch for provider-records.json.gz",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "edited-gitmodules-and-digest",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "changed-source-revision",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "wrapper-url",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "wrong-family-witness",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "corrupt-rust-report",
+      "diagnostic": "Digest mismatch for witnesses.json.gz",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "corrupt-native-report",
+      "diagnostic": "Digest mismatch for matches.json.gz",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "rehash-forged-rust-witness",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "status": "PASS"
+    },
+    {
+      "case": "rehash-forged-native-witness",
+      "diagnostic": "Source manifest differs from the approved input",
+      "exit": 1,
+      "status": "PASS"
+    }
+  ],
+  "verdict": "GREEN",
+  "verifierSHA256": "5cdf6ad71c0a9081cded3a00c4f06b700066ce68041cd21244ac9eb2f59741c1"
+}

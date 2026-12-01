@@ -1,0 +1,16 @@
+{
+  "revision": "ccf82fd25232f268d125230416537caad9f4260c",
+  "reviewer": "/root/execution_review",
+  "tester": "/root/native_audit",
+  "verdict": "GREEN",
+  "verifier_sha256": "5cdf6ad71c0a9081cded3a00c4f06b700066ce68041cd21244ac9eb2f59741c1",
+  "report_sha256": "ec17b22e9c350c01588113db4a8081bce6a34499996c83cb1b550d9010654d4e",
+  "checks": [
+    "Approved source manifest digest is checked before any referenced evidence is read",
+    "Wrapper repository and provider, child gitlinks, and required Rust versus native witness roles match the bounded scope",
+    "All nine source notices and 29 available reconstructed tree identities retain their original verification evidence",
+    "The report emits all six source repository origins and preserves open image delivery, attribution and publisher signature limits"
+  ],
+  "open_findings": [],
+  "independent_test_sha256": "972e6d956606a829b05bcbb5b599831785b30df293b56ba9b1e15c0c3ed28741"
+}
