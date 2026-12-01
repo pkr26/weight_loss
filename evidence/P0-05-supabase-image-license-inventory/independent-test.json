@@ -1,0 +1,152 @@
+{
+  "images": {
+    "edge_runtime": {
+      "archive_sha256": "3fa9dc440b40fa3bdad7bde841b64e8a56dbed37037ee9f9e4f80373ca423418",
+      "attestation_manifest": "sha256:f8a86f42228d77cd782fb3dfe5fd93c58e3cf97e54e8072470e9e03cdc27bb3b",
+      "embedded_platform_config": "sha256:4f0facc86dfcbba641b93f47fd5e6ce568c1a813013ad122cd7d3320e27659b7",
+      "embedded_platform_manifest": "sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+      "installed_db_sha256": "7565b264a0db2fc752e62d662311c11698fcde42d1bd0b5ea72f79819afc641d",
+      "installed_packages": 101,
+      "official_index": "sha256:edd22bef4477b900d5c300e287ce9b18bff9b81a0291bee14ee0b7c7b71a2899",
+      "outside_package_manager": {
+        "/usr/lib/libonnxruntime.so": {
+          "kind": "file",
+          "owners": [],
+          "resolved_sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+          "resolved_size": 13648152,
+          "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+          "size": 13648152
+        },
+        "/usr/lib/libonnxruntime.so.1": {
+          "kind": "file",
+          "owners": [],
+          "resolved_sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+          "resolved_size": 13648152,
+          "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+          "size": 13648152
+        },
+        "/usr/lib/libonnxruntime.so.1.20.1": {
+          "kind": "file",
+          "owners": [],
+          "resolved_sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+          "resolved_size": 13648152,
+          "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+          "size": 13648152
+        },
+        "/usr/local/bin/edge-runtime": {
+          "kind": "file",
+          "owners": [],
+          "resolved_sha256": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9",
+          "resolved_size": 164986856,
+          "sha256": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9",
+          "size": 164986856
+        },
+        "/usr/local/bin/edge-runtime.debug": {
+          "kind": "file",
+          "owners": [],
+          "resolved_sha256": "130b8ba6027c4a6cd37e0fa5e0900c56710d0ff5d3671fd714c433218ab4c8f8",
+          "resolved_size": 269837024,
+          "sha256": "130b8ba6027c4a6cd37e0fa5e0900c56710d0ff5d3671fd714c433218ab4c8f8",
+          "size": 269837024
+        }
+      },
+      "predicate_type": "https://slsa.dev/provenance/v1",
+      "publisher_signature_verified": false,
+      "raw_spdx_sha256": "ff38aa4a8161a78e79ec5b40e34377d3b804eae4c3b7b227d1db9201b0f30ca8",
+      "raw_syft_sha256": "7cb5e82b19ce80185517c50179aaf3c8e808d0d989cdf54b75153504134a30ef",
+      "source_license": "MIT",
+      "source_license_git_blob": "250eef817304b9e14619a97e1e69c3cdd1fc55c8",
+      "spdx_packages_including_document_root": 102,
+      "statement_digest": "sha256:94d83dfe4b72d83d9496e4feffda05488f551b81fb5e3b893b3ed8c7349e3e0e",
+      "statement_subject": {
+        "digest": {
+          "sha256": "3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2"
+        },
+        "name": "pkg:docker/supabase/edge-runtime@v1.76.2_arm64?platform=linux%2Farm64"
+      },
+      "syft_count": 101,
+      "syft_count_by_type": {
+        "deb": 101
+      },
+      "syft_count_without_license": 0,
+      "syft_local_image_id": "sha256:4f0facc86dfcbba641b93f47fd5e6ce568c1a813013ad122cd7d3320e27659b7",
+      "syft_local_manifest_digest": "sha256:b8c146949e932d94efa10233828a006261e38193b37bb3d5c3e53caa0440bbe0",
+      "syft_no_license_by_type": {},
+      "syft_version": "1.57.2",
+      "verified_layer_digests": 6
+    },
+    "postgres": {
+      "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+      "attestation_manifest": "sha256:79104c19fedaa4e5cf768d7625ac340d561518b76de88411e69bd989cb9c69bf",
+      "embedded_platform_config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+      "embedded_platform_manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+      "installed_db_sha256": "8fbb138840abf8572d2737a98f32031384654d835927b0c5a7ea49dcc19bb764",
+      "installed_packages": 40,
+      "official_index": "sha256:658d1c9b09ae4f61b8e95087b6859181b4b7d6940d769cf7b605609c8aad43e9",
+      "outside_package_manager": {},
+      "predicate_type": "https://slsa.dev/provenance/v1",
+      "publisher_signature_verified": false,
+      "raw_spdx_sha256": "c7a703383f85bec0db2b4bdfe6c0d7d3a8403238395c2ac5548484122a3956d4",
+      "raw_syft_sha256": "b00f181705dc288c3e63fdfd5d53021a092a102043fa6254725012b3d4ba9086",
+      "source_license": "PostgreSQL",
+      "source_license_git_blob": "ab15a1ed6a7cc34c8c22305d74c818248ca40ea4",
+      "spdx_packages_including_document_root": 327,
+      "statement_digest": "sha256:de210bfc882adba2717c6306689562078c1e3fe73948b0df57509f24a73bfc55",
+      "statement_subject": {
+        "digest": {
+          "sha256": "2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c"
+        },
+        "name": "pkg:docker/supabase/postgres@17.6.1.171_arm64?platform=linux%2Farm64"
+      },
+      "syft_count": 326,
+      "syft_count_by_type": {
+        "apk": 40,
+        "binary": 7,
+        "go-module": 4,
+        "nix": 274,
+        "npm": 1
+      },
+      "syft_count_without_license": 284,
+      "syft_local_image_id": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+      "syft_local_manifest_digest": "sha256:623bb0177b63a4cf22677061b844b85de189a54617b965faa20321290577dbd6",
+      "syft_no_license_by_type": {
+        "binary": 7,
+        "go-module": 3,
+        "nix": 274
+      },
+      "syft_version": "1.57.2",
+      "verified_layer_digests": 29
+    }
+  },
+  "license_certification": false,
+  "onnx": {
+    "archive_sha256": "9c32108e9a1c78b090a95c2a219f244dd5f067d4caf68fb0f967103f3f20839c",
+    "archive_sha512_base64": "/IZ7tO4xeqphNGAHn6dU+Ate5kmugmsQKwJpl2qJBAq4rtl2j2hQWlUn+KoxYcwS4ToIw4KzXVdzHuhMaw1HjQ==",
+    "http_sha512_metadata": "/IZ7tO4xeqphNGAHn6dU+Ate5kmugmsQKwJpl2qJBAq4rtl2j2hQWlUn+KoxYcwS4ToIw4KzXVdzHuhMaw1HjQ==",
+    "library_path": "runtimes/linux-arm64/native/libonnxruntime.so",
+    "library_sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+    "license": "MIT",
+    "license_sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+    "matching_image_paths": [
+      "/usr/lib/libonnxruntime.so",
+      "/usr/lib/libonnxruntime.so.1",
+      "/usr/lib/libonnxruntime.so.1.20.1"
+    ],
+    "package": "Microsoft.ML.OnnxRuntime",
+    "third_party_notices_sha256": "fac5bb85f568b38fd8f3a6aea32737985841f23a1a43e9ce952f79474f883aa9",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.20.1/microsoft.ml.onnxruntime.1.20.1.nupkg",
+    "version": "1.20.1"
+  },
+  "revision": "e44489416f44ef08af5c259a24ebb792312b5fa0",
+  "scanner": {
+    "archive_sha256": "38afbcc03a9d9afac2d7572432fd2c435e051e03930582ea90f4710ffb515224",
+    "archive_url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_darwin_arm64.tar.gz",
+    "binary_sha256": "a55d46242c69903c31c10fdceb4579a9f712280b6994001949f8ef634558a99f",
+    "license": "Apache-2.0",
+    "license_git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "name": "Syft",
+    "source_commit": "1a72047fd46c72e0a12ee77e24b23d2316753d08",
+    "version": "1.57.2"
+  }
+}

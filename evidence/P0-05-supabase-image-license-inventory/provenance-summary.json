@@ -1,0 +1,70 @@
+{
+  "postgres": {
+    "attachment_manifest": "sha256:79104c19fedaa4e5cf768d7625ac340d561518b76de88411e69bd989cb9c69bf",
+    "statement_digest": "sha256:de210bfc882adba2717c6306689562078c1e3fe73948b0df57509f24a73bfc55",
+    "predicate_type": "https://slsa.dev/provenance/v1",
+    "subject": {
+      "name": "pkg:docker/supabase/postgres@17.6.1.171_arm64?platform=linux%2Farm64",
+      "digest": {
+        "sha256": "2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c"
+      }
+    },
+    "resolved_dependencies": [
+      {
+        "uri": "pkg:docker/docker/dockerfile@1.6",
+        "digest": {
+          "sha256": "ac85f380a63b13dfcefa89046420e1781752bab202122f8f50032edf31be0021"
+        }
+      },
+      {
+        "uri": "pkg:docker/alpine@3.23?platform=linux%2Farm64",
+        "digest": {
+          "sha256": "fd791d74b68913cbb027c6546007b3f0d3bc45125f797758156952bc2d6daf40"
+        }
+      },
+      {
+        "uri": "https://github.com/supabase/postgres.git#18464f5d928cc2bfb2f9d5b018894d808f5c705f",
+        "digest": {
+          "sha1": "18464f5d928cc2bfb2f9d5b018894d808f5c705f"
+        }
+      },
+      {
+        "uri": "https://raw.githubusercontent.com/docker-library/postgres/6edb0a8c4def40c371514b34aef9037ec82d9110/17/alpine3.23/docker-entrypoint.sh",
+        "digest": {
+          "sha256": "1a6ff568c79cb847cffc4172b22a1f501cef05001b0b09751f48323683fb64a2"
+        }
+      }
+    ]
+  },
+  "edge_runtime": {
+    "attachment_manifest": "sha256:f8a86f42228d77cd782fb3dfe5fd93c58e3cf97e54e8072470e9e03cdc27bb3b",
+    "statement_digest": "sha256:94d83dfe4b72d83d9496e4feffda05488f551b81fb5e3b893b3ed8c7349e3e0e",
+    "predicate_type": "https://slsa.dev/provenance/v1",
+    "subject": {
+      "name": "pkg:docker/supabase/edge-runtime@v1.76.2_arm64?platform=linux%2Farm64",
+      "digest": {
+        "sha256": "3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2"
+      }
+    },
+    "resolved_dependencies": [
+      {
+        "uri": "pkg:docker/docker/dockerfile@1.4",
+        "digest": {
+          "sha256": "9ba7531bd80fb0a858632727cf7a112fbfd19b17e94c4e84ced81e24ef1a0dbc"
+        }
+      },
+      {
+        "uri": "pkg:docker/debian@bookworm-slim?platform=linux%2Farm64",
+        "digest": {
+          "sha256": "88200866dfff7ea7f5cbcb6ec7c8a701889efe6fe859fe64d6990e4b07ea4171"
+        }
+      },
+      {
+        "uri": "pkg:docker/rust@1.79.0-bookworm?platform=linux%2Farm64",
+        "digest": {
+          "sha256": "9b2689d6f99ff381f178fa4361db745c8c355faecde73aa5b18b0efa84f03e62"
+        }
+      }
+    ]
+  }
+}

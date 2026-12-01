@@ -1,0 +1,49 @@
+{
+  "postgres": {
+    "archive_filename": "postgres.tar",
+    "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+    "selected_registry_manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+    "selected_config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+    "tar_compatibility_layer_count": 29,
+    "runtime_files": []
+  },
+  "edge_runtime": {
+    "archive_filename": "edge-runtime.tar",
+    "archive_sha256": "3fa9dc440b40fa3bdad7bde841b64e8a56dbed37037ee9f9e4f80373ca423418",
+    "selected_registry_manifest": "sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+    "selected_config": "sha256:4f0facc86dfcbba641b93f47fd5e6ce568c1a813013ad122cd7d3320e27659b7",
+    "tar_compatibility_layer_count": 6,
+    "runtime_files": [
+      {
+        "path": "/usr/local/bin/edge-runtime",
+        "kind": "file",
+        "size": 164986856,
+        "sha256": "43175d385f8ba76be634c0f37857a5744dc92b275b4b3c9f45abbbee8cef97b9"
+      },
+      {
+        "path": "/usr/local/bin/edge-runtime.debug",
+        "kind": "file",
+        "size": 269837024,
+        "sha256": "130b8ba6027c4a6cd37e0fa5e0900c56710d0ff5d3671fd714c433218ab4c8f8"
+      },
+      {
+        "path": "/usr/lib/libonnxruntime.so",
+        "kind": "file",
+        "size": 13648152,
+        "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1"
+      },
+      {
+        "path": "/usr/lib/libonnxruntime.so.1",
+        "kind": "file",
+        "size": 13648152,
+        "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1"
+      },
+      {
+        "path": "/usr/lib/libonnxruntime.so.1.20.1",
+        "kind": "file",
+        "size": 13648152,
+        "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1"
+      }
+    ]
+  }
+}

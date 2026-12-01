@@ -1,0 +1,10 @@
+The pinned Edge archive contains libonnxruntime.so.1.20.1 and two aliases
+with identical content hashes.
+The primary GitHub release listing confirms the Linux arm64 artifact.
+https://github.com/microsoft/onnxruntime/releases/expanded_assets/v1.20.1
+
+The local GitHub download and source-license routes returned HTTP 404.
+The official NuGet package downloaded successfully. The separate .sha512
+URL returned 404. The actual package HTTP response exposed the matching
+x-ms-meta-sha512 checksum. Its ARM64 library is byte-identical to the Edge
+archive files, and its LICENSE and ThirdPartyNotices.txt hashes are retained.
