@@ -1,0 +1,364 @@
+{
+  "actualCacheHits": 426,
+  "actualEndpointReacquired": [
+    "aes-0.8.3",
+    "ash-0.37.3+1.3.251",
+    "spirv-0.3.0+sdk-1.3.268.0",
+    "base64-0.13.1"
+  ],
+  "approvedScannerSHA256": "ba00cf88a0099b3b687a8c15dc53e020b0aed00c2628abea9446eff16e9011e5",
+  "archiveDigestLedgerSHA256": "7cde1a08c442be3cda10db738a2979b05f0e734cb27be567e64a07366b7aa978",
+  "documentedFullReplayNiceness": 15,
+  "documentedReplayExit": 0,
+  "extractedREADMECommandSHA256": "23a3724fdd5f00e18970d43b56d53afb8320cbb550238dd0f57712b37b709cfd",
+  "gitRevision": "4b12f95fc440ac8d1669b4a6dd90234094b65b42",
+  "independentSmallControls": [
+    {
+      "case": "compound-legacy-explicit-vcs-candidates",
+      "regularNoticeCount": 4,
+      "status": "PASS",
+      "vcsDigest": "2641479ccfff80d2892c7307c59d7b0643b6263bac90e36bfd0ec6ba54e00d66",
+      "version": "1.2.3-rc.1+actual.4"
+    },
+    {
+      "case": "explicit-parent",
+      "fileState": "invalid_path",
+      "status": "PASS"
+    },
+    {
+      "case": "explicit-absolute",
+      "fileState": "invalid_path",
+      "status": "PASS"
+    },
+    {
+      "case": "explicit-missing",
+      "fileState": "missing",
+      "status": "PASS"
+    },
+    {
+      "case": "explicit-nonregular",
+      "fileState": "not_regular",
+      "status": "PASS"
+    },
+    {
+      "case": "archive-parent",
+      "diagnostic": "Unexpected crate member path 'fixture-1.2.3-rc.1+actual.4/../LICENSE'",
+      "status": "PASS"
+    },
+    {
+      "case": "archive-absolute",
+      "diagnostic": "Unexpected crate member path '/fixture-1.2.3-rc.1+actual.4/LICENSE'",
+      "status": "PASS"
+    },
+    {
+      "case": "archive-different-root",
+      "diagnostic": "Unexpected crate member path 'unmatched-1.0.0/LICENSE'",
+      "status": "PASS"
+    },
+    {
+      "case": "archive-normalized-duplicate",
+      "diagnostic": "Duplicate crate member 'legal/notice.txt'",
+      "status": "PASS"
+    },
+    {
+      "case": "manifest-identity-version",
+      "diagnostic": "Packaged manifest name and version must match Cargo.lock",
+      "status": "PASS"
+    },
+    {
+      "case": "invalid-nontextual-manifest-license",
+      "diagnostic": "Packaged license declarations must be strings",
+      "status": "PASS"
+    },
+    {
+      "badFileKept": true,
+      "cachedFileKept": true,
+      "case": "existing-offline-cache-and-hash-early",
+      "fetchDiagnostic": "Cargo.lock checksum mismatch for fixture-1.2.3-rc.1+actual.4.crate",
+      "scanDiagnostic": "Cargo.lock checksum mismatch for fixture-1.2.3-rc.1+actual.4.crate",
+      "status": "PASS"
+    },
+    {
+      "case": "existing-cache-symlink",
+      "diagnostic": "Expected a regular crate archive at fixture-1.2.3-rc.1+actual.4.crate",
+      "status": "PASS"
+    },
+    {
+      "case": "download-invalid-checksum",
+      "diagnostic": "Cargo.lock checksum mismatch for .fixture-1.2.3-rc.1+actual.4.rqg6c1qt.part",
+      "status": "PASS"
+    },
+    {
+      "case": "download-race-matching-existing",
+      "diagnostic": "concurrently installed verified bytes were retained",
+      "status": "PASS"
+    },
+    {
+      "case": "download-race-different-existing",
+      "diagnostic": "Cargo.lock checksum mismatch for fixture-1.2.3-rc.1+actual.4.crate",
+      "status": "PASS"
+    },
+    {
+      "case": "incomplete-fetch-retains-transport-failure",
+      "diagnostic": "Unavailable verified crate archives: notfound-1.2.3-rc.1+actual.4",
+      "retainedTransportFailure": true,
+      "status": "PASS"
+    },
+    {
+      "case": "incomplete-main-scan-still-outputs-failures",
+      "ordinaryExit": 1,
+      "reportedArchiveFailures": {
+        "malformed-1.0.0": "not a gzip file",
+        "missing-1.2.3-rc.1+actual.4": "Expected a regular crate archive at missing-1.2.3-rc.1+actual.4.crate"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "alternate-pinned-Cargo.lock.gz",
+      "exit": 2,
+      "status": "PASS",
+      "stoppedBeforeCache": true
+    },
+    {
+      "case": "alternate-pinned-witnesses.json.gz",
+      "exit": 2,
+      "status": "PASS",
+      "stoppedBeforeCache": true
+    }
+  ],
+  "matchesFrozenGitBytes": true,
+  "publishedTestsPassed": 5,
+  "regressionTestSHA256": "15379d24434e90e908bbf44b348214b4c486403b0a0b4a1808b928f04cb63df0",
+  "scope": "Checksummed source archives, Cargo declarations and notice candidates for positive locked Edge Rust registry witnesses. Complete link inventory, individual source licensing and OCI notice delivery or signatures are outside this scope. No live native data, devices, containers or shared workspace writes.",
+  "uncompressedReportSHA256": "312ee361e392d26abd94d9276fd7487a34db4baa7cc6d857893a0334895cc1d4",
+  "verdict": "GREEN",
+  "verifiedArchivedInputs": {
+    "archiveAndSparseIndexChecks": [
+      {
+        "archiveSHA256": "ac1f845298e95f983ff1944b728ae08b8cebab80d684f0a832ed0fc74dfa27e2",
+        "archiveURL": "https://static.crates.io/crates/aes/0.8.3/download",
+        "declaredLicense": "MIT OR Apache-2.0",
+        "hasPackagedVCS": true,
+        "identity": "aes-0.8.3",
+        "indexRowVersion": "0.8.3",
+        "noticedBytes": [
+          {
+            "bytes": 10849,
+            "path": "LICENSE-APACHE",
+            "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+          },
+          {
+            "bytes": 1057,
+            "path": "LICENSE-MIT",
+            "sha256": "f7e8ab639afef15573680c97f796166835cbeb3865175882fea41c60d106b733"
+          }
+        ],
+        "publisherChecksum": "ac1f845298e95f983ff1944b728ae08b8cebab80d684f0a832ed0fc74dfa27e2",
+        "sparseIndexURL": "https://index.crates.io/3/a/aes",
+        "sparseResponseSHA256": "950f83727bfd023016bc206c82bdc1579675a6418ac90a7c71c4789d6b69bd76"
+      },
+      {
+        "archiveSHA256": "39e9c3835d686b0a6084ab4234fcd1b07dbf6e4767dce60874b12356a25ecd4a",
+        "archiveURL": "https://static.crates.io/crates/ash/0.37.3%2B1.3.251/download",
+        "declaredLicense": "MIT OR Apache-2.0",
+        "hasPackagedVCS": true,
+        "identity": "ash-0.37.3+1.3.251",
+        "indexRowVersion": "0.37.3+1.3.251",
+        "noticedBytes": [
+          {
+            "bytes": 9691,
+            "path": "LICENSE-APACHE",
+            "sha256": "0e8a410375e1ee5c75c6198b08b534fec6e5edef766cf971bab4a404542636ab"
+          },
+          {
+            "bytes": 1047,
+            "path": "LICENSE-MIT",
+            "sha256": "c733ccf8ab25df175a63d9d844677b98e3a5ab8f8de1c1616087e6868a7f948e"
+          }
+        ],
+        "publisherChecksum": "39e9c3835d686b0a6084ab4234fcd1b07dbf6e4767dce60874b12356a25ecd4a",
+        "sparseIndexURL": "https://index.crates.io/3/a/ash",
+        "sparseResponseSHA256": "36d1d14601b3e59fa8b4dc8cd3c94e3883e5ef33feadf915ebb019d191c540f6"
+      },
+      {
+        "archiveSHA256": "eda41003dc44290527a59b13432d4a0379379fa074b70174882adfbdfd917844",
+        "archiveURL": "https://static.crates.io/crates/spirv/0.3.0%2Bsdk-1.3.268.0/download",
+        "declaredLicense": "Apache-2.0",
+        "hasPackagedVCS": true,
+        "identity": "spirv-0.3.0+sdk-1.3.268.0",
+        "indexRowVersion": "0.3.0+sdk-1.3.268.0",
+        "noticedBytes": [],
+        "publisherChecksum": "eda41003dc44290527a59b13432d4a0379379fa074b70174882adfbdfd917844",
+        "sparseIndexURL": "https://index.crates.io/sp/ir/spirv",
+        "sparseResponseSHA256": "29527e84b0b909f93d9e2e9420175780f126e4d59d90d7d4b8b2365f4cdeb4d7"
+      },
+      {
+        "archiveSHA256": "9e1b586273c5702936fe7b7d6896644d8be71e6314cfe09d3167c95f712589e8",
+        "archiveURL": "https://static.crates.io/crates/base64/0.13.1/download",
+        "declaredLicense": "MIT/Apache-2.0",
+        "hasPackagedVCS": true,
+        "identity": "base64-0.13.1",
+        "indexRowVersion": "0.13.1",
+        "noticedBytes": [
+          {
+            "bytes": 10847,
+            "path": "LICENSE-APACHE",
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+          },
+          {
+            "bytes": 1076,
+            "path": "LICENSE-MIT",
+            "sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7"
+          }
+        ],
+        "publisherChecksum": "9e1b586273c5702936fe7b7d6896644d8be71e6314cfe09d3167c95f712589e8",
+        "sparseIndexURL": "https://index.crates.io/ba/se/base64",
+        "sparseResponseSHA256": "42a061d4b29c30417df7b028aa5274a1dfe5b7304794ac05e5bce9ac44b40153"
+      },
+      {
+        "archiveSHA256": "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7",
+        "archiveURL": "https://static.crates.io/crates/ring/0.17.14/download",
+        "declaredLicense": "Apache-2.0 AND ISC",
+        "hasPackagedVCS": true,
+        "identity": "ring-0.17.14",
+        "indexRowVersion": "0.17.14",
+        "noticedBytes": [
+          {
+            "bytes": 499,
+            "path": "LICENSE",
+            "sha256": "b3d734001a94efff3579978d953391aa7115f877657d25eb54037a43875d078a"
+          },
+          {
+            "bytes": 14870,
+            "path": "LICENSE-BoringSSL",
+            "sha256": "005fc765ddc5115da796cca915baa9557abae13ff35e0a47c47affc56f6c414d"
+          },
+          {
+            "bytes": 731,
+            "path": "LICENSE-other-bits",
+            "sha256": "f025ccfb7dfb6bdfedc75ca0f67acc69e6fb4998143d834f7c2f38a29989680f"
+          },
+          {
+            "bytes": 10847,
+            "path": "src/polyfill/once_cell/LICENSE-APACHE",
+            "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+          },
+          {
+            "bytes": 1022,
+            "path": "src/polyfill/once_cell/LICENSE-MIT",
+            "sha256": "6ee2ed6c77710de911761acd5fc1ad1da00f476beb1a7ef27e78c2d1858deafc"
+          },
+          {
+            "bytes": 638,
+            "path": "third_party/fiat/LICENSE",
+            "sha256": "9eacbcb81be660840c714a560a9d65ba07913db98dd4baf969f78dd499fdd60f"
+          }
+        ],
+        "publisherChecksum": "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7",
+        "sparseIndexURL": "https://index.crates.io/ri/ng/ring",
+        "sparseResponseSHA256": "53e4f7b2aac2d09174abecf713e93395c3ff09b4a27254babcdf11fc55b49121"
+      },
+      {
+        "archiveSHA256": "7268b386296a025e474d5140678f75d6de9493ae55a5d709eeb9dd08149945e1",
+        "archiveURL": "https://static.crates.io/crates/encoding_rs/0.8.33/download",
+        "declaredLicense": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+        "hasPackagedVCS": true,
+        "identity": "encoding_rs-0.8.33",
+        "indexRowVersion": "0.8.33",
+        "noticedBytes": [
+          {
+            "bytes": 713,
+            "path": "COPYRIGHT",
+            "sha256": "11789f45bb180841cd362a5eee6789c68ddb573a11105e30768c308a6add0190"
+          },
+          {
+            "bytes": 11358,
+            "path": "LICENSE-APACHE",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          {
+            "bytes": 1053,
+            "path": "LICENSE-MIT",
+            "sha256": "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+          },
+          {
+            "bytes": 1501,
+            "path": "LICENSE-WHATWG",
+            "sha256": "838118388fe5c2e7f1dbbaeed13e1c7f3ebf88be91319c7c1d77c18e987d1a50"
+          }
+        ],
+        "publisherChecksum": "7268b386296a025e474d5140678f75d6de9493ae55a5d709eeb9dd08149945e1",
+        "sparseIndexURL": "https://index.crates.io/en/co/encoding_rs",
+        "sparseResponseSHA256": "901266e46965a2d888c6f452fa27e420c18255a3401f13544d1cf536e11e1c1d"
+      },
+      {
+        "archiveSHA256": "2f322b60f6b9736017344fa0635d64be2f458fbc04eef65f6be22976dd1ffd5b",
+        "archiveURL": "https://static.crates.io/crates/unicode-id-start/1.3.1/download",
+        "declaredLicense": "(MIT OR Apache-2.0) AND Unicode-DFS-2016",
+        "hasPackagedVCS": true,
+        "identity": "unicode-id-start-1.3.1",
+        "indexRowVersion": "1.3.1",
+        "noticedBytes": [
+          {
+            "bytes": 9723,
+            "path": "LICENSE-APACHE",
+            "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+          },
+          {
+            "bytes": 1023,
+            "path": "LICENSE-MIT",
+            "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          },
+          {
+            "bytes": 2315,
+            "path": "LICENSE-UNICODE",
+            "sha256": "68f5b9f5ea36881a0942ba02f558e9e1faf76cc09cb165ad801744c61b738844"
+          }
+        ],
+        "publisherChecksum": "2f322b60f6b9736017344fa0635d64be2f458fbc04eef65f6be22976dd1ffd5b",
+        "sparseIndexURL": "https://index.crates.io/un/ic/unicode-id-start",
+        "sparseResponseSHA256": "cce068e1380a6efdcfb33c91a17478a0d44ade90c153fbb1b78f39a76e95d061"
+      },
+      {
+        "archiveSHA256": "08b1eaa7dfddeab6036292995620bf0435712e619db6d7690605897e76975eb0",
+        "archiveURL": "https://static.crates.io/crates/fqdn/0.3.11/download",
+        "declaredLicense": "MIT",
+        "hasPackagedVCS": false,
+        "identity": "fqdn-0.3.11",
+        "indexRowVersion": "0.3.11",
+        "noticedBytes": [],
+        "publisherChecksum": "08b1eaa7dfddeab6036292995620bf0435712e619db6d7690605897e76975eb0",
+        "sparseIndexURL": "https://index.crates.io/fq/dn/fqdn",
+        "sparseResponseSHA256": "0568c616103da92d01ba4697c6b3fe7d2b10ae6f4189f167edb5718029b470d0"
+      },
+      {
+        "archiveSHA256": "c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c",
+        "archiveURL": "https://static.crates.io/crates/fxhash/0.2.1/download",
+        "declaredLicense": "Apache-2.0/MIT",
+        "hasPackagedVCS": false,
+        "identity": "fxhash-0.2.1",
+        "indexRowVersion": "0.2.1",
+        "noticedBytes": [],
+        "publisherChecksum": "c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c",
+        "sparseIndexURL": "https://index.crates.io/fx/ha/fxhash",
+        "sparseResponseSHA256": "185d4315886abeaf5e93d74fd2f191f8cf812dc6dc29d3ce819c9d9e40086520"
+      }
+    ],
+    "archiveDigestCount": 430,
+    "currentRegistryMatchesInput": true,
+    "freshRegistryConfigSHA256": "5b943a2c6f7eb743f7308aba07bdbb47d9ae44aafecd832d7f15df186afbafb3",
+    "inventoryCounts": {
+      "candidateRows": 689,
+      "noMatchWithVCS": 54,
+      "regularCandidateRows": 689
+    },
+    "licenseFileStates": {
+      "not_declared": 430
+    },
+    "lockKeysMatched": 430,
+    "lockedRegistryEntries": 813,
+    "packageCountNoCandidate": 56,
+    "uniqueNoticeBlobs": 281
+  },
+  "verifiedTomli": "cb55c73c5f4408779d0cf3eef9f762b9c9f147a77de7b258bef0a5628adc85cc  tomli-2.2.1-py3-none-any.whl"
+}

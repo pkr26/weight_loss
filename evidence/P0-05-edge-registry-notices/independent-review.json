@@ -1,0 +1,17 @@
+{
+  "revision": "4b12f95fc440ac8d1669b4a6dd90234094b65b42",
+  "reviewer": "/root/execution_review",
+  "tester": "/root/native_audit",
+  "verdict": "GREEN",
+  "scanner_sha256": "ba00cf88a0099b3b687a8c15dc53e020b0aed00c2628abea9446eff16e9011e5",
+  "regression_test_sha256": "15379d24434e90e908bbf44b348214b4c486403b0a0b4a1808b928f04cb63df0",
+  "report_sha256": "312ee361e392d26abd94d9276fd7487a34db4baa7cc6d857893a0334895cc1d4",
+  "checks": [
+    "Exact witness and Cargo.lock binding for 430 registry versions and all compressed archive checksums",
+    "Atomic cache publication, existing content validation, in-memory tar reads and path and checksum controls",
+    "Reconciliation of 689 candidate rows, all 281 raw blob digests and referring byte lengths, and 56 explicit gap rows",
+    "Replay wheel isolation, failure handling and scope of source evidence"
+  ],
+  "open_findings": [],
+  "independent_test_sha256": "3d69bc091ef1f6b60a24ccdc594f1c0fd5f831f53fc2e2cddc637496926125ad"
+}
