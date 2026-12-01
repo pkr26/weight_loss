@@ -1,0 +1,70 @@
+{
+  "role": "independent code review",
+  "revision": "1fdee17ce05e673f37eedeade74c0188100d314e",
+  "verdict": "GREEN",
+  "sha256": {
+    "replay-product-digest.py": "23532bd811e69f5d45b284ddc78e13a05dfb11fd61c00168bb7bdad0be800492",
+    "main.swift": "a37b88d20de9016702b5275bb48cdf68a28a609e496dfd4bbab758b54c4843e7",
+    "README.md": "13402314da7a10c3c57daaf215747b1cdca684d4ea03e73581325841e8c45411"
+  },
+  "actual_digest": "sha256:b50dfc8d720f276efde9107c5fdecc4ba2050248bb7f6f47229af672c09e8f6a",
+  "product_files": 29,
+  "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "macos_sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+  "toolchain_override": "com.nonexistent.product.review.toolchain",
+  "sdk_override": "iphonesimulator",
+  "controls": {
+    "non-object-capture": {
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2f4982080a093f66bf38a68ceb1d51ea6bef000507b7872edefd5a2adc2bd073"
+    },
+    "null-workspace": {
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "51df6cba6cdf0530aada2f11832046486e36d205d036ff7a04e99b6843bd059f"
+    },
+    "empty-object": {
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "51df6cba6cdf0530aada2f11832046486e36d205d036ff7a04e99b6843bd059f"
+    },
+    "matching-with-environment-overrides": {
+      "exit": 0,
+      "stdout_sha256": "35313ed0e4f996ce871de63d3d656f5c9e29ac22f5e8ae0eec01857514cd5288",
+      "stderr_sha256": "53c3dbd3b50c312f8b618162ca4b26db59e1cf42ed1021cf5c9965afcc320f0e"
+    },
+    "expected-mismatch": {
+      "exit": 1,
+      "stdout_sha256": "c4188461ff079f56bfb7201f75d8bf152d4c4f70eb99c9da2333f22d03b3b754",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cold-replay": {
+      "exit": 0,
+      "stdout_sha256": "8a2af3135b37ed4ce27473011d65e2dbbe8bf5459bf54a307fa7341b2c5a5509",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "malformed-digest": {
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "08cfb05c57cdb7ad63cb46b3064c4e86ae2e166f01bbd0436ac8ad98f5c8a158"
+    },
+    "aliased-capture": {
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "52a819a8a210c3a7f7a6332fe3e75af162e5634d6bc83e2a966b7e9b1abb2ad4"
+    },
+    "changed-retained-product": {
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1009838fe7e9d5d472e0316748cae18b5edf92d9eabff2d8ac1308093813c61e"
+    },
+    "changed-source-archive": {
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b958b5854a6b8f841b582254a1e371b37c8a1200f7cda1baeecb5906b5bc667e"
+    }
+  },
+  "initial_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-product-digest-review.ve3nvLzJ/independent-code-review.json",
+  "scope": "Exact source and archived fixture only. No simulator, live campaign evidence, repository edits or phase admission."
+}

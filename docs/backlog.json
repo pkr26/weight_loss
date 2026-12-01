@@ -4284,6 +4284,7 @@
         "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
         "evidence/P0-05-native-end-control-cardinality/independent-test.json",
         "evidence/P0-05-native-confirmed-campaign/independent-test.json",
+        "evidence/P0-05-native-product-digest/independent-test.json",
         "evidence/P0-05-python-after-repairs/completed-components.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
@@ -4292,6 +4293,13 @@
       "security_control_ids": [],
       "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. The superseded 66-candidate run retained 15 outcomes and no score. The current 67-candidate run sealed 61 engine assertion labels, five survivors and one uncovered point. Tier B matched all 67 classifications. The assertion confirmations and raw engine baseline result are unavailable, and all observations remain unadmitted for phase scoring. The independent stock run passed all 29 methods. Whole-phase mutation qualification, hosted Apple CI, the minimum Apple simulator runtime, and remaining bundled PostgreSQL and Edge attribution and notices are open.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-native-product-digest",
+          "scope": "Replay the exact pinned MutantKit product digest on pristine retained native binaries. Independent parser reproduced the stock control. The eventual live baseline's exact product and campaign binding remain pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-product-digest/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-native-product-digest.md"
+        },
         {
           "task_id": "P0-05-native-confirmed-campaign",
           "scope": "Pinned confirmation configuration and exact Git-bound baseline capture preflight. Independent offline replay retained every stock method and the pristine product clone. Actual fresh campaign, baseline digest replay and normalized phase outcomes remain pending.",
