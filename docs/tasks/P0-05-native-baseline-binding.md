@@ -13,10 +13,11 @@ against the terminal baseline hash.
 · [Capture preflight](P0-05-native-confirmed-campaign.md)
 · [Product digest replay](P0-05-native-product-digest.md)
 
-Require the pinned simulator SDK and runtime separately. Bind the
-sealed work unit to the engine run manifest, then check the recorded
-Xcode argument lists and environment. Replay the resolved full
-configuration with the pinned MutantKit binary.
+Require the pinned simulator SDK and runtime separately. Derive the
+work unit from the ordered plan. Match the engine run manifest's
+simulator preparation and timestamps to that successful invocation.
+Check the recorded Xcode argument lists and environment, then replay
+the resolved full configuration with the pinned MutantKit binary.
 
 Independently review and test the same code revision. Verify one
 cold fixture that combines genuine stock result and product bytes

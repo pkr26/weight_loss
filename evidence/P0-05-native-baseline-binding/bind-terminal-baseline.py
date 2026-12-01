@@ -5,7 +5,6 @@ from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
-import re
 import runpy
 import subprocess
 import tarfile
@@ -25,6 +24,12 @@ def command_matches(command, workspace, action, arguments, require):
             and command["workingDirectory"] == str(workspace) and command["executable"] == "/usr/bin/xcodebuild"
             and command["environmentOverrides"] == {},
             f"Unexpected completed {action} command")
+
+
+def epoch(value, require):
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    require(parsed.tzinfo is not None, "Expected a timestamp with timezone")
+    return parsed.timestamp()
 
 
 def bind(run, source_archive, mutantkit):
@@ -82,19 +87,29 @@ def bind(run, source_archive, mutantkit):
             and counts["failed"] == 0 and counts["failingTests"] == [], "The terminal engine baseline did not pass")
     seed = (root / "seed-device.txt").read_text().strip()
     destination = f"platform=iOS Simulator,id={seed}"
-    work_unit = terminal.manifest["workUnitID"]
-    require(isinstance(work_unit, str) and re.fullmatch(r"[0-9a-f]{16}", work_unit), "Invalid sealed work unit")
+    unit_preimage = "\x1f".join([plan["planID"], *(point["id"] for point in plan["mutations"])])
+    work_unit = hashlib.sha256(unit_preimage.encode()).hexdigest()[:16]
+    require(terminal.manifest["workUnitID"] == work_unit, "The sealed work unit differs from the ordered plan")
     run_manifest_path = root / "Navigation" / ".mutantkit" / f"run-manifest-{work_unit}.json"
     run_manifest = read(run_manifest_path)
     run_manifest_digest = digest(run_manifest_path)
     resolved = run_manifest["resolvedDestination"]
+    seed_name = "Weight Loss P0 native mutation seed"
     require(run_manifest["workUnitID"] == work_unit and run_manifest["planID"] == plan["planID"]
             and run_manifest["configurationHash"] == plan["configurationHash"]
             and run_manifest["toolchain"] == toolchain and run_manifest["scheme"] == "NavigationStudy"
             and run_manifest["testTargets"] == ["NavigationStudyUITests"] and run_manifest["extraTestArguments"] == []
+            and run_manifest["baselineTimeoutSeconds"] == 2400 and run_manifest["mutantTimeoutSeconds"] == 2100
             and resolved["requested"] == destination and resolved["device"]["udid"] == seed
-            and resolved["device"]["runtimeIdentifier"] == "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+            and resolved["device"]["name"] == seed_name and resolved["device"]["state"] == "Booted"
+            and resolved["device"]["runtimeIdentifier"] == "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+            and run_manifest["simulatorPreparation"] == {"name": seed_name, "outcome": "alreadyBooted", "udid": seed},
             "The engine run manifest differs from the resolved baseline inputs")
+    start, finish = (epoch(terminal.report[key], require) for key in ("startedAt", "finishedAt"))
+    launched = epoch(terminal_api["exact_path"](root / "started-at.txt").read_text().strip(), require)
+    exited = epoch(terminal_api["exact_path"](root / "exited-at.txt").read_text().strip(), require)
+    require(launched <= epoch(run_manifest["resourceSnapshot"]["capturedAt"], require) <= start <= finish
+            <= epoch(run_manifest["startedAt"], require) <= exited, "The engine run manifest has a stale timestamp")
     command_matches(baseline["buildCommand"], workspace, "build-for-testing",
                     ["-project", workspace / "NavigationStudy.xcodeproj", "build-for-testing", "-scheme",
                      "NavigationStudy", "-destination", destination, "-derivedDataPath", derived_data], require)
@@ -126,10 +141,6 @@ def bind(run, source_archive, mutantkit):
     methods = capture_api["verify_roster"](summary, tests, expected_methods)
     device = capture_api["verify_destination"](summary, root, read(root / "runtime.json"))
     require(methods == snapshot["passed_method_ids"] and device == snapshot["device"], "The replayed result differs")
-    start, finish = (
-        datetime.fromisoformat(terminal.report[key].replace("Z", "+00:00")).timestamp()
-        for key in ("startedAt", "finishedAt")
-    )
     require(start <= summary["startTime"] <= summary["finishTime"] <= finish,
             "The captured XCTest result is outside the terminal execution window")
     comparison = product_api["replay"](capture, source_archive, baseline["buildProductHash"])
