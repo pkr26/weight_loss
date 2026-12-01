@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-12-01T22:42:30Z",
+  "apple_guide": "https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app",
+  "physical_variants": ["Voice Control", "Switch Control"],
+  "physical_execution_gate": "P10-03",
+  "physical_result": "pending",
+  "originating_scenario": "P0-NAV-14",
+  "quality_case": "Q-A11Y-04",
+  "xcode": {"version": "27.2", "build": "27B52"},
+  "simctl_ui_options_observed": ["appearance", "increase_contrast", "content_size"],
+  "host_ax_check": {
+    "command": ["swift", "-e", "import ApplicationServices; print(AXIsProcessTrusted())"],
+    "exit": 0,
+    "trusted": false
+  },
+  "simulator_full_keyboard_access": {
+    "execution_gate": "P0-06",
+    "focus_and_end_result": "pending",
+    "precondition": "Device Hub delivers Tab or Tab-H to stock Settings on the selected simulator"
+  }
+}

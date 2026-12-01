@@ -29,7 +29,15 @@ interface to that menu item. A GUI session with keyboard input can
 exercise the switch on the selected simulator. Start by observing stock
 Settings focus move with Tab or command help open with Tab-H. Then run
 the study route above. Physical pairing and traversal remain open at
-P10-03. [Apple Device Hub](https://developer.apple.com/documentation/xcode/interacting-with-your-app-in-device-hub)
+P10-03.
+[Apple Device Hub](https://developer.apple.com/documentation/xcode/interacting-with-your-app-in-device-hub)
+
+Apple's accessibility testing guide requires an actual iPhone for Voice
+Control and Switch Control. The selected physical variants are pending at
+P10-03. The simulator Full Keyboard Access route still needs a Device Hub
+session that delivers the stock keyboard focus commands above.
+[Apple accessibility testing guide](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app)
+· [P10-03 physical check ledger](../deferred-device-verification.md)
 
 ## Replay
 

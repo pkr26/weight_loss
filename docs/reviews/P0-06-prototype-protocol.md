@@ -35,6 +35,12 @@ End for a preloaded existing fast must remain reachable regardless of clinical a
 
 Do not claim minimum-OS, actual permission, lock/unlock, signed-device or hardware coverage from a newer simulator. O008/O011 signing/device coverage remains separately unverified. D045 moves all physical touch and assistive interaction checks, including the P3-07 signed-device lifecycle checks, to the [P10-03 ledger](../deferred-device-verification.md). Execute the applicable simulator variants in their original phases.
 
+Apple lists Voice Control and Switch Control as physical-device test
+configurations. Record the applicable variants at P10-03. The supported
+simulator keyboard route remains part of the native prototype evidence.
+[Apple accessibility testing guide](https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app)
+· [Simulator keyboard evidence](../tasks/P0-06-full-keyboard-access.md)
+
 ## Scenario execution order
 
 The sixteen scenario definitions contain exact steps and observable expected results. Run their critical paths first on a default configuration, then the accessibility and lifecycle variants below. Keep the same scenario IDs when the prototype changes so regression history remains inspectable.
