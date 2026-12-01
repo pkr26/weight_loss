@@ -93,6 +93,20 @@ class MutationRunnerTests(unittest.TestCase):
             for name in ("docs/first.md", "docs/nested/second.md")
         })
 
+    def test_glob_items_require_nonempty_strings(self):
+        for value in ("", 17):
+            with self.subTest(value=value):
+                self.group["input_globs"] = [value]
+                with self.assertRaisesRegex(ValueError, "input globs must be nonempty strings"):
+                    mutation.validate_plan(self.root, self.plan)
+
+    def test_globs_reject_absolute_paths_and_parent_traversal(self):
+        for pattern in (str(self.root / "*.py"), "../*.py"):
+            with self.subTest(pattern=pattern):
+                self.group["input_globs"] = [pattern]
+                with self.assertRaisesRegex(ValueError, "input globs must stay in the workspace"):
+                    mutation.validate_plan(self.root, self.plan)
+
     def test_glob_rejects_directory_symlinks_before_copying_the_tree(self):
         docs = self.root / "docs"
         docs.mkdir()
@@ -327,6 +341,44 @@ class MutationRunnerTests(unittest.TestCase):
         self.assertTrue(report["baselines_passed"])
         outcome, = report["results"]
         self.assertEqual(outcome["unittest"]["skipped"], 1)
+        self.assertEqual(outcome["state"], "infrastructure_error")
+        self.assertFalse(report["summary"]["complete"])
+
+    def test_unittest_admits_survivor_when_the_suite_runs_unchanged(self):
+        self.source.write_text("available = True\n")
+        self.test.write_text(
+            "import unittest\n"
+            "from subject import available\n"
+            "class Probe(unittest.TestCase):\n"
+            "    def test_import(self):\n"
+            "        self.assertIsInstance(available, bool)\n"
+        )
+        self.group["command"] = [sys.executable, "-m", "unittest", "verify"]
+        report = mutation.execute(self.root, self.plan, 5, 1)
+        outcome, = report["results"]
+        self.assertEqual(outcome["state"], "survived")
+        self.assertEqual(outcome["unittest"]["ran"], 1)
+        self.assertEqual(outcome["unittest"], report["baselines"][0]["unittest"])
+        self.assertTrue(report["summary"]["complete"])
+
+    def test_unittest_rejects_mutant_that_removes_a_test_without_skipping_it(self):
+        self.source.write_text("available = True\n")
+        self.test.write_text(
+            "import unittest\n"
+            "from subject import available\n"
+            "class Probe(unittest.TestCase):\n"
+            "    def test_always_runs(self):\n"
+            "        pass\n"
+            "    if available:\n"
+            "        def test_conditional(self):\n"
+            "            pass\n"
+        )
+        self.group["command"] = [sys.executable, "-m", "unittest", "verify"]
+        report = mutation.execute(self.root, self.plan, 5, 1)
+        baseline, = report["baselines"]
+        outcome, = report["results"]
+        self.assertEqual((baseline["unittest"]["ran"], outcome["unittest"]["ran"]), (2, 1))
+        self.assertEqual((baseline["unittest"]["skipped"], outcome["unittest"]["skipped"]), (0, 0))
         self.assertEqual(outcome["state"], "infrastructure_error")
         self.assertFalse(report["summary"]["complete"])
 
