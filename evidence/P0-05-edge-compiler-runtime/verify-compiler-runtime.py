@@ -28,7 +28,8 @@ IMMEDIATE_FIELDS = {
     277: ("R_AARCH64_ADD_ABS_LO12_NC", 0x003FFC00),
     278: ("R_AARCH64_LDST8_ABS_LO12_NC", 0x003FFC00),
     283: ("R_AARCH64_CALL26", 0x03FFFFFF),
-    286: ("R_AARCH64_LDST64_ABS_LO12_NC", 0x003FFC00),
+    # The 64-bit load/store encodes address bits [11:3] in instruction bits [18:10].
+    286: ("R_AARCH64_LDST64_ABS_LO12_NC", 0x0007FC00),
 }
 
 
@@ -102,6 +103,8 @@ def linked_ranges(linked, paths):
                 if address <= witness["address"] < witness["end_address"] <= address + size:
                     candidates[path].append((name, address, size))
     require(all(len(values) == 1 for values in candidates.values()), "Each witness must identify one linked function")
+    require(all(len(linked.functions[values[0][0]]) == 1 for values in candidates.values()),
+            "A witnessed function name has multiple linked definitions")
     return {path: values[0] for path, values in candidates.items()}
 
 
@@ -200,7 +203,10 @@ def debug_witness(elf, section_index, symbol_start, wanted, path, line, file_pat
                     matches.append({"path": path, "line": line, "object_pc_range": [start, end],
                                     "debug_line_address_relocation_offset": reloc_offset,
                                     "compilation_directory": compilation_dir})
-            previous = None if state.end_sequence else state
+            if state.end_sequence:
+                section, reloc_offset, previous = None, None, None
+            else:
+                previous = state
         require(next(relocations, None) is None, "Unmatched DWARF line address relocation")
     require(len(matches) == 1, f"Expected one exact archive object line witness for {path}")
     return matches[0]
@@ -257,18 +263,22 @@ def verify(area, archive_path, executable):
         member, archive_offset, raw, elf, index, start, object_size = objects[symbol]
         section = elf.get_section(index)
         previous = paths[path]
+        object_offset = section["sh_offset"] + start
         require(size == object_size and elf_tools["executable_section"](section)
-                and 0 <= start < start + size <= section["sh_size"], f"Comparand bounds differ for {symbol}")
+                and 0 <= start < start + size <= section["sh_size"]
+                and 0 <= object_offset < object_offset + size <= len(raw)
+                and all(value % 4 == 0 for value in (size, start, address)), f"Comparand bounds differ for {symbol}")
         text_offset = address - linked.virtual_start
         require(0 <= text_offset < text_offset + size <= len(linked.code), f"Linked bytes are outside text for {symbol}")
         if symbol not in functions:
-            original = section.data()[start:start + size]
+            original = raw[object_offset:object_offset + size]
+            require(original == section.data()[start:start + size], f"Object text is not file-backed for {symbol}")
             shipped = linked.code[text_offset:text_offset + size]
             relocations = text_relocations(elf, index, start, size)
             changes = compare_instructions(original, shipped, relocations)
             functions[symbol] = {
                 "archive_member": member, "archive_member_offset": archive_offset, "member_sha256": sha256(raw),
-                "member_file_offset": section["sh_offset"] + start, "section": section.name, "bytes": size,
+                "member_file_offset": object_offset, "section": section.name, "bytes": size,
                 "linked_address": address, "linked_file_offset": linked.file_offset + text_offset,
                 "archive_code_sha256": sha256(original), "linked_code_sha256": sha256(shipped),
                 "identical_bytes": not changes, "applied_comparison_masks": relocations, "changed_instruction_words": changes,
