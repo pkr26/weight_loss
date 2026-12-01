@@ -9,15 +9,15 @@ ARM64 `bin/postgres` file.
 · [Official release](https://www.postgresql.org/ftp/source/v17.6/)
 · [Pinned Supabase source configuration](https://github.com/supabase/postgres/blob/18464f5d928cc2bfb2f9d5b018894d808f5c705f/nix/config.nix#L52-L55)
 
-The six direct patches are regular files from the image. The seventh
-digest covers the literal locale substitution reconstructed from the
-stored template and recipe. The report preserves the ordered patch
+The six direct patches are regular files from the image. The generated
+locale patch digest covers the literal substitution reconstructed from
+the stored template and recipe. The report preserves the ordered patch
 paths, file targets and separate postPatch action. The known targets
 leave the release's `COPYRIGHT` and `legal.sgml` outside their scope.
 The pinned Supabase recipe declares the PostgreSQL License. Linked
 binary reproducibility, extension licenses and release notice delivery
 remain open.
-[Pinned Supabase patch recipe](https://github.com/supabase/postgres/blob/18464f5d928cc2bfb2f9d5b018894d808f5c705f/nix/postgresql/generic.nix#L173-L195)
+[Pinned Supabase patches and postPatch](https://github.com/supabase/postgres/blob/18464f5d928cc2bfb2f9d5b018894d808f5c705f/nix/postgresql/generic.nix#L173-L203)
 · [Supabase license metadata](https://github.com/supabase/postgres/blob/18464f5d928cc2bfb2f9d5b018894d808f5c705f/nix/postgresql/generic.nix#L284-L288)
 · [Retained COPYRIGHT](notices/COPYRIGHT.txt)
 · [Retained legal documentation](notices/legal.sgml)

@@ -26,6 +26,7 @@
   "owning_scanner_row": "8e02e7ffd67ba6a9",
   "package_derivation": "/nix/store/q9i9a4b4y5a125lwfr6mnx8szy96rjj3-postgresql-17.6.drv",
   "recipe": {
+    "generated_locale_output_in_image_layer": false,
     "locale_template": {
       "build_phase_sha256": "19ea35076f04b24ca69a7fb3d3252b6c8063fdc54e3e77c8270bb9cb7255b33e",
       "path": "/nix/store/d8qd0qlvgq7fl5lay6vdz73v5bnjj3r5-locale-binary-path.patch",
@@ -85,9 +86,11 @@
       }
     ],
     "post_patch": {
+      "action": "# Hardcode the path to pgxs so pg_config returns the path in $out\nsubstituteInPlace \"src/common/config_info.c\" --subst-var out\n",
       "sha256": "694a56be61c490da62f4cd243a9b3e971ea4e2e43216bd974069cddc8675001e",
       "target": "src/common/config_info.c"
     },
+    "source_archive_in_image_layer": false,
     "source_hash_mode": "flat",
     "source_mirror": "mirror://postgresql/source/v17.6/postgresql-17.6.tar.bz2",
     "source_sri": "sha256-4GMKNgCuonURcVVjJZ7CERzV9DU6SwQOC+gn+UzXqLA=",

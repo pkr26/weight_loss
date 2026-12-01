@@ -64,13 +64,23 @@ def spec_pairs(items):
     return result
 
 
+def string_list(values):
+    return isinstance(values, list) and all(isinstance(value, str) for value in values)
+
+
 def parse_derivation(content, expected_sha):
     require(sha256(content).hexdigest() == expected_sha, "Image derivation digest differs")
     call = ast.parse(content.decode("utf-8"), mode="eval").body
     require(isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "Derive"
             and len(call.args) == 7 and not call.keywords, "Unsupported derivation format")
-    outputs, deps, source_paths, system, _, _, env = (ast.literal_eval(argument) for argument in call.args)
-    require(system == "aarch64-linux", "Unexpected derivation platform")
+    outputs, deps, source_paths, system, builder, args, env = (ast.literal_eval(argument) for argument in call.args)
+    require(system == "aarch64-linux" and isinstance(builder, str) and builder.startswith(PREFIX)
+            and string_list(args) and string_list(source_paths), "Unexpected derivation platform, builder or argument list")
+    require(isinstance(outputs, list) and all(isinstance(row, tuple) and len(row) == 4 and string_list(list(row)) for row in outputs)
+            and isinstance(deps, list) and all(isinstance(row, tuple) and len(row) == 2 and isinstance(row[0], str)
+                                              and string_list(row[1]) for row in deps)
+            and isinstance(env, list) and all(isinstance(row, tuple) and len(row) == 2 and string_list(list(row)) for row in env),
+            "Unexpected derivation field types")
     result_outputs = spec_pairs((label, [path, algorithm, digest]) for label, path, algorithm, digest in outputs)
     return result_outputs, spec_pairs(deps), source_paths, spec_pairs(env)
 
@@ -94,11 +104,18 @@ def image_members(path, tools):
 
 
 def find_members(store, expected, path_parts):
+    selected_paths = {path_parts(path[1:]) for path in expected}
+    ancestor_paths = {parts[:depth] for parts in selected_paths for depth in range(len(parts))}
+    seen_ancestors = set()
     result = {}
     for member in store:
-        path = "/" + "/".join(path_parts(member.name))
-        if path not in expected:
+        parts = path_parts(member.name)
+        if parts in ancestor_paths:
+            require(parts not in seen_ancestors and member.isdir(), "Duplicate or non-directory archive ancestor")
+            seen_ancestors.add(parts)
+        if parts not in selected_paths:
             continue
+        path = "/" + "/".join(parts)
         require(path not in result and member.isfile() and member.sparse is None and 0 < member.size <= 8192,
                 "Duplicate or unsupported recipe archive member")
         with store.extractfile(member) as fp:
@@ -156,7 +173,9 @@ def verify_recipe(members):
                 and sha256(data).hexdigest() == expected_digest, "Patch file content or target differs")
         patches.append({"path": path, "target": target, "origin": origin, "sha256": expected_digest, "size": len(data)})
     return {"source_mirror": mirror, "source_store_output": SOURCE_OUT, "source_hash_mode": "flat", "source_sri": sri,
-            "patches": patches, "post_patch": {"target": "src/common/config_info.c", "sha256": sha256(post_patch).hexdigest()},
+            "source_archive_in_image_layer": False, "generated_locale_output_in_image_layer": False,
+            "patches": patches, "post_patch": {"target": "src/common/config_info.c", "action": post_patch.decode("utf-8"),
+                                               "sha256": sha256(post_patch).hexdigest()},
             "locale_template": {"path": LOCALE_TEMPLATE, "sha256": sha256(template).hexdigest(), "size": len(template),
                                 "replacement": LOCALE_BINARY, "build_phase_sha256": sha256(phase).hexdigest()}}
 
