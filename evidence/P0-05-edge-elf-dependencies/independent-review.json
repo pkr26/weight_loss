@@ -1,0 +1,16 @@
+{
+  "revision": "15e9a207699c9e8676aeba6fdf210322a517e661",
+  "reviewer": "/root/execution_review",
+  "tester": "/root/native_audit",
+  "verdict": "GREEN",
+  "scope": "Locked Edge image ELF debug pairing and declared shared-library graph",
+  "findings": [],
+  "checks": [
+    "Locked image digest, selected ARM64 config and all six layer hashes",
+    "Exact executable, debug and ONNX file hashes and final filesystem entries",
+    "GNU build ID and debuglink CRC32, including rejected changed-byte control",
+    "Eight canonical library file and loader-cache bindings with Debian ownership",
+    "Remaining static linkage, runtime loading and licensing scope"
+  ],
+  "independent_test_sha256": "90cbe1e320635a6ca58ec0e542d3e6da8cb316b52603c67f0aea5503b3d7186a"
+}
