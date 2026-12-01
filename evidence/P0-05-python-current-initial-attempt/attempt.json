@@ -1,0 +1,58 @@
+{
+  "frozen_revision": "713fad093a0ef584e4c3f107ba55fabd228cb37b",
+  "independent_report_admission": "/root/p0_audit",
+  "map_and_prerequisites_passed_component_admission_on_frozen_inputs": true,
+  "planning_validator_component_admitted": false,
+  "planning_validator_blocker": "mutant exit code contradicts result",
+  "qualification": "archived bounded results, no current whole-phase approval",
+  "reports": {
+    "map": {
+      "sha256": "c08c0ff2ff2becd5b2959b16c3eb819eec0f01c20323379f1749036ad7aa1000",
+      "plan_sha256": "7c3d8d496963506166e9226785ef279fb5742248639f13d173f9a2409d3f76a0",
+      "runner_exit": 0,
+      "summary": {
+        "killed": 21,
+        "survived": 0,
+        "invalid": 0,
+        "timeout": 0,
+        "infrastructure_error": 0,
+        "total": 21,
+        "complete": true,
+        "kill_rate": 1.0,
+        "passed": true
+      }
+    },
+    "prerequisites": {
+      "sha256": "5627917476d8c777012abe9cc846ba8b02e224a85173231de8e9fa4a29fdf109",
+      "plan_sha256": "747cf19f692bb3f3832642650ecaec9a245fe7e2510696f0083c15db8340c6c6",
+      "runner_exit": 1,
+      "summary": {
+        "killed": 566,
+        "survived": 38,
+        "invalid": 0,
+        "timeout": 0,
+        "infrastructure_error": 0,
+        "total": 604,
+        "complete": true,
+        "kill_rate": 0.9370860927152318,
+        "passed": false
+      }
+    },
+    "planning-validator": {
+      "sha256": "a2d255cc4d05d70959ad129424a4b569be6a03e8a0bd189bf7bcec78ea855295",
+      "plan_sha256": "38c04f86df47260052ee6dd8b1d019233783db77123d2c0348e72879edf006c9",
+      "runner_exit": 1,
+      "summary": {
+        "killed": 158,
+        "survived": 4,
+        "invalid": 0,
+        "timeout": 7,
+        "infrastructure_error": 1,
+        "total": 170,
+        "complete": false,
+        "kill_rate": 0.9753086419753086,
+        "passed": false
+      }
+    }
+  }
+}

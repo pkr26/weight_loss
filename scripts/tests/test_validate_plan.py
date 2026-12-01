@@ -6,7 +6,6 @@ exercise the validator executable; they do not build or test the iOS application
 
 from __future__ import annotations
 
-import importlib.util
 import json
 from pathlib import Path
 import re
@@ -16,8 +15,14 @@ import sys
 import tempfile
 import unittest
 
+from cli_subject import CLIEntrypointChecks, load_cli_subject
+
 
 PROJECT = Path(__file__).resolve().parents[2]
+
+
+class PlanningValidatorEntrypointTests(CLIEntrypointChecks, unittest.TestCase):
+    module_name = "validate_plan"
 
 
 class PlanningValidatorTests(unittest.TestCase):
@@ -37,7 +42,11 @@ class PlanningValidatorTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory(prefix="plan-validator-case-")
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name) / "project"
-        shutil.copytree(self.snapshot, self.root)
+        if sys.platform == "darwin":
+            # APFS clones keep per-case writes isolated without recopying every artifact.
+            subprocess.run(["/bin/cp", "-cR", self.snapshot, self.root], check=True)
+        else:
+            shutil.copytree(self.snapshot, self.root)
         self.backlog_path = self.root / "docs/backlog.json"
         self.backlog = json.loads(self.backlog_path.read_text())
 
@@ -285,6 +294,12 @@ class PlanningValidatorTests(unittest.TestCase):
         self.package_without_dependencies()["depends_on"] = ["P999-99"]
         self.assert_rejected("P0-02 unknown dependency P999-99")
 
+    def test_unknown_package_phase_with_known_dependency_is_reported_cleanly(self) -> None:
+        work = next(item for item in self.backlog["work_packages"] if item["id"] == "P1-01")
+        self.assertTrue(work["depends_on"])
+        work["phase_id"] = "P999"
+        self.assert_rejected("P1-01 has an unknown phase")
+
     def test_mandatory_package_cannot_wait_for_later_phase(self) -> None:
         work = next(item for item in self.backlog["work_packages"] if item["id"] == "P8-06")
         work["depends_on"].append("P9-02")
@@ -353,6 +368,24 @@ class PlanningValidatorTests(unittest.TestCase):
         self.write_status(status)
         self.assert_rejected("Incomplete active claim")
 
+    def test_active_claim_requires_a_known_package_and_unique_task(self) -> None:
+        status = json.loads((self.root / "docs/status.json").read_text())
+        claim = {"task_id": "validator-fixture", "work_package_id": "P0-02",
+                 "owner": "synthetic-owner", "paths": ["Contracts/"]}
+        status["active_claims"] = [claim]
+        self.write_status(status)
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+        for claims, message in (
+            ([{**claim, "work_package_id": "P999-99"}], "Claim references missing package"),
+            ([claim, claim.copy()], "Duplicate active task claim"),
+        ):
+            with self.subTest(message=message):
+                status["active_claims"] = claims
+                self.write_status(status)
+                self.assert_rejected(message)
+
     def test_broken_local_markdown_link_is_rejected(self) -> None:
         path = self.root / "docs/validator-broken-link.md"
         path.write_text("[Missing fixture](missing-validator-fixture.txt)\n")
@@ -405,10 +438,9 @@ class PlanningValidatorPrimitiveTests(unittest.TestCase):
     """Focused schema/helper checks avoid unnecessary full-workspace copies."""
 
     def setUp(self) -> None:
-        spec = importlib.util.spec_from_file_location("validator_under_test",
-                                                     PROJECT / "scripts/validate_plan.py")
-        self.validator = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(self.validator)
+        self.validator = load_cli_subject("validate_plan")
+        self.validator.ERRORS.clear()
+        self.addCleanup(self.validator.ERRORS.clear)
         self.backlog = json.loads((PROJECT / "docs/backlog.json").read_text())
 
     def check_roadmap(self, backlog: dict) -> dict:
