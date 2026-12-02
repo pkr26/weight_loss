@@ -13,3 +13,8 @@ process relationship and frozen work unit. Baseline results, simultaneous
 mutation test leases and the terminal outcome remain pending.
 [Startup observation](startup.json) · [Ready receipt](launch-ready.json) ·
 [Approved launcher](../../../docs/handoffs/P0-05-native-fallback-launch.md)
+
+Independent code review and testing were green on
+`b3d04c9d96f380df411c1763194eed46710ec4c5`. Testing passed 66 checks
+and independently reobserved the exact live selector-free baseline child.
+[Independent review](independent-review.json) · [Independent test](independent-test.json)

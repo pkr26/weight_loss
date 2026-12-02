@@ -1,0 +1,50 @@
+{
+  "agent": "/root/execution_review",
+  "baseline": "c05efdf",
+  "changed_receipt_sha256": {
+    "README.md": "d57a4c658cbe202274b544c4c5086c1020ce3fa99db55bab1801ffcebd906327",
+    "engine-launch.log": "ccaa1a16c293398ecfbfb3e31617930afa1c55092fd9e45643dda0829452d98e",
+    "input-verification.txt": "830433453afcd2b593aa943924476d345d01242bf1d3dafe902ec9e0c1794dca",
+    "invocation-clones.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "launch-ready.json": "663429fd38c20085966b9fa468a8f0b8b714ca7aa16f2ed6abde967020572d66",
+    "owned-launch-preflight.json": "0a93fa63ec71910da4740f15266aa662ad32da6b9e9660152d45391867a4bb77",
+    "seed-appearance.txt": "00be490dace2ce959d7af6676ed67f78d1f9c8a58174447b1d6d96168f386166",
+    "seed-text-size.txt": "9bfce334a37bd1bc1d36b0370195b31fe9a9389dd43d0873891a3544ef1140a1",
+    "settling-samples.txt": "0ad151aba6f32929bdc945cd0c6709d925b863864c12ecf38e16fc9ebd337446",
+    "started-at.txt": "5c8e0d9732323a7c5cdf6c29451c69e90b111dd933ed9f2eb28dfb2070efc9bf",
+    "startup.json": "83b286c71abb8c8a1f1a77b1fee71080e28acd1d0ec36a8483167b591da9fe14"
+  },
+  "component": "P0-05-native-fallback-live-start",
+  "confirmed": {
+    "admitted_outcomes": 0,
+    "approved_live_launcher_sha256": "1e73f161a30161fbcd18b81935ebf8bb01be7f51810f52913acd95a345921a1c",
+    "baseline_parent_pid": 23196,
+    "baseline_xcodebuild_pid": 24319,
+    "candidate_count": 8,
+    "declared_debug_test_count": 29,
+    "engine_parent_pid": 21763,
+    "launcher_revision": "55b590521df5b1e9304b71fefddc917e9a77561c",
+    "live_outer_receipts_byte_equal": 8,
+    "log_prefix_sha256": "ccaa1a16c293398ecfbfb3e31617930afa1c55092fd9e45643dda0829452d98e",
+    "phase_score": null,
+    "ready_worker_slots": 2,
+    "selector_free_baseline": true,
+    "settled_host_samples": [
+      "2026-12-02T07:02:52Z",
+      "2026-12-02T07:03:13Z",
+      "2026-12-02T07:03:33Z",
+      "2026-12-02T07:03:53Z"
+    ]
+  },
+  "findings": [],
+  "independently_observed_at_utc": "2026-12-02T07:07:08.951465+00:00",
+  "limits": [
+    "Live observation covered process ancestry, exact argv and startup readiness only.",
+    "No simulator commands, live sandbox/results/DB/XCTest access, or repository edits.",
+    "Baseline result, concurrent mutation leases and terminal attribution remain outside this startup review."
+  ],
+  "process_observation_sha256": "6c1072f08beae205ee5c92340fc915370e4edf9b151e6688118e04cec6df8b51",
+  "revision": "b3d04c9d96f380df411c1763194eed46710ec4c5",
+  "role": "independent_code_reviewer",
+  "verdict": "GREEN"
+}

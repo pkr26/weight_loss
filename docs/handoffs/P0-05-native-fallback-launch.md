@@ -31,3 +31,9 @@ terminal mutation evidence remain separate.
 [Initial test](../../evidence/P0-05-native-full-suite-fallback/launch-preflight/initial-test.json) ·
 [Intermediate review](../../evidence/P0-05-native-full-suite-fallback/launch-preflight/second-review.json) ·
 [Intermediate test](../../evidence/P0-05-native-full-suite-fallback/launch-preflight/second-test.json)
+
+The approved launcher entered the eight-point fallback at 00:03 MST on
+December 2, 2026. The independent startup checks confirmed the live
+selector-free baseline process and two reported ready slots. Baseline
+result and mutation outcomes remain pending.
+[Actual startup evidence](../../evidence/P0-05-native-full-suite-fallback/live-start/README.md)
