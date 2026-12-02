@@ -1,0 +1,70 @@
+{
+  "component": "P0-05-postgres-nss-source-notice",
+  "exact_cli_replay_matches_report_and_notice_archive": true,
+  "findings": [
+    {
+      "detail": "The delegated generic downloader accepts any syntactically valid codeload route. Exact inert controls followed a different repository, wrong release tag and changed query, retaining each body under the NSS source key. Each reduced receipt passes validate_routes because the exact final request path is omitted. Body and NAR pins still verify the archived source bytes.",
+      "files": [
+        "acquire.py:80",
+        "verify.py:73"
+      ],
+      "id": "NSS-FINAL-ROUTE-IDENTITY"
+    },
+    {
+      "detail": "A 301 with a nonempty body and a direct canonical-wrapper 200 each produce a stored archive and archive_observed state, while the verifier rejects the emitted route. The bounded acquisition should enforce the same admitted chain before publication.",
+      "files": [
+        "acquire.py:76",
+        "acquire.py:100",
+        "verify.py:63",
+        "verify.py:73"
+      ],
+      "id": "NSS-ACQUISITION-REPLAY-CONTRACT"
+    }
+  ],
+  "git_tree": "50e83211cc8e490bdd512c27ccc9d3c1e45cdca9",
+  "negative_integrity_controls": [
+    "existing",
+    "fifo",
+    "missing_half_terminator",
+    "nonzero_after_terminator",
+    "race",
+    "symlink",
+    "truncated"
+  ],
+  "proof": {
+    "certdata_sha256": "039132bff5179ce57cec5803ba59fe37abe6d0297aeb538c5af27847f0702517",
+    "nar_bytes": 190466784,
+    "nar_scope": {
+      "directory": 789,
+      "executable": 201,
+      "file": 4706
+    },
+    "nar_sha256": "b00b344e25774cafd6b601ef12397628502079bc9665899c45c9b18e99f600c1",
+    "retained_exact_notice_files": 2,
+    "tape_zero_trailer_bytes": 2560,
+    "upstream_sha256": "ca2d9979e8ad799428b1581f165581de202ad4921d7a68185df1b306989d828a",
+    "upstream_size": 76920341
+  },
+  "review_artifacts_sha256": {
+    "evidence/P0-05-postgres-nss-source-notice/README.md": "9bfc0954f21679f1304b9c9d11d036c1466275d6b4ff333953a4731550bc6cc0",
+    "evidence/P0-05-postgres-nss-source-notice/acquire.py": "983559238f0fb3582bfd9f5209bcc926a75e24bd279b2f4c7c4394fae5276728",
+    "evidence/P0-05-postgres-nss-source-notice/download-attempts.json": "df24749431d368583f235ad3f6bff891fb2b969744102449548564ffe4e31f99",
+    "evidence/P0-05-postgres-nss-source-notice/initial-download-attempts.json": "2b9a83393c4a2b5aa372be4d38604fc7a32180c132ce29b32603c02f5ba817a3",
+    "evidence/P0-05-postgres-nss-source-notice/source-notices.tar.gz": "20930a2ddc7967ca3ae6facdf8852f289d201187972c21f92c826c4c160708bc",
+    "evidence/P0-05-postgres-nss-source-notice/verification.json": "9da1973104b1d72cfbb816ac2b75ded8fe8cfd8abc09a8e6d392a09dff528ab2",
+    "evidence/P0-05-postgres-nss-source-notice/verify.py": "0ef36f650c9853297bbab69e688e6f919eeb891206388fe7a5d627df15649771",
+    "independent-archive-proof.json": "bd8dde672d0831d0f5dc6e983bbe893c98156a9936583a30e566ccdd6b18adc0",
+    "independent-archive-proof.py": "7a454acbed8e39eaf2883007794813cf76c1490952992dbb69d7bf256dd02e2c",
+    "integrity-controls.json": "e82b6a33e529a366eb16c581353419c7c9a30dafec7ec38012fd2a21478d5fef",
+    "integrity-controls.py": "d5293e47df174964307d2a95623f08383d7ecc48052054c7a1b2777da58e5129",
+    "replay-notices.tar.gz": "20930a2ddc7967ca3ae6facdf8852f289d201187972c21f92c826c4c160708bc",
+    "replay.json": "9da1973104b1d72cfbb816ac2b75ded8fe8cfd8abc09a8e6d392a09dff528ab2",
+    "route-controls.json": "730c950105f49df12d358abec8bab3edbe36536674681789e6958b499b35c236",
+    "route-controls.py": "cd42db82436c6b1a49dd3e81bc19b561b84ff6caccfe30440139db53e6171dd5"
+  },
+  "revision": "ccd2588d070d608b73340e2a772f74448aee77de",
+  "role": "independent_code_review",
+  "scope": "Offline candidate recipe and exact source/notice proof only. Installed certificate processing, patch/build attribution, and license clearance are unclaimed.",
+  "utc": "2026-12-02T05:10:18+00:00",
+  "verdict": "RED"
+}

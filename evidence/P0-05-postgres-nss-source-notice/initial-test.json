@@ -1,0 +1,87 @@
+{
+  "cli_exit": 0,
+  "component": "P0-05-postgres-nss-source-notice",
+  "findings": [
+    {
+      "detail": {
+        "calls": 3,
+        "files": [
+          "6f5hzr8ripy2zf6vq6vxmhr8648bc28v"
+        ],
+        "observed_state": "archive_observed"
+      },
+      "match": false,
+      "name": "acquisition nonempty first 301 must not advance receipt candidate"
+    },
+    {
+      "detail": {
+        "calls": 2,
+        "files": [
+          "6f5hzr8ripy2zf6vq6vxmhr8648bc28v"
+        ],
+        "observed_state": "archive_observed"
+      },
+      "match": false,
+      "name": "acquisition direct Mozilla 200 cannot publish as exact routed archive"
+    },
+    {
+      "detail": {
+        "calls": 3,
+        "files": [
+          "6f5hzr8ripy2zf6vq6vxmhr8648bc28v"
+        ],
+        "observed_state": "archive_observed"
+      },
+      "match": false,
+      "name": "acquisition Mozilla 301 codeload is outside exact reviewed 302"
+    },
+    {
+      "detail": {
+        "calls": 3,
+        "files": [
+          "6f5hzr8ripy2zf6vq6vxmhr8648bc28v"
+        ],
+        "observed_state": "archive_observed"
+      },
+      "match": false,
+      "name": "acquisition Mozilla 307 codeload is outside exact reviewed 302"
+    }
+  ],
+  "focused_checks": 48,
+  "focused_passed": 44,
+  "frozen_files": {
+    "README.md": "9bfc0954f21679f1304b9c9d11d036c1466275d6b4ff333953a4731550bc6cc0",
+    "acquire.py": "983559238f0fb3582bfd9f5209bcc926a75e24bd279b2f4c7c4394fae5276728",
+    "download-attempts.json": "df24749431d368583f235ad3f6bff891fb2b969744102449548564ffe4e31f99",
+    "initial-download-attempts.json": "2b9a83393c4a2b5aa372be4d38604fc7a32180c132ce29b32603c02f5ba817a3",
+    "source-notices.tar.gz": "20930a2ddc7967ca3ae6facdf8852f289d201187972c21f92c826c4c160708bc",
+    "verification.json": "9da1973104b1d72cfbb816ac2b75ded8fe8cfd8abc09a8e6d392a09dff528ab2",
+    "verify.py": "0ef36f650c9853297bbab69e688e6f919eeb891206388fe7a5d627df15649771"
+  },
+  "results": {
+    "controls.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-notice-independent-ccd2588.SS1vVnlw/controls.json",
+      "sha256": "263dd1147dfbf8c0168d69c1ba31732001da12ef441dbe9aa17cec3e5c86ae57"
+    },
+    "controls.log": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-notice-independent-ccd2588.SS1vVnlw/controls.log",
+      "sha256": "8a65302da8cac4c1f41c09569aff34e2fcb84afa9ecdee3fab81bbea46ceda3f"
+    },
+    "independent-reconciliation.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-notice-independent-ccd2588.SS1vVnlw/independent-reconciliation.json",
+      "sha256": "711c7f18f9b3a8272aff9c6fad6f062b02f111df989144037ca7f75c415ed40b"
+    },
+    "replayed-source-notices.tar.gz": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-notice-independent-ccd2588.SS1vVnlw/replayed-source-notices.tar.gz",
+      "sha256": "20930a2ddc7967ca3ae6facdf8852f289d201187972c21f92c826c4c160708bc"
+    },
+    "replayed-verification.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-notice-independent-ccd2588.SS1vVnlw/replayed-verification.json",
+      "sha256": "9da1973104b1d72cfbb816ac2b75ded8fe8cfd8abc09a8e6d392a09dff528ab2"
+    }
+  },
+  "revision": "ccd2588d070d608b73340e2a772f74448aee77de",
+  "role": "independent_tester",
+  "scope": "Frozen revision, offline only; no network, repository edits, or phase admission.",
+  "verdict": "RED"
+}

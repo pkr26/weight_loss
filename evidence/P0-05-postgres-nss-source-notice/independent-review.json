@@ -1,0 +1,62 @@
+{
+  "acquisition_controls_passed": 18,
+  "component": "P0-05-postgres-nss-source-notice",
+  "exact_cli_replay_matches_report_and_notice_archive": true,
+  "findings": [],
+  "git_tree": "7abad6b230d8379a0063c856231feb9d300e6494",
+  "negative_integrity_controls": [
+    "existing",
+    "fifo",
+    "missing_half_terminator",
+    "nonzero_after_terminator",
+    "race",
+    "symlink",
+    "truncated"
+  ],
+  "prior_red": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-nss-source-notice-review.gEjIQIRo/independent-code-review.json",
+    "sha256": "2afb847193d9898a230d1ed3254c4e7effd1868de5391dc9f3ec18f8b21b576c"
+  },
+  "proof": {
+    "certdata_sha256": "039132bff5179ce57cec5803ba59fe37abe6d0297aeb538c5af27847f0702517",
+    "nar_bytes": 190466784,
+    "nar_scope": {
+      "directory": 789,
+      "executable": 201,
+      "file": 4706
+    },
+    "nar_sha256": "b00b344e25774cafd6b601ef12397628502079bc9665899c45c9b18e99f600c1",
+    "retained_exact_notice_files": 2,
+    "tape_zero_trailer_bytes": 2560,
+    "upstream_sha256": "ca2d9979e8ad799428b1581f165581de202ad4921d7a68185df1b306989d828a",
+    "upstream_size": 76920341
+  },
+  "replay_and_exact_path_mutations_rejected": 11,
+  "resolved_checks": {
+    "CERTIFICATE-PATH": "Certificate helper rejects a changed release root or certificate relative path before reading.",
+    "NSS-ACQUISITION-REPLAY-CONTRACT": "Acquisition and validation agree on valid bounded direct canonical HTTP 200, a nonempty but bounded original HTTP 301, and the five supported exact codeload redirect statuses. Extra hops, timeout, and size and destination mismatches fail closed.",
+    "NSS-FINAL-ROUTE-IDENTITY": "Exact Mozilla codeload owner, repository, literal tag path and no query are required before sending the follow request. The actual pinned receipt retains and the verifier matches the public effective URL. Changed owner, tag, query and transport effective URL all fail."
+  },
+  "review_artifacts_sha256": {
+    "evidence/P0-05-postgres-nss-source-notice/README.md": "b14f060fa499e7925f7a54aa1a95196952cb883bceac200dfdb4fdb7d7db6477",
+    "evidence/P0-05-postgres-nss-source-notice/acquire.py": "db52b3606a07763849fddb6a1d403b37831a41272b497e7101ac334bcdece353",
+    "evidence/P0-05-postgres-nss-source-notice/download-attempts.json": "82f6a416159272e437cc974bc4c762068924c75ec68dab0d308468f8e4bc716f",
+    "evidence/P0-05-postgres-nss-source-notice/initial-download-attempts.json": "2b9a83393c4a2b5aa372be4d38604fc7a32180c132ce29b32603c02f5ba817a3",
+    "evidence/P0-05-postgres-nss-source-notice/source-notices.tar.gz": "20930a2ddc7967ca3ae6facdf8852f289d201187972c21f92c826c4c160708bc",
+    "evidence/P0-05-postgres-nss-source-notice/verification.json": "9647640cf7ec6733fe2f2c69d6d5b2c109741bb68d7848090aaf296a8e570848",
+    "evidence/P0-05-postgres-nss-source-notice/verify.py": "21d538712793797966381b21fbd58f8dcce2a362a7f9fdde043db6dee121b08d",
+    "independent-archive-proof.json": "bd8dde672d0831d0f5dc6e983bbe893c98156a9936583a30e566ccdd6b18adc0",
+    "independent-archive-proof.py": "7a454acbed8e39eaf2883007794813cf76c1490952992dbb69d7bf256dd02e2c",
+    "integrity-controls.json": "f11f382d9a1cd233eca595409d05c1c682e36ea6e2581182d75c2d63eb47088e",
+    "integrity-controls.py": "d5293e47df174964307d2a95623f08383d7ecc48052054c7a1b2777da58e5129",
+    "replay-notices.tar.gz": "20930a2ddc7967ca3ae6facdf8852f289d201187972c21f92c826c4c160708bc",
+    "replay.json": "9647640cf7ec6733fe2f2c69d6d5b2c109741bb68d7848090aaf296a8e570848",
+    "route-controls.json": "d8519a22fc46d796cc630aa530724f7e8c3949b72dfd0952949090923917f279",
+    "route-controls.py": "80d886875769170c2261bf5019e3106499b5afce63a1c6e9355bfc307f26dc5e"
+  },
+  "revision": "8979d94b2053f15d9836a4fa66af7db762b4edef",
+  "role": "independent_code_review",
+  "scope": "Offline candidate recipe and exact source/notice proof only. Installed certificate processing, patch/build attribution, and license clearance are unclaimed.",
+  "utc": "2026-12-02T05:12:31+00:00",
+  "verdict": "GREEN"
+}
