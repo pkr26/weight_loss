@@ -8,6 +8,7 @@ import gzip
 from hashlib import sha256
 import json
 import lzma
+from math import isfinite
 import os
 from pathlib import Path
 import re
@@ -208,7 +209,12 @@ def decode_receipt(raw):
     def reject_constant(value):
         raise ValueError(f"Unsupported recipe response number {value}")
 
-    return json.loads(raw, object_pairs_hook=unique_fields, parse_constant=reject_constant)
+    def finite_decimal(value):
+        result = float(value)
+        require(isfinite(result), "Recipe response number exceeds its range")
+        return result
+
+    return json.loads(raw, object_pairs_hook=unique_fields, parse_constant=reject_constant, parse_float=finite_decimal)
 
 
 def verify_results(candidates, downloads, transport, reader, nar_reader):
@@ -291,7 +297,7 @@ def main():
                   "verified_cache_signatures": len(candidates), "verified_recipes": count,
                   "verified_owners": sum(len(row["owners"]) for row in rows.values() if row["state"] == "recipe_verified"),
                   "recipes": rows}
-        print(json.dumps(result, indent=2, sort_keys=True))
+        print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
         if count != len(candidates):
             parser.exit(2, "Some cached recipes remain unverified\n")
     except (OSError, EOFError, ValueError, KeyError, RecursionError, subprocess.TimeoutExpired) as error:
