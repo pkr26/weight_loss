@@ -1,0 +1,121 @@
+{
+  "actual_gate_errors": [],
+  "binding": {
+    "artifact_hashes": {
+      "baseline.json": "b0bf740f9bd9aac0887970fe8fa86ea298ffba53fc8a4c3f9b922bb6e400a7c2",
+      "baseline.txt": "5a7644957f17a987be7ff1ed967d08d2dc9b02d19be59ac590512e7b0eb4991d",
+      "campaign.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "campaign.stdout": "6fd71eaa53414f5610b7cb257a959affc8bf381a390ff19c6f5ea42ad3036e9d",
+      "classification-audit.json": "df02f13529aa5b6ee02a43ff4a48ba24d7b258fd27836ebd205a5cbc829650e5",
+      "exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "exited-at.txt": "b4abac6821c73339182099540d66d71219d9e708812408e56303c934046bd29c",
+      "freeze.json": "19b10d31aca2f282c9df4e5174703834663cdd01a6e30ad73d2325e6ea1f9403",
+      "git-ls-tree.z": "0ef0234f63a78066a4eca2549d970c564fadf2ef97e3f7c1d1f667fe9836b842",
+      "host-at-start.txt": "ed242630b3caba240e88b827cfcb6839492632c24035652173ddab6ea012c18a",
+      "mutations.json": "60786cb1d79ec741090802dcb29b987e7300913b1da743cb59d1175aa45512aa",
+      "observations.tar.gz": "a95baaba7818b404c52729fa9fb53e5f4e166213bcec69aaccedadbcff220d9e",
+      "ordinary-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "ordinary-exited-at.txt": "c1306b611ad316d8d8b53702b469e9026b6b8d899a74b6db9bbd78e04df0a8f2",
+      "ordinary-started-at.txt": "e39b13b94e198a34366fea1dcc6e9b4619fcccd4b96fc49e9d667f46dd8d2498",
+      "ordinary.stderr": "480525f98579c8d45e98e8f042fd3d13e1899251d08e5ebcc806c123a0b1112c",
+      "ordinary.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started-at.txt": "889e063b064804af2dd8267c55a5be68282cf0d1fb5cb7ee6988bb0be6c73395",
+      "transcript-inventory.json": "773131639ac092f7e0935db1b76c96b48de4d9c090edacf704b0fa47cc0ae80b"
+    },
+    "artifact_manifest_sha256": "3df89e16b364feafe643aa25a61ab2cd3cffc8ca4c6d4b6ee2781c5aa1409b0b",
+    "content_input_count": 428,
+    "frozen_tree": "82e8eff5bb715f63df3fd33d8cedfdcd81d7df8e",
+    "independent_reconciliation_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-validator-completed-code-review.aVg45NDC/independent-reconciliation.json",
+    "independent_reconciliation_sha256": "6057567c422715e58bd95684edba1db419caa3d9b78f61eb09265648977fa513",
+    "observer_sha256": "313bb9a5e997d44c6d118684c78934c1e7c05fa6f244518ff607c01d3b5d670f",
+    "review_reconciliation_source_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-validator-completed-code-review.aVg45NDC/reconcile.py",
+    "review_reconciliation_source_sha256": "4e10ef98be13b21850153dbcc374099426c5a9707aa7660edc61d0484644d189",
+    "tracked_directory_count": 420,
+    "tracked_file_count": 4627
+  },
+  "complete_kill_attribution": {
+    "mutated_validator_rejected_intentional_fixture_incorrectly": 2,
+    "named_test_failure": 167,
+    "survived": 1
+  },
+  "component_results": {
+    "complete": true,
+    "infrastructure_error": 0,
+    "invalid": 0,
+    "kill_rate": 0.9941176470588236,
+    "killed": 169,
+    "passed": true,
+    "survived": 1,
+    "timeout": 0,
+    "total": 170
+  },
+  "decision_limits": [
+    "This is independent review of the frozen planning validator and historical execution output. Independent actual test verdict is owned by a separate agent.",
+    "The completed packet commits child argv, process outcomes, and timing receipts. The configured two jobs and 180-second timeout appear in the README; the outer launcher argv is outside the committed packet. No saved result reached 180 seconds.",
+    "Applicability is tied to this frozen set of content and file-existence inputs. This review conveys no app, native, physical-device, release, or whole-phase finding."
+  ],
+  "exact_evidence_parent": "f545bbf738dd61a0dfce367e25e582b22c649f91",
+  "exact_revision": "75dbff12549b6312c2373bcdb7b431df5b8f4d75",
+  "exception_only_kill_review": [
+    {
+      "frozen_source": "scripts/validate_plan.py",
+      "id": "point-505-single",
+      "line": 63,
+      "named_test": "test_definition_wrong_type_and_missing_file_fail_cleanly",
+      "proof": "The deliberate integer fixture reaches path division after And changes to Or. Original rejects invalid data cleanly. Named TypeError is a result of the mutated behavior."
+    },
+    {
+      "frozen_source": "scripts/validate_plan.py",
+      "id": "point-512-single",
+      "line": 66,
+      "named_tests": [
+        "test_definition_wrong_type_and_missing_file_fail_cleanly",
+        "test_empty_roadmap_is_explicitly_rejected"
+      ],
+      "proof": "The altered And changes to Or and bypasses the existence guard or dereferences an intentional None. Both absent path and wrong-type input are purpose-built test cases, with named traces inside the mutated implementation."
+    }
+  ],
+  "filesystem": "Read exact Git and sealed Python output. Wrote standalone review only to private scratch. Read no native data and ran no test suite.",
+  "findings": [],
+  "mixed_exception_review": {
+    "nested_timeout_resource_fixture_or_child_signal_signatures": [],
+    "points_with_source_runtime_exceptions": 33,
+    "specific_operating_system_exception_attribution": {
+      "point-141-0": "The validator entry point no longer runs. The expected report is consequently absent in a deliberate report fixture, and 52 named assertions fail.",
+      "point-2629-single": "Turning off parents=True prevents output into the intentionally new nested report directory and fails a named test.",
+      "point-2630-single": "Turning off exist_ok=True rejects the second invocation using the deliberately existing report directory and fails a named test."
+    }
+  },
+  "phase_admissions": 0,
+  "phase_scope_complete": false,
+  "phase_score": null,
+  "role": "independent code and evidence reviewer",
+  "scope": [
+    "docs/tasks/P0-07-planning-validator-refresh.md",
+    "evidence/P0-07-planning-validator-refresh/README.md",
+    "evidence/P0-07-planning-validator-refresh/completed/"
+  ],
+  "survivors": [
+    {
+      "change": "check_dag(optional=False) default becomes True",
+      "classification": "survived",
+      "equivalence_claimed": false,
+      "frozen_source": "scripts/validate_plan.py",
+      "id": "point-744-single",
+      "line": 233
+    }
+  ],
+  "verdict": "GREEN",
+  "verification": [
+    "Compared the exact archive packet, committed Git evidence bytes and sealed Python working outputs. All 19 files match SHA256SUMS.",
+    "Reconciled 4,627 original tracked regular paths and 420 actual directories to exact Git inventory, with zero symlinks. Verified every one of the 428 declared source, document, test, plan and runtime input hashes against its Git blob and the frozen checkout.",
+    "Independently generated all 170 AST identities, including index, slot, line, operator and replacement. Matched each exact raw report row and corresponding structured observation.",
+    "Verified 342 archived JSON/text original child files totaling 31,229,604 bytes against file hashes, original observations, and raw command, process exit, source identity, unique workspace, exact unmodified receipt bytes and output tail.",
+    "Both ordinary and observed baseline exits and all 63 completed test counts agree. Every candidate had the same 63 tests, zero skips and no fixture failure. Reviewed full transcript text and reconciled every named ERROR and FAIL, including runtime provenance.",
+    "Executed only the existing read-only component eligibility routine from exact source. It accepts the completed frozen component; its full-phase variant rejects incomplete phase scope.",
+    "Verified that observer source is byte-identical to the previous paired independent green, and the final evidence commit changes only this evidence README and completed evidence additions."
+  ],
+  "whole_phase_attempt_result": [
+    "mutation plan does not cover complete phase scope"
+  ]
+}

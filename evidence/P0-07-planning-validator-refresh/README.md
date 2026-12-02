@@ -70,3 +70,11 @@ candidate and the baseline. Its 342 files have individual hashes and
 byte counts. The component kill rate is 99.41%. This packet leaves the
 whole-phase score and approval unset.
 [Transcripts](completed/observations.tar.gz) · [Transcript inventory](completed/transcript-inventory.json)
+
+Independent code review and testing were both green on the exact
+evidence revision `75dbff12549b6312c2373bcdb7b431df5b8f4d75`.
+The tester also replayed the ordinary baseline on the frozen source
+and passed 63 of 63 tests. The archive contains all 171 child command
+receipts. The outer launcher command was observed during execution.
+[Completed campaign review](completed-independent-review.json) ·
+[Completed campaign test](completed-independent-test.json)
