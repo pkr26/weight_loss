@@ -17,9 +17,11 @@ Foundation, then reached codeload. The initial lookup retains that
 · [Canonical oneTBB release](https://github.com/uxlfoundation/oneTBB/releases/tag/v2022.3.0)
 
 The notice archive contains 35 exact files across 20 candidate owners.
-The verifier bounds the snapshots, archive expansion and notice reads.
+The verifier checks both acquisition receipts and bounds the snapshots,
+archive expansion and notice reads. It retains a matched Nix archive
+hash if a later notice read fails.
 The report SHA-256 is
-`a4b2f5dacf5e50faaefa043fb30919f566841c8de296feb2ceb1d91ae17b389e`.
+`6e38930c355ddc221b1f89da8f0bfd785cf41d4fc341a16b4e511c85c00899e5`.
 The notice archive SHA-256 is
 `4571bdc3ae309919e42a6de5f6f46974e3238a8c5c9be5e68c4f15915912f144`.
 Build, patch and linked dependency attribution remain open.
