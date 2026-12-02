@@ -27,3 +27,11 @@ survival under the frozen suite. It supplies no equivalence claim
 and admits no outcome to the whole-phase score.
 [Original fallback row](raw-fallback-row.json) · [Original terminal packet](../../P0-05-native-full-suite-fallback/terminal/README.md) ·
 [Artifact hashes](SHA256SUMS)
+
+Independent code review and testing were both green on exact revision
+`ddc6aed8df98960e4f055991e1a46d99663d3702`. The checks recomputed the
+source splice and product bindings, replayed the full fallback
+verifier, retained the aborted attempt and confirmed the full-suite
+passing repeat. The proposal remains separate from whole-phase
+admission.
+[Review](independent-review.json) · [Test](independent-test.json)

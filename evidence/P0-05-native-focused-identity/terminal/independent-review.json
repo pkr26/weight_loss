@@ -1,0 +1,101 @@
+{
+  "aborted_focused_attempt": {
+    "before_baseline": true,
+    "exit_codes": {
+      "capture": 1,
+      "cleanup": 0,
+      "engine": 1,
+      "wrapper": 1
+    },
+    "host_load_1m": 150.81,
+    "logical_cores": 15,
+    "mutation_observations": 0,
+    "owned_device_cleanup_completed": true,
+    "result_report_present": false
+  },
+  "actual_kills_credited": 0,
+  "actual_whole_phase_admissions": 0,
+  "bindings": {
+    "packet_artifacts": {
+      "aborted-attempt/campaign.log": "474cc56f66e87fef6dfef76d9eb5cfb39b6458d88b617fad9f025667a8080802",
+      "aborted-attempt/capture-exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "aborted-attempt/capture.stderr": "4a9245aa39e8cf6c0d6aaed078a134eda325d98706944e3dbee332f22716bc42",
+      "aborted-attempt/capture.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "aborted-attempt/cleanup-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "aborted-attempt/engine-pid.txt": "8b8aa33bade6e315ed8cb8ab8cd85318a3b7d52a266523967895f803f60579ab",
+      "aborted-attempt/exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "aborted-attempt/exited-at.txt": "6c0b87ec6d8891e481dfc8553bc9db412bf52fa4517c7cd555e9a27294f41ec8",
+      "aborted-attempt/invocation-input-verification.txt": "18c5cb56e27f985c246713f70f884a72ad3fec2eeb64fbde2fda9e56e71d5ff2",
+      "aborted-attempt/invoked-capture.py": "f52190f738cebc25e1e1abc21727d4567723154ccbf60d75792261c01726542b",
+      "aborted-attempt/launch.sh": "6de03258cbac6b7d9fb2d7ac49ba74586e95c94e40fe9a992f42007aa7c2d6c2",
+      "aborted-attempt/observed-wrapper-exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "aborted-attempt/remaining-owned-device.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "aborted-attempt/seed-appearance.txt": "00be490dace2ce959d7af6676ed67f78d1f9c8a58174447b1d6d96168f386166",
+      "aborted-attempt/seed-boot.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "aborted-attempt/seed-bootstatus.log": "3df5a246870f0ba4c1f9cea2f10efcf44b1522db505347934a9d0f62fbfbfdb5",
+      "aborted-attempt/seed-delete.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "aborted-attempt/seed-shutdown.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "aborted-attempt/seed-text-size.txt": "9bfce334a37bd1bc1d36b0370195b31fe9a9389dd43d0873891a3544ef1140a1",
+      "aborted-attempt/started-at.txt": "cc3b5531c45f37ac194328f1b3e56ec8429876a2c79ab7ffb70817adff69e202",
+      "aborted-attempt/wrapper-pid.txt": "fb0a815fe8534e0ace915a9db11d44167c8a1eb72f330e45cebc0a177e1d9c6d",
+      "raw-fallback-row.json": "2f8ee4bf79bf48c42a8bfaee858a21deeb3b81081ded78eb94d521a8cc1deb84",
+      "sealed-observation.json": "404e91d9d596d4253e5a600525e014e29b6a5751c26145f27a4e380fb33def29",
+      "survivor-proposal.json": "da361757d536be46ddcbe6714e20e4fdd4f8f0623453c908a6e12f75c0223cd4"
+    },
+    "primary_raw_summary_sha256": "3eeb274eec97a67b295593127af91888bf00c6c3edda260ebfd4651abbe38a3b",
+    "primary_raw_tests_sha256": "8ef79e5fc0f4a44be2ccaeb16de5cea71ff2fab9dfaaf710cefbc8ed97590b4d",
+    "reconciliation_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-identity-terminal-review.6VAd1Dk7/reconciliation.json",
+    "reconciliation_sha256": "908f0cfadafaa7705ba272a951747f6e07aa4616b67ef3bc9fbfdfc79d4140f1",
+    "reconciliation_source_sha256": "1a7bba50ca94262c97dd090aeeccfc80439119a0693b42629329c6ce35a135f1"
+  },
+  "component_behavioral_result": "bounded conservative survivor proposal",
+  "contract_assessment": [
+    "D033 and phase execution require strict greater-than-95 percent, complete deduplicated inventories and no infrastructure kills. The component proposes one survivor with zero numerator credit. None of these requirements are relaxed.",
+    "The existing native runbook requires a selector-free full frozen suite for a still-unproven point. The same completed, approved fallback contains a full, selector-free pass on the isolated, deterministic clone of this exact mutant product. Existing noCoverage fallback documents a matching rule for passing mutant suites. Another attempt is unnecessary for the conservative proposal.",
+    "No outcome is inferred from the aborted attempt, and the original flaky and primary observed method failures remain present. This proposal retains a failed primary and a passing repeat as separate observations and makes no equivalence or same-destination repeat claim.",
+    "The amended task preserves review/test pairing, evidence joins, applicable native requirements and whole-phase no-admission. The two different destinations were owned lanes on the same frozen iOS simulator runtime. The passing repeat is bounded to that observed lane and suite."
+  ],
+  "exact_revision": "ddc6aed8df98960e4f055991e1a46d99663d3702",
+  "execution_scope": "Read exact Git bytes and closed vault artifacts. Re-exported original primary XCTest without app build, simulator launch, mutation runs or repository edits.",
+  "findings": [],
+  "phase_scope_complete": false,
+  "phase_score": null,
+  "previous_raw_and_qualified_evidence": {
+    "exact_bound_stock_passed": 29,
+    "full_suite_primary_failed": 2,
+    "full_suite_primary_passed": 27,
+    "full_suite_repeat_passed": 29,
+    "mutation_application": {
+      "build_product_hash": "sha256:f5c9b0588297d07781baa232ddcf6e5449448c70a4baf195154b47347c24ae74",
+      "end": 1530,
+      "file": "Sources/NavigationUI/NavigationStudyView.swift",
+      "line": 48,
+      "original": "false",
+      "replacement": "true",
+      "source_after_hash": "sha256:23b939d1d181e05eb859e12de8958f16b5e18ce0c131bf8fc4c17752a42343ef",
+      "source_before_hash": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+      "start": 1525
+    },
+    "passing_repeat_destination": "platform=iOS Simulator,id=A9DE0DDD-88F6-48E7-AB28-143A7A341F22",
+    "raw_primary_destination": "platform=iOS Simulator,id=43BAF391-689E-4834-A40F-2F346DDAE75E",
+    "raw_repeat_bundle_retained": false,
+    "repeat_mutant_clone": "prd_1b049a152265a27cf830",
+    "selected_suite_passed": 14
+  },
+  "proposed_denominator_entries": 1,
+  "proposed_normalized_result": "survived",
+  "raw_engine_result": "flaky",
+  "role": "independent code reviewer",
+  "scope": [
+    "docs/tasks/P0-05-native-focused-identity.md",
+    "evidence/P0-05-native-focused-identity/README.md",
+    "evidence/P0-05-native-focused-identity/terminal/"
+  ],
+  "verdict": "GREEN",
+  "verification": [
+    "Reconciled all 24 committed artifact hashes and copied launch/cleanup receipts to their closed originals. No new result, valid stock capture or mutation observation was created by the aborted selected attempt.",
+    "Replayed the previously reviewed frozen-source application checker against exact plan digest, isolated build and active mutant product proof. Reconciled original row and copied sealed observation to their parent report and manifest identity and digests.",
+    "Independently read the retained raw primary XCTest and its exact 29 method identities. Verified both failed names, and 27 passed. Validated full selector-free repeat argv, actual zero exit, exact deterministic cloned mutant workspace and 29/29 sealed tests. Raw repeat sandbox files are absent after original cleanup.",
+    "Bound the same prior plan, work unit, run and terminal manifest to earlier independent 29-pass stock proof and pristine digest. The unmodified roster and pristine xctestrun contain no method selector. The repeat and primary remain from the same source/product despite different simulator lanes."
+  ]
+}
