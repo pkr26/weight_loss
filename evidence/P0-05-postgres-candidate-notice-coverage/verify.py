@@ -71,7 +71,8 @@ def reviewed(evidence, name, pins):
     require(review_sha != test_sha and review["revision"] == test["revision"] == revision
             and review["verdict"] == test["verdict"] == "GREEN"
             and review["role"].replace(" ", "_") == "independent_code_review"
-            and test.get("role", "independent_tester") == "independent_tester",
+            and test.get("role", "independent_tester") == "independent_tester"
+            and review.get("component", root.name) == test.get("component", root.name) == root.name,
             "Notice evidence review revision differs")
     archive_sha = report["notice_archive_sha256"]
     records = (review, review, test, test)
