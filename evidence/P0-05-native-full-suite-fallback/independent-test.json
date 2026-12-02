@@ -1,0 +1,221 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "native_audit",
+  "archived": {
+    "README.md": {
+      "bytes": 1073,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/frozen/evidence/P0-05-native-full-suite-fallback/README.md",
+      "sha256": "de95881db7074f4c0a8b2034d9cf8ea858d160ff6bb2e3e6914c2b0b1080433e"
+    },
+    "fallback-plan.json": {
+      "bytes": 11754,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/frozen/evidence/P0-05-native-full-suite-fallback/fallback-plan.json",
+      "sha256": "ecc12d2e9ea6d68456e8206f5abc797b218b3971af3b05dd99d958041ba20e5a"
+    },
+    "full-plan.json.gz": {
+      "bytes": 7542,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/frozen/evidence/P0-05-native-full-suite-fallback/full-plan.json.gz",
+      "sha256": "246ed33709b1c1f9727855d38989574076f1520e7655db7427bd1387bbd43933"
+    },
+    "mutantkit.yml": {
+      "bytes": 730,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/frozen/evidence/P0-05-native-full-suite-fallback/mutantkit.yml",
+      "sha256": "2c02c7caf8f22ce8a9d85ec235368616d077d9e5f9d4bad46f6c3ddb69e380fb"
+    },
+    "prepare.py": {
+      "bytes": 12680,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/frozen/evidence/P0-05-native-full-suite-fallback/prepare.py",
+      "sha256": "1b02e984efd173520fd3c436fe6dd7145bb7d03c34dae383fa42c530a0fc5034"
+    },
+    "runtime.json": {
+      "bytes": 18057,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/frozen/evidence/P0-05-native-full-suite-fallback/runtime.json",
+      "sha256": "b564aee56625e33959c98e5d6c0cbacbaa73fce984679f262a451e6c147dcb26"
+    },
+    "selection.json": {
+      "bytes": 8010,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/frozen/evidence/P0-05-native-full-suite-fallback/selection.json",
+      "sha256": "48f21f84de603db3d265dac4a97c5eb170c35b42cef4c244c6f8ccec3ba149a4"
+    }
+  },
+  "candidate_ids": [
+    "mut_02753abeb94e1c22",
+    "mut_0e2a98617af84ca9",
+    "mut_3038ff33a9a96456",
+    "mut_5df9477a163f6899",
+    "mut_c5c930a571a8a25e",
+    "mut_cabe4d320c1296e5",
+    "mut_e693b770de5dc684",
+    "mut_fb984bd31867ca39"
+  ],
+  "component": "P0-05-native-full-suite-fallback-preflight",
+  "config_template": {
+    "bytes": 715,
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/frozen/config/mutation-plan.P0-native-fallback.yml",
+    "sha256": "af6fa101e860b9f04840bfa6959efdd8e8bd7e8edc638dd6768a83bc5dab832c"
+  },
+  "counts": {
+    "fallback_points": 8,
+    "full_plan_points": 67,
+    "method_count": 29,
+    "source_files": 22
+  },
+  "exact_parent_outcomes": {
+    "mut_02753abeb94e1c22": "flaky",
+    "mut_0e2a98617af84ca9": "infrastructureFailure",
+    "mut_3038ff33a9a96456": "survived",
+    "mut_5df9477a163f6899": "survived",
+    "mut_c5c930a571a8a25e": "noCoverage",
+    "mut_cabe4d320c1296e5": "survived",
+    "mut_e693b770de5dc684": "survived",
+    "mut_fb984bd31867ca39": "survived"
+  },
+  "findings": [],
+  "focused_checks": 30,
+  "focused_passed": 30,
+  "frozen_app_revision": "20575840daedb99fd160d3f7749888261ead332a",
+  "frozen_native_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "material_checks": [
+    {
+      "detail": null,
+      "match": true,
+      "name": "committed compressed source plan and all original selection artifacts byte-identical to frozen lead preflight"
+    },
+    {
+      "detail": null,
+      "match": true,
+      "name": "fresh independent planner replay differs only by timestamp, owned local source path and its two resulting raw digests"
+    },
+    {
+      "detail": null,
+      "match": true,
+      "name": "exact frozen native Git object and independent extraction have 22 hashed source files"
+    },
+    {
+      "detail": {
+        "earlyAbortSelectedTests": "false",
+        "incrementalBuild": "true",
+        "measureCoverage": "false",
+        "profile": "reference",
+        "profileCoverageSkip": "false",
+        "retestKilledMutants": "true",
+        "selectCoveringTests": "false",
+        "simulatorPool": "true",
+        "strategy": "isolated",
+        "workers": "2"
+      },
+      "match": true,
+      "name": "fallback reference options supply no test selectors, coverage and method skipping inactive; Debug scheme has sole target and real 29 method roster"
+    },
+    {
+      "detail": null,
+      "match": true,
+      "name": "full fresh identity and ordered eight-case subset reproduce exactly, all prior outcomes and 67 points preserved"
+    },
+    {
+      "detail": {
+        "state": "Shutdown"
+      },
+      "match": true,
+      "name": "pinned CLI valid with only explicit target warning, both verifier matches and owned simulator remained shut down"
+    }
+  ],
+  "original_test_receipt": [
+    {
+      "bytes": 11998,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-1c71480.wla5xLG0/native-audit-test.json",
+      "sha256": "bcbcedf89ce7d80882e476d40f3c04b4c8bf7bcb343da2157a1d1b4e45cd8c2a"
+    }
+  ],
+  "phase_score": null,
+  "plan_id": "plan_a4155cb1b0d67fc3",
+  "resolved_seed_shutdown": true,
+  "revision": "4bc202307b31c28a6d4359a974d1cd286efc4099",
+  "role": "independent_tester",
+  "scope": "Preflight only. Real pinned planner/config/full and scoped verifier. No simulator boot, mutations, reconfiguration, repository edits or admissions.",
+  "scope_is_full_debug_scheme": true,
+  "test_artifacts": {
+    "controls.json": {
+      "bytes": 6711,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/controls.json",
+      "sha256": "ac32ee72d48f5ef959f86d7c53f0716ffe48a734fbee3de6a96f34f628e11afe"
+    },
+    "controls.log": {
+      "bytes": 37,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/controls.log",
+      "sha256": "724c00ceee63aea189a97cf133f1298913bf47e938a013f64b802b3fe8f3d366"
+    },
+    "controls.py": {
+      "bytes": 11085,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/controls.py",
+      "sha256": "494d3cb31e5850ffe5047d2a15325f8871ed2aca0ff702b29ca710ccad7fc795"
+    },
+    "controls.stderr": {
+      "bytes": 714,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/controls.stderr",
+      "sha256": "7326cdc2b367cb1a69224f6311dcbdd0bb460ca7d05ffe6c5a3d4533fab994da"
+    },
+    "devices-after.json": {
+      "bytes": 9614,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/devices-after.json",
+      "sha256": "0cc5e740e126935819e04993eae747a0377ab4262deedaf8de3d1821f8cfb297"
+    },
+    "devices-before.json": {
+      "bytes": 9614,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/devices-before.json",
+      "sha256": "0cc5e740e126935819e04993eae747a0377ab4262deedaf8de3d1821f8cfb297"
+    },
+    "exact-tool-sha256.txt": {
+      "bytes": 171,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/exact-tool-sha256.txt",
+      "sha256": "4cf67da182a8af4eec99919b55dd5aab9ffba79e24bd6dbc7f30c18d24beb7d1"
+    },
+    "independent-reconstruction.json": {
+      "bytes": 2180,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/independent-reconstruction.json",
+      "sha256": "9012a85fb329205209ce8d706d98d89a42e7ea39972e8af1c52d4a9358d364b0"
+    },
+    "independent.log": {
+      "bytes": 66,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/independent.log",
+      "sha256": "37cd1716173b037c9d75052266a6616478f154dfeee222838e25eab497686680"
+    },
+    "independent.py": {
+      "bytes": 9380,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/independent.py",
+      "sha256": "25f28694fd810119f477037d691c5639c3c42f22de0def0a48e41121b5436f93"
+    },
+    "plan.stderr": {
+      "bytes": 119,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/plan.stderr",
+      "sha256": "bd7e156aee3eaeccf843252726a13f67260495cc400b4019f1a95b42bbff7ca5"
+    },
+    "plan.stdout": {
+      "bytes": 593,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/plan.stdout",
+      "sha256": "d0b2c03da80a0f6a4b14d5fb13e1b793440b21402654c6c4172dca109256e454"
+    },
+    "prepare.stderr": {
+      "bytes": 119,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/prepare.stderr",
+      "sha256": "bd7e156aee3eaeccf843252726a13f67260495cc400b4019f1a95b42bbff7ca5"
+    },
+    "replay.exit": {
+      "bytes": 2,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/replay.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "replayed-selection.json": {
+      "bytes": 8010,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/replayed-selection.json",
+      "sha256": "ff6b66b2c87248bfb0510a4fa711f4a0daaf2fce62b3fdb051fe805b765e3192"
+    },
+    "tool-version.txt": {
+      "bytes": 119,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-4bc2023.hwVdnFlz/tool-version.txt",
+      "sha256": "3a594793e98809fd38119611b940839f294a9c1979461da77dc24dfa598e7dae"
+    }
+  },
+  "verdict": "GREEN",
+  "work_unit_id": "a68c77bea88a9686"
+}

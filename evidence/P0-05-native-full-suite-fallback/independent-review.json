@@ -1,0 +1,96 @@
+{
+  "actual_MutantKit_plan_compatibility": "New scratch 67 and 8 plans match the archived corresponding plans except expected creation time and project path differences. Pinned config and both verifier replays succeed. The expected empty target warning remains.",
+  "agent": "/root/execution_review",
+  "component": "P0-05-native-full-suite-fallback",
+  "findings": [],
+  "git_tree": "cf995ecebbf9edefa4ee35433a37dd2730b2967c",
+  "negative_controls": {
+    "config-only-selector": {
+      "actual_scoped_verify_reached": false,
+      "diagnostic": "Resolved fallback configuration differs",
+      "exception": "ValueError"
+    },
+    "dangling-published-alias": {
+      "actual_scoped_verify_reached": false,
+      "diagnostic": "Fallback plan already exists",
+      "exception": "ValueError"
+    },
+    "invalid-frozen-archive": {
+      "actual_scoped_verify_reached": false,
+      "diagnostic": "truncated header",
+      "exception": "ReadError"
+    },
+    "publication-race": {
+      "actual_scoped_verify_reached": true,
+      "diagnostic": "[Errno 17] File exists: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-final-review.lsyfdTCc/publication-race/tmptocvhiai/fallback-plan.json' -> '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-final-review.lsyfdTCc/publication-race/fallback-plan.json'",
+      "exception": "FileExistsError"
+    },
+    "verify-invalid": {
+      "actual_scoped_verify_reached": true,
+      "diagnostic": "Fallback plan verification did not close",
+      "exception": "ValueError"
+    },
+    "verify-timeout": {
+      "actual_scoped_verify_reached": true,
+      "diagnostic": "Command 'verify' timed out after 30 seconds",
+      "exception": "TimeoutExpired"
+    },
+    "wrong-frozen-file": {
+      "actual_scoped_verify_reached": false,
+      "diagnostic": "Fallback source differs from the frozen Git archive",
+      "exception": "ValueError"
+    }
+  },
+  "prior_red": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-independent-review.2It4anVb/independent-code-review.json",
+    "sha256": "69189bab497218a2a79504334abf33dfaaca24488a7624f85b55771127534326"
+  },
+  "proof": {
+    "admitted_outcomes": 0,
+    "coordinated_selector_rejected_by_exact_prepare": true,
+    "fallback_count": 8,
+    "frozen_test_methods": 29,
+    "full_mutation_count": 67,
+    "matching_frozen_files": 22,
+    "outcomes": {
+      "mut_02753abeb94e1c22": "flaky",
+      "mut_0e2a98617af84ca9": "infrastructureFailure",
+      "mut_3038ff33a9a96456": "survived",
+      "mut_5df9477a163f6899": "survived",
+      "mut_c5c930a571a8a25e": "noCoverage",
+      "mut_cabe4d320c1296e5": "survived",
+      "mut_e693b770de5dc684": "survived",
+      "mut_fb984bd31867ca39": "survived"
+    },
+    "phase_score": null,
+    "pinned_source_archive_sha256": "f9551ff76f2ca09123b43d275d48932477750bf947d751efb0c498eff9e8d1a1",
+    "plan_id": "plan_a4155cb1b0d67fc3",
+    "work_unit_id": "a68c77bea88a9686"
+  },
+  "review_artifacts_sha256": {
+    "altered-selector/exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "altered-selector/full-plan.json": "3831df6454d70cc93af2391bbc3f1ff6bb1097e5f69c9cfa6539156122d21f82",
+    "altered-selector/mutantkit.yml": "deceaa280ea12953745f62fa4838020d005fd9260bf8cbcc7f71f3b1a19ea2ee",
+    "altered-selector/prepare.stderr": "4dba4e552f5a1b83372ac0bc59393113e7eb0d3f0e8d809b78d75ad6293a51e8",
+    "altered-template.yml": "393a96bc56f74e961053c07027210f6357335f099fb43965f0d5d49604745ef7",
+    "evidence/P0-05-native-full-suite-fallback/fallback-plan.json": "ecc12d2e9ea6d68456e8206f5abc797b218b3971af3b05dd99d958041ba20e5a",
+    "evidence/P0-05-native-full-suite-fallback/full-plan.json.gz": "246ed33709b1c1f9727855d38989574076f1520e7655db7427bd1387bbd43933",
+    "evidence/P0-05-native-full-suite-fallback/prepare.py": "1b02e984efd173520fd3c436fe6dd7145bb7d03c34dae383fa42c530a0fc5034",
+    "evidence/P0-05-native-full-suite-fallback/selection.json": "48f21f84de603db3d265dac4a97c5eb170c35b42cef4c244c6f8ccec3ba149a4",
+    "independent-proof.json": "99318e0e1a7be7596233d84d1727f2f009b79e2c24b3d5d0c35edeb86cf4e6b4",
+    "independent-proof.py": "5dc66a92bf5fe887068003cddd7bd7a1dc2a8a475adce268b450ec27d4ac5b5b",
+    "positive/fallback-plan.json": "60c89513f3bdfb39ee9b7b6a113711f02901184626a32af4d3b9aad2e224c19d",
+    "positive/full-plan.json": "afdd6df2ea960f25c40c80da5917136ef1ee09578bc9ecddbb9959afd94e4dc0",
+    "positive/mutantkit.yml": "2c02c7caf8f22ce8a9d85ec235368616d077d9e5f9d4bad46f6c3ddb69e380fb",
+    "positive/selection.json": "8c5acda712ae22a536dd6db6223434f473d347fb640791ad7e0111b6ae0ab85d",
+    "preflight-rejection-controls.json": "6db413237425c5ae24058aa6c83b212875ef8b02db7a18a3eb18d3861c943262",
+    "preflight-rejection-controls.py": "85ce01267d23f925e3c5f78b2df1641bf7695c68829490bdc811236590df4af7",
+    "pristine-template.yml": "af6fa101e860b9f04840bfa6959efdd8e8bd7e8edc638dd6768a83bc5dab832c"
+  },
+  "revision": "4bc202307b31c28a6d4359a974d1cd286efc4099",
+  "role": "independent_code_review",
+  "scope": "Native fallback input preflight. No simulator start, build, campaign run, runtime assertion admission or phase score.",
+  "selector_control": "Original coordinated local template plus selection YAML, with genuine freshly planned work unit, now rejected by exact template hash before publication. Resolved-only selector also refused.",
+  "utc": "2026-12-02T06:42:47+00:00",
+  "verdict": "GREEN"
+}
