@@ -1,6 +1,7 @@
 """Retain complete test output from the unchanged frozen Python mutation runner."""
 
 import argparse
+from base64 import b64decode, b64encode
 from hashlib import sha1, sha256
 import json
 from pathlib import Path
@@ -137,7 +138,8 @@ def attach(runner, output, observer=None):
                     require(not receipt.is_symlink() and not receipt.parent.is_symlink()
                             and location.parent.parent == Path(gettempdir()).resolve(strict=True),
                             "The runner's temporary unittest receipt differs")
-                    status["unittest_receipt"] = direct_file(location).read_text()
+                    raw = direct_file(location).read_bytes()
+                    status["unittest_receipt"] = b64encode(raw).decode("ascii")
             with (output / f"{key}.json").open("x") as receipt:
                 receipt.write(json.dumps(status, sort_keys=True, allow_nan=False) + "\n")
 
@@ -167,9 +169,11 @@ def verify_observations(logs, report, command, observer, runner):
         actual_receipt = record["unittest_receipt"]
         receipt, invalid_receipt = None, False
         if actual_receipt is not None:
+            raw = b64decode(actual_receipt, validate=True)
+            require(b64encode(raw).decode("ascii") == actual_receipt, "The recorded raw unittest bytes differ")
             try:
-                receipt = json.loads(actual_receipt)
-            except json.JSONDecodeError:
+                receipt = json.loads(raw.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
                 invalid_receipt = True
         identity = record["candidate"]
         if key == "baseline":

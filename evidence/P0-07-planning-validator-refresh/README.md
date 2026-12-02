@@ -7,8 +7,8 @@ also covers the paths that the validator checks for existence.
 
 The recorder invokes the unchanged frozen runner and retains the full
 merged stdout and stderr for the baseline and each candidate. It also
-retains the unittest process's original receipt alongside the command,
-workspace, exit code and output digest.
+retains the unittest process's original receipt bytes in base64
+alongside the command, workspace, exit code and output digest.
 The full logs support independent inspection for nested subprocess
 timeouts, setup failures and other infrastructure errors. The runner's
 raw classifications remain available for comparison.

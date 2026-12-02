@@ -17,8 +17,10 @@
     "original unittest bytes and authentic labeled concurrent transcripts reconcile",
     "genuine setup failure with matching exit cannot be relabeled killed",
     "rewritten report receipt differs from the original test receipt",
-    "complete-then-timeout retained exact original receipt under timeout",
-    "partial-json retained exact original receipt under infrastructure_error"
+    "complete-then-timeout retained byte-exact original receipt under timeout",
+    "partial-json retained byte-exact original receipt under infrastructure_error",
+    "nonutf8 retained byte-exact original receipt under infrastructure_error",
+    "crlf retained byte-exact original receipt under passed"
   ],
   "only_observer_smoke": true,
   "phase_score": null,
