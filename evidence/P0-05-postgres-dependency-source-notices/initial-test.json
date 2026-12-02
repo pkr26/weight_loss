@@ -1,0 +1,258 @@
+{
+  "agent": "native_audit",
+  "artifact_sha256": {
+    "keyutils_nar": "29213c486f7c0dbd2c0d75e80e963257eeff17617fdacdbd644c4f1ad8c5faa7",
+    "report": "a84033b5eed2e1ea0edc41548680bca6b8d77d6f3a33e4f63a242fb8abfbe688",
+    "verifier": "6eba2cda4aec22a631975a2ec067928252279c8b2050edc4a5fa0acfdb0fef0b"
+  },
+  "checks": [
+    "exact Git commit and four bounded component blobs",
+    "documented exact isolated CLI byte-identical to committed report",
+    "old four verified source scopes bind exact three child outputs, fourth out of scope",
+    "all four prior report/review/test triplets independently anchored at exact Git revisions",
+    "libxml2: exact owner/recipe/survey and independent source NAR and notice bytes",
+    "zstd: exact owner/recipe/survey and independent source NAR and notice bytes",
+    "keyutils: exact owner/recipe/survey and independent source NAR and notice bytes",
+    "six source and child recipe signed fingerprints independently verify in CryptoKit and false message rejects",
+    "three current and earlier recipe paths remain separate, registered derivers and installed claims remain empty",
+    "bounded positive direct notice recognizers accept untouched Keyutils tar identities"
+  ],
+  "findings": [
+    "Keyutils same-byte input via symlinked ancestor",
+    "same-byte reviewed libxml2 subtree via evidence ancestor symlink"
+  ],
+  "native_fallback_access": false,
+  "negative_controls": {
+    "Keyutils directory instead of file": {
+      "diagnostic": "[Errno 21] Is a directory: 4",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "Keyutils empty file": {
+      "diagnostic": "Invalid evidence file empty",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "Keyutils leaf symlink": {
+      "diagnostic": "[Errno 62] Too many levels of symbolic links: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-independent-1b9d4d5.H91YOD01/tmpqex__qj2/symlink.gz'",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "Keyutils missing file": {
+      "diagnostic": "[Errno 2] No such file or directory: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-independent-1b9d4d5.H91YOD01/tmpqex__qj2/missing'",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "Keyutils nonblocking FIFO": {
+      "diagnostic": "Invalid evidence file fifo",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "Keyutils same-byte input via symlinked ancestor": {
+      "byte_identical": true,
+      "diagnostic": "",
+      "result": "accepted_invalid",
+      "return_code": 0
+    },
+    "Keyutils same-length corruption": {
+      "diagnostic": "Reviewed evidence bytes differ at same-length.gz",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "Keyutils wrong file digest": {
+      "diagnostic": "Reviewed evidence bytes differ at wrong.gz",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "Keyutils wrong signed NAR SHA": {
+      "diagnostic": "Observed bytes and signed NAR identity differ",
+      "result": "rejected"
+    },
+    "Keyutils wrong signed NAR size": {
+      "diagnostic": "Observed bytes and signed NAR identity differ",
+      "result": "rejected"
+    },
+    "boolean signed NAR size": {
+      "diagnostic": "Candidate source output differs for keyutils",
+      "result": "rejected"
+    },
+    "changed Keyutils reviewed source report": {
+      "diagnostic": "Reviewed evidence bytes differ at verification.json",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "changed dependency recipe report": {
+      "diagnostic": "Reviewed evidence bytes differ at verification.json",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "changed independent Keyutils tester receipt": {
+      "diagnostic": "Reviewed evidence bytes differ at independent-test.json",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "changed libxml2 copyright bytes": {
+      "diagnostic": "Reviewed evidence bytes differ at Copyright",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "changed reviewer transaction": {
+      "diagnostic": "Reviewed evidence bytes differ at independent-review.json",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "changed transitive reviewed coverage helper": {
+      "diagnostic": "Reviewed evidence bytes differ at verify.py",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "changed zstd reviewed notice archive bytes": {
+      "diagnostic": "Reviewed evidence bytes differ at source-notices.tar.gz",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "duplicate exact source notice member": {
+      "diagnostic": "Keyutils source notice member inventory differs",
+      "result": "rejected"
+    },
+    "duplicate required notice inventory": {
+      "diagnostic": "Keyutils retained source notice paths differ",
+      "result": "rejected"
+    },
+    "exact libxml2 notice via leaf symlink": {
+      "diagnostic": "[Errno 62] Too many levels of symbolic links: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-independent-1b9d4d5.H91YOD01/tmpqex__qj2/frozen/evidence/P0-05-postgres-libxml2-source-exception/Copyright'",
+      "result": "rejected",
+      "return_code": 1
+    },
+    "false owner label": {
+      "diagnostic": "Candidate source output differs for keyutils",
+      "result": "rejected"
+    },
+    "inactive candidate": {
+      "diagnostic": "Candidate source output differs for keyutils",
+      "result": "rejected"
+    },
+    "invent registered deriver": {
+      "diagnostic": "Candidate source output differs for keyutils",
+      "result": "rejected"
+    },
+    "libxml2 wrong signed NAR SHA": {
+      "diagnostic": "Observed bytes and signed NAR identity differ",
+      "result": "rejected"
+    },
+    "libxml2 wrong signed NAR size": {
+      "diagnostic": "Observed bytes and signed NAR identity differ",
+      "result": "rejected"
+    },
+    "missing source notice member": {
+      "diagnostic": "Keyutils source archive lacks a retained notice",
+      "result": "rejected"
+    },
+    "same-byte reviewed libxml2 subtree via evidence ancestor symlink": {
+      "byte_identical": true,
+      "diagnostic": "",
+      "result": "accepted_invalid",
+      "return_code": 0
+    },
+    "same-length altered source notice member": {
+      "diagnostic": "Keyutils original source notice differs",
+      "result": "rejected"
+    },
+    "selected source notice member as FIFO": {
+      "diagnostic": "Keyutils source notice member inventory differs",
+      "result": "rejected"
+    },
+    "selected source notice member as symlink": {
+      "diagnostic": "Keyutils source notice member inventory differs",
+      "result": "rejected"
+    },
+    "typed active alias": {
+      "diagnostic": "Candidate source output differs for keyutils",
+      "result": "rejected"
+    },
+    "wrong source SHA": {
+      "diagnostic": "Candidate source output differs for keyutils",
+      "result": "rejected"
+    },
+    "wrong source input recipe": {
+      "diagnostic": "Candidate source output differs for keyutils",
+      "result": "rejected"
+    },
+    "wrong source label": {
+      "diagnostic": "Candidate source output differs for keyutils",
+      "result": "rejected"
+    },
+    "wrong source mode": {
+      "diagnostic": "Candidate source output differs for keyutils",
+      "result": "rejected"
+    },
+    "zstd wrong signed NAR SHA": {
+      "diagnostic": "Observed bytes and signed NAR identity differ",
+      "result": "rejected"
+    },
+    "zstd wrong signed NAR size": {
+      "diagnostic": "Observed bytes and signed NAR identity differ",
+      "result": "rejected"
+    }
+  },
+  "network_access": false,
+  "notice_count": 5,
+  "observations": {
+    "keyutils": {
+      "flat_compressed_bytes": 137022,
+      "flat_compressed_sha256": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4",
+      "nar": {
+        "hash": "sha256:29213c486f7c0dbd2c0d75e80e963257eeff17617fdacdbd644c4f1ad8c5faa7",
+        "size": 137136
+      },
+      "new_recipe": "/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv",
+      "notice_digests": {
+        "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4/keyutils-1.6.3/LICENCE.GPL": "f46409d4822b2457b39bbd0e7881eecb396130eb8320b7748fa7e9488970aa6d",
+        "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4/keyutils-1.6.3/LICENCE.LGPL": "0d15593e3a8ad90917f8509b5ac1e4b5e5d196434a68029aa9dc0858a4a4c521"
+      },
+      "prior_recipe": "/nix/store/lkkzb8ybhp5jjgvb04b13n68i51lxwd9-keyutils-1.6.3.tar.gz.drv",
+      "published_deriver_hint": null,
+      "source_path": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+      "tree_members": 265
+    },
+    "libxml2": {
+      "flat_compressed_bytes": 2952695,
+      "flat_compressed_sha256": "0a5ebf8fa131585748d661ae692503483aff39d9b29b6c4b342cd80d422f246c",
+      "nar": {
+        "hash": "sha256:1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4",
+        "size": 20824848
+      },
+      "new_recipe": "/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv",
+      "notice_digests": {
+        "Copyright": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+      },
+      "prior_recipe": "/nix/store/7mclz9l3b9jc5b8fkw0m6mvcbsgnfrc9-source.drv",
+      "published_deriver_hint": "/nix/store/az5akmzxgqfjzh1pksm030b77yb1glms-source.drv",
+      "source_path": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+      "tree_members": 3961
+    },
+    "zstd": {
+      "flat_compressed_bytes": 2451884,
+      "flat_compressed_sha256": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+      "nar": {
+        "hash": "sha256:b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e",
+        "size": 8501088
+      },
+      "new_recipe": "/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv",
+      "notice_digests": {
+        "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e/zstd-1.5.7/COPYING": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+        "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e/zstd-1.5.7/LICENSE": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+      },
+      "prior_recipe": "/nix/store/avpfazgl0c0xlmi5n88z00j495pkrhks-source.drv",
+      "published_deriver_hint": "/nix/store/qvlhpkds0iks1m6yyvh05kni89vm016z-source.drv",
+      "source_path": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+      "tree_members": 743
+    }
+  },
+  "owner_count": 3,
+  "repo_edits": false,
+  "revision": "1b9d4d52eed187160f4a568e66fb7ac9aee9bff0",
+  "role": "independent_tester",
+  "scope": "P0-05 PostgreSQL dependency source notices only",
+  "verdict": "RED"
+}

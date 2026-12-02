@@ -1,0 +1,135 @@
+{
+  "base": "116885a",
+  "candidate_artifacts_sha256": {
+    "docs/tasks/P0-05-postgres-dependency-source-notices.md": "c99d41a5a3d24bc731f551b31de8b2a3aeb6a5dea363f811f5b36f10bf9fb07d",
+    "evidence/P0-05-postgres-dependency-source-notices/README.md": "58879ab88b24dd3c0f503ac43b1c7a8d445f7abcb0b1aed2b9ae1fe5a16498ef",
+    "evidence/P0-05-postgres-dependency-source-notices/verification.json": "a84033b5eed2e1ea0edc41548680bca6b8d77d6f3a33e4f63a242fb8abfbe688",
+    "evidence/P0-05-postgres-dependency-source-notices/verify.py": "6eba2cda4aec22a631975a2ec067928252279c8b2050edc4a5fa0acfdb0fef0b"
+  },
+  "component": "P0-05-postgres-dependency-source-notices",
+  "findings": [],
+  "independent_source_identity": {
+    "crypto": [
+      {
+        "id": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+        "valid": true
+      },
+      {
+        "id": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+        "valid": true
+      },
+      {
+        "id": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+        "valid": true
+      },
+      {
+        "id": "tampered-length-control",
+        "valid": false
+      }
+    ],
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-review.qFeWLgF4/independent-source-identity.json",
+    "sha256": "402bed8e44e65edb19bc35481978180cef1fe82ee12637e4c7a89598e6f3a788",
+    "source_nars": {
+      "keyutils": {
+        "hash": "sha256:29213c486f7c0dbd2c0d75e80e963257eeff17617fdacdbd644c4f1ad8c5faa7",
+        "size": 137136
+      },
+      "libxml2": {
+        "hash": "sha256:1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4",
+        "size": 20824848
+      },
+      "zstd": {
+        "hash": "sha256:b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e",
+        "size": 8501088
+      }
+    }
+  },
+  "limits": [
+    "The authenticated source association supplies no installed build, applied patch, or linked notice attribution. All three stay null.",
+    "Registered derivers remain null and published deriver hints remain distinct from signed fields and local recipe identity.",
+    "Public Suffix List is handled by its separately reviewed component.",
+    "No external requests, simulator work, live fallback I/O or repository edits. This receipt covers the exact committed code and excludes later uncommitted work."
+  ],
+  "negative_controls": [
+    {
+      "negative_control": "same-size archive byte changed",
+      "returncode": 1,
+      "stderr": "Reviewed evidence bytes differ at changed-keyutils.tar.gz",
+      "stdout_empty": true
+    },
+    {
+      "negative_control": "same-byte symlink",
+      "returncode": 1,
+      "stderr": "[Errno 62] Too many levels of symbolic links: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-review.qFeWLgF4/symlink-keyutils.tar.gz'",
+      "stdout_empty": true
+    },
+    {
+      "negative_control": "FIFO",
+      "returncode": 1,
+      "stderr": "Invalid evidence file fifo-keyutils.tar.gz",
+      "stdout_empty": true
+    },
+    {
+      "negative_control": "over-size regular input",
+      "returncode": 1,
+      "stderr": "Invalid evidence file oversize-keyutils.tar.gz",
+      "stdout_empty": true
+    },
+    {
+      "error": "Reviewed evidence bytes differ at independent-review.json",
+      "in_memory": true,
+      "negative_control": "P0-05-postgres-dependency-source-recipes/independent-review.json"
+    },
+    {
+      "error": "Reviewed evidence bytes differ at Copyright",
+      "in_memory": true,
+      "negative_control": "P0-05-postgres-libxml2-source-exception/Copyright"
+    },
+    {
+      "error": "Reviewed evidence bytes differ at source-notices.tar.gz",
+      "in_memory": true,
+      "negative_control": "P0-05-postgres-recovered-recursive-notices/source-notices.tar.gz"
+    },
+    {
+      "error": "Reviewed evidence bytes differ at independent-test.json",
+      "in_memory": true,
+      "negative_control": "P0-05-postgres-flat-source-notices/independent-test.json"
+    }
+  ],
+  "reviewed": [
+    "Matched each output path, hash mode and source hash to the current authenticated child recipe and to earlier independently reviewed source evidence with exact revision, digest and role bindings.",
+    "Computed independent recursive NARs from actual retained root-stripped libxml2 and zstd upstream tar members, then matched signed store path, NAR SHA-256, size and empty references. Libxml2 retains its earlier fixed hash without safe origin classification.",
+    "Hashed the 137,022-byte original Keyutils gzip archive as a flat output, and independently computed the canonical 137,136-byte nonexecutable regular-file NAR with a distinct digest. The NAR matches signed store path, hash and size.",
+    "Compared all five raw notices in the upstream archives with the prior reviewed retained artifacts including contents, byte sizes, digests, and paths.",
+    "Verified three Ed25519 source signatures with the previously reviewed CryptoKit helper and rejected a changed NAR-length fingerprint.",
+    "Input handling rejects oversized, symbolic-link or nonregular objects and altered pinned report, tests, notices or archive bytes."
+  ],
+  "revision": "1b9d4d52eed187160f4a568e66fb7ac9aee9bff0",
+  "role": "independent_code_review",
+  "scope_files": [
+    "docs/tasks/P0-05-postgres-dependency-source-notices.md",
+    "evidence/P0-05-postgres-dependency-source-notices/README.md",
+    "evidence/P0-05-postgres-dependency-source-notices/verification.json",
+    "evidence/P0-05-postgres-dependency-source-notices/verify.py"
+  ],
+  "verdict": "GREEN",
+  "verification": {
+    "byte_identical": true,
+    "command": [
+      "python3",
+      "-I",
+      "-B",
+      "-S",
+      "-c",
+      "import sys; path=sys.argv[1]; sys.argv=sys.argv[1:]; env={\"__name__\":\"__main__\",\"__file__\":path}; exec(compile(sys.stdin.buffer.read(),path,\"exec\"),env)",
+      "/Users/tim/Desktop/zero/weight_loss/evidence/P0-05-postgres-dependency-source-notices/verify.py",
+      "--keyutils-archive",
+      "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-notices.HW8eTgqY/archives/a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+    ],
+    "exit": 0,
+    "script_source": "git show 1b9d4d52eed187160f4a568e66fb7ac9aee9bff0:evidence/P0-05-postgres-dependency-source-notices/verify.py",
+    "sha256": "a84033b5eed2e1ea0edc41548680bca6b8d77d6f3a33e4f63a242fb8abfbe688",
+    "source_notices": 5,
+    "sources": 3
+  }
+}

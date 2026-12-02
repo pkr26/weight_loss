@@ -1,0 +1,213 @@
+{
+  "independent_signature_check": {
+    "command": [
+      "/usr/bin/swift",
+      "-module-cache-path",
+      "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-review.qFeWLgF4/swift-module-cache",
+      "/Users/tim/Desktop/zero/weight_loss/evidence/P0-05-postgres-cached-recipes/check-signatures.swift"
+    ],
+    "result": [
+      {
+        "id": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+        "valid": true
+      },
+      {
+        "id": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+        "valid": true
+      },
+      {
+        "id": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+        "valid": true
+      },
+      {
+        "id": "tampered-length-control",
+        "valid": false
+      }
+    ]
+  },
+  "source_reads": {
+    "keyutils": {
+      "archive_bytes": 137022,
+      "archive_sha256": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4",
+      "nar": {
+        "hash": "sha256:29213c486f7c0dbd2c0d75e80e963257eeff17617fdacdbd644c4f1ad8c5faa7",
+        "size": 137136
+      },
+      "notices": [
+        {
+          "artifact": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4/keyutils-1.6.3/LICENCE.GPL",
+          "bytes": 17997,
+          "original_path": "keyutils-1.6.3/LICENCE.GPL",
+          "sha256": "f46409d4822b2457b39bbd0e7881eecb396130eb8320b7748fa7e9488970aa6d"
+        },
+        {
+          "artifact": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4/keyutils-1.6.3/LICENCE.LGPL",
+          "bytes": 26450,
+          "original_path": "keyutils-1.6.3/LICENCE.LGPL",
+          "sha256": "0d15593e3a8ad90917f8509b5ac1e4b5e5d196434a68029aa9dc0858a4a4c521"
+        }
+      ],
+      "original_archive": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-notices.HW8eTgqY/archives/a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4",
+      "receipt_bindings": {
+        "notice": {
+          "input_receipts": {
+            "independent-review.json": {
+              "role": "independent code review",
+              "scope": "Offline source archive notice inventory and verification only. No downloads, source execution, or delivery/license conclusion.",
+              "sha256": "30594e101603258306051ef5a513371467f63bb62b38b5f27392cf4d8965f0e4",
+              "test_kind": null
+            },
+            "independent-test.json": {
+              "role": null,
+              "scope": "P0-05 PostgreSQL flat-source upstream notice evidence",
+              "sha256": "b8db3b3391799f4ac597968cdeb881dbbd4bb568dfcc38fa0a08a27f4de148aa",
+              "test_kind": null
+            },
+            "verification.json": "ef47ecb0b062158bcc6d7f6754d05efd3c655703db8b17480e1521825c4b6693"
+          },
+          "revision": "6cc5af851070dd8a4b974c3564810fc846b3d0f0"
+        },
+        "recipe": {
+          "input_receipts": {
+            "independent-review.json": {
+              "role": "independent_code_review",
+              "scope": "The exact image, witnessed cache descriptors and four compressed child recipe objects. No source archives or trees, installed build attribution, or distribution clearance.",
+              "sha256": "b37ef9e5504e6679c50263acffe7c9f408edebe5a46bfe646b7370badd70ca30",
+              "test_kind": null
+            },
+            "independent-test.json": {
+              "role": "independent_tester",
+              "scope": "Exact frozen offline replay and private fixtures. No new cache network queries, repo edits, native artifacts, source tar bytes or installed claims.",
+              "sha256": "479c7f91f15b4535f70955ad48a6ca7c0c1460fbcdcdc4ffe0e8de1023a0e110",
+              "test_kind": null
+            },
+            "verification.json": "ec561d8a7c331bbaa7eb3d8918135c1553d1253cb28d35fb8030953781434823"
+          },
+          "revision": "b3ce4871f7334a8563e461a8c2a33afdb0e89f4c"
+        }
+      },
+      "signed_fingerprint": "1;/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz;sha256:19zsqpc1lksccjywvnkzc4bzzvjp6ab0xs3m1lnbs3bwdx43q899;137136;",
+      "tar_members": 265
+    },
+    "libxml2": {
+      "archive_bytes": 2952695,
+      "archive_sha256": "0a5ebf8fa131585748d661ae692503483aff39d9b29b6c4b342cd80d422f246c",
+      "nar": {
+        "hash": "sha256:1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4",
+        "size": 20824848
+      },
+      "notices": [
+        {
+          "artifact": "Copyright",
+          "bytes": 1314,
+          "original_path": "libxml2-v2.15.1/Copyright",
+          "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+        }
+      ],
+      "original_archive": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-source.thtUijrv/declared_archive.body",
+      "receipt_bindings": {
+        "notice": {
+          "input_receipts": {
+            "independent-review.json": {
+              "role": "independent_code_review",
+              "scope": null,
+              "sha256": "399e16331a3a8b26d8f55d18d5aa2ab04965b3bff212e63a5fddc2ffe5f459a7",
+              "test_kind": null
+            },
+            "independent-test.json": {
+              "role": null,
+              "scope": "P0-05-postgres-libxml2-source-exception",
+              "sha256": "4238120ceb126dc0728724c1cfd46cfdbb9fa68ec21f49810ff0823fdb9974aa",
+              "test_kind": "independent testing on read-only exact Git archive"
+            },
+            "verification.json": "222c8db6d724d2f51a454edfa28c97670d78e924239fa555a28e9ac47cd1bb9f"
+          },
+          "revision": "6aa334da8b3e79b7e781f65c69f4a1ed71ae8970"
+        },
+        "recipe": {
+          "input_receipts": {
+            "independent-review.json": {
+              "role": "independent_code_review",
+              "scope": "The exact image, witnessed cache descriptors and four compressed child recipe objects. No source archives or trees, installed build attribution, or distribution clearance.",
+              "sha256": "b37ef9e5504e6679c50263acffe7c9f408edebe5a46bfe646b7370badd70ca30",
+              "test_kind": null
+            },
+            "independent-test.json": {
+              "role": "independent_tester",
+              "scope": "Exact frozen offline replay and private fixtures. No new cache network queries, repo edits, native artifacts, source tar bytes or installed claims.",
+              "sha256": "479c7f91f15b4535f70955ad48a6ca7c0c1460fbcdcdc4ffe0e8de1023a0e110",
+              "test_kind": null
+            },
+            "verification.json": "ec561d8a7c331bbaa7eb3d8918135c1553d1253cb28d35fb8030953781434823"
+          },
+          "revision": "b3ce4871f7334a8563e461a8c2a33afdb0e89f4c"
+        }
+      },
+      "signed_fingerprint": "1;/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source;sha256:1914kzlpg9sv74r3pjpp89lyp1samp9w6j4py2y6hkvimqrdhiqm;20824848;",
+      "tar_members": 3961
+    },
+    "zstd": {
+      "archive_bytes": 2451884,
+      "archive_sha256": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+      "nar": {
+        "hash": "sha256:b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e",
+        "size": 8501088
+      },
+      "notices": [
+        {
+          "artifact": "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e/zstd-1.5.7/COPYING",
+          "bytes": 18091,
+          "original_path": "zstd-1.5.7/COPYING",
+          "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+        },
+        {
+          "artifact": "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e/zstd-1.5.7/LICENSE",
+          "bytes": 1549,
+          "original_path": "zstd-1.5.7/LICENSE",
+          "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+        }
+      ],
+      "original_archive": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-recovered-recursive.xTU9gvHO/archives/w0fyq7vdpja3yawg943an3zr644cqx1v",
+      "receipt_bindings": {
+        "notice": {
+          "input_receipts": {
+            "independent-review.json": {
+              "role": "independent_code_review",
+              "scope": null,
+              "sha256": "4be382ca101792388d7b7e00b2b9452bc67de521d59cd34a751de4667db42044",
+              "test_kind": null
+            },
+            "independent-test.json": {
+              "role": null,
+              "scope": "P0-05 recovered PostgreSQL recursive-source notices",
+              "sha256": "eedd3d1e190383c6df1ddd43e41302dd6b57fa414e97810413e04c434592bf57",
+              "test_kind": null
+            },
+            "verification.json": "33bc0bbbf0b71db2c112e29c310f3c4cba65b8237b9964af403f027be99f780b"
+          },
+          "revision": "f3a317a8a7a305aa3863c9b7eb715d4cafdf8541"
+        },
+        "recipe": {
+          "input_receipts": {
+            "independent-review.json": {
+              "role": "independent_code_review",
+              "scope": "The exact image, witnessed cache descriptors and four compressed child recipe objects. No source archives or trees, installed build attribution, or distribution clearance.",
+              "sha256": "b37ef9e5504e6679c50263acffe7c9f408edebe5a46bfe646b7370badd70ca30",
+              "test_kind": null
+            },
+            "independent-test.json": {
+              "role": "independent_tester",
+              "scope": "Exact frozen offline replay and private fixtures. No new cache network queries, repo edits, native artifacts, source tar bytes or installed claims.",
+              "sha256": "479c7f91f15b4535f70955ad48a6ca7c0c1460fbcdcdc4ffe0e8de1023a0e110",
+              "test_kind": null
+            },
+            "verification.json": "ec561d8a7c331bbaa7eb3d8918135c1553d1253cb28d35fb8030953781434823"
+          },
+          "revision": "b3ce4871f7334a8563e461a8c2a33afdb0e89f4c"
+        }
+      },
+      "signed_fingerprint": "1;/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source;sha256:13jbpfhx3as4494k2x9fci1c54mrrij74mn70wrzlxbj7whmdldl;8501088;",
+      "tar_members": 743
+    }
+  }
+}

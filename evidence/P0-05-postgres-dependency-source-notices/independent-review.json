@@ -1,0 +1,191 @@
+{
+  "antecedent_bypass_controls": {
+    "symlinked_keyutils_parent": {
+      "exact_input_bytes_preserved": true,
+      "final": {
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "-S",
+          "evidence/P0-05-postgres-dependency-source-notices/verify.py",
+          "--keyutils-archive",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/archive-parent-alias/a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+        ],
+        "cwd": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/final-direct",
+        "exit": 1,
+        "stderr": "[Errno 20] Not a directory: 'archive-parent-alias'\n",
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "previous": {
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "-S",
+          "evidence/P0-05-postgres-dependency-source-notices/verify.py",
+          "--keyutils-archive",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/archive-parent-alias/a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+        ],
+        "cwd": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/prior-direct",
+        "exit": 0,
+        "stderr": "",
+        "stdout_bytes": 9165,
+        "stdout_sha256": "a84033b5eed2e1ea0edc41548680bca6b8d77d6f3a33e4f63a242fb8abfbe688"
+      }
+    },
+    "symlinked_libxml2_evidence_parent": {
+      "exact_input_bytes_preserved": true,
+      "final": {
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "-S",
+          "evidence/P0-05-postgres-dependency-source-notices/verify.py",
+          "--keyutils-archive",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-notices.HW8eTgqY/archives/a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+        ],
+        "cwd": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/notice-alias",
+        "exit": 1,
+        "stderr": "[Errno 20] Not a directory: 'P0-05-postgres-libxml2-source-exception'\n",
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "previous": {
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "-S",
+          "evidence/P0-05-postgres-dependency-source-notices/verify.py",
+          "--keyutils-archive",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-notices.HW8eTgqY/archives/a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+        ],
+        "cwd": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/prior-notice-alias",
+        "exit": 0,
+        "stderr": "",
+        "stdout_bytes": 9165,
+        "stdout_sha256": "a84033b5eed2e1ea0edc41548680bca6b8d77d6f3a33e4f63a242fb8abfbe688"
+      }
+    }
+  },
+  "base": "116885a",
+  "candidate_verifier_sha256": "cc7eebf1185c504ed308dafadb0a8e6bda636266b1e73dfe387025b2140962ba",
+  "changed_paths": [
+    "evidence/P0-05-postgres-dependency-source-notices/README.md",
+    "evidence/P0-05-postgres-dependency-source-notices/verify.py"
+  ],
+  "component": "P0-05-postgres-dependency-source-notices",
+  "final_replay": {
+    "byte_identical_to_initial_review": true,
+    "candidate_owners": 3,
+    "execution": {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "-S",
+        "evidence/P0-05-postgres-dependency-source-notices/verify.py",
+        "--keyutils-archive",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-flat-source-notices.HW8eTgqY/archives/a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+      ],
+      "cwd": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/final-direct",
+      "exit": 0,
+      "stderr": "",
+      "stdout_bytes": 9165,
+      "stdout_sha256": "a84033b5eed2e1ea0edc41548680bca6b8d77d6f3a33e4f63a242fb8abfbe688"
+    },
+    "report_sha256": "a84033b5eed2e1ea0edc41548680bca6b8d77d6f3a33e4f63a242fb8abfbe688",
+    "source_notices": 5
+  },
+  "findings": [],
+  "identical_scope_roots": [
+    "evidence/P0-05-postgres-dependency-source-recipes",
+    "evidence/P0-05-postgres-libxml2-source-exception",
+    "evidence/P0-05-postgres-recovered-recursive-notices",
+    "evidence/P0-05-postgres-flat-source-notices",
+    "evidence/P0-05-postgres-candidate-notice-coverage",
+    "docs/tasks/P0-05-postgres-dependency-source-notices.md",
+    "evidence/P0-05-postgres-dependency-source-notices/verification.json"
+  ],
+  "initial_revision": "1b9d4d52eed187160f4a568e66fb7ac9aee9bff0",
+  "lexical_parent_traversal_control": {
+    "command": [
+      "python3",
+      "-I",
+      "-B",
+      "-S",
+      "evidence/P0-05-postgres-dependency-source-notices/verify.py",
+      "--keyutils-archive",
+      "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/exists-parent/../archive-parent-alias/a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+    ],
+    "cwd": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/final-direct",
+    "exit": 1,
+    "stderr": "Invalid evidence path /Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-final-review.9kxP90Dd/exists-parent/../archive-parent-alias/a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4\n",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limits": [
+    "Canonical script location anchors repository evidence. The explicit path walk rejects symbolic links in data-reader paths.",
+    "Installed build, patch, and linked notice attributions remain null. Only private scratch fixtures were written. No network, worktree or live fallback access."
+  ],
+  "old_review": {
+    "independently_reconstructed_source_identity": {
+      "crypto": [
+        {
+          "id": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+          "valid": true
+        },
+        {
+          "id": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+          "valid": true
+        },
+        {
+          "id": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+          "valid": true
+        },
+        {
+          "id": "tampered-length-control",
+          "valid": false
+        }
+      ],
+      "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-review.qFeWLgF4/independent-source-identity.json",
+      "sha256": "402bed8e44e65edb19bc35481978180cef1fe82ee12637e4c7a89598e6f3a788",
+      "source_nars": {
+        "keyutils": {
+          "hash": "sha256:29213c486f7c0dbd2c0d75e80e963257eeff17617fdacdbd644c4f1ad8c5faa7",
+          "size": 137136
+        },
+        "libxml2": {
+          "hash": "sha256:1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4",
+          "size": 20824848
+        },
+        "zstd": {
+          "hash": "sha256:b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e",
+          "size": 8501088
+        }
+      }
+    },
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-notices-review.qFeWLgF4/review.json",
+    "sha256": "513f0df0de7a09c9ec68343a4cd772af640c448f2c665da1f047105ec9816897"
+  },
+  "reviewed": [
+    "The exact delta opens the absolute anchor and resolves each subsequent directory by its open parent descriptor under O_DIRECTORY and O_NOFOLLOW, then reads the leaf under O_NOFOLLOW and O_NONBLOCK.",
+    "Intermediate descriptors and leaf descriptor close on normal/error paths. Size and regular-file checks still use the opened leaf descriptor; existing pinned-byte comparisons are unchanged.",
+    "The archive-parent and retained evidence-directory symlink cases preserved identical file bytes, succeeded on the initial exact verifier, and failed closed without JSON on the final exact verifier.",
+    "An isolated direct-path exact Git archive produces the original report byte for byte. The source notices, paired prior evidence, source recipe bindings and report remain unchanged."
+  ],
+  "revision": "9ff54fb3be546ac672dec62cb6076a8d31a0252d",
+  "role": "independent_code_review",
+  "unchanged_input_samples_sha256": {
+    "evidence/P0-05-postgres-candidate-notice-coverage/verify.py": "054ae20810b2cc70344a484ad7b43c32c60c2f100eceb730fde0f6af00d5628c",
+    "evidence/P0-05-postgres-dependency-source-notices/verification.json": "a84033b5eed2e1ea0edc41548680bca6b8d77d6f3a33e4f63a242fb8abfbe688",
+    "evidence/P0-05-postgres-dependency-source-recipes/verify.py": "16bd2fbffa3473903630f3f9c9003493cb42de12e7427a254983abf434597631",
+    "evidence/P0-05-postgres-flat-source-notices/verify.py": "ad54cb3c13a17acbc4c6be5cae9e3d29bb1711a8cac21a6bdc0da9e7845f10d8",
+    "evidence/P0-05-postgres-libxml2-source-exception/verify.py": "f3cf3f05ad1dff7a3c43f0c194f87f74ec817245098f9437253b1be86b0173e0",
+    "evidence/P0-05-postgres-recovered-recursive-notices/verify.py": "6495544c1d9859ecc43b24e8628d17d8ca797824166b4e7b2fed33dc2934dd18"
+  },
+  "verdict": "GREEN"
+}

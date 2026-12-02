@@ -4319,6 +4319,7 @@
         "evidence/P0-05-postgres-refreshed-owner-index/independent-test.json",
         "evidence/P0-05-postgres-dependency-owner-sources/independent-test.json",
         "evidence/P0-05-postgres-dependency-source-recipes/independent-test.json",
+        "evidence/P0-05-postgres-dependency-source-notices/independent-test.json",
         "evidence/P0-05-postgres-public-suffix-source-notice/independent-test.json",
         "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
         "evidence/P0-05-native-end-control-cardinality/independent-test.json",
@@ -4389,6 +4390,14 @@
           "review_evidence": "evidence/P0-05-native-confirmed-campaign/terminal/independent-review.json",
           "test_evidence": "evidence/P0-05-native-confirmed-campaign/terminal/independent-test.json",
           "handoff": "docs/handoffs/P0-05-native-confirmed-terminal.md"
+        },
+        {
+          "task_id": "P0-05-postgres-dependency-source-notices",
+          "scope": "Verified three candidate child source paths and five notices against the reviewed libxml2 and zstd trees and the Keyutils original flat file and canonical NAR. Original empty registry derivers are preserved. Installed build, patch and linked notices remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-postgres-dependency-source-notices/independent-review.json",
+          "test_evidence": "evidence/P0-05-postgres-dependency-source-notices/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-postgres-dependency-source-notices.md"
         },
         {
           "task_id": "P0-05-postgres-public-suffix-source-notice",

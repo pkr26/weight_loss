@@ -15,9 +15,11 @@ An earlier bounded check verified the same source tree. The publicsuffix-list
 recipe pins commit `1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f`. Keyutils declares a flat
 archive with separate flat and NAR SHA-256 values. The original registry
 derivers remain empty. The report records published deriver hints
-separately from signature fields. Source byte and notice bindings for
-these four owners remain open. [Candidate trace](P0-05-postgres-dependency-owner-sources.md) ·
-[Libxml2 origin evidence](P0-05-postgres-libxml2-source-exception.md)
+separately from signature fields. Follow-up components bind the four
+exact outputs to reviewed source bytes and notices.
+[Candidate trace](P0-05-postgres-dependency-owner-sources.md) ·
+[Libxml2, zstd and Keyutils notices](P0-05-postgres-dependency-source-notices.md) ·
+[Public Suffix List notice](P0-05-postgres-public-suffix-source-notice.md)
 
 The first revision accepted a bare SHA-256 content address and
 contradictory fixed-output metadata in direct negative controls. The
