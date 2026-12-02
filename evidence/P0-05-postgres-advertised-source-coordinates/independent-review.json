@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "active_profile_binding": {
+      "real_active_owner_count": 41,
+      "rejections": {
+        "archive_truthy_int": "Unexpected advertised source owner",
+        "archived_inactive": "Unexpected advertised source owner",
+        "both_inactive": "Unexpected advertised source owner",
+        "both_truthy_int": "Unexpected advertised source owner",
+        "current_inactive": "Unexpected advertised source owner",
+        "current_truthy_str": "Unexpected advertised source owner"
+      }
+    },
+    "exact_offline_replay_byte_match": true,
+    "git_diff_check_clean": true,
+    "independent_disjoint_image_and_cached_recipe_reconstruction": {
+      "all_known_available_matches_by_fixed_source_state": {
+        "fixed_source_coordinates": 9
+      },
+      "control_results": {
+        "altered_compressed_input_stopped_before_decode": "Changed advertised recipe download container",
+        "ambiguous_owner_output": "Unexpected advertised source owner",
+        "contradicted_registry_nar_hash": "Unexpected advertised source owner",
+        "fixed_output_impersonates_input_addressed": "Unexpected advertised source owner",
+        "registered_recipe_added_to_candidate_owner": "Unexpected advertised source owner"
+      },
+      "distinct_declared_source_paths": 39,
+      "missing_direct_dependencies": 126,
+      "owners_verified_against_raw_registry": 41,
+      "present_unsupported": 0,
+      "recipe_corpus": {
+        "advertised": 40,
+        "cached_direct_dependency": 52,
+        "cached_owner": 25,
+        "locked_image": 5847
+      },
+      "registry_rows": 6677,
+      "safe_partial_candidates": 9,
+      "source_paths_present_in_copy_layer": 0
+    },
+    "partial_vs_fully_observed_graph": {
+      "absent_and_present_uninspected_paths_distinct": true,
+      "fully_inspected_direct_graph_has_fixed_source": true,
+      "missing_path_count": 1,
+      "partial_graph_not_promoted": true,
+      "present_unsupported_and_wrong_output_label_count": 2,
+      "retained_partial_candidates": 1
+    }
+  },
+  "component": "P0-05-postgres-advertised-source-coordinates",
+  "evidence_scope": [
+    "Exact original image archive and reviewed authenticated recipe receipts were replayed offline.",
+    "The 41 rows are input-addressed declarations whose original recorded derivation fields are empty.",
+    "The 9 source candidates describe partial direct dependency evidence; all 41 persisted graphs remain unresolved.",
+    "Build attribution, source reproduction and license notice attribution remain separate."
+  ],
+  "findings": [],
+  "git_tree": "69e20a5ee48ce6577f335923f6931923c880331e",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-source-coordinates-finalreview.0gwrDNaI/replay.json",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-source-coordinates-review.BZECVnfT/independent-code-review.json",
+    "sha256": "7ec9fea2cc6a1eda55ab0682fc385db230747f663d420aa85b52ea4673b2bb52"
+  },
+  "reviewed_at_utc": "2026-12-02T03:55:12.670962+00:00",
+  "revision": "d817f0481881ee6800eff55c66294016ffee7881",
+  "role": "independent_code_review",
+  "sha256": {
+    "active-profile-controls.json": "409e37a24bdb1d97ff4a42a8224ee15d2ae2aabd5452d3c8921f9a481fa52429",
+    "active-profile-controls.py": "99624ee3d127d0f73637d5e7a5ba08473c551706c7768333b9eb0771958bae8d",
+    "independent-inventory.json": "a53c550663892cd33e68638231c596d18db65b0df8bde2f0b1492b016cf525ba",
+    "independent-inventory.py": "e9b29356cb6316a05b7df781b11697104ea4ff65dcc689842a977c0f08b8bb61",
+    "source-state-controls.json": "87e1d289c690fcd40bdc07dadfb65e08486dd37dccb0ff58ef7e303b19a92f65",
+    "source-state-controls.py": "d329e311b759a0c26e40215bad30569678a0af4ec625175faeb5656e3f1fb045",
+    "verification.json": "39b353b36df4e7502284d19ef2c79dccdf5679457018efc609e7615fdd7fc26e",
+    "verify.py": "f3930e61f39d8556cf0be9b04b44cefc30e4b5b81341b1ef4212b1895c62d640"
+  },
+  "verdict": "GREEN"
+}

@@ -1,0 +1,103 @@
+{
+  "actual": {
+    "active_profile_size": 245,
+    "associated_source_paths": 41,
+    "candidate_owner_count": 41,
+    "distinct_source_paths": 39,
+    "exact_independent_checks": [
+      "original OCI archive, manifest, image registry bindings match exact offline scope",
+      "advertised component prior report SHA and all 40 actual independently verified recipe entries equal",
+      "recomputed 245 active Nix paths from raw SQLite references with original profile root",
+      "full disjoint 5964 recipe inventory rehashed from 5847 image SQLite NARs and 25+52+40 independently authenticated cache bytes",
+      "all scanner owner paths bound to actual registry before selecting candidate path matches",
+      "actual exact candidate owner list preserves raw SQLite NULL, active BFS and candidate assignment separately",
+      "full 126 distinct unknown direct recipes are genuinely absent and all available selected labels inspectable",
+      "nine partial flat source matches retain source recipe/output/hash, raw archive URL and missing siblings for each owner",
+      "41 unresolved source associations, 39 distinct paths absent from copy layer, and zero completed semantic graphs"
+    ],
+    "missing_direct_dependencies": 126,
+    "offline_exact_cli_byte_identical": true,
+    "partial_fixed_candidate_count": 9,
+    "recipe_inventory_by_provenance": {
+      "advertised": 40,
+      "cached-direct": 52,
+      "cached-owner": 25,
+      "image": 5847
+    },
+    "registry_rows": 6677,
+    "unresolved_owner_count": 41
+  },
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-advertised-source-coordinates.md evidence",
+    "python3 -I -B -S evidence/P0-05-postgres-advertised-source-coordinates/verify.py --image <locked archive>",
+    "cmp <private>/replayed-verification.json evidence/P0-05-postgres-advertised-source-coordinates/verification.json",
+    "python3 -I -B -S <private>/cached-owner-crypto.py <private>",
+    "python3 -I -B -S <private>/cached-derive-crypto.py <private>",
+    "python3 -I -B -S <private>/independent-image.py <private> <locked archive>",
+    "python3 -I -B -S <private>/independent-advertised-auth.py <private> <private> <verified advertised lookup>",
+    "python3 -I -B -S <private>/independent-coordinates.py <private>",
+    "python3 -I -B -S <private>/controls.py <private>"
+  ],
+  "finding": null,
+  "focused_controls": {
+    "failed": [],
+    "passed": 37,
+    "total": 37
+  },
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/replayed-verification.json",
+      "sha256": "39b353b36df4e7502284d19ef2c79dccdf5679457018efc609e7615fdd7fc26e"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/independent-oci.json",
+      "sha256": "ddff647c3d90ea10d33b1529e6a444942e802793d68a3828b27eadfc7e860477"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/independent-coordinate-reconstruction.json",
+      "sha256": "1203f39c15ecd432f24bc8082b363aa8722b4a66ebc60ce4b43f0278aa13bd93"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/independent.log",
+      "sha256": "1502babae717aaae3f8d2960d488ae4a59129c5e6e1e1fe0656dc34d6e08665d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/owner-crypto-reconstruction.json",
+      "sha256": "adad46ee319a253d1b5c8d8c716d51000da95ee5101268459d7ae6cc4e7750fa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/child-crypto-reconstruction.json",
+      "sha256": "b82991f2b8825b88621a09ad274550c41a9a095fbd936ec6d377069c54d7546d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/advertised-auth-reconstruction.json",
+      "sha256": "3f8bd0a5371465bb3fd7f6db718ed6daf1e9480aebbb3b32fe9017b68b890a1f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/controls.json",
+      "sha256": "bda8c7294f4124e6b8094c819ad4a7b92d63eef2a157fc29adf670de88cbf88c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/controls.log",
+      "sha256": "54c169576333964a9bcc8399a9a157c843fa4ebac0aed413debaedfbc93a950c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/independent-coordinates.py",
+      "sha256": "c492dccec54943276f9768f7327ef2b4710b89a78add89d13491b68fbd1568e6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-d817f04.b48BIKlk/controls.py",
+      "sha256": "2c769d64eefda952d71d07f3865554c1ecec41c9b3c50465c1faf7b1220807b7"
+    }
+  ],
+  "report_sha256": "39b353b36df4e7502284d19ef2c79dccdf5679457018efc609e7615fdd7fc26e",
+  "revision": "d817f0481881ee6800eff55c66294016ffee7881",
+  "scope": "P0-05-postgres-advertised-source-coordinates",
+  "scope_limit": "Offline source-declaration candidates and uncertainty only. Exact outputs, registered NULLs and partial direct graphs remain intact. No build/source provenance admission, notice or license claim, network or repository changes.",
+  "verdict": "GREEN",
+  "verifier_sha256": "f3930e61f39d8556cf0be9b04b44cefc30e4b5b81341b1ef4212b1895c62d640"
+}

@@ -1,0 +1,109 @@
+{
+  "actual": {
+    "active_profile_size": 245,
+    "associated_source_paths": 41,
+    "candidate_owner_count": 41,
+    "distinct_source_paths": 39,
+    "exact_independent_checks": [
+      "original OCI archive, manifest, image registry bindings match exact offline scope",
+      "advertised component prior report SHA and all 40 actual independently verified recipe entries equal",
+      "recomputed 245 active Nix paths from raw SQLite references with original profile root",
+      "full disjoint 5964 recipe inventory rehashed from 5847 image SQLite NARs and 25+52+40 independently authenticated cache bytes",
+      "all scanner owner paths bound to actual registry before selecting candidate path matches",
+      "actual exact candidate owner list preserves raw SQLite NULL, active BFS and candidate assignment separately",
+      "full 126 distinct unknown direct recipes are genuinely absent and all available selected labels inspectable",
+      "nine partial flat source matches retain source recipe/output/hash, raw archive URL and missing siblings for each owner",
+      "41 unresolved source associations, 39 distinct paths absent from copy layer, and zero completed semantic graphs"
+    ],
+    "missing_direct_dependencies": 126,
+    "offline_exact_cli_byte_identical": true,
+    "partial_fixed_candidate_count": 9,
+    "recipe_inventory_by_provenance": {
+      "advertised": 40,
+      "cached-direct": 52,
+      "cached-owner": 25,
+      "image": 5847
+    },
+    "registry_rows": 6677,
+    "unresolved_owner_count": 41
+  },
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-advertised-source-coordinates.md evidence",
+    "python3 -I -B -S evidence/P0-05-postgres-advertised-source-coordinates/verify.py --image <locked archive>",
+    "cmp <private>/replayed-verification.json evidence/P0-05-postgres-advertised-source-coordinates/verification.json",
+    "python3 -I -B -S <private>/cached-owner-crypto.py <private>",
+    "python3 -I -B -S <private>/cached-derive-crypto.py <private>",
+    "python3 -I -B -S <private>/independent-image.py <private> <locked archive>",
+    "python3 -I -B -S <private>/independent-advertised-auth.py <private> <private> <verified advertised lookup>",
+    "python3 -I -B -S <private>/independent-coordinates.py <private>",
+    "python3 -I -B -S <private>/controls.py <private>"
+  ],
+  "finding": "The pinned real inputs and full report matched. The candidate owner check accepted a private target whose actual and earlier active flags were both False, despite the component requiring active owners.",
+  "focused_controls": {
+    "failed": [
+      {
+        "details": "accepted",
+        "match": false,
+        "name": "candidate scope both prior and candidate owner inactive"
+      }
+    ],
+    "passed": 33,
+    "total": 34
+  },
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/replayed-verification.json",
+      "sha256": "39b353b36df4e7502284d19ef2c79dccdf5679457018efc609e7615fdd7fc26e"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/independent-oci.json",
+      "sha256": "ddff647c3d90ea10d33b1529e6a444942e802793d68a3828b27eadfc7e860477"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/independent-coordinate-reconstruction.json",
+      "sha256": "1203f39c15ecd432f24bc8082b363aa8722b4a66ebc60ce4b43f0278aa13bd93"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/independent.log",
+      "sha256": "1502babae717aaae3f8d2960d488ae4a59129c5e6e1e1fe0656dc34d6e08665d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/owner-crypto-reconstruction.json",
+      "sha256": "adad46ee319a253d1b5c8d8c716d51000da95ee5101268459d7ae6cc4e7750fa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/child-crypto-reconstruction.json",
+      "sha256": "b82991f2b8825b88621a09ad274550c41a9a095fbd936ec6d377069c54d7546d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/advertised-auth-reconstruction.json",
+      "sha256": "3f8bd0a5371465bb3fd7f6db718ed6daf1e9480aebbb3b32fe9017b68b890a1f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/controls.json",
+      "sha256": "750b3f82f5857663ecb2076d5d2a5d8723017227766bd8f064a2251da1c2a209"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/controls.log",
+      "sha256": "c5956d29f01366d3414abd452504f2d9221441f898eda7900fc762815071e4f9"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/independent-coordinates.py",
+      "sha256": "c492dccec54943276f9768f7327ef2b4710b89a78add89d13491b68fbd1568e6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-source-coordinates-independent-8940ebb.U5LJkOxK/controls.py",
+      "sha256": "7b063ded44cca72fc7b576f9d19414ad151344aecb48ffa6fd67e517c07a71af"
+    }
+  ],
+  "report_sha256": "39b353b36df4e7502284d19ef2c79dccdf5679457018efc609e7615fdd7fc26e",
+  "revision": "8940ebbdb3e90f490d2464a5ae5d3df52e361987",
+  "scope": "P0-05-postgres-advertised-source-coordinates",
+  "scope_limit": "Offline source-declaration candidates and uncertainty only. Exact outputs, registered NULLs and partial direct graphs remain intact. No build/source provenance admission, notice or license claim, network or repository changes.",
+  "verdict": "RED",
+  "verifier_sha256": "dc9fde5a368200187482892e780f57943f65e78c542740b10f74dad1834e485a"
+}
