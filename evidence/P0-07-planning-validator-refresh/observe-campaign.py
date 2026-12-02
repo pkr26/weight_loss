@@ -165,7 +165,12 @@ def verify_observations(logs, report, command, observer, runner):
         expected_tail = data[-2500:].decode("utf-8", errors="replace")
         code, exception, state = record["exit_code"], record["exception"], row["state"]
         actual_receipt = record["unittest_receipt"]
-        receipt = json.loads(actual_receipt) if actual_receipt is not None else None
+        receipt, invalid_receipt = None, False
+        if actual_receipt is not None:
+            try:
+                receipt = json.loads(actual_receipt)
+            except json.JSONDecodeError:
+                invalid_receipt = True
         identity = record["candidate"]
         if key == "baseline":
             candidate_matches = identity is None
@@ -181,19 +186,27 @@ def verify_observations(logs, report, command, observer, runner):
                           and (key == "baseline" or runner.same_unittest_counts(baseline_receipt, receipt)))
         elif state == "timeout":
             valid_exit = code is None and exception == "TimeoutExpired"
+        elif invalid_receipt:
+            valid_exit = state == "infrastructure_error" and type(code) is int and exception is None
         else:
             valid_exit = state == "infrastructure_error" and (
-                (code is None and isinstance(exception, str)) or (type(code) is int and exception is None)
+                (code is None and isinstance(exception, str) and exception != "TimeoutExpired")
+                or (type(code) is int and exception is None)
             )
-        tail_matches = row.get("output_tail") == expected_tail if code is not None else "output_tail" not in row
+        discarded = state == "timeout" or (state == "infrastructure_error" and invalid_receipt)
+        if discarded:
+            # The original runner omits partial results on timeout or an unreadable receipt.
+            result_matches = not {"exit_code", "output_tail", "unittest"} & row.keys()
+        else:
+            tail_matches = row.get("output_tail") == expected_tail if code is not None else "output_tail" not in row
+            result_matches = code == row.get("exit_code") and receipt == row.get("unittest") and tail_matches
         require(type(record["bytes"]) is int and record["bytes"] == len(data) and record["sha256"] == sha256(data).hexdigest()
                 and args[:2] == [command[0], str(observer)] and len(args) == len(command)
                 and receipt_path.is_absolute() and receipt_path.name == "unittest.json"
                 and receipt_path.parent.name.startswith("fasting-test-receipt-") and args[3:] == command[3:]
                 and workspace.is_absolute() and ".." not in workspace.parts and workspace.name == "project"
                 and workspace.parent.name.startswith(prefix) and workspace not in workspaces
-                and code == row.get("exit_code") and receipt == row.get("unittest") and candidate_matches
-                and valid_exit and tail_matches,
+                and result_matches and candidate_matches and valid_exit and (not invalid_receipt or discarded),
                 f"The raw test transcript differs for {key}")
         workspaces.add(workspace)
 
