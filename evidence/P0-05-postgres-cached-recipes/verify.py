@@ -184,7 +184,8 @@ def complete_download(record, spec, transport):
     headers = record.get("headers")
     stamp = record.get("observed_at_utc")
     size = spec["file_size"]
-    if (record.get("url") != spec["url"] or type(record.get("curl_exit")) is not int or record["curl_exit"] != 0
+    if ("transport_error" in record or record.get("url") != spec["url"]
+            or type(record.get("curl_exit")) is not int or record["curl_exit"] != 0
             or type(record.get("http_status")) is not int or record["http_status"] != 200
             or type(record.get("transfer_bytes")) is not int or record["transfer_bytes"] != size
             or not isinstance(stamp, str) or not isinstance(headers, dict) or headers.keys() != RESPONSE_HEADERS
@@ -198,13 +199,29 @@ def complete_download(record, spec, transport):
     return timestamp.tzinfo == timezone.utc and transport["supported_framing"](headers, size)
 
 
+def decode_receipt(raw):
+    def unique_fields(pairs):
+        result = dict(pairs)
+        require(len(result) == len(pairs), "Duplicate recipe response field")
+        return result
+
+    def reject_constant(value):
+        raise ValueError(f"Unsupported recipe response number {value}")
+
+    return json.loads(raw, object_pairs_hook=unique_fields, parse_constant=reject_constant)
+
+
 def verify_results(candidates, downloads, transport, reader, nar_reader):
+    require(isinstance(downloads, dict), "Recipe response receipt is not an object")
     recorded_version = downloads.get("curl_version")
     version = re.fullmatch(r"([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})", recorded_version) if isinstance(recorded_version, str) else None
-    require(downloads["discovery_sha256"] == DISCOVERY and version is not None and tuple(map(int, version.groups())) >= (8, 4, 0),
+    require(downloads.get("discovery_sha256") == DISCOVERY and version is not None and tuple(map(int, version.groups())) >= (8, 4, 0),
             "Unexpected recipe download scope")
-    observations = {row["store_path"]: row for row in downloads["observations"]}
-    require(observations.keys() == candidates.keys() and len(observations) == len(downloads["observations"]),
+    entries = downloads.get("observations")
+    require(isinstance(entries, list) and all(isinstance(row, dict) and isinstance(row.get("store_path"), str) for row in entries),
+            "Malformed recipe download inventory")
+    observations = {row["store_path"]: row for row in entries}
+    require(observations.keys() == candidates.keys() and len(observations) == len(entries),
             "Recipe download inventory differs")
     results = {}
     for path, spec in sorted(candidates.items()):
@@ -230,7 +247,7 @@ def verify_results(candidates, downloads, transport, reader, nar_reader):
                     "Recipe input references differ from signed cache references")
             require(all(sum(output[0] == owner["store_path"] for output in outputs.values()) == 1 for owner in spec["owners"]),
                     "Recovered recipe outputs do not match registered owners")
-        except (ValueError, SyntaxError, lzma.LZMAError):
+        except (ValueError, SyntaxError, TypeError, RecursionError, lzma.LZMAError):
             row["state"] = "recipe_verification_failed"
             continue
         row.update({"state": "recipe_verified", "recipe_sha256": sha256(recipe).hexdigest(), "recipe_bytes": len(recipe),
@@ -267,7 +284,7 @@ def main():
             with opener(args.responses, "rb") as replay:
                 raw = replay.read(MAX_RECEIPT + 1)
             require(len(raw) <= MAX_RECEIPT, "Recipe response receipt exceeds its bound")
-            receipt = json.loads(raw)
+            receipt = decode_receipt(raw)
         rows = verify_results(candidates, receipt, transport, reader, nar["NarReader"])
         count = sum(row["state"] == "recipe_verified" for row in rows.values())
         result = {"discovery_sha256": DISCOVERY, "download_observations_sha256": sha256(raw).hexdigest(),
@@ -277,7 +294,7 @@ def main():
         print(json.dumps(result, indent=2, sort_keys=True))
         if count != len(candidates):
             parser.exit(2, "Some cached recipes remain unverified\n")
-    except (OSError, EOFError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
+    except (OSError, EOFError, ValueError, KeyError, RecursionError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"{error}\n")
 
 
