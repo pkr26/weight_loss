@@ -4,6 +4,7 @@ import argparse
 from base64 import b64decode
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -16,6 +17,9 @@ STORE_INDEX = "b48023d27d91b28f8995720940acdb138f71c7f2dee517b76d3d12733f37d9db"
 TRANSPORT = "af8a449c4ad586b3b9148894c97ec9e3df0a7aae8aead56aaca7e14f89e2a271"
 CACHE_READER = "2db506876ce91c056b32c8cc5a64fd34fb31dd0041f692a6cb0547498ceb222b"
 ARCHIVE_SUFFIX = {"xz": "xz", "zstd": "zst"}
+REQUEST_KEYS = {"origin", "store_path", "url", "observed_at_utc", "curl_exit", "http_status", "curl_transfer_bytes", "headers"}
+BODY_KEYS = {"body_base64", "body_sha256", "body_bytes"}
+HEADER_KEYS = {"content_type", "content_encoding", "content_length", "transfer_encoding", "content_range"}
 
 
 def require(condition, message):
@@ -101,22 +105,46 @@ def published_fields(raw, expected, transport):
             "advertised_deriver": None if deriver == "unknown-deriver" else "/nix/store/" + deriver}
 
 
+def valid_http_metadata(status, size, headers):
+    if status is None:
+        return size is None and headers is None
+    if type(status) is not int or not 0 <= status <= 999 or type(size) is not int or not 0 <= size < 10**16:
+        return False
+    return headers is None or (
+        isinstance(headers, dict) and headers.keys() == HEADER_KEYS | {"version"}
+        and headers["version"] in {"0", "1.0", "1.1", "2", "3"}
+        and all(headers[key] is None or (isinstance(headers[key], str) and re.fullmatch(r"[ -~]{0,256}", headers[key]))
+                for key in HEADER_KEYS)
+    )
+
+
 def observe_descriptor(row, request, target, cache, transport):
     origin, path = request
     host = transport["ORIGINS"][origin][0]
     path_hash = transport["STORE_PATH"].fullmatch(path)[1]
     require((row["origin"], row["store_path"], row["url"]) == (origin, path, f"{host}/{path_hash}.narinfo"),
             "Cache response belongs to a different request")
-    body_keys = {"body_base64", "body_sha256", "body_bytes"}
+    timestamp = row["observed_at_utc"]
+    observed = datetime.fromisoformat(timestamp)
+    require(observed.tzinfo == timezone.utc and observed.isoformat() == timestamp, "Cache response timestamp differs")
     raw = None
-    if body_keys & row.keys():
+    if BODY_KEYS & row.keys():
         limit = transport["BODY_LIMIT"]
-        require(body_keys <= row.keys() and isinstance(row["body_base64"], str) and type(row["body_bytes"]) is int
+        require(BODY_KEYS <= row.keys() and isinstance(row["body_base64"], str) and type(row["body_bytes"]) is int
                 and len(row["body_base64"]) <= (limit + 2) // 3 * 4, "Incomplete or oversized cache response body")
         raw = b64decode(row["body_base64"], validate=True)
-    wire = transport["response"](path, row["curl_exit"], row["http_status"], raw, row["curl_transfer_bytes"], row["headers"])
-    wire_keys = body_keys | {"state", "descriptor"}
-    require({key: row[key] for key in wire_keys & row.keys()} == wire, "Cache response transport record differs")
+    exit_code, status, size, headers = (row[key] for key in ("curl_exit", "http_status", "curl_transfer_bytes", "headers"))
+    require(valid_http_metadata(status, size, headers), "Invalid cache HTTP metadata")
+    wire = transport["response"](path, exit_code, status, raw, size, headers)
+    expected_keys = REQUEST_KEYS | wire.keys()
+    if exit_code is None:
+        require(row.get("transport_error") in {"process_timeout", "launch_failed"} and status is None
+                and size is None and headers is None and raw is None, "Invalid cache process failure record")
+        expected_keys.add("transport_error")
+    else:
+        require(type(exit_code) is int, "Invalid cache process exit code")
+    require(row.keys() == expected_keys and all(row[key] == value for key, value in wire.items()),
+            "Cache response transport record differs")
     if wire["state"] not in {"descriptor_present", "descriptor_unrecognized"}:
         return row
     media_type = (row["headers"]["content_type"] or "").lower()
