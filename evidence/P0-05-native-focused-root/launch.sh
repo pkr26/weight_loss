@@ -10,6 +10,7 @@ fi
 
 run=$1
 test "$run" = "$(cd -P -- "$run" && pwd -P)"
+test "$(find "$run" -type l | wc -l | tr -d ' ')" = 0
 repository=$(cat "$run/repository.txt")
 scope="$repository/evidence/P0-05-native-focused-root"
 kit="$HOME/Library/Caches/weight-loss-dev-tools/mutantkit/1.3.2/unpacked/mutantkit-macos-arm64/mutantkit"
@@ -17,6 +18,7 @@ seed=B67FE8EA-2C6A-4BF3-926F-1E979F0DF438
 test "$(cat "$run/seed-device.txt")" = "$seed"
 test "$(shasum -a 256 "$kit" | awk '{print $1}')" = b838653c3eb201e012127d945a236dddfd991c6f034eab69aca792d77ba08be3
 test "$(shasum -a 256 "$run/launch-inputs.sha256" | awk '{print $1}')" = 6b8d12f3b9527fd38412e8613f72b54997889456f5197467661d587c524007b2
+test "$(shasum -a 256 "$scope/capture.py" | awk '{print $1}')" = d16a33dc28a1f31932864ad0df229f2b2dfe28b1c3a8889d09c802ed6bc980df
 (cd "$run" && shasum -a 256 -c launch-inputs.sha256)
 test "$(find "$run/Navigation" -type l | wc -l | tr -d ' ')" = 0
 test "$(find "$run/Navigation" -type f | wc -l | tr -d ' ')" = 22
@@ -24,19 +26,25 @@ jq -e '.planID == "plan_4ff6f3e99b438b1b" and (.mutations | length) == 1 and .mu
 "$kit" verify --project-root "$run/Navigation" --config "$run/mutantkit.yml" --plan "$run/plan.json" --json |
     jq -e '.valid == true and .compatibility == "match" and .mutationCount == 1 and .planID == "plan_4ff6f3e99b438b1b"'
 xcrun simctl list devices -j |
-    jq -e --arg seed "$seed" '[.devices[][] | select(.udid == $seed and .isAvailable)] | length == 1'
+    jq -e --arg seed "$seed" '[.devices[][] | select(.udid == $seed and .isAvailable and .state == "Shutdown")] | length == 1'
+for output in results.json started-at.txt exited-at.txt exit.txt cleanup-exit.txt engine-pid.txt wrapper-pid.txt \
+    campaign.log capture-exit.txt capture.stdout capture.stderr stock-retained; do
+    test ! -e "$run/$output" && test ! -L "$run/$output"
+done
 if [[ $# == 2 ]]; then exit 0; fi
 
 test "$0" = "$run/launch.sh"
 cmp "$run/launch.sh" "$scope/launch.sh"
-test ! -e "$run/results.json"
-test ! -e "$run/started-at.txt"
 
 engine_pid=
+capture_pid=
 cleanup() {
     local original_exit=$? cleanup_exit=0
     if [[ -n "$engine_pid" ]] && kill -0 "$engine_pid" 2>/dev/null; then
         wait "$engine_pid" || true
+    fi
+    if [[ -n "$capture_pid" ]] && kill -0 "$capture_pid" 2>/dev/null; then
+        wait "$capture_pid" || true
     fi
     xcrun simctl shutdown "$seed" > "$run/seed-shutdown.log" 2>&1 || true
     xcrun simctl delete "$seed" > "$run/seed-delete.log" 2>&1 || cleanup_exit=1
@@ -64,8 +72,15 @@ printf '%s\n' "$$" > "$run/wrapper-pid.txt"
     --output "$run/results.json" --no-resume --require-healthy-host > "$run/campaign.log" 2>&1 &
 engine_pid=$!
 printf '%s\n' "$engine_pid" > "$run/engine-pid.txt"
+python3 -B "$scope/capture.py" --run "$run" --mutantkit "$kit" --repository "$repository" \
+    > "$run/capture.stdout" 2> "$run/capture.stderr" &
+capture_pid=$!
 code=0
 wait "$engine_pid" || code=$?
 printf '%s\n' "$code" > "$run/exit.txt"
+capture_code=0
+wait "$capture_pid" || capture_code=$?
+printf '%s\n' "$capture_code" > "$run/capture-exit.txt"
 date -u '+%Y-%m-%dT%H:%M:%SZ' > "$run/exited-at.txt"
+if (( code == 0 && capture_code != 0 )); then exit 1; fi
 exit "$code"

@@ -22,3 +22,13 @@ retesting and retained evidence enabled. A successful dry check
 supplies no test outcome.
 [Launcher](launch.sh) · [Input receipt](launch-inputs.sha256) ·
 [Configuration validation](config-validation.json)
+
+The capture sidecar waits for the exact engine's direct mutant build
+or primary test process. That process begins after the stock test has
+completed. It uses the reviewed tree-copy and XCTest helpers to retain
+the completed stock bundle and pristine products, checking each file
+before and after copying and verifying the exact one-method pass.
+The launcher treats a failed capture as an incomplete invocation.
+The primary mutant bundle is retained by MutantKit. Repeat and control
+commands and results are retained as sealed typed observations.
+[Stock capture](capture.py)
