@@ -1,0 +1,115 @@
+{
+  "actual": {
+    "checks": [
+      "exact prior cold trace and response SHA pins agree with selected source",
+      "cache key and exact fingerprint format matched retained primary docs",
+      "both Ed25519 metadata fingerprints independently verified and twelve mutated cases rejected",
+      "certdata selects the original .drv and retains the separate unsigned alternate metadata hint",
+      "single raw compressed object is the exact selected request and framed HTTP 200 body",
+      "complete XZ data and exact signed NAR decode one canonical regular text object",
+      "all six references exactly match authenticated ATerm input set and text address",
+      "raw ARM64 out term binds the exact separately signed fixed-recursive output",
+      "fixed recursive source path derives from Nix SHA-256 NAR address and raw NSS revision/hook"
+    ],
+    "distinct_signature_count": 2,
+    "exact_recipe_bytes_sha256": "f0376bfa411ee4a56c0ee580c08f8eac330fe32c29792aec1ea41619fc5d731c",
+    "network_requests": 0,
+    "original_selected_recipe": "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv",
+    "output_reference_count": 0,
+    "output_reported_nar_bytes": 190466784,
+    "output_reported_nar_sha256": "b00b344e25774cafd6b601ef12397628502079bc9665899c45c9b18e99f600c1",
+    "published_unsigned_alternate": "/nix/store/72pyn8synfqc7rk1hvpygwk4fdc691ab-source.drv",
+    "recipe_nar_bytes": 3896,
+    "recipe_nar_sha256": "d626a69324bd8af1c6a20fcab16eefffac08564098f42b6381b7a9cbcfde533a",
+    "recipe_reference_count": 6,
+    "separately_signed_output": "/nix/store/6f5hzr8ripy2zf6vq6vxmhr8648bc28v-source",
+    "signature_mutations": {
+      "hash": 2,
+      "key": 2,
+      "path": 2,
+      "refs": 2,
+      "signature": 2,
+      "size": 2
+    }
+  },
+  "cold_curl_cli_exit_codes": {},
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-nss-source-recipe.md evidence",
+    "python3 -I -B -S evidence/P0-05-postgres-nss-source-recipe/verify.py --responses evidence/P0-05-postgres-nss-source-recipe/recipe-response.json",
+    "cmp <private>/replayed-verification.json evidence/P0-05-postgres-nss-source-recipe/verification.json",
+    "python3 -I -B -S <private>/independent.py <private> <prior paired NSS trace>",
+    "python3 -I -B -S <private>/controls.py <private>"
+  ],
+  "controls": {
+    "failed": [
+      {
+        "detail": "accepted",
+        "match": false,
+        "name": "specification same owner ID wrong scoped owner path"
+      },
+      {
+        "detail": "accepted",
+        "match": false,
+        "name": "specification same owner ID wrong advertised owner recipe"
+      },
+      {
+        "detail": "accepted",
+        "match": false,
+        "name": "specification inactive same owner ID"
+      }
+    ],
+    "passed": 47,
+    "total": 50
+  },
+  "exact_offline_report_reproduced": true,
+  "finding": "Live-independent cryptographic and exact retained receipt replay were correct. The direct specification guard accepted a different owner path, different advertised owner recipe, and inactive flag under the same owner identifier.",
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/replayed-verification.json",
+      "sha256": "8b3d1d26abf81e3ce388c179aea03daeeec968ef328b21b7798224d60a6c6d69"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/independent-reconciliation.json",
+      "sha256": "093502acbc1e319c2242a3c5051d26d9dde0d39d7cceb94cf15e624729f2d723"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/independently-decoded-source.drv",
+      "sha256": "f0376bfa411ee4a56c0ee580c08f8eac330fe32c29792aec1ea41619fc5d731c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/independent-root-strip-body.txt",
+      "sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/independent.py",
+      "sha256": "a7b222b506c30391e8bf4c11baae761045a93315e8867dd042f8e5fd6d666806"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/independent.log",
+      "sha256": "5086b24875ba3718b8110cc53544b22d70f4f6bfa0ebfc093d965f0e5d761bc6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/controls.py",
+      "sha256": "9e0d4e131599c14b2864c0549beab814cc597ab5f2b326e2436ada4ab9d898ab"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/controls.json",
+      "sha256": "4591c1eebbae2c427773aa61eac3bdf18743dbbef5603466dc0341fe5439bf7c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-a568f7d.DrYbc3V8/controls.log",
+      "sha256": "f9af6a84dff9770676faa165d0618274a5d9b6e6f43e0efc2f153fdbe2faf819"
+    }
+  ],
+  "recipe_response_sha256": "a9c6673ea308764c34d39df4fa05a9f48248309ad6566660f43c5eec929ec46f",
+  "report_sha256": "8b3d1d26abf81e3ce388c179aea03daeeec968ef328b21b7798224d60a6c6d69",
+  "revision": "a568f7ddb87539b27617834bbb7f3729b9288758",
+  "scope": "P0-05-postgres-nss-source-recipe",
+  "scope_limit": "Exact offline source .drv byte proof and signed fixed output metadata only. Alternate output hint is unsigned. No recursive source tree or certdata bytes were acquired, no provenance/license claims, no network or repository edits.",
+  "verdict": "RED",
+  "verify_sha256": "4c973085256a350efb9c43c42670eb6d1cdb8eb94556c4646b77f62544927c9b"
+}

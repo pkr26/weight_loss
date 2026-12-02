@@ -4313,6 +4313,7 @@
         "evidence/P0-05-postgres-advertised-flat-notices/independent-test.json",
         "evidence/P0-05-postgres-advertised-recursive-notices/independent-test.json",
         "evidence/P0-05-postgres-nss-source-trace/independent-test.json",
+        "evidence/P0-05-postgres-nss-source-recipe/independent-test.json",
         "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
         "evidence/P0-05-native-end-control-cardinality/independent-test.json",
         "evidence/P0-05-native-confirmed-campaign/independent-test.json",
@@ -4328,6 +4329,13 @@
       "security_control_ids": [],
       "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A subsequent 66-candidate run retained 15 outcomes and no score. The preceding sealed 67-candidate run retained 61 engine assertion labels, five survivors and one uncovered point without confirmation records. Its observations remain unadmitted for phase scoring. The independent stock suite passed all 29 methods on the revised test tree. The fresh 67-point native run with assertion retesting passed its clean baseline and completed per-test profiling. Terminal mutation evidence, hosted Apple CI, publisher authentication and bundled PostgreSQL and Edge attribution and notices remain open. The current minimum OS and Watch coverage plan is reviewed; unavailable minimum simulator evidence stays pending at the applicable runtime gates.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-postgres-nss-source-recipe",
+          "scope": "Authenticated the selected NSS source recipe and signed fixed output metadata. Matched all six inputs, exact NSS archive coordinates, canonical recursive source address and separate unsigned alternate hint. Source tree bytes and notices remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-postgres-nss-source-recipe/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-postgres-nss-source-recipe.md"
+        },
         {
           "task_id": "P0-05-postgres-nss-source-trace",
           "scope": "Traced both authenticated NSS out edges and all four candidate owner declarations. Reconciled the original empty registry deriver and six descriptor receipts. Exact source recipe bytes and notices remain open.",

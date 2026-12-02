@@ -1,0 +1,70 @@
+{
+  "component": "P0-05-postgres-nss-source-recipe",
+  "deep_receipt_control": {
+    "exit_status": 1,
+    "input_size": 3001,
+    "stdout_size": 0,
+    "traceback": true
+  },
+  "evidence_scope": "Offline code review of the exact scoped component. Replay authenticates the compressed selected recipe, including six full signed references, and separately authenticates the recursive source NAR descriptor. The retained alternate Deriver is an unsigned publication hint. The source archive or source NAR payload, installed ownership, and distribution license clearance are outside this evidence.",
+  "exact_cli_replay_byte_identical": true,
+  "findings": [
+    {
+      "detail": "The semantic binding independently accepted missing exact revision, an unrelated permitted HTTPS URL, and a changed root-strip hook.",
+      "id": "NSS-COORDINATES"
+    },
+    {
+      "detail": "The output descriptor accepted a missing alternate Deriver hint or a hint naming the authenticated selected recipe while the Ed25519 fingerprint remained identical.",
+      "id": "NSS-DERIVER-HINT"
+    },
+    {
+      "detail": "Exact CLI returned status 1 with an uncaught RecursionError traceback and empty stdout for a 3001-byte nested replay receipt.",
+      "id": "NSS-RECEIPT-DEPTH"
+    }
+  ],
+  "git_tree": "15a886f579a6949f802ed9a330ddf1c02704eab3",
+  "proof": {
+    "atomic_bounds_controls": {
+      "existing_receipt_untouched": "NSS recipe receipt already exists",
+      "offline_emulated_download_round_trip": "a9c6673ea308764c34d39df4fa05a9f48248309ad6566660f43c5eec929ec46f",
+      "oversized_receipt_rejected": "NSS recipe response exceeds its bound",
+      "racing_receipt_untouched": true
+    },
+    "both_store_paths_reconstructed": true,
+    "exact_observed_route": "https://github.com/nss-dev/nss/archive/NSS_3_117_RTM.tar.gz",
+    "full_recipe_references": [
+      "/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv",
+      "/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv",
+      "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
+      "/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv",
+      "/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv",
+      "/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh"
+    ],
+    "independent_active_signatures": 2,
+    "independent_negative_signature_cases": 4,
+    "retained_unsigned_alternate": "/nix/store/72pyn8synfqc7rk1hvpygwk4fdc691ab-source.drv",
+    "source_nar_size": 190466784
+  },
+  "review_artifacts_sha256": {
+    "deep-response.json": "98ba95d50797aa344a32182ad1e03706625429100bf3ba23859fff64db6cff6d",
+    "deep.stderr": "0cc263184116cb5809886fafa323318ed58b304e5da310c3cfc5b4e433e140d1",
+    "deep.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/P0-05-postgres-nss-source-recipe/README.md": "3c760520961df74c13b706aa3047bfed77df65c0489d280f03d5aa376dd79329",
+    "evidence/P0-05-postgres-nss-source-recipe/recipe-response.json": "a9c6673ea308764c34d39df4fa05a9f48248309ad6566660f43c5eec929ec46f",
+    "evidence/P0-05-postgres-nss-source-recipe/verify.py": "4c973085256a350efb9c43c42670eb6d1cdb8eb94556c4646b77f62544927c9b",
+    "independent-ed25519.json": "080067f0e124ac099b6918223e47e9f364625bc08c399b71725553208d1fee5a",
+    "independent-proof.json": "25dc967ec6da6341a7027b9002f0823d6cee3077261d9ee239a4b1d27ecc24d5",
+    "independent-proof.py": "de1748987b3d23bcd40bb3eeb3198a130aa06bf3ade34e2188c68673f11953b0",
+    "independent-signatures.swift": "a8e2c3587831f9bb0c20c88d37813daebe1a77f16c01235a19c8830dd9a3f149",
+    "published-stub.json": "a9c6673ea308764c34d39df4fa05a9f48248309ad6566660f43c5eec929ec46f",
+    "racing-receipt.json": "ffebcf6134797c0613ab1ef1bd9209c3bb3c49162b3d57053d24142b28678d45",
+    "replay.json": "8b3d1d26abf81e3ce388c179aea03daeeec968ef328b21b7798224d60a6c6d69",
+    "semantic-probes.json": "c752d6f06d2628a5080e3b6ffe1c4be7db4a986a4d1aa69f31f03522198f6f95",
+    "semantic-probes.py": "5f53592ea0ad3d46cf1c3598930bf7be7b5b817c1dba38cc1a58ce2bf3545d67",
+    "too-large.json": "b929f15ca4f3fa28f54991ed0cb8ac5f430e388ee08bf401a853d8af91e44538"
+  },
+  "revision": "a568f7ddb87539b27617834bbb7f3729b9288758",
+  "role": "independent_code_review",
+  "utc": "2026-12-02T05:02:26+00:00",
+  "verdict": "RED"
+}

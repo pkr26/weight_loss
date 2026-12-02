@@ -1,0 +1,141 @@
+{
+  "actual": {
+    "checks": [
+      "exact prior cold trace and response SHA pins agree with selected source",
+      "cache key and exact fingerprint format matched retained primary docs",
+      "both Ed25519 metadata fingerprints independently verified and twelve mutated cases rejected",
+      "certdata selects the original .drv and retains the separate unsigned alternate metadata hint",
+      "single raw compressed object is the exact selected request and framed HTTP 200 body",
+      "complete XZ data and exact signed NAR decode one canonical regular text object",
+      "all six references exactly match authenticated ATerm input set and text address",
+      "raw ARM64 out term binds the exact separately signed fixed-recursive output",
+      "fixed recursive source path derives from Nix SHA-256 NAR address and raw NSS revision/hook"
+    ],
+    "distinct_signature_count": 2,
+    "exact_recipe_bytes_sha256": "f0376bfa411ee4a56c0ee580c08f8eac330fe32c29792aec1ea41619fc5d731c",
+    "network_requests": 0,
+    "original_selected_recipe": "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv",
+    "output_reference_count": 0,
+    "output_reported_nar_bytes": 190466784,
+    "output_reported_nar_sha256": "b00b344e25774cafd6b601ef12397628502079bc9665899c45c9b18e99f600c1",
+    "published_unsigned_alternate": "/nix/store/72pyn8synfqc7rk1hvpygwk4fdc691ab-source.drv",
+    "recipe_nar_bytes": 3896,
+    "recipe_nar_sha256": "d626a69324bd8af1c6a20fcab16eefffac08564098f42b6381b7a9cbcfde533a",
+    "recipe_reference_count": 6,
+    "separately_signed_output": "/nix/store/6f5hzr8ripy2zf6vq6vxmhr8648bc28v-source",
+    "signature_mutations": {
+      "hash": 2,
+      "key": 2,
+      "path": 2,
+      "refs": 2,
+      "signature": 2,
+      "size": 2
+    }
+  },
+  "cold_curl_cli_exit_codes": {
+    "existing": 1,
+    "launch": 1,
+    "normal": 0,
+    "overrun": 1
+  },
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-nss-source-recipe.md evidence",
+    "python3 -I -B -S evidence/P0-05-postgres-nss-source-recipe/verify.py --responses evidence/P0-05-postgres-nss-source-recipe/recipe-response.json",
+    "cmp <private>/replayed-verification.json evidence/P0-05-postgres-nss-source-recipe/verification.json",
+    "python3 -I -B -S <private>/independent.py <private> <prior paired NSS trace>",
+    "python3 -I -B -S <private>/controls.py <private>",
+    "python3 -I -B -S <private>/cold-acquire.py <private> {normal,launch,overrun,existing}"
+  ],
+  "controls": {
+    "failed": [],
+    "passed": 59,
+    "total": 59
+  },
+  "exact_offline_report_reproduced": true,
+  "finding": null,
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/replayed-verification.json",
+      "sha256": "8b3d1d26abf81e3ce388c179aea03daeeec968ef328b21b7798224d60a6c6d69"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/independent-reconciliation.json",
+      "sha256": "093502acbc1e319c2242a3c5051d26d9dde0d39d7cceb94cf15e624729f2d723"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/independently-decoded-source.drv",
+      "sha256": "f0376bfa411ee4a56c0ee580c08f8eac330fe32c29792aec1ea41619fc5d731c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/independent-root-strip-body.txt",
+      "sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/independent.py",
+      "sha256": "a7b222b506c30391e8bf4c11baae761045a93315e8867dd042f8e5fd6d666806"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/independent.log",
+      "sha256": "5086b24875ba3718b8110cc53544b22d70f4f6bfa0ebfc093d965f0e5d761bc6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/controls.py",
+      "sha256": "88db9a04d39a3ccdcf78667d5d5d451c09c109c307c57e0b7a94ff4e4d219cc5"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/controls.json",
+      "sha256": "6590249c9c55f952a00f282949b71126170e18965c069845ab482fc18f6dad93"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/controls.log",
+      "sha256": "de335e2e4bed14eece7e1e673aebd67614d156467be4767a57b6706e18748f67"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/cold-acquire.py",
+      "sha256": "fcdb79103e55b49b6d536427b8acfa66d5799bf39506ea08a1c027e3b55fa35a"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/normal-cold.json",
+      "sha256": "16380898ab5d05539287bdc3add7f06dc76d5c8b7e01ddc390864bba3d3fbb56"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/normal-cold.calls.json",
+      "sha256": "c0ea62b801ec4e575bf0a61a7485e6a2074ed61dac61c8935d160fc1004a3579"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/launch-recipe-response.json",
+      "sha256": "89ee887b0208adc9a35c091816847fa98baa0d54577a427527626b883bac342d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/launch-cold.stderr",
+      "sha256": "5d267800dbb1f6054d2934c966d5223d3de497269da0876bb6ea9acf21614811"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/overrun-cold.stderr",
+      "sha256": "21383417b935db9b28f9c182b1ba69004820d342316ddf88d6b7f3217ed4f8c1"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/overrun-recipe-response.json",
+      "sha256": "b90284a61da3fcf4d13ea4dd279754db7d200da8ae87a05818bec555697b9653"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/existing-cold.stderr",
+      "sha256": "2cf294aea1b2e1e657c243f981dd70680794a89ca36fe083a5d158b3012c3049"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-recipe-independent-59391a6.KXk3G1cl/fixtures/deeply-nested-small-json.stderr",
+      "sha256": "8b661c729adcd7bfbd11c346ba818c2294c21751248b49445a3bb8b6c0bdcd07"
+    }
+  ],
+  "recipe_response_sha256": "a9c6673ea308764c34d39df4fa05a9f48248309ad6566660f43c5eec929ec46f",
+  "report_sha256": "8b3d1d26abf81e3ce388c179aea03daeeec968ef328b21b7798224d60a6c6d69",
+  "revision": "59391a644b877cd326ce9ab6da53c2c730183e59",
+  "scope": "P0-05-postgres-nss-source-recipe",
+  "scope_limit": "Exact offline source .drv byte proof and signed fixed output metadata only. Alternate output hint is unsigned. No recursive source tree or certdata bytes were acquired, no provenance/license claims, no network or repository edits.",
+  "verdict": "GREEN",
+  "verify_sha256": "117a1e1363bfbbd30a0868a69b6bfe2cbc62a06133bb6863623d9e06dae6e504"
+}
