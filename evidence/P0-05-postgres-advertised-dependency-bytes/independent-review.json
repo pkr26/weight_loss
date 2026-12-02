@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "candidate_owner_links": 243,
+    "exact_plain_and_gzip_cli_replay": true,
+    "git_diff_check_clean": true,
+    "independent_changed_signed_reference_and_wrong_key_rejected": true,
+    "independent_signed_recipes": 126,
+    "platforms": {
+      "aarch64-linux": 125,
+      "builtin": 1
+    },
+    "raw_lookup_rows": 254,
+    "signed_reference_associations": 1157,
+    "tested_controls": {
+      "atomic_plain_gz_destination_roundtrip": "201b797534b68cd0d1099243c971287a75fa13d76ce9aba425a0d315c83de197",
+      "body_status_conflict": "Recipe download body conflicts with its transport record",
+      "damaged_compressed_body": "recipe_verification_failed",
+      "duplicated_download_path": "Dependency download inventory differs",
+      "existing_destination_untouched": "Dependency download receipt already exists",
+      "genuine_404_without_body": "download_unconfirmed",
+      "late_incumbent_untouched": "[Errno 17] File exists: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-dependency-bytes-review.k1DZkldq/tmpvwvcl5b8' -> '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-dependency-bytes-review.k1DZkldq/future-conflict.json'",
+      "nonboolean_status": "Invalid recipe download HTTP metadata",
+      "unexpected_explicit_failure": "Recipe download response fields differ",
+      "unsupported_receipt_root_key": "Dependency download receipt has unexpected fields",
+      "untrusted_download_url": "Recipe download response request differs"
+    }
+  },
+  "component": "P0-05-postgres-advertised-dependency-bytes",
+  "evidence_scope": [
+    "Archived exact objects, signature fingerprint fields, compressed and NAR bytes, Nix text address and complete recipe reference checks.",
+    "All 243 links describe candidate-owner relationships from the pinned source trace. Source coordinates, installed derivation and license attribution require separate verification."
+  ],
+  "findings": [],
+  "git_tree": "cdf725c2b961a09926a81052ed7097b4a973efea",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-dependency-bytes-review.k1DZkldq/replay.json",
+  "reviewed_at_utc": "2026-12-02T04:07:01.464818+00:00",
+  "revision": "db1cc241f4cc0812befe245d6bfb94176810c826",
+  "role": "independent_code_review",
+  "sha256": {
+    "downloads.json.gz": "e4afcf9cd44b043c4b8acccacd7f9d95c10c3d18f0606726fa2d8f6758420bff",
+    "independent-checks.json": "e6f8548f22571c6b3e2ec9a81776c278d7721c50753235f00c8de07d9b236b92",
+    "independent-checks.py": "e5f4b377dce78497093f20b34921b70c2598df9bce024713ff1e24fb47ce5109",
+    "independent-signature-verdicts.json": "47ac13113e387e8731b371803977cd416bfee58933a38f8e8f4944aafd805bb5",
+    "independent-signatures.swift": "a8e2c3587831f9bb0c20c88d37813daebe1a77f16c01235a19c8830dd9a3f149",
+    "retained-plain-receipt.json": "201b797534b68cd0d1099243c971287a75fa13d76ce9aba425a0d315c83de197",
+    "verification.json": "1a713b8d7598bb11e9c0d65bbd14bc353647316d941e8351f1cd96ab4c8c36cb",
+    "verify.py": "6f4b866ae2fa494c648e821ed9fbb6ee7eae3f6f87af3644fe628d2f04c1639f"
+  },
+  "verdict": "GREEN"
+}

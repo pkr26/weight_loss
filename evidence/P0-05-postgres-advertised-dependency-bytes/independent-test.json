@@ -1,0 +1,167 @@
+{
+  "actual": {
+    "actual_builtin": {
+      "builder": "builtin:fetchurl",
+      "candidate_owner_links": [
+        {
+          "advertised_recipe": "/nix/store/pjsi50dn4f3val9j9mar1s8isda9airi-xgcc-14.3.0.drv",
+          "owner_id": "31948f5db2ff4c13",
+          "store_path": "/nix/store/7yd21750d8mfw2ycsp2fiifa4l4wsscp-xgcc-14.3.0-libgcc"
+        },
+        {
+          "advertised_recipe": "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv",
+          "owner_id": "45d41c17cb36f8a0",
+          "store_path": "/nix/store/nr3snpsrc4nb946zcacw8y9knryiw5zi-gcc-14.3.0-libgcc"
+        },
+        {
+          "advertised_recipe": "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv",
+          "owner_id": "ca4832116d2dd288",
+          "store_path": "/nix/store/b072105qs6av7xadbl69sn8xrqm09bgx-gcc-14.3.0-lib"
+        }
+      ],
+      "empty_refs": true,
+      "output_path": "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz",
+      "output_sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+      "recipe_path": "/nix/store/xnqgvd0v3sq1x2w8ydyp10vmxb0412l1-gcc-14.3.0.tar.xz.drv"
+    },
+    "checks": [
+      "both complete retained receipt hashes identical to checked-in verification and prior verified survey",
+      "independently retained primary sources bind cache key, signed format and text address",
+      "243 candidate owner associations over 41 active NULL registry owners and 126 exact missing paths",
+      "all 126 retained Supabase NoSuchKey responses and both positive controls preserve scope",
+      "ordered raw recipe download inventory is exact with no extra or missing members",
+      "126 independent actual Ed25519 signatures and complete XZ/NAR/text/ATerm matches",
+      "all signed input sets exactly parsed and counts conserved",
+      "125 ARM64 and one actual builtin:fetchurl with empty inputs and three retained candidates",
+      "all 630 per-field or signature mutation witnesses reject"
+    ],
+    "linked_candidate_owners": 243,
+    "signature_negatives": {
+      "hash": 126,
+      "path": 126,
+      "refs": 126,
+      "signature": 126,
+      "size": 126
+    },
+    "signed_reference_count": 1157,
+    "unique_owner_count": 41,
+    "unique_signed_refs": 322,
+    "verified_objects": 126
+  },
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-advertised-dependency-bytes.md evidence",
+    "python3 -I -B -S evidence/P0-05-postgres-advertised-dependency-bytes/verify.py --responses <exact gzip or decompressed receipt>",
+    "cmp <private>/replayed-verification.json evidence/P0-05-postgres-advertised-dependency-bytes/verification.json",
+    "python3 -I -B -S <private>/independent.py <private> <independent locked SQLite> <paired discovery> <paired coordinates>",
+    "python3 -I -B -S <private>/controls.py <private>",
+    "python3 -I -B -S <private>/cold-acquisition.py <private> {baseline,mixed,existing}"
+  ],
+  "download_sha256": "201b797534b68cd0d1099243c971287a75fa13d76ce9aba425a0d315c83de197",
+  "exact_plain_and_gzip_cli_report_matches": true,
+  "focused_controls": {
+    "passed": 55,
+    "total": 55
+  },
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/replayed-verification.json",
+      "sha256": "1a713b8d7598bb11e9c0d65bbd14bc353647316d941e8351f1cd96ab4c8c36cb"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/replayed-plain-verification.json",
+      "sha256": "1a713b8d7598bb11e9c0d65bbd14bc353647316d941e8351f1cd96ab4c8c36cb"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/replay-plain.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/downloads.json",
+      "sha256": "201b797534b68cd0d1099243c971287a75fa13d76ce9aba425a0d315c83de197"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/independent-reconciliation.json",
+      "sha256": "3fc4d8233c3bae822cf94565cce4b1c469b59c95a971d401fb02af64a2eb3fe6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/independent.py",
+      "sha256": "fb24e04d56d26c9e046093a4fc1587caf07b8fae6ed2172998dd6dd024dba54b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/independent.log",
+      "sha256": "f87b56d821b392fc44e7d954b400d8186375dce80df4e8a2ebc741a6e18706ce"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/controls.py",
+      "sha256": "f607dd694ade052ec09acb5e24ea9dc59ff5fb40d0a30c1c41bb8bb87a96f95b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/controls.json",
+      "sha256": "b19245a25fcd1da3b228c6168fa6a89e1a2badf2474a556f12581e82af7f6cf7"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/controls.log",
+      "sha256": "ebd04fb6e1cff88766165671f7c08017077dc10fefd92711e69d725accec55c1"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/cold-acquisition.py",
+      "sha256": "1c75f4fb86682c349366e5944460235b95c3155ccc013a0dca4bd3da15932965"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/baseline-acquisition.log.json",
+      "sha256": "9f1d175997b6fc2ff5f2ebd82ad5b9eadbd0115e03bdedf2d1b35fbade3d1cec"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/acquisition-normalized-receipt.json",
+      "sha256": "201b797534b68cd0d1099243c971287a75fa13d76ce9aba425a0d315c83de197"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/mixed-acquisition.log.json",
+      "sha256": "ed8ef40c1e34fba70de412a9a33fe21761de866a011170503eea8c18048e11df"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/mixed-acquisition-report.json",
+      "sha256": "e92ae53fd7dd1effb46e0878fba31fc641a161506115dc377266afe6fe8c9a3b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/mixed-staged-download.json",
+      "sha256": "cf4ac0b852967987670c24a674c647f45e70bc8b29d260b670ff69051c19e014"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/existing-acquisition.stderr",
+      "sha256": "5230973b637015fde53289d076a6d8c3217b466019964ff6fa0e21e2f805ebc3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-bytes-independent-db1cc24.HGmzO2QS/local-controls/bad-deflate.stderr",
+      "sha256": "84e0067ed14955f8edd1430b4f584d106f3f40ad798f3205b855d475f4c7e157"
+    }
+  ],
+  "report_sha256": "1a713b8d7598bb11e9c0d65bbd14bc353647316d941e8351f1cd96ab4c8c36cb",
+  "retained_supabase_metadata_misses": 126,
+  "revision": "db1cc241f4cc0812befe245d6bfb94176810c826",
+  "scope": "P0-05-postgres-advertised-dependency-bytes",
+  "scope_limit": "Offline raw retained artifacts, cryptographic recipe texts and declarations. No network activity, recipe execution, source or license admission, or repository edits.",
+  "synthetic_curl_boundary": {
+    "archive_normalized_byte_identical": true,
+    "captured_excess_object_bytes": 1,
+    "exit_by_case": {
+      "baseline": 0,
+      "existing": 1,
+      "mixed": 2
+    },
+    "mixed_state_counts": {
+      "download_unconfirmed": 3,
+      "recipe_verification_failed": 1,
+      "recipe_verified": 122
+    },
+    "mode": "actual CLI with curl subprocess interception only",
+    "no-overwrite_receipt": true,
+    "request_count": 126
+  },
+  "verdict": "GREEN",
+  "verifier_sha256": "6f4b866ae2fa494c648e821ed9fbb6ee7eae3f6f87af3644fe628d2f04c1639f"
+}
