@@ -45,12 +45,14 @@ def output_targets(report, registry, path_pattern):
             continue
         path = owner["store_path"]
         registered = registry[path]
+        scanner = registered["scanner_row"]
         key = path_pattern.fullmatch(path)
         require(key is not None and key[1] not in hashes and path not in targets and owner["id"] == identifier
                 and owner["observed_outputs"] == [] and owner["registry_state"] == "no_registered_deriver"
                 and owner["deriver"] is None and registered["deriver"] is None
                 and type(owner["active_profile"]) is bool and registered["active_profile"] is owner["active_profile"]
-                and registered["scanner_row"]["id"] == identifier and registered["nar_hash"] == owner["registered_nar_hash"]
+                and (scanner["id"], scanner["name"], scanner["version"]) == (identifier, owner["name"], owner["version"])
+                and registered["nar_hash"] == owner["registered_nar_hash"]
                 and re.fullmatch(r"sha256:[0-9a-f]{64}", registered["nar_hash"])
                 and type(registered["nar_size"]) is int and registered["nar_size"] > 0,
                 "Unmatched owner or registered output scope differs")
@@ -80,6 +82,7 @@ def published_fields(raw, expected, transport):
     references = fields.get("References", [""])[0]
     references = references.split(" ") if references else []
     deriver = fields.get("Deriver", ["unknown-deriver"])[0]
+    address = fields.get("CA", [None])[0]
     path_pattern = transport["STORE_PATH"]
     if (store_path != expected or not all(transport["NIX_SHA256"].fullmatch(digest) for digest in (nar_hash, file_hash))
             or not all(re.fullmatch(r"[1-9][0-9]{0,19}", size) and int(size) < 2**64 for size in (nar_size, file_size))
@@ -88,12 +91,13 @@ def published_fields(raw, expected, transport):
             or references != sorted(set(references))
             or not all(path_pattern.fullmatch("/nix/store/" + ref) for ref in references)
             or (deriver != "unknown-deriver" and (not path_pattern.fullmatch("/nix/store/" + deriver) or not deriver.endswith(".drv")))
+            or (address is not None and (address != "fixed:r:" + nar_hash or references))
             or not all(map(transport["supported_signature"], fields.get("Sig", ())))):
         return None
     return {"store_path": store_path, "nar_hash_nix32": nar_hash, "nar_size": int(nar_size),
             "references": references, "references_field_present": "References" in fields,
             "compression": compression, "object": object_path, "file_hash": file_hash, "file_size": int(file_size),
-            "content_address": fields.get("CA", [None])[0], "signatures": fields.get("Sig", []),
+            "content_address": address, "signatures": fields.get("Sig", []),
             "advertised_deriver": None if deriver == "unknown-deriver" else "/nix/store/" + deriver}
 
 
@@ -103,13 +107,18 @@ def observe_descriptor(row, request, target, cache, transport):
     path_hash = transport["STORE_PATH"].fullmatch(path)[1]
     require((row["origin"], row["store_path"], row["url"]) == (origin, path, f"{host}/{path_hash}.narinfo"),
             "Cache response belongs to a different request")
-    if row["state"] not in {"descriptor_present", "descriptor_unrecognized"}:
-        return row
-    raw = b64decode(row["body_base64"], validate=True)
-    require(sha256(raw).hexdigest() == row["body_sha256"] and len(raw) == row["body_bytes"], "Cache descriptor bytes differ")
+    body_keys = {"body_base64", "body_sha256", "body_bytes"}
+    raw = None
+    if body_keys & row.keys():
+        limit = transport["BODY_LIMIT"]
+        require(body_keys <= row.keys() and isinstance(row["body_base64"], str) and type(row["body_bytes"]) is int
+                and len(row["body_base64"]) <= (limit + 2) // 3 * 4, "Incomplete or oversized cache response body")
+        raw = b64decode(row["body_base64"], validate=True)
     wire = transport["response"](path, row["curl_exit"], row["http_status"], raw, row["curl_transfer_bytes"], row["headers"])
-    require(all(row[key] == value for key, value in wire.items()) and wire["state"] in {"descriptor_present", "descriptor_unrecognized"},
-            "Cache descriptor transport record differs")
+    wire_keys = body_keys | {"state", "descriptor"}
+    require({key: row[key] for key in wire_keys & row.keys()} == wire, "Cache response transport record differs")
+    if wire["state"] not in {"descriptor_present", "descriptor_unrecognized"}:
+        return row
     media_type = (row["headers"]["content_type"] or "").lower()
     supported_type = media_type == "text/x-nix-narinfo" or (origin == "nixos" and media_type == "binary/octet-stream")
     fields = published_fields(raw, path, transport) if supported_type else None

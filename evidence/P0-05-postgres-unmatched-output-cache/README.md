@@ -23,9 +23,11 @@ The program accepts the observed `xz` and `zstd` output descriptor
 formats, including the four NixOS legacy `binary/octet-stream` responses.
 It retains optional reference fields, reported signatures and advertised
 recipe identities. The object URL may use the compressed file hash or
-the NAR hash. This lookup downloads descriptor bodies only. The matching
-classification compares the reported path, NAR hash and size to the
-reviewed registry. It contributes no new attribution or notice claims.
+the NAR hash. It checks each reported recursive fixed content address
+against the NAR hash and empty reference set. The lookup downloads
+descriptor bodies only. The matching classification compares the
+reported path, NAR hash and size to the reviewed registry. It contributes
+no new attribution or notice claims.
 
 The uncompressed report SHA-256 is
 `524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9`.
