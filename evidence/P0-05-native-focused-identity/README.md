@@ -2,8 +2,8 @@
 
 The run selects the existing identity-clear and subsequent-link test
 on the unchanged native tree. The single source mutation leaves the
-identity review flag enabled after Confirm. Earlier full-suite
-survivor and flaky results remain in their original packets.
+identity review flag enabled after Confirm. The earlier selected-suite
+survivor and full-suite flaky result remain in their original packets.
 [Task acceptance](../../docs/tasks/P0-05-native-focused-identity.md)
 
 The launcher and capture are frozen copies of the independently
