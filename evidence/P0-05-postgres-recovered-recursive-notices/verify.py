@@ -66,6 +66,8 @@ def checked_recipes(groups, dependencies, coord, reader, recursive):
         recipe = dependencies[source["deriver"]]
         outputs, _, env, platform = coord["parse_recipe"](recipe, reader)
         attrs = coord["attributes"](env)
+        supported_hook_names = {"postFetch", "preferHashedMirrors", "preferLocalBuild"}
+        unexpected_hooks = {key for key in attrs if key.startswith(("pre", "post", "unpack"))} - supported_hook_names
         require(sha256(recipe).hexdigest() == source["deriver_sha256"] and platform == source["platform"] == "aarch64-linux"
                 and outputs == {"out": [source["path"], "r:sha256", source["sha256"]]}
                 and all(source.get(field) == value for field, value in coord["fixed_source"](outputs["out"], env).items())
@@ -74,7 +76,9 @@ def checked_recipes(groups, dependencies, coord, reader, recursive):
                 and attrs["stripRoot"] is True and attrs["downloadToTemp"] is True and attrs["executable"] is False
                 and attrs["recursiveHash"] is True
                 and attrs["patches"] == [] and sha256(attrs["postFetch"].encode()).hexdigest() == recursive["POST_FETCH"]
-                and all(key not in attrs for key in ("preUnpack", "postUnpack", "extraPostFetch", "unpackPhase", "fetchSubmodules", "forceGit")),
+                and attrs["SSL_CERT_FILE"] == "/no-cert-file.crt" and attrs["env"] == {"SSL_CERT_FILE": attrs["SSL_CERT_FILE"]}
+                and attrs["curlOpts"] == "" and attrs["curlOptsList"] == [] and not unexpected_hooks
+                and all(key not in attrs for key in ("extraPostFetch", "fetchSubmodules", "forceGit", "dontUnpack")),
                 "Unsupported or changed recursive source recipe")
 
 
