@@ -4,6 +4,7 @@ import argparse
 from base64 import b64decode, b64encode
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 import gzip
 from hashlib import sha256
 from io import BytesIO
@@ -14,6 +15,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import zlib
 
 
 CACHE = "2db506876ce91c056b32c8cc5a64fd34fb31dd0041f692a6cb0547498ceb222b"
@@ -23,6 +25,7 @@ LOOKUP_GZIP = "33951a42c7654351de5d974e62ff91951c29ec3f54caaaa2ad80f0bacdf81e9a"
 LOOKUP_GZIP_BYTES = 56900
 LOOKUP_REPORT = "71284ca575753ae80252c46b5525958b678ab0b0a03e3eee099af392dd530b53"
 LOOKUP_REPORT_BYTES = 214510
+DOWNLOAD_KEYS = {"store_path", "url", "observed_at_utc", "curl_exit", "http_status", "transfer_bytes", "headers"}
 
 
 def require(condition, message):
@@ -50,7 +53,7 @@ def lookup_receipt(path, decode):
     return decode(raw)
 
 
-def candidates(evidence, lookup, report, cache, transport):
+def candidates(evidence, lookup, report, cache, transport, response_reader):
     scope_path = evidence / "P0-05-postgres-output-cache-signatures" / "verification.json"
     contents = scope_path.read_bytes()
     require(sha256(contents).hexdigest() == lookup["SIGNED_OUTPUTS"], "Changed signed output fingerprint report")
@@ -65,7 +68,6 @@ def candidates(evidence, lookup, report, cache, transport):
             and {(row["origin"], row["store_path"]) for row in observations} == expected_requests
             and [(row["origin"], row["store_path"]) for row in positive] == controls,
             "Recipe descriptor scope differs")
-    response_reader = lookup["reviewed_reader"](evidence / "P0-05-postgres-unmatched-output-cache" / "discover.py")
     for request, row in zip(controls, positive):
         validated = response_reader["observe_descriptor"](row, request, None, cache, transport)
         require(validated["state"] == "descriptor_present", "Recipe descriptor positive control did not pass")
@@ -103,7 +105,30 @@ def compare_outputs(specification, outputs):
     return report
 
 
-def verify_results(specs, receipt, cache, transport, coord, reader, nar, dependency):
+def validate_download(row, specification, valid_http):
+    require(DOWNLOAD_KEYS <= row.keys() and row["store_path"] == specification["store_path"] and row["url"] == specification["url"],
+            "Recipe download response request differs")
+    timestamp = row["observed_at_utc"]
+    require(isinstance(timestamp, str), "Recipe download timestamp is missing")
+    observed = datetime.fromisoformat(timestamp)
+    require(observed.tzinfo == timezone.utc and observed.isoformat() == timestamp, "Recipe download timestamp differs")
+    code, status, size, headers = (row[key] for key in ("curl_exit", "http_status", "transfer_bytes", "headers"))
+    require(valid_http(status, size, headers), "Invalid recipe download HTTP metadata")
+    expected = set(DOWNLOAD_KEYS)
+    if code is None:
+        require(row.get("transport_error") in {"process_timeout", "launch_failed"}
+                and status is None and size is None and headers is None, "Invalid recipe download process failure record")
+        expected.add("transport_error")
+    else:
+        require(type(code) is int, "Invalid recipe download process exit code")
+        if "compressed_base64" in row:
+            require(code == 0 and status == 200 and size == specification["file_size"],
+                    "Recipe download body conflicts with its transport record")
+            expected.add("compressed_base64")
+    require(row.keys() == expected, "Recipe download response fields differ")
+
+
+def verify_results(specs, receipt, cache, transport, coord, reader, nar, dependency, valid_http):
     require(isinstance(receipt, dict), "Recipe download receipt is not an object")
     version = receipt.get("curl_version")
     version = re.fullmatch(r"([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})", version) if isinstance(version, str) else None
@@ -116,6 +141,7 @@ def verify_results(specs, receipt, cache, transport, coord, reader, nar, depende
     results = {}
     for path, specification in sorted(specs.items()):
         receipt_row = by_path[path]
+        validate_download(receipt_row, specification, valid_http)
         outcome = {key: specification[key] for key in ("url", "references", "nar_sha256", "nar_size", "file_sha256", "file_size",
                                                         "text_address", "descriptor_body_sha256", "advertised_outputs")}
         outcome.update({"signer": cache["CACHE_KEY_ID"], "http_status": receipt_row.get("http_status"),
@@ -147,7 +173,7 @@ def download_receipt(args, specifications, cache, transport):
         with args.responses.open("rb") as source:
             raw = source.read(limit + 1)
         require(len(raw) <= limit, "Recipe download receipt container exceeds its bound")
-        if args.responses.suffix == ".gz":
+        if raw.startswith(b"\x1f\x8b"):
             with gzip.GzipFile(fileobj=BytesIO(raw), mode="rb") as source:
                 raw = source.read(limit + 1)
         require(len(raw) <= limit, "Recipe download receipt exceeds its bound")
@@ -176,23 +202,25 @@ def main():
         cache = cache_verifier(prior / "verify.py")
         lookup_dir = evidence / "P0-05-postgres-advertised-recipe-cache"
         lookup = cache["load_reviewed"](lookup_dir / "discover.py", LOOKUP)
+        response_reader = lookup["reviewed_reader"](evidence / "P0-05-postgres-unmatched-output-cache" / "discover.py")
         transport = cache["load_reviewed"](evidence / "P0-05-postgres-missing-derivations" / "discover.py", cache["DISCOVERY_TOOL"])
         coord = cache["load_reviewed"](evidence / "P0-05-postgres-nix-source-coordinates" / "verify.py", cache["COORD_TOOL"])
         reader = cache["load_reviewed"](evidence / "P0-05-postgres-server-source-notice" / "verify.py", coord["DERIVE_TOOL"])
         nar = cache["load_reviewed"](evidence / "P0-05-postgres-recursive-source-notices" / "verify.py", cache["NAR_TOOL"])
         dependency = cache["load_reviewed"](evidence / "P0-05-postgres-cached-dependencies" / "verify.py", DEPENDENCIES)
         scope = lookup_receipt(lookup_dir / "observations.json.gz", cache["decode_receipt"])
-        specifications, missing = candidates(evidence, lookup, scope, cache, transport)
+        specifications, missing = candidates(evidence, lookup, scope, cache, transport, response_reader)
         cache["verified_signatures"](specifications, prior / "check-signatures.swift")
         raw = download_receipt(args, specifications, cache, transport)
-        outcomes = verify_results(specifications, cache["decode_receipt"](raw), cache, transport, coord, reader, nar, dependency)
+        outcomes = verify_results(specifications, cache["decode_receipt"](raw), cache, transport, coord, reader, nar,
+                                  dependency, response_reader["valid_http_metadata"])
         states = Counter(item["state"] for item in outcomes.values())
         associations = Counter(row["state"] for item in outcomes.values() for row in item.get("output_associations", {}).values())
         print(json.dumps({"recipe_lookup_sha256": LOOKUP_REPORT, "download_receipt_sha256": sha256(raw).hexdigest(),
                           "verified_signature_count": len(specifications), "state_counts": dict(states),
                           "output_association_counts": dict(associations), "earlier_recipe_misses": missing, "recipes": outcomes},
                          indent=2, sort_keys=True, allow_nan=False))
-    except (OSError, EOFError, ValueError, KeyError, TypeError, RecursionError, subprocess.TimeoutExpired) as error:
+    except (OSError, EOFError, ValueError, KeyError, TypeError, RecursionError, subprocess.TimeoutExpired, zlib.error) as error:
         parser.exit(1, f"{error}\n")
     if states["recipe_verified"] != len(specifications):
         parser.exit(2, "Some recipe objects remain unverified\n")

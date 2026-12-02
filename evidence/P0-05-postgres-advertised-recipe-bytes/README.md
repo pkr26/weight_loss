@@ -20,6 +20,8 @@ The uncompressed download receipt SHA-256 is
 `a641aacde9f7bcbaa73013f868f2bb15aad1f425b6ff050b80f50a4e5df71efd`.
 The retained receipts can be replayed offline. A fresh acquisition uses
 the same authenticated candidate set and writes a new destination atomically.
+Replay recognizes compressed or plain receipts by their bytes and checks
+the exact request identity, UTC timestamp and transport fields.
 
 ```sh
 python3 -I -B -S evidence/P0-05-postgres-advertised-recipe-bytes/verify.py \
