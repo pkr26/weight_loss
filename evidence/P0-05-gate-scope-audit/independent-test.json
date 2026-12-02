@@ -1,0 +1,138 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "/root/native_audit",
+  "app_builds": 0,
+  "cache_writes": false,
+  "checks": {
+    "9fdba32_is_ancestor": true,
+    "all_11_phase_states_and_requirements_unchanged": true,
+    "all_63_package_states_and_acceptance_unchanged": true,
+    "approval": {
+      "approved_plan_sha256": null,
+      "approved_report_sha256": null
+    },
+    "approval_check": [
+      "phase mutation plan or report is awaiting independent approval"
+    ],
+    "behavioral_rate_controls_only": {
+      "96_passes_rate_only": {
+        "complete": true,
+        "infrastructure_error": 0,
+        "invalid": 0,
+        "kill_rate": 0.96,
+        "killed": 96,
+        "passed": true,
+        "survived": 4,
+        "timeout": 0,
+        "total": 100
+      },
+      "exact_95_fails": {
+        "complete": true,
+        "infrastructure_error": 0,
+        "invalid": 0,
+        "kill_rate": 0.95,
+        "killed": 95,
+        "passed": false,
+        "survived": 5,
+        "timeout": 0,
+        "total": 100
+      },
+      "invalid_excluded": {
+        "complete": false,
+        "infrastructure_error": 0,
+        "invalid": 1,
+        "kill_rate": 0.96,
+        "killed": 96,
+        "passed": false,
+        "survived": 4,
+        "timeout": 0,
+        "total": 101
+      },
+      "known_infrastructure_excluded": {
+        "complete": false,
+        "infrastructure_error": 1,
+        "invalid": 0,
+        "kill_rate": 0.96,
+        "killed": 96,
+        "passed": false,
+        "survived": 4,
+        "timeout": 0,
+        "total": 101
+      },
+      "timeout_excluded": {
+        "complete": false,
+        "infrastructure_error": 0,
+        "invalid": 0,
+        "kill_rate": 0.96,
+        "killed": 96,
+        "passed": false,
+        "survived": 4,
+        "timeout": 1,
+        "total": 101
+      },
+      "zero_fails": {
+        "complete": false,
+        "infrastructure_error": 0,
+        "invalid": 0,
+        "kill_rate": null,
+        "killed": 0,
+        "passed": false,
+        "survived": 0,
+        "timeout": 0,
+        "total": 0
+      }
+    },
+    "canonical_historical_source_commits_separately_verified": true,
+    "default_exit": 1,
+    "default_path_probes_passed": 7,
+    "default_path_unavailable": [
+      "xcodegen",
+      "swiftlint",
+      "swiftformat",
+      "deno",
+      "supabase"
+    ],
+    "doctor_tests_passed": 11,
+    "evidence_limits_preserved": true,
+    "governing_participant_and_accessibility_criteria_unchanged": true,
+    "governing_toolchain_and_dependency_contracts_unchanged": true,
+    "p0_package_blockers": [
+      "package not verified: P0-05",
+      "package not verified: P0-06"
+    ],
+    "phase_run_requires_3_operators_and_17_sources": true,
+    "pinned_tool_binary_hashes": {
+      "deno": "d1e99265e5e6ee096c5780d88ff7d3e6cfdf33b1953a118b4889cab8ca6980ba",
+      "supabase": "8bcf9b109b24094feaf89e35c2d10d01d3dde50cc2a960116bd151537c2908c4",
+      "swiftformat": "71052676d6c01d850dadec3a30732bf826bca42251d76eccd0d16e5e96b8a366",
+      "swiftlint": "52112ece2dfa99c2442a1367f9a365d43784714cf224c3675bf8bc2f18ebd7c8",
+      "xcodegen": "8774da746668bc18fe74e54cbaf10f2631a1fb05947cd374179aa912f14f99db"
+    },
+    "plan_structure_exit": 0,
+    "real_doctor_outputs_equal_archived_bytes": true,
+    "reference_exit": 1,
+    "reference_versions_passed": 12,
+    "remaining_locks": [
+      "Verify the selected CI environment's exact image, toolchain availability and compatibility under D022.",
+      "Complete applicable development-image license and SBOM triage and transitive review under SEC-033."
+    ],
+    "source_only_scope_provenance": {
+      "hardware": "P10-03/D045",
+      "local_ci": "D022 + architecture 2",
+      "rate": "D033/D045",
+      "study": "Q-UX-01/Q-UX-02 + P0-06 protocol",
+      "triage": "SEC-033 + SG0/SG5"
+    },
+    "vendor_extra_investigations_still_bounded": true
+  },
+  "findings": [],
+  "network_calls": 0,
+  "phase_advanced": false,
+  "phase_score": null,
+  "repo_writes": false,
+  "revision": "83c827a43b5783c5c936cdf7df87c775af5dda29",
+  "role": "independent tester",
+  "scope": "P0-05 gate scope reconciliation only",
+  "simulator_modifications": 0,
+  "verdict": "GREEN"
+}
