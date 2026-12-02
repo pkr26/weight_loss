@@ -89,7 +89,22 @@ def trace(index, scanner_owners, original_paths, cached_paths, recipes, recipe_r
     return result
 
 
-def flat_descriptor(row, path, response, transport):
+def fixed_path(path, address, cache):
+    name = path.removeprefix(STORE).split("-", 1)[1]
+    if address.startswith("fixed:r:"):
+        digest = cache["hash_from_nix32"](address.removeprefix("fixed:r:")).hex()
+        fingerprint = f"source:sha256:{digest}:/nix/store:{name}"
+    else:
+        digest = cache["hash_from_nix32"](address.removeprefix("fixed:")).hex()
+        inner = sha256(f"fixed:out:sha256:{digest}:".encode("ascii")).hexdigest()
+        fingerprint = f"output:out:sha256:{inner}:/nix/store:{name}"
+    folded = bytearray(20)
+    for index, value in enumerate(sha256(fingerprint.encode("ascii")).digest()):
+        folded[index % len(folded)] ^= value
+    return STORE + cache["nix32"](folded) + "-" + name
+
+
+def flat_descriptor(row, path, response, cache, transport):
     # The older generic reader handles recursive and absent content addresses.
     # Validate every other descriptor field with that same reader.
     headers = row["headers"]
@@ -101,9 +116,10 @@ def flat_descriptor(row, path, response, transport):
     if address is None:
         return None
     fields = response["published_fields"](raw[:address.start()] + raw[address.end():], path, transport)
-    if fields is None or fields["references"] or fields["content_address"] is not None:
+    content_address = "fixed:" + address[1].decode("ascii")
+    if fields is None or fields["references"] or fields["content_address"] is not None or fixed_path(path, content_address, cache) != path:
         return None
-    return {**fields, "content_address": "fixed:" + address[1].decode("ascii")}
+    return {**fields, "content_address": content_address}
 
 
 def observations(rows, schedule, roles, response, cache, transport):
@@ -116,16 +132,22 @@ def observations(rows, schedule, roles, response, cache, transport):
         state = checked["state"]
         descriptor = checked.get("published_descriptor")
         if role == "source_input_recipe" and row["state"] == "descriptor_present":
-            state, descriptor = "text_descriptor_unverified", None
+            state, descriptor = "text_descriptor_unrecognized", None
             if origin == "nixos":
                 try:
                     descriptor = cache["decode_descriptor"](row, transport)
                 except (ValueError, KeyError):
-                    state = "text_descriptor_unrecognized"
+                    pass
+                else:
+                    state = "text_descriptor_unverified"
         elif role == "declared_source_path" and state == "descriptor_unrecognized":
-            descriptor = flat_descriptor(row, path, response, transport)
+            descriptor = flat_descriptor(row, path, response, cache, transport)
             if descriptor is not None:
                 state = "flat_descriptor_unverified"
+        elif role == "declared_source_path" and descriptor is not None:
+            address = descriptor["content_address"]
+            if address and fixed_path(path, address, cache) != path:
+                state, descriptor = "descriptor_unrecognized", None
         result.append({"role": role, "state": state, "published_descriptor": descriptor, "response": row})
     return result
 
@@ -204,7 +226,7 @@ def main():
     try:
         print(json.dumps(collect(args.image, Path(__file__).resolve().parents[1], args.responses),
                          indent=2, sort_keys=True, allow_nan=False))
-    except (OSError, EOFError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error, tarfile.TarError,
+    except (OSError, EOFError, ValueError, KeyError, TypeError, AttributeError, RecursionError, sqlite3.Error, tarfile.TarError,
             lzma.LZMAError, zlib.error, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"{error}\n")
 

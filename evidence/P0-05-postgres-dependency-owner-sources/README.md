@@ -12,4 +12,5 @@ distinguishes declarations from cache outcomes. The selected child recipe
 bytes, any published signature, and the source file or tree still require
 verification for this relationship.
 [Survey](observations.json) · [Replay implementation](discover.py) ·
-[Task acceptance](../../docs/tasks/P0-05-postgres-dependency-owner-sources.md)
+[Task acceptance](../../docs/tasks/P0-05-postgres-dependency-owner-sources.md) ·
+[Nix store path specification](https://nix.dev/manual/nix/2.32/protocols/store-path)
