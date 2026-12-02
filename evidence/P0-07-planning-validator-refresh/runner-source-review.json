@@ -1,0 +1,78 @@
+{
+  "actual_campaign_reviewed": false,
+  "actual_frozen_binding": {
+    "candidate_count": 170,
+    "exact_required_directories": 418,
+    "hashes": 426,
+    "tracked_files": 4599
+  },
+  "candidate_files_sha256": {
+    "evidence/P0-07-planning-validator-refresh/observe-campaign.py": "d819a304ae81c1ef2bf4f160ead41e02c880e33617ae54087cba9b249a69bf3a",
+    "evidence/P0-07-planning-validator-refresh/observer-smoke.json": "0c8a2b46cbf5ee20533384f72b517e7fca0e8f193f0b417ee72f6119b4116201"
+  },
+  "cold_synthetic_rejections": [
+    {
+      "control": "untracked real empty link destination",
+      "rejected_by": "The frozen planner link-existence inventory differs"
+    },
+    {
+      "control": "directory alias pointing to an allowed path",
+      "rejected_by": "Unexpected alias in the frozen planner tree at $REVIEW/inventory-snapshot/docs-alias"
+    },
+    {
+      "control": "digest mismatch before direct source compilation",
+      "rejected_by": "The frozen runner source changed before it could be loaded"
+    },
+    {
+      "control": "killed with inconsistent exit 0",
+      "rejected_by": "The raw test transcript differs for point-1-single"
+    },
+    {
+      "control": "survived with inconsistent exit 1",
+      "rejected_by": "The raw test transcript differs for point-2-single"
+    },
+    {
+      "control": "same-size transcript alteration",
+      "rejected_by": "The raw test transcript differs for point-1-single"
+    },
+    {
+      "control": "missing transcript receipt",
+      "rejected_by": "The complete test transcript inventory differs"
+    },
+    {
+      "control": "missing one exact candidate",
+      "rejected_by": "The raw candidate inventory differs"
+    }
+  ],
+  "component": "P0-07-planning-validator-refresh-observer",
+  "findings": [],
+  "frozen_validator_revision": "4b38e1a51a2eccd9b735c8526c0eef78722e040d",
+  "limits": [
+    "Only static/frozen inventory reads and private scratch controls. No full validator mutation run, real native workspace access, devices or repository changes.",
+    "This review does not attest actual campaign outcomes or a phase gate."
+  ],
+  "phase_score": null,
+  "previous_code_review": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-observer-recheck.FtuJIOeD/review.json",
+    "sha256": "cdf46a2e9d598db837243f9a5f724e2888a92ba7be8ec9f313fb5a703b13f475"
+  },
+  "previous_revision": "516bf41e21515a1872cbe9cf349245e6450a0512",
+  "reviewed": [
+    "Verified authentic plan and runner bytes match the exact frozen Git object inventory and every content input.",
+    "Directories now equal the ancestors of immutable Git leaves, and alias directories are refused.",
+    "Checksummed source bytes are compiled directly, independent of importlib cache. A tiny direct-load fixture used verified source with an unusable cache and rejected changed source bytes before execution.",
+    "Raw observer framing/stream preservation unchanged. Complete assertion lanes and success outcomes require exact compatible exit. Timeout and infrastructure retain their distinct raw statuses.",
+    "Required source and test commands, candidate generation and raw runner logic unchanged."
+  ],
+  "revision": "f5586ff80d394e773cb8bf73e99d16ae78e49588",
+  "role": "independent_code_review",
+  "valid_report_shapes": [
+    "passed baseline",
+    "assertion kill",
+    "survivor",
+    "infrastructure after process exit 0",
+    "timeout with preserved partial output",
+    "missing executable without a process exit"
+  ],
+  "verdict": "GREEN"
+}

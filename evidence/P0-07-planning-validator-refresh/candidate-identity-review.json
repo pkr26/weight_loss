@@ -1,0 +1,120 @@
+{
+  "actionable_findings": [],
+  "actual_campaign_reviewed": false,
+  "bounded_independent_replay": {
+    "details": {
+      "analysis_only": true,
+      "baseline": {
+        "fixture_failure": false,
+        "ran": 1,
+        "skipped": 0,
+        "summary": "OK"
+      },
+      "candidate_count": 3,
+      "checks": [
+        {
+          "control": "real fixture failure and exit 1 relabeled killed",
+          "diagnosis": "The raw test transcript differs for point-7-single"
+        },
+        {
+          "control": "rewritten raw unittest counts and setup flag cannot replace captured receipt",
+          "diagnosis": "The raw test transcript differs for point-7-single"
+        },
+        {
+          "control": "complete candidate pairs swapped despite identical 2,500-character tails",
+          "diagnosis": "The raw test transcript differs for point-11-0"
+        }
+      ],
+      "independent_fixture_scope": "stock and three toy candidates",
+      "matched_tail_length": 2500,
+      "raw_summary": {
+        "complete": false,
+        "infrastructure_error": 1,
+        "invalid": 0,
+        "kill_rate": 1.0,
+        "killed": 2,
+        "passed": false,
+        "survived": 0,
+        "timeout": 0,
+        "total": 3
+      },
+      "rows": [
+        {
+          "exit_code": 1,
+          "index": 7,
+          "line": 2,
+          "operator": "bool",
+          "replacement": "False",
+          "source": "toy_subject.py",
+          "state": "infrastructure_error",
+          "unittest": {
+            "fixture_failure": true,
+            "ran": 1,
+            "skipped": 0,
+            "summary": "FAILED"
+          }
+        },
+        {
+          "exit_code": 1,
+          "index": 11,
+          "line": 5,
+          "operator": "Eq",
+          "replacement": "NotEq",
+          "slot": 0,
+          "source": "toy_subject.py",
+          "state": "killed",
+          "unittest": {
+            "fixture_failure": false,
+            "ran": 1,
+            "skipped": 0,
+            "summary": "FAILED"
+          }
+        },
+        {
+          "exit_code": 1,
+          "index": 12,
+          "line": 5,
+          "operator": "NotEq",
+          "replacement": "Eq",
+          "slot": 0,
+          "source": "toy_subject.py",
+          "state": "killed",
+          "unittest": {
+            "fixture_failure": false,
+            "ran": 1,
+            "skipped": 0,
+            "summary": "FAILED"
+          }
+        }
+      ]
+    },
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-raw-receipt-review.oRUWn7UJ/tiny-bounded-observations.json",
+    "sha256": "6f6c2c3475aaef7586b3abe66b3ca7b0c6589287a746954f2fb84ce2539eea8f"
+  },
+  "candidate_files_sha256": {
+    "evidence/P0-07-planning-validator-refresh/README.md": "fd1c42e7d0ad8d5bc0024f731060b7f67103526ccda8fa69f1561eb3d20fd6d8",
+    "evidence/P0-07-planning-validator-refresh/observe-campaign.py": "32beb4f9d01deb1323baa513c8e7f0d9449c0b4f6964c4b023e43642bbcf7143",
+    "evidence/P0-07-planning-validator-refresh/observer-smoke.json": "fc27b7152334515b28a28c11bc65973f8c748a9d8954b49bc344bd22d02e49a0"
+  },
+  "component": "P0-07-planning-validator-refresh-observer",
+  "frozen_validator_revision": "4b38e1a51a2eccd9b735c8526c0eef78722e040d",
+  "limits": [
+    "Toy unittest fixtures only. No full validator, live native paths, devices, repository changes or phase admission. Real nested timeout assessment is performed on actual campaign evidence after it closes."
+  ],
+  "phase_score": null,
+  "previous_revision": "f5586ff80d394e773cb8bf73e99d16ae78e49588",
+  "prior_bound_review": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-observer-final-review.bqLBnlEh/review.json",
+    "sha256": "6931930098b02b80b8949cc1f9094658f744113e025fd0e50b1bafe1586fe38a"
+  },
+  "reviewed": [
+    "The true unittest receipt is read before the frozen runner tears down its temporary directory and before preserving the executed lane. The candidate identity comes from the thread-local evaluated point.",
+    "Completed lanes require original parsed unittest evidence and the immutable unmutated method count and skip count. Nonqualifying setup evidence remains infrastructure.",
+    "Matching tails, exit codes and archive digests are insufficient to swap complete points because every lane record carries the exact edit identity.",
+    "Postflight recomputes report counts, baseline flag and exit claim against the frozen runner summary policy.",
+    "All frozen candidate generation and baseline/candidate commands remain unmodified."
+  ],
+  "revision": "c28a8e93e3f3cf8191259dd8772da26586ecb37c",
+  "role": "independent_code_review",
+  "verdict": "GREEN"
+}

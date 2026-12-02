@@ -1,0 +1,52 @@
+{
+  "actual_campaign_reviewed": false,
+  "changed_artifacts_sha256": {
+    "evidence/P0-07-planning-validator-refresh/README.md": "13719a18b2c07a24a096f2e21445fb9d77183e73baf08706b7c7411e65eb0b5f",
+    "evidence/P0-07-planning-validator-refresh/observe-campaign.py": "64a364b13d55b97cc17c0b6e31b3a77780e2f4e2eba1003c3299b0891c1c363d",
+    "evidence/P0-07-planning-validator-refresh/observer-smoke.json": "edefe5e72560aa6950ad939039fe1b0010b17bb248f52f1b6fc630105cc936c6"
+  },
+  "component": "P0-07-planning-validator-refresh-observer",
+  "findings": [
+    {
+      "condition": "Different or incomplete freeze receipt passes preflight even when checked tree has only unchanged runner and plan.",
+      "line": 40,
+      "path": "evidence/P0-07-planning-validator-refresh/observe-campaign.py",
+      "severity": "blocking",
+      "why": "The component claims exact Git-tree scope but accepts a user-supplied list as the complete trust authority. It has no independent revision, full manifest or un-hashed link existence binding. A stock decision can reflect different status, documents, test inputs or evidence presence."
+    },
+    {
+      "condition": "After runner returns, this only rechecks provided input hashes and forwards the exit code. It does not reconcile the runner report with expected immutable baseline/candidate transcript receipts.",
+      "line": 113,
+      "path": "evidence/P0-07-planning-validator-refresh/observe-campaign.py",
+      "severity": "blocking",
+      "why": "A successful exit cannot independently establish completeness of the transcript archive. Preserve raw engine classifications and reject missing/digest-inconsistent observations before successful publication."
+    }
+  ],
+  "frozen_validator_revision": "4b38e1a51a2eccd9b735c8526c0eef78722e040d",
+  "light_controls": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-observer-review.aFfMuaxw/light-controls.json",
+    "results": {
+      "actual_426_inputs_valid": true,
+      "baseline_log_sha256": "b730f84da9f882ef621214b5384d1747d54a65b8379644ae712399ec959cf7f6",
+      "baseline_output_bytes": 3467,
+      "fixture_timeout_partial": true,
+      "incomplete_archive_without_validator_status_accepted": true,
+      "independent_wrong_revision_accepted": true,
+      "missing_executable_infrastructure": true,
+      "omitted_424_inputs_accepted": true,
+      "point_identity": "point-385-2"
+    },
+    "sha256": "770e15f776db6307b57269e81a9c8254518a2faf7a7533b38500b5cb5765d003"
+  },
+  "limits": [
+    "No full validation or mutation campaign. Only synthetic subprocess commands and independent frozen metadata reads were used. No repository or active native workspace changes."
+  ],
+  "phase_score": null,
+  "reviewed": [
+    "Normal attach hook delegates unchanged argv, cwd, timeout, process behavior and return code to the original subprocess module. Frozen runner uses only delegated run/STDOUT/TimeoutExpired.",
+    "Thread-local AST index and comparator slot associate the unique single-group point names. Successful and failing process output was byte-exact. Timeout retained partial output with unchanged timeout state. Missing executable recorded as infrastructure."
+  ],
+  "revision": "8e3e61b82e4f0f1ddadffef29becf0dc1179863b",
+  "role": "independent_code_review",
+  "verdict": "RED"
+}

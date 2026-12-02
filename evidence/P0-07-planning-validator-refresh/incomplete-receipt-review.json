@@ -1,0 +1,112 @@
+{
+  "actual_campaign_reviewed": false,
+  "candidate_verifier_sha256": "b470694be857fe0886b322819c0c022fc600857839abba074dd6af0fa71e99d3",
+  "component": "P0-07-planning-validator-refresh-observer",
+  "controls": {
+    "cases": {
+      "complete-receipt-timeout": {
+        "complete_output_retained": true,
+        "current_reconciliation": {
+          "accepted": true
+        },
+        "input_receipt_sha256": "104cb89a2f54c0e0156710e5f9de0aacb69dee5453529cbe66fce055d7fd6f47",
+        "invented_raw_exit_rejected": true,
+        "old_reconciliation": {
+          "accepted": false,
+          "reason": "The raw test transcript differs for baseline"
+        },
+        "raw_report": {
+          "state": "timeout"
+        },
+        "receipt_envelope_exists": true,
+        "receipt_exact_bytes": true,
+        "retained_receipt_sha256": "104cb89a2f54c0e0156710e5f9de0aacb69dee5453529cbe66fce055d7fd6f47"
+      },
+      "invalid-utf8-receipt": {
+        "complete_output_retained": true,
+        "current_reconciliation": {
+          "accepted": false,
+          "reason": "The complete test transcript inventory differs"
+        },
+        "input_receipt_sha256": "807ef83263d8eada53d6f1f8b250fb5f80408e84ec28f44042a379bd2940b3be",
+        "old_reconciliation": {
+          "accepted": false,
+          "reason": "The complete test transcript inventory differs"
+        },
+        "raw_report": {
+          "state": "infrastructure_error"
+        },
+        "receipt_envelope_exists": false,
+        "receipt_exact_bytes": false,
+        "retained_receipt_sha256": null
+      },
+      "partial-ascii-json": {
+        "complete_output_retained": true,
+        "current_reconciliation": {
+          "accepted": true
+        },
+        "input_receipt_sha256": "4dbed79e7268850d5d3c77972d7590a1484f20492c1e116803b0b0940e53a05a",
+        "old_reconciliation": {
+          "accepted": false,
+          "reason": "Expecting value: line 1 column 8 (char 7)"
+        },
+        "raw_report": {
+          "state": "infrastructure_error"
+        },
+        "receipt_envelope_exists": true,
+        "receipt_exact_bytes": true,
+        "retained_receipt_sha256": "4dbed79e7268850d5d3c77972d7590a1484f20492c1e116803b0b0940e53a05a"
+      },
+      "valid-json-crlf": {
+        "complete_output_retained": true,
+        "current_reconciliation": {
+          "accepted": true
+        },
+        "input_receipt_sha256": "41342b4d65c0490fb09aea10bfa41d1d8481d2ba919958eb0f9c489ede8e2a1f",
+        "old_reconciliation": {
+          "accepted": true
+        },
+        "raw_report": {
+          "exit_code": 0,
+          "output_tail": "toy observation\n",
+          "state": "passed",
+          "unittest": {
+            "fixture_failure": false,
+            "ran": 1,
+            "skipped": 0,
+            "summary": "OK"
+          }
+        },
+        "receipt_envelope_exists": true,
+        "receipt_exact_bytes": false,
+        "retained_receipt_sha256": "5b18fd171c0799dfea47db7c69e2336ef255d5905c2e74834d0f06586b412fbb"
+      }
+    },
+    "file": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-discarded-receipts-review.7QcVLxyc/scratch-controls.json",
+    "sha256": "058525c208ac7a1bd53f952753b6fde64878f74718dbf6374e481de4e08195ee"
+  },
+  "earlier_review": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-raw-receipt-review.oRUWn7UJ/review.json",
+    "sha256": "ca12cacada06b42b0fa0a1fa9cf3eb32a5b0eb4237a22b2d706805477d6ce208"
+  },
+  "finding": [
+    {
+      "line": 140,
+      "reason": "The recorder reads a receipt as text. An actual exit-0 child writing malformed UTF-8 produces an authentic infrastructure report and full stdout, but no transcript JSON envelope, so the real terminal lane is rejected. A syntactically valid CRLF receipt is accepted after its archived bytes have changed. Preserve receipt bytes and replay the runner text-decode/parse result independently of storing bytes.",
+      "severity": "blocking"
+    }
+  ],
+  "frozen_validator_revision": "4b38e1a51a2eccd9b735c8526c0eef78722e040d",
+  "limits": [
+    "Only actual tiny synthetic subprocesses and local Git reads. No full validator, live native scope, repo edit, or gate/campaign outcome."
+  ],
+  "phase_score": null,
+  "previous_revision": "c28a8e93e3f3cf8191259dd8772da26586ecb37c",
+  "reviewed": [
+    "The two earlier discarded-metadata cases for completed ASCII receipt before timeout and truncated ASCII JSON now replay, without inventing raw exit fields.",
+    "Point/command/workspace/hash bindings and the earlier full method count, report summary and exit checks are unchanged."
+  ],
+  "revision": "10bdfc64800598d9b695b7a9dbb30561fedb686c",
+  "role": "independent_code_review",
+  "verdict": "RED"
+}

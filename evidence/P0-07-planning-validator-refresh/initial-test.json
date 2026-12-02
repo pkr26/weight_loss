@@ -1,0 +1,131 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "native_audit",
+  "checks": [
+    "exact Git commit and three exact observer sources/receipt bytes",
+    "read-only exact genuine frozen inventory, authored Git revision and hash",
+    "all 4,599 linked path existences and no aliases in the genuine unchanged detached input tree",
+    "all 426 exact recorded input hashes independently replay before any observer test",
+    "actual tiny stock and monitored runner retain exactly same four mutation classifications and receipts",
+    "complete unmodified baseline captures full 10 kB, and actual three-worker execution never changes canonical inputs",
+    "five exact baseline/candidate transcript JSON and text pairs with no collisions",
+    "merged complete early stdout/stderr, exact command/workspace and tail hashes reconcile all five",
+    "launch_missing raw subprocess fully bound and never awarded kill",
+    "timeout raw subprocess fully bound and never awarded kill",
+    "signal raw subprocess fully bound and never awarded kill",
+    "all path mistakes occurred before residue or execution"
+  ],
+  "findings": [
+    "timestamp-matched stale pyc executes instead of pinned source",
+    "sparse forged freeze inventory after deletion"
+  ],
+  "focused_raw_processes": {
+    "launch_missing": {
+      "receipt": {
+        "bytes": 0,
+        "command": [
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-validator-observer-independent-8e3e61b.ytInH6wx/no-executable"
+        ],
+        "exception": "FileNotFoundError",
+        "exit_code": null,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "workspace": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-validator-observer-independent-8e3e61b.ytInH6wx/tiny"
+      },
+      "state": "infrastructure_error"
+    },
+    "signal": {
+      "receipt": {
+        "bytes": 13,
+        "command": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+          "-c",
+          "import os,signal; os.write(2,b'SIGNAL-START\\n'); os.kill(os.getpid(),signal.SIGTERM)"
+        ],
+        "exception": null,
+        "exit_code": -15,
+        "sha256": "ad400b34185978f100041e95746e7a13374daefc89bb77731b0de9c5295519ab",
+        "workspace": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-validator-observer-independent-8e3e61b.ytInH6wx/tiny"
+      },
+      "state": "infrastructure_error"
+    },
+    "timeout": {
+      "receipt": {
+        "bytes": 14,
+        "command": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+          "-c",
+          "import os,time; os.write(1,b'TIMEOUT-START\\n'); time.sleep(8)"
+        ],
+        "exception": "TimeoutExpired",
+        "exit_code": null,
+        "sha256": "2c2ccc53352be3537a0ca33155dfae0c3d703106235b891b1bbf1c98c99cabc7",
+        "workspace": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-validator-observer-independent-8e3e61b.ytInH6wx/tiny"
+      },
+      "state": "timeout"
+    }
+  },
+  "frozen_inputs_read_only": {
+    "declared_candidates": 170,
+    "inventory_sha256": "8212d2f2e070f38f378de2ed72c7f60f99c63ee76fb7f644aa015bf0b8dacdf6",
+    "read_only_input_hashes": 426,
+    "revision": "4b38e1a51a2eccd9b735c8526c0eef78722e040d",
+    "tracked_paths": 4599
+  },
+  "full_validator_campaign_executed": false,
+  "live_native_access": false,
+  "negative_controls": {
+    "aliased freeze receipt": {
+      "diagnostic": "Expected a direct input file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-validator-observer-independent-8e3e61b.ytInH6wx/input-alias.json",
+      "result": "rejected"
+    },
+    "aliased output parent": {
+      "diagnostic": "Use direct frozen and separate output directories",
+      "result": "rejected"
+    },
+    "aliased project root": {
+      "diagnostic": "Use direct frozen and separate output directories",
+      "result": "rejected"
+    },
+    "changed declared input bytes": {
+      "diagnostic": "Frozen planner input differs at docs/input.md",
+      "result": "rejected"
+    },
+    "missing declared hashed input": {
+      "diagnostic": "Expected a direct input file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-validator-observer-independent-8e3e61b.ytInH6wx/synthetic-observer-outer/docs/input.md",
+      "result": "rejected"
+    },
+    "output path inside frozen root": {
+      "diagnostic": "Use direct frozen and separate output directories",
+      "result": "rejected"
+    },
+    "path traversal record even with matching external bytes": {
+      "diagnostic": "Frozen planner input differs at ../private-tiny-freeze.json",
+      "result": "rejected"
+    },
+    "sparse forged freeze inventory after deletion": {
+      "result": "accepted_invalid"
+    },
+    "timestamp-matched stale pyc executes instead of pinned source": {
+      "loaded_outcome": "old",
+      "result": "accepted_invalid",
+      "source_outcome": "new"
+    }
+  },
+  "observer_source_sha256": "64a364b13d55b97cc17c0b6e31b3a77780e2f4e2eba1003c3299b0891c1c363d",
+  "phase_score": null,
+  "revision": "8e3e61b82e4f0f1ddadffef29becf0dc1179863b",
+  "role": "independent_tester",
+  "scope": "P0 planning validator full-output observer only",
+  "tiny_engine_outcomes": {
+    "complete": true,
+    "infrastructure_error": 0,
+    "invalid": 0,
+    "kill_rate": 0.75,
+    "killed": 3,
+    "passed": false,
+    "survived": 1,
+    "timeout": 0,
+    "total": 4
+  },
+  "verdict": "RED"
+}

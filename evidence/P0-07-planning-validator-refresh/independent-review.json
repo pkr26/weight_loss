@@ -1,0 +1,32 @@
+{
+  "actual_campaign_reviewed": false,
+  "candidate_verifier_sha256": "313bb9a5e997d44c6d118684c78934c1e7c05fa6f244518ff607c01d3b5d670f",
+  "component": "P0-07-planning-validator-refresh-observer",
+  "findings": [],
+  "frozen_validator_revision": "4b38e1a51a2eccd9b735c8526c0eef78722e040d",
+  "limits": [
+    "No full validator results, native workspace, devices or repository edits. Temporary toy scripts and logs are private scratch. No work beyond the observer component."
+  ],
+  "phase_score": null,
+  "previous_code_review": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-discarded-receipts-review.7QcVLxyc/review.json",
+    "sha256": "03c8e83ee69e5dde10dd5951dbe7ff78919e4609141d45d7e3d391ef392be5e8"
+  },
+  "previous_revision": "10bdfc64800598d9b695b7a9dbb30561fedb686c",
+  "private_controls": {
+    "environment_text_encoding": "UTF-8",
+    "negative_count": 5,
+    "positive_count": 6,
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-binary-receipts-review.oZrJIpwy/receipt-controls.json",
+    "sha256": "d740a14d758291672eacb2794159c73385fe49fa9e6843e36832178caa990646"
+  },
+  "reviewed": [
+    "Capture reads the temporary receipt in binary, encodes exact bytes with canonical base64 and preserves absent receipt as null. Reconciliation verifies round-trip canonical encoding.",
+    "Raw report decoding is separate. Genuine invalid UTF-8 and partial JSON preserve the runner\u2019s infrastructure outcome while the complete-before-timeout receipt remains a timeout. CRLF bytes survive while decoded JSON matches the successful stock result.",
+    "Finished JSON shape, process exit, timeout classification, archived point identity, raw report count parity and full stdout checks from earlier revisions remain in place.",
+    "Frozen source, command planning, 170-point inventory and mutation runner behavior are unchanged."
+  ],
+  "revision": "8d7bcb7c4544b972b4cfeff70db3254f01820b06",
+  "role": "independent_code_review",
+  "verdict": "GREEN"
+}

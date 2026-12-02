@@ -1,0 +1,47 @@
+{
+  "actual_campaign_reviewed": false,
+  "candidate_sha256": "19b78155628ae063361227bb36e55692b130f9e3a8a1fe279d32295ef485df83",
+  "checked": {
+    "actual_frozen_content_hashes": 426,
+    "actual_frozen_git_paths": 4599,
+    "candidate_identities": 170,
+    "missing_candidate_rejected": true,
+    "missing_transcript_rejected": true
+  },
+  "component": "P0-07-planning-validator-refresh-observer",
+  "findings": [
+    {
+      "line": 69,
+      "problem": "The frozen inventory check collects regular file leaves but ignores extra directories. An extra empty directory passes preflight and can change the validator link-existence result. Derive and compare the real directory set from the trusted Git leaves.",
+      "severity": "blocking"
+    },
+    {
+      "line": 149,
+      "problem": "A completed process recording exit 0 can be labelled killed, and exit 1 can be labelled survived, without rejection by the transcript reconciliation. Tie unmodified-runner outcomes to the exact exit/status/receipt combinations while preserving legitimate infrastructure and timeout states.",
+      "severity": "blocking"
+    }
+  ],
+  "frozen_validator_revision": "4b38e1a51a2eccd9b735c8526c0eef78722e040d",
+  "initial_code_review": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-observer-review.aFfMuaxw/review.json",
+    "sha256": "2e7c0d54558e39f99f14d3e7d39976dc732ce7e1218bd258d61035bc2ed1bc14"
+  },
+  "initial_revision": "8e3e61b82e4f0f1ddadffef29becf0dc1179863b",
+  "light_controls": {
+    "observations": {
+      "command_and_exit_match_from_synthetic_samples": true,
+      "contradictory_states_accepted": true,
+      "extra_empty_directory_accepted": true,
+      "validator_tests_run": false
+    },
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-planning-validator-observer-recheck.FtuJIOeD/cold-controls.json",
+    "sha256": "0227a499fa1e71088573cde40d6f99993fee986cf40de1b79ae8da56cff6e8eb"
+  },
+  "limits": [
+    "No full validator/test runner, native fallback data, repository writes or devices. Initial positive observer and partial-output checks continue to apply to the unchanged capture hook."
+  ],
+  "phase_score": null,
+  "revision": "516bf41e21515a1872cbe9cf349245e6450a0512",
+  "role": "independent_code_review",
+  "verdict": "RED"
+}
