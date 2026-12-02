@@ -34,7 +34,7 @@ def targets(report, path_pattern):
             "Reviewed unresolved direct dependency scope differs")
     groups = defaultdict(list)
     outputs = set()
-    recipes = set()
+    dependencies_by_recipe = {}
     for identifier, row in sorted(owners.items()):
         output = row["store_path"]
         recipe = row["advertised_recipe"]
@@ -44,12 +44,13 @@ def targets(report, path_pattern):
                 and row["active_profile"] is True and row["candidate_source_state"] == "declared_sources_unresolved"
                 and isinstance(paths, list) and paths and paths == sorted(set(paths)), "Unresolved candidate owner differs")
         outputs.add(output)
-        recipes.add(recipe)
+        require(dependencies_by_recipe.setdefault(recipe, paths) == paths, "Shared recipe has conflicting missing dependencies")
         for path in paths:
             require(path_pattern.fullmatch(path) and path.endswith(".drv"), "Invalid direct dependency store path")
             groups[path].append({"owner_id": identifier, "store_path": output, "advertised_recipe": recipe})
     require(missing == sorted(groups) and len({path_pattern.fullmatch(path)[1] for path in groups}) == 126
-            and len(recipes) == 40 and not recipes & groups.keys(),
+            and len(dependencies_by_recipe) == 40 and not dependencies_by_recipe.keys() & groups.keys()
+            and sum(map(len, groups.values())) == 243,
             "Missing direct dependency inventory differs")
     return {path: groups[path] for path in sorted(groups)}
 
