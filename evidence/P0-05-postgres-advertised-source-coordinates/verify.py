@@ -93,7 +93,7 @@ def candidate_owners(owners, earlier, recipes):
                     and all(unresolved[key] == owner[key] for key in ("id", "name", "version"))
                     and unresolved["registry_state"] == "no_registered_deriver"
                     and unresolved["state"] == "no_matching_output_observed" and unresolved["observed_outputs"] == []
-                    and unresolved["active_profile"] is owner["active_profile"]
+                    and owner["active_profile"] is True and unresolved["active_profile"] is True
                     and unresolved["registered_nar_hash"] == owner["registered_nar_hash"]
                     and association["state"] == "single_declaration" and len(declarations) == 1
                     and association["reported_by"] == record["advertised_outputs"][path]
