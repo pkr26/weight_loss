@@ -37,10 +37,8 @@ and after testing and removed its owned simulator.
 
 The started engine passed the host guard and launched at 13:50 MST
 on December 1 on two owned simulator slots. Its fresh configuration
-verified all 67 planned points with zero skips and uses assertion
-retesting. The launch receipt records the initial engine baseline
-stage. Capture, terminal binding, kill confirmations, uncovered
-fallback and whole-phase scoring remain pending.
+verified all 67 planned points with zero skips and enabled assertion
+retesting. The launch receipt records the initial engine baseline stage.
 [Live launch prefix](../../evidence/P0-05-native-confirmed-campaign/live-start/engine-launch.log)
 · [Fresh plan inventory](../../evidence/P0-05-native-confirmed-campaign/live-start/inventory.json)
 · [Verified plan](../../evidence/P0-05-native-confirmed-campaign/live-start/plan-verification.json)
@@ -55,3 +53,8 @@ digest is available for comparison after the engine seals.
 · [Capture](../../evidence/P0-05-native-confirmed-campaign/live-baseline/capture.json)
 · [Independent replay](../../evidence/P0-05-native-confirmed-campaign/live-baseline/independent-retained-baseline-verification.json)
 · [Unbound product digest](../../evidence/P0-05-native-confirmed-campaign/live-baseline/baseline-unbound-product-digest.json)
+
+The engine completed all 67 candidates at 23:17 MST. The terminal packet
+binds the retained 29-method baseline, verifies the exact mutation archive
+and retains every outcome. Assertion attribution, full-suite fallback and
+whole-phase scoring remain open. [Terminal packet](P0-05-native-confirmed-terminal.md)

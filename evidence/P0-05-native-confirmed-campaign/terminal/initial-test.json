@@ -1,0 +1,341 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "native_audit",
+  "archive_artifacts": {
+    "archive-sha256.txt": {
+      "bytes": 2986,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/frozen/evidence/P0-05-native-confirmed-campaign/terminal/archive-sha256.txt",
+      "sha256": "cd652f94e6e8b4a7daab83966e63a4ed6c71b37a081a7243d5030248b52ebe72"
+    },
+    "assertion-exports.tar.gz": {
+      "bytes": 53909,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/frozen/evidence/P0-05-native-confirmed-campaign/terminal/assertion-exports.tar.gz",
+      "sha256": "f5589c2fb119a21752c3e4979a636300dc2e18a045d86051fe11bd5e676b120c"
+    },
+    "plan.json.gz": {
+      "bytes": 7213,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/frozen/evidence/P0-05-native-confirmed-campaign/terminal/plan.json.gz",
+      "sha256": "c84ea109af80b93fd2a04cf566a6a549dd0f40452ec12270d73fede8dd5986d4"
+    },
+    "results.json.gz": {
+      "bytes": 41850,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/frozen/evidence/P0-05-native-confirmed-campaign/terminal/results.json.gz",
+      "sha256": "3d5308d9ca1d2b0eb0a8c5f1a433c737f8de8bd3a788fa34a8c51f4399bdac6f"
+    },
+    "sealed-observations.tar.gz": {
+      "bytes": 62953,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/frozen/evidence/P0-05-native-confirmed-campaign/terminal/sealed-observations.tar.gz",
+      "sha256": "1bbd9691a67f3d82abd3f11152dedc8597acf0a27d4d92363b63aa7ef8053cdd"
+    }
+  },
+  "assertion_exports": 59,
+  "audit_artifacts": {
+    "independent-reconciliation.json": {
+      "bytes": 34251,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/independent-reconciliation.json",
+      "sha256": "e04985a1c6da3afef8b09edb7a1924399b4d9810c820ec7e7f8e93dcfd3dd1aa"
+    },
+    "independent.log": {
+      "bytes": 191,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/independent.log",
+      "sha256": "f7cd66802a8945ae90dca1cd867856a9a18e6a044f015a0c5f646f9783dc3e51"
+    },
+    "independent.py": {
+      "bytes": 16657,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/independent.py",
+      "sha256": "94e9b6f0216156a80695fc8006bc7e1c5f411e0a1b6a9aaeb7b96a9b832b1755"
+    },
+    "independent.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/independent.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "negative.json": {
+      "bytes": 5173,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/negative.json",
+      "sha256": "ff54a3171739ccc256701135ebae528c7799c01196f20102cdf72c56be02388e"
+    },
+    "negative.log": {
+      "bytes": 34,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/negative.log",
+      "sha256": "c5625b7ba8e819dd347db629d4b932f1e57780bf06daa9929ca1a6d5067acf62"
+    },
+    "negative.py": {
+      "bytes": 7140,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/negative.py",
+      "sha256": "6d86eb2c78a80933fe3ae9ce48448c4dbe6257e7e7298a2875fbf0ac14074859"
+    },
+    "negative.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/negative.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tool-version.txt": {
+      "bytes": 119,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/tool-version.txt",
+      "sha256": "3a594793e98809fd38119611b940839f294a9c1979461da77dc24dfa598e7dae"
+    }
+  },
+  "candidate_count": 67,
+  "complete_baseline_29": true,
+  "component": "P0-05-native-confirmed-terminal",
+  "findings": [
+    {
+      "detail": {
+        "misstates_total_as_tier_a": true
+      },
+      "match": false,
+      "name": "frozen terminal and handoff describe the actual Tier A versus total check counts"
+    }
+  ],
+  "fresh_assertion_members_byte_identical": 171,
+  "fresh_attachment_UUID_variations": {
+    "mut_4dc3be9d7bebfb6f/test-details-1.json": {
+      "differences": [
+        {
+          "fresh": "97580660-D0C7-48B8-9891-B2042BAF7694",
+          "original": "CE044CBA-26DB-45BA-9479-3AA30C707271",
+          "path": [
+            "testRuns",
+            0,
+            "children",
+            0,
+            "children",
+            3,
+            "children",
+            0,
+            "nodeIdentifier"
+          ]
+        }
+      ],
+      "fresh_sha256": "d3462ac5f3ebb46f60221039b200c62fad1e0aa1ba808d1b08023a29537c17a1",
+      "original_sha256": "25f87872e73f346fc5080b613a8607591c3f3ffc446034c5b7f4756b9f970cae"
+    },
+    "mut_58e93282c2db09dd/test-details-1.json": {
+      "differences": [
+        {
+          "fresh": "2B0DB50B-1B07-4395-AAC0-673B5E2B7EBF",
+          "original": "B15FEB72-0B20-41E4-B35D-976E526DDCCC",
+          "path": [
+            "testRuns",
+            0,
+            "children",
+            0,
+            "children",
+            2,
+            "children",
+            0,
+            "nodeIdentifier"
+          ]
+        }
+      ],
+      "fresh_sha256": "1bc8870271652453a194713b90fb773e9c2b2beb06a78351123c0f23cb7a5309",
+      "original_sha256": "a20cc2522164261c1a866d2b479571d1c735880eabb531e27a7903f235a479ed"
+    },
+    "mut_a671fc85fde0c237/test-details-1.json": {
+      "differences": [
+        {
+          "fresh": "AAA1C5A7-0DD8-40D4-A8B9-25BEFEAE0B52",
+          "original": "598FD81E-B53E-4933-B9FD-2062EE8DFD1A",
+          "path": [
+            "testRuns",
+            0,
+            "children",
+            0,
+            "children",
+            1,
+            "children",
+            0,
+            "nodeIdentifier"
+          ]
+        }
+      ],
+      "fresh_sha256": "4f372f76794c21cf9d7e9dfe2829e7ba0c9e6f7f3f06b6ce4fd18a06f4be3092",
+      "original_sha256": "7c3174e31593cd9e0d5792d976bbe3d4da44c5d7be7fe88d5d19e5c15642741d"
+    },
+    "mut_b153eaed90f2f16c/test-details-1.json": {
+      "differences": [
+        {
+          "fresh": "A283EEF0-944A-4BF3-A7D8-46046DCA02F2",
+          "original": "4FB217F6-1A4D-4192-857C-1C40ACC46346",
+          "path": [
+            "testRuns",
+            0,
+            "children",
+            0,
+            "children",
+            1,
+            "children",
+            0,
+            "nodeIdentifier"
+          ]
+        }
+      ],
+      "fresh_sha256": "f7628c69fe005cdccc25249ffc4defa0f0c6b99f4f4f80d90dea664c60197e96",
+      "original_sha256": "335b2f31fe763ddfbffaef720ff41a5fa9ebebf93a60f74155c406f44986ed2a"
+    },
+    "mut_c96632d069fe3b94/test-details-1.json": {
+      "differences": [
+        {
+          "fresh": "4DCF96AE-3676-4284-A333-C8A8B67C605F",
+          "original": "D222D77A-2A9E-4857-86D9-E2D23C45C988",
+          "path": [
+            "testRuns",
+            0,
+            "children",
+            0,
+            "children",
+            0,
+            "children",
+            0,
+            "nodeIdentifier"
+          ]
+        }
+      ],
+      "fresh_sha256": "c8e2a409d541064f58f8a25838474904c1c725eabb736626f5a20d7c8e74c492",
+      "original_sha256": "58a2c4924ddc656b63a6dd22f17bf656d9d1d6d5c5e2906c6346fc70c38ca572"
+    },
+    "mut_e0c524c142b485aa/test-details-1.json": {
+      "differences": [
+        {
+          "fresh": "97D16490-4080-4C27-8FDC-3AD70E2E6523",
+          "original": "AE5B0803-57AF-47BA-BB1F-240BC88DB5AA",
+          "path": [
+            "testRuns",
+            0,
+            "children",
+            0,
+            "children",
+            1,
+            "children",
+            0,
+            "nodeIdentifier"
+          ]
+        }
+      ],
+      "fresh_sha256": "2c37462307ad8d1e77d4766e9cbbafb67d877b407289e9b7175516bb271ad44a",
+      "original_sha256": "bf0701066e7306a7783501f2e0ee8f03926397408c4360064785a33863a0523e"
+    },
+    "mut_fd00bee971bbb7a4/test-details-1.json": {
+      "differences": [
+        {
+          "fresh": "B807E8A3-6A7B-430E-B76C-F74E31D7D32A",
+          "original": "DE6CD8AF-6241-4F64-9F94-98565C8D0E22",
+          "path": [
+            "testRuns",
+            0,
+            "children",
+            0,
+            "children",
+            2,
+            "children",
+            0,
+            "nodeIdentifier"
+          ]
+        }
+      ],
+      "fresh_sha256": "6064e5145bc15eb697931f3b64480da3d428b2ada7d2f74d5e1f086b22957463",
+      "original_sha256": "b0715ab7c7ce3e11604aec2c9adf511b5d09f4db999c82b4948a27cf3d4a7f0b"
+    }
+  },
+  "frozen_native_revision": "20575840daedb99fd160d3f7749888261ead332a",
+  "frozen_native_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "nonkill_selected_survivor_counts": {
+    "mut_3038ff33a9a96456": 28,
+    "mut_5df9477a163f6899": 14,
+    "mut_cabe4d320c1296e5": 28,
+    "mut_e693b770de5dc684": 14,
+    "mut_fb984bd31867ca39": 16
+  },
+  "nonkill_statuses": {
+    "mut_02753abeb94e1c22": "flaky",
+    "mut_0e2a98617af84ca9": "infrastructureFailure",
+    "mut_3038ff33a9a96456": "survived",
+    "mut_5df9477a163f6899": "survived",
+    "mut_c5c930a571a8a25e": "noCoverage",
+    "mut_cabe4d320c1296e5": "survived",
+    "mut_e693b770de5dc684": "survived",
+    "mut_fb984bd31867ca39": "survived"
+  },
+  "original_assertion_archive_members_exact": 178,
+  "outcomes": {
+    "flaky": 1,
+    "infrastructureFailure": 1,
+    "killedByAssertion": 59,
+    "noCoverage": 1,
+    "survived": 5
+  },
+  "pending_attribution_and_full_fallback": true,
+  "phase_score": null,
+  "plan_id": "plan_baa75f5fa5ec80a6",
+  "prior_exact_receipts": [],
+  "replayed_terminal_commands": {
+    "assertion-audit-exit.txt": {
+      "bytes": 2,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/assertion-audit-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "assertion-audit-stderr.txt": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/assertion-audit-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assertion-audit-stdout.json": {
+      "bytes": 71,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/assertion-audit-stdout.json",
+      "sha256": "6033ee743ec589d0fec10abd6b6913dea648992484dabfa473e2e5cdc62c5c49"
+    },
+    "baseline-binding-exit.txt": {
+      "bytes": 2,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/baseline-binding-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "baseline-binding-stderr.txt": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/baseline-binding-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-binding.json": {
+      "bytes": 4122,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/baseline-binding.json",
+      "sha256": "31938ae45e5bdcde2bf1dd5a430bd56cbedc0db5ff15e6bfb09eef79bcfa1dcf"
+    },
+    "terminal-reconciliation-exit.txt": {
+      "bytes": 2,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/terminal-reconciliation-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "terminal-reconciliation-stderr.txt": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/terminal-reconciliation-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "terminal-reconciliation.json": {
+      "bytes": 603,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/terminal-reconciliation.json",
+      "sha256": "784f8840ec224109f601e3511762f1aa6b1aab4abd98325d673d1ef72cef48b5"
+    },
+    "terminal-verification-exit.txt": {
+      "bytes": 2,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/terminal-verification-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "terminal-verification-stderr.txt": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/terminal-verification-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "terminal-verification.json": {
+      "bytes": 4213,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-terminal-independent-e72986e.4GU9wilz/verified-commands/terminal-verification.json",
+      "sha256": "b31ab6a53672d9d45413391c19d0c1746c69c712ebcac8253c0387b3a5453327"
+    }
+  },
+  "revision": "e72986e5c90cf5eb086cdb4e80aeb35c0bbd5ee8",
+  "role": "independent_tester",
+  "run_id": "170856c2-c84b-4a91-8d12-4c7ddb2d7f95",
+  "scope": "Sealed terminal campaign packet only. Original raw and archive custody read-only. No source changes, no simulator boots or app activity, zero assertion admission or score.",
+  "verdict": "RED",
+  "verification_cases_count": 24,
+  "verification_cases_passed": 23
+}

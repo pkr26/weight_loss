@@ -4325,6 +4325,8 @@
         "evidence/P0-05-native-confirmed-campaign/independent-test.json",
         "evidence/P0-05-native-confirmed-campaign/live-start/inventory.json",
         "evidence/P0-05-native-confirmed-campaign/live-baseline/independent-retained-baseline-verification.json",
+        "evidence/P0-05-native-confirmed-campaign/terminal/terminal-reconciliation.json",
+        "evidence/P0-05-native-confirmed-campaign/terminal/independent-test.json",
         "evidence/P0-05-native-product-digest/independent-test.json",
         "evidence/P0-05-native-baseline-binding/independent-test.json",
         "evidence/P0-05-python-after-repairs/completed-components.json"
@@ -4333,8 +4335,16 @@
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A subsequent 66-candidate run retained 15 outcomes and no score. The preceding sealed 67-candidate run retained 61 engine assertion labels, five survivors and one uncovered point without confirmation records. Its observations remain unadmitted for phase scoring. The independent stock suite passed all 29 methods on the revised test tree. The fresh 67-point native run with assertion retesting passed its clean baseline and completed per-test profiling. Terminal mutation evidence, hosted Apple CI, publisher authentication and bundled PostgreSQL and Edge attribution and notices remain open. The current minimum OS and Watch coverage plan is reviewed; unavailable minimum simulator evidence stays pending at the applicable runtime gates.",
+      "blocker": "The fresh confirmed native campaign sealed and reverified all 67 outcomes. Its 29-method clean baseline binds to the pristine build. The 59 proposed assertion kills, five selected-suite survivors, one flaky result, one infrastructure failure and one uncovered candidate remain unadmitted. Individual attribution, full frozen-suite fallback and mixed phase qualification are open. Earlier native results remain archived, including the original 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures, the interrupted 66-point attempt, and the preceding 67-point run without confirmation records. Hosted Apple CI, publisher authentication, and bundled PostgreSQL and Edge attribution and notices remain open. The reviewed minimum OS and Watch coverage plan records unavailable simulator evidence at the applicable runtime gates.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-native-confirmed-terminal",
+          "scope": "Reverified all 67 sealed observations and the pristine 29-method baseline. Preserved all raw outcomes, 59 assertion exports and eight non-kill provenance rows. Individual mutation admission and full-suite fallback remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-confirmed-campaign/terminal/independent-review.json",
+          "test_evidence": "evidence/P0-05-native-confirmed-campaign/terminal/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-native-confirmed-terminal.md"
+        },
         {
           "task_id": "P0-05-postgres-public-suffix-source-notice",
           "scope": "Authenticated the exact Public Suffix List source tree, gzip receipt, data hash, root MPL license and first three data notice lines. Preserved candidate owner, initial transfer outcome and independent findings. Installed content and linked attribution remain open.",

@@ -25,6 +25,6 @@ compiled upstream Swift formula.
 · [Fourth review](../../evidence/P0-05-native-baseline-binding/fourth-review.json)
 · [Fourth test](../../evidence/P0-05-native-baseline-binding/fourth-test.json)
 
-The fresh native campaign is running. Its actual terminal
-baseline binding and mutant qualifications remain pending.
-[Fresh campaign](P0-05-native-confirmed-campaign.md)
+The finished campaign bound its actual retained 29-method baseline and
+pristine product digest. Mutant attribution, full-suite fallback and
+phase scoring remain open. [Terminal counterpart](P0-05-native-confirmed-terminal.md)

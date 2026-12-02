@@ -27,3 +27,13 @@ assertions before pooling results. No phase score is assigned.
 [Raw engine report](../../evidence/P0-05-native-confirmed-campaign/terminal/results.json.gz) ·
 [Non-kill provenance audit](../../evidence/P0-05-native-confirmed-campaign/terminal/nonkill-provenance.json.gz) ·
 [Native fallback runbook](../tasks/P0-05-native-campaign.md)
+
+Independent code review and testing were green on
+`8d7a6455a9e58f7387b970df719037ee1072a408`. The tester passed all 26
+checks. All 178 archived assertion exports match the retained originals.
+Fresh XCTest detail export regenerated seven attachment UUIDs. The test
+receipt preserves the original and replay hashes and verifies every other
+field. [Final review](../../evidence/P0-05-native-confirmed-campaign/terminal/independent-review.json) ·
+[Final test](../../evidence/P0-05-native-confirmed-campaign/terminal/independent-test.json) ·
+[Initial review](../../evidence/P0-05-native-confirmed-campaign/terminal/initial-review.json) ·
+[Initial test](../../evidence/P0-05-native-confirmed-campaign/terminal/initial-test.json)
