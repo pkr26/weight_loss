@@ -1,0 +1,176 @@
+{
+  "candidate_owner_count": 3,
+  "candidate_owners": {
+    "62fed51f6e127fdc": {
+      "actual_nar": {
+        "hash": "sha256:1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4",
+        "size": 20824848
+      },
+      "candidate_owner": {
+        "active_profile": true,
+        "candidate_output": "out",
+        "candidate_recipe": "/nix/store/vqjpkyg201ln351040gqcz945m3bw2xh-libxml2-2.15.1.drv",
+        "candidate_recipe_sha256": "ffc93a031f8fb365188667c63dfc41f712c028166777f9ff6c7f37760390eb8b",
+        "id": "62fed51f6e127fdc",
+        "name": "libxml2",
+        "recipe_sha256": "5603e3dfc292a74ba7dbdeed765b2ad73cff4ffcb9d6956dd40bf8246a2b56fb",
+        "registered_deriver": null,
+        "registered_nar_hash": "sha256:fda11003b65c18cd17f9a33fd5eb58c712393d0b01ffe3111e01018b688babde",
+        "source_input_label": "out",
+        "source_input_recipe": "/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv",
+        "store_path": "/nix/store/1f506q3h2p1gr8vl9350ks33v62n4ayw-libxml2-2.15.1",
+        "version": "2.15.1"
+      },
+      "installed_build_attribution": null,
+      "installed_patch_attribution": null,
+      "linked_notice_attribution": null,
+      "notice_evidence": {
+        "component": "P0-05-postgres-libxml2-source-exception",
+        "earlier_cache_deriver_hint": "/nix/store/az5akmzxgqfjzh1pksm030b77yb1glms-source.drv",
+        "earlier_source_origin_state": "fixed_hash_without_safe_origin",
+        "earlier_source_recipe": "/nix/store/7mclz9l3b9jc5b8fkw0m6mvcbsgnfrc9-source.drv",
+        "report_sha256": "222c8db6d724d2f51a454edfa28c97670d78e924239fa555a28e9ac47cd1bb9f",
+        "review_sha256": "399e16331a3a8b26d8f55d18d5aa2ab04965b3bff212e63a5fddc2ffe5f459a7",
+        "revision": "6aa334da8b3e79b7e781f65c69f4a1ed71ae8970",
+        "test_sha256": "4238120ceb126dc0728724c1cfd46cfdbb9fa68ec21f49810ff0823fdb9974aa",
+        "upstream_url": "https://gitlab.gnome.org/api/v4/projects/GNOME%2Flibxml2/repository/archive.tar.gz?sha=refs%2Ftags%2Fv2.15.1"
+      },
+      "notices": [
+        {
+          "artifact_path": "Copyright",
+          "bytes": 1314,
+          "path": "libxml2-v2.15.1/Copyright",
+          "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+        }
+      ],
+      "published_deriver_hint": "/nix/store/az5akmzxgqfjzh1pksm030b77yb1glms-source.drv",
+      "signed_output_fingerprint": "1;/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source;sha256:1914kzlpg9sv74r3pjpp89lyp1samp9w6j4py2y6hkvimqrdhiqm;20824848;",
+      "source_output": {
+        "hash_mode": "recursive",
+        "path": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+        "sha256": "1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4"
+      }
+    },
+    "6debaed174a64cc3": {
+      "actual_nar": {
+        "hash": "sha256:b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e",
+        "size": 8501088
+      },
+      "candidate_owner": {
+        "active_profile": true,
+        "candidate_output": "out",
+        "candidate_recipe": "/nix/store/g15jy9b7d3yn5jf04qxcpngn4zwbzmlr-zstd-1.5.7.drv",
+        "candidate_recipe_sha256": "b27e2d0bedff2002f5c18fd1b45958c64e42aefa7c720ebb35810f234fa65a0a",
+        "id": "6debaed174a64cc3",
+        "name": "zstd",
+        "recipe_sha256": "0bc53f3d729a7ecf5aa6e043c78a1d20bbd4490756f9a27ea7ab5553bfed8f4b",
+        "registered_deriver": null,
+        "registered_nar_hash": "sha256:e1bc02072c01d946185e32642bd9fc7a8aca4368590d71433533e35d38deeec3",
+        "source_input_label": "out",
+        "source_input_recipe": "/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv",
+        "store_path": "/nix/store/id9c3qjv98nlfxms47ihg8kxkw5s8wkr-zstd-1.5.7",
+        "version": "1.5.7"
+      },
+      "installed_build_attribution": null,
+      "installed_patch_attribution": null,
+      "linked_notice_attribution": null,
+      "notice_evidence": {
+        "component": "P0-05-postgres-recovered-recursive-notices",
+        "earlier_source_recipe": "/nix/store/avpfazgl0c0xlmi5n88z00j495pkrhks-source.drv",
+        "notice_archive_sha256": "86e9d43d3d6d04a925a0ca7d36888e0275aa14c143d1768c05db2cf884fb30c9",
+        "report_sha256": "33bc0bbbf0b71db2c112e29c310f3c4cba65b8237b9964af403f027be99f780b",
+        "review_sha256": "4be382ca101792388d7b7e00b2b9452bc67de521d59cd34a751de4667db42044",
+        "revision": "f3a317a8a7a305aa3863c9b7eb715d4cafdf8541",
+        "test_sha256": "eedd3d1e190383c6df1ddd43e41302dd6b57fa414e97810413e04c434592bf57",
+        "upstream_urls": [
+          "https://github.com/facebook/zstd/archive/v1.5.7.tar.gz"
+        ]
+      },
+      "notices": [
+        {
+          "artifact_path": "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e/zstd-1.5.7/COPYING",
+          "bytes": 18091,
+          "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+        },
+        {
+          "artifact_path": "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e/zstd-1.5.7/LICENSE",
+          "bytes": 1549,
+          "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+        }
+      ],
+      "published_deriver_hint": "/nix/store/qvlhpkds0iks1m6yyvh05kni89vm016z-source.drv",
+      "signed_output_fingerprint": "1;/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source;sha256:13jbpfhx3as4494k2x9fci1c54mrrij74mn70wrzlxbj7whmdldl;8501088;",
+      "source_output": {
+        "hash_mode": "recursive",
+        "path": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+        "sha256": "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e"
+      }
+    },
+    "d957cefd2915936d": {
+      "actual_nar": {
+        "hash": "sha256:29213c486f7c0dbd2c0d75e80e963257eeff17617fdacdbd644c4f1ad8c5faa7",
+        "size": 137136
+      },
+      "candidate_owner": {
+        "active_profile": true,
+        "candidate_output": "lib",
+        "candidate_recipe": "/nix/store/gxhqlqbn2vi0skby9wq3xa3r2ih6d79x-keyutils-1.6.3.drv",
+        "candidate_recipe_sha256": "927f2547e25b43152a433c48e9ed8737efa002bc98229d34ea54c21244ec1355",
+        "id": "d957cefd2915936d",
+        "name": "keyutils",
+        "recipe_sha256": "0b9c2f3e4056967c91136c208d0ad697f724d6d1ed01bf9ed8a02c6a41f4cb83",
+        "registered_deriver": null,
+        "registered_nar_hash": "sha256:92ef6aa2eec1cdc3217fea4a457fd7c1a1b8e35f672befdbaa000240ee801a6e",
+        "source_input_label": "out",
+        "source_input_recipe": "/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv",
+        "store_path": "/nix/store/v7k83531arfzrhyzg4j3qxwx9x3bn0yk-keyutils-1.6.3-lib",
+        "version": "1.6.3"
+      },
+      "installed_build_attribution": null,
+      "installed_patch_attribution": null,
+      "linked_notice_attribution": null,
+      "notice_evidence": {
+        "component": "P0-05-postgres-flat-source-notices",
+        "earlier_source_recipe": "/nix/store/lkkzb8ybhp5jjgvb04b13n68i51lxwd9-keyutils-1.6.3.tar.gz.drv",
+        "flat_archive_bytes": 137022,
+        "notice_archive_sha256": "b3e7af703c768e5957d8fb6154aa053b828928960d68512762ac10e3cbe09e6d",
+        "report_sha256": "ef47ecb0b062158bcc6d7f6754d05efd3c655703db8b17480e1521825c4b6693",
+        "review_sha256": "30594e101603258306051ef5a513371467f63bb62b38b5f27392cf4d8965f0e4",
+        "revision": "6cc5af851070dd8a4b974c3564810fc846b3d0f0",
+        "test_sha256": "b8db3b3391799f4ac597968cdeb881dbbd4bb568dfcc38fa0a08a27f4de148aa",
+        "upstream_urls": [
+          "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-1.6.3.tar.gz"
+        ]
+      },
+      "notices": [
+        {
+          "artifact_path": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4/keyutils-1.6.3/LICENCE.GPL",
+          "bytes": 17997,
+          "sha256": "f46409d4822b2457b39bbd0e7881eecb396130eb8320b7748fa7e9488970aa6d"
+        },
+        {
+          "artifact_path": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4/keyutils-1.6.3/LICENCE.LGPL",
+          "bytes": 26450,
+          "sha256": "0d15593e3a8ad90917f8509b5ac1e4b5e5d196434a68029aa9dc0858a4a4c521"
+        }
+      ],
+      "published_deriver_hint": null,
+      "signed_output_fingerprint": "1;/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz;sha256:19zsqpc1lksccjywvnkzc4bzzvjp6ab0xs3m1lnbs3bwdx43q899;137136;",
+      "source_output": {
+        "hash_mode": "flat",
+        "path": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+        "sha256": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+      }
+    }
+  },
+  "image_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "recipe_evidence": {
+    "component": "P0-05-postgres-dependency-source-recipes",
+    "report_sha256": "ec561d8a7c331bbaa7eb3d8918135c1553d1253cb28d35fb8030953781434823",
+    "review_sha256": "b37ef9e5504e6679c50263acffe7c9f408edebe5a46bfe646b7370badd70ca30",
+    "revision": "b3ce4871f7334a8563e461a8c2a33afdb0e89f4c",
+    "test_sha256": "479c7f91f15b4535f70955ad48a6ca7c0c1460fbcdcdc4ffe0e8de1023a0e110"
+  },
+  "scope": "candidate_fixed_source_notices",
+  "source_notice_count": 5
+}
