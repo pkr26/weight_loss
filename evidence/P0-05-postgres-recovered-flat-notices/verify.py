@@ -19,6 +19,7 @@ from zlib import crc32
 COORDINATES = "58b68fe3f4483b30c6d465b554d44d195eccf30f0d2dd9cdeb49a81449aadcfd"
 ATTEMPTS = "b3e0de136e76e21778df89097aaa6ca3453eaa53c935b5a07d62166049154076"
 NOTICE_TOOL = "ad54cb3c13a17acbc4c6be5cae9e3d29bb1711a8cac21a6bdc0da9e7845f10d8"
+ORIGIN_TOOL = "0b11aba262c2d22250a6e13e4c7556c64d0e0cd602803092ad62d0f41af381a0"
 NIX_PATH = re.compile(r"/nix/store/[0-9abcdfghijklmnpqrsvwxyz]{32}-([A-Za-z0-9+._?=-]+)")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 MAX_SOURCE = 128 * 1024 * 1024
@@ -51,7 +52,10 @@ def reviewed_reader(path, digest):
 
 
 def flat_sources(report):
-    new_paths = set(report["new_fixed_output_paths"])
+    paths = report["new_fixed_output_paths"]
+    require(isinstance(paths, list) and len(paths) == 23 and all(isinstance(path, str) and NIX_PATH.fullmatch(path) for path in paths)
+            and paths == sorted(set(paths)), "New source output inventory differs")
+    new_paths = set(paths)
     groups = {}
     owners = {}
     for identifier, owner in sorted(report["owners"].items()):
@@ -75,7 +79,8 @@ def flat_sources(report):
     return groups
 
 
-def requested_url(origin):
+def requested_url(origin, usable_origin):
+    require(usable_origin(origin), "Unexpected source HTTPS coordinate")
     location = urlsplit(origin)
     require(location.scheme in {"https", "mirror"} and location.hostname and location.netloc == location.hostname
             and not location.query and not location.fragment and location.path.startswith("/")
@@ -84,7 +89,7 @@ def requested_url(origin):
     return origin if location.scheme == "https" else MIRRORS[location.hostname] + location.path
 
 
-def verified_attempts(receipt, groups):
+def verified_attempts(receipt, groups, usable_origin):
     rows = {row["store_path"]: row for row in receipt["sources"]}
     require(receipt["source_report_sha256"] == COORDINATES and rows.keys() == groups.keys()
             and len(rows) == len(receipt["sources"]), "Wrong source acquisition inventory")
@@ -96,7 +101,7 @@ def verified_attempts(receipt, groups):
                 and 0 < len(attempts) <= len(source["urls"]), "Wrong source acquisition scope")
         matches = []
         for attempt, origin in zip(attempts, source["urls"]):
-            address = requested_url(origin)
+            address = requested_url(origin, usable_origin)
             code, status = attempt["curl_exit"], attempt["http_status"]
             redirects, host = attempt["redirect_count"], attempt["remote_host"]
             observed = datetime.fromisoformat(attempt["observed_at_utc"])
@@ -197,9 +202,10 @@ def collect(evidence, cache):
     parent = evidence.parent
     flat = reviewed_reader(parent / "P0-05-postgres-flat-source-notices" / "verify.py", NOTICE_TOOL)
     tools = reviewed_reader(parent / "P0-05-postgres-nar-content" / "verify.py", flat["NAR_TOOL"])
+    coords = reviewed_reader(parent / "P0-05-postgres-nix-source-coordinates" / "verify.py", ORIGIN_TOOL)
     report = tools["locked_json"](parent / "P0-05-postgres-resolved-cache-sources" / "verification.json", COORDINATES)
     groups = flat_sources(report)
-    attempts, matched = verified_attempts(tools["locked_json"](evidence / "download-attempts.json", ATTEMPTS), groups)
+    attempts, matched = verified_attempts(tools["locked_json"](evidence / "download-attempts.json", ATTEMPTS), groups, coords["usable_origin"])
     stored, rows = {}, {}
     for path, entry in sorted(groups.items()):
         attempt = matched[path]
@@ -218,12 +224,13 @@ def collect(evidence, cache):
             snapshot.seek(0)
             try:
                 data, skipped, metadata = read_notices(snapshot, NIX_PATH.fullmatch(path)[1], flat, tools)
+                portable = {}
+                for name in sorted(data):
+                    flat["claim_output_path"](tuple(name.split("/")), portable)
             except (tarfile.TarError, KeyError, ValueError, lzma.LZMAError):
                 record["state"] = "archive_notice_scope_unavailable"
                 continue
-        portable = {}
         for name, content in sorted(data.items()):
-            flat["claim_output_path"](tuple(name.split("/")), portable)
             target = digest + "/" + name
             stored[target] = content
             record["notices"].append({**metadata[name], "artifact_path": target, "bytes": len(content),
