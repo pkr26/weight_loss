@@ -68,7 +68,8 @@ def targets(evidence):
 
 
 def https_host(address):
-    if not address or len(address) > 8192 or not re.fullmatch(r"[!-~]+", address):
+    if (not address or len(address) > 8192 or "\\" in address or "#" in address
+            or not re.fullmatch(r"[!-~]+", address) or re.search(r"%(?![0-9A-Fa-f]{2})", address)):
         return None
     try:
         url = urlsplit(address)
@@ -89,7 +90,7 @@ def transfer_fields(output):
     remote = https_host(effective)
     if match is None or remote is None:
         return None, None, None, None
-    return (*map(int, match.groups()), remote, location)
+    return (*map(int, match.groups()), effective, location)
 
 
 def curl_version():
@@ -102,13 +103,30 @@ def curl_version():
 
 def request(url, archive):
     return subprocess.run([
-        CURL, "-q", "--silent", "--show-error", "--noproxy", "*", "--proto", "=https",
+        CURL, "-q", "--silent", "--show-error", "--globoff", "--noproxy", "*", "--proto", "=https",
         "--max-time", "110", "--connect-timeout", "10", "--max-filesize", str(MAX_SOURCE),
         "--header", "Accept-Encoding: identity", "--output", str(archive), "--write-out", OUTPUT_FIELDS, "--", url,
     ], check=False, timeout=120, capture_output=True, env={"LC_ALL": "C"})
 
 
-def acquire(path, group, destination, image):
+def bounded_digest(stream, expected, output=None):
+    require(type(expected) is int and 0 <= expected <= MAX_SOURCE, "Source body size exceeds its bound")
+    digest = sha256()
+    remaining = expected
+    while remaining:
+        requested = min(remaining, 1024 * 1024)
+        data = stream.read(requested)
+        if not data:
+            return None
+        require(len(data) <= requested, "Source body read exceeds its bound")
+        digest.update(data)
+        if output is not None:
+            output.write(data)
+        remaining -= len(data)
+    return None if stream.read(1) else digest.hexdigest()
+
+
+def acquire(path, group, destination):
     source = group["source"]
     url = group["url"]
     host = urlsplit(url).hostname
@@ -117,29 +135,35 @@ def acquire(path, group, destination, image):
     with tempfile.TemporaryDirectory(dir=destination) as scratch:
         archive = Path(scratch) / "archive"
         redirects = 0
+        expected_url = url
         try:
             response = request(url, archive)
-            status, size, remote, location = transfer_fields(response.stdout)
-            if (response.returncode == 0 and remote == host and status in {301, 302, 303, 307, 308}
+            status, size, effective, location = transfer_fields(response.stdout)
+            if (response.returncode == 0 and effective == expected_url and status in {301, 302, 303, 307, 308}
                     and host in REDIRECTS and https_host(location) == REDIRECTS[host]):
                 redirects = 1
                 redirected = Path(scratch) / "redirected"
+                expected_url = location
                 response = request(location, redirected)
-                status, size, remote, location = transfer_fields(response.stdout)
+                status, size, effective, _ = transfer_fields(response.stdout)
                 archive = redirected
         except (OSError, subprocess.TimeoutExpired) as error:
             return {**receipt, "curl_exit": None, "http_status": None, "transfer_bytes": None, "redirect_count": redirects,
                     "remote_host": None, "state": "transfer_unconfirmed",
                     "transport_error": "process_timeout" if isinstance(error, subprocess.TimeoutExpired) else "launch_failed"}
+        remote = https_host(effective) if effective is not None else None
         receipt.update({"curl_exit": response.returncode, "http_status": status, "transfer_bytes": size,
                         "redirect_count": redirects, "remote_host": remote})
         allowed = host if redirects == 0 else REDIRECTS.get(host)
-        if response.returncode != 0 or status != 200 or not size or size > MAX_SOURCE or remote != allowed or not archive.is_file():
+        if (response.returncode != 0 or status != 200 or not size or size > MAX_SOURCE or remote != allowed
+                or effective != expected_url or not archive.is_file()):
             return {**receipt, "state": "transfer_unconfirmed"}
         with archive.open("rb") as stream:
             if os.fstat(stream.fileno()).st_size != size:
                 return {**receipt, "state": "transfer_unconfirmed"}
-            digest = image["read_digest"](stream)
+            digest = bounded_digest(stream, size)
+        if digest is None:
+            return {**receipt, "state": "transfer_unconfirmed"}
         receipt.update({"body_bytes": size, "body_sha256": digest, "state": "flat_hash_verified" if digest == source["sha256"] else "flat_hash_differs"})
         if receipt["state"] == "flat_hash_verified":
             os.link(archive, destination / digest)
@@ -151,11 +175,11 @@ def main():
     parser.add_argument("--archives", type=Path, required=True, help="New private directory for the verified archive bodies")
     args = parser.parse_args()
     try:
-        groups, _, image = targets(Path(__file__).resolve().parents[1])
+        groups, _, _ = targets(Path(__file__).resolve().parents[1])
         version = curl_version()
         args.archives.mkdir(mode=0o700)
         with ThreadPoolExecutor(max_workers=3) as workers:
-            receipts = list(workers.map(lambda path: acquire(path, groups[path], args.archives, image), sorted(groups)))
+            receipts = list(workers.map(lambda path: acquire(path, groups[path], args.archives), sorted(groups)))
         print(json.dumps({"source_report_sha256": COORDINATES, "curl_version": version, "sources": receipts},
                          indent=2, sort_keys=True, allow_nan=False))
         if any(row["state"] != "flat_hash_verified" for row in receipts):

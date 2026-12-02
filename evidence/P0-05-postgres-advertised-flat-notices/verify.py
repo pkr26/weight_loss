@@ -14,10 +14,12 @@ import tempfile
 from urllib.parse import urlsplit
 
 
-ACQUISITION = "3cf7b93ff9c094a7f39902d4c1541b640126065824b50d1c5ec2201b393b9806"
-ATTEMPTS = "d4c5117b8108450e3a11e642bb067c90c56af0e53ca42cde0695b0c9f1ccffc3"
+ACQUISITION = "82e13df9ce357b363eb4027cb6f9c92e4995f6ad60a9437169b9d4a217b3723d"
+ATTEMPTS = "f78bc2f4d084ca67d840b36dede2c4798b04aca53fe32bf8c2a6dd522c3d9ad7"
 MAX_ATTEMPTS = 65536
 MAX_EXPANDED = 2 * 1024 * 1024 * 1024
+MAX_NOTICE = 4 * 1024 * 1024
+MAX_NOTICE_TOTAL = 16 * 1024 * 1024
 REQUEST_KEYS = {"store_path", "url", "sha256", "deriver", "observed_at_utc", "curl_exit", "http_status", "transfer_bytes",
                 "redirect_count", "remote_host", "state"}
 
@@ -92,6 +94,16 @@ class BoundedOutput:
         return self.stream.write(data)
 
 
+class NoticeArchive(tarfile.TarFile):
+    notice_bytes = 0
+
+    def extractfile(self, member):
+        require(isinstance(member, tarfile.TarInfo) and 0 < member.size <= MAX_NOTICE
+                and self.notice_bytes + member.size <= MAX_NOTICE_TOTAL, "Source notice exceeds its byte bound")
+        self.notice_bytes += member.size
+        return super().extractfile(member)
+
+
 def notices_from_archive(snapshot, flat, image):
     magic = snapshot.read(6)
     snapshot.seek(0)
@@ -101,7 +113,7 @@ def notices_from_archive(snapshot, flat, image):
     with tempfile.TemporaryFile() as expanded:
         flat["expand_streams"](snapshot, BoundedOutput(expanded), encoding)
         expanded.seek(0)
-        with tarfile.open(fileobj=expanded, mode="r:") as tree:
+        with NoticeArchive.open(fileobj=expanded, mode="r:") as tree:
             return flat["candidate_notices"](tree, image["path_parts"])
 
 
@@ -124,7 +136,8 @@ def collect(evidence, archives, packet):
         with os.fdopen(descriptor, "rb") as source, tempfile.TemporaryFile() as snapshot:
             metadata = os.fstat(source.fileno())
             require(stat.S_ISREG(metadata.st_mode) and metadata.st_size == attempt["body_bytes"], "Source archive type or size differs")
-            require(image["read_digest"](source, snapshot) == digest and snapshot.tell() == attempt["body_bytes"], "Source archive bytes differ")
+            require(acquisition["bounded_digest"](source, attempt["body_bytes"], snapshot) == digest,
+                    "Source archive bytes differ")
             snapshot.seek(0)
             try:
                 files, skipped = notices_from_archive(snapshot, flat, image)

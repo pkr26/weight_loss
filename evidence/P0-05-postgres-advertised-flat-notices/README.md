@@ -17,15 +17,16 @@ each response.
 
 The deterministic notice archive includes the GCC runtime exception.
 All nine files are regular, nonempty notice members and match the
-retained source bytes. Build attribution, patches and linked dependency
-notices remain open.
+retained source bytes. The verifier bounds the compressed snapshot,
+expanded archive and selected notice bytes. Build attribution, patches
+and linked dependency notices remain open.
 [Verification report](verification.json) · [Notice files](source-notices.tar.gz)
 
 The verifier replays offline with the five digest-named archive bodies
 from the private acquisition cache. `acquire.py --archives` can acquire
 the same source cohort to a new directory and produces a dated receipt.
 The retained verification report SHA-256 is
-`fa4572c3516efb0c0e0f53c90c398d0c882a00109f1d8f347f6e00b2cc5ba92d`.
+`022262e350dd67d9d7b087ea90b31e38af53b415fccb9ffefc5738839aa735dc`.
 The notice archive SHA-256 is
 `e041984a7cee430eacb2337664e8f2b925a79abc3a7e3e9edd783641db36df4e`.
 
