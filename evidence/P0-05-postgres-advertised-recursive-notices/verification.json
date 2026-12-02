@@ -1,0 +1,1326 @@
+{
+  "acquisition_receipt_sha256": "844adab6705224f8d68cdfc3127d38bdee5857d779ca0a262e25fa93b1bed1de",
+  "coordinate_report_sha256": "d7f06a35daae4ea5520af2a25d3cf8da86e09bb4f1f8309f344aa179a02ce369",
+  "literal_environment_sha256": "c4c23b1c470a39c7f5864801f3c37f1576274873db51dc1c8486d214e0497e35",
+  "matched_tree_count": 20,
+  "notice_archive_sha256": "4571bdc3ae309919e42a6de5f6f46974e3238a8c5c9be5e68c4f15915912f144",
+  "notice_count": 35,
+  "root_strip_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+  "source_count": 20,
+  "sources": {
+    "/nix/store/33qy6zq9lhzs9m9vafq7rwgwnvlrrzxf-source": {
+      "acquisition": {
+        "body_bytes": 374235,
+        "body_sha256": "27ca720e2a9f2dfa4c2d3dc73813ebf5749a2a52c8f97b8a402173a8d6e93560",
+        "curl_exit": 0,
+        "deriver": "/nix/store/g7i6dla7hdrcjsr6c9sji0z1yisz83z5-source.drv",
+        "http_status": 200,
+        "nar_sha256": "8ca988b16033c677ec3601dabd1e9cae12105d526afcf6d081a8f82951ab30fd",
+        "observed_at_utc": "2026-12-02T04:35:23.030713+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/33qy6zq9lhzs9m9vafq7rwgwnvlrrzxf-source",
+        "transfer_bytes": 374235,
+        "url": "https://github.com/awslabs/aws-crt-cpp/archive/v0.34.3.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:8ca988b16033c677ec3601dabd1e9cae12105d526afcf6d081a8f82951ab30fd",
+        "size": 16628008
+      },
+      "archive_root": "aws-crt-cpp-0.34.3",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/7wgdsa27a8n7ingc2g4l8w8fhffrzx7m-aws-crt-cpp-0.34.3.drv",
+        "id": "0a145870800ee2bb",
+        "name": "aws-crt-cpp",
+        "registered_deriver": null,
+        "store_path": "/nix/store/4m7v76l99phy3gkd0ri2jwmq57x1yzlr-aws-crt-cpp-0.34.3",
+        "version": "0.34.3"
+      },
+      "notices": [
+        {
+          "artifact_path": "8ca988b16033c677ec3601dabd1e9cae12105d526afcf6d081a8f82951ab30fd/aws-crt-cpp-0.34.3/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source_path": "aws-crt-cpp-0.34.3/LICENSE"
+        },
+        {
+          "artifact_path": "8ca988b16033c677ec3601dabd1e9cae12105d526afcf6d081a8f82951ab30fd/aws-crt-cpp-0.34.3/NOTICE",
+          "bytes": 122,
+          "sha256": "90f9b4a63a71d4a70420242c414b2fe24ee809c094c2dbac3b8871a646469293",
+          "source_path": "aws-crt-cpp-0.34.3/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/g7i6dla7hdrcjsr6c9sji0z1yisz83z5-source.drv",
+        "deriver_sha256": "412c8edec2580a4132c7cb8aa3a0cc6757d7c35813ca249585bee49de4ff00b4",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/33qy6zq9lhzs9m9vafq7rwgwnvlrrzxf-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.34.3",
+        "sha256": "8ca988b16033c677ec3601dabd1e9cae12105d526afcf6d081a8f82951ab30fd",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-crt-cpp/archive/v0.34.3.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/3m81l0wfjs5a3n6wwlvf4lpd7cf7ia26-source": {
+      "acquisition": {
+        "body_bytes": 376886,
+        "body_sha256": "bbe1159f089ac4e5ddcdf5ef96941489240a3f780c5e140f3c8462df45e787ac",
+        "curl_exit": 0,
+        "deriver": "/nix/store/a2q9968afdjj9z4s02x0j2ax3vqz6bwy-source.drv",
+        "http_status": 200,
+        "nar_sha256": "f32530822679d01888b5aa5e834cc8739bebd3e3851efcc846bc161f89501413",
+        "observed_at_utc": "2026-12-02T04:35:23.030917+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/3m81l0wfjs5a3n6wwlvf4lpd7cf7ia26-source",
+        "transfer_bytes": 376886,
+        "url": "https://github.com/awslabs/aws-c-s3/archive/v0.8.7.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:f32530822679d01888b5aa5e834cc8739bebd3e3851efcc846bc161f89501413",
+        "size": 2646768
+      },
+      "archive_root": "aws-c-s3-0.8.7",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/b71dh0shwbn1k7xk66fjighy3wrs1awb-aws-c-s3-0.8.7.drv",
+        "id": "74cf7f376b5db4cc",
+        "name": "aws-c-s3",
+        "registered_deriver": null,
+        "store_path": "/nix/store/k1xcm4ikw0d7h9cs40hvr21dwgwyrv4i-aws-c-s3-0.8.7",
+        "version": "0.8.7"
+      },
+      "notices": [
+        {
+          "artifact_path": "f32530822679d01888b5aa5e834cc8739bebd3e3851efcc846bc161f89501413/aws-c-s3-0.8.7/LICENSE",
+          "bytes": 10142,
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "source_path": "aws-c-s3-0.8.7/LICENSE"
+        },
+        {
+          "artifact_path": "f32530822679d01888b5aa5e834cc8739bebd3e3851efcc846bc161f89501413/aws-c-s3-0.8.7/NOTICE",
+          "bytes": 67,
+          "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+          "source_path": "aws-c-s3-0.8.7/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/a2q9968afdjj9z4s02x0j2ax3vqz6bwy-source.drv",
+        "deriver_sha256": "2602d676088870c5ef4d5d9455ae9a4f172d3ad0d2dde225168ea2afb106fd5d",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/3m81l0wfjs5a3n6wwlvf4lpd7cf7ia26-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.8.7",
+        "sha256": "f32530822679d01888b5aa5e834cc8739bebd3e3851efcc846bc161f89501413",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-s3/archive/v0.8.7.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/401xyv127azxbd36q38qdd2v3ivifc4k-source": {
+      "acquisition": {
+        "body_bytes": 80333,
+        "body_sha256": "493cbed4fa57e0d4622fcff044e11305eb4fc12445f32c8861025597939175fc",
+        "curl_exit": 0,
+        "deriver": "/nix/store/g38ry03bxlcayn8x5ks0zk4hwvr7dy2k-source.drv",
+        "http_status": 200,
+        "nar_sha256": "cdcf04e44499c57049e9603f5798b652ceb551c35ff705dada4eb7356a8646d2",
+        "observed_at_utc": "2026-12-02T04:35:23.031078+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/401xyv127azxbd36q38qdd2v3ivifc4k-source",
+        "transfer_bytes": 80333,
+        "url": "https://github.com/awslabs/aws-c-sdkutils/archive/v0.2.4.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:cdcf04e44499c57049e9603f5798b652ceb551c35ff705dada4eb7356a8646d2",
+        "size": 526056
+      },
+      "archive_root": "aws-c-sdkutils-0.2.4",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/nfbz021xfjaldzkflffl3rnqa2ki67kr-aws-c-sdkutils-0.2.4.drv",
+        "id": "c27e07db6764234d",
+        "name": "aws-c-sdkutils",
+        "registered_deriver": null,
+        "store_path": "/nix/store/xis3q8n70m6rblsw3qfayrp7z0cz10mj-aws-c-sdkutils-0.2.4",
+        "version": "0.2.4"
+      },
+      "notices": [
+        {
+          "artifact_path": "cdcf04e44499c57049e9603f5798b652ceb551c35ff705dada4eb7356a8646d2/aws-c-sdkutils-0.2.4/LICENSE",
+          "bytes": 10142,
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "source_path": "aws-c-sdkutils-0.2.4/LICENSE"
+        },
+        {
+          "artifact_path": "cdcf04e44499c57049e9603f5798b652ceb551c35ff705dada4eb7356a8646d2/aws-c-sdkutils-0.2.4/NOTICE",
+          "bytes": 67,
+          "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+          "source_path": "aws-c-sdkutils-0.2.4/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/g38ry03bxlcayn8x5ks0zk4hwvr7dy2k-source.drv",
+        "deriver_sha256": "b7cf1ff0be8083b55fdcb03cff49046b97a11a37a177564a28bb5cad2496c353",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/401xyv127azxbd36q38qdd2v3ivifc4k-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.2.4",
+        "sha256": "cdcf04e44499c57049e9603f5798b652ceb551c35ff705dada4eb7356a8646d2",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-sdkutils/archive/v0.2.4.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/46490kwwq4s8y9x26jxbqzkfpswcszs5-source": {
+      "acquisition": {
+        "body_bytes": 101147,
+        "body_sha256": "5d92abed2ed89cc1efaba3963e888d9df527296f1dbfe21c569f84ea731aa3c2",
+        "curl_exit": 0,
+        "deriver": "/nix/store/nfgqpw3m4jglyvzvcgdwmg682l5csg03-source.drv",
+        "http_status": 200,
+        "nar_sha256": "26f8d4ac88f56e1e56644ce46ae2d22c8a25c6b4fc08a20c8ceee9d5cdf95d92",
+        "observed_at_utc": "2026-12-02T04:35:23.033914+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/46490kwwq4s8y9x26jxbqzkfpswcszs5-source",
+        "transfer_bytes": 101147,
+        "url": "https://github.com/awslabs/aws-c-event-stream/archive/v0.5.7.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:26f8d4ac88f56e1e56644ce46ae2d22c8a25c6b4fc08a20c8ceee9d5cdf95d92",
+        "size": 556528
+      },
+      "archive_root": "aws-c-event-stream-0.5.7",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/q5ny1jgax9xykgh910nrmjf4i3bv4gaq-aws-c-event-stream-0.5.7.drv",
+        "id": "dd1c29ff98beff97",
+        "name": "aws-c-event-stream",
+        "registered_deriver": null,
+        "store_path": "/nix/store/ja1wwzab2sqsirnfbanv1rvixgjvbahw-aws-c-event-stream-0.5.7",
+        "version": "0.5.7"
+      },
+      "notices": [
+        {
+          "artifact_path": "26f8d4ac88f56e1e56644ce46ae2d22c8a25c6b4fc08a20c8ceee9d5cdf95d92/aws-c-event-stream-0.5.7/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source_path": "aws-c-event-stream-0.5.7/LICENSE"
+        },
+        {
+          "artifact_path": "26f8d4ac88f56e1e56644ce46ae2d22c8a25c6b4fc08a20c8ceee9d5cdf95d92/aws-c-event-stream-0.5.7/NOTICE",
+          "bytes": 123,
+          "sha256": "ca6098641e6982418933b0eb3973e56f544e94932f1244cb9352db60321a040f",
+          "source_path": "aws-c-event-stream-0.5.7/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/nfgqpw3m4jglyvzvcgdwmg682l5csg03-source.drv",
+        "deriver_sha256": "8cdd63fd790b2599123cb4e3a89a72b24f567d759c34153d7ca1a58f123466d0",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/46490kwwq4s8y9x26jxbqzkfpswcszs5-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.5.7",
+        "sha256": "26f8d4ac88f56e1e56644ce46ae2d22c8a25c6b4fc08a20c8ceee9d5cdf95d92",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-event-stream/archive/v0.5.7.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/8iysly4b179ygsmw21b0vdspxr16kf95-source": {
+      "acquisition": {
+        "body_bytes": 444303,
+        "body_sha256": "1dfc11d6b3dc1a6d408df64073e8238739b4c50374078d36d3f2d30491d15527",
+        "curl_exit": 0,
+        "deriver": "/nix/store/8ygbacj87g16kzmyvcq6mq01bqybdbxv-source.drv",
+        "http_status": 200,
+        "nar_sha256": "35ff1ce62565f8d38f6458ec00f08c386ab67bb0fc7bb3da7ee31087ab740d8c",
+        "observed_at_utc": "2026-12-02T04:35:23.842221+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/8iysly4b179ygsmw21b0vdspxr16kf95-source",
+        "transfer_bytes": 444303,
+        "url": "https://github.com/awslabs/aws-c-mqtt/archive/v0.13.3.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:35ff1ce62565f8d38f6458ec00f08c386ab67bb0fc7bb3da7ee31087ab740d8c",
+        "size": 3396216
+      },
+      "archive_root": "aws-c-mqtt-0.13.3",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/130lnvrj27wwh9wcyga9l3q2qpg4h6xc-aws-c-mqtt-0.13.3.drv",
+        "id": "75811fe7ee93a03c",
+        "name": "aws-c-mqtt",
+        "registered_deriver": null,
+        "store_path": "/nix/store/mlscbkprwssrjp8miw28y90brfbrabaq-aws-c-mqtt-0.13.3",
+        "version": "0.13.3"
+      },
+      "notices": [
+        {
+          "artifact_path": "35ff1ce62565f8d38f6458ec00f08c386ab67bb0fc7bb3da7ee31087ab740d8c/aws-c-mqtt-0.13.3/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source_path": "aws-c-mqtt-0.13.3/LICENSE"
+        },
+        {
+          "artifact_path": "35ff1ce62565f8d38f6458ec00f08c386ab67bb0fc7bb3da7ee31087ab740d8c/aws-c-mqtt-0.13.3/NOTICE",
+          "bytes": 115,
+          "sha256": "09211ec471e551c78cd57aba8344847091f297a6ae389288beb5d55076ab2c76",
+          "source_path": "aws-c-mqtt-0.13.3/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/8ygbacj87g16kzmyvcq6mq01bqybdbxv-source.drv",
+        "deriver_sha256": "5d49a6a119e15360f66c0438f5f2aad2ba04b76c46afce51015f8a203c93acd2",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/8iysly4b179ygsmw21b0vdspxr16kf95-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.13.3",
+        "sha256": "35ff1ce62565f8d38f6458ec00f08c386ab67bb0fc7bb3da7ee31087ab740d8c",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-mqtt/archive/v0.13.3.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/aj6jixcw39zpslgc98m6fbb0nd85kxp3-source": {
+      "acquisition": {
+        "body_bytes": 6836514,
+        "body_sha256": "01598a46c1162c27253a0de0236f520fd8ee8166e9ebb84a4243574f88e6e50a",
+        "curl_exit": 0,
+        "deriver": "/nix/store/afpry4s1py4lcq163s3x77j7xvbgwpql-source.drv",
+        "http_status": 200,
+        "nar_sha256": "1c81c5e8a1e5108e2b810f44a5ed3e0e635ed72f792bd8986b857fc059c97c45",
+        "observed_at_utc": "2026-12-02T04:35:23.871814+00:00",
+        "redirects": [
+          {
+            "http_status": 301,
+            "kind": "repository_transfer"
+          },
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/aj6jixcw39zpslgc98m6fbb0nd85kxp3-source",
+        "transfer_bytes": 6836514,
+        "url": "https://github.com/oneapi-src/oneTBB/archive/refs/tags/v2022.3.0.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:1c81c5e8a1e5108e2b810f44a5ed3e0e635ed72f792bd8986b857fc059c97c45",
+        "size": 16870416
+      },
+      "archive_root": "oneTBB-2022.3.0",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/30w64qzbv75w8nhf0klf0b45d2w9fvqb-onetbb-2022.3.0.drv",
+        "id": "21609438d0a54d17",
+        "name": "onetbb",
+        "registered_deriver": null,
+        "store_path": "/nix/store/w2cmxp47xzgnvnyhknvnwq47yvq55k8w-onetbb-2022.3.0",
+        "version": "2022.3.0"
+      },
+      "notices": [
+        {
+          "artifact_path": "1c81c5e8a1e5108e2b810f44a5ed3e0e635ed72f792bd8986b857fc059c97c45/oneTBB-2022.3.0/LICENSE.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "source_path": "oneTBB-2022.3.0/LICENSE.txt"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/afpry4s1py4lcq163s3x77j7xvbgwpql-source.drv",
+        "deriver_sha256": "f3bb86cda38c9165d19f7dd7a457696001c525cc160eaf416a25bc07d03effd8",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/aj6jixcw39zpslgc98m6fbb0nd85kxp3-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v2022.3.0",
+        "sha256": "1c81c5e8a1e5108e2b810f44a5ed3e0e635ed72f792bd8986b857fc059c97c45",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/oneapi-src/oneTBB/archive/refs/tags/v2022.3.0.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/al2zmyliav911r043bi827mc9kbv15ky-source": {
+      "acquisition": {
+        "body_bytes": 36879,
+        "body_sha256": "d89fca17a37de762dc34f332d2da402343078da8dbd2224c46a11a88adddf754",
+        "curl_exit": 0,
+        "deriver": "/nix/store/hg26hi5prf5140f8qwdph9w5qr1ylnar-source.drv",
+        "http_status": 200,
+        "nar_sha256": "829aeefa19e9a602c785c3df54139a31d713e9ef3052366663b09a69afca016e",
+        "observed_at_utc": "2026-12-02T04:35:24.059723+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/al2zmyliav911r043bi827mc9kbv15ky-source",
+        "transfer_bytes": 36879,
+        "url": "https://github.com/awslabs/aws-c-compression/archive/v0.3.1.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:829aeefa19e9a602c785c3df54139a31d713e9ef3052366663b09a69afca016e",
+        "size": 189352
+      },
+      "archive_root": "aws-c-compression-0.3.1",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/31ac3pvwapmvqarhvl3cssk7z8aaar9g-aws-c-compression-0.3.1.drv",
+        "id": "35753b49f9f91638",
+        "name": "aws-c-compression",
+        "registered_deriver": null,
+        "store_path": "/nix/store/xk9bas2g00lsyxvv7zw6dyrcy8si0f3q-aws-c-compression-0.3.1",
+        "version": "0.3.1"
+      },
+      "notices": [
+        {
+          "artifact_path": "829aeefa19e9a602c785c3df54139a31d713e9ef3052366663b09a69afca016e/aws-c-compression-0.3.1/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source_path": "aws-c-compression-0.3.1/LICENSE"
+        },
+        {
+          "artifact_path": "829aeefa19e9a602c785c3df54139a31d713e9ef3052366663b09a69afca016e/aws-c-compression-0.3.1/NOTICE",
+          "bytes": 122,
+          "sha256": "758db6c88293e55e9790adc73e9e58066405c408797afa9d48bef18d308eb49e",
+          "source_path": "aws-c-compression-0.3.1/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/hg26hi5prf5140f8qwdph9w5qr1ylnar-source.drv",
+        "deriver_sha256": "3df355e7e30ef4250824f23d4f50aa4bb23e8c45a1507a5c087873fce91f4486",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/al2zmyliav911r043bi827mc9kbv15ky-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.3.1",
+        "sha256": "829aeefa19e9a602c785c3df54139a31d713e9ef3052366663b09a69afca016e",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-compression/archive/v0.3.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/fns4v89v3cqzprx2vs1svvy56qh3a7as-source": {
+      "acquisition": {
+        "body_bytes": 753912,
+        "body_sha256": "07b0ac7271e482e1f5f1e84fcf33ec23fb8a2c12e7a7f331455a5f1d38b9fbfd",
+        "curl_exit": 0,
+        "deriver": "/nix/store/3s0f8qljh7bf5h0p4ai2fs1ra36rv9v8-source.drv",
+        "http_status": 200,
+        "nar_sha256": "34e1235e4e2cfc557809d9b25ceaf83a1db2fa914dad430ffd2cbe5fe7d541ce",
+        "observed_at_utc": "2026-12-02T04:35:24.067799+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/fns4v89v3cqzprx2vs1svvy56qh3a7as-source",
+        "transfer_bytes": 753912,
+        "url": "https://github.com/awslabs/aws-c-io/archive/v0.22.0.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:34e1235e4e2cfc557809d9b25ceaf83a1db2fa914dad430ffd2cbe5fe7d541ce",
+        "size": 3087808
+      },
+      "archive_root": "aws-c-io-0.22.0",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/i9lf1cbsg5lx3lrrcprgy931j47f03gk-aws-c-io-0.22.0.drv",
+        "id": "46106ca4765e675d",
+        "name": "aws-c-io",
+        "registered_deriver": null,
+        "store_path": "/nix/store/s4ns9by3vyzss5gj3wpxvm5p5ys8vgm1-aws-c-io-0.22.0",
+        "version": "0.22.0"
+      },
+      "notices": [
+        {
+          "artifact_path": "34e1235e4e2cfc557809d9b25ceaf83a1db2fa914dad430ffd2cbe5fe7d541ce/aws-c-io-0.22.0/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source_path": "aws-c-io-0.22.0/LICENSE"
+        },
+        {
+          "artifact_path": "34e1235e4e2cfc557809d9b25ceaf83a1db2fa914dad430ffd2cbe5fe7d541ce/aws-c-io-0.22.0/NOTICE",
+          "bytes": 241,
+          "sha256": "f0604df9ed45fb474874f8b363700aa2e493705799ffd6e1362b899aa70653e4",
+          "source_path": "aws-c-io-0.22.0/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/3s0f8qljh7bf5h0p4ai2fs1ra36rv9v8-source.drv",
+        "deriver_sha256": "229adfe285235139f0d49102d17bf4178cf43026725dd2e23bfcf5a0370e0731",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/fns4v89v3cqzprx2vs1svvy56qh3a7as-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.22.0",
+        "sha256": "34e1235e4e2cfc557809d9b25ceaf83a1db2fa914dad430ffd2cbe5fe7d541ce",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-io/archive/v0.22.0.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/k2vnj2m5rzqcq0c6bxw90d1lyck74dxf-source": {
+      "acquisition": {
+        "body_bytes": 265755,
+        "body_sha256": "adae1e725d9725682366080b8bf8e49481650c436b846ceeb5efe955d5e03273",
+        "curl_exit": 0,
+        "deriver": "/nix/store/n2ksls082acwvwrhnymhj1rwh8x5j07r-source.drv",
+        "http_status": 200,
+        "nar_sha256": "f284134ea06e133841516a971d562b1ad697e384a6076b094197218b07877a43",
+        "observed_at_utc": "2026-12-02T04:35:24.823011+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/k2vnj2m5rzqcq0c6bxw90d1lyck74dxf-source",
+        "transfer_bytes": 265755,
+        "url": "https://github.com/awslabs/aws-c-auth/archive/refs/tags/v0.9.1.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:f284134ea06e133841516a971d562b1ad697e384a6076b094197218b07877a43",
+        "size": 1905640
+      },
+      "archive_root": "aws-c-auth-0.9.1",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/d2sm3037s1gs4ci0dxcq8ifzghfycmyj-aws-c-auth-0.9.1.drv",
+        "id": "fb364791965e6253",
+        "name": "aws-c-auth",
+        "registered_deriver": null,
+        "store_path": "/nix/store/5dbkjw8w25aygrm0id6yx5ql94j77471-aws-c-auth-0.9.1",
+        "version": "0.9.1"
+      },
+      "notices": [
+        {
+          "artifact_path": "f284134ea06e133841516a971d562b1ad697e384a6076b094197218b07877a43/aws-c-auth-0.9.1/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source_path": "aws-c-auth-0.9.1/LICENSE"
+        },
+        {
+          "artifact_path": "f284134ea06e133841516a971d562b1ad697e384a6076b094197218b07877a43/aws-c-auth-0.9.1/NOTICE",
+          "bytes": 115,
+          "sha256": "f228f9b9f0405035d8bc2dbd9f018533b641136c7110f9e6a34edec7dd52e310",
+          "source_path": "aws-c-auth-0.9.1/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/n2ksls082acwvwrhnymhj1rwh8x5j07r-source.drv",
+        "deriver_sha256": "4081ec18da56ec17711e2f6406dfbcee67240040970f6de89b132aa467c89e62",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/k2vnj2m5rzqcq0c6bxw90d1lyck74dxf-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v0.9.1",
+        "sha256": "f284134ea06e133841516a971d562b1ad697e384a6076b094197218b07877a43",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-auth/archive/refs/tags/v0.9.1.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/lkp5fzlssn55ys050g005ymynqz3ibpv-source": {
+      "acquisition": {
+        "body_bytes": 264657,
+        "body_sha256": "6b51aefe515969785da02e87befafc7fdc7a065cd3458cf1141f29267749e81f",
+        "curl_exit": 0,
+        "deriver": "/nix/store/843h8wz39ka77vw8kk6adcw5sll8pmmh-source.drv",
+        "http_status": 200,
+        "nar_sha256": "20005512b5d661015765cc2c14a7d0866de8c7b51951c5b9bb356b1b0b12a7de",
+        "observed_at_utc": "2026-12-02T04:35:24.927661+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/lkp5fzlssn55ys050g005ymynqz3ibpv-source",
+        "transfer_bytes": 264657,
+        "url": "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.2.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:20005512b5d661015765cc2c14a7d0866de8c7b51951c5b9bb356b1b0b12a7de",
+        "size": 1830968
+      },
+      "archive_root": "BLAKE3-1.8.2",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/az8gs9c12ljphv8zy5vq3ylziv3mfx5m-libblake3-1.8.2.drv",
+        "id": "c004d1e95f06a671",
+        "name": "libblake3",
+        "registered_deriver": null,
+        "store_path": "/nix/store/nfk7vkm8bwh2ln4zi9ykqx1da4f84qga-libblake3-1.8.2",
+        "version": "1.8.2"
+      },
+      "notices": [
+        {
+          "artifact_path": "20005512b5d661015765cc2c14a7d0866de8c7b51951c5b9bb356b1b0b12a7de/BLAKE3-1.8.2/LICENSE_A2",
+          "bytes": 11361,
+          "sha256": "00fcc7a934ddbc9ece2a7cc063ac788e284b703b1d705ccbba72d462aa97921e",
+          "source_path": "BLAKE3-1.8.2/LICENSE_A2"
+        },
+        {
+          "artifact_path": "20005512b5d661015765cc2c14a7d0866de8c7b51951c5b9bb356b1b0b12a7de/BLAKE3-1.8.2/LICENSE_A2LLVM",
+          "bytes": 12267,
+          "sha256": "a5695f57ea0c221e0e8b7d784ff774c35e88c3d3270353646a925880bb3492cc",
+          "source_path": "BLAKE3-1.8.2/LICENSE_A2LLVM"
+        },
+        {
+          "artifact_path": "20005512b5d661015765cc2c14a7d0866de8c7b51951c5b9bb356b1b0b12a7de/BLAKE3-1.8.2/LICENSE_CC0",
+          "bytes": 7048,
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "source_path": "BLAKE3-1.8.2/LICENSE_CC0"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/843h8wz39ka77vw8kk6adcw5sll8pmmh-source.drv",
+        "deriver_sha256": "ed2fc2bba87aec904c4e998f636357151c38310937556dc9fd73169f80696026",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/lkp5fzlssn55ys050g005ymynqz3ibpv-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/1.8.2",
+        "sha256": "20005512b5d661015765cc2c14a7d0866de8c7b51951c5b9bb356b1b0b12a7de",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.2.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/m02k42lp544d4bdsy78f4h187781gvb4-source": {
+      "acquisition": {
+        "body_bytes": 39119,
+        "body_sha256": "1a2b45cb8dda7082b307d336607023aa65549d6f060da1d246b1313da22b685a",
+        "curl_exit": 0,
+        "deriver": "/nix/store/w8srdyc0axqn9c87bz44w61zspx185ym-source.drv",
+        "http_status": 200,
+        "nar_sha256": "54be7c87cb1d248a7332258da93bdfa7ca084e36f46f75ff17cca0684f5c1fde",
+        "observed_at_utc": "2026-12-02T04:35:25.323196+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/m02k42lp544d4bdsy78f4h187781gvb4-source",
+        "transfer_bytes": 39119,
+        "url": "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.3.0.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:54be7c87cb1d248a7332258da93bdfa7ca084e36f46f75ff17cca0684f5c1fde",
+        "size": 395368
+      },
+      "archive_root": "llhttp-release-v9.3.0",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/bva4rwna2gsg2gcjl1lccswpvjzqnn3h-llhttp-9.3.0.drv",
+        "id": "b7deabbd7c19ac00",
+        "name": "llhttp",
+        "registered_deriver": null,
+        "store_path": "/nix/store/3x6n07vxb2mbw218wywfc8zjb5x8vjx5-llhttp-9.3.0",
+        "version": "9.3.0"
+      },
+      "notices": [
+        {
+          "artifact_path": "54be7c87cb1d248a7332258da93bdfa7ca084e36f46f75ff17cca0684f5c1fde/llhttp-release-v9.3.0/LICENSE",
+          "bytes": 1105,
+          "sha256": "ebca854e0134cd256d673627c20499f42577eb74bacf08b9f25b626a73c91277",
+          "source_path": "llhttp-release-v9.3.0/LICENSE"
+        },
+        {
+          "artifact_path": "54be7c87cb1d248a7332258da93bdfa7ca084e36f46f75ff17cca0684f5c1fde/llhttp-release-v9.3.0/LICENSE-MIT",
+          "bytes": 1105,
+          "sha256": "ebca854e0134cd256d673627c20499f42577eb74bacf08b9f25b626a73c91277",
+          "source_path": "llhttp-release-v9.3.0/LICENSE-MIT"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/w8srdyc0axqn9c87bz44w61zspx185ym-source.drv",
+        "deriver_sha256": "3b3c680268274d0b3507b07a259a9616eb2bea848456d538456883843e4ec697",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/m02k42lp544d4bdsy78f4h187781gvb4-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/release/v9.3.0",
+        "sha256": "54be7c87cb1d248a7332258da93bdfa7ca084e36f46f75ff17cca0684f5c1fde",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.3.0.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/mdi00sy3rfwjg8vs32q6arcw9hcnjmlh-source": {
+      "acquisition": {
+        "body_bytes": 511969,
+        "body_sha256": "e720a6ca29428b803f4ad165371771f5398faba397edf6778837a18599ea13ff",
+        "curl_exit": 0,
+        "deriver": "/nix/store/wkh9alc7z82pjdhcmrbw00xb5yill4vn-source.drv",
+        "http_status": 200,
+        "nar_sha256": "32f71e45c95ed9d4a492e702d8f96c0a2cec21ff22bfde5df178ea7b0dbaeb07",
+        "observed_at_utc": "2026-12-02T04:35:25.935355+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/mdi00sy3rfwjg8vs32q6arcw9hcnjmlh-source",
+        "transfer_bytes": 511969,
+        "url": "https://github.com/google/brotli/archive/v1.1.0.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:32f71e45c95ed9d4a492e702d8f96c0a2cec21ff22bfde5df178ea7b0dbaeb07",
+        "size": 2249176
+      },
+      "archive_root": "brotli-1.1.0",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/brw7ljm9rszd4j1jcgfj7pjxcn8kqai8-brotli-1.1.0.drv",
+        "id": "066da1314640025c",
+        "name": "brotli",
+        "registered_deriver": null,
+        "store_path": "/nix/store/liwmx0ry990ipf6705fqy16l6ksshsm3-brotli-1.1.0-lib",
+        "version": "1.1.0"
+      },
+      "notices": [
+        {
+          "artifact_path": "32f71e45c95ed9d4a492e702d8f96c0a2cec21ff22bfde5df178ea7b0dbaeb07/brotli-1.1.0/LICENSE",
+          "bytes": 1084,
+          "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+          "source_path": "brotli-1.1.0/LICENSE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/wkh9alc7z82pjdhcmrbw00xb5yill4vn-source.drv",
+        "deriver_sha256": "075c2f877c9d543061cb61db3f3e84d8269b2082e72690d8e32b38d97f06d19a",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/mdi00sy3rfwjg8vs32q6arcw9hcnjmlh-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v1.1.0",
+        "sha256": "32f71e45c95ed9d4a492e702d8f96c0a2cec21ff22bfde5df178ea7b0dbaeb07",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/google/brotli/archive/v1.1.0.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/wizrq2cjhm87cn3xb8fc4wahg1kqdhn9-source": {
+      "acquisition": {
+        "body_bytes": 621057,
+        "body_sha256": "0b7705a4d115663c3f485d353a75ed86e37583157585e5825d851af634b57fe3",
+        "curl_exit": 0,
+        "deriver": "/nix/store/wxk1higj11zbclrzgviljj16ygza0m0v-source.drv",
+        "http_status": 200,
+        "nar_sha256": "84a0883d994b3f21fb0f70deae4da89f2a93cd6194b42c7e7f6f842ad00a9700",
+        "observed_at_utc": "2026-12-02T04:35:26.068636+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/wizrq2cjhm87cn3xb8fc4wahg1kqdhn9-source",
+        "transfer_bytes": 621057,
+        "url": "https://github.com/awslabs/aws-c-common/archive/v0.12.4.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:84a0883d994b3f21fb0f70deae4da89f2a93cd6194b42c7e7f6f842ad00a9700",
+        "size": 3450712
+      },
+      "archive_root": "aws-c-common-0.12.4",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/1a2717ngys6g8hyg2yym4civkxfpwhcg-aws-c-common-0.12.4.drv",
+        "id": "8f5bc6b0e443bca8",
+        "name": "aws-c-common",
+        "registered_deriver": null,
+        "store_path": "/nix/store/rzndpwdf6zq7k3cj069kk7j4i83b1cy9-aws-c-common-0.12.4",
+        "version": "0.12.4"
+      },
+      "notices": [
+        {
+          "artifact_path": "84a0883d994b3f21fb0f70deae4da89f2a93cd6194b42c7e7f6f842ad00a9700/aws-c-common-0.12.4/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source_path": "aws-c-common-0.12.4/LICENSE"
+        },
+        {
+          "artifact_path": "84a0883d994b3f21fb0f70deae4da89f2a93cd6194b42c7e7f6f842ad00a9700/aws-c-common-0.12.4/NOTICE",
+          "bytes": 86,
+          "sha256": "f43576ad8c3330cd2647c8e8dc3572d8bf7dfc47a13d56dbdb8c1abbef900367",
+          "source_path": "aws-c-common-0.12.4/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/wxk1higj11zbclrzgviljj16ygza0m0v-source.drv",
+        "deriver_sha256": "ddd4686e1904496bf03d1006ca7db32b83abb7dc02ed69b2109fffd365b0ffed",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/wizrq2cjhm87cn3xb8fc4wahg1kqdhn9-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.12.4",
+        "sha256": "84a0883d994b3f21fb0f70deae4da89f2a93cd6194b42c7e7f6f842ad00a9700",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-common/archive/v0.12.4.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/wk7jwvz4acfgla23gk8gs0ja8xi5w3pi-source": {
+      "acquisition": {
+        "body_bytes": 2559046,
+        "body_sha256": "06df40b3ad178864c3a1ba99538e9efe3e9b510e105da930dc6e02277fa5bd11",
+        "curl_exit": 0,
+        "deriver": "/nix/store/p6yxy57qcsmzqz4i2b9wrjs2b281kgrc-source.drv",
+        "http_status": 200,
+        "nar_sha256": "c4bae17dfcfaa434a392f02c3d648cde6f0ec4c575e3fea452058e948daeea0a",
+        "observed_at_utc": "2026-12-02T04:35:26.192589+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/wk7jwvz4acfgla23gk8gs0ja8xi5w3pi-source",
+        "transfer_bytes": 2559046,
+        "url": "https://github.com/open-mpi/hwloc/archive/refs/tags/hwloc-2.12.2.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:c4bae17dfcfaa434a392f02c3d648cde6f0ec4c575e3fea452058e948daeea0a",
+        "size": 10210736
+      },
+      "archive_root": "hwloc-hwloc-2.12.2",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/0jpz1cazjd58m4m3803ijlrq6q6z24f0-hwloc-2.12.2.drv",
+        "id": "eea2f420ce41f5dc",
+        "name": "hwloc",
+        "registered_deriver": null,
+        "store_path": "/nix/store/328ndc9x811ba2wxxhiah9primlk095z-hwloc-2.12.2-lib",
+        "version": "2.12.2"
+      },
+      "notices": [
+        {
+          "artifact_path": "c4bae17dfcfaa434a392f02c3d648cde6f0ec4c575e3fea452058e948daeea0a/hwloc-hwloc-2.12.2/COPYING",
+          "bytes": 2552,
+          "sha256": "d79a936a42f3c6cb7c8375a023d43f4435f4664d3a5a2ea6b4623cff83c7fc06",
+          "source_path": "hwloc-hwloc-2.12.2/COPYING"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/p6yxy57qcsmzqz4i2b9wrjs2b281kgrc-source.drv",
+        "deriver_sha256": "6eeb4be0dac9598d10f73be586acc017beb789768c2f333a05c7de3d919fbfd0",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/wk7jwvz4acfgla23gk8gs0ja8xi5w3pi-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/hwloc-2.12.2",
+        "sha256": "c4bae17dfcfaa434a392f02c3d648cde6f0ec4c575e3fea452058e948daeea0a",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/open-mpi/hwloc/archive/refs/tags/hwloc-2.12.2.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/y62ad10mwwmrgirp2j37zvsrrab2wjsm-source": {
+      "acquisition": {
+        "body_bytes": 496121,
+        "body_sha256": "dfeeeaa2e84ccda4c8cb0c29f412298df80a57a27003e716f2d3df9794956fc1",
+        "curl_exit": 0,
+        "deriver": "/nix/store/dd148a6gsl4xqsld961gcnh16gmk2nff-source.drv",
+        "http_status": 200,
+        "nar_sha256": "b7d3e8c4e8e057da8bae2b3e0b5f12684c17a1d0467202b9f752d997475a8f15",
+        "observed_at_utc": "2026-12-02T04:35:26.604885+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/y62ad10mwwmrgirp2j37zvsrrab2wjsm-source",
+        "transfer_bytes": 496121,
+        "url": "https://github.com/awslabs/aws-c-http/archive/v0.10.4.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:b7d3e8c4e8e057da8bae2b3e0b5f12684c17a1d0467202b9f752d997475a8f15",
+        "size": 3155520
+      },
+      "archive_root": "aws-c-http-0.10.4",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/sbjsl529pqgfrkijlmsb97jjkn0vfaw2-aws-c-http-0.10.4.drv",
+        "id": "66a6540abdda8799",
+        "name": "aws-c-http",
+        "registered_deriver": null,
+        "store_path": "/nix/store/8022rzka3x00wa85vb8h935016gfj9ky-aws-c-http-0.10.4",
+        "version": "0.10.4"
+      },
+      "notices": [
+        {
+          "artifact_path": "b7d3e8c4e8e057da8bae2b3e0b5f12684c17a1d0467202b9f752d997475a8f15/aws-c-http-0.10.4/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source_path": "aws-c-http-0.10.4/LICENSE"
+        },
+        {
+          "artifact_path": "b7d3e8c4e8e057da8bae2b3e0b5f12684c17a1d0467202b9f752d997475a8f15/aws-c-http-0.10.4/NOTICE",
+          "bytes": 115,
+          "sha256": "2d1f498ef5ec8f71a7590ad3447688de6f0276434c619b5c4ce6e53c068ea33e",
+          "source_path": "aws-c-http-0.10.4/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/dd148a6gsl4xqsld961gcnh16gmk2nff-source.drv",
+        "deriver_sha256": "ecfce32ae385d4ffe9f2f718f65244bb7e1c2bfe63a56d40d8bd31dfa1633b93",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/y62ad10mwwmrgirp2j37zvsrrab2wjsm-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.10.4",
+        "sha256": "b7d3e8c4e8e057da8bae2b3e0b5f12684c17a1d0467202b9f752d997475a8f15",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-http/archive/v0.10.4.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/yc7mqaqcszgq9b25hsdnbjc0yqv7ap5v-source": {
+      "acquisition": {
+        "body_bytes": 136393,
+        "body_sha256": "178e8398d98111f29150f7813a70c20ad97ab30be0de02525440355fe84ccb1d",
+        "curl_exit": 0,
+        "deriver": "/nix/store/c5z0ncz0qynkridiggxrvc15lmf4hfn9-source.drv",
+        "http_status": 200,
+        "nar_sha256": "7580d30d6649274265be431f2d2dfbeae52de50cd299b57450d442e1aab7e536",
+        "observed_at_utc": "2026-12-02T04:35:27.310651+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/yc7mqaqcszgq9b25hsdnbjc0yqv7ap5v-source",
+        "transfer_bytes": 136393,
+        "url": "https://github.com/awslabs/aws-checksums/archive/v0.2.7.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:7580d30d6649274265be431f2d2dfbeae52de50cd299b57450d442e1aab7e536",
+        "size": 400744
+      },
+      "archive_root": "aws-checksums-0.2.7",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/qanxfr303maz02bhm4vywpy2qspkvzly-aws-checksums-0.2.7.drv",
+        "id": "9d1b548c183825cb",
+        "name": "aws-checksums",
+        "registered_deriver": null,
+        "store_path": "/nix/store/0vwl3aik5riz14ppn8nps3jyzd0gya4v-aws-checksums-0.2.7",
+        "version": "0.2.7"
+      },
+      "notices": [
+        {
+          "artifact_path": "7580d30d6649274265be431f2d2dfbeae52de50cd299b57450d442e1aab7e536/aws-checksums-0.2.7/LICENSE",
+          "bytes": 11357,
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "source_path": "aws-checksums-0.2.7/LICENSE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/c5z0ncz0qynkridiggxrvc15lmf4hfn9-source.drv",
+        "deriver_sha256": "a810e5a46c45bd3e1f10eb7b4c96c6e83ae568fee644a4e3506513f87e31c6b7",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/yc7mqaqcszgq9b25hsdnbjc0yqv7ap5v-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.2.7",
+        "sha256": "7580d30d6649274265be431f2d2dfbeae52de50cd299b57450d442e1aab7e536",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-checksums/archive/v0.2.7.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/z5s3bcrv9jabff7vf3dh0mp0pg828y37-source": {
+      "acquisition": {
+        "body_bytes": 7667818,
+        "body_sha256": "6f097c82fc06ece4f40539fb17e9d41baf1a5a2fc26b1b8562d21b89bc355fe6",
+        "curl_exit": 0,
+        "deriver": "/nix/store/0biajn30xmnysc7i6ml4v51zw5fp2car-source.drv",
+        "http_status": 200,
+        "nar_sha256": "4c278487c0e9568c6917f1e46a1c4cdce3438dac0090888ca3a4bba201b77cb8",
+        "observed_at_utc": "2026-12-02T04:35:27.376775+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/z5s3bcrv9jabff7vf3dh0mp0pg828y37-source",
+        "transfer_bytes": 7667818,
+        "url": "https://github.com/libgit2/libgit2/archive/v1.9.2.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:4c278487c0e9568c6917f1e46a1c4cdce3438dac0090888ca3a4bba201b77cb8",
+        "size": 22922288
+      },
+      "archive_root": "libgit2-1.9.2",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/l5r5a0i9x0802zwql53rwv22jgfskq40-libgit2-1.9.2.drv",
+        "id": "c97f3548991bb92b",
+        "name": "libgit2",
+        "registered_deriver": null,
+        "store_path": "/nix/store/pqs77wvmprygb29wy4s6ahi5cirw23a3-libgit2-1.9.2-lib",
+        "version": "1.9.2"
+      },
+      "notices": [
+        {
+          "artifact_path": "4c278487c0e9568c6917f1e46a1c4cdce3438dac0090888ca3a4bba201b77cb8/libgit2-1.9.2/COPYING",
+          "bytes": 70580,
+          "sha256": "e3712465634e97cfd850822a4eb5ac7d2f8a10f753189366d5a2060046f28288",
+          "source_path": "libgit2-1.9.2/COPYING"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/0biajn30xmnysc7i6ml4v51zw5fp2car-source.drv",
+        "deriver_sha256": "7dbeac6f2a793f371cbf19f9f552bdbfdaafca1a3251e756bcce45f34161c446",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/z5s3bcrv9jabff7vf3dh0mp0pg828y37-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v1.9.2",
+        "sha256": "4c278487c0e9568c6917f1e46a1c4cdce3438dac0090888ca3a4bba201b77cb8",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/libgit2/libgit2/archive/v1.9.2.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/zfknv52vh9k7nkaxqwzkccp2g8bpl4b1-source": {
+      "acquisition": {
+        "body_bytes": 1686368,
+        "body_sha256": "f9f3bc6a069e2efe25fcdf73e4d2b16b5608c327d2eb57c8f7a8524e9e1fcad0",
+        "curl_exit": 0,
+        "deriver": "/nix/store/0hx9xsn83mxsq8y18yg5fnhwvf9z7szq-source.drv",
+        "http_status": 200,
+        "nar_sha256": "b9f32807bd7179bc4efc2bbfc5543704cadc0a0225906f8c5c7d91bb68bab97a",
+        "observed_at_utc": "2026-12-02T04:35:27.461138+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/zfknv52vh9k7nkaxqwzkccp2g8bpl4b1-source",
+        "transfer_bytes": 1686368,
+        "url": "https://github.com/awslabs/aws-c-cal/archive/v0.9.2.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:b9f32807bd7179bc4efc2bbfc5543704cadc0a0225906f8c5c7d91bb68bab97a",
+        "size": 3668064
+      },
+      "archive_root": "aws-c-cal-0.9.2",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/7p0n12gyski575nfaln1j6lsclsi613c-aws-c-cal-0.9.2.drv",
+        "id": "8a2f7424e62d97ed",
+        "name": "aws-c-cal",
+        "registered_deriver": null,
+        "store_path": "/nix/store/yrp496j3ws1jq8ndvldzv2v4958vyf9q-aws-c-cal-0.9.2",
+        "version": "0.9.2"
+      },
+      "notices": [
+        {
+          "artifact_path": "b9f32807bd7179bc4efc2bbfc5543704cadc0a0225906f8c5c7d91bb68bab97a/aws-c-cal-0.9.2/LICENSE",
+          "bytes": 10142,
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "source_path": "aws-c-cal-0.9.2/LICENSE"
+        },
+        {
+          "artifact_path": "b9f32807bd7179bc4efc2bbfc5543704cadc0a0225906f8c5c7d91bb68bab97a/aws-c-cal-0.9.2/NOTICE",
+          "bytes": 114,
+          "sha256": "06da05ec640017cc2bc80e4856cf14a9002efdd57b1ed4655714bfe5e777d216",
+          "source_path": "aws-c-cal-0.9.2/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/0hx9xsn83mxsq8y18yg5fnhwvf9z7szq-source.drv",
+        "deriver_sha256": "8222cb286ed82841bb86e4ed377298a25d2b175b51ea8c9fcb0004b71792649b",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/zfknv52vh9k7nkaxqwzkccp2g8bpl4b1-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v0.9.2",
+        "sha256": "b9f32807bd7179bc4efc2bbfc5543704cadc0a0225906f8c5c7d91bb68bab97a",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/awslabs/aws-c-cal/archive/v0.9.2.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/zmy43c2fg1gas7pxqmjvhbdy4cn7sv62-source": {
+      "acquisition": {
+        "body_bytes": 5086878,
+        "body_sha256": "95d6e5ada2d66108653e91de3ceea800987fde9eb190ef219034ab4fd06b114c",
+        "curl_exit": 0,
+        "deriver": "/nix/store/kf8cp1xzl9pbbjz6jqbwnnj55h91d2w2-source.drv",
+        "http_status": 200,
+        "nar_sha256": "689470d5afd7262bcd652dcd919e14ea70b5dbec18fdaa0dbf7de66c0ccd9749",
+        "observed_at_utc": "2026-12-02T04:35:27.638661+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/zmy43c2fg1gas7pxqmjvhbdy4cn7sv62-source",
+        "transfer_bytes": 5086878,
+        "url": "https://github.com/aws/s2n-tls/archive/v1.5.27.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:689470d5afd7262bcd652dcd919e14ea70b5dbec18fdaa0dbf7de66c0ccd9749",
+        "size": 24104080
+      },
+      "archive_root": "s2n-tls-1.5.27",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/m9q3l18v1rnkd8v6xwi55nhyr8w5x4y6-s2n-tls-1.5.27.drv",
+        "id": "e16d6315235809c4",
+        "name": "s2n-tls",
+        "registered_deriver": null,
+        "store_path": "/nix/store/x8aljr5wc6ijvzpn8mnxn30nsnk3dhrz-s2n-tls-1.5.27",
+        "version": "1.5.27"
+      },
+      "notices": [
+        {
+          "artifact_path": "689470d5afd7262bcd652dcd919e14ea70b5dbec18fdaa0dbf7de66c0ccd9749/s2n-tls-1.5.27/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source_path": "s2n-tls-1.5.27/LICENSE"
+        },
+        {
+          "artifact_path": "689470d5afd7262bcd652dcd919e14ea70b5dbec18fdaa0dbf7de66c0ccd9749/s2n-tls-1.5.27/NOTICE",
+          "bytes": 82,
+          "sha256": "b009d59fea9a0d7fed87b24f6b174a6ac41e1cf94ce77a8160e29997a4c7883c",
+          "source_path": "s2n-tls-1.5.27/NOTICE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/kf8cp1xzl9pbbjz6jqbwnnj55h91d2w2-source.drv",
+        "deriver_sha256": "5ac6f25ea1847288b1aabfa7dd023f9f0907fcad5f7a10423b98797e741b3fe6",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/zmy43c2fg1gas7pxqmjvhbdy4cn7sv62-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v1.5.27",
+        "sha256": "689470d5afd7262bcd652dcd919e14ea70b5dbec18fdaa0dbf7de66c0ccd9749",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/aws/s2n-tls/archive/v1.5.27.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/zqcbj9jpjj8ha9acixd52gaac7xal5y8-source": {
+      "acquisition": {
+        "body_bytes": 6103493,
+        "body_sha256": "e67100e84e95019907f8c616e3382a92f37e3389e4a8e447a1d50ea5b8e30868",
+        "curl_exit": 0,
+        "deriver": "/nix/store/n6l1v2wh045brjlyhi08gam4bazxlfba-source.drv",
+        "http_status": 200,
+        "nar_sha256": "a8dcfb040be2ddd4cd83a073d9c7ea69818a14994ce02fb2fc6011b1045162c6",
+        "observed_at_utc": "2026-12-02T04:35:28.171069+00:00",
+        "redirects": [
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/zqcbj9jpjj8ha9acixd52gaac7xal5y8-source",
+        "transfer_bytes": 6103493,
+        "url": "https://github.com/libarchive/libarchive/archive/v3.8.4.tar.gz"
+      },
+      "actual_nar": {
+        "hash": "sha256:a8dcfb040be2ddd4cd83a073d9c7ea69818a14994ce02fb2fc6011b1045162c6",
+        "size": 17729648
+      },
+      "archive_root": "libarchive-3.8.4",
+      "candidate_owner": {
+        "advertised_recipe": "/nix/store/2bn3ir55h8cs1ir9i8k8zj3fan54mv0k-libarchive-3.8.4.drv",
+        "id": "cfdd480b7d1e72f4",
+        "name": "libarchive",
+        "registered_deriver": null,
+        "store_path": "/nix/store/b562l44i9w6iw58lfd9ryf1sa9r1ir5l-libarchive-3.8.4-lib",
+        "version": "3.8.4"
+      },
+      "notices": [
+        {
+          "artifact_path": "a8dcfb040be2ddd4cd83a073d9c7ea69818a14994ce02fb2fc6011b1045162c6/libarchive-3.8.4/COPYING",
+          "bytes": 3089,
+          "sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229",
+          "source_path": "libarchive-3.8.4/COPYING"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/n6l1v2wh045brjlyhi08gam4bazxlfba-source.drv",
+        "deriver_sha256": "61321e6e8ce845e73d48723deb1ad189377200e4a02130c4d949367cb5229309",
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/zqcbj9jpjj8ha9acixd52gaac7xal5y8-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v3.8.4",
+        "sha256": "a8dcfb040be2ddd4cd83a073d9c7ea69818a14994ce02fb2fc6011b1045162c6",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/libarchive/libarchive/archive/v3.8.4.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    }
+  }
+}
