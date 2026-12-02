@@ -125,6 +125,13 @@ def validate_initial(packet, attempts, acquisition, transport):
     require(moves == 1, "Initial oneTBB response is missing")
 
 
+def check_tar_end(tree, read_bytes):
+    tree.fileobj.seek(tree.offset)
+    require(tree.fileobj.read(1024) == bytes(1024), "Recursive source tar end records are missing")
+    for chunk in iter(lambda: tree.fileobj.read(read_bytes), b""):
+        require(not chunk.strip(b"\0"), "Recursive source tar has nonpadding after its end records")
+
+
 def replay(archive, attempt, expected, transport, recursive, flat, limit, image):
     descriptor = os.open(archive, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(descriptor, "rb") as source, tempfile.TemporaryFile() as snapshot, tempfile.TemporaryFile() as expanded:
@@ -140,6 +147,7 @@ def replay(archive, attempt, expected, transport, recursive, flat, limit, image)
             expanded.seek(0)
             with tarfile.open(fileobj=expanded, mode="r:") as tree:
                 _, root, nar = recursive["source_tree"](tree, image)
+                check_tar_end(tree, flat["CHUNK"])
         except (OSError, EOFError, ValueError, tarfile.TarError):
             return {"state": "source_archive_scope_unavailable"}, {}
         if nar["hash"] != "sha256:" + expected:
