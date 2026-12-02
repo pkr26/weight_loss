@@ -47,7 +47,18 @@ def require(condition, reason):
 
 
 def read(path, limit=MAX_BYTES):
-    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    path = path.absolute()
+    require(".." not in path.parts and bool(path.name), f"Invalid evidence path {path}")
+    directory_flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_DIRECTORY
+    parent = os.open(path.anchor, directory_flags)
+    try:
+        for part in path.parts[1:-1]:
+            child = os.open(part, directory_flags, dir_fd=parent)
+            os.close(parent)
+            parent = child
+        descriptor = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+    finally:
+        os.close(parent)
     with os.fdopen(descriptor, "rb") as source:
         info = os.fstat(source.fileno())
         require(stat.S_ISREG(info.st_mode) and 0 < info.st_size <= limit, f"Invalid evidence file {path.name}")

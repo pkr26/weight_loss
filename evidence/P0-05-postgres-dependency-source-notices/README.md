@@ -16,8 +16,9 @@ fourth child. [Public Suffix List](../P0-05-postgres-public-suffix-source-notice
 
 Set `keyutils_archive` to the retained Keyutils 1.6.3 gzip archive
 with SHA-256 `a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4`.
-Run this command from the repository root. The result reproduces the
-reviewed report with the local notice artifacts.
+Use a direct file path through real directories. Run this command from
+the repository root to reproduce the report with the local notice
+artifacts.
 
 ```sh
 python3 -I -B -S evidence/P0-05-postgres-dependency-source-notices/verify.py \
