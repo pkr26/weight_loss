@@ -45,3 +45,12 @@ and flaky outcomes remain in their original packets. This packet
 supplies zero whole-phase admissions and leaves the phase score unset.
 [Executed launcher](launch.sh) · [Executed capture source](invoked-capture.py) ·
 [Packet hashes](SHA256SUMS) · [Runbook](../../../docs/tasks/P0-05-native-focused-root.md)
+
+Independent code review and testing were both green on exact revision
+`3c8cf17f45c96802090ff43c0b297f22068b9913`. The tester verified all
+68 primary result files, 38 recovered stock files and 29 pristine
+products, and independently replayed the four terminal checks.
+Both checks preserve the automatic failure and operator recovery.
+[Final review](independent-review.json) · [Final test](independent-test.json) ·
+[Initial review](initial-review.json) · [Initial test](initial-test.json) ·
+[Mutant focus traces](primary-text) · [Stock focus traces](stock-text)

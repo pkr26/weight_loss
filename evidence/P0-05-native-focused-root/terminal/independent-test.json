@@ -1,0 +1,78 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "/root/native_audit",
+  "app_builds": 0,
+  "checks": {
+    "actual_engine_exit": 0,
+    "actual_engine_verify_checks": 19,
+    "actual_primary_raw_files": 68,
+    "actual_primary_source_frames": [
+      {
+        "line": 406,
+        "message": "XCTAssertEqual failed: (\"[\"tabs: released\", \"tabs: globalAdd\"]\") is not equal to (\"[\"sheet: released\", \"tabs: globalAdd\"]\") - Add must release root focus while the chooser is open and request Add after dismissal",
+        "source": "XCTAssertEqual(Array(afterChooser.dropFirst(beforeChooser.count)), [\"sheet: released\", \"tabs: globalAdd\"],"
+      },
+      {
+        "line": 427,
+        "message": "XCTAssertEqual failed: (\"[\"sheet review: released\", \"tabs: todayEnd\"]\") is not equal to (\"[\"sheet: released\", \"sheet review: released\"]\") - The editor and its review must release root focus while the sheet stays open",
+        "source": "XCTAssertEqual(Array(editorRequests.prefix(2)), [\"sheet: released\", \"sheet review: released\"],"
+      },
+      {
+        "line": 429,
+        "message": "XCTAssertTrue failed - After End, root focus requests must target Today End",
+        "source": "XCTAssertTrue(editorRequests.dropFirst(2).allSatisfy { $0 == \"tabs: todayEnd\" },"
+      }
+    ],
+    "actual_pristine_files": 29,
+    "actual_recorded_choices": {
+      "clean": "one passed in sealed pristine observation",
+      "primary": "one failed from primary raw XCTest with all 3 explicit assertions",
+      "repeat": "same exact method failed in sealed typed observation, no independent raw repeat frames",
+      "stock": "one passed from independent raw export"
+    },
+    "actual_recovered_stock_raw_files": 38,
+    "actual_tier_b_points": 1,
+    "actual_wrapper_exit": 1,
+    "assertion_exports_equal_files": 4,
+    "automatic_capture_exit": 1,
+    "capture_marker_context": {
+      "archived_operator_direct_child": "defunct",
+      "checked_corrected_matcher_receipt_sha256": "291adc08c29f2bd019826e28c5f93bf78fa6c9f8601ceea5ec974a9bef4af9fe",
+      "fixture": "Genuine recovered one-method bundle and real pristine files. A private mock supplied only process table observations. XCTest exports were real.",
+      "host_lookup_after_run": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+      "live_path_transcript": "lead observed on terminal during run, at 04:42:02, 04:42:42 and 04:43:58 MST. No independently replayable original process-list file."
+    },
+    "device_cleanup_exit": 0,
+    "fresh_actual_root_focus_traces": {
+      "explore)": {
+        "raw_sha256": "8f025c1aeb94e08afeac05223f0ff47633f4cadcfbce2b712cdaea7d87bd8e14",
+        "trace": "tabs: root(NavigationState.Destination.explore)"
+      },
+      "tabs globalAdd": {
+        "raw_sha256": "d9630c4789cf6dcf91ef10b6a733067acc0f6d160a89206ac838a7b80401d3f3",
+        "trace": "tabs: root(NavigationState.Destination.explore) | tabs: released | tabs: globalAdd"
+      },
+      "tabs todayEnd": {
+        "raw_sha256": "0b3f6638eeecd64f5449cd29b4198b64be765d3121ac9247301b950b3f3a7a0c",
+        "trace": "tabs: root(NavigationState.Destination.explore) | tabs: released | tabs: globalAdd | sheet review: released | tabs: todayEnd | tabs: released | tabs: todayEnd"
+      }
+    },
+    "old_outcomes": [
+      "infrastructureFailure",
+      "flaky"
+    ],
+    "packet_files_verified": 34,
+    "real_closed_replays_equal": 4,
+    "test_selector": "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testRootFocusRequestsFollowTheSheetAndReviewLifecycle",
+    "tested_exact_code_sha256": "6115fd56bf4427b2770602b1134199c402b3c3c9546c2e3f39e912cfb309fc51"
+  },
+  "findings": [],
+  "original_run_writes": false,
+  "phase_score": null,
+  "repo_writes": false,
+  "revision": "3c8cf17f45c96802090ff43c0b297f22068b9913",
+  "role": "independent tester",
+  "scope": "P0-05 actual focused root terminal and exact resolved driver source fix",
+  "simulator_launches": 0,
+  "verdict": "GREEN"
+}

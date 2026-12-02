@@ -1,0 +1,69 @@
+{
+  "admitted_mutant_outcomes": 0,
+  "automation_capture_end_to_end_rerun": false,
+  "base_revision": "4c459aeaa6fca9d51adc4f2dcfd56e562472fca1",
+  "bindings": {
+    "final-terminal-readme.md": "9795fc820eafcc6f66afd4a4baf8dec03a8aab338f666ed20eb64d2177994e3e",
+    "independent-product.json": "de9acdcac8f9910bfa03d0bde20223e0235638397eb79501ac4dbfa01f6ea96f",
+    "independent-verifier.json": "b1cb28688d63c57e130a9a39a8e4403e8d169ae7c34337813f7b2553d728cad5",
+    "matcher-controls.json": "b0236ae249e0eeaf5743844394cc6ef79dfec4933f6d71ff9b5bbf60e8ebfdfe",
+    "reconcile.py": "81a404dc612ade16c1588243c498f7139744f17e071e42ca2dbe85d1a7b987d8",
+    "reconciliation.json": "68f180a563b809d773fc6091120bce4f0f463510669a052ab5825f88f29d9ef2",
+    "xcode-version-argv-readonly.json": "c9f0236d5420ddf8304ea38fd8ff411bc561e3c5cdeb1f894cf921adf87ffb41"
+  },
+  "checks": [
+    "All 34 packet checksums match. Compared actual terminal outputs, sealed archive and assertion exports to packet bytes. Bound invoked launcher and sidecar to the original paired preflight commit and compared them with the corrected sidecar.",
+    "Independently replayed 19 MutantKit verifier checks and Tier B 1/1 with byte-identical output. Original engine and cleanup returned 0. Actual automatic capture and enclosing wrapper returned 1 and remain recorded. Zero ended engine or wrapper PIDs remained active.",
+    "Reconstructed exact frozen source splice of != to == at line 247, matched the resulting source hash and successful isolated mutant build against the sealed report, and verified all four actual commands name precisely the same test selector and simulator.",
+    "Re-exported original stock and primary raw XCTest, reconciled all 38 stock raw files, 29 clean product files and 68 primary raw files, and reproduced the pinned pristine stock product digest byte-identically. Local capture timestamp precedes terminal closure.",
+    "Replayed exact primary assertions at lines 406, 427 and 429. Read all six raw focus trace text attachments. Confirms a release outside the chooser instead of while open, a changed editor/review prefix, and an unexpected release before the final Today End request. The fixed README describes the actual trace.",
+    "Replayed the changed sidecar using actual sealed engine build and test receipt argv with each exact executable form. Two positive and three negative controls per command matched their expected behavior. A harmless three-run version query independently observed same-PID live resolution from /usr/bin/xcodebuild to the exact developer-directory path.",
+    "Confirmed the actual final engine result contains the repeat summary. The primary and repeat failed the same named method and the sealed clean control passed it."
+  ],
+  "custody_limits": [
+    "Historical operator process snapshot shows only a defunct child. The precise earlier executable is attributed to the live host transcript and supported by independent read-only process reproduction.",
+    "The raw primary and recovered stock XCResult files remain in the closed authorized local cache. The raw repeat and pristine control sandboxes were removed. Their complete commands and outcomes are available as sealed typed observations.",
+    "The focus trace proves recorded root focus requests under the Debug simulator test fixture. Physical assistive focus and device verification remain pending. This review performs no phase or release admission."
+  ],
+  "exact_revision": "3c8cf17f45c96802090ff43c0b297f22068b9913",
+  "execution_scope": "Read exact repository and closed run. Ran read-only XCTest exports and pinned product/terminal replays using private scratch. No new native build, simulator or app test run.",
+  "exit_status": {
+    "capture": 1,
+    "cleanup": 0,
+    "engine": 0,
+    "wrapper": 1
+  },
+  "findings": [],
+  "initial_red_receipt": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-terminal-review.5QysZzfi/initial-review.json",
+    "sha256": "02333e0ec6b2597d5698b4b2638255356d2d2847e7a2e3bb200fd6871fe2561f"
+  },
+  "phase_score": null,
+  "primary_assertion_lines": [
+    406,
+    427,
+    429
+  ],
+  "raw_attachment_directory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-terminal-review.5QysZzfi",
+  "raw_attachment_hashes": {
+    "primary": {
+      "47D17B5D-F378-4064-9457-15962F639BFF.txt": "8f025c1aeb94e08afeac05223f0ff47633f4cadcfbce2b712cdaea7d87bd8e14",
+      "6E05C9D2-B0FB-493A-B71D-9FED8C798EBB.txt": "d9630c4789cf6dcf91ef10b6a733067acc0f6d160a89206ac838a7b80401d3f3",
+      "E013542E-291F-49CC-B06F-A2AA0A1EEE47.txt": "0b3f6638eeecd64f5449cd29b4198b64be765d3121ac9247301b950b3f3a7a0c"
+    },
+    "stock": {
+      "2C22BEED-8A14-42C9-BB95-F9011549D2F0.txt": "ca8011b59aba9761d339d5ffc9b19513102c993a3f9ee631cb64586bbe3e7afd",
+      "65211676-68C4-454B-9416-84126B28B324.txt": "8f025c1aeb94e08afeac05223f0ff47633f4cadcfbce2b712cdaea7d87bd8e14",
+      "B6F6469D-312D-43DF-8A4E-E222531F3500.txt": "18f82bcc5bbee73073a6cc69145435da28356bea953191b9be944c72bc3c7ac5"
+    }
+  },
+  "role": "independent code reviewer",
+  "scope": [
+    "evidence/P0-05-native-focused-root/terminal/",
+    "evidence/P0-05-native-focused-root/capture.py",
+    "evidence/P0-05-native-focused-root/launch.sh",
+    "evidence/P0-05-native-focused-root/README.md"
+  ],
+  "stock_capture": "operator_recovery_with_reviewed_helpers",
+  "verdict": "GREEN"
+}
