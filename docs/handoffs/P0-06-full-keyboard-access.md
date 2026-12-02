@@ -34,7 +34,9 @@ process lacked accessibility control and event posting access. The
 check found no Simulator or Device Hub GUI process and no documented
 keyboard input operation in `simctl io`. Simulator traversal and End
 activation remain unverified.
-[Read-only host preflight](../../evidence/P0-06-full-keyboard-access/host-preflight-2026-12-01.json)
+[Read-only host preflight](../../evidence/P0-06-full-keyboard-access/host-preflight-2026-12-01.json) ·
+[Host preflight review](../../evidence/P0-06-full-keyboard-access/host-preflight-independent-review.json) ·
+[Independent host replay](../../evidence/P0-06-full-keyboard-access/host-preflight-independent-test.json)
 
 All four independent probes produced the stock, enabled and restored
 switch attachments and released their owned simulators. The three

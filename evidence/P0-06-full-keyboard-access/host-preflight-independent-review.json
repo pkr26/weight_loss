@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "AXIsProcessTrusted": "The installed SDK AXUIElement.h identifies a current-process query. The recorded no-options function passes no prompt option and contains no event injection or UI automation.",
+    "CGPreflightPostEventAccess": "The installed SDK CGEvent.h identifies a current-process access query and separately declares the request API that can prompt. The receipt calls only preflight.",
+    "app_identity": [
+      "bundle_identifier=com.apple.dt.Devices",
+      "localized_display_name=Device Hub",
+      "running_bundle_identifier_matches=0"
+    ],
+    "local_timestamp": "2026-12-01T22:26:42-07:00",
+    "observed_simctl_io_help_operations": [
+      "enumerate",
+      "poll",
+      "recordVideo",
+      "screenshot",
+      "screenConfig"
+    ],
+    "process_observations": {
+      "accessibility_control_granted": "false",
+      "event_post_granted": "false",
+      "simulator_gui_count": "0"
+    },
+    "replayed_exact_three_commands": true,
+    "scope_preserved": "The host preflight documents the tool help, command-process grants and GUI matches observable in the current workspace. Simulator Full Keyboard Access traversal and End stay unverified. Physical assistive input stays pending at P10-03. Existing independent diagnostic review scope and app source are unchanged.",
+    "toolchain": {
+      "build": "27B52",
+      "version": "27.2"
+    }
+  },
+  "component": "P0-06-full-keyboard-access-host-preflight",
+  "findings": [],
+  "git_tree": "d69b2f24326095cdf1c44d8b9cd83d7b427d022b",
+  "review_artifacts_sha256": {
+    "bundle-identity.swift": "9374544a3cdff7afd2ce8463f4ff9fa5719e1243d201403681a7c4d5d70d012f",
+    "bundle-identity.txt": "050fce6741def13fe8bfb697a9162b123db6d0b81c4197065f407ec0e8af56ef",
+    "frozen.json": "fed9f25fed969b9840ad51c874a1bc408358bc122f9f8da12444a655fc38f990",
+    "handoff.md": "8b70a0ac8d6ea25ca4667816a2cd995f79ee1f6a586c9d43d24edc83ed25b156",
+    "read-only-replay.json": "b02ee6517f5bc490527624ef2b494ff21dd3e200860bd88af70e4939d56ecea0",
+    "replay.py": "9b0d44cc051e47a574e7d9d3bf86fffb5b6e39312f563be78fdc6fa815511ba1"
+  },
+  "revision": "441a4a703c37aa5dbbcdc2d0cb2a5458422afa2f",
+  "role": "independent_code_review",
+  "utc": "2026-12-02T05:29:54+00:00",
+  "verdict": "GREEN"
+}

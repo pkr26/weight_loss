@@ -1,0 +1,165 @@
+{
+  "checks": [
+    {
+      "detail": [
+        [
+          "/usr/bin/swift",
+          "-e",
+          "import ApplicationServices; import CoreGraphics; import AppKit; print(\"accessibility_control_granted=\\(AXIsProcessTrusted())\"); print(\"event_post_granted=\\(CGPreflightPostEventAccess())\"); print(\"simulator_gui_count=\\(NSWorkspace.shared.runningApplications.filter { $0.bundleIdentifier?.lowercased().contains(\"iphonesimulator\") == true || $0.localizedName == \"Device Hub\" }.count)\")"
+        ],
+        [
+          "xcrun",
+          "simctl",
+          "help",
+          "io"
+        ],
+        [
+          "xcodebuild",
+          "-version"
+        ]
+      ],
+      "match": true,
+      "name": "frozen evidence names exactly three read-only argv arrays"
+    },
+    {
+      "detail": {
+        "current-process-swift": 0,
+        "simctl-io-help": 0,
+        "xcode-version": 0
+      },
+      "match": true,
+      "name": "all three exact read-only host commands exit zero"
+    },
+    {
+      "detail": {
+        "actual": {
+          "accessibility_control_granted": false,
+          "event_post_granted": false,
+          "simulator_or_device_hub_gui_count": 0
+        },
+        "recorded": {
+          "accessibility_control_granted": false,
+          "event_post_granted": false,
+          "simulator_or_device_hub_gui_count": 0
+        }
+      },
+      "match": true,
+      "name": "actual current process grants and GUI process count match host observation"
+    },
+    {
+      "detail": {
+        "actual_operations": [
+          "enumerate",
+          "poll",
+          "recordVideo",
+          "screenshot",
+          "screenConfig"
+        ],
+        "stderr_present": true
+      },
+      "match": true,
+      "name": "simctl help stderr is captured and exposes exactly the five operations, no documented keyboard input"
+    },
+    {
+      "detail": [
+        "Xcode 27.2",
+        "Build version 27B52"
+      ],
+      "match": true,
+      "name": "selected actual Xcode version and build equal the committed observation"
+    },
+    {
+      "detail": "2026-12-01",
+      "match": true,
+      "name": "observation UTC rolls over correctly for the Phoenix local evidence date"
+    },
+    {
+      "detail": {
+        "host_requirement": "An interactive Device Hub session with Simulate Hardware Keyboard enabled and observable stock keyboard focus is required before the simulator route can be evaluated."
+      },
+      "match": true,
+      "name": "frozen preflight, handoff and runbook leave the simulator hardware-keyboard route unverified"
+    },
+    {
+      "detail": "| P0-06, P0-NAV-12, P0-NAV-13 and P0-NAV-14 | VoiceOver walkthrough on the navigation study. Exercise Today, global Add, the Meds toggle and removal, save/discard/cancel, focus after sheet and tab changes, safe End and readable data status. Verify the 44-point Add touch target on Today, Explore, Me and enabled Meds with standard and largest text on compact and large phones. Pair a physical keyboard, verify Full Keyboard Access focus with Tab and Shift-Tab, and use Space to select the layout and activate labelled End. Run the physical text-size, appearance and contrast variants. Exercise End, Food draft correction and History with Reduce Motion, physical Silent Mode, audio off and vibration off. Record actual audio and motor behavior and confirm the visible actions and outcomes. [Study protocol](reviews/P0-06-prototype-protocol.md) \u00b7 [Add touch target](tasks/P0-06-global-add-target.md) | Pending |",
+      "match": true,
+      "name": "physical keyboard and focus traversal remain pending in P10-03"
+    }
+  ],
+  "component": "P0-06-full-keyboard-access-host-preflight",
+  "frozen_artifacts": {
+    "docs/deferred-device-verification.md": "8578e81694bf3d25a48873c72a4bf1fd1bc446b08eabf074973a487c6ceea918",
+    "docs/handoffs/P0-06-full-keyboard-access.md": "8b70a0ac8d6ea25ca4667816a2cd995f79ee1f6a586c9d43d24edc83ed25b156",
+    "docs/tasks/P0-06-full-keyboard-access.md": "adad24e03b52ebc7210902dff22471fee44b662c210cb25e0b6d2767ced28e36",
+    "evidence/P0-06-full-keyboard-access/host-preflight-2026-12-01.json": "fed9f25fed969b9840ad51c874a1bc408358bc122f9f8da12444a655fc38f990"
+  },
+  "observed_at_utc": "2026-12-02T05:29:22.635925+00:00",
+  "physical_keyboard": "deferred_to_P10-03",
+  "readonly_tool_results": {
+    "current-process-swift": {
+      "argv": [
+        "/usr/bin/swift",
+        "-e",
+        "import ApplicationServices; import CoreGraphics; import AppKit; print(\"accessibility_control_granted=\\(AXIsProcessTrusted())\"); print(\"event_post_granted=\\(CGPreflightPostEventAccess())\"); print(\"simulator_gui_count=\\(NSWorkspace.shared.runningApplications.filter { $0.bundleIdentifier?.lowercased().contains(\"iphonesimulator\") == true || $0.localizedName == \"Device Hub\" }.count)\")"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-keyboard-preflight-independent-441a4a7.titoVPsU/current-process-swift.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stdout": {
+        "bytes": 83,
+        "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-keyboard-preflight-independent-441a4a7.titoVPsU/current-process-swift.stdout",
+        "sha256": "0d275ce471301b97cbbd52e77da7619bc9062c9a169eeddf0c7d8c1067443cf9",
+        "text": "accessibility_control_granted=false\nevent_post_granted=false\nsimulator_gui_count=0\n"
+      }
+    },
+    "simctl-io-help": {
+      "argv": [
+        "xcrun",
+        "simctl",
+        "help",
+        "io"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 3082,
+        "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-keyboard-preflight-independent-441a4a7.titoVPsU/simctl-io-help.stderr",
+        "sha256": "92112a0d59ad838e81969c268208fec75540f84d129463b9934c55b7b9658192",
+        "text": "Set up a device IO operation.\nUsage: simctl io <device> <operation> <arguments>\n\nCommon arguments:\n\t    --display    Specifies which display to record. Accepts:\n\t                 - Screen ID (eg: \"1\") \n\t                 - Screen name (eg: \"Internal-1\")\n\t                 - Screen device name (eg: \"primary\")\n\t                 - Screen UUID (eg: \"D5293DAA-4D8C-453E-B049-969FE81936A0\")\n\t                 - Port UUID (eg: \"D5293DAA-4D8C-453E-B049-969FE81936A0\"\n\t                 - Alias (for compatibility): \"internal\" or \"external\"\n\t                 If a value matches more than one screen, simctl prefers the powered one.\n\t                 Use 'simctl io <device> enumerate' to list available screens and their IDs.\n\n\t                 If a single default display cannot be determined, screenshot, recordVideo and\n\t                 screenConfig will require --display to be passed in.\n\nSupported operations:\n\tenumerate [--poll]\n\t    Lists all available IO ports and descriptor states.\n\t    --poll       Poll after enumeration.\n\n\tpoll\n\t    Polls all available IO ports for events.\n\n\trecordVideo [--codec=<codec>] [--display=<display>] [--mask=<policy>] [--force] <file or url>\n\t    Records the display to a QuickTime movie at the specified file or url.\n\t    --codec      Specifies the codec type: \"h264\" or \"hevc\". Default is \"hevc\".\n\n\t    --mask       For non-rectangular displays, handle the mask by policy:\n\t                 ignored: The mask is ignored and the unmasked framebuffer is saved.\n\t                 alpha: Not supported, but retained for compatibility; the mask is rendered black.\n\t                 black: The mask is rendered black.\n\n\t    --force      Force the output file to be written to, even if the file already exists.\n\n\tsimctl writes 'Recording started' to stderr once the first video frame has been processed. Look for this\n\tif you want to wait for the recording to start.\n\tSend SIGINT (Control + C) to stop recording. simctl exits once the in-flight frames are processed\n\tand the video file is finalized.\n\n\tscreenshot [--type=<type>] [--display=<display>] [--mask=<policy>] <file or url>\n\t    Saves a screenshot as a PNG to the specified file or url(use \"-\" for stdout).\n\t    --type       Can be \"png\", \"tiff\", \"bmp\", \"gif\", \"jpeg\". Default is png.\n\n\t    --mask       For non-rectangular displays, handle the mask by policy:\n\t                 ignored: The mask is ignored and the unmasked framebuffer is saved.\n\t                 alpha: The mask is used as premultiplied alpha.\n\t                 black: The mask is rendered black.\n\n\tscreenConfig [--display=<display>] <subcommand> [arguments]\n\t    Manage device screen configuration.\n\n\t    power <on|off>\n\t        Set the power state of a screen.\n\n\t    geometry <width>x<height>[@<scale>]\n\t        Change the geometry of a screen.\n\t        The width and height must be compatible with the screen's current mode.\n\t        If @<scale> is specified, a mode with that scale factor will be selected.\n\nExample:\n\tSave a screenshot of the booted device to screenshot.png:\n\tsimctl io booted screenshot screenshot.png\n\n\n"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-keyboard-preflight-independent-441a4a7.titoVPsU/simctl-io-help.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    "xcode-version": {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-keyboard-preflight-independent-441a4a7.titoVPsU/xcode-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stdout": {
+        "bytes": 31,
+        "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-keyboard-preflight-independent-441a4a7.titoVPsU/xcode-version.stdout",
+        "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+        "text": "Xcode 27.2\nBuild version 27B52\n"
+      }
+    }
+  },
+  "revision": "441a4a703c37aa5dbbcdc2d0cb2a5458422afa2f",
+  "role": "independent_tester",
+  "scope": "Current command environment and document consistency only. No simulator boot, settings, input, physical execution, native mutation access, repository edits or network.",
+  "simulator_keyboard_route": "unverified",
+  "verdict": "GREEN"
+}

@@ -5168,6 +5168,14 @@
           "handoff": "docs/handoffs/P0-06-full-keyboard-access.md"
         },
         {
+          "task_id": "P0-06-full-keyboard-host-preflight",
+          "scope": "Independent read-only replay of host accessibility and event-posting access, Simulator or Device Hub process presence and documented simctl input operations. Simulator keyboard traversal remains open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-full-keyboard-access/host-preflight-independent-review.json",
+          "test_evidence": "evidence/P0-06-full-keyboard-access/host-preflight-independent-test.json",
+          "handoff": "docs/handoffs/P0-06-full-keyboard-access.md"
+        },
+        {
           "task_id": "P0-06-silent-presentation",
           "scope": "Independent stock and zero-volume Release simulator replays of End, Food draft correction and History with app-observed settings and confirmed restoration.",
           "state": "verified",
