@@ -1,0 +1,183 @@
+{
+  "agent": "/root/execution_review",
+  "component": "P0-05-postgres-public-suffix-source-notice",
+  "exact_full_cli_replay_matches_report_and_notices": true,
+  "exact_root_strip_recipe_proof": {
+    "builder": "/nix/store/4k7jxlgyjib8s3pkdp95rbl36r16qam4-bash-5.3p3/bin/bash",
+    "exact_rev": "1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f",
+    "fixed_output": [
+      "out",
+      "/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source",
+      "r:sha256",
+      "ad076e9ba5cb81f5f0ce92939de6a41660bcd2d3a694f16b67c0bb75f127952a"
+    ],
+    "full_reference_count": 6,
+    "origin": "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz",
+    "recipe_sha256": "d7fe585363562f301e0699b761e8aed208096d4876b7e3ec62fb6990a4cae865",
+    "root_strip_action_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459"
+  },
+  "findings": [],
+  "git_tree": "0c8c7b563bf80e81ad282e95fcdcf1061ac45de0",
+  "independent_NAR_and_exact_notice_bytes": {
+    "list_data_sha256": "25d100199dd39263ee00b2b8a125a6a121905cefc814a7679ed3bbe135748ade",
+    "nar_bytes": 1464920,
+    "nar_scope": {
+      "directory": 14,
+      "executable": 4,
+      "file": 86
+    },
+    "nar_sha256": "ad076e9ba5cb81f5f0ce92939de6a41660bcd2d3a694f16b67c0bb75f127952a",
+    "retained_exact_notice_files": 2,
+    "tape_zero_trailer_bytes": 4096,
+    "upstream_sha256": "7d2e4fb9d9fcf3df60be32ce54f578762390ddc0e334e5d787c82abed7ac7550",
+    "upstream_size": 300948
+  },
+  "independent_actual_cli_receipt_fifo": {
+    "actual_cli_replay": {
+      "outcome": "returned",
+      "status": 1,
+      "stderr": "Invalid evidence file acquisition.json\n"
+    },
+    "isolated_read": {
+      "outcome": "returned",
+      "status": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-public-suffix-source-notice-final-review.7mp02BoK/evidence/P0-05-postgres-public-suffix-source-notice/verify.py\", line 45, in read_bytes\n    require(stat.S_ISREG(metadata.st_mode) and metadata.st_size <= limit, f\"Invalid evidence file {path.name}\")\n  File \"/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-public-suffix-source-notice-final-review.7mp02BoK/evidence/P0-05-postgres-public-suffix-source-notice/verify.py\", line 38, in require\n    raise ValueError(message)\nValueError: Invalid evidence file acquisition.json\n"
+    }
+  },
+  "independent_archive_controls": {
+    "exact_original": {
+      "nar": {
+        "hash": "sha256:ad076e9ba5cb81f5f0ce92939de6a41660bcd2d3a694f16b67c0bb75f127952a",
+        "size": 1464920
+      },
+      "notice_sha": "0bd9411353b4b26363c4aa23d1a9f60c657444aaa83301da2fd3a00a8c719cdd"
+    },
+    "fifo_archive_nonblocking": "Public Suffix List archive digest, size or type differs",
+    "matching_hash_bad_gzip_CRC": "Invalid gzip source stream",
+    "matching_hash_extra_tar_data": "Recursive source tar has nonpadding after its end records",
+    "matching_hash_missing_tar_terminator": "Recursive source tar end records are missing",
+    "matching_hash_not_gzip": "Public Suffix List archive is not gzip",
+    "same_NAR_wrong_release_ROOT": "Public Suffix List tar root or signed NAR identity differs",
+    "symlink_archive_rejected": "[Errno 62] Too many levels of symbolic links: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-public-suffix-source-notice-final-review.7mp02BoK/bad-archive-symlink'",
+    "truncated_archive": "Public Suffix List archive digest, size or type differs"
+  },
+  "inert_acquisition_production_argv_and_receipt_controls": {
+    "good_direct": {
+      "exit": 0,
+      "receipt_state": "archive_observed",
+      "requests": [
+        {
+          "max_filesize": 1048576,
+          "url": "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz"
+        }
+      ],
+      "stderr": ""
+    },
+    "good_redirect": {
+      "exit": 0,
+      "receipt_state": "archive_observed",
+      "requests": [
+        {
+          "max_filesize": 1048576,
+          "url": "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz"
+        },
+        {
+          "max_filesize": 1048576,
+          "url": "https://codeload.github.com/publicsuffix/list/tar.gz/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f"
+        }
+      ],
+      "stderr": ""
+    },
+    "off_host": {
+      "exit": 2,
+      "receipt_state": "transfer_unconfirmed",
+      "requests": [
+        {
+          "max_filesize": 1048576,
+          "url": "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz"
+        }
+      ],
+      "stderr": "Public Suffix List archive transfer remains unconfirmed"
+    },
+    "overlimit_claimed_successful_redirect": {
+      "exit": 1,
+      "receipt_state": "transfer_unconfirmed",
+      "requests": [
+        {
+          "max_filesize": 1048576,
+          "url": "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz"
+        }
+      ],
+      "stderr": "Invalid Public Suffix List transfer record"
+    },
+    "overlimit_final_failure": {
+      "exit": 2,
+      "receipt_state": "transfer_unconfirmed",
+      "requests": [
+        {
+          "max_filesize": 1048576,
+          "url": "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz"
+        },
+        {
+          "max_filesize": 1048576,
+          "url": "https://codeload.github.com/publicsuffix/list/tar.gz/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f"
+        }
+      ],
+      "stderr": "Public Suffix List archive transfer remains unconfirmed"
+    },
+    "overlimit_redirect_curl_failure": {
+      "exit": 2,
+      "receipt_state": "transfer_unconfirmed",
+      "requests": [
+        {
+          "max_filesize": 1048576,
+          "url": "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz"
+        }
+      ],
+      "stderr": "Public Suffix List archive transfer remains unconfirmed"
+    },
+    "wrong_commit": {
+      "exit": 2,
+      "receipt_state": "transfer_unconfirmed",
+      "requests": [
+        {
+          "max_filesize": 1048576,
+          "url": "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz"
+        }
+      ],
+      "stderr": "Public Suffix List archive transfer remains unconfirmed"
+    }
+  },
+  "prior_red": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-public-suffix-source-notice-review.ZeFz9HI5/independent-code-review.json",
+    "sha256": "454f9b47cc12349563b4a4f66a9e9411a22b94a9a58d344f7805a6a2e8dc6d88"
+  },
+  "resolved_checks": {
+    "receipt_framing": "Exact FIFO receipt CLI now exits 1 promptly. Independent oversize and aliased local receipt controls refuse.",
+    "response_size": "Actual production argv captured without networking shows 1048576 at both curl stages. Direct and exact redirect positives match notices. Over-cap successful redirect claim returns exit 1; over-cap failed redirects/replies return exit 2 with retained unconfirmed receipt and no archive or notice."
+  },
+  "review_artifacts_sha256": {
+    "archive-controls.json": "d639b76cba802170f1462140707c628ed37865068a4a46ddbc0d35ba93eff207",
+    "archive-controls.py": "82514f35456c5e7ef3c1b62d82a7360f5486b3a453f2af7f141042ab811b6f9b",
+    "evidence/P0-05-postgres-public-suffix-source-notice/README.md": "c05c2276e38d33f20ff2c991f521b7720282ef25b25c5210f2072cd1c0a98b85",
+    "evidence/P0-05-postgres-public-suffix-source-notice/acquisition.json": "c396fd30481f3c82fe0e5fe5272d2f8cbd1868a8fe8f7e9dff8e8e1eaa122583",
+    "evidence/P0-05-postgres-public-suffix-source-notice/initial-acquisition.json": "790ff959a327e3480cb55d8e1a8ff1a84adae2240d96803c7ce3552dc0960842",
+    "evidence/P0-05-postgres-public-suffix-source-notice/source-notices.tar.gz": "0bd9411353b4b26363c4aa23d1a9f60c657444aaa83301da2fd3a00a8c719cdd",
+    "evidence/P0-05-postgres-public-suffix-source-notice/verification.json": "0d98dab99ef8840b803f4cc87069600cddbd60264511fdd05120e8d32099a6dc",
+    "evidence/P0-05-postgres-public-suffix-source-notice/verify.py": "c95cb1fee63e572595a74bf2f8535fc99ac4c205679373a11302f82369c289ff",
+    "inert-acquire-controls.json": "4fc6838faa0390528a666ed6d59b43f285b16c225b2929fc756eb4d50681230a",
+    "inert-acquire-controls.py": "b6637e2039a9f0c0a7349ae12c2e327e8614b44be601d3632db0a7730c68c93b",
+    "proof.json": "786d6c448f45bae3e1d0763178118452f114af9718dcb626a5cb0ea066089194",
+    "proof.py": "04789bd4f531f37246e3a6cf8d7d31e2dd5b0b53b0fea28067ea6207a97dc3b4",
+    "receipt-fifo-probe.json": "efae308ab1f445ec2667ae777a3ec61ad0b60acdfba736a9764a865b98e1aabf",
+    "receipt-fifo-probe.py": "00846e76d9c612007147705a309bf240fd083560e3f98f61b1d7dfdcca6f1760",
+    "replay-notices.tar.gz": "0bd9411353b4b26363c4aa23d1a9f60c657444aaa83301da2fd3a00a8c719cdd",
+    "replay.json": "0d98dab99ef8840b803f4cc87069600cddbd60264511fdd05120e8d32099a6dc",
+    "root-strip-proof.json": "c46b9a8c00a76d57cea25d875a3afcb5a6141060daa887bc8f13fa0a567eb6ac"
+  },
+  "revision": "07e79cd9bc60a94cef6c88c8719628441b74172f",
+  "role": "independent_code_review",
+  "scope": "Exact signed candidate source tree, two notices and bounded upstream observations. No installed byte, patch, linked dependency or distribution conclusion.",
+  "utc": "2026-12-02T06:17:01+00:00",
+  "verdict": "GREEN"
+}

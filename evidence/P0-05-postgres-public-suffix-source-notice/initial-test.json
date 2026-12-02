@@ -1,0 +1,238 @@
+{
+  "agent": "native_audit",
+  "checks_count": 76,
+  "checks_passed": 73,
+  "component": "P0-05-postgres-public-suffix-source-notice",
+  "direct_validation": {
+    "distinct_fingerprints": {
+      "/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv": {
+        "fingerprint": "1;/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv;sha256:06mzw49xmgghfs33444rwfssdxxh1bsn69r3mk59bgnbdcds55i2;3992;/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv,/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv,/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh,/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv,/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv,/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh",
+        "fingerprint_sha256": "32c58f07ac57adce8e4430f56f45ce23698d1d33d2f2e1e920fa6075d1499a61",
+        "signature_size": 64
+      },
+      "/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source": {
+        "fingerprint": "1;/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source;sha256:0alm4zqpbfy0cxmz3556sg9bqq0nlkk9v4wjrvqgb0fblndnw1xd;1464920;",
+        "fingerprint_sha256": "20be9571e21beba3b14cfa140b07a225b25793f6d43a46db9c59cd053622bdc6",
+        "signature_size": 64
+      }
+    },
+    "owner_data_file": {
+      "bytes": 329370,
+      "notice_lines": [
+        1,
+        3
+      ],
+      "sha256": "25d100199dd39263ee00b2b8a125a6a121905cefc814a7679ed3bbe135748ade",
+      "source_path": "list-1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f/public_suffix_list.dat"
+    },
+    "signed_tree": {
+      "hash": "sha256:ad076e9ba5cb81f5f0ce92939de6a41660bcd2d3a694f16b67c0bb75f127952a",
+      "size": 1464920
+    },
+    "source_notices": [
+      {
+        "artifact_path": "ad076e9ba5cb81f5f0ce92939de6a41660bcd2d3a694f16b67c0bb75f127952a/list-1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f/LICENSE",
+        "bytes": 16727,
+        "kind": "whole_file",
+        "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+        "source_path": "list-1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f/LICENSE"
+      },
+      {
+        "artifact_path": "ad076e9ba5cb81f5f0ce92939de6a41660bcd2d3a694f16b67c0bb75f127952a/list-1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f/public_suffix_list.dat.license",
+        "bytes": 203,
+        "kind": "verbatim_lines",
+        "sha256": "82f8388aa97699e5ef695a05ab8251f78303c3de725e5c81b702f3d43fd2ce62",
+        "source_path": "list-1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f/public_suffix_list.dat"
+      }
+    ],
+    "upstream_archive_sha256": "7d2e4fb9d9fcf3df60be32ce54f578762390ddc0e334e5d787c82abed7ac7550"
+  },
+  "exact_cli_notice_tar": {
+    "bytes": 5676,
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/replayed-notices.tar.gz",
+    "sha256": "0bd9411353b4b26363c4aa23d1a9f60c657444aaa83301da2fd3a00a8c719cdd"
+  },
+  "exact_cli_report": {
+    "bytes": 2043,
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/replayed-verification.json",
+    "sha256": "0d98dab99ef8840b803f4cc87069600cddbd60264511fdd05120e8d32099a6dc"
+  },
+  "findings": [
+    {
+      "detail": {
+        "stderr": 0,
+        "stdout": 0,
+        "timeout": 3
+      },
+      "match": false,
+      "name": "exact command fifo-receipt-type-does-not-hang"
+    },
+    {
+      "detail": [
+        [
+          "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz",
+          134217728
+        ],
+        [
+          "https://codeload.github.com/publicsuffix/list/tar.gz/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f",
+          134217728
+        ]
+      ],
+      "match": false,
+      "name": "real exact main wrapper limits GitHub original and codeload curl to the 1 MiB source budget"
+    },
+    {
+      "detail": {
+        "exit": 0,
+        "stderr": ""
+      },
+      "match": false,
+      "name": "exact offline rejects invalid symlink acquisition receipt"
+    }
+  ],
+  "frozen": {
+    "README.md": {
+      "bytes": 928,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/frozen/evidence/P0-05-postgres-public-suffix-source-notice/README.md",
+      "sha256": "c05c2276e38d33f20ff2c991f521b7720282ef25b25c5210f2072cd1c0a98b85"
+    },
+    "acquisition.json": {
+      "bytes": 1122,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/frozen/evidence/P0-05-postgres-public-suffix-source-notice/acquisition.json",
+      "sha256": "c396fd30481f3c82fe0e5fe5272d2f8cbd1868a8fe8f7e9dff8e8e1eaa122583"
+    },
+    "initial-acquisition.json": {
+      "bytes": 1017,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/frozen/evidence/P0-05-postgres-public-suffix-source-notice/initial-acquisition.json",
+      "sha256": "790ff959a327e3480cb55d8e1a8ff1a84adae2240d96803c7ce3552dc0960842"
+    },
+    "source-notices.tar.gz": {
+      "bytes": 5676,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/frozen/evidence/P0-05-postgres-public-suffix-source-notice/source-notices.tar.gz",
+      "sha256": "0bd9411353b4b26363c4aa23d1a9f60c657444aaa83301da2fd3a00a8c719cdd"
+    },
+    "verification.json": {
+      "bytes": 2043,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/frozen/evidence/P0-05-postgres-public-suffix-source-notice/verification.json",
+      "sha256": "0d98dab99ef8840b803f4cc87069600cddbd60264511fdd05120e8d32099a6dc"
+    },
+    "verify.py": {
+      "bytes": 16629,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/frozen/evidence/P0-05-postgres-public-suffix-source-notice/verify.py",
+      "sha256": "4e0f30839e813ecb02cee44e324d5e94af1b7b0e436594d3a0f64bb3a73175de"
+    }
+  },
+  "material_checks": [
+    "actual selected recipe and separately signed output Ed25519 fingerprints independently verified",
+    "exact recipe hashes, term, source name, root-strip and exact commit URL recovered",
+    "retained real packet and earlier unconfirmed packet bind same exact observed route and chronology",
+    "independent canonical root-strip NAR and complete gzip/TAR framing",
+    "exact full root license and 203-byte inline MPL excerpt from 329370-byte list file",
+    "independent deterministic gzip/PAX exact archive bytes"
+  ],
+  "observed_transcripts": {
+    "exact-success-commands.json": {
+      "bytes": 1839,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/route-extras/exact-success-commands.json",
+      "sha256": "2e353e298a2ea4d9949ef73276ae5f1431d3d618522c634bc3b550fe4138fe95"
+    },
+    "oversize-codeload-commands.json": {
+      "bytes": 1847,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/route-extras/oversize-codeload-commands.json",
+      "sha256": "a3f38d8e73223ea521addf524045d81487d06b6dc30723cc2be95593fa69026e"
+    },
+    "oversize-origin-commands.json": {
+      "bytes": 964,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/route-extras/oversize-origin-commands.json",
+      "sha256": "c5d4ef303d765235f11a774c76490bdf309dfb96840fb427d9335afa1b13752f"
+    },
+    "source-process-timeout-commands.json": {
+      "bytes": 1857,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/route-extras/source-process-timeout-commands.json",
+      "sha256": "db881c9141fa4af4578db78d2109983d626b91300a19c50dd34c0fb789deca2f"
+    }
+  },
+  "prior_test_receipts": [],
+  "prior_unconfirmed_exact_cli_exit": 2,
+  "revision": "69331f231cc1b3dd7a2697ee1ba3f3d60085832f",
+  "role": "independent_tester",
+  "scope": "Private exact Git archives, offline retained source and network-free curl fixtures. No upstream requests, repository edits, native evidence, or installed build provenance.",
+  "test_artifacts": {
+    "controls.json": {
+      "bytes": 12896,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/controls.json",
+      "sha256": "b5ce1f397402f1026a0dc366ee1d1d246f6ce440bcebf86f689ac50b31f1f979"
+    },
+    "controls.log": {
+      "bytes": 249,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/controls.log",
+      "sha256": "141001bc8c79a9afb518655af363908a854b49ff24566bd04f9ab645451195ba"
+    },
+    "controls.py": {
+      "bytes": 14741,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/controls.py",
+      "sha256": "610992359f2524571d303ba3bdca72ceb8ec425cae5470deb713076852a043bb"
+    },
+    "controls.stderr": {
+      "bytes": 283,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/controls.stderr",
+      "sha256": "6932373cf0e386ff9fb792f6326755c7e1cae28980169e91affb26782f826eae"
+    },
+    "extra-controls.py": {
+      "bytes": 6115,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/extra-controls.py",
+      "sha256": "cc55bd1401e7e951ad694f7ca7a4f18ac1bd7e776b35806104243ed8068abfcd"
+    },
+    "extra.json": {
+      "bytes": 4444,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/extra.json",
+      "sha256": "7beecf9eacdeb523cf52ed48129945a2dc741f73569b267867285af1ea41a628"
+    },
+    "extra.log": {
+      "bytes": 514,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/extra.log",
+      "sha256": "ba6f06b12dd5452917d65cea15c910b4edf74e2ad5e9e7e0501f2d1b04542b41"
+    },
+    "extra.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/extra.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent-reconstruction.json": {
+      "bytes": 5250,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/independent-reconstruction.json",
+      "sha256": "4129d57d05d5cce0784589c312fb41ce652a17e5bb9cb1f05766d08034c3ce8d"
+    },
+    "independent.log": {
+      "bytes": 71,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/independent.log",
+      "sha256": "cb0393fa4fbd9b57fc8fcd200e5883e5b97233d41e6fd99ca6ad94f55a1ad4e5"
+    },
+    "independent.py": {
+      "bytes": 8991,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/independent.py",
+      "sha256": "9bcfbdad6b88c00b546fa921160fe4b7c2174077b63f2c6e7a892f173ce9ba80"
+    },
+    "independent.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/independent.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial-replay.stderr": {
+      "bytes": 56,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/initial-replay.stderr",
+      "sha256": "b01fe17895f92c338c23f8d922fd83d20e2236ef893eec04d33f2910e2ce42c5"
+    },
+    "initial-replay.stdout": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/initial-replay.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "replay.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-public-suffix-independent-69331f2.VRPGHx5f/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "verdict": "RED"
+}

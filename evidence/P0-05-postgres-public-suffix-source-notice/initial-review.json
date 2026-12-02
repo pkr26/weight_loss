@@ -1,0 +1,145 @@
+{
+  "agent": "/root/execution_review",
+  "archive_controls": {
+    "exact_original": {
+      "nar": {
+        "hash": "sha256:ad076e9ba5cb81f5f0ce92939de6a41660bcd2d3a694f16b67c0bb75f127952a",
+        "size": 1464920
+      },
+      "notice_sha": "0bd9411353b4b26363c4aa23d1a9f60c657444aaa83301da2fd3a00a8c719cdd"
+    },
+    "fifo_archive_nonblocking": "Public Suffix List archive digest, size or type differs",
+    "matching_hash_bad_gzip_CRC": "Invalid gzip source stream",
+    "matching_hash_extra_tar_data": "Recursive source tar has nonpadding after its end records",
+    "matching_hash_missing_tar_terminator": "Recursive source tar end records are missing",
+    "matching_hash_not_gzip": "Public Suffix List archive is not gzip",
+    "same_NAR_wrong_release_ROOT": "Public Suffix List tar root or signed NAR identity differs",
+    "symlink_archive_rejected": "[Errno 62] Too many levels of symbolic links: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-public-suffix-source-notice-review.ZeFz9HI5/bad-archive-symlink'",
+    "truncated_archive": "Public Suffix List archive digest, size or type differs"
+  },
+  "component": "P0-05-postgres-public-suffix-source-notice",
+  "exact_full_cli_replay_matches_report_and_notices": true,
+  "findings": [
+    {
+      "detail": "On a user-selected replay directory, path.open blocks indefinitely for a FIFO acquisition.json before the size guard. Actual exact CLI timed out in 6 seconds and isolated read in 0.3 seconds. Filesystem inputs with a size cap should use nonblocking regular-file guards.",
+      "id": "RECEIPT-FIFO-UNBOUNDED",
+      "lines": [
+        41,
+        45,
+        244
+      ]
+    },
+    {
+      "detail": "A successful 302 exact route with claimed bytes 2\u00d7 actual curl max-filesize still admits the final archive. The production curl cap is 134217728 and accepted archive cap 1048576. Bind actual route transfer caps to this task and enforce the same successful transfer bounds during replay.",
+      "id": "REDIRECT-TRANSFER-BOUND",
+      "lines": [
+        104,
+        113,
+        125,
+        161,
+        170
+      ]
+    }
+  ],
+  "git_tree": "5d9aedf60839ef5afb2625f66d65db78a6457ca1",
+  "independent_NAR_and_exact_notice_bytes": {
+    "list_data_sha256": "25d100199dd39263ee00b2b8a125a6a121905cefc814a7679ed3bbe135748ade",
+    "nar_bytes": 1464920,
+    "nar_scope": {
+      "directory": 14,
+      "executable": 4,
+      "file": 86
+    },
+    "nar_sha256": "ad076e9ba5cb81f5f0ce92939de6a41660bcd2d3a694f16b67c0bb75f127952a",
+    "retained_exact_notice_files": 2,
+    "tape_zero_trailer_bytes": 4096,
+    "upstream_sha256": "7d2e4fb9d9fcf3df60be32ce54f578762390ddc0e334e5d787c82abed7ac7550",
+    "upstream_size": 300948
+  },
+  "initial_unconfirmed_cli_status": 2,
+  "receipt_fifo_controls": {
+    "actual_cli_replay": {
+      "outcome": "blocked",
+      "stderr_bytes": 0,
+      "stdout_bytes": 0,
+      "timeout_seconds": 6
+    },
+    "isolated_read": {
+      "outcome": "blocked",
+      "stderr_bytes": 0,
+      "stdout_bytes": 0,
+      "timeout_seconds": 0.3
+    }
+  },
+  "review_artifacts_sha256": {
+    "archive-controls.json": "4e3dcf076bfe336854a648a680225e3274ea9576d6c56c54466ee3ebbcae4e2e",
+    "archive-controls.py": "82514f35456c5e7ef3c1b62d82a7360f5486b3a453f2af7f141042ab811b6f9b",
+    "evidence/P0-05-postgres-public-suffix-source-notice/README.md": "c05c2276e38d33f20ff2c991f521b7720282ef25b25c5210f2072cd1c0a98b85",
+    "evidence/P0-05-postgres-public-suffix-source-notice/acquisition.json": "c396fd30481f3c82fe0e5fe5272d2f8cbd1868a8fe8f7e9dff8e8e1eaa122583",
+    "evidence/P0-05-postgres-public-suffix-source-notice/initial-acquisition.json": "790ff959a327e3480cb55d8e1a8ff1a84adae2240d96803c7ce3552dc0960842",
+    "evidence/P0-05-postgres-public-suffix-source-notice/source-notices.tar.gz": "0bd9411353b4b26363c4aa23d1a9f60c657444aaa83301da2fd3a00a8c719cdd",
+    "evidence/P0-05-postgres-public-suffix-source-notice/verification.json": "0d98dab99ef8840b803f4cc87069600cddbd60264511fdd05120e8d32099a6dc",
+    "evidence/P0-05-postgres-public-suffix-source-notice/verify.py": "4e0f30839e813ecb02cee44e324d5e94af1b7b0e436594d3a0f64bb3a73175de",
+    "proof.json": "786d6c448f45bae3e1d0763178118452f114af9718dcb626a5cb0ea066089194",
+    "proof.py": "04789bd4f531f37246e3a6cf8d7d31e2dd5b0b53b0fea28067ea6207a97dc3b4",
+    "receipt-fifo-probe.json": "f5ad4fa157244dacd6b945f9c09168db93aceac76d1b91912653ba0457191029",
+    "receipt-fifo-probe.py": "00846e76d9c612007147705a309bf240fd083560e3f98f61b1d7dfdcca6f1760",
+    "replay-notices.tar.gz": "0bd9411353b4b26363c4aa23d1a9f60c657444aaa83301da2fd3a00a8c719cdd",
+    "replay.json": "0d98dab99ef8840b803f4cc87069600cddbd60264511fdd05120e8d32099a6dc",
+    "route-controls.json": "17dd01eef1f2b70a7ec461a5b9c1c65c517646bc5a69d3bbd0c5272b0d7f203e",
+    "route-controls.py": "3e6eb379fa0a7e09b9ef317e5d3811a7cb3ac0d97e5bf336f2ba25d8d30e1417",
+    "unconfirmed.exit": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "unconfirmed.stderr": "b01fe17895f92c338c23f8d922fd83d20e2236ef893eec04d33f2910e2ce42c5",
+    "unconfirmed.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "revision": "69331f231cc1b3dd7a2697ee1ba3f3d60085832f",
+  "role": "independent_code_review",
+  "route_controls": {
+    "archive_unconfirmed_with_body": {
+      "diagnostic": "Unconfirmed download claims archive bytes",
+      "result": "rejected"
+    },
+    "curl_max_filesize": 134217728,
+    "expected_accepted_archive_limit": 1048576,
+    "extra_success_field": {
+      "diagnostic": "Public Suffix List archive transfer is incomplete",
+      "result": "rejected"
+    },
+    "final_actual": "observed",
+    "first_redirect_different_host": {
+      "diagnostic": "Public Suffix List redirect differs",
+      "result": "rejected"
+    },
+    "first_redirect_over_runtime_transfer_bound": {
+      "result": "observed"
+    },
+    "first_redirect_spoofed_effective_url": {
+      "diagnostic": "Public Suffix List redirect differs",
+      "result": "rejected"
+    },
+    "first_redirect_wrong_commit": {
+      "diagnostic": "Public Suffix List redirect differs",
+      "result": "rejected"
+    },
+    "initial_actual": "unconfirmed",
+    "second_request_different_effective_url": {
+      "diagnostic": "Public Suffix List archive transfer is incomplete",
+      "result": "rejected"
+    },
+    "third_request": {
+      "diagnostic": "Public Suffix List archive request inventory differs",
+      "result": "rejected"
+    },
+    "timezone_not_utc": {
+      "diagnostic": "Archive receipt transport metadata differs",
+      "result": "rejected"
+    },
+    "unexpected_receipt_version": {
+      "diagnostic": "Archive receipt transport metadata differs",
+      "result": "rejected"
+    }
+  },
+  "scope": "Exact signed candidate source tree, two notices and bounded upstream observations. No installed byte, patch, linked dependency or distribution conclusion.",
+  "utc": "2026-12-02T06:15:03+00:00",
+  "verdict": "RED"
+}
