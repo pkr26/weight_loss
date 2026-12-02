@@ -52,12 +52,14 @@ def trace(owner, registry, paths, selected, direct, coord, reader):
     require(owner["id"] == OWNER_ID and owner["name"] == "nss-cacert" and owner["version"] == "3.117"
             and owner["store_path"] == OWNER_PATH and owner["advertised_recipe"] == OWNER_RECIPE
             and owner["active_profile"] is True and owner["registered_deriver"] is None
+            and owner["output_declaration"] == {"name": "out", "hash_algorithm": "", "hash": ""}
             and owner["candidate_source_state"] == "declared_sources_unresolved"
             and owner["uninspected_direct_dependencies"] == [] and len(owner["candidate_sources"]) == 1,
             "NSS candidate owner scope differs")
     source = owner["candidate_sources"][0]
     require(source["path"] == CERTDATA_PATH and source["deriver"] == CERTDATA_RECIPE and source["output"] == "out"
             and source["state"] == "no_supported_fixed_hash" and source["present_in_copy_layer"] is False
+            and source["platform"] == "aarch64-linux"
             and registry[OWNER_PATH][0] == owner["registered_nar_hash"] and registry[OWNER_PATH][2] is None
             and OWNER_PATH in paths and not ({OWNER_RECIPE, CERTDATA_PATH, CERTDATA_RECIPE, SOURCE_PATH, SOURCE_RECIPE} & paths),
             "NSS registered or extraction identity differs")

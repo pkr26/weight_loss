@@ -16,6 +16,11 @@ Both positive controls passed. Source hashes and signatures from these
 published descriptors still require authentication.
 [Trace and six raw responses](observations.json)
 
+The extraction recipe selects `0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv`.
+The published output descriptor advertises
+`72pyn8synfqc7rk1hvpygwk4fdc691ab-source.drv`. The receipt keeps both
+recipe identities and the original empty registered deriver.
+
 The report SHA-256 is
 `4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a`.
 Replay uses the locked PostgreSQL image and authenticated recipe
