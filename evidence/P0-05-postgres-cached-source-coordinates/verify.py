@@ -34,8 +34,9 @@ def read_reviewed(path, digest):
 def recovered_recipes(evidence, cached, coord, tools, reader):
     package = evidence / "P0-05-postgres-cached-recipes"
     expected = tools["locked_json"](package / "verification.json", CACHED_REPORT)
-    raw = gzip.decompress((package / "downloads.json.gz").read_bytes())
-    require(sha256(raw).hexdigest() == DOWNLOAD_REPORT == expected["download_observations_sha256"],
+    with gzip.open(package / "downloads.json.gz", "rb") as responses:
+        raw = responses.read(cached["MAX_RECEIPT"] + 1)
+    require(len(raw) <= cached["MAX_RECEIPT"] and sha256(raw).hexdigest() == DOWNLOAD_REPORT == expected["download_observations_sha256"],
             "Changed reviewed cached recipe bodies")
     receipt = cached["decode_receipt"](raw)
     transport = coord["load_reviewed"](evidence / "P0-05-postgres-missing-derivations" / "discover.py", cached["DISCOVERY_TOOL"])
@@ -139,7 +140,7 @@ def main():
     args = parser.parse_args()
     try:
         print(json.dumps(verify(args.image, Path(__file__).resolve().parents[1]), indent=2, sort_keys=True))
-    except (OSError, ValueError, KeyError, sqlite3.Error, tarfile.TarError, subprocess.TimeoutExpired) as error:
+    except (OSError, EOFError, ValueError, KeyError, sqlite3.Error, tarfile.TarError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"{error}\n")
 
 
