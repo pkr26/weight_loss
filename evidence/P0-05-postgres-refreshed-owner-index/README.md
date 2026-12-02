@@ -9,6 +9,8 @@ The archive SHA-256 is
 The output includes the original row fields, historical and current
 declaration states, exact matching recipe SHA-256 values, registered
 recipe availability, and links to the separately verified candidate
-notice records. The input hashes identify the prior reports used in the
-replay. [Verifier](verify.py) · [Full observation](verification.json) ·
+notice records. The notice join replays archive members and compares its
+complete serialized result against the independently reviewed index. The
+NSS notice also binds to the separately signed source coordinates.
+[Verifier](verify.py) · [Full observation](verification.json) ·
 [Task acceptance](../../docs/tasks/P0-05-postgres-refreshed-owner-index.md)

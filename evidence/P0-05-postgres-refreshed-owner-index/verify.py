@@ -19,6 +19,7 @@ EXTENDED_TOOL = "1313f886ae680fa17ab791f1904e599eaf892dc50af638b75a6d9644854a649
 EXTENDED_REPORT = "d7f06a35daae4ea5520af2a25d3cf8da86e09bb4f1f8309f344aa179a02ce369"
 NSS_TOOL = "117a1e1363bfbbd30a0868a69b6bfe2cbc62a06133bb6863623d9e06dae6e504"
 NSS_REPORT = "8b3d1d26abf81e3ce388c179aea03daeeec968ef328b21b7798224d60a6c6d69"
+NOTICE_TOOL = "054ae20810b2cc70344a484ad7b43c32c60c2f100eceb730fde0f6af00d5628c"
 NOTICE_REPORT = "2e0cc99a1195e5255e2b1f86cd237e2f60fec6f6568ca3ff1c57c4c3748f7d55"
 ORIGINAL_GROUPS = {"locked_image": 5847, "cached_owner": 25, "cached_direct_dependency": 52}
 NEW_GROUPS = {"advertised_candidate": 40, "advertised_direct_dependency": 126, "nss_fixed_source": 1}
@@ -55,9 +56,21 @@ def nss_recipe(evidence, cache, coord, reader, image):
     advertised_tool = reviewed(evidence, "P0-05-postgres-advertised-recipe-bytes", tool["RECIPE_TOOL"])
     dependency = reviewed(evidence, "P0-05-postgres-cached-dependencies", advertised_tool["DEPENDENCIES"])
     recipe = cache["extract_recipe"](b64decode(encoded, validate=True), spec, nar["NarReader"])
-    require(tool["bind_recipe"](recipe, spec, source, coord, reader, dependency) == report["coordinates"],
+    details = tool["bind_recipe"](recipe, spec, source, coord, reader, dependency)
+    require(details == report["coordinates"],
             "NSS recipe term differs from the independent verification")
-    return {spec["store_path"]: recipe}
+    fixed = details["fixed_source"]
+    return {spec["store_path"]: recipe}, (source["store_path"], fixed["hash_mode"], fixed["sha256"])
+
+
+def notice_coverage(evidence):
+    component = "P0-05-postgres-candidate-notice-coverage"
+    tool = reviewed(evidence, component, NOTICE_TOOL)
+    notices = tool["collect"](evidence)
+    regenerated = (json.dumps(notices, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("ascii")
+    require(regenerated == tool["pinned"](evidence / component / "verification.json", NOTICE_REPORT),
+            "Candidate notice reports and archives do not reproduce the reviewed index")
+    return notices
 
 
 def state_for(declarations):
@@ -68,11 +81,14 @@ def state_for(declarations):
     return "multiple_matching_outputs_observed"
 
 
-def notice_candidates(notices, source_graph, original, matches):
-    require(notices["source_graph_sha256"] == EXTENDED_REPORT and notices["candidate_owner_count"] == 41
+def notice_candidates(notices, source_graph, original, matches, nss_source):
+    require(notices["source_graph_sha256"] == EXTENDED_REPORT and type(notices["candidate_owner_count"]) is int
+            and notices["candidate_owner_count"] == 41
             and notices["owners"].keys() == source_graph["owners"].keys() and len(notices["owners"]) == 41,
             "Candidate notice inventory differs")
     result = {}
+    known_scopes = dict.fromkeys(source_graph["shared_fixed_identity_paths"], "shared_fixed_source")
+    known_scopes.update(dict.fromkeys(source_graph["new_usable_candidate_paths"], "new_candidate_source"))
     for identifier, row in notices["owners"].items():
         owner = original[identifier]
         source = source_graph["owners"][identifier]
@@ -80,14 +96,28 @@ def notice_candidates(notices, source_graph, original, matches):
         declaration = source["output_declaration"]
         require(owner["active_profile"] is True and source["active_profile"] is True
                 and owner["deriver"] is source["registered_deriver"] is row["registered_deriver"] is None
+                and owner["registered_nar_hash"] == source["registered_nar_hash"]
                 and owner["registry_state"] == "no_registered_deriver" and not owner["observed_outputs"]
                 and all(owner[field] == source[field] == row[field] for field in ("id", "name", "version", "store_path"))
-                and row["id"] == identifier and source["advertised_recipe"] == recipe and row["notices"],
+                and row["id"] == identifier and source["advertised_recipe"] == recipe
+                and isinstance(row["notices"], list) and row["notices"] and len(source["candidate_sources"]) == 1,
                 "Candidate notice owner differs from the historic owner or source graph")
+        declared = source["candidate_sources"][0]
+        require(declared["path"] == row["declared_source_path"], "Candidate notice declared source path differs")
+        verified = (row["verified_notice_source_path"], row["verified_source_hash_mode"], row["verified_source_sha256"])
+        if declared["state"] == "no_supported_fixed_hash":
+            require(owner["name"] == "nss-cacert" and row["scope"] == "nss_declared_extraction"
+                    and declared["path"] != verified[0] and verified == nss_source, "NSS extraction or notice source differs")
+        else:
+            require(declared["state"] == "fixed_source_coordinates" and row["scope"] == known_scopes[declared["path"]]
+                    and verified == (declared["path"], declared["hash_mode"], declared["sha256"]),
+                    "Verified candidate notice source differs from the declared fixed output")
         candidates = [item for item in matches.get(path, []) if item["deriver"] == recipe]
-        require(len(candidates) == 1 and candidates[0]["evidence"] == "advertised_candidate"
-                and candidates[0]["deriver_sha256"] == source["advertised_recipe_sha256"]
-                and (candidates[0]["output"], candidates[0]["declared_output_hash_algorithm"], candidates[0]["declared_output_hash"])
+        require(len(candidates) == 1, "Candidate notice recipe requires one matching output")
+        candidate = candidates[0]
+        require(candidate["evidence"] == "advertised_candidate" and candidate["platform"] == "aarch64-linux"
+                and candidate["deriver_sha256"] == source["advertised_recipe_sha256"]
+                and (candidate["output"], candidate["declared_output_hash_algorithm"], candidate["declared_output_hash"])
                 == (declaration["name"], declaration["hash_algorithm"], declaration["hash"]),
                 "Candidate notice recipe does not reproduce its declared output")
         result[identifier] = {"deriver": recipe, "output": declaration["name"], "source_scope": row["scope"]}
@@ -143,7 +173,7 @@ def verify(archive, evidence):
     earlier = locked(coordinate_dir / "verification.json", extension["COORDINATE_REPORT"])
     direct, direct_rows = extension["direct_recipes"](evidence, cache, coord, image, reader, transport)
     inventory = extension["extend_corpus"](previous | advertised, direct, registry, image_paths, earlier, direct_rows)
-    nss = nss_recipe(evidence, cache, coord, reader, image)
+    nss, nss_source = nss_recipe(evidence, cache, coord, reader, image)
     require(not nss.keys() & (inventory.keys() | registry.keys() | image_paths), "NSS recipe inventory overlaps")
     inventory |= nss
     corpus = (dict.fromkeys(original, "locked_image") | dict.fromkeys(cached, "cached_owner")
@@ -157,7 +187,8 @@ def verify(archive, evidence):
     recovered = locked(prior_dir / "verification.json", base["RECOVERED_REPORT"])["owners"]
     unresolved = base["unresolved_owners"](owners, transport["coordinates"](evidence)["owners"], recovered, previous)
     require(baseline["owners"].keys() == unresolved.keys()
-            and all(all(baseline["owners"][identifier][field] == value for field, value in row.items())
+            and all(all(type(baseline["owners"][identifier][field]) is type(value)
+                        and baseline["owners"][identifier][field] == value for field, value in row.items())
                     for identifier, row in unresolved.items()), "Historic unresolved owner inventory differs")
     targets = {row["store_path"] for row in unresolved.values()}
     matches, unreadable, paths, profiles = base["match_outputs"](
@@ -167,8 +198,8 @@ def verify(archive, evidence):
     sources = locked(evidence / "P0-05-postgres-advertised-resolved-sources" / "verification.json", EXTENDED_REPORT)
     require(sources["recipe_count"] == len(inventory) - len(nss) and sources["image_sha256"] == image["ARCHIVE_HASH"],
             "Advertised source graph inventory differs")
-    notices = locked(evidence / "P0-05-postgres-candidate-notice-coverage" / "verification.json", NOTICE_REPORT)
-    links = notice_candidates(notices, sources, baseline["owners"], matches)
+    notices = notice_coverage(evidence)
+    links = notice_candidates(notices, sources, baseline["owners"], matches, nss_source)
     refreshed = reconcile_owners(baseline["owners"], matches, inventory, links)
     return {"image_sha256": image["ARCHIVE_HASH"], "previous_report_sha256": BASE_REPORT,
             "advertised_source_report_sha256": EXTENDED_REPORT, "nss_source_recipe_report_sha256": NSS_REPORT,
