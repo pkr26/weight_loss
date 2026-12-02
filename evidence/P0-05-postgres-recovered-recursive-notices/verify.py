@@ -1,6 +1,7 @@
 """Check four recovered PostgreSQL recursive source trees and their notices."""
 
 import argparse
+import ast
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -18,6 +19,9 @@ RECURSIVE_TOOL = "74b1f324e3a6df8bb91ebd4ba9ee6365d312c9ec5228495f58e74733235e94
 ATTEMPTS = "379b800c3d7cde8d685e7db96cb016d9a2df985086e7345c6b15ffe11c6594be"
 STORE_PATH = re.compile(r"/nix/store/([0-9abcdfghijklmnpqrsvwxyz]{32})-([A-Za-z0-9+._?=-]+)")
 SHA256 = re.compile(r"[0-9a-f]{64}")
+FETCHZIP_BUILDER = "/nix/store/q1lr86rzsxxbbqdz8m6bcv94saaz8wlv-bash-5.3p3/bin/bash"
+FETCHZIP_ARGUMENTS = ["-e", "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
+                     "/nix/store/m1ixnkgl33ws0gira7zs7mw8bmcp1q99-builder.sh"]
 
 
 def require(condition, message):
@@ -66,10 +70,14 @@ def checked_recipes(groups, dependencies, coord, reader, recursive):
         recipe = dependencies[source["deriver"]]
         outputs, _, env, platform = coord["parse_recipe"](recipe, reader)
         attrs = coord["attributes"](env)
+        term = ast.parse(recipe.decode("utf-8"), mode="eval").body
+        builder, arguments = (ast.literal_eval(field) for field in term.args[4:6])
         supported_hook_names = {"postFetch", "preferHashedMirrors", "preferLocalBuild"}
         unexpected_hooks = {key for key in attrs if key.startswith(("pre", "post", "unpack"))} - supported_hook_names
         require(sha256(recipe).hexdigest() == source["deriver_sha256"] and platform == source["platform"] == "aarch64-linux"
                 and outputs == {"out": [source["path"], "r:sha256", source["sha256"]]}
+                and set(env) == {"__json", "out"} and env["out"] == source["path"]
+                and builder == attrs["builder"] == FETCHZIP_BUILDER and arguments == FETCHZIP_ARGUMENTS
                 and all(source.get(field) == value for field, value in coord["fixed_source"](outputs["out"], env).items())
                 and attrs["urls"] == source["urls"] and attrs["rev"] == source["revision"] and len(source["urls"]) == 1
                 and source["urls"][0].startswith("https://github.com/") and attrs["extension"] == "tar.gz"
