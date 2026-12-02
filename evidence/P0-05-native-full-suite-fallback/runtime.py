@@ -25,7 +25,9 @@ RECEIPTS = ("plan.json", "declared-debug-tests.txt", "results.json", "campaign.l
             "launch-ready.json", "baseline-capture-status.json")
 DURATION = r"[0-9]+(?:h[0-5][0-9]m|m[0-5][0-9]s|s)"
 PROGRESS = re.compile((rf"^mutants \[([1-8])/8\] ([0-9]+)% — elapsed {DURATION}, ETA ~{DURATION}"
-                       r" — killed ([0-9]+), survived ([0-9]+), unstable ([0-9]+), other ([0-9]+)\n").encode(), re.MULTILINE)
+                       r" — killed ([0-9]+), survived ([0-9]+)(?:, unviable ([1-9][0-9]*))?"
+                       r"(?:, unstable ([1-9][0-9]*))?(?:, not materialized ([1-9][0-9]*))?"
+                       r"(?:, other ([1-9][0-9]*))?\n").encode(), re.MULTILINE)
 
 
 def require(condition, message):
@@ -64,6 +66,9 @@ def inputs(run, evidence, kit):
 def check(run, repository, kit, evidence, *, ready=False):
     planner, _, selection, _ = inputs(run, evidence, kit)
     if ready:
+        for name in ("results.json", "campaign.log", "exit.txt", "exited-at.txt", "cleanup-exit.txt", "wrapper-pid.txt",
+                     "engine-pid.txt", "started-at.txt", "baseline-retained", "baseline-capture-status.json"):
+            require(not os.path.lexists(run / name), f"Fallback engine receipt already exists: {name}")
         require(sha256(planner["read"](run / "plan.json")).hexdigest() == selection["fallback_plan_sha256"]
                 and planner["read"](run / "declared-debug-tests.txt").decode().splitlines() == selection["declared_debug_tests"],
                 "The engine plan or declared roster changed before launch")
@@ -107,10 +112,13 @@ def progress(run, capture, kit):
     require(matches, "The fallback has no completed candidate progress receipt")
     require(len(matches) == len(re.findall(rb"^mutants \[[0-9]+/8\] ", log, re.MULTILINE)),
             "The fallback progress receipt format differs")
+    previous = [0] * 6
     for ordinal, item in enumerate(matches, 1):
-        completed, percent, *counts = map(int, item.groups())
-        require(completed == ordinal and percent == (100 * ordinal + 4) // 8 and sum(counts) == ordinal,
+        completed, percent, *counts = (int(value or b"0") for value in item.groups())
+        require(completed == ordinal and percent == (100 * ordinal + 4) // 8 and sum(counts) == ordinal
+                and all(current >= earlier for current, earlier in zip(counts, previous)),
                 "The fallback progress receipt counters differ")
+        previous = counts
     marker = matches[0]
     prefix = log[:marker.end()]
     return {"engine_pid": int(pid), "completed_candidates_at_marker": int(marker[1]), "log_prefix_bytes": len(prefix),
