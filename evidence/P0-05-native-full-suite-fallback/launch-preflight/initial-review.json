@@ -1,0 +1,90 @@
+{
+  "actual_readonly_check": {
+    "checked_methods": 29,
+    "ordered_ids": [
+      "mut_02753abeb94e1c22",
+      "mut_0e2a98617af84ca9",
+      "mut_3038ff33a9a96456",
+      "mut_5df9477a163f6899",
+      "mut_c5c930a571a8a25e",
+      "mut_cabe4d320c1296e5",
+      "mut_e693b770de5dc684",
+      "mut_fb984bd31867ca39"
+    ],
+    "plan_id": "plan_a4155cb1b0d67fc3",
+    "seed": {
+      "dataPath": "/Users/tim/Library/Developer/CoreSimulator/Devices/A9DE0DDD-88F6-48E7-AB28-143A7A341F22/data",
+      "dataPathSize": 18337792,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17e",
+      "isAvailable": true,
+      "logPath": "/Users/tim/Library/Logs/CoreSimulator/A9DE0DDD-88F6-48E7-AB28-143A7A341F22",
+      "name": "P0 Full Suite Fallback UxcudKR1",
+      "state": "Shutdown",
+      "udid": "A9DE0DDD-88F6-48E7-AB28-143A7A341F22"
+    },
+    "state": "launch_inputs_verified",
+    "work_unit_id": "a68c77bea88a9686"
+  },
+  "agent": "/root/execution_review",
+  "component": "P0-05-native-fallback-launch",
+  "findings": [
+    {
+      "detail": "Genuine read-only check accepts a preexisting symlink seed-boot.log and an indexed baseline-capture receipt. The mocked launch confirms redirection clobbers the symlink target. Unexpected existing verified-source.* would also cause the live capture helper to reject because it expects exactly one detached source tree.",
+      "id": "FALLBACK-OWNED-RECEIPTS"
+    },
+    {
+      "detail": "Mocked shell using the same lifecycle code admits a YAML replacement after pinned read-only verification but before writing the self-derived input hashes, and executes a substituted binary after settling. Reapply immutable pins and scope checks immediately before starting the engine.",
+      "id": "FALLBACK-LATE-PINNING"
+    },
+    {
+      "detail": "Mocked engine reports exit 0 without a capture or marker. Wrapper also returns 0 with no explicit capture disposition. Preserve raw engine exit and make baseline capture success/absence explicit at the wrapper boundary.",
+      "id": "FALLBACK-MISSING-BASELINE-RECEIPT"
+    }
+  ],
+  "git_tree": "70cbe4b8983fc9cf87b280115357c196c9e2bf72",
+  "independent_cold_capture": {
+    "capture_fixture": {
+      "capture_receipt_sha256": "26521088d8fe6c3cbb8bbdf675ff399113b269ef8e727bc11fb18b5b2e202693",
+      "passed_methods": 29,
+      "pristine_members": 29,
+      "raw_result_members": 254,
+      "terminal_binding_pending": true
+    },
+    "closed_campaign_rejected": true,
+    "early_banner_rejected": true,
+    "existing_output_rejected": true,
+    "prior_device_without_mapping_rejected": true
+  },
+  "independent_mock_lifecycle": {
+    "actual_mock_shell_exit": 0,
+    "baseline_not_retained": true,
+    "cleanup_exit": "0",
+    "mock_postcheck_config_change_not_rejected": true,
+    "mock_postcheck_tool_change_executed": true,
+    "preexisting_seed_log_target_overwritten": true,
+    "proof_scope": "No real engine or simctl. Frozen launcher shell logic changes only exact binary pathname to a local inert executable.",
+    "raw_engine_exit": "0",
+    "standard_error": ""
+  },
+  "review_artifacts_sha256": {
+    "actual-check.json": "0a93fa63ec71910da4740f15266aa662ad32da6b9e9660152d45391867a4bb77",
+    "actual-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cold-capture-proof.json": "b1498103a10189d8216391761e05e32fc29ea539a0f5a6a2d3029d06d5e7fea4",
+    "cold-capture-proof.py": "0d7795c01b862c8089cb98ad438f30a77bdd0280ed803d6f92be23243444f9c4",
+    "docs/tasks/P0-05-native-fallback-launch.md": "df94e71b7701696610619a3c700fd4fb2e6908af27f6b259e5e930c9fd80a72a",
+    "evidence/P0-05-native-full-suite-fallback/launch-preflight/check.json": "0a93fa63ec71910da4740f15266aa662ad32da6b9e9660152d45391867a4bb77",
+    "evidence/P0-05-native-full-suite-fallback/launch-preflight/cold-capture.json": "7077246a2c112c272ee0482e1c1aeb75941c645b80caa8bdac1e0a19e467550f",
+    "evidence/P0-05-native-full-suite-fallback/launch.sh": "c00fa2344b5fe57199f8d676b04577c9291c7517bc2d8db5cde53d0829d34081",
+    "evidence/P0-05-native-full-suite-fallback/runtime.py": "d1be6e06e9372acdc15c17e00a474ad9cea0b6fbcea2b045515425bb678e8b27",
+    "evidence/P0-05-native-full-suite-fallback/selection.json": "48f21f84de603db3d265dac4a97c5eb170c35b42cef4c244c6f8ccec3ba149a4",
+    "mock-lifecycle-controls.json": "757a0d470d495f8774b65535d7b4b2474ed6022eae73e180008ac50e04a723c1",
+    "mock-lifecycle-controls.py": "707f0e8638e3677a13a61bdae63ef75c3d5f72e429672e3bc65f5ead5f4e5212",
+    "unchecked-receipts-check.json": "0a93fa63ec71910da4740f15266aa662ad32da6b9e9660152d45391867a4bb77",
+    "unchecked-receipts-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "revision": "aa3c502dfe175949dd9ea22fda46cc016443a50b",
+  "role": "independent_code_review",
+  "scope": "Read-only native launch validation and inert lifecycle/cold capture controls. No simulator boot, build, actual engine, repository changes, or live campaign writes.",
+  "utc": "2026-12-02T06:56:24+00:00",
+  "verdict": "RED"
+}

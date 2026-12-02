@@ -1,0 +1,36 @@
+{
+  "agent": "/root/execution_review",
+  "component": "P0-05-native-fallback-launch",
+  "confirmed": [
+    "Exact no-boot check passed for plan_a4155cb1b0d67fc3 and 29 declared methods; initial stale log, capture and frozen-source paths rejected. Bash 3.2 syntax passed."
+  ],
+  "evidence": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-launch-beed-review.zouMeQ4e/reproduction.json",
+    "sha256": "e838cdf69988f666c7932f2fb2e7ef672a18f8e5e79d72d740261dd7aebfe20e"
+  },
+  "findings": [
+    {
+      "detail": "Mandatory unstable/other fields and excluded unviable/not-materialized fields reject all six authentic ordinal-one arrival cases. A fabricated ordinal-one line with explicit zero optional counters passes. The pinned ProgressReporter.swift makes these four counters optional and positive, in their declared order.",
+      "file": "runtime.py",
+      "lines": "31–34, 97–106",
+      "severity": "blocking"
+    },
+    {
+      "detail": "Readiness admitted an existing distinct scratch results.json sentinel after clean initial preflight. Pinned RunCommand+Reports.swift writes explicit --output via .atomic replacement, outside Bash noclobber.",
+      "file": "runtime.py",
+      "lines": "63–72",
+      "severity": "blocking"
+    }
+  ],
+  "limits": [
+    "No simulator started, no campaign/build launched, no repo writes. Progress used pinned-source-derived literal lines with mocked ps argv. Ready control used real planner, binary and Xcode read-only checks, with modeled Booted seed state."
+  ],
+  "prior_exact_review": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-launch-independent-review.YPKWw2Ha/independent-code-review.json",
+  "revision": "beed69e18586604dde3570bed54ba2f119f307f6",
+  "role": "independent_code_reviewer",
+  "sha256": {
+    "launch.sh": "ada41648bf0f483cc25525c05ca15cd3d591628cbec042dbcf2f00fbe7b5771c",
+    "runtime.py": "875775b22c4805c145b66de3163e7d2dd8a57617d494b12a0a202199918e7c90"
+  },
+  "verdict": "RED"
+}
