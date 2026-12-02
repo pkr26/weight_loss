@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scope": "Apple hosted runner identity and SDK guard",
   "runner_label": "xcode-27",
-  "published_image_evidence": "evidence/P0-05-tool-dependencies/xcode-27-hosted-candidate.json",
+  "published_image_evidence": "evidence/P0-05-public-apple-ci/provider-facts.json",
   "tools": [
     {"id": "runner_image", "command": ["/usr/bin/printenv", "ImageVersion"], "expected": "20261123.0387.2"},
     {"id": "architecture", "command": ["/usr/bin/uname", "-m"], "expected": "arm64"},

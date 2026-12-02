@@ -27,9 +27,9 @@ fasting views. [Native baseline](evidence/P0-05-native-fresh-attempt/xcode-basel
 
 All 12 reference Mac toolchain probes passed. The isolated Docker engine,
 locked PostgreSQL executable and synthetic Supabase Edge request passed
-independent checks. Verification of the selected CI environment and
-remaining bundled image license triage are open. Production bootstrap
-and CI belong to P1.
+independent checks. The selected CI environment has public deployment
+and native-job evidence under qualification. Remaining bundled image
+license triage is open. Production bootstrap and CI belong to P1.
 [Reference Mac checks](docs/handoffs/P0-05-reference-mac-toolchain.md) · [Container results](docs/handoffs/P0-05-supabase-image-compatibility.md) · [License inventory](docs/handoffs/P0-05-supabase-image-license-inventory.md)
 
 The playbook assigns 91 baseline requirements and 18 improvements to 63 work packages across 11 phases. Its verification registry contains 133 QA scenarios, 25 security test cases and 38 security controls. Full product requirements are still pending. The November 14 source refresh and product-roadmap documentation review are separate from implementation evidence.
@@ -80,7 +80,7 @@ The approved provisional order is **Today → Explore → Me**, with optional **
 
 The selected stack is Swift 6, SwiftUI, Swift Charts, protected local SwiftData, HealthKit, WidgetKit, App Intents, a SwiftUI watchOS companion, and an optional Supabase backend using Postgres and TypeScript Deno Edge Functions. XcodeGen generates Xcode projects around local Swift packages. Cloud AI runs behind a first-party gateway with explicit consent and validated responses.
 
-Deployment targets are iOS 18 and watchOS 11. Newer AI features require runtime availability checks. The reference host has full Xcode 27.2 (27B52), iOS/watchOS 27.2 SDKs and the iOS 27.2 simulator. P0-05 still needs verified CI availability and compatibility, applicable image license triage and a reviewed whole-phase mutation result. [Toolchain observation](evidence/P0-06-native-execution/toolchain.txt)
+Deployment targets are iOS 18 and watchOS 11. Newer AI features require runtime availability checks. The reference host has full Xcode 27.2 (27B52), iOS/watchOS 27.2 SDKs and the iOS 27.2 simulator. Public CI environment evidence has its own qualification packet. P0-05 still needs applicable image license triage and a reviewed whole-phase mutation result. [Toolchain observation](evidence/P0-06-native-execution/toolchain.txt) · [CI environment](evidence/P0-05-public-apple-ci/README.md)
 
 ## Validate the playbook
 

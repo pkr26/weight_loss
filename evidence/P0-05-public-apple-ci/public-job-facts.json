@@ -1,0 +1,97 @@
+{
+  "jobs": [
+    {
+      "completed_at": "2026-11-27T04:26:13Z",
+      "conclusion": "success",
+      "head_sha": "f3ee72d22186c1e124eac7358026c9bc3add7893",
+      "html_url": "https://github.com/TheCodeTraveler/maui-navigatedto-before-loaded-repro/actions/runs/45938619727/job/140307518597",
+      "id": 140307518597,
+      "labels": [
+        "xcode-27"
+      ],
+      "platform": "iOS Simulator",
+      "run_id": 45938619727,
+      "runner_group_name": "GitHub Actions",
+      "started_at": "2026-11-27T04:12:59Z",
+      "status": "completed",
+      "successful_step_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "completed_at": "2026-11-27T04:16:47Z",
+      "conclusion": "success",
+      "head_sha": "f3ee72d22186c1e124eac7358026c9bc3add7893",
+      "html_url": "https://github.com/TheCodeTraveler/maui-navigatedto-before-loaded-repro/actions/runs/45938619727/job/140307518242",
+      "id": 140307518242,
+      "labels": [
+        "xcode-27"
+      ],
+      "platform": "Mac Catalyst",
+      "run_id": 45938619727,
+      "runner_group_name": "GitHub Actions",
+      "started_at": "2026-11-27T04:12:59Z",
+      "status": "completed",
+      "successful_step_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "per_job_image_attribution": {
+    "author": "TheCodeTraveler",
+    "body_sha256": "357933ee9fafcf13c0de4bfe51eb016c36c2c5fe7d64dde7424e3f04956dfc38",
+    "issue_updated_at": "2026-11-27T09:06:54Z",
+    "issue_url": "https://github.com/dotnet/maui/issues/40686",
+    "reported_image": "20261123.0387.2",
+    "reported_ios_device": "iPhone 18 Pro",
+    "reported_ios_runtime": "27.2",
+    "reported_ios_runtime_build": "24B8117",
+    "reported_macos": "27.0.1",
+    "reported_xcode": "27.2",
+    "reported_xcode_build": "27B52",
+    "source": "run_author_first_hand_report"
+  },
+  "public_job_dotnet_runtime_identifier": "iossimulator-arm64",
+  "raw_job_logs_anonymous_http_status": 403,
+  "workflow_commit": "f3ee72d22186c1e124eac7358026c9bc3add7893",
+  "workflow_operations": [
+    "select Xcode",
+    "build ARM64 iOS application",
+    "boot simulator",
+    "install application",
+    "launch application",
+    "assert recorded results"
+  ],
+  "workflow_path": ".github/workflows/repro.yml",
+  "workflow_selects_xcode": "27.2",
+  "workflow_sha256": "32e27a8ed70e7c757403a3779949736c181ce58ca5efa6b13e635df78a2eae33"
+}

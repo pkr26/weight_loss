@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "P0 reference Mac, selected local Apple and developer tools",
-  "observed_on": "2026-11-30",
+  "observed_on": "2026-12-02",
   "tools": [
     {"id": "xcode", "command": ["xcodebuild", "-version"], "expected": "Xcode 27.2\nBuild version 27B52"},
     {"id": "swift", "command": ["swift", "--version"], "expected": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0"},
@@ -17,7 +17,6 @@
     {"id": "supabase", "command": ["supabase", "--version"], "expected": "2.118.0"}
   ],
   "unresolved_locks": [
-    "Verify the selected CI environment's exact image, toolchain availability and compatibility under D022.",
     "Complete applicable development-image license and SBOM triage and transitive review under SEC-033."
   ]
 }

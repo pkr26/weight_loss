@@ -1,0 +1,32 @@
+{
+  "basis": [
+    "Current provider deployment matches the pinned image.",
+    "Provider inventories bind exact Xcode build, developer path and four SDK versions.",
+    "Official job records show successful native ARM64 iOS build and simulator operations with an immutable workflow selecting Xcode 27.2.",
+    "The run author's report attributes the jobs to the exact image and runtime build."
+  ],
+  "cache": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-public-apple-ci.szmohsvd",
+  "future_environment_guard": "config/toolchain.P0-apple-ci.json",
+  "independent_attribution_limits": [
+    "Per-job image version comes from the run author's first-hand report.",
+    "Full per-job raw logs were unavailable anonymously.",
+    "The public job exercises another application's native toolchain.",
+    "This project's hosted application build remains pending under P1-06.",
+    "Watch simulator execution and all physical-device checks retain their owning phase requirements."
+  ],
+  "known_provider_issue": {
+    "scope": "Reported 27.0 simulator runtime behavior",
+    "source_sha256": "f92a1123aadaaa43416bf1d1a2506fbb661485a7b602918ad303ff7f22e1b92b",
+    "url": "https://github.com/actions/runner-images/issues/14946"
+  },
+  "local_project_evidence": [
+    "evidence/P0-05-hosted-apple-workflow/local-workflow-verification.json",
+    "evidence/P0-05-native-focused-root/terminal/stock-product-binding.json"
+  ],
+  "phase_advanced": false,
+  "phase_scope_complete": false,
+  "phase_score": null,
+  "proposed_result": "sufficient_for_p0_environment",
+  "requirement": "D022 and P0-05 exact CI environment availability and compatibility",
+  "verified_product_requirements": 0
+}

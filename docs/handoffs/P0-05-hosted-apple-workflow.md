@@ -13,8 +13,12 @@ guard rejected the expected hosted image and developer-directory differences
 and matched the installed Xcode and four SDKs.
 [Independent local results](../../evidence/P0-05-hosted-apple-workflow/local-workflow-verification.json)
 
-The workflow is committed locally. Hosted execution and compatibility
-remain pending. The P1 production CI and app build retain their own scope.
+The workflow is committed locally and its hosted execution remains
+pending. The separate public environment assessment binds the provider's
+deployment, image inventory and successful native job records. It records
+the run-author attribution and anonymous log-access limits. The P1
+production CI and app build retain their own scope.
+[Public environment assessment](../../evidence/P0-05-public-apple-ci/README.md)
 
 December 1 authenticated reads by the lead and `/root/p0_audit` confirmed
 that Actions is enabled, the remote has zero registered workflows, and
