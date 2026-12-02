@@ -1,0 +1,76 @@
+{
+  "checks": {
+    "controls": {
+      "atomic_race_untouched": true,
+      "broken_symlink_untouched": true,
+      "changed_compressed_body": "recipe_verification_failed",
+      "existing_destination_untouched": true,
+      "non_200_download": "download_unconfirmed",
+      "noncanonical_base64": "recipe_verification_failed",
+      "preserved_multiple_declarations_state": true,
+      "preserved_no_declaration_state": true,
+      "transport_error_custody": "download_unconfirmed",
+      "wrong_authority_url": "download_unconfirmed",
+      "wrong_content_length": "download_unconfirmed",
+      "wrong_media_type": "download_unconfirmed"
+    },
+    "declaration_matches": {
+      "input_addressed": 41
+    },
+    "exact_authenticated_recipes": 40,
+    "exact_offline_replay_byte_match": true,
+    "git_diff_check_clean": true,
+    "independent_signature_negative": "changed-reference",
+    "misses": 21,
+    "shared_recipe_paths": [
+      "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv"
+    ]
+  },
+  "component": "P0-05-postgres-advertised-recipe-bytes",
+  "evidence_scope": [
+    "Archived data and signature proof replayed offline on the pinned scope.",
+    "This result covers exact signed recipe bytes, input references and output declarations. Build attribution, source and license notices require separate proof."
+  ],
+  "findings": [
+    {
+      "control": {
+        "download_name": "ordinary-download-receipt.gz",
+        "published_prefix_hex": "7b0a",
+        "replay_error": "Not a gzipped file (b'{\\n')"
+      },
+      "detail": "A successful atomic download to a filename ending .gz writes plain JSON. The normal --responses path assumes .gz is gzip and rejects the program's own freshly written file.",
+      "lines": [
+        144,
+        164
+      ],
+      "path": "evidence/P0-05-postgres-advertised-recipe-bytes/verify.py"
+    },
+    {
+      "control_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-recipe-bytes-review.YmSc6tNz/deflate-invalid.stderr",
+      "detail": "An external .gz receipt with valid header and invalid DEFLATE raises an uncaught zlib.error; the CLI emits a traceback instead of the evidence diagnostic.",
+      "lines": [
+        150,
+        152,
+        195
+      ],
+      "path": "evidence/P0-05-postgres-advertised-recipe-bytes/verify.py"
+    }
+  ],
+  "git_tree": "3ee97b4d9cc3bce6568878cfda87c18b989e42b1",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-recipe-bytes-review.YmSc6tNz/replay.json",
+  "reviewed_at_utc": "2026-12-02T03:45:00.865901+00:00",
+  "revision": "da11b666fb1f91b1bb803ae42b894b6fdda8625f",
+  "role": "independent_code_review",
+  "sha256": {
+    "deflate-invalid.stderr": "8064107739ee2fc082543237a948ba0fe31fa8703cb6561f8768b7dc8314c8c9",
+    "downloads.json.gz": "00136c64ee1fe0ce14144bd68308b846ef1188f41f3b62f21c4890b893cea2e8",
+    "gzip-receipt-roundtrip-control.json": "993de022e245e6e949d57eff39fb666853c2018cf7155604af74f026f4d68a3c",
+    "independent-checks.json": "da9b535bb2cfde10de0d004e9d54e1527a66e080f60d622b96587ac49d8aea78",
+    "independent-checks.py": "1fbe9a39ff0af9bca5dc15074e16a00777949a6b736c88fd90aca6362852cec7",
+    "independent-signature-verdicts.json": "2146170f198b17e7fafa13509c92a869ec66d88f77545110dc0448b8109d4f6e",
+    "independent-signatures.swift": "a8e2c3587831f9bb0c20c88d37813daebe1a77f16c01235a19c8830dd9a3f149",
+    "verification.json": "57df23ad19179ede716dc614e8c0bfcb6fa96f51feeb6181e684c0b0f0f7dde8",
+    "verify.py": "f8b28d44f7fbe87d9cda8ef72dfad97c1272ed48dea5559057c565575e6ce56e"
+  },
+  "verdict": "RED"
+}

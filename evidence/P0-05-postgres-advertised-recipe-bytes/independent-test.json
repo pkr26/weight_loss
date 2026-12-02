@@ -1,0 +1,156 @@
+{
+  "byte_identical_cli_replay": true,
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-advertised-recipe-bytes.md evidence",
+    "python3 -I -B -S evidence/P0-05-postgres-advertised-recipe-bytes/verify.py --responses evidence/P0-05-postgres-advertised-recipe-bytes/downloads.json.gz",
+    "cmp <private>/replayed-verification.json evidence/P0-05-postgres-advertised-recipe-bytes/verification.json",
+    "python3 -I -B -S <private>/independent.py <private> <independently extracted SQLite scope> <prior paired lookups>",
+    "python3 -I -B -S <private>/controls.py <private>",
+    "python3 -I -B -S <private>/cold-acquisition.py <private> {baseline,mixed,existing}"
+  ],
+  "finding": null,
+  "focused_controls": {
+    "failed": [],
+    "passed": 60,
+    "total": 60
+  },
+  "independent_checks": {
+    "checks": [
+      "canonical receipt hashes bind both complete raw archives and prior exact survey",
+      "independent retained primary witnesses bind Ed25519 key, Nix fingerprint and text address construction",
+      "all 40 eligible NixOS receipts and earlier 21 duplicate-origin misses match exact scope",
+      "all 40 ordered object responses are unique and exact with curl version pinned by recorded evidence",
+      "40 independent Ed25519 objects: compressed SHA, bounded XZ/NAR, text address and complete input references",
+      "all actual 41 recovered input-addressed output declarations match prior exact signed registry outputs",
+      "one recovered recipe contributes two actual exact declaration paths",
+      "every independent signed-object field mutation and signature mutation rejects"
+    ],
+    "download_sha256": "a641aacde9f7bcbaa73013f868f2bb15aad1f425b6ff050b80f50a4e5df71efd",
+    "earlier_404_paths": [
+      "/nix/store/2wx4x49n1k20kjfr9a9hls6xkx7sj3r1-nix-util-2.34.6.drv",
+      "/nix/store/80zm4w51j208553vjcdl5iap6lq4npfy-boehm-gc-8.2.8.drv",
+      "/nix/store/998q0g302wcqhwxxw4l95qc8i2si85yg-libseccomp-2.6.0.drv",
+      "/nix/store/9fl8rr7s1lr687f81av03q94k0xfv11i-nix-expr-2.34.6.drv",
+      "/nix/store/brlspdfqsrj3sa4sckkmzwni3vi3855q-libxml2-2.15.1.drv",
+      "/nix/store/cainxip7qgg64qcfki0jp40fp06gy81f-keyutils-1.6.3.drv",
+      "/nix/store/f9clbri90x286jqsa81lvgppk6mmc9bg-nix-store-2.34.6.drv",
+      "/nix/store/grvk1byp8958b8r0x7sh488sibnpyfgy-zstd-1.5.7.drv",
+      "/nix/store/h02fnjpi1830mx4dlp1fap5d0lib6mrd-curl-8.18.0.drv",
+      "/nix/store/h8bw4z8hrzqzln9vla68dp422nf7xvx4-nix-2.34.6.drv",
+      "/nix/store/iv8qzs12s4772jnns8qq5f4l77ivr97a-libsodium-1.0.20-unstable-2025-12-31.drv",
+      "/nix/store/j6d0y7ddlqmd6kb4m65bwnc3w84fpb6a-sqlite-3.50.4.drv",
+      "/nix/store/ja91b46ijksxinnzfs6n8lgsi212kkvw-boost-1.87.0.drv",
+      "/nix/store/kgim6m0g09c54f8k4k8pqas2nhq3qxlg-nix-cmd-2.34.6.drv",
+      "/nix/store/kp8js3xhjnx9a1k6pxnfqn0jpy5h55li-editline-1.17.1-unstable-2025-05-24.drv",
+      "/nix/store/ni0s9f8m7kv6aspxzycq7x0z7ygbs749-nix-main-2.34.6.drv",
+      "/nix/store/p6gxmjlb45xpq8ljc81381wnhnwbg42b-nix-flake-2.34.6.drv",
+      "/nix/store/q7q0lvbplvq84x90mmdw2xzmbwls2fxv-lowdown-2.0.2.drv",
+      "/nix/store/qnff4bz91r38jsypvdl9i9ibil3ip206-publicsuffix-list-0-unstable-2025-12-28.drv",
+      "/nix/store/vwc1hssn0rm3fia0h2i7mqhvkjr32r8y-nix-manual-2.34.6.drv",
+      "/nix/store/ww984bxxl5p23xmd7bgx2630gplwiwsw-nix-fetchers-2.34.6.drv"
+    ],
+    "exact_shared_recipe": [
+      "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv"
+    ],
+    "lookup_sha256": "71284ca575753ae80252c46b5525958b678ab0b0a03e3eee099af392dd530b53",
+    "signature_negatives_by_kind": {
+      "hash": 40,
+      "path": 40,
+      "references": 40,
+      "signature": 40,
+      "size": 40
+    },
+    "unique_matched_paths": 41,
+    "verified_objects": 40
+  },
+  "lookup_sha256": "71284ca575753ae80252c46b5525958b678ab0b0a03e3eee099af392dd530b53",
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/replayed-verification.json",
+      "sha256": "57df23ad19179ede716dc614e8c0bfcb6fa96f51feeb6181e684c0b0f0f7dde8"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/independent-reconciliation.json",
+      "sha256": "3f8bd0a5371465bb3fd7f6db718ed6daf1e9480aebbb3b32fe9017b68b890a1f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/independent.py",
+      "sha256": "4aa830b0739813757f8e3cb6bcdab61388368cb61301fa024498835157ec081f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/independent.log",
+      "sha256": "8fc92ee22c848e4b545611dc657ab70ff9e97c7444e5ac725332a7f59d775ddd"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/controls.py",
+      "sha256": "70e161e4a9f2323de79597908d9799567cd1ae0b0bf362935125787965ff7e70"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/controls.json",
+      "sha256": "7058373d49e2236ec870819b4e77c87935c3b1cfcef615e41b291d5aa0347773"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/controls.log",
+      "sha256": "80e6edd59542618976f8a2dffa331f1b13fbb8b8043ab1283b6a275327461614"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/cold-acquisition.py",
+      "sha256": "7524567f4f6bd87e543942d01d418119c03ed0627ce5de43a9abd0a7c3d1de16"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/acquisition-normalized-receipt.json",
+      "sha256": "a641aacde9f7bcbaa73013f868f2bb15aad1f425b6ff050b80f50a4e5df71efd"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/baseline-acquisition.log.json",
+      "sha256": "58bbdee4ad0e45402b902c44dbb14084feb7cc8ee1f184b91765eb4163494e23"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/mixed-acquisition-report.json",
+      "sha256": "1174336c6a9c2b0d790fe115a31627bec9bb54e0a2ee627442da1440d9f5a962"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/mixed-staged-download.json",
+      "sha256": "2b211a299c0620e79548c8f108376926e0849d81fc37e7665693f4245e16bea2"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/mixed-acquisition.log.json",
+      "sha256": "5ea728c745c25cbc14254c237513576fcd7c8b99390d3ff34eec0fa8ce8b66fb"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/existing-acquisition.stderr",
+      "sha256": "4bae479406bc07e4548a5479875893c6d4e246a9b63a42ce56bd6bfc12cbc864"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-bytes-independent-b2bd565.9aINZpe4/fixtures/fixture-deflate.gz.stderr",
+      "sha256": "84e0067ed14955f8edd1430b4f584d106f3f40ad798f3205b855d475f4c7e157"
+    }
+  ],
+  "receipt_sha256": "a641aacde9f7bcbaa73013f868f2bb15aad1f425b6ff050b80f50a4e5df71efd",
+  "report_sha256": "57df23ad19179ede716dc614e8c0bfcb6fa96f51feeb6181e684c0b0f0f7dde8",
+  "revision": "b2bd565d0bf0c8a3fc2dc2772a6b4db4eb1554ba",
+  "scope": "P0-05-postgres-advertised-recipe-bytes",
+  "scope_limit": "Offline exact recipe object and output declaration evidence. Real archived payloads and independent Ed25519 proof. All synthetic acquisition curl calls intercepted; no network, recipe execution, source or license attribution, or repo edits.",
+  "synthetic_curl_boundary": {
+    "archive_match_except_fresh_timestamps": true,
+    "exact_40_matching_request_vectors_each_run": true,
+    "existing_destination_preserved_without_curl_calls": true,
+    "exit_by_case": {
+      "baseline": 0,
+      "existing": 1,
+      "mixed": 2
+    },
+    "mixed_state_counts": {
+      "download_unconfirmed": 3,
+      "recipe_verification_failed": 1,
+      "recipe_verified": 36
+    },
+    "overrun_read_bound": "signed file_size + 1"
+  },
+  "verdict": "GREEN",
+  "verifier_sha256": "073558dd89715da3b1e4f42800927ac3bfefd2a89e8f58be3e1e3d55babc1f7d"
+}

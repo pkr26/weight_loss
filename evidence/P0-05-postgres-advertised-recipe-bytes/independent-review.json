@@ -1,0 +1,85 @@
+{
+  "checks": {
+    "controls": {
+      "atomic_race_untouched": true,
+      "broken_symlink_untouched": true,
+      "changed_compressed_body": "recipe_verification_failed",
+      "existing_destination_untouched": true,
+      "non_200_body_conflict": "Recipe download body conflicts with its transport record",
+      "noncanonical_base64": "recipe_verification_failed",
+      "preserved_multiple_declarations_state": true,
+      "preserved_no_declaration_state": true,
+      "transport_error_custody": "Recipe download response fields differ",
+      "wrong_authority_url": "Recipe download response request differs",
+      "wrong_content_length": "download_unconfirmed",
+      "wrong_media_type": "download_unconfirmed"
+    },
+    "declaration_matches": {
+      "input_addressed": 41
+    },
+    "exact_authenticated_recipes": 40,
+    "exact_offline_replay_byte_match": true,
+    "git_diff_check_clean": true,
+    "independent_signature_negative": "changed-reference",
+    "misses": 21,
+    "receipt_fix_controls": {
+      "atomic_download_plain_gz_roundtrip": "a641aacde9f7bcbaa73013f868f2bb15aad1f425b6ff050b80f50a4e5df71efd",
+      "body_with_failed_process": "Recipe download body conflicts with its transport record",
+      "body_with_false_http_success": "Recipe download body conflicts with its transport record",
+      "body_with_wrong_transfer_count": "Recipe download body conflicts with its transport record",
+      "compressed_or_plain_input_bound": "Recipe download receipt container exceeds its bound",
+      "contradictory_process_error": "Recipe download response fields differ",
+      "expanded_input_bound": "Recipe download receipt exceeds its bound",
+      "framing_value_wrong_type": "Invalid recipe download HTTP metadata",
+      "genuine_curl_miss": "retained_as_unconfirmed",
+      "genuine_launch_failure": "retained_as_unconfirmed",
+      "genuine_process_timeout": "retained_as_unconfirmed",
+      "genuine_undelivered_success_status": "retained_as_unconfirmed",
+      "gzip_without_suffix_roundtrip": "a641aacde9f7bcbaa73013f868f2bb15aad1f425b6ff050b80f50a4e5df71efd",
+      "invalid_deflate_cleanly_refused": {
+        "diagnostic": "Error -3 while decompressing data: invalid block type",
+        "exit": 1
+      },
+      "process_code_bool": "Invalid recipe download process exit code",
+      "replaced_destination": "Recipe download response request differs",
+      "timestamp_non_utc": "Recipe download timestamp differs",
+      "timestamp_noncanonical": "Recipe download timestamp differs",
+      "timestamp_wrong_type": "Recipe download timestamp is missing",
+      "truncated_gzip_cleanly_refused": {
+        "diagnostic": "Compressed file ended before the end-of-stream marker was reached",
+        "exit": 1
+      },
+      "typed_http_status": "Invalid recipe download HTTP metadata",
+      "unexpected_custody_field": "Recipe download response fields differ"
+    },
+    "shared_recipe_paths": [
+      "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv"
+    ]
+  },
+  "component": "P0-05-postgres-advertised-recipe-bytes",
+  "evidence_scope": [
+    "Archived data and signature proof replayed offline on the pinned scope.",
+    "This result covers exact signed recipe bytes, input references and output declarations. Build attribution, source and license notices require separate proof."
+  ],
+  "findings": [],
+  "git_tree": "318f92c4c214b2d49bc98d882017f554d64bdc73",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-recipe-bytes-finalreview.M9Jd1OXv/replay.json",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-recipe-bytes-review.YmSc6tNz/independent-code-review.json",
+    "sha256": "169bca52d2156013b72999eab229da22a7aea3100d534492163b2c15371bbc6e"
+  },
+  "reviewed_at_utc": "2026-12-02T03:46:47.517657+00:00",
+  "revision": "b2bd565d0bf0c8a3fc2dc2772a6b4db4eb1554ba",
+  "role": "independent_code_review",
+  "sha256": {
+    "downloads.json.gz": "00136c64ee1fe0ce14144bd68308b846ef1188f41f3b62f21c4890b893cea2e8",
+    "independent-checks.json": "d4ffa423c434d2280cc1070018f9ba26c799052eeb04989c1c4513160c9a5f20",
+    "independent-checks.py": "85d4162758d0f8df81157820ebb35955e7ecf3cc872776046b5a2f97c4cc527a",
+    "independent-signature-verdicts.json": "2146170f198b17e7fafa13509c92a869ec66d88f77545110dc0448b8109d4f6e",
+    "independent-signatures.swift": "a8e2c3587831f9bb0c20c88d37813daebe1a77f16c01235a19c8830dd9a3f149",
+    "receipt-fix-controls.json": "b058cd9462d4a4edb45187ad7409ea7d6fc9baac6983c29b7ab7f15670d1ee93",
+    "verification.json": "57df23ad19179ede716dc614e8c0bfcb6fa96f51feeb6181e684c0b0f0f7dde8",
+    "verify.py": "073558dd89715da3b1e4f42800927ac3bfefd2a89e8f58be3e1e3d55babc1f7d"
+  },
+  "verdict": "GREEN"
+}
