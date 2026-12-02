@@ -20,8 +20,9 @@ report retains all 124 HTTP misses and hashes each signed fingerprint.
 
 Replay offline with the exact original SQLite file from layer 4 at
 `nix/var/nix/db/db.sqlite`. The program takes a private byte-verified
-snapshot and opens it in SQLite read-only immutable mode. It replays
-the archived descriptor bytes and uses the reviewed signature checker.
+snapshot and opens it in SQLite read-only immutable mode. It checks the
+archive container before bounded decompression, replays the descriptor
+bytes and uses the reviewed signature checker.
 [Original image and database binding](../P0-05-postgres-nix-closure/README.md)
 
 ```sh

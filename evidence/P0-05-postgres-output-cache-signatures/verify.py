@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from contextlib import closing
 import gzip
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import sqlite3
@@ -14,6 +15,9 @@ import tempfile
 
 
 DISCOVERY = "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9"
+DISCOVERY_BYTES = 551311
+DISCOVERY_GZIP = "4b946b5abcbf296c8b24b61473329084359a2638ddc5799205fb211e460059b8"
+DISCOVERY_GZIP_BYTES = 146931
 SURVEY = "504bcac13db288755021b4347039561b51c2e0d899f6f475f1c835dde10687bd"
 IMAGE_BINDING = "8bc12dd6bb1f21d0c04dbb3742d04c81148b4a5ee2f912b87cbd968a78acf1c3"
 KEYS = "c1d72327ad12062e25ea0202184d9649ee9e33d3d5b291f9588207417d6e3447"
@@ -38,6 +42,17 @@ def reviewed_module(path, digest):
     module = {"__name__": "p0_reviewed_reader", "__file__": str(path)}
     exec(compile(pinned_file(path, digest), str(path), "exec"), module)
     return module
+
+
+def read_discovery(path):
+    with path.open("rb") as source:
+        compressed = source.read(DISCOVERY_GZIP_BYTES + 1)
+    require(len(compressed) == DISCOVERY_GZIP_BYTES and sha256(compressed).hexdigest() == DISCOVERY_GZIP,
+            "Reviewed cache archive container differs")
+    with gzip.GzipFile(fileobj=BytesIO(compressed), mode="rb") as source:
+        raw = source.read(DISCOVERY_BYTES + 1)
+    require(len(raw) == DISCOVERY_BYTES and sha256(raw).hexdigest() == DISCOVERY, "Reviewed cache archive bytes differ")
+    return raw
 
 
 def registry(path, binding, path_pattern):
@@ -176,9 +191,7 @@ def verify(evidence, database):
     closure = evidence / "P0-05-postgres-nix-closure"
     binding = cache["decode_receipt"](pinned_file(closure / "binding.json", IMAGE_BINDING))
     key_evidence = cache["decode_receipt"](pinned_file(closure / "signature-verification.json", KEYS))
-    raw = gzip.decompress((survey_dir / "observations.json.gz").read_bytes())
-    require(sha256(raw).hexdigest() == DISCOVERY, "Reviewed cache archive bytes differ")
-    report = cache["decode_receipt"](raw)
+    report = cache["decode_receipt"](read_discovery(survey_dir / "observations.json.gz"))
     controls, observations = archive_rows(report, reader, cache, transport)
     image = registry(database, binding, transport["STORE_PATH"])
     matches, misses, grouped = prepare(controls + observations, image, report["owners_by_path"], cache)
@@ -202,7 +215,7 @@ def main():
     try:
         report = verify(Path(__file__).resolve().parents[1], args.registry)
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
-    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, subprocess.TimeoutExpired) as error:
+    except (OSError, EOFError, ValueError, KeyError, TypeError, sqlite3.Error, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"{error}\n")
     controls = {row["origin"]: row["image_registry_matches"] for row in report["descriptors"] if row["positive_control"]}
     valid = (report["verified_registry_descriptors"] == {"nixos": 125, "supabase": 3}
