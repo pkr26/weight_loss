@@ -1,0 +1,107 @@
+{
+  "artifacts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/README.sh",
+      "sha256": "23fabc56a2493b86260f5f28a00a8001633d74c4a91ebdf544382806ba57741b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/readme-replay.trace",
+      "sha256": "ac408095532526f3d220fdc55a6c112e7b85da7015e88aad0682e14e34fad146"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/readme-command-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/replayed-verification.json",
+      "sha256": "9e8ded0328acdb3b4dfbea22a4987c6139ae0d55308c9f67b676c8e5df444a1a"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/independent.py",
+      "sha256": "c6273f10010a96ad4e0621c5e4a46aa21ea72274fffe6e519f07df52f56c81a6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/independent-reconstruction.json",
+      "sha256": "79249f6ccb30e665787a31a4c7b583b59f10cbe5613743e4ed499ed078830d34"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/controls.py",
+      "sha256": "08d46e88979dfb48ecd813bb85fdbbdb51c31e0e4214482d7a7210162012de71"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/controls.json",
+      "sha256": "d69e8e8bc84ea633e51d735905cd69a5c26cc35d4838d8a5bbccec0f85aae013"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/frozen/evidence/P0-05-postgres-cached-source-coordinates/README.md",
+      "sha256": "cfd0f77719edbaa51c33793d13e925a88bff126d21111f969b73ff808641dadd"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/frozen/evidence/P0-05-postgres-cached-source-coordinates/verify.py",
+      "sha256": "ead43a4760ad35f86f654512b72923a0390b7598a53baf9efc50edb3382a158e"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-cached-source-independent-c9ef1ce.Uj3jf1IS/frozen/evidence/P0-05-postgres-cached-source-coordinates/verification.json",
+      "sha256": "9e8ded0328acdb3b4dfbea22a4987c6139ae0d55308c9f67b676c8e5df444a1a"
+    }
+  ],
+  "derivation_or_image_executed": false,
+  "documented_replay_byte_identical": true,
+  "finding_details": [
+    "Truncated cache gzip raises an uncaught EOFError through the CLI.",
+    "Recovered recipe replay ignores the established bound and admits exact data exceeding a lowered test limit."
+  ],
+  "independent_inventory": {
+    "associated_recovered_owners": 38,
+    "cached_drv_count": 25,
+    "declared_source_associations": 39,
+    "distinct_source_paths": 26,
+    "fully_verified_sources": 0,
+    "missing_direct_dependency_files": 52,
+    "original_drv_count": 5847,
+    "partial_fixed_candidate": {
+      "coordinate_candidate": {
+        "hash_mode": "flat",
+        "sha256": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e",
+        "urls": [
+          "https://cdn.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.2.tar.xz"
+        ]
+      },
+      "output": "out",
+      "owner_id": "b94a51c0fc236c04",
+      "path": "/nix/store/jhb74qv6b1f6096hna3rf90qfqfkkjpp-util-linux-2.41.2.tar.xz",
+      "platform": "builtin",
+      "source_deriver": "/nix/store/x2mzaq4qw65bqj7c0r71hk078gacvqq3-util-linux-2.41.2.tar.xz.drv",
+      "source_deriver_sha256": "c9a98318253cde45b24a2ad84219c1a3b389ab9b83284c7e0a5206d85cfce900",
+      "uninspected_sibling_count": 3
+    },
+    "registry_exact_sha256": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+    "sqlite_registered_paths": 6677,
+    "union_derive_count": 5872,
+    "unresolved_owner_count": 38
+  },
+  "native_evidence_read": false,
+  "repository_modified": false,
+  "revision": "c9ef1ce3ba175df4b90606cbd281d97cb8cdd85d",
+  "scope": "P0-05 cached PostgreSQL recipe source coordinates",
+  "source_fetches_performed": 0,
+  "source_fixed_or_license_admission": "zero resolved sources; one observed partial coordinate",
+  "test_controls": {
+    "findings": [
+      {
+        "diagnostic": "Compressed file ended before the end-of-stream marker was reached",
+        "exception": "EOFError",
+        "match": false,
+        "name": "truncated-cache-gzip-fails-controlled-cli-without-traceback"
+      },
+      {
+        "match": false,
+        "name": "immutable-reviewed-cache-bodies-read-uses-prior-reader-limit",
+        "observed_condition": true
+      }
+    ],
+    "matched": 29,
+    "total": 31
+  },
+  "verdict": "RED"
+}

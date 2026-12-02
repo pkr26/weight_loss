@@ -11,11 +11,13 @@ signature changes using independent Ed25519 arithmetic.
 All 25 NixOS cache downloads returned HTTP 200. The compressed and NAR
 hashes, extents, text content addresses, store paths and input references
 matched. The 25 Linux ARM64 recipes contain the named outputs associated
-with all 38 scanner owners. The source coordinates and license notices
-for these owners still need verification. The survey retains another 31
-recipes covering 34 owners that returned 404 on both caches.
+with all 38 scanner owners. The follow-up identifies their 52 missing
+direct dependencies and one partial util-linux source candidate. Source
+licenses remain open. The survey retains another 31 recipes covering
+34 owners that returned 404 on both caches.
 [Verification and replay](../../evidence/P0-05-postgres-cached-recipes/README.md)
 · [Original survey](P0-05-postgres-missing-derivations.md)
+· [Recovered source coordinates](P0-05-postgres-cached-source-coordinates.md)
 
 The final verifier pins and snapshots its CryptoKit source, stages its
 receipt before publication and keeps valid outcomes available when a
