@@ -1,0 +1,191 @@
+{
+  "artifacts": {
+    "controls.json": {
+      "bytes": 36428,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/controls.json",
+      "sha256": "d74e6f2f9deeb5400dc6019139a79d173372eba3c3dac8b322c3ca4ae9b9130c"
+    },
+    "controls.log": {
+      "bytes": 20711,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/controls.log",
+      "sha256": "900f58420207d9cf4d5445fac168d5d69f1f451d83d51a1132536f1cec99f2bc"
+    },
+    "controls.py": {
+      "bytes": 14390,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/controls.py",
+      "sha256": "ce9f68eb39ba17221f1032c04a2c2186b3e126720b7c452282f5bce970c157ef"
+    },
+    "controls.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/controls.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent.json": {
+      "bytes": 64436,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/independent.json",
+      "sha256": "e527ae1e203710690fddd068113e8ef61b30822c64f371b088d891492affe3ce"
+    },
+    "independent.log": {
+      "bytes": 158,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/independent.log",
+      "sha256": "a62f657dcd5416a9d4552a5f540c7f700cba64a5b313ce2f8f669b1cf7f40ba1"
+    },
+    "independent.py": {
+      "bytes": 12120,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/independent.py",
+      "sha256": "52a5742f1ff62a74926b74b5c1c0f3c8622f97282459f315d01a5dcefbb765b4"
+    },
+    "replay.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "component": "P0-05-postgres-candidate-notice-coverage",
+  "controls_count": 66,
+  "controls_passed": 55,
+  "earlier_verdicts": [],
+  "findings": [
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "scope duplicate path appended to otherwise exact new list"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "scope duplicate path appended to otherwise exact shared list"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "scope unordered exact new scope list"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "scope two shared graph owner IDs resolving same installed store path"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "scope NSS upstream binding cannot be flat"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "cross evidence repinned altered report with original review and test"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "cross evidence repinned review reused in tester slot"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "cross evidence repinned review wrong role"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "cross evidence repinned tester wrong component"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "cross evidence repinned changed notice bytes and archive with genuine stale approvals"
+    },
+    {
+      "detail": "Unexpectedly accepted. See exact controls.json.",
+      "name": "cross evidence repinned alias source path would relabel otherwise intact stored notice"
+    }
+  ],
+  "five_independent_scope_proofs": {
+    "P0-05-postgres-advertised-flat-notices": {
+      "archive_sha256": "e041984a7cee430eacb2337664e8f2b925a79abc3a7e3e9edd783641db36df4e",
+      "file_count": 9,
+      "manifest_attested_by_both_receipts": true,
+      "paired_revision": "f28fa2ef5fb326a5ecfb2195a98a77c5bc404eb8",
+      "raw_member_bytes": 121323,
+      "report_sha256": "022262e350dd67d9d7b087ea90b31e38af53b415fccb9ffefc5738839aa735dc",
+      "review_receipt_sha256": "102d097ba94efcbaa257fc734eb416616b08fbd496b3ab2be98fc40404348309",
+      "source_count": 5,
+      "test_receipt_sha256": "7b47dfbfa47d72ecfcccd82a1b4309c1adc35cd4657a06cd7910bb3fc2c632b7"
+    },
+    "P0-05-postgres-advertised-recursive-notices": {
+      "archive_sha256": "4571bdc3ae309919e42a6de5f6f46974e3238a8c5c9be5e68c4f15915912f144",
+      "file_count": 35,
+      "manifest_attested_by_both_receipts": true,
+      "paired_revision": "f5195fd1e4ece2d01ccc1d3db067c48b02de1ab2",
+      "raw_member_bytes": 266922,
+      "report_sha256": "6e38930c355ddc221b1f89da8f0bfd785cf41d4fc341a16b4e511c85c00899e5",
+      "review_receipt_sha256": "d81c5db539ec2935989421ca699788d420c2a2627e1e62252913788b026a5dbf",
+      "source_count": 20,
+      "test_receipt_sha256": "b37fb7d46052b82fac996b674a8102735caedee89b1746b148f53de6b84fba5e"
+    },
+    "P0-05-postgres-flat-source-notices": {
+      "archive_sha256": "b3e7af703c768e5957d8fb6154aa053b828928960d68512762ac10e3cbe09e6d",
+      "file_count": 42,
+      "manifest_attested_by_both_receipts": true,
+      "paired_revision": "6cc5af851070dd8a4b974c3564810fc846b3d0f0",
+      "raw_member_bytes": 748137,
+      "report_sha256": "ef47ecb0b062158bcc6d7f6754d05efd3c655703db8b17480e1521825c4b6693",
+      "review_receipt_sha256": "30594e101603258306051ef5a513371467f63bb62b38b5f27392cf4d8965f0e4",
+      "source_count": 23,
+      "test_receipt_sha256": "b8db3b3391799f4ac597968cdeb881dbbd4bb568dfcc38fa0a08a27f4de148aa"
+    },
+    "P0-05-postgres-nss-source-notice": {
+      "archive_sha256": "20930a2ddc7967ca3ae6facdf8852f289d201187972c21f92c826c4c160708bc",
+      "file_count": 2,
+      "manifest_attested_by_both_receipts": true,
+      "paired_revision": "8979d94b2053f15d9836a4fa66af7db762b4edef",
+      "raw_member_bytes": 18299,
+      "report_sha256": "9647640cf7ec6733fe2f2c69d6d5b2c109741bb68d7848090aaf296a8e570848",
+      "review_receipt_sha256": "6897cec7530cb76f2a8502ad3c63dcbdde707833d0c4918d69a6ff937e7a082e",
+      "source_count": 1,
+      "test_receipt_sha256": "03b7818108c2e1046fd30ed78a9e00f57362930be2a5df63e42d6e21698b841a"
+    },
+    "P0-05-postgres-recovered-flat-notices": {
+      "archive_sha256": "9d0bc04818173c4a0523f5beca17f1a9b8f5ad0d900f1489b0a0e2c345b40e2e",
+      "file_count": 35,
+      "manifest_attested_by_both_receipts": true,
+      "paired_revision": "64ff80dc9ff04e1a96635e77e5238c16cddc609b",
+      "raw_member_bytes": 396633,
+      "report_sha256": "d0356073e13c9fe6ebe18a0e6871d98a076d56298b02cd803806f830be3eb65b",
+      "review_receipt_sha256": "4fb3e778b60234c707f079911b042825dbff78653f28a146a3a784b146dd839d",
+      "source_count": 19,
+      "test_receipt_sha256": "fe0599e4990d53ccfcfb08e482ff4f461f73561842425b41739a068b15edb74e"
+    }
+  },
+  "frozen_files": {
+    "README.md": {
+      "bytes": 1177,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/frozen/evidence/P0-05-postgres-candidate-notice-coverage/README.md",
+      "sha256": "4d23874db068e7a632f5ebc0e70038a315e0a5f7ccd50de574f6aeb8915d5ccc"
+    },
+    "verification.json": {
+      "bytes": 56821,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/frozen/evidence/P0-05-postgres-candidate-notice-coverage/verification.json",
+      "sha256": "2e0cc99a1195e5255e2b1f86cd237e2f60fec6f6568ca3ff1c57c4c3748f7d55"
+    },
+    "verify.py": {
+      "bytes": 12191,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/frozen/evidence/P0-05-postgres-candidate-notice-coverage/verify.py",
+      "sha256": "97200d753d6b467caebf15c64bd713cd2f64e46e733972a41e37ba1945fe7b2e"
+    }
+  },
+  "replay_exit": 0,
+  "replayed_report": {
+    "bytes": 56821,
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-candidate-notice-independent-cce2dae.tgtbBuM6/replayed-verification.json",
+    "sha256": "2e0cc99a1195e5255e2b1f86cd237e2f60fec6f6568ca3ff1c57c4c3748f7d55"
+  },
+  "revision": "cce2daea18769f8f645b172cab58cacda0fcd803",
+  "role": "independent_tester",
+  "scope": "Exact isolated Git archive. Offline artifact coverage only. No network, repo edits, installed attribution, or phase verdict.",
+  "scope_counts": {
+    "all_archived_files": 123,
+    "all_archived_member_bytes": 1551314,
+    "all_archived_source_rows": 68,
+    "candidate_owner_count": 41,
+    "owner_associations": {
+      "new_candidate_source": 27,
+      "nss_declared_extraction": 1,
+      "shared_fixed_source": 13
+    },
+    "referenced_notice_count": 75,
+    "source_path_count": 39
+  },
+  "verdict": "RED"
+}

@@ -1,0 +1,136 @@
+{
+  "component": "P0-05-postgres-candidate-notice-coverage",
+  "exact_cli_replay_matches_report": true,
+  "findings": [],
+  "git_tree": "81d01aba8e7393e28effa4e14e9f64ea6671b67c",
+  "independent_controls": {
+    "cross_schema": {
+      "advertised_explicit_other_test_component": "rejected",
+      "advertised_explicit_other_test_role": "rejected",
+      "advertised_matching_optional_identity": "accepted",
+      "advertised_null_optional_component": "rejected",
+      "advertised_wrong_test_scope": "rejected",
+      "cross_schema_test_advertised_in_legacy": "rejected",
+      "cross_schema_test_legacy_in_nss": "rejected",
+      "cross_schema_test_nss_in_legacy": "rejected",
+      "genuine_content_with_same_semantics": "accepted",
+      "legacy_explicit_other_review_component": "rejected",
+      "legacy_explicit_other_test_component": "rejected",
+      "legacy_explicit_other_test_role": "rejected",
+      "legacy_matching_optional_identity": "accepted",
+      "legacy_null_optional_test_role": "rejected",
+      "legacy_wrong_test_scope": "rejected",
+      "missing_advertised_review_component": "rejected",
+      "missing_nss_review_component": "rejected",
+      "missing_nss_test_identity": "rejected",
+      "null_explicit_review_role": "rejected",
+      "provenance_splice_changed_report": "rejected",
+      "provenance_splice_changed_report_and_archive_digest": "rejected",
+      "shortened_legacy_proof": "rejected",
+      "wrong_independent_review_role": "rejected",
+      "wrong_independent_test_role": "rejected",
+      "wrong_legacy_tape_name": "rejected",
+      "wrong_legacy_test_report_name": "rejected",
+      "wrong_nss_component": "rejected"
+    },
+    "graph_and_archive": {
+      "bad_notice_bytes": "rejected",
+      "broken_tape_end": "rejected",
+      "duplicate_new_path": "rejected",
+      "duplicate_registered_output_paths": "rejected",
+      "duplicate_shared_path": "rejected",
+      "fractional_count_type": "rejected",
+      "gzip_truncated": "rejected",
+      "inactive_owner": "rejected",
+      "missing_nss_notice_evidence": "rejected",
+      "nonzero_post_tape": "rejected",
+      "oversize_archive_expansion": "rejected",
+      "registered_nonempty": "rejected",
+      "shared_wrong_source_hash": "rejected",
+      "shared_wrong_source_hash_mode": "rejected",
+      "unsafe_member": "rejected",
+      "wrong_new_owner": "rejected",
+      "wrong_notice_member_type": "rejected",
+      "wrong_nss_extract_path": "rejected"
+    },
+    "paired_pins": {
+      "altered_pinned_independent-review.json": "rejected",
+      "altered_pinned_independent-test.json": "rejected",
+      "altered_pinned_source-notices.tar.gz": "rejected",
+      "altered_pinned_verification.json": "rejected",
+      "known_distinct_inputs": "accepted",
+      "one_green_review_copied_to_both_roles": "rejected",
+      "test_wrong_revision": "rejected",
+      "test_wrong_verdict": "rejected"
+    }
+  },
+  "prior_red": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-candidate-notice-coverage-review.AK2cbITg/independent-code-review.json",
+      "sha256": "4c626f86f72871d01fcda994995a29ae9dec45a9779381697d2c4aaaceeec69c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-candidate-notice-coverage-finalreview.YhObovJB/independent-code-review.json",
+      "sha256": "023e140508ddcc63c1f87166d648c6306836697fb4e2e16574ea5a6c59dda96b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-candidate-notice-coverage-schema-review.i0ZYtvPZ/independent-code-review.json",
+      "sha256": "51e06c218eed986d0568a6000112a05df3b20010a0b1c554e7e7e58cab5f5622"
+    }
+  ],
+  "proof": {
+    "all_report_and_tar_bytes_match_exact_prior_reviewed_commits": true,
+    "candidate_owner_count": 41,
+    "individual_archives": {
+      "P0-05-postgres-advertised-flat-notices": {
+        "verified_all_notice_files": 9,
+        "verified_source_paths": 5
+      },
+      "P0-05-postgres-advertised-recursive-notices": {
+        "verified_all_notice_files": 35,
+        "verified_source_paths": 20
+      },
+      "P0-05-postgres-flat-source-notices": {
+        "verified_all_notice_files": 42,
+        "verified_source_paths": 23
+      },
+      "P0-05-postgres-nss-source-notice": {
+        "verified_all_notice_files": 2,
+        "verified_source_paths": 1
+      },
+      "P0-05-postgres-recovered-flat-notices": {
+        "verified_all_notice_files": 35,
+        "verified_source_paths": 19
+      }
+    },
+    "joined_source_count": 39,
+    "referenced_notice_count": 75,
+    "scope_counts": {
+      "new_candidate_source": 27,
+      "nss_declared_extraction": 1,
+      "shared_fixed_source": 13
+    },
+    "total_notice_members_compared": 123
+  },
+  "review_artifacts_sha256": {
+    "controls.json": "9dc8b6ce3d206776fac096a5ccd64589f51f380138965a90bbcbdc9bc92fa9a9",
+    "controls.py": "c4eb43fcc613d15bd245d934e68d9b8916be23bf43114cb2698e83b41f79dd12",
+    "cross-schema-controls.json": "3aa707c0e8aef14ca48d647f82c535d1c29b04d07844d6760b8cd874b11a5ed2",
+    "cross-schema-controls.py": "d6333a3d87414d751eac17453105c1dff39175509e93b83726fe08e909c86246",
+    "evidence/P0-05-postgres-candidate-notice-coverage/README.md": "4d23874db068e7a632f5ebc0e70038a315e0a5f7ccd50de574f6aeb8915d5ccc",
+    "evidence/P0-05-postgres-candidate-notice-coverage/verification.json": "2e0cc99a1195e5255e2b1f86cd237e2f60fec6f6568ca3ff1c57c4c3748f7d55",
+    "evidence/P0-05-postgres-candidate-notice-coverage/verify.py": "054ae20810b2cc70344a484ad7b43c32c60c2f100eceb730fde0f6af00d5628c",
+    "independent-proof.json": "51adcf1c1e54ee8265a16ba3c0b30ff8ff58b6a61cf17e787c5c64eb3608d82a",
+    "independent-proof.py": "cfcfaf56dac93db4a09f0b511444c57539bc2864bf5699f907f49046614cabb1",
+    "pair-controls.json": "336e42e49c92de676182c62a02ba6898f8a4711a21b83fe661b2fc315033a8da",
+    "pair-controls.py": "23488e57fd0143b5e6a1e1411b57405b586638e88c3eac656462ae2ae43bf7c4",
+    "replay.json": "2e0cc99a1195e5255e2b1f86cd237e2f60fec6f6568ca3ff1c57c4c3748f7d55",
+    "schema-controls.json": "2466fedb36c10f99e64a913efd6dec80578186f3864bc628c90e15db5a3eac38",
+    "schema-controls.py": "1c4fca4231ac1e18579e58a99eff9d6bdf506a12355842638dbd09e324197115"
+  },
+  "revision": "304b59bd9dc8946037fa1e9c855f6ef851d31196",
+  "role": "independent_code_review",
+  "scope": "Offline candidate source notice evidence. Actual five immutable paired source packets verified. No installed build, patch, linked dependency attribution, or license approval.",
+  "utc": "2026-12-02T05:25:15+00:00",
+  "verdict": "GREEN"
+}

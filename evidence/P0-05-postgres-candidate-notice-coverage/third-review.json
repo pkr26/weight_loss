@@ -1,0 +1,80 @@
+{
+  "component": "P0-05-postgres-candidate-notice-coverage",
+  "exact_cli_replay_matches_report": true,
+  "findings": [
+    {
+      "detail": "Schema-specific branches replaced general optional-field consistency. Re-pinned direct fixtures now admit advertised and legacy tester receipts with expected scopes but an explicit wrong role or component, and legacy reviewer receipts with an explicit wrong component. Missing required modern fields, stale digest splices, short proof lists and legacy basename controls do now reject.",
+      "id": "NOTICE-CONTRADICTORY-EXPLICIT-IDENTITY",
+      "lines": [
+        79,
+        92
+      ]
+    }
+  ],
+  "git_tree": "de13f14f53743f714c27877a1ba246581ec9000f",
+  "prior_red": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-candidate-notice-coverage-review.AK2cbITg/independent-code-review.json",
+      "sha256": "4c626f86f72871d01fcda994995a29ae9dec45a9779381697d2c4aaaceeec69c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-candidate-notice-coverage-finalreview.YhObovJB/independent-code-review.json",
+      "sha256": "023e140508ddcc63c1f87166d648c6306836697fb4e2e16574ea5a6c59dda96b"
+    }
+  ],
+  "proof": {
+    "all_report_and_tar_bytes_match_exact_prior_reviewed_commits": true,
+    "candidate_owner_count": 41,
+    "individual_archives": {
+      "P0-05-postgres-advertised-flat-notices": {
+        "verified_all_notice_files": 9,
+        "verified_source_paths": 5
+      },
+      "P0-05-postgres-advertised-recursive-notices": {
+        "verified_all_notice_files": 35,
+        "verified_source_paths": 20
+      },
+      "P0-05-postgres-flat-source-notices": {
+        "verified_all_notice_files": 42,
+        "verified_source_paths": 23
+      },
+      "P0-05-postgres-nss-source-notice": {
+        "verified_all_notice_files": 2,
+        "verified_source_paths": 1
+      },
+      "P0-05-postgres-recovered-flat-notices": {
+        "verified_all_notice_files": 35,
+        "verified_source_paths": 19
+      }
+    },
+    "joined_source_count": 39,
+    "referenced_notice_count": 75,
+    "scope_counts": {
+      "new_candidate_source": 27,
+      "nss_declared_extraction": 1,
+      "shared_fixed_source": 13
+    },
+    "total_notice_members_compared": 123
+  },
+  "review_artifacts_sha256": {
+    "combined-splice-controls.json": "27fd881280cda915e06d5995f7eff06bdff08b589bdba2ed2cb44fd64cc1bfa7",
+    "combined-splice-controls.py": "6e1d5f4e4c7cdc7e38f62d1ff3a37e52c7ad6782f89d00aa7ff86523013f6eeb",
+    "controls.json": "9dc8b6ce3d206776fac096a5ccd64589f51f380138965a90bbcbdc9bc92fa9a9",
+    "controls.py": "c4eb43fcc613d15bd245d934e68d9b8916be23bf43114cb2698e83b41f79dd12",
+    "evidence/P0-05-postgres-candidate-notice-coverage/README.md": "4d23874db068e7a632f5ebc0e70038a315e0a5f7ccd50de574f6aeb8915d5ccc",
+    "evidence/P0-05-postgres-candidate-notice-coverage/verification.json": "2e0cc99a1195e5255e2b1f86cd237e2f60fec6f6568ca3ff1c57c4c3748f7d55",
+    "evidence/P0-05-postgres-candidate-notice-coverage/verify.py": "7f4f92ca41e2aea66f4f406c955c362b6b10aa5bea17826411e2b3b69b81a08a",
+    "independent-proof.json": "51adcf1c1e54ee8265a16ba3c0b30ff8ff58b6a61cf17e787c5c64eb3608d82a",
+    "independent-proof.py": "cfcfaf56dac93db4a09f0b511444c57539bc2864bf5699f907f49046614cabb1",
+    "pair-controls.json": "336e42e49c92de676182c62a02ba6898f8a4711a21b83fe661b2fc315033a8da",
+    "pair-controls.py": "23488e57fd0143b5e6a1e1411b57405b586638e88c3eac656462ae2ae43bf7c4",
+    "replay.json": "2e0cc99a1195e5255e2b1f86cd237e2f60fec6f6568ca3ff1c57c4c3748f7d55",
+    "schema-controls.json": "dddb8221ec53095d16a33ef3656ef17795439b11ff2f16567a55e5494ce17492",
+    "schema-controls.py": "1c4fca4231ac1e18579e58a99eff9d6bdf506a12355842638dbd09e324197115"
+  },
+  "revision": "fba3e81b36073ef791b75b6f2930e251f249c694",
+  "role": "independent_code_review",
+  "scope": "Offline candidate source notice evidence. Actual five immutable paired source packets are correct. No installed build, patch, linked dependency attribution, or license approval.",
+  "utc": "2026-12-02T05:24:18+00:00",
+  "verdict": "RED"
+}
