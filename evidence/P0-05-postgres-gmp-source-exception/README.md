@@ -6,6 +6,8 @@ HTTPS expansion of the GNU mirror returned HTTP 200 and the same
 2,643,888-byte archive locked by the two exact source recipes. The
 report preserves the original vector and source classification, the
 actual HTTPS response, and the distinct recipe and owner identities.
+The verifier replays both authenticated recipes and checks the declared
+source path and the exact selected dependency output.
 [Verification](verification.json)
 · [HTTPS observation](observation.json)
 · [GNU release archive](https://ftp.gnu.org/gnu/gmp/)

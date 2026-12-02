@@ -65,7 +65,17 @@ def checked_owner(report):
     require(source["deriver"] == RECIPE and source["deriver_sha256"] == RECIPE_SHA and source["path"] == SOURCE
             and source["platform"] == "aarch64-linux" and source["output"] == "out" and source["present_in_copy_layer"] is False
             and all(source[field] == value for field, value in FIXED_SCOPE.items()), "Wrong recovered GMP source")
-    return {key: owner[key] for key in ("id", "name", "version", "store_path", "deriver", "registered_nar_hash")}
+    return {key: owner[key] for key in ("id", "name", "version", "store_path", "deriver", "deriver_sha256", "registered_nar_hash")}
+
+
+def checked_owner_recipe(raw, verified, owner, coord, reader):
+    outputs, dependencies, env, platform = coord["parse_recipe"](raw, reader)
+    cached_owners = verified["owners"]
+    require(sha256(raw).hexdigest() == OWNER_RECIPE_SHA == verified["recipe_sha256"] == owner["deriver_sha256"]
+            and verified["state"] == "recipe_verified" and platform == "aarch64-linux"
+            and len(cached_owners) == 1 and all(cached_owners[0][field] == owner[field] for field in ("id", "name", "version", "store_path"))
+            and outputs["out"][0] == owner["store_path"] and dependencies.get(RECIPE) == ["out"]
+            and coord["declared_paths"](coord["attributes"](env)) == [SOURCE], "GMP owner recipe or selected source input differs")
 
 
 def checked_recipe(raw, coord, reader, fetchurl):
@@ -128,6 +138,8 @@ def collect(evidence, archive):
     fetchurl = cache["load_reviewed"](parent / "P0-05-postgres-recovered-recursive-notices" / "verify.py", FETCHZIP_TOOL)
     owners = tools["locked_json"](parent / "P0-05-postgres-resolved-cache-sources" / "verification.json", RESOLVED)
     selected = checked_owner(owners)
+    owner_files, owner_rows = owner["recovered_recipes"](parent, cache, coord, tools, reader)
+    checked_owner_recipe(owner_files[OWNER_RECIPE], owner_rows[OWNER_RECIPE], selected, coord, reader)
     recipes = prior["authenticated_dependencies"](parent, cache, coord, tools, reader)
     checked_recipe(recipes[RECIPE], coord, reader, fetchurl)
     probe = tools["locked_json"](evidence / "observation.json", OBSERVATION)
@@ -143,6 +155,7 @@ def collect(evidence, archive):
             "previous_notice_archive_sha256": PREVIOUS_NOTICES, "observation_sha256": OBSERVATION,
             "source_coordinate_status": FIXED_SCOPE["state"], "source": SOURCE, "source_sha256": SOURCE_SHA,
             "recovered_owner": selected, "recovered_source_recipe": RECIPE, "recovered_source_recipe_sha256": RECIPE_SHA,
+            "owner_source_binding": {"declared_path": SOURCE, "source_derivation": RECIPE, "selected_output": "out"},
             "previous_owners": previous["owners"], "previous_source_recipe": OLD_RECIPE,
             "declared_origins": [GNU_MIRROR, FTP_FALLBACK], "verified_https_observation": probe, "notices": previous["notices"]}
 
