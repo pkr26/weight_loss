@@ -5,9 +5,11 @@ import gzip
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import tarfile
 import tempfile
 import xml.etree.ElementTree as ET
 import zlib
@@ -19,6 +21,7 @@ SEALED_PLAN = "4f89cff93768268924f578fc6410d111c17f8d645fc43f014a891ce3ab98ed7a"
 SEALED_REPORT = "0f633c68e0a44b71ec1f0181f580c4dd73afcc0b15a12026f3e63684c9db208e"
 SEALED_RECONCILIATION = "784f8840ec224109f601e3511762f1aa6b1aab4abd98325d673d1ef72cef48b5"
 CAPTURE = "26494b2344c7ea00ee79bf4af6269448042ffb1335e5a8794d552e84611d8750"
+TEMPLATE = "af6fa101e860b9f04840bfa6959efdd8e8bd7e8edc638dd6768a83bc5dab832c"
 KIT = "b838653c3eb201e012127d945a236dddfd991c6f034eab69aca792d77ba08be3"
 MAX_JSON = 2 * 1024 * 1024
 TARGET = "NavigationStudyUITests"
@@ -154,12 +157,20 @@ def replan(kit, run, full):
             "Fresh full plan does not reproduce the exact resolved fallback configuration")
 
 
+def verified(reply, full, count):
+    require(reply["valid"] is True and reply["compatibility"] == "match" and reply["planID"] == full["planID"]
+            and type(reply["mutationCount"]) is int and reply["mutationCount"] == count
+            and all(reply[name] == [] for name in ("anchorViolations", "idViolations", "missingFiles")), "Fallback plan verification did not close")
+
+
 def prepare(run, repository, kit, evidence):
     require(run == run.resolve(strict=True) and repository == repository.resolve(strict=True)
             and kit == kit.resolve(strict=True), "Fallback inputs require direct absolute paths")
     require(sha256(read(kit, 128 * 1024 * 1024)).hexdigest() == KIT, "Expected the pinned MutantKit executable")
-    require(not (run / "fallback-plan.json").exists(), "Fallback plan already exists")
+    path = run / "fallback-plan.json"
+    require(not os.path.lexists(path), "Fallback plan already exists")
     template = read(evidence.parent / "config" / "mutation-plan.P0-native-fallback.yml")
+    require(sha256(template).hexdigest() == TEMPLATE, "Changed reviewed fallback configuration template")
     seed = read(run / "seed-device.txt").decode().strip()
     require(re.fullmatch(r"[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}", seed)
             and template.count(b"__P0_SIMULATOR_UDID__") == 1, "Fallback seed or template differs")
@@ -181,17 +192,18 @@ def prepare(run, repository, kit, evidence):
     require(full["projectRoot"] == str(run / "Navigation"), "Fresh plan source location differs")
     replan(kit, run, full)
     fresh = command(kit, run, "verify", full_path)
+    verified(fresh, full, 67)
     subset, work_unit, identifiers = derive(original, seal, record, full)
-    path = run / "fallback-plan.json"
-    digest = write(path, subset)
-    scoped = command(kit, run, "verify", path)
-    for reply, count in ((fresh, 67), (scoped, len(POINTS))):
-        require(reply["valid"] is True and reply["compatibility"] == "match" and reply["planID"] == full["planID"]
-                and type(reply["mutationCount"]) is int and reply["mutationCount"] == count
-                and all(reply[name] == [] for name in ("anchorViolations", "idViolations", "missingFiles")), "Fallback plan verification did not close")
+    with tempfile.TemporaryDirectory(dir=run) as staging:
+        staged = Path(staging) / path.name
+        digest = write(staged, subset)
+        scoped = command(kit, run, "verify", staged)
+        verified(scoped, full, len(POINTS))
+        os.link(staged, path)
     return {"sealed_plan_sha256": SEALED_PLAN, "sealed_report_sha256": SEALED_REPORT,
             "frozen_revision": REVISION, "frozen_native_tree": NATIVE_TREE, "frozen_files": source,
-            "resolved_config_sha256": sha256(config).hexdigest(), "full_plan_sha256": sha256(full_raw).hexdigest(),
+            "config_template_sha256": TEMPLATE, "resolved_config_sha256": sha256(config).hexdigest(),
+            "full_plan_sha256": sha256(full_raw).hexdigest(),
             "fallback_plan_sha256": digest, "plan_id": full["planID"], "work_unit_id": work_unit,
             "configuration_verification": validate, "full_verification": fresh, "fallback_verification": scoped, "original_outcomes": POINTS,
             "ordered_ids": identifiers, "declared_debug_tests": methods, "seed": seed, "admitted_outcomes": 0, "phase_score": None}
@@ -206,7 +218,8 @@ def main():
     try:
         result = prepare(args.run, args.repository, args.mutantkit, Path(__file__).resolve().parents[1])
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
-    except (OSError, EOFError, KeyError, TypeError, AttributeError, ValueError, ET.ParseError, zlib.error, subprocess.SubprocessError) as error:
+    except (OSError, EOFError, KeyError, TypeError, AttributeError, ValueError, ET.ParseError, tarfile.TarError,
+            zlib.error, subprocess.SubprocessError) as error:
         parser.exit(1, f"{error}\n")
 
 

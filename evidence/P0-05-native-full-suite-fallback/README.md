@@ -11,6 +11,8 @@ unit. The report lists each unchanged original outcome.
 
 The expected pinned warning records the absence of an explicit test target.
 The checked Debug scheme defines the sole target and no test selectors.
-The full and projected plans passed the pinned verifier. No fallback mutation
+The selector binds the reviewed YAML template before validating the rendered
+configuration. It publishes the projected plan after both verifier checks pass.
+No fallback mutation
 or runtime assertion is admitted by this preflight.
 [Task acceptance](../../docs/tasks/P0-05-native-full-suite-fallback.md)
