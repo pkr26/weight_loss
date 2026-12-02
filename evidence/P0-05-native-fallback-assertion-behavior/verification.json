@@ -1,0 +1,1813 @@
+{
+  "admitted_mutant_outcomes": 0,
+  "bound_stock_passes": 29,
+  "causal_source_references": {
+    "NativeUITests/NavigationStudyUITests.swift": [
+      {
+        "line": 872,
+        "text": "try tapStudyIdentityClear(in: app)"
+      },
+      {
+        "line": 873,
+        "text": "try tapIdentityAction(\"study.identity.confirm\", in: app)"
+      },
+      {
+        "line": 947,
+        "text": "private func tapIdentityAction(_ identifier: String, in app: XCUIApplication) throws {"
+      },
+      {
+        "line": 948,
+        "text": "let review = app.sheets[\"Review synthetic identity clear\"].firstMatch"
+      },
+      {
+        "line": 949,
+        "text": "let buttons = review.buttons.matching(identifier: identifier)"
+      },
+      {
+        "line": 953,
+        "text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")"
+      },
+      {
+        "line": 960,
+        "text": "private func tapStudyIdentityClear(in app: XCUIApplication) throws {"
+      },
+      {
+        "line": 961,
+        "text": "let identifier = \"study.clearIdentity\""
+      },
+      {
+        "line": 962,
+        "text": "let button = app.buttons[identifier]"
+      },
+      {
+        "line": 963,
+        "text": "try reveal(button, in: app, minimumVisibleHeight: 44)"
+      },
+      {
+        "line": 964,
+        "text": "let scroll = app.scrollViews.containing(.button, identifier: identifier).firstMatch"
+      }
+    ],
+    "Sources/NavigationUI/NavigationStudyView.swift": [
+      {
+        "line": 39,
+        "text": "func requestIdentityClear() {"
+      },
+      {
+        "line": 40,
+        "text": "identityClearReview = true"
+      },
+      {
+        "line": 228,
+        "text": ".confirmationDialog(\"Review synthetic identity clear\", isPresented: Binding("
+      },
+      {
+        "line": 229,
+        "text": "get: { session.identityClearReview },"
+      },
+      {
+        "line": 236,
+        "text": "Button(\"Confirm clear sample memory and reset UI receipt\", role: .destructive) { session.confirmIdentityClear() }"
+      },
+      {
+        "line": 237,
+        "text": ".accessibilityIdentifier(\"study.identity.confirm\")"
+      },
+      {
+        "line": 312,
+        "text": "Button(\"Switch sample identity \u00b7 review clear and UI receipt reset\", role: .destructive) { session.requestIdentityClear() }"
+      },
+      {
+        "line": 313,
+        "text": ".accessibilityIdentifier(\"study.clearIdentity\")"
+      }
+    ]
+  },
+  "confirmation": {
+    "control_declared_bundle": "file:///Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/prd_402bf7ac4120860a4dcd/.mutantkit/Results/mut_02753abeb94e1c22.xcresult",
+    "control_destination": "A9DE0DDD-88F6-48E7-AB28-143A7A341F22",
+    "pristine_control_passes": 29,
+    "repeat_declared_bundle": "file:///Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/prd_4b77618aa55ad726a9bc/.mutantkit/Results/mut_02753abeb94e1c22.xcresult",
+    "repeat_destination": "A9DE0DDD-88F6-48E7-AB28-143A7A341F22",
+    "repeat_failing_methods": [
+      "NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()",
+      "NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()",
+      "NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()",
+      "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()",
+      "NavigationStudyUITests/NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt()",
+      "NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts()",
+      "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage()",
+      "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved()",
+      "NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()",
+      "NavigationStudyUITests/NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage()",
+      "NavigationStudyUITests/NavigationStudyUITests/testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()",
+      "NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()",
+      "NavigationStudyUITests/NavigationStudyUITests/testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()",
+      "NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery()"
+    ],
+    "repeat_test_duration_seconds": 812.2660000324249,
+    "storage": "sealed_typed_observations"
+  },
+  "frozen_revision": "20575840daedb99fd160d3f7749888261ead332a",
+  "frozen_test_source_hash": "sha256:0e89f1defa81cbb871cf26433d73a7c025ad7db46671fe3235dc878ebdfa92d3",
+  "frozen_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "id": "mut_02753abeb94e1c22",
+  "phase_score": null,
+  "plan_id": "plan_a4155cb1b0d67fc3",
+  "primary_method_observations": {
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 602,
+            "name": "NavigationStudyUITests.testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 601,
+            "name": "$defer #1 () in NavigationStudyUITests.testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 601,
+            "name": "$defer #1 () in NavigationStudyUITests.testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 601,
+            "name": "$defer #1 () in NavigationStudyUITests.testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()"
+          }
+        ]
+      ],
+      "detail_sha256": "dd86bcd7141258ebbb1ab715a42bdedb7387085435c265a15ec71532fdb3bf75",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 602,
+          "name": "NavigationStudyUITests.testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 577,
+            "name": "NavigationStudyUITests.testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 576,
+            "name": "$defer #1 () in NavigationStudyUITests.testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 576,
+            "name": "$defer #1 () in NavigationStudyUITests.testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 576,
+            "name": "$defer #1 () in NavigationStudyUITests.testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()"
+          }
+        ]
+      ],
+      "detail_sha256": "c5d30c0bc91429860c361e63e61420800ac8dd0659acadd4a14e1fccb5a93073",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 577,
+          "name": "NavigationStudyUITests.testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 803,
+            "name": "NavigationStudyUITests.testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 802,
+            "name": "$defer #1 () in NavigationStudyUITests.testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 802,
+            "name": "$defer #1 () in NavigationStudyUITests.testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 802,
+            "name": "$defer #1 () in NavigationStudyUITests.testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()"
+          }
+        ]
+      ],
+      "detail_sha256": "02184fa62981752be5a07799b0d32adbc22ae11db40ffd256960795faa35ba11",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 803,
+          "name": "NavigationStudyUITests.testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 722,
+            "name": "NavigationStudyUITests.testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 721,
+            "name": "$defer #1 () in NavigationStudyUITests.testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 721,
+            "name": "$defer #1 () in NavigationStudyUITests.testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 721,
+            "name": "$defer #1 () in NavigationStudyUITests.testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          }
+        ]
+      ],
+      "detail_sha256": "24071cf20c8a6eb314ed3726e2bb196194eed9ba12adaedc12afc7bfeeb21157",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 722,
+          "name": "NavigationStudyUITests.testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 747,
+            "name": "NavigationStudyUITests.testExploreAndMeShowTheSameOriginalStudyAttempt()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 746,
+            "name": "$defer #1 () in NavigationStudyUITests.testExploreAndMeShowTheSameOriginalStudyAttempt()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 746,
+            "name": "$defer #1 () in NavigationStudyUITests.testExploreAndMeShowTheSameOriginalStudyAttempt()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 746,
+            "name": "$defer #1 () in NavigationStudyUITests.testExploreAndMeShowTheSameOriginalStudyAttempt()"
+          }
+        ]
+      ],
+      "detail_sha256": "37289dbb2ce7bd92bf9992552f25484e002383436d9d24163eb0863281f1391e",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 747,
+          "name": "NavigationStudyUITests.testExploreAndMeShowTheSameOriginalStudyAttempt()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 248,
+            "name": "NavigationStudyUITests.testFoodAndMedicationEditorsIdentifyTheirDrafts()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 247,
+            "name": "$defer #1 () in NavigationStudyUITests.testFoodAndMedicationEditorsIdentifyTheirDrafts()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 247,
+            "name": "$defer #1 () in NavigationStudyUITests.testFoodAndMedicationEditorsIdentifyTheirDrafts()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 247,
+            "name": "$defer #1 () in NavigationStudyUITests.testFoodAndMedicationEditorsIdentifyTheirDrafts()"
+          }
+        ]
+      ],
+      "detail_sha256": "0afbb2b10eb124fa301aa9afe00c25662ad933c00c0b1c93f4251b3d1693da1a",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 248,
+          "name": "NavigationStudyUITests.testFoodAndMedicationEditorsIdentifyTheirDrafts()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 473,
+            "name": "NavigationStudyUITests.testFoodDraftReviewExplainsFoodNavigationAndStorage()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 472,
+            "name": "$defer #1 () in NavigationStudyUITests.testFoodDraftReviewExplainsFoodNavigationAndStorage()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 472,
+            "name": "$defer #1 () in NavigationStudyUITests.testFoodDraftReviewExplainsFoodNavigationAndStorage()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 472,
+            "name": "$defer #1 () in NavigationStudyUITests.testFoodDraftReviewExplainsFoodNavigationAndStorage()"
+          }
+        ]
+      ],
+      "detail_sha256": "1a7c80e4c836fb2eb110fc6a464b2d7c6aa56421480862569c1da218236067ad",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 473,
+          "name": "NavigationStudyUITests.testFoodDraftReviewExplainsFoodNavigationAndStorage()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 275,
+            "name": "NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 274,
+            "name": "$defer #1 () in NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 274,
+            "name": "$defer #1 () in NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 274,
+            "name": "$defer #1 () in NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()"
+          }
+        ]
+      ],
+      "detail_sha256": "6302f1f277f7aa84153c08edccebbbe5516ab74347b92a3c5630baef5edeed5f",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 275,
+          "name": "NavigationStudyUITests.testFoodDraftStatusDistinguishesRetainedAndSessionSaved()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 764,
+            "name": "NavigationStudyUITests.testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 763,
+            "name": "$defer #1 () in NavigationStudyUITests.testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 763,
+            "name": "$defer #1 () in NavigationStudyUITests.testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 763,
+            "name": "$defer #1 () in NavigationStudyUITests.testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()"
+          }
+        ]
+      ],
+      "detail_sha256": "b6f4517c375accdd4ff1e6a34f9ded00f752d6de23420288f2555fd76310a958",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 764,
+          "name": "NavigationStudyUITests.testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 508,
+            "name": "NavigationStudyUITests.testMedicationDraftReviewExplainsMedsRemovalAndStorage()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 507,
+            "name": "$defer #1 () in NavigationStudyUITests.testMedicationDraftReviewExplainsMedsRemovalAndStorage()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 507,
+            "name": "$defer #1 () in NavigationStudyUITests.testMedicationDraftReviewExplainsMedsRemovalAndStorage()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 507,
+            "name": "$defer #1 () in NavigationStudyUITests.testMedicationDraftReviewExplainsMedsRemovalAndStorage()"
+          }
+        ]
+      ],
+      "detail_sha256": "fe151313df16f03188053fb4b38d00f0ebc86af27da2de9ddc9fd4a9ca7177bb",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 508,
+          "name": "NavigationStudyUITests.testMedicationDraftReviewExplainsMedsRemovalAndStorage()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 676,
+            "name": "NavigationStudyUITests.testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 675,
+            "name": "$defer #1 () in NavigationStudyUITests.testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 675,
+            "name": "$defer #1 () in NavigationStudyUITests.testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 675,
+            "name": "$defer #1 () in NavigationStudyUITests.testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()"
+          }
+        ]
+      ],
+      "detail_sha256": "f20fad9d8af507f4c0e65e485f1c9adcd7e8e05d00cc8844f7f1abbcf30831a1",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 676,
+          "name": "NavigationStudyUITests.testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 626,
+            "name": "NavigationStudyUITests.testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 625,
+            "name": "$defer #1 () in NavigationStudyUITests.testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 625,
+            "name": "$defer #1 () in NavigationStudyUITests.testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 625,
+            "name": "$defer #1 () in NavigationStudyUITests.testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()"
+          }
+        ]
+      ],
+      "detail_sha256": "0be325a1a6d4096cc72024815ac174ca66888df8511baf09f9e04e8a36c71d2f",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 626,
+          "name": "NavigationStudyUITests.testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 656,
+            "name": "NavigationStudyUITests.testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 655,
+            "name": "$defer #1 () in NavigationStudyUITests.testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 655,
+            "name": "$defer #1 () in NavigationStudyUITests.testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 655,
+            "name": "$defer #1 () in NavigationStudyUITests.testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()"
+          }
+        ]
+      ],
+      "detail_sha256": "02fda0afb658bc61c5b0f9193cc73e59faba6750de5ea8eecee0ae0659fd6719",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 656,
+          "name": "NavigationStudyUITests.testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()"
+        }
+      ]
+    },
+    "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery": {
+      "all_failure_traces": [
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "try resetStudy(app)",
+            "line": 829,
+            "name": "NavigationStudyUITests.testUnavailableLearningShowsReviewTruthAndManualEndRecovery()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "failed - Expected hittable identity review action: study.identity.confirm"
+          },
+          {
+            "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+            "line": 953,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 828,
+            "name": "$defer #1 () in NavigationStudyUITests.testUnavailableLearningShowsReviewTruthAndManualEndRecovery()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "failed - Visible study-only receipt cleanup did not confirm reset"
+          },
+          {
+            "frozen_source_text": "catch { XCTFail(\"Visible study-only receipt cleanup did not confirm reset\") }",
+            "line": 892,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 828,
+            "name": "$defer #1 () in NavigationStudyUITests.testUnavailableLearningShowsReviewTruthAndManualEndRecovery()"
+          }
+        ],
+        [
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "failed: caught error: \"unavailable\""
+          },
+          {
+            "frozen_source_text": "throw MissingControl.unavailable",
+            "line": 954,
+            "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+          },
+          {
+            "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+            "line": 873,
+            "name": "NavigationStudyUITests.resetStudy(_:)"
+          },
+          {
+            "frozen_source_text": "do { try resetStudy(app) }",
+            "line": 891,
+            "name": "NavigationStudyUITests.finishStudy(_:)"
+          },
+          {
+            "frozen_source_text": "defer { finishStudy(app) }",
+            "line": 828,
+            "name": "$defer #1 () in NavigationStudyUITests.testUnavailableLearningShowsReviewTruthAndManualEndRecovery()"
+          }
+        ]
+      ],
+      "detail_sha256": "736e1eec8f772a32560025f737d42bf8f86565a5d5e2e02c6b1f3b7aa9b424ff",
+      "direct_failure_trace": [
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "failed - Expected hittable identity review action: study.identity.confirm"
+        },
+        {
+          "frozen_source_text": "XCTFail(\"Expected hittable identity review action: \\(identifier)\")",
+          "line": 953,
+          "name": "NavigationStudyUITests.tapIdentityAction(_:in:)"
+        },
+        {
+          "frozen_source_text": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+          "line": 873,
+          "name": "NavigationStudyUITests.resetStudy(_:)"
+        },
+        {
+          "frozen_source_text": "try resetStudy(app)",
+          "line": 829,
+          "name": "NavigationStudyUITests.testUnavailableLearningShowsReviewTruthAndManualEndRecovery()"
+        }
+      ]
+    }
+  },
+  "primary_test_duration_seconds": 814.8550000190735,
+  "run_id": "5d1a03f2-6ee8-400b-a4f1-8be9df862f8b",
+  "sealed_observation_hash": "sha256:62ece396836ecc69c905d5137c12967da9f9b9de4587f0984654c48c14b80359",
+  "source_mutation": {
+    "build_product_hash": "sha256:4aef6eb4f457ee4766f8ea34e9b19b5c89f33e06156109e7644990d78348b0e8",
+    "end": 1377,
+    "file": "Sources/NavigationUI/NavigationStudyView.swift",
+    "line": 40,
+    "original": "true",
+    "replacement": "false",
+    "source_after_hash": "sha256:6577bf4b7a87873e4d5af7d31799a25339d1f1fd5688bcb4f1adaf4234a8935d",
+    "source_before_hash": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+    "start": 1373
+  }
+}
