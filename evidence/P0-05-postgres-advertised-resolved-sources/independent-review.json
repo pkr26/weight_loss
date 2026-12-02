@@ -1,0 +1,94 @@
+{
+  "checks": {
+    "final_type_path_and_partial_controls": {
+      "current_activity_int": "Candidate owner or recipe differs after direct dependency verification",
+      "current_inactive": "Candidate owner or recipe differs after direct dependency verification",
+      "current_membership_int": "Candidate source image membership must be Boolean",
+      "different_declared_path": "Candidate declared source inventory changed",
+      "different_membership": "Candidate declared source inventory changed",
+      "duplicate_source_path": "Candidate declared source inventory changed",
+      "inherited_nonnull_owner": "Candidate owner or recipe differs after direct dependency verification",
+      "partial_state_remains_visible": true,
+      "prior_activity_int": "Candidate owner or recipe differs after direct dependency verification",
+      "prior_inactive": "Candidate owner or recipe differs after direct dependency verification",
+      "prior_membership_int": "Candidate source image membership must be Boolean"
+    },
+    "frozen_full_cli_byte_match": true,
+    "git_diff_check_clean": true,
+    "independent_locked_image_and_recipe_inventory": {
+      "active_null_registered_owners": 41,
+      "candidate_owner_links": 243,
+      "distinct_declared_paths": 39,
+      "distinct_usable_paths": 38,
+      "independent_branch_controls": {
+        "changed_hash_cross_report": "Candidate source conflicts with a reviewed source content identity",
+        "collision_with_registry_path": "Verified direct dependency union differs",
+        "missing_owner_association": "Verified direct dependency union differs",
+        "same_key_same_size_bad_recipe": "rejected",
+        "same_key_wrong_byte_size": "rejected",
+        "unverified_direct_recipe_state": "rejected",
+        "valid_hash_no_safe_origin_kept_separate": true
+      },
+      "new_paths_by_mode": {
+        "flat": 5,
+        "recursive": 20
+      },
+      "new_usable_paths": 25,
+      "recipe_corpus": {
+        "advertised": 40,
+        "advertised_direct": 126,
+        "cached_direct_dependency": 52,
+        "cached_owner": 25,
+        "locked_image": 5847
+      },
+      "registry_rows": 6677,
+      "shared_fixed_paths": 13,
+      "unsupported_fixed_nss": [
+        {
+          "original_mode": "",
+          "owner": "54bbf5e1b026e34e",
+          "source_path": "/nix/store/474wql030ic28yyj0srcrlvriym55yii-nss-cacert-certdata-3.117",
+          "source_recipe": "/nix/store/sjn3zxwidnyi6swr9gsp0shjjsgsh0h6-nss-cacert-certdata-3.117.drv"
+        }
+      ],
+      "usable_associations": 40
+    },
+    "typed_scope_controls": {
+      "integer_current_copy_layer_indicator": {
+        "diagnostic": "Candidate source image membership must be Boolean",
+        "result": "rejected"
+      },
+      "truthy_integer_in_prior_active_profile": {
+        "diagnostic": "Candidate owner or recipe differs after direct dependency verification",
+        "result": "rejected"
+      }
+    }
+  },
+  "component": "P0-05-postgres-advertised-resolved-sources",
+  "evidence_scope": [
+    "Authenticated recipe declarations and registry NULL ownership states were independently reconstructed from exact archived data.",
+    "All 41 direct graphs reconcile, including the NSS certificate data declaration with unsupported fixed hash.",
+    "Input-addressed candidate declarations, source-byte authenticity, build and license attribution are separate evidence."
+  ],
+  "findings": [],
+  "git_tree": "9efa3ddf9979ce17d80824d5cc415fd93a3095b3",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-resolved-sources-sealedreview.qmxs46vT/replay.json",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-resolved-sources-finalreview.8tiG5j7s/independent-code-review.json",
+    "sha256": "e2b25fba2af96bf5f5d639a45f04bf4a4c5f64c5005e06024d54e1ff9c719e28"
+  },
+  "reviewed_at_utc": "2026-12-02T04:16:27.878599+00:00",
+  "revision": "99dca305abca1a6bf5cb8fa32bab3c6298082cb0",
+  "role": "independent_code_review",
+  "sha256": {
+    "exact-source-state-probes.json": "c5e910ebc80c2251a3097cb00091b992266dd42774d056edd87fcc67feb13cb0",
+    "exact-source-state-probes.py": "086050b4d789a66b1172e693f70994af4bfdba0d5e002a567fef6fdfcf3d88e4",
+    "final-type-and-partial-controls.json": "ad59a7918f73d30ebd1ef503bb670c5b45956c2f9c6bcb18fc1c56352ad3af4b",
+    "final-type-and-partial-controls.py": "86c45ba723c78807797b516effbda5d1c5a3afa1212b52c39a5902800c09d51d",
+    "independent-inventory.json": "50e0d6d4936b4d62d5928115d63923e5dff85b4d59a63b329922ab546b231b68",
+    "independent-inventory.py": "bd07fbd5b61fb3d6f9ed75a40f9c06aa2df95faa49de0816a588deb8f032146f",
+    "verification.json": "d7f06a35daae4ea5520af2a25d3cf8da86e09bb4f1f8309f344aa179a02ce369",
+    "verify.py": "1313f886ae680fa17ab791f1904e599eaf892dc50af638b75a6d9644854a6496"
+  },
+  "verdict": "GREEN"
+}
