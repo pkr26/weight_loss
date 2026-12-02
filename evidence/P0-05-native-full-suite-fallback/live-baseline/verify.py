@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import subprocess
 import tarfile
 import tempfile
@@ -70,6 +71,24 @@ def verify_start(run, kit, selection, snapshot, paths, planner):
     return startup
 
 
+def verify_capture_prefix(run, snapshot, capture, runtime):
+    marker = snapshot["progress_receipt"]
+    length = marker["log_prefix_bytes"]
+    require(type(length) is int and 0 < length <= 2 * 1024 * 1024, "The captured progress prefix length differs")
+    log = capture["direct_file"](run / "campaign.log")
+    with log.open("rb", buffering=0) as stream:
+        prefix = stream.read(length)
+    require(len(prefix) == length and sha256(prefix).hexdigest() == marker["log_prefix_sha256"],
+            "The retained progress prefix differs")
+    match = runtime["PROGRESS"].search(prefix)
+    require(match is not None and match.end() == length
+            and type(marker["completed_candidates_at_marker"]) is int and marker["completed_candidates_at_marker"] == 1
+            and tuple(int(value or b"0") for value in match.groups()[:2]) == (1, 13)
+            and sum(int(value or b"0") for value in match.groups()[2:]) == 1
+            and len(re.findall(rb"^mutants \[", prefix, re.MULTILINE)) == 1
+            and match[0].decode().rstrip("\n") == marker["line"], "The first captured candidate progress marker differs")
+
+
 def collect(run, kit):
     runtime = reviewed(f"{FALLBACK}/runtime.py")
     binder = reviewed(BINDER)
@@ -96,7 +115,7 @@ def collect(run, kit):
             and snapshot["terminal_binding_pending"] is True and [point["id"] for point in plan["mutations"]] == selection["ordered_ids"],
             "The retained baseline differs from the reviewed eight-point inputs")
     startup = verify_start(run, kit, selection, snapshot, binder["expected_workspace"](run, capture), planner)
-    binder["verify_progress"](run, snapshot, planner, runtime)
+    verify_capture_prefix(run, snapshot, capture, runtime)
     methods = capture["declared_methods"](run)
     require(methods == set(selection["declared_debug_tests"]) and len(methods) == 29, "The frozen stock test roster differs")
 
@@ -130,7 +149,7 @@ def collect(run, kit):
             and inputs == binder["hash_files"](run, binder["CAPTURE_INPUTS"], capture)
             and result_files == capture["tree_files"](bundle) and product_files == capture["tree_files"](products),
             "The retained baseline or its inputs changed during replay")
-    binder["verify_progress"](run, snapshot, planner, runtime)
+    verify_capture_prefix(run, snapshot, capture, runtime)
     return {
         "plan_id": selection["plan_id"], "work_unit_id": selection["work_unit_id"], "frozen_revision": revision,
         "frozen_native_tree": selection["frozen_native_tree"], "capture_sha256": CAPTURE, "startup_sha256": PINS[STARTUP],

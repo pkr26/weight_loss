@@ -11,7 +11,8 @@ candidate progress receipt.
 
 Run this command from the repository root with the original campaign
 directory and pinned MutantKit binary. The verifier reads the retained
-copy, frozen inputs and outer launch receipts.
+copy, frozen inputs, outer launch receipts and the captured console
+prefix.
 
 ```sh
 python3 -B evidence/P0-05-native-full-suite-fallback/live-baseline/verify.py \
