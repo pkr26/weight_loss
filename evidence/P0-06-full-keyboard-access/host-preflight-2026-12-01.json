@@ -1,0 +1,36 @@
+{
+  "observed_at_utc": "2026-12-02T05:26:42Z",
+  "local_date": "2026-12-01",
+  "timezone": "America/Phoenix",
+  "xcode": {
+    "version": "27.2",
+    "build": "27B52"
+  },
+  "command_environment_process": {
+    "accessibility_control_granted": false,
+    "event_post_granted": false,
+    "simulator_or_device_hub_gui_count": 0
+  },
+  "simctl_io_help": {
+    "operations": [
+      "enumerate",
+      "poll",
+      "recordVideo",
+      "screenshot",
+      "screenConfig"
+    ],
+    "documented_keyboard_input_operation": false
+  },
+  "commands": [
+    [
+      "/usr/bin/swift",
+      "-e",
+      "import ApplicationServices; import CoreGraphics; import AppKit; print(\"accessibility_control_granted=\\(AXIsProcessTrusted())\"); print(\"event_post_granted=\\(CGPreflightPostEventAccess())\"); print(\"simulator_gui_count=\\(NSWorkspace.shared.runningApplications.filter { $0.bundleIdentifier?.lowercased().contains(\"iphonesimulator\") == true || $0.localizedName == \"Device Hub\" }.count)\")"
+    ],
+    ["xcrun", "simctl", "help", "io"],
+    ["xcodebuild", "-version"]
+  ],
+  "simulator_full_keyboard_access_result": "unverified",
+  "physical_assistive_input_result": "deferred_to_P10-03",
+  "host_requirement": "An interactive Device Hub session with Simulate Hardware Keyboard enabled and observable stock keyboard focus is required before the simulator route can be evaluated."
+}

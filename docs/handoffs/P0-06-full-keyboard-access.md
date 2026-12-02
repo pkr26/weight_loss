@@ -29,6 +29,13 @@ Hub with simulated hardware keyboard enabled and observable stock focus
 movement before replaying the study route. Physical input remains at
 P10-03. [Keyboard runbook](../tasks/P0-06-full-keyboard-access.md)
 
+On December 1 at 22:26 MST, a fresh host check confirmed that the command
+process lacked accessibility control and event posting access. The
+check found no Simulator or Device Hub GUI process and no documented
+keyboard input operation in `simctl io`. Simulator traversal and End
+activation remain unverified.
+[Read-only host preflight](../../evidence/P0-06-full-keyboard-access/host-preflight-2026-12-01.json)
+
 All four independent probes produced the stock, enabled and restored
 switch attachments and released their owned simulators. The three
 negative probes returned the expected XCTest failures. The first also
