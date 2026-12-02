@@ -1,0 +1,18 @@
+warning: tests.targets: No explicit test target is configured; xcodebuild may execute every test target in the scheme.
+Project: xcodeProject — mutantkit.yml sets project.kind to xcodeProject.
+Simulator ready (alreadyBooted): P0 Full Suite Fallback UxcudKR1.
+Simulator pool: 2 worker slot(s) ready (1 clone(s) of P0 Full Suite Fallback UxcudKR1).
+Could not fingerprint the project state (fatal: not a git repository (or any of the parent directories): .git). Checkpoint resume needs git to prove nothing changed since a checkpoint was written; without it, resuming would risk reusing a stale result, so this run will not resume from any existing checkpoint.
+Sandboxes: APFS clone (copy-on-write)
+Running 8 mutant(s) with 2 worker(s)…
+
+mutants [1/8] 13% — elapsed 1h29m, ETA ~10h24m — killed 1, survived 0
+mutants [2/8] 25% — elapsed 1h29m, ETA ~4h27m — killed 1, survived 0, unstable 1
+mutants [3/8] 38% — elapsed 1h54m, ETA ~3h10m — killed 1, survived 1, unstable 1
+mutants [4/8] 50% — elapsed 1h54m, ETA ~1h54m — killed 1, survived 2, unstable 1
+mutants [5/8] 63% — elapsed 2h21m, ETA ~1h25m — killed 1, survived 3, unstable 1
+mutants [6/8] 75% — elapsed 2h22m, ETA ~47m27s — killed 1, survived 4, unstable 1
+mutants [7/8] 88% — elapsed 3h15m, ETA ~27m57s — killed 1, survived 4, unstable 2
+mutants [8/8] 100% — elapsed 3h38m, ETA ~0s — killed 1, survived 4, unstable 3
+Evidence archive: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/evidence/5d1a03f2-6ee8-400b-a4f1-8be9df862f8b (8 observation file(s))
+Wrote /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/results.json

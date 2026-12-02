@@ -1,0 +1,184 @@
+{
+  "checks" : [
+    {
+      "detail" : "8 result(s) present.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "report.results",
+      "status" : "pass"
+    },
+    {
+      "detail" : "planID plan_a4155cb1b0d67fc3 matches the supplied plan.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "plan.identity",
+      "status" : "pass"
+    },
+    {
+      "detail" : "Every planned mutation ID recomputes from its own components (8 checked).",
+      "mutationIDs" : [
+
+      ],
+      "name" : "plan.mutationIDs",
+      "status" : "pass"
+    },
+    {
+      "detail" : "All 8 anchor(s) match the current source under /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "source.anchors",
+      "status" : "pass"
+    },
+    {
+      "detail" : "8 result(s): applying the point to the checkout reproduces the recorded sourceAfterHash and diff.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "evidence.sourceAfter",
+      "status" : "pass"
+    },
+    {
+      "detail" : "8 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "result.identity",
+      "status" : "pass"
+    },
+    {
+      "detail" : "8 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "result.provenance",
+      "status" : "pass"
+    },
+    {
+      "detail" : "8 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "evidence.sourceApplication",
+      "status" : "pass"
+    },
+    {
+      "detail" : "5 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "evidence.activation",
+      "status" : "pass"
+    },
+    {
+      "detail" : "5 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "evidence.buildProduct",
+      "status" : "pass"
+    },
+    {
+      "detail" : "8 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "evidence.sourceDiff",
+      "status" : "pass"
+    },
+    {
+      "detail" : "1 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "evidence.assertionConfirmation",
+      "status" : "pass"
+    },
+    {
+      "detail" : "1 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "evidence.killAttribution",
+      "status" : "pass"
+    },
+    {
+      "detail" : "4 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "evidence.confirmationChain",
+      "status" : "pass"
+    },
+    {
+      "detail" : "Recomputed integrity equals the stored integrity (0 violation(s)).",
+      "mutationIDs" : [
+
+      ],
+      "name" : "integrity.recompute",
+      "status" : "pass"
+    },
+    {
+      "detail" : "Stored score equals MutationScore.tally over the stored outcomes (1 killed, 4 survived, 0 no coverage).",
+      "mutationIDs" : [
+
+      ],
+      "name" : "score.recompute",
+      "status" : "pass"
+    },
+    {
+      "detail" : "Manifest and all 8 observation file(s) match their recorded hashes and this run.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "archive.integrity",
+      "status" : "pass"
+    },
+    {
+      "detail" : "The archive's confirmation policy equals the one derived from the project configuration bound to the plan.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "archive.policy",
+      "status" : "pass"
+    },
+    {
+      "detail" : "8 result(s) consistent.",
+      "mutationIDs" : [
+
+      ],
+      "name" : "tierB.outcome",
+      "status" : "pass"
+    }
+  ],
+  "complete" : true,
+  "failCount" : 0,
+  "fullEvidenceReverified" : true,
+  "notVerifiableCount" : 0,
+  "passCount" : 19,
+  "passed" : true,
+  "planID" : "plan_a4155cb1b0d67fc3",
+  "planSupplied" : true,
+  "resultCount" : 8,
+  "schemaVersion" : 1,
+  "tierAComplete" : true,
+  "tierB" : {
+    "archiveProblemCount" : 0,
+    "currentVerifierVersion" : 19,
+    "matchedCount" : 8,
+    "mismatchedCount" : 0,
+    "notVerifiableCount" : 0,
+    "policy" : {
+      "confirmCrashKills" : true,
+      "confirmTimedOutMutants" : true,
+      "retestKilledMutants" : true
+    },
+    "recordedVerifierVersion" : 19,
+    "reverifiedCount" : 8,
+    "runID" : "5d1a03f2-6ee8-400b-a4f1-8be9df862f8b"
+  },
+  "tierBPerformed" : true,
+  "verifierVersion" : 19
+}

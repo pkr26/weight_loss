@@ -31,3 +31,11 @@ The wrapper retains the engine exit and capture disposition in separate
 receipts.
 [Launch check](launch-preflight/check.json) · [Cold smoke scope](launch-preflight/cold-capture.json) ·
 [Launch and capture acceptance](../../docs/tasks/P0-05-native-fallback-launch.md)
+
+## Terminal evidence
+
+The closed fallback ran all eight points and bound its stock test
+passes to the pristine product digest. The packet preserves each
+earlier outcome alongside its new result and leaves the whole-phase
+score unset.
+[Terminal packet](terminal/README.md)

@@ -1,0 +1,99 @@
+{
+  "plan_id": "plan_a4155cb1b0d67fc3",
+  "terminal_exit": 0,
+  "exported": 1,
+  "unavailable": 0,
+  "rows": {
+    "mut_02753abeb94e1c22": {
+      "archive_path": "mut_02753abeb94e1c22/mut_02753abeb94e1c22.xcresult",
+      "summary_sha256": "aaaefae9fbf2294b244d5e1762c782de351575a94f7947b092b6da88933d3ad0",
+      "engine_failing_tests": [
+        "NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()",
+        "NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()",
+        "NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()",
+        "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()",
+        "NavigationStudyUITests/NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt()",
+        "NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts()",
+        "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage()",
+        "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved()",
+        "NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()",
+        "NavigationStudyUITests/NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage()",
+        "NavigationStudyUITests/NavigationStudyUITests/testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()",
+        "NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()",
+        "NavigationStudyUITests/NavigationStudyUITests/testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()",
+        "NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery()"
+      ],
+      "xcresult_failures": {
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ],
+        "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery": [
+          "failed - Expected hittable identity review action: study.identity.confirm"
+        ]
+      },
+      "assertion_attribution": {
+        "attribution": "standalone",
+        "disposition": "wholeSuiteRan",
+        "failingTests": [
+          "NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()",
+          "NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()",
+          "NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()",
+          "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()",
+          "NavigationStudyUITests/NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt()",
+          "NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts()",
+          "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage()",
+          "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved()",
+          "NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()",
+          "NavigationStudyUITests/NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage()",
+          "NavigationStudyUITests/NavigationStudyUITests/testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()",
+          "NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()",
+          "NavigationStudyUITests/NavigationStudyUITests/testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()",
+          "NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery()"
+        ],
+        "unmatchedFailingTests": []
+      },
+      "source_before_hash": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+      "source_after_hash": "sha256:6577bf4b7a87873e4d5af7d31799a25339d1f1fd5688bcb4f1adaf4234a8935d",
+      "build_product_hash": "sha256:4aef6eb4f457ee4766f8ea34e9b19b5c89f33e06156109e7644990d78348b0e8",
+      "review_questions": [],
+      "admitted": false
+    }
+  },
+  "phase_score": null
+}
