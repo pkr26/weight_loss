@@ -1,0 +1,70 @@
+{
+  "acquisition_sha256": "df24749431d368583f235ad3f6bff891fb2b969744102449548564ffe4e31f99",
+  "actual_nar": {
+    "hash": "sha256:b00b344e25774cafd6b601ef12397628502079bc9665899c45c9b18e99f600c1",
+    "size": 190466784
+  },
+  "candidate_owner": {
+    "active_profile": true,
+    "advertised_recipe": "/nix/store/2msp1s70fwwqa0f4yll2hkvsc2pvjjwv-nss-cacert-3.117.drv",
+    "advertised_recipe_sha256": "5d99f5047e363fca5aab6c6766e128078eea7be9a673e4620d06e7fbb0e2d8ca",
+    "candidate_source_state": "declared_sources_unresolved",
+    "candidate_sources": [
+      {
+        "deriver": "/nix/store/sjn3zxwidnyi6swr9gsp0shjjsgsh0h6-nss-cacert-certdata-3.117.drv",
+        "deriver_sha256": "7f96916fca11a2124e153362d35abeb87b0e65ed953b1d804f4be1e8667f186d",
+        "output": "out",
+        "path": "/nix/store/474wql030ic28yyj0srcrlvriym55yii-nss-cacert-certdata-3.117",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "state": "no_supported_fixed_hash"
+      }
+    ],
+    "id": "54bbf5e1b026e34e",
+    "name": "nss-cacert",
+    "output_declaration": {
+      "hash": "",
+      "hash_algorithm": "",
+      "name": "out"
+    },
+    "registered_deriver": null,
+    "registered_nar_hash": "sha256:37b3f911c357a3a117afa98bdef96e72f6f88047dc30a822658687ec6873ad4b",
+    "reported_by": [
+      "nixos"
+    ],
+    "store_path": "/nix/store/2g4zfwsrkydpisqk3lz42cf9ak2lfvnc-nss-cacert-3.117",
+    "uninspected_direct_dependencies": [],
+    "version": "3.117"
+  },
+  "certificate_data": {
+    "bytes": 1466226,
+    "notice_lines": [
+      2,
+      4
+    ],
+    "sha256": "039132bff5179ce57cec5803ba59fe37abe6d0297aeb538c5af27847f0702517",
+    "source_path": "nss-NSS_3_117_RTM/lib/ckfw/builtins/certdata.txt"
+  },
+  "initial_acquisition_sha256": "2b9a83393c4a2b5aa372be4d38604fc7a32180c132ce29b32603c02f5ba817a3",
+  "notice_archive_sha256": "20930a2ddc7967ca3ae6facdf8852f289d201187972c21f92c826c4c160708bc",
+  "notices": [
+    {
+      "artifact_path": "b00b344e25774cafd6b601ef12397628502079bc9665899c45c9b18e99f600c1/nss-NSS_3_117_RTM/COPYING",
+      "bytes": 18100,
+      "kind": "whole_file",
+      "sha256": "a20c1a32d1f8102432360b42e932869f7c11c7cdbacf9cac554c422132af47f4",
+      "source_path": "nss-NSS_3_117_RTM/COPYING"
+    },
+    {
+      "artifact_path": "b00b344e25774cafd6b601ef12397628502079bc9665899c45c9b18e99f600c1/nss-NSS_3_117_RTM/lib/ckfw/builtins/certdata.txt.license",
+      "bytes": 199,
+      "kind": "verbatim_lines",
+      "sha256": "4761b1897e063dc5abba6f9cf969508e727acb671416c192bbf07972653f231e",
+      "source_path": "nss-NSS_3_117_RTM/lib/ckfw/builtins/certdata.txt"
+    }
+  ],
+  "source_recipe": "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv",
+  "source_recipe_report_sha256": "8b3d1d26abf81e3ce388c179aea03daeeec968ef328b21b7798224d60a6c6d69",
+  "source_store_path": "/nix/store/6f5hzr8ripy2zf6vq6vxmhr8648bc28v-source",
+  "unsigned_alternate_recipe": "/nix/store/72pyn8synfqc7rk1hvpygwk4fdc691ab-source.drv"
+}
