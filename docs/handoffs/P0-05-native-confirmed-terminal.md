@@ -2,9 +2,9 @@
 
 The engine completed plan `plan_baa75f5fa5ec80a6` at 23:17 MST on December
 1, 2026. The frozen Git revision is
-`20575840daedb99fd160d3f7749888261ead332a`. Tier A completed all 19 checks.
-Tier B matched all 67 freshly observed results and confirmed assertion
-retesting was enabled. The engine baseline binds all 29 named passes to
+`20575840daedb99fd160d3f7749888261ead332a`. All 19 verifier checks passed
+with Tier A complete. Tier B matched all 67 freshly observed results and
+confirmed assertion retesting was enabled. The engine baseline binds all 29 named passes to
 the retained stock product digest. Launcher exit and owned simulator
 cleanup both returned `0`.
 [Finished run packet](../../evidence/P0-05-native-confirmed-campaign/terminal/README.md) ·
@@ -25,4 +25,5 @@ survivor rows used selected suites. Run every unproven point against the
 full frozen suite, preserve its earlier outcomes, and inspect named
 assertions before pooling results. No phase score is assigned.
 [Raw engine report](../../evidence/P0-05-native-confirmed-campaign/terminal/results.json.gz) ·
+[Non-kill provenance audit](../../evidence/P0-05-native-confirmed-campaign/terminal/nonkill-provenance.json.gz) ·
 [Native fallback runbook](../tasks/P0-05-native-campaign.md)
