@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "actual_nar": {
+      "hash": "sha256:1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4",
+      "size": 20824848
+    },
+    "cache_deriver_distinctness": {
+      "diagnostic": "Invalid cache origin details",
+      "result": "rejected"
+    },
+    "cached_recorded_recipe_and_release_verified_independently": true,
+    "controls": {
+      "altered_same_length_archive": "Source transport snapshot hash or size differs",
+      "alternate_canonical_cache_deriver": "Invalid cache origin details",
+      "changed_query": "Libxml2 transport observation differs",
+      "changed_redirect_host": "Libxml2 transport observation differs",
+      "inactive_owner": "Libxml2 owner or recipe scope differs",
+      "missing_owner": "Libxml2 owner inventory differs",
+      "nar_size": "Signed cache tree differs from the declared archive",
+      "repinned_unpack_hook": "Libxml2 fetchzip recipe does not match the bounded exception"
+    },
+    "exact_git_archive_replay_matched_report_and_notice": true,
+    "git_diff_check_clean": true,
+    "independent_nar_hash_and_size_match": true,
+    "notice_bytes_checked_against_archive_member": true,
+    "original_origin_state_explicit_in_report": true,
+    "owner_ids": [
+      "41f7ddbb2b9c0fb1",
+      "69ef14eecd2ee9e9",
+      "9743674bd1b90435"
+    ],
+    "raw_narinfo_sha256": "8088f31f6a3458068f8769b2eba9d547728f695eb06d0fc5739085d2468ebe5f",
+    "selected_notice": {
+      "bytes": 1314,
+      "path": "libxml2-v2.15.1/Copyright",
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+    },
+    "signature_results": {
+      "actual": true,
+      "changed_fingerprint": false,
+      "changed_signature": false
+    }
+  },
+  "component": "P0-05-postgres-libxml2-source-exception",
+  "evidence_limits": [
+    "Historical exact requests and bodies were replayed offline without new requests.",
+    "Only the fingerprint store path, NAR hash, NAR size and references are verified by Ed25519.",
+    "The retained archive bytes are the GNOME response. The NixOS descriptor's cache NAR was not fetched.",
+    "Scope is this one recipe, three owners, and one source notice. The phase gate is separate."
+  ],
+  "findings": [],
+  "git_tree": "882d32fee28270a0bd42330f183b9881f093d287",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-libxml2-source-exception-review.xUrtMexz/independent-code-review.json",
+    "sha256": "89d0957217518592b906573d6a566ca2a4734bd993f2e285f4b685ea3f8e3735"
+  },
+  "replay_notice_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-libxml2-source-exception-finalreview.vCJ27C1W/replay-Copyright",
+  "replay_report_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-libxml2-source-exception-finalreview.vCJ27C1W/replay.json",
+  "reviewed_at_utc": "2026-12-02T01:12:30.797908+00:00",
+  "revision": "6aa334da8b3e79b7e781f65c69f4a1ed71ae8970",
+  "role": "independent_code_review",
+  "sha256": {
+    "Copyright": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+    "independent-checks.json": "5d5402250cae50dd02657a249caf4e48ac00c4200471d3bf65e1906a3a6e3874",
+    "independent-checks.py": "c841e7bdcdaffe81785d5b0dd0aca728618c4ca70a605ff6aabe707ef0d740f5",
+    "probes.json": "c6bb2c625aa3ad30fed45e09857d11a3177541c94807a08f362ca2df63e47029",
+    "source.narinfo.gz": "b67494b74e2cb690f61da98ea69439794db47428460fe3f843de8c541ed2f442",
+    "verification.json": "222c8db6d724d2f51a454edfa28c97670d78e924239fa555a28e9ac47cd1bb9f",
+    "verify-local-signatures.swift": "74ae6e243e9507d31275002dc43439232decbc555ef1f3ac1cebc64f56dbb459",
+    "verify.py": "f3cf3f05ad1dff7a3c43f0c194f87f74ec817245098f9437253b1be86b0173e0"
+  },
+  "verdict": "GREEN"
+}

@@ -1,0 +1,121 @@
+{
+  "commands": [
+    "git archive <revision> docs/tasks/P0-05-postgres-libxml2-source-exception.md evidence | tar -xf - -C <private>/frozen",
+    "python3 -I -B -S evidence/P0-05-postgres-libxml2-source-exception/verify.py --archive <retained GitLab body> --notice <private>/Copyright",
+    "cmp <private>/replay.json evidence/P0-05-postgres-libxml2-source-exception/verification.json",
+    "cmp <private>/Copyright evidence/P0-05-postgres-libxml2-source-exception/Copyright",
+    "python3 -I -B -S <private>/cached-derive-crypto.py <private>",
+    "python3 -I -B -S <private>/independent-libxml2.py <private> <acquisition archive root>",
+    "python3 -I -B -S <private>/controls.py <private> <acquisition archive root>"
+  ],
+  "commands_touching_live_native_or_repository_edits": 0,
+  "exact_guard_controls": {
+    "failed": [
+      {
+        "fingerprint_and_signature_unchanged": true,
+        "match": false,
+        "name": "unsigned-cache-deriver-swapped-7mclz9l3b9jc5b8fkw0m6mvcbsgnfrc9-source.drv",
+        "observed": "accepted-with-unchanged-authenticated-fingerprint",
+        "reported_substitution": "/nix/store/7mclz9l3b9jc5b8fkw0m6mvcbsgnfrc9-source.drv"
+      },
+      {
+        "fingerprint_and_signature_unchanged": true,
+        "match": false,
+        "name": "unsigned-cache-deriver-swapped-00000000000000000000000000000000-source.drv",
+        "observed": "accepted-with-unchanged-authenticated-fingerprint",
+        "reported_substitution": "/nix/store/00000000000000000000000000000000-source.drv"
+      }
+    ],
+    "passed": 64,
+    "total": 66
+  },
+  "findings": [
+    "The receipt passed its immutable descriptor byte pin. Direct signed_descriptor testing nonetheless accepted a canonical alternate deriver and a replacement with the image recipe, keeping the same authentic fingerprint and signature and reporting the unsigned substituted metadata.",
+    "The initial report lacked explicit signed fields, original origin inventory status and descriptor HTTP observation."
+  ],
+  "independent_real_checks": {
+    "all_authenticated_prior_dependency_recipes": 52,
+    "facts": {
+      "archive_nar_sha256": "1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4",
+      "archive_nar_size": 20824848,
+      "archive_sha256": "0a5ebf8fa131585748d661ae692503483aff39d9b29b6c4b342cd80d422f246c",
+      "archive_url": "https://gitlab.gnome.org/api/v4/projects/GNOME%2Flibxml2/repository/archive.tar.gz?sha=refs%2Ftags%2Fv2.15.1",
+      "cache_deriver": "az5akmzxgqfjzh1pksm030b77yb1glms-source.drv",
+      "cache_deriver_signed": false,
+      "declared_recipe": "/nix/store/7mclz9l3b9jc5b8fkw0m6mvcbsgnfrc9-source.drv",
+      "descriptor_sha256": "8088f31f6a3458068f8769b2eba9d547728f695eb06d0fc5739085d2468ebe5f",
+      "fingerprint_sha256": "1fa7d6d5498f50f77db0a73b7d444db258e5524b1b6407d0721a3cd392d80ca9",
+      "network_requests": 0,
+      "notice_sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+      "owner_ids": [
+        "41f7ddbb2b9c0fb1",
+        "69ef14eecd2ee9e9",
+        "9743674bd1b90435"
+      ],
+      "redirect_count": 1,
+      "redirect_host": "gitlab.gnome.org",
+      "signed_fields": [
+        "store_path",
+        "nar_hash",
+        "nar_size",
+        "references"
+      ]
+    },
+    "passed": 21,
+    "total": 21
+  },
+  "offline_scope": "The two original request observations were replayed from retained evidence; no GET or cache object download was performed. The recorded redirect is scoped to one redirect, its final host, and a successful archive body. The advertised compressed NixOS NAR object was not acquired; the signed tree hash and size were checked against independent GitLab archive serialization.",
+  "outputs": {
+    "checker_sha256": "a2aa625b49eb0423e0bfeb31bbdb2d8a63bcae68c1ed9466affa2d667c02a8a4",
+    "copyright_sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+    "readme_sha256": "adaf02771104a022ae8dd2204ced8e425f586739612d00802b11cea02bbd911d",
+    "report_sha256": "dace9739d2d65da511f488241ba3d2cc39bb53ebef051e3663787bb9d098c14f"
+  },
+  "phase_or_license_admission": false,
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/replay.json",
+      "sha256": "dace9739d2d65da511f488241ba3d2cc39bb53ebef051e3663787bb9d098c14f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/Copyright",
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/dependency-verifier.log",
+      "sha256": "4925931594306b0c89eb9d46e8ef7c586838e460d8299b75c481782dc38dfccc"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/independent-reconstruction.json",
+      "sha256": "b82991f2b8825b88621a09ad274550c41a9a095fbd936ec6d377069c54d7546d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/independent-values.json",
+      "sha256": "2e84400ec480d58962e75fbe352fe47a57c0be107e3a7c9125fee9937488775c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/controls.log",
+      "sha256": "98297f6a3850eefc570ffb731ee0b33dff56cf91432a92cc54fd52f5325ef938"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/controls.json",
+      "sha256": "662970e58e1d8be147a4628b6b12c7c9cecf61fb449de910d836a0c098bb877b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/controls.py",
+      "sha256": "b746e8ab4a16d53b0453700cd60cdb1ebafa7ca1fa5277d32d5b754630efd8bd"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-libxml2-independent-9f3f946.i9IAqXKU/independent-libxml2.py",
+      "sha256": "01afb2461b89de396229361d6a5d69aa1c3af2b90ef2724bc68c6ff0d76ac099"
+    }
+  ],
+  "revision": "9f3f946b68c0cc2496990c1ade26e75d3b291c09",
+  "scope": "P0-05-postgres-libxml2-source-exception",
+  "test_kind": "independent testing on read-only exact Git archive",
+  "verdict": "RED"
+}

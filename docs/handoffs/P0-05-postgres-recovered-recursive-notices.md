@@ -11,9 +11,11 @@ the authenticated inputs, four canonical trees and six notices.
 All four GitHub requests returned HTTP 200, and the root-stripped
 release trees matched their locked recursive hashes. The notice archive
 preserves six files for libcap-ng, Public Suffix List, Brotli and Zstd
-across six package owners. The libxml2 origin exception and complete
-patched-package and distribution notices remain open.
+across six package owners. Separate evidence verifies the exact libxml2
+archive and notice. Complete patched-package and distribution notices
+remain open.
 [Verification and replay](../../evidence/P0-05-postgres-recovered-recursive-notices/README.md)
+· [Libxml2 origin exception](P0-05-postgres-libxml2-source-exception.md)
 
 The earlier checks identified unsupported unpack hooks and changes to
 the outer recipe environment and builder arguments that could pass the

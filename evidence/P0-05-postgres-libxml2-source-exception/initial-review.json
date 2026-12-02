@@ -1,0 +1,88 @@
+{
+  "checks": {
+    "actual_nar": {
+      "hash": "sha256:1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4",
+      "size": 20824848
+    },
+    "cache_deriver_distinctness": {
+      "changed_cache_deriver": "/nix/store/7mclz9l3b9jc5b8fkw0m6mvcbsgnfrc9-source.drv",
+      "original_cache_deriver": "/nix/store/az5akmzxgqfjzh1pksm030b77yb1glms-source.drv",
+      "outer_exact_probe_digest_differs": true,
+      "result": "accepted"
+    },
+    "cached_recorded_recipe_and_release_verified_independently": true,
+    "controls": {
+      "altered_same_length_archive": "Source transport snapshot hash or size differs",
+      "changed_query": "Libxml2 transport observation differs",
+      "changed_redirect_host": "Libxml2 transport observation differs",
+      "inactive_owner": "Libxml2 owner or recipe scope differs",
+      "missing_owner": "Libxml2 owner inventory differs",
+      "nar_size": "Signed cache tree differs from the declared archive",
+      "repinned_unpack_hook": "Libxml2 fetchzip recipe does not match the bounded exception"
+    },
+    "exact_git_archive_replay_matched_report_and_notice": true,
+    "git_diff_check_clean": true,
+    "independent_nar_hash_and_size_match": true,
+    "notice_bytes_checked_against_archive_member": true,
+    "original_origin_state_explicit_in_report": false,
+    "owner_ids": [
+      "41f7ddbb2b9c0fb1",
+      "69ef14eecd2ee9e9",
+      "9743674bd1b90435"
+    ],
+    "raw_narinfo_sha256": "8088f31f6a3458068f8769b2eba9d547728f695eb06d0fc5739085d2468ebe5f",
+    "selected_notice": {
+      "bytes": 1314,
+      "path": "libxml2-v2.15.1/Copyright",
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+    },
+    "signature_results": {
+      "actual": true,
+      "changed_deriver_same_fingerprint": true,
+      "changed_fingerprint": false,
+      "changed_signature": false
+    }
+  },
+  "component": "P0-05-postgres-libxml2-source-exception",
+  "evidence_limits": [
+    "Historical exact requests and bodies were replayed offline without new requests.",
+    "Only the fingerprint store path, NAR hash, NAR size and references are verified by Ed25519.",
+    "The retained archive bytes are the GNOME response. The NixOS descriptor's cache NAR was not fetched.",
+    "Scope is this one recipe, three owners, and one source notice. The phase gate is separate."
+  ],
+  "findings": [
+    {
+      "detail": "The semantic descriptor guard checks Deriver shape only. A changed raw narinfo naming the exact image derivation passed the guard and kept the same valid fingerprint. The observed outer descriptor hash still rejects these changed bytes in the exact CLI.",
+      "file": "evidence/P0-05-postgres-libxml2-source-exception/verify.py",
+      "lines": [
+        102,
+        110
+      ]
+    },
+    {
+      "detail": "The README says the report retains the original coordinate status, but report has the pinned prior digest only. The separate prior inventory still contains the original value.",
+      "file": "evidence/P0-05-postgres-libxml2-source-exception/README.md",
+      "lines": [
+        8,
+        9
+      ]
+    }
+  ],
+  "git_tree": "d697c423e4d59489a8298b33dfc075b252a7aa3a",
+  "replay_notice_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-libxml2-source-exception-review.xUrtMexz/replay-Copyright",
+  "replay_report_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-libxml2-source-exception-review.xUrtMexz/replay.json",
+  "reviewed_at_utc": "2026-12-02T01:12:04.322273+00:00",
+  "revision": "9f3f946b68c0cc2496990c1ade26e75d3b291c09",
+  "role": "independent_code_review",
+  "sha256": {
+    "Copyright": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+    "independent-checks.json": "b12f453c27676a673ce973368ec5acbc392103d4967ecd0a5521900dbd680e11",
+    "independent-checks.py": "4d4f7edccecc9c4a0cc77155b4659d420c87f71d205824b6313c455d6ef2dfff",
+    "probes.json": "c6bb2c625aa3ad30fed45e09857d11a3177541c94807a08f362ca2df63e47029",
+    "source.narinfo.gz": "b67494b74e2cb690f61da98ea69439794db47428460fe3f843de8c541ed2f442",
+    "verification.json": "dace9739d2d65da511f488241ba3d2cc39bb53ebef051e3663787bb9d098c14f",
+    "verify-local-signatures.swift": "74ae6e243e9507d31275002dc43439232decbc555ef1f3ac1cebc64f56dbb459",
+    "verify.py": "a2aa625b49eb0423e0bfeb31bbdb2d8a63bcae68c1ed9466affa2d667c02a8a4"
+  },
+  "verdict": "RED"
+}
