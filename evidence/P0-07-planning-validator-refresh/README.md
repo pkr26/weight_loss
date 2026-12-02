@@ -12,11 +12,13 @@ The full logs support independent inspection for nested subprocess
 timeouts, setup failures and other infrastructure errors. The runner's
 raw classifications remain available for comparison.
 
-Use the frozen project, its freeze receipt and a fresh output path.
+Use the frozen project, source repository, exact frozen revision,
+freeze receipt and a fresh output path.
 
 ```sh
 python3 -B evidence/P0-07-planning-validator-refresh/observe-campaign.py \
-  --root "$frozen_project" --freeze "$frozen_receipt" --output "$validator_run"
+  --root "$frozen_project" --repository "$source_repository" --revision "$frozen_revision" \
+  --freeze "$frozen_receipt" --output "$validator_run"
 ```
 
 This evidence covers planning validation for the frozen inputs. The

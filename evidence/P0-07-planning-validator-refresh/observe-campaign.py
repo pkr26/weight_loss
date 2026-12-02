@@ -2,9 +2,10 @@
 
 import argparse
 import importlib.util
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from threading import local
@@ -37,13 +38,45 @@ def candidate_key(candidate):
     return f"point-{candidate['index']}-{candidate.get('slot', 'single')}"
 
 
-def check_inputs(root, frozen):
+def git_inventory(repository, revision, frozen):
+    require(repository.is_dir() and repository.resolve(strict=True) == repository
+            and re.fullmatch(r"[0-9a-f]{40}", revision) and frozen["revision"] == revision,
+            "Use the direct repository and exact frozen Git revision")
+    git = ["git", "--no-replace-objects", "-C", str(repository)]
+    require(subprocess.check_output(git + ["cat-file", "-t", revision], timeout=15) == b"commit\n"
+            and subprocess.check_output(git + ["rev-parse", revision + "^{tree}"], timeout=15).decode().strip() == frozen["tree"],
+            "The frozen Git commit or tree differs")
+    entries = subprocess.check_output(git + ["ls-tree", "-r", "-z", revision], timeout=15)
+    require(sha256(entries).hexdigest() == frozen["tracked_inventory_sha256"], "The frozen Git path inventory differs")
+    inventory = {}
+    for line in entries.split(b"\0"):
+        if line:
+            metadata, name = line.split(b"\t", 1)
+            mode, kind, blob = metadata.decode("ascii").split()
+            name = name.decode("utf-8")
+            require(mode in {"100644", "100755"} and kind == "blob" and name not in inventory,
+                    "Unexpected tracked file type or repeated path")
+            inventory[name] = blob
+    require(len(inventory) == frozen["tracked_file_count"], "The tracked file count differs")
+    return inventory
+
+
+def check_inputs(root, frozen, inventory):
     files = frozen["hashed_files"]
-    require(RUNNER in files and PLAN in files and frozen["phase_scope_complete"] is False,
+    require(RUNNER in files and PLAN in files and len(files) == frozen["hashed_file_count"]
+            and frozen["phase_scope_complete"] is False and files.keys() <= inventory.keys(),
             "Frozen planner inputs are incomplete")
+    observed = set()
+    for path in root.rglob("*"):
+        require(not path.is_symlink(), f"Unexpected alias in the frozen planner tree at {path}")
+        if not path.is_dir():
+            require(path.is_file(), f"Expected a regular frozen planner file at {path}")
+            observed.add(path.relative_to(root).as_posix())
+    require(observed == inventory.keys(), "The frozen planner link-existence inventory differs")
     for name, expected in files.items():
-        relative = Path(name)
-        require(not relative.is_absolute() and ".." not in relative.parts and digest(root / relative) == expected,
+        raw = direct_file(root / name).read_bytes()
+        blob = sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+        require(sha256(raw).hexdigest() == expected and blob == inventory[name],
                 f"Frozen planner input differs at {name}")
 
 
@@ -95,16 +128,70 @@ def attach(runner, output):
     runner.subprocess = SimpleNamespace(run=observe, STDOUT=subprocess.STDOUT, TimeoutExpired=subprocess.TimeoutExpired)
 
 
-def observe_campaign(root, freeze_path, output, jobs, timeout):
+def verify_observations(logs, report, command, observer):
+    rows = {candidate_key(row): row for row in report["results"] if row["state"] != "invalid"}
+    require(len(rows) == sum(row["state"] != "invalid" for row in report["results"])
+            and len(report["baselines"]) == 1, "Repeated candidate identity or missing baseline in raw report")
+    rows["baseline"] = report["baselines"][0]
+    require({path.name for path in logs.iterdir()} == {key + suffix for key in rows for suffix in (".txt", ".json")},
+            "The complete test transcript inventory differs")
+    workspaces = set()
+    for key, row in rows.items():
+        data = direct_file(logs / f"{key}.txt").read_bytes()
+        record = json.loads(direct_file(logs / f"{key}.json").read_bytes())
+        args = record["command"]
+        receipt_path = Path(args[2])
+        workspace = Path(record["workspace"])
+        prefix = "fasting-mutation-baseline-" if key == "baseline" else "fasting-mutant-"
+        expected_tail = data[-2500:].decode("utf-8", errors="replace")
+        code, exception = record["exit_code"], record["exception"]
+        if code is not None:
+            valid_exit = type(code) is int and exception is None
+        elif row["state"] == "timeout":
+            valid_exit = exception == "TimeoutExpired"
+        else:
+            valid_exit = isinstance(exception, str) and row["state"] == "infrastructure_error"
+        tail_matches = row.get("output_tail") == expected_tail if code is not None else "output_tail" not in row
+        require(type(record["bytes"]) is int and record["bytes"] == len(data) and record["sha256"] == sha256(data).hexdigest()
+                and args[:2] == [command[0], str(observer)] and len(args) == len(command)
+                and receipt_path.is_absolute() and receipt_path.name == "unittest.json"
+                and receipt_path.parent.name.startswith("fasting-test-receipt-") and args[3:] == command[3:]
+                and workspace.is_absolute() and ".." not in workspace.parts and workspace.name == "project"
+                and workspace.parent.name.startswith(prefix) and workspace not in workspaces
+                and code == row.get("exit_code") and valid_exit and tail_matches,
+                f"The raw test transcript differs for {key}")
+        workspaces.add(workspace)
+
+
+def verify_report_inventory(report, candidates, source, plan_hash):
+    require(report["plan_sha256"] == plan_hash and len(report["baselines"]) == 1
+            and report["baselines"][0]["source"] == source, "The raw report plan or baseline differs")
+    if report["baselines"][0]["state"] != "passed":
+        require(report["results"] == [], "Candidate tests appeared without a passed baseline")
+        return
+    expected = {candidate_key(item): item for item in candidates}
+    rows = report["results"]
+    require(len(rows) == len(expected) == len(candidates)
+            and {candidate_key(row) for row in rows} == expected.keys(), "The raw candidate inventory differs")
+    for row in rows:
+        require(row["source"] == source and all(row[key] == value for key, value in expected[candidate_key(row)].items()),
+                "The raw candidate identity differs from the frozen plan")
+
+
+def observe_campaign(root, repository, revision, freeze_path, output, jobs, timeout):
     require(root.is_dir() and root == root.resolve(strict=True) and output.parent == output.parent.resolve(strict=True)
             and not output.is_relative_to(root), "Use direct frozen and separate output directories")
     frozen = json.loads(direct_file(freeze_path).read_bytes())
-    check_inputs(root, frozen)
+    inventory = git_inventory(repository, revision, frozen)
+    check_inputs(root, frozen, inventory)
     runner = load_runner(root)
     plan = json.loads((root / PLAN).read_bytes())
     source, = plan["groups"]
+    inputs = set(runner.input_paths(root, source)) | set(source["tests"]) | {source["source"], PLAN}
+    candidates = runner.candidates((root / source["source"]).read_text())
     require(plan["phase"] == "P0" and plan["phase_scope_complete"] is False
-            and len(runner.candidates((root / source["source"]).read_text())) == frozen["declared_candidates"] == 170,
+            and frozen["hashed_files"].keys() == inputs and runner.uses_unittest(source["command"])
+            and len(candidates) == frozen["declared_candidates"] == 170,
             "Frozen planning mutation scope differs")
     output.mkdir()
     logs = output / "observations"
@@ -112,21 +199,27 @@ def observe_campaign(root, freeze_path, output, jobs, timeout):
     attach(runner, logs)
     code = runner.main(["--root", str(root), "--plan", str(root / PLAN), "--jobs", str(jobs),
                         "--timeout", str(timeout), "--output", str(output / "mutations.json")])
-    check_inputs(root, frozen)
+    check_inputs(root, frozen, inventory)
+    report = json.loads(direct_file(output / "mutations.json").read_bytes())
+    verify_report_inventory(report, candidates, source["source"], frozen["hashed_files"][PLAN])
+    verify_observations(logs, report, source["command"], root / runner.UNITTEST_OBSERVER)
     return code
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path)
+    parser.add_argument("--repository", required=True, type=Path)
+    parser.add_argument("--revision", required=True)
     parser.add_argument("--freeze", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--timeout", type=int, default=120)
     args = parser.parse_args()
     try:
-        return observe_campaign(args.root.absolute(), args.freeze.absolute(), args.output.absolute(), args.jobs, args.timeout)
-    except (AttributeError, OSError, KeyError, TypeError, ValueError) as error:
+        return observe_campaign(args.root.absolute(), args.repository.absolute(), args.revision, args.freeze.absolute(),
+                                args.output.absolute(), args.jobs, args.timeout)
+    except (AttributeError, OSError, KeyError, IndexError, TypeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{error}\n")
 
 

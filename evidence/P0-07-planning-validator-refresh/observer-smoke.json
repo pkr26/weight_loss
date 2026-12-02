@@ -1,11 +1,15 @@
 {
   "checks": [
-    "all 426 frozen inputs verified",
-    "ordinary baseline decision unchanged and full output retained",
-    "real isolated mutant retains exact independent identity and exit",
-    "missing executable retained as infrastructure without credit",
-    "timeout classification unchanged and partial output retained"
+    "exact Git tree, 4599 paths and 426 content hashes",
+    "wrong immutable Git identity",
+    "two-entry freeze cannot pass full campaign preflight",
+    "unhashed Git path inventory drift",
+    "actual baseline and candidate preserve classifications and full verified transcripts",
+    "same-size raw transcript tamper",
+    "missing receipt",
+    "full synthetic 170-row inventory accepted and a deleted row rejected"
   ],
   "only_observer_smoke": true,
-  "phase_score": null
+  "phase_score": null,
+  "real_validator_campaign_run": false
 }
