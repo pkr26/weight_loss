@@ -83,8 +83,9 @@ def output_term(recipe, raw, coord, reader):
     require(set(attributes) == {"allowSubstitutes", "builder", "derivations", "manifest", "name", "out", "preferLocalBuild", "system"}
             and attributes["builder"] == builder and attributes["system"] == platform and attributes["name"] == "user-environment"
             and attributes["manifest"] == sources[0] and attributes["out"] == path, "Profile environment disagrees with its term")
-    entries = attributes["derivations"].split()
-    require(attributes["allowSubstitutes"] == "" and attributes["preferLocalBuild"] == "1" and attributes["derivations"].isascii()
+    selection = attributes["derivations"]
+    entries = selection.split()
+    require(attributes["allowSubstitutes"] == "" and attributes["preferLocalBuild"] == "1" and all(32 <= ord(char) <= 126 for char in selection)
             and len(entries) % 4 == 0 and all(entries[index:index + 3] == ["true", "5", "1"]
                                              and coord["STORE_PATH"].fullmatch(entries[index + 3])
                                              for index in range(0, len(entries), 4)), "Unsupported profile package selection")
