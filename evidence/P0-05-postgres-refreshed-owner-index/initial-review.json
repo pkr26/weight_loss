@@ -1,0 +1,70 @@
+{
+  "agent": "/root/execution_review",
+  "component": "P0-05-postgres-refreshed-owner-index",
+  "exact_full_cli_replay_matches_report": true,
+  "findings": [
+    {
+      "detail": "Direct notice join accepts a conflicting registered_nar_hash on the graph owner and a non-ARM64 matching declaration with otherwise unchanged output identity. Both frozen values are correct; the semantic join must check them.",
+      "id": "OWNER-NOTICE-REGISTRY-AND-PLATFORM-IDENTITY",
+      "lines": [
+        81,
+        90
+      ]
+    },
+    {
+      "detail": "The notice link passes through an unchecked scope; a new source or the NSS extraction can masquerade as shared, NSS verified source may equal its declared extraction path, incorrect declared paths and truthy non-list notices pass, and numeric 41.0 is admitted as exact owner count. Reproduce fixed source and NSS binding, type and scope on the join boundary.",
+      "id": "OWNER-NOTICE-SOURCE-IDENTITY",
+      "lines": [
+        72,
+        93
+      ]
+    }
+  ],
+  "git_tree": "b89c17a10e63d7afa56377c4b8f0d1a999bc4f0f",
+  "independent_output_recount": {
+    "declared_output_count": 8023,
+    "distinct_declared_output_paths": 7731,
+    "notice_candidate_links": 41,
+    "nss_authenticated_recipe": "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv",
+    "nss_recipe_sha256": "f0376bfa411ee4a56c0ee580c08f8eac330fe32c29792aec1ea41619fc5d731c",
+    "paths_with_multiple_declarations": 259,
+    "profile_output_recipe_count": 3,
+    "scope_owner_count": 178,
+    "state_counts": {
+      "multiple_matching_outputs_observed": 1,
+      "no_matching_output_observed": 81,
+      "one_matching_output_observed": 96
+    },
+    "verified_group_counts": {
+      "advertised_candidate": 40,
+      "advertised_direct_dependency": 126,
+      "cached_direct_dependency": 52,
+      "cached_owner": 25,
+      "locked_image": 5847,
+      "nss_fixed_source": 1
+    }
+  },
+  "invalid_image_control": {
+    "exit_status": 1,
+    "message": "Unexpected PostgreSQL archive",
+    "stdout_bytes": 0
+  },
+  "review_artifacts_sha256": {
+    "controls.json": "b383c6619e5274595808299cf25b4833e6914172251cca986d6ece9a130e2994",
+    "controls.py": "8e3c2e2b84db25d338de574f28c0e403fa31f4ef5bff33fc28fb760073aa4391",
+    "evidence/P0-05-postgres-refreshed-owner-index/README.md": "ca6b6af7ad6a320f217e3c90a9f0d802725465063f3dd18c8d31ac0784dab298",
+    "evidence/P0-05-postgres-refreshed-owner-index/verification.json": "25cd22fcda09c901c8584a11d94fd4e9368d9341df9033e555118d8a9a890670",
+    "evidence/P0-05-postgres-refreshed-owner-index/verify.py": "f2f5ca641fc67bf2db46359e2854e09da369be72d447ec00787a08c7df28637b",
+    "independent-proof.json": "9a30da77717623f9e79a16088830c4896bdc4600fe1b66ba4f0b99251342cc02",
+    "independent-proof.py": "9f67015186225ad997c4b0a3bccc66a4e195f2b145d4360529379345044cc00f",
+    "invalid-image.stderr": "5d840b698a603832b819688d52016b38da44e02039ea5e88c6d9b533a39ab511",
+    "invalid-image.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "replay.json": "25cd22fcda09c901c8584a11d94fd4e9368d9341df9033e555118d8a9a890670",
+    "wrong-image.tar": "c04bee9d659201c6647cbc29f7c2e1556b8370c54f4a50a32d84ceab2fddf6cd"
+  },
+  "revision": "f1d612f84398dbe663e17de75d8e41b2a07c959d",
+  "role": "independent_code_review",
+  "scope": "Exact locked PostgreSQL image, independently authenticated recipe inventory and observational output/candidate notice joins. No attribution to installed builds or distribution license approval.",
+  "utc": "2026-12-02T05:39:54+00:00",
+  "verdict": "RED"
+}

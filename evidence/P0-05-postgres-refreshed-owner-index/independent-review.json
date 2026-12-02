@@ -1,0 +1,97 @@
+{
+  "agent": "/root/execution_review",
+  "component": "P0-05-postgres-refreshed-owner-index",
+  "exact_full_cli_replay_matches_report": true,
+  "findings": [],
+  "git_tree": "5ae0b6e796cdf1bd6760a39d572aa7d767aeab7f",
+  "independent_controls": {
+    "invalid_image": {
+      "exit_status": 1,
+      "message": "Unexpected PostgreSQL archive",
+      "stdout_bytes": 0
+    },
+    "notice_join": {
+      "changed_current_output": "rejected",
+      "changed_declared_algorithm": "rejected",
+      "changed_match_platform": "rejected",
+      "changed_match_provenance": "rejected",
+      "changed_match_raw_recipe_sha": "rejected",
+      "changed_new_scope_to_shared": "rejected",
+      "changed_nss_scope_to_shared": "rejected",
+      "changed_nss_verified_source_path": "rejected",
+      "corrupt_notice_list": "rejected",
+      "different_notice_owner_store": "rejected",
+      "duplicate_actual_output": "rejected",
+      "inactive_graph": "rejected",
+      "normal": "accepted",
+      "wrong_candidate_count_type": "rejected",
+      "wrong_declared_source_path": "rejected",
+      "wrong_fixed_notice_digest": "rejected",
+      "wrong_fixed_notice_hash_mode": "rejected",
+      "wrong_fixed_notice_verified_path": "rejected",
+      "wrong_graph_registered_nar_hash": "rejected",
+      "wrong_notice_advertised_recipe": "rejected",
+      "wrong_nss_notice_digest": "rejected",
+      "wrong_nss_notice_hash_mode": "rejected",
+      "wrong_original_registered_deriver": "rejected"
+    },
+    "notice_replay": {
+      "repinned_dishonest_candidate_report": "Candidate notice reports and archives do not reproduce the reviewed index",
+      "wrong_graph_input": "Reviewed notice evidence bytes differ",
+      "wrong_prior_archive": "Reviewed notice evidence bytes differ",
+      "wrong_prior_test_receipt": "Reviewed notice evidence bytes differ"
+    }
+  },
+  "independent_output_recount": {
+    "declared_output_count": 8023,
+    "distinct_declared_output_paths": 7731,
+    "notice_candidate_links": 41,
+    "nss_authenticated_recipe": "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv",
+    "nss_recipe_sha256": "f0376bfa411ee4a56c0ee580c08f8eac330fe32c29792aec1ea41619fc5d731c",
+    "paths_with_multiple_declarations": 259,
+    "profile_output_recipe_count": 3,
+    "scope_owner_count": 178,
+    "state_counts": {
+      "multiple_matching_outputs_observed": 1,
+      "no_matching_output_observed": 81,
+      "one_matching_output_observed": 96
+    },
+    "verified_group_counts": {
+      "advertised_candidate": 40,
+      "advertised_direct_dependency": 126,
+      "cached_direct_dependency": 52,
+      "cached_owner": 25,
+      "locked_image": 5847,
+      "nss_fixed_source": 1
+    }
+  },
+  "prior_red": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-refreshed-owner-index-review.mOCWzC8Q/independent-code-review.json",
+    "sha256": "9553621da36133ea826f8a0f508c11852410b3ee8ee473de39a7d314381c3c3b"
+  },
+  "reproduced_notice_binding": {
+    "archives": 5,
+    "candidate_owners": 41,
+    "referenced_notices": 75
+  },
+  "review_artifacts_sha256": {
+    "controls.json": "c010a5701df85d28456c55a4296906243899f0c965af3d45aae6793c9b275f71",
+    "controls.py": "3882d89b95dbb9e8e985fdf08c14b993e72e4ab7139ea6b71e32b169317a5446",
+    "evidence/P0-05-postgres-refreshed-owner-index/README.md": "21ef96aa092e4ada2e368b272de21fadbb0d2b188cf11830c59187e049530f71",
+    "evidence/P0-05-postgres-refreshed-owner-index/verification.json": "25cd22fcda09c901c8584a11d94fd4e9368d9341df9033e555118d8a9a890670",
+    "evidence/P0-05-postgres-refreshed-owner-index/verify.py": "e9c21d24bc343dbe8ae0551048197c8f308d5476f42ab94841bebee7cf66ebd2",
+    "independent-proof.json": "9a30da77717623f9e79a16088830c4896bdc4600fe1b66ba4f0b99251342cc02",
+    "independent-proof.py": "9f67015186225ad997c4b0a3bccc66a4e195f2b145d4360529379345044cc00f",
+    "invalid-image.stderr": "5d840b698a603832b819688d52016b38da44e02039ea5e88c6d9b533a39ab511",
+    "invalid-image.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "notice-replay-controls.json": "c457e597beb786cc60edb13d850074b9726668399eee0712a3945e308419f294",
+    "notice-replay-controls.py": "3c1e81ac5403aba9044fbb9f95583cd4cbd91107d9a59ac1ac4d57f899bb7c20",
+    "replay.json": "25cd22fcda09c901c8584a11d94fd4e9368d9341df9033e555118d8a9a890670",
+    "wrong-image.tar": "c04bee9d659201c6647cbc29f7c2e1556b8370c54f4a50a32d84ceab2fddf6cd"
+  },
+  "revision": "c684535c4155c839be1bb91a609049e8f3fe1f7f",
+  "role": "independent_code_review",
+  "scope": "Exact locked PostgreSQL image, independently authenticated recipe inventory and observational output/candidate notice joins. No attribution to installed builds or distribution license approval.",
+  "utc": "2026-12-02T05:41:37+00:00",
+  "verdict": "GREEN"
+}
