@@ -1,0 +1,100 @@
+{
+  "actionable_findings": [],
+  "admitted_outcomes": 0,
+  "base": "e0201ad",
+  "byte_identical_inputs_sha256": {
+    "docs/tasks/P0-05-native-assertion-behavior.md": "0a67588daf6d91f928151bb630c03e731aa34934520b9dd70adda4634cdc8664",
+    "evidence/P0-05-native-assertion-behavior/attachments.json.gz": "b3c8bcbe5c4cd3b2bf0d5d0ab77df7f53e29588d3bdd1dd28468cacfbcba3c01",
+    "evidence/P0-05-native-assertion-behavior/attributions.json": "414ce7f7d288d0367f88a15f5f2d374157d9aad5219d035bba38c20e57b6caaf",
+    "evidence/P0-05-native-assertion-provenance/verification.json.gz": "8ae145d4fd394d107c6da7e94cffdb756eba9505a49fceabed5138cddd7072c2",
+    "evidence/P0-05-native-assertion-provenance/verify.py": "bf1cb99776eb6873df4b25ed4a45b444ffbb4595ee4d795aeb3874e84c5cc1e0"
+  },
+  "candidate_revision": "f7981f9d63af8121d87f3c67d647a98207506319",
+  "candidate_verifier_sha256": "49c40781190a534962b12478a14263d518a470dfb7576de1f16fa5eeceb9f406",
+  "corrected_revision": "df02a9f406d5f0f3cd6cf83367d2593ce27e068b",
+  "equal_totals_class_exchange": {
+    "diagnostic_only_row": "mut_6fe2a0da27fbee15",
+    "direct_row": "mut_24bf24b52603fa95",
+    "final_result": {
+      "accepted": false,
+      "error": "Reviewed assessments or class assignments differ"
+    },
+    "in_memory_only": true,
+    "original_result": {
+      "accepted": true,
+      "assessment_counts": {
+        "diagnostic_only": 4,
+        "direct": 50,
+        "needs_focused_retest": 5
+      }
+    },
+    "unchanged_counts": {
+      "diagnostic_only": 4,
+      "direct": 50,
+      "needs_focused_retest": 5
+    }
+  },
+  "frozen_native_revision": "20575840daedb99fd160d3f7749888261ead332a",
+  "limits": [
+    "No new behavior or simulator executions. No live fallback paths read and no repository files changed."
+  ],
+  "original_independent_review": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-behavior-review.meSkI1mP/review.json",
+    "sha256": "57425dc40fed1311f589c48edfc81ceab98941b726146a75f545d13c16b7a029"
+  },
+  "phase_score": null,
+  "replay": {
+    "command": [
+      "python3",
+      "-B",
+      "evidence/P0-05-native-assertion-behavior/verify.py",
+      "--repository",
+      "."
+    ],
+    "exit_code": 0,
+    "output_sha256": "a2d7ebcfd77a2d9dabef268cb2d7cc9db589c26a6f7f0304725fb07476e8ef1d",
+    "result": {
+      "admitted_outcomes": 0,
+      "assessment_counts": {
+        "diagnostic_only": 4,
+        "direct": 50,
+        "needs_focused_retest": 5
+      },
+      "attachment_count": 17,
+      "attachment_manifest_sha256": "sha256:89b9e551bf1fec24892ebab56a8fdf46e4df6920e340aa4c8496bec3b08bb9a0",
+      "candidate_count": 59,
+      "doubled_end_geometry": {
+        "mutant": {
+          "doubled_height": "77.33333333333331",
+          "original_height": "77.33333333333337",
+          "viewport": "(0.0, 331.66666666666663, 390.0, 429.33333333333326)"
+        },
+        "pristine": {
+          "doubled_height": "201.33333333333337",
+          "original_height": "139.33333333333337",
+          "viewport": "(0.0, 331.66666666666663, 390.0, 429.33333333333326)"
+        }
+      },
+      "ledger_sha256": "sha256:414ce7f7d288d0367f88a15f5f2d374157d9aad5219d035bba38c20e57b6caaf",
+      "phase_score": null,
+      "provenance_sha256": "sha256:851b7adcafb9a1c7ca3c77bbd8759ce465ed84d9f67224470c68d394d499a1b6"
+    }
+  },
+  "reviewed": [
+    "Final delta adds a digest guard over exact ledger bytes after existing row/anchor checks and before consuming attachments.",
+    "The original reviewed source bindings, all 59 assessments, 17 text attachments, and dependency provenance are byte-identical.",
+    "The original code-review receipt includes raw comparison of all 17 attachments from completed XCTest bundles. The byte-identical inputs preserve that comparison for this revision.",
+    "The updated README describes the structural replay and the new exact ledger binding.",
+    "The final output reproduces the prior output byte for byte and still leaves all outcomes unadmitted and the phase score unset."
+  ],
+  "role": "independent code re-review",
+  "verdict": "GREEN",
+  "wording_only_change": {
+    "final_result": {
+      "accepted": false,
+      "error": "Reviewed assessments or class assignments differ"
+    },
+    "in_memory_only": true,
+    "row": "mut_24bf24b52603fa95"
+  }
+}

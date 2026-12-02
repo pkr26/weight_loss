@@ -1,0 +1,272 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "native_audit",
+  "attachment_receipts": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-behavior-independent-f7981f9.Aanr48Ws/attachment-receipts.json",
+  "findings": [],
+  "independent_detail": {
+    "assessments": {
+      "diagnostic_only": 4,
+      "direct": 50,
+      "needs_focused_retest": 5
+    },
+    "attachment_count": 17,
+    "candidate_count": 59,
+    "diagnostic_only_candidates": [
+      "mut_6fe2a0da27fbee15",
+      "mut_965c1c14e8bc5efc",
+      "mut_b54c659904ad2a5e",
+      "mut_fe0049a43199dc5a"
+    ],
+    "digests": {
+      "attachment_receipts": "134e4c3a4e8668832323355fdf3a9b0396d24ea202d552cc79a60981a25737b7",
+      "ledger": "414ce7f7d288d0367f88a15f5f2d374157d9aad5219d035bba38c20e57b6caaf",
+      "replay": "a2d7ebcfd77a2d9dabef268cb2d7cc9db589c26a6f7f0304725fb07476e8ef1d",
+      "verifier": "49c40781190a534962b12478a14263d518a470dfb7576de1f16fa5eeceb9f406"
+    },
+    "focus_request_candidates": [
+      "mut_4dc3be9d7bebfb6f",
+      "mut_6402eaf921ae6f51",
+      "mut_8a0676e459acce20",
+      "mut_b7ee9e91a40293f4",
+      "mut_c96632d069fe3b94",
+      "mut_d2f06e36db1a8b86"
+    ],
+    "focused_retest_candidates": [
+      "mut_3c3330c3b4cfe423",
+      "mut_54cd213561eadfb7",
+      "mut_9925516a9a831ef0",
+      "mut_e6fb0226fe3baf43",
+      "mut_f3d452eac2dfb954"
+    ],
+    "memoized_selected_controls": 15,
+    "mutant_geometry": {
+      "doubled_height": "77.33333333333331",
+      "old_height": "77.33333333333337",
+      "rectangle": [
+        "16.0",
+        "339.66666666666663",
+        "358.0",
+        "77.33333333333331"
+      ]
+    },
+    "pristine_full_stock_passed": 29,
+    "stock_geometry": {
+      "doubled_height": "201.33333333333337",
+      "old_height": "139.33333333333337",
+      "rectangle": [
+        "16.0",
+        "339.66666666666663",
+        "316.66666666666663",
+        "201.33333333333337"
+      ]
+    },
+    "viewport": [
+      "0.0",
+      "331.66666666666663",
+      "390.0",
+      "429.33333333333326"
+    ]
+  },
+  "live_fallback_access": false,
+  "negative_controls": {
+    "admit one row": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "admit row with integer false alias": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "blank evidence limit": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "boolean aggregate type": {
+      "diagnostic": "Attribution is confined to the reviewed campaign with no phase admissions",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "bounded expanding evidence": {
+      "diagnostic": "Expanded evidence size exceeds bound for attachments.json.gz",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "changed mutated source line": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "changed pinned upstream verifier code": {
+      "diagnostic": "Reviewed provenance verifier differs",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "changed provenance record digest": {
+      "diagnostic": "Attribution is confined to the reviewed campaign with no phase admissions",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "coordinated attachment body and ledger hash changes": {
+      "diagnostic": "Reviewed assessments or class assignments differ",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "coordinated stock vs mutant role swap": {
+      "diagnostic": "Reviewed assessments or class assignments differ",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "crossed primary anchor even though valid digest": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "crossed sealed observation digest": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "duplicate JSON field": {
+      "diagnostic": "Duplicate JSON field",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "exact attachment bytes through external symlink": {
+      "diagnostic": "Expected a regular evidence file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-behavior-independent-f7981f9.Aanr48Ws/tmpydqfgqc5/repo/evidence/P0-05-native-assertion-behavior/attachments.json.gz",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "exact ledger bytes through external symlink": {
+      "diagnostic": "Expected a regular evidence file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-behavior-independent-f7981f9.Aanr48Ws/tmpydqfgqc5/repo/evidence/P0-05-native-assertion-behavior/attributions.json",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "exact upstream report bytes through external symlink": {
+      "diagnostic": "Expected a regular evidence file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-behavior-independent-f7981f9.Aanr48Ws/tmpydqfgqc5/repo/evidence/P0-05-native-assertion-provenance/verification.json.gz",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "exact upstream verifier bytes through external symlink": {
+      "diagnostic": "Expected a regular evidence file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-behavior-independent-f7981f9.Aanr48Ws/tmpydqfgqc5/repo/evidence/P0-05-native-assertion-provenance/verify.py",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "extra foreign candidate assessment": {
+      "diagnostic": "Every provenance candidate needs exactly one assessment",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "independent archived attachment body alteration even with recomputed local SHA": {
+      "diagnostic": "Reviewed native text attachments differ",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "invalid freeform classification": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "invent aggregate admissions": {
+      "diagnostic": "Attribution is confined to the reviewed campaign with no phase admissions",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "invent phase score": {
+      "diagnostic": "Attribution is confined to the reviewed campaign with no phase admissions",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "malformed JSON": {
+      "diagnostic": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "missing attachment manifest": {
+      "diagnostic": "Expected a regular evidence file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-behavior-independent-f7981f9.Aanr48Ws/tmpydqfgqc5/repo/evidence/P0-05-native-assertion-behavior/attachments.json.gz",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "missing exact assessment": {
+      "diagnostic": "Every provenance candidate needs exactly one assessment",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "missing primary mutation source role": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "missing required row attachment": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "nonempty but unsupported behavioral scope prose": {
+      "diagnostic": "Reviewed assessments or class assignments differ",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "pristine stock geometry mis-linked as primary": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "same-total direct and focused-retest classification swap": {
+      "diagnostic": "Reviewed assessments or class assignments differ",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "swapped another mutant attachment ID": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "truncated gzip": {
+      "diagnostic": "Compressed file ended before the end-of-stream marker was reached",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "untyped mutation line": {
+      "diagnostic": "Missing or mismatched source, assertion or assessment for mut_066a38e9a3cb3c62",
+      "exit": 1,
+      "result": "rejected"
+    },
+    "wrong manifest digest declaration": {
+      "diagnostic": "Reviewed assessments or class assignments differ",
+      "exit": 1,
+      "result": "rejected"
+    }
+  },
+  "phase_score": null,
+  "positive_checks": [
+    "exact final correction touches only verifier and README, exact sealed attachments and assessments unchanged",
+    "frozen exact Git commit only added the five bounded component files",
+    "scratch exact Git blob docs/tasks/P0-05-native-assertion-behavior.md",
+    "scratch exact Git blob evidence/P0-05-native-assertion-behavior/README.md",
+    "scratch exact Git blob evidence/P0-05-native-assertion-behavior/attachments.json.gz",
+    "scratch exact Git blob evidence/P0-05-native-assertion-behavior/attributions.json",
+    "scratch exact Git blob evidence/P0-05-native-assertion-behavior/verify.py",
+    "fully detached documented --repository . CLI matches against immutable provenance",
+    "ledger, replay, provenance and binding all preserve zero admissions and null score",
+    "exact append-only 59 candidate inventory retained, with no later fallback entry",
+    "attachment, reviewed provenance and ledger digests bind their exact bytes",
+    "actual frozen Git tree and XCTest source match reviewed immutable IDs",
+    "all 59 source mutation splices, assertion/caller sites and complete anchors independently rederived",
+    "all 59 assessed lanes, including 4 static diagnostic rows and 5 conservatively ambiguous scopes",
+    "six root-focus rows refer to the DEBUG focus request, software keyboard assertions remain distinct",
+    "both known-zero candidates retain genuine secondary CollectionView snapshot failure instead of a clean attribution",
+    "draft caret and identity-cleanup uncertain rows preserve actual assertion before discard and deferred catch",
+    "fifteen selected repeat-control groups independent of the full-stock 29-test identity",
+    "actual full captured stock XCTest returns 29 passed, exact bound roster, no skips or failure",
+    "all 17 attachments independently exported byte-identical from closed old run only",
+    "hierarchy witnesses distinguish incorrect prompts, wrong Meds title, and focused Explore ambiguity",
+    "independently decoded stock 139.33 to 201.33pt, mutant 77.33 to 77.33pt, exact same viewport"
+  ],
+  "revision": "f7981f9d63af8121d87f3c67d647a98207506319",
+  "role": "independent_tester",
+  "scope": "P0-05 native assertion behavior only",
+  "verdict": "GREEN"
+}

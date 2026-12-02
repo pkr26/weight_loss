@@ -4328,6 +4328,7 @@
         "evidence/P0-05-native-confirmed-campaign/terminal/terminal-reconciliation.json",
         "evidence/P0-05-native-confirmed-campaign/terminal/independent-test.json",
         "evidence/P0-05-native-assertion-provenance/independent-test.json",
+        "evidence/P0-05-native-assertion-behavior/independent-test.json",
         "evidence/P0-05-native-full-suite-fallback/independent-test.json",
         "evidence/P0-05-native-full-suite-fallback/launch-preflight/independent-test.json",
         "evidence/P0-05-native-full-suite-fallback/live-start/independent-test.json",
@@ -4339,8 +4340,16 @@
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The fresh confirmed native campaign sealed and reverified all 67 outcomes. Its 29-method clean baseline binds to the pristine build. The 59 proposed assertion kills, five selected-suite survivors, one flaky result, one infrastructure failure and one uncovered candidate remain unadmitted. Individual attribution, full frozen-suite fallback and mixed phase qualification are open. Earlier native results remain archived, including the original 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures, the interrupted 66-point attempt, and the preceding 67-point run without confirmation records. Hosted Apple CI, publisher authentication, and bundled PostgreSQL and Edge attribution and notices remain open. The reviewed minimum OS and Watch coverage plan records unavailable simulator evidence at the applicable runtime gates.",
+      "blocker": "The fresh confirmed native campaign sealed and reverified all 67 outcomes. Its 29-method clean baseline binds to the pristine build. The 59 proposed assertion kills, five selected-suite survivors, one flaky result, one infrastructure failure and one uncovered candidate remain unadmitted. The individual assessment records 50 direct prototype observations, four diagnostic changes and five focused retests. Full frozen-suite fallback and mixed phase qualification are open. Earlier native results remain archived, including the original 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures, the interrupted 66-point attempt, and the preceding 67-point run without confirmation records. Hosted Apple CI, publisher authentication, and bundled PostgreSQL and Edge attribution and notices remain open. The reviewed minimum OS and Watch coverage plan records unavailable simulator evidence at the applicable runtime gates.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-native-assertion-behavior",
+          "scope": "Traced 59 frozen source changes to their actual XCTest failures and replayed 17 archived text attachments. Recorded 50 direct prototype observations, four diagnostic changes and five cases requiring focused retests. No phase admission or score.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-assertion-behavior/independent-review.json",
+          "test_evidence": "evidence/P0-05-native-assertion-behavior/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-native-assertion-behavior.md"
+        },
         {
           "task_id": "P0-05-native-assertion-provenance",
           "scope": "Recomputed all 59 asserted frozen splices and bound raw primary XCTest failures and source frames to exact build, repeat and pristine control receipts. Preserved 80 additional failures and 15 exact control selections. Behavioral admission remains open.",
