@@ -1,0 +1,381 @@
+{
+  "acquire_sha256": "3cf7b93ff9c094a7f39902d4c1541b640126065824b50d1c5ec2201b393b9806",
+  "actual": {
+    "all_sources": {
+      "/nix/store/4sicadvx5y6k03ivcs8qrlqk5xsqparc-ngtcp2-1.17.0.tar.bz2": {
+        "archive_bytes": 864510,
+        "body_sha256": "8fc85819d169e62978a4e0db3655482ce74951a7eab0c766737b57a31418da61",
+        "candidate_owners": [
+          {
+            "advertised_recipe": "/nix/store/g0c9h4i88hn7c7nfhp99vfg921vx93jk-ngtcp2-1.17.0.drv",
+            "id": "3f8927181aef09e2",
+            "name": "ngtcp2",
+            "registered_deriver": null,
+            "store_path": "/nix/store/j679r11d39cmgxc0sczrkgcvdgzzx44g-ngtcp2-1.17.0",
+            "version": "1.17.0"
+          }
+        ],
+        "compression": "bzip2",
+        "notices": [
+          {
+            "artifact_path": "8fc85819d169e62978a4e0db3655482ce74951a7eab0c766737b57a31418da61/ngtcp2-1.17.0/COPYING",
+            "bytes": 1080,
+            "sha256": "542dd526d2ea23565f0571cc68df6f05ed11248a90ff0f32de19d8ba589db513",
+            "source_path": "ngtcp2-1.17.0/COPYING"
+          }
+        ],
+        "observed_origin": "https://github.com/ngtcp2/ngtcp2/releases/download/v1.17.0/ngtcp2-1.17.0.tar.bz2",
+        "redirect_count": 1,
+        "reported_final_host": "release-assets.githubusercontent.com"
+      },
+      "/nix/store/6fyrrw5whnaqglc25dv170r8p4qzwnqc-busybox-1.36.1.tar.bz2": {
+        "archive_bytes": 2525473,
+        "body_sha256": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314",
+        "candidate_owners": [
+          {
+            "advertised_recipe": "/nix/store/49fcq70b3j2xi0l5k57rfyl39m9dbxnj-busybox-1.36.1.drv",
+            "id": "a8facaa68aef7b7f",
+            "name": "busybox",
+            "registered_deriver": null,
+            "store_path": "/nix/store/vslb1xrl1vkjf27hp1g4nrk9bzlb6g6j-busybox-1.36.1",
+            "version": "1.36.1"
+          }
+        ],
+        "compression": "bzip2",
+        "notices": [
+          {
+            "artifact_path": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314/busybox-1.36.1/LICENSE",
+            "bytes": 18348,
+            "sha256": "bbfc9843646d483c334664f651c208b9839626891d8f17604db2146962f43548",
+            "source_path": "busybox-1.36.1/LICENSE"
+          }
+        ],
+        "observed_origin": "https://busybox.net/downloads/busybox-1.36.1.tar.bz2",
+        "redirect_count": 0,
+        "reported_final_host": "busybox.net"
+      },
+      "/nix/store/8dxdg8w9khcxbxy5jw82adkzg370s6jr-nghttp3-1.12.0.tar.bz2": {
+        "archive_bytes": 525022,
+        "body_sha256": "2859783537af213d67a5ce4277ddb79c8941ad45edbfa5ccdd52d9cf4ffa422d",
+        "candidate_owners": [
+          {
+            "advertised_recipe": "/nix/store/4rk9fbsqp90i2b67znc76sh7h81ag210-nghttp3-1.12.0.drv",
+            "id": "c30d1392e0cb10d2",
+            "name": "nghttp3",
+            "registered_deriver": null,
+            "store_path": "/nix/store/1pc400w84m9pi5x4r1nbqvzrrr4502d3-nghttp3-1.12.0",
+            "version": "1.12.0"
+          }
+        ],
+        "compression": "bzip2",
+        "notices": [
+          {
+            "artifact_path": "2859783537af213d67a5ce4277ddb79c8941ad45edbfa5ccdd52d9cf4ffa422d/nghttp3-1.12.0/COPYING",
+            "bytes": 1081,
+            "sha256": "58cc3fc8c6d6cb2485ab35eb5918e849b5bf1e56522974e106d7a39a88d61dcd",
+            "source_path": "nghttp3-1.12.0/COPYING"
+          }
+        ],
+        "observed_origin": "https://github.com/ngtcp2/nghttp3/releases/download/v1.12.0/nghttp3-1.12.0.tar.bz2",
+        "redirect_count": 1,
+        "reported_final_host": "release-assets.githubusercontent.com"
+      },
+      "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz": {
+        "archive_bytes": 95212220,
+        "body_sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "candidate_owners": [
+          {
+            "advertised_recipe": "/nix/store/pjsi50dn4f3val9j9mar1s8isda9airi-xgcc-14.3.0.drv",
+            "id": "31948f5db2ff4c13",
+            "name": "xgcc",
+            "registered_deriver": null,
+            "store_path": "/nix/store/7yd21750d8mfw2ycsp2fiifa4l4wsscp-xgcc-14.3.0-libgcc",
+            "version": "14.3.0"
+          },
+          {
+            "advertised_recipe": "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv",
+            "id": "45d41c17cb36f8a0",
+            "name": "gcc",
+            "registered_deriver": null,
+            "store_path": "/nix/store/nr3snpsrc4nb946zcacw8y9knryiw5zi-gcc-14.3.0-libgcc",
+            "version": "14.3.0"
+          },
+          {
+            "advertised_recipe": "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv",
+            "id": "ca4832116d2dd288",
+            "name": "gcc",
+            "registered_deriver": null,
+            "store_path": "/nix/store/b072105qs6av7xadbl69sn8xrqm09bgx-gcc-14.3.0-lib",
+            "version": "14.3.0"
+          }
+        ],
+        "compression": "xz",
+        "notices": [
+          {
+            "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING",
+            "bytes": 18002,
+            "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+            "source_path": "gcc-14.3.0/COPYING"
+          },
+          {
+            "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING.LIB",
+            "bytes": 26527,
+            "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+            "source_path": "gcc-14.3.0/COPYING.LIB"
+          },
+          {
+            "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING.RUNTIME",
+            "bytes": 3324,
+            "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+            "source_path": "gcc-14.3.0/COPYING.RUNTIME"
+          },
+          {
+            "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING3",
+            "bytes": 35147,
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+            "source_path": "gcc-14.3.0/COPYING3"
+          },
+          {
+            "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING3.LIB",
+            "bytes": 7639,
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+            "source_path": "gcc-14.3.0/COPYING3.LIB"
+          }
+        ],
+        "observed_origin": "https://mirror.koddos.net/gcc/releases/gcc-14.3.0/gcc-14.3.0.tar.xz",
+        "redirect_count": 0,
+        "reported_final_host": "mirror.koddos.net"
+      },
+      "/nix/store/nl95ql07rlggvh6hy92ws4jh3fl3xlac-openssl-3.6.1.tar.gz": {
+        "archive_bytes": 54891951,
+        "body_sha256": "b1bfedcd5b289ff22aee87c9d600f515767ebf45f77168cb6d64f231f518a82e",
+        "candidate_owners": [
+          {
+            "advertised_recipe": "/nix/store/yy7j6v1rvmkys8jjbf5mqfl9c691m6lr-openssl-3.6.1.drv",
+            "id": "c4317f97505e9807",
+            "name": "openssl",
+            "registered_deriver": null,
+            "store_path": "/nix/store/avdwa9rdrfhq29s7pnqr32iyfx82b5i3-openssl-3.6.1",
+            "version": "3.6.1"
+          }
+        ],
+        "compression": "gzip",
+        "notices": [
+          {
+            "artifact_path": "b1bfedcd5b289ff22aee87c9d600f515767ebf45f77168cb6d64f231f518a82e/openssl-3.6.1/LICENSE.txt",
+            "bytes": 10175,
+            "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+            "source_path": "openssl-3.6.1/LICENSE.txt"
+          }
+        ],
+        "observed_origin": "https://github.com/openssl/openssl/releases/download/openssl-3.6.1/openssl-3.6.1.tar.gz",
+        "redirect_count": 1,
+        "reported_final_host": "release-assets.githubusercontent.com"
+      }
+    },
+    "candidate_owner_count": 7,
+    "checks": [
+      "pinned source and download receipt bytes match independent prior coordinate dossier",
+      "real five source identities, all seven distinct candidates including the three gcc/xgcc associations",
+      "all original five public requests preserved exactly once with canonical properties",
+      "all five independently verified raw digests, two direct origins and three recorded allowed redirects",
+      "exact nine regular, nonempty scoped files include full GCC runtime exception",
+      "independent deterministic PAX/gzip publication is byte-identical to tracked archive"
+    ],
+    "compressed_formats": {
+      "bzip2": 3,
+      "gzip": 1,
+      "xz": 1
+    },
+    "notice_count": 9,
+    "reconstructed_archive_sha256": "e041984a7cee430eacb2337664e8f2b925a79abc3a7e3e9edd783641db36df4e",
+    "redirects": {
+      "busybox.net 0 busybox.net": 1,
+      "github.com 1 release-assets.githubusercontent.com": 3,
+      "mirror.koddos.net 0 mirror.koddos.net": 1
+    }
+  },
+  "cold_acquisition": {
+    "baseline_exact_after_timestamp_substitution": true,
+    "existing_destination_preserved": true,
+    "exit_codes": {
+      "baseline": 0,
+      "existing": 1,
+      "mixed": 2
+    },
+    "mixed_states": {
+      "flat_hash_differs": 1,
+      "flat_hash_verified": 2,
+      "transfer_unconfirmed": 2
+    },
+    "request_count": 8
+  },
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-advertised-flat-notices.md evidence",
+    "python3 -I -B -S evidence/P0-05-postgres-advertised-flat-notices/verify.py --archives <retained five bodies> --notices <private fresh destination>",
+    "cmp <private>/replayed-verification.json evidence/P0-05-postgres-advertised-flat-notices/verification.json",
+    "cmp <private>/replayed-source-notices.tar.gz evidence/P0-05-postgres-advertised-flat-notices/source-notices.tar.gz",
+    "python3 -I -B -S <private>/independent.py <private> <independent prior source evidence> <retained archives>",
+    "python3 -I -B -S <private>/controls.py <private> <retained archives>",
+    "python3 -I -B -S <private>/cold-acquire.py <private> <retained archives> {baseline,mixed,existing}"
+  ],
+  "download_attempts_sha256": "d4c5117b8108450e3a11e642bb067c90c56af0e53ca42cde0695b0c9f1ccffc3",
+  "exact_cli_and_independent_archive_matches": true,
+  "finding": "Full actual verification matched. Synthetic initial or final effective URL substitutions on the allowed host and three malformed redirects incorrectly verified. Per-notice/aggregate and compressed byte-reader guards were absent from the initial variant.",
+  "focused_controls": {
+    "failed": [
+      {
+        "detail": {
+          "actual_state": "flat_hash_verified",
+          "calls": 1,
+          "redirects": 0
+        },
+        "match": false,
+        "name": "forged-initial-effective-path"
+      },
+      {
+        "detail": {
+          "actual_state": "flat_hash_verified",
+          "calls": 2,
+          "redirects": 1
+        },
+        "match": false,
+        "name": "forged-initial-effective-path-on-redirect"
+      },
+      {
+        "detail": {
+          "actual_state": "flat_hash_verified",
+          "calls": 2,
+          "redirects": 1
+        },
+        "match": false,
+        "name": "forged-final-effective-path"
+      },
+      {
+        "detail": {
+          "actual_state": "flat_hash_verified",
+          "calls": 2,
+          "redirects": 1
+        },
+        "match": false,
+        "name": "malformed-redirect-percent"
+      },
+      {
+        "detail": {
+          "actual_state": "flat_hash_verified",
+          "calls": 2,
+          "redirects": 1
+        },
+        "match": false,
+        "name": "malformed-redirect-backslash"
+      },
+      {
+        "detail": {
+          "actual_state": "flat_hash_verified",
+          "calls": 2,
+          "redirects": 1
+        },
+        "match": false,
+        "name": "malformed-redirect-bare-fragment"
+      },
+      {
+        "detail": "accepted",
+        "match": false,
+        "name": "individual selected notice read cap"
+      },
+      {
+        "detail": "accepted",
+        "match": false,
+        "name": "aggregate selected notice read cap"
+      },
+      {
+        "detail": "full file digest reader without limit",
+        "match": false,
+        "name": "compressed snapshot has an explicit byte-bounded reader"
+      }
+    ],
+    "passed": 43,
+    "total": 52
+  },
+  "notice_archive_sha256": "e041984a7cee430eacb2337664e8f2b925a79abc3a7e3e9edd783641db36df4e",
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/replayed-verification.json",
+      "sha256": "fa4572c3516efb0c0e0f53c90c398d0c882a00109f1d8f347f6e00b2cc5ba92d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/replayed-source-notices.tar.gz",
+      "sha256": "e041984a7cee430eacb2337664e8f2b925a79abc3a7e3e9edd783641db36df4e"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/independent-reconciliation.json",
+      "sha256": "262673c94fca2de116f58b61595088e83327b69c6eecdb3376021d0b373385ea"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/independent-notice-archive.tar.gz",
+      "sha256": "e041984a7cee430eacb2337664e8f2b925a79abc3a7e3e9edd783641db36df4e"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/independent.py",
+      "sha256": "d38808fe89a2d6b0593310771a1543c9e67c72e4fe82c0c3d0837b5bd140b8fd"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/independent.log",
+      "sha256": "89420a81fa809afbe1e67ee2766d0b21e58209da03c38ec9dd585601abc5a730"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/controls.py",
+      "sha256": "3bd2b2b13bd4f42ebee73eb94d7d01927192c905ca17f8dc7bc6f04357fadbfb"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/controls.json",
+      "sha256": "842ab91ac8dafa61a18e2690a295220c154c90d92bd5c18db98714443380bdc8"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/controls.log",
+      "sha256": "f0a98f1a3ffa8a403b2024aa6945c79e1e69b989667f639ba55a0e4d18917213"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/cold-acquire.py",
+      "sha256": "e25af8bda52a7db1f5674fcd9bc84a4f7db5bf50325d4e07af81f8d99bf07e0b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/baseline-acquisition.json",
+      "sha256": "59a62d95f88e194b3c27ab86a90a4c65c4a4285a5694f13b9a587a9eb727a8e6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/baseline-normalized.json",
+      "sha256": "d4c5117b8108450e3a11e642bb067c90c56af0e53ca42cde0695b0c9f1ccffc3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/baseline-request-log.json",
+      "sha256": "a205518362d5fe87bec3b0ed23c4fe73854576243f84d537d147e7db2a2e4d5f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/mixed-request-log.json",
+      "sha256": "0db18f816a05f04849c21f61bfb3db81983775ff04630c18ff01262dde099432"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/mixed-acquisition.json",
+      "sha256": "473c380d344eb1a46835fc6f0ee163b815a24e59d71404d659350c9f3a5d6870"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/mixed-acquisition.stderr",
+      "sha256": "5cb2a577bd534475d37e98271c45198831ce49e75b81938e1cd4c92ca51d3a8f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-flat-notices-independent-e4bc348.jFWPpLKK/existing-acquisition.stderr",
+      "sha256": "00c9913cc70b7d8bec1c2ed099721b64aa97d11614bacc6373d1ff920fc554be"
+    }
+  ],
+  "report_sha256": "fa4572c3516efb0c0e0f53c90c398d0c882a00109f1d8f347f6e00b2cc5ba92d",
+  "revision": "e4bc348a8535bf9e3c5a0d497faae94b3b4d0f0b",
+  "scope": "P0-05-postgres-advertised-flat-notices",
+  "scope_limit": "Offline checks of raw acquired archive and exact candidate notice evidence. Curl boundary fixtures only, no new network requests or repo edits. Source evidence retains upstream license texts without concluding build attribution or linked dependency licensing.",
+  "verdict": "RED",
+  "verify_sha256": "75a78a72282bc5e7a558748988a291563a461b4b57958326b598b1715337a33f"
+}

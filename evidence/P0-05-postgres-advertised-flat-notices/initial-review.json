@@ -1,0 +1,153 @@
+{
+  "checks": {
+    "exact_offline_report_and_tar_byte_match": true,
+    "git_diff_check_clean": true,
+    "independent_source_receipts_and_tar_members": {
+      "controls": {
+        "allowed_exact_one_hop": {
+          "attempts": 2,
+          "redirect_count": 1,
+          "retained": true,
+          "state": "flat_hash_verified"
+        },
+        "corrupt_digest": "Source acquisition body or digest disposition differs",
+        "explicit_timeout_unconfirmed": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "failure_with_body": "Unconfirmed transfer claims a source body",
+        "invalid_count": "Source acquisition redirect scope differs",
+        "mismatched_flat_body_not_published": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "flat_hash_differs"
+        },
+        "other_authority_never_called": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "reported_oversize_not_published": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "second_redirect_not_followed": {
+          "attempts": 2,
+          "redirect_count": 1,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "wrong_host": "Source acquisition body or digest disposition differs"
+      },
+      "independent_notices": 9,
+      "source_count": 5,
+      "sources": {
+        "/nix/store/4sicadvx5y6k03ivcs8qrlqk5xsqparc-ngtcp2-1.17.0.tar.bz2": {
+          "allowed_redirects": 1,
+          "compressed_bytes": 864510,
+          "notices": 1,
+          "owner_count": 1
+        },
+        "/nix/store/6fyrrw5whnaqglc25dv170r8p4qzwnqc-busybox-1.36.1.tar.bz2": {
+          "allowed_redirects": 0,
+          "compressed_bytes": 2525473,
+          "notices": 1,
+          "owner_count": 1
+        },
+        "/nix/store/8dxdg8w9khcxbxy5jw82adkzg370s6jr-nghttp3-1.12.0.tar.bz2": {
+          "allowed_redirects": 1,
+          "compressed_bytes": 525022,
+          "notices": 1,
+          "owner_count": 1
+        },
+        "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz": {
+          "allowed_redirects": 0,
+          "compressed_bytes": 95212220,
+          "notices": 5,
+          "owner_count": 3
+        },
+        "/nix/store/nl95ql07rlggvh6hy92ws4jh3fl3xlac-openssl-3.6.1.tar.gz": {
+          "allowed_redirects": 1,
+          "compressed_bytes": 54891951,
+          "notices": 1,
+          "owner_count": 1
+        }
+      }
+    },
+    "inert_scope_controls": {
+      "curl": {
+        "allowed_redirect_host": "release-assets.githubusercontent.com",
+        "has_globoff": false,
+        "local_stock_curl_glob_output": "onetwo",
+        "passed_url": "https://release-assets.githubusercontent.com/asset-{one,two}.tar.xz"
+      },
+      "mutable_archive": {
+        "bytes_copied": 2097183,
+        "declared_bytes": 31,
+        "reported_diagnostic": "Source archive bytes differ"
+      },
+      "notice_allocation": {
+        "notice_bytes_loaded": 16777216,
+        "skipped_count": 0
+      }
+    }
+  },
+  "component": "P0-05-postgres-advertised-flat-notices",
+  "evidence_scope": [
+    "Five exact historical source archives and seven candidate owner associations.",
+    "Acquisition controls use system curl only on local files or stubbed process receipts. Actual source byte, digest, and notice checks use preexisting private archives.",
+    "Build attribution, patch scope and linked dependency notices remain separate."
+  ],
+  "findings": [
+    {
+      "detail": "Allowlisted redirect URLs passing their host check can contain curl path globs. The exact command omits --globoff and may issue multiple requests inside the planned single redirected hop. A stock curl file-only fixture confirmed brace expansion without any network use.",
+      "file": "evidence/P0-05-postgres-advertised-flat-notices/acquire.py",
+      "lines": [
+        103,
+        108,
+        123,
+        129
+      ]
+    },
+    {
+      "detail": "The snapshot hashes to EOF after fstat. A local file grown immediately after its original size check caused 2,097,183 bytes to be copied for a 31-byte receipt. Digest failure eventually rejected the output.",
+      "file": "evidence/P0-05-postgres-advertised-flat-notices/verify.py",
+      "lines": [
+        123,
+        127
+      ]
+    },
+    {
+      "detail": "The tar extraction delegates a whole-file read with only the expanded TAR cap, allowing very large allocations for one or many notice members. A regular 16-MiB LICENSE was fully loaded by the accepted parser fixture.",
+      "file": "evidence/P0-05-postgres-advertised-flat-notices/verify.py",
+      "lines": [
+        95,
+        105
+      ]
+    }
+  ],
+  "git_tree": "bad46da4806598ece00a2fa3a5a9bf9b3254e059",
+  "offline_notice_tar_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-flat-notices-review.HELslTRs/replayed-notices.tar.gz",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-flat-notices-review.HELslTRs/replay.json",
+  "reviewed_at_utc": "2026-12-02T04:27:22.830768+00:00",
+  "revision": "e4bc348a8535bf9e3c5a0d497faae94b3b4d0f0b",
+  "role": "independent_code_review",
+  "sha256": {
+    "acquire.py": "3cf7b93ff9c094a7f39902d4c1541b640126065824b50d1c5ec2201b393b9806",
+    "download-attempts.json": "d4c5117b8108450e3a11e642bb067c90c56af0e53ca42cde0695b0c9f1ccffc3",
+    "independent-notice-checks.json": "3307f2ad941908f86e075c98326d5d0985f9019f5afcd2e244f7432f772e5b65",
+    "independent-notice-checks.py": "4f5dbdbdd6c87e98327ba65452c9dcce21ffc89176b569d6f74f20a17eb7b612",
+    "inert-scope-controls.json": "80d5d88b5a129ad9bf28ca7fbbb66a1e91de76a076c6e8043ad2463e6de22705",
+    "inert-scope-controls.py": "e96c56c7a47224cad2222af575ae15ccf9d93de1c744993f57e39f97673270b3",
+    "source-notices.tar.gz": "e041984a7cee430eacb2337664e8f2b925a79abc3a7e3e9edd783641db36df4e",
+    "verification.json": "fa4572c3516efb0c0e0f53c90c398d0c882a00109f1d8f347f6e00b2cc5ba92d",
+    "verify.py": "75a78a72282bc5e7a558748988a291563a461b4b57958326b598b1715337a33f"
+  },
+  "verdict": "RED"
+}

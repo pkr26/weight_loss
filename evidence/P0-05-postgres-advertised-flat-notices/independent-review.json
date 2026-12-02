@@ -1,0 +1,157 @@
+{
+  "checks": {
+    "exact_offline_report_and_tar_byte_match": true,
+    "git_diff_check_clean": true,
+    "independent_source_receipts_and_tar_members": {
+      "controls": {
+        "allowed_exact_one_hop": {
+          "attempts": 2,
+          "redirect_count": 1,
+          "retained": true,
+          "state": "flat_hash_verified"
+        },
+        "corrupt_digest": "Source acquisition body or digest disposition differs",
+        "explicit_timeout_unconfirmed": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "failure_with_body": "Unconfirmed transfer claims a source body",
+        "final_effective_uri_must_match_exactly": {
+          "attempts": 2,
+          "redirect_count": 1,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "first_effective_uri_must_match_exactly": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "invalid_count": "Source acquisition redirect scope differs",
+        "malformed_percent_redirect_never_called": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "mismatched_flat_body_not_published": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "flat_hash_differs"
+        },
+        "other_authority_never_called": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "reported_oversize_not_published": {
+          "attempts": 1,
+          "redirect_count": 0,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "second_redirect_not_followed": {
+          "attempts": 2,
+          "redirect_count": 1,
+          "retained": false,
+          "state": "transfer_unconfirmed"
+        },
+        "wrong_host": "Source acquisition body or digest disposition differs"
+      },
+      "independent_notices": 9,
+      "source_count": 5,
+      "sources": {
+        "/nix/store/4sicadvx5y6k03ivcs8qrlqk5xsqparc-ngtcp2-1.17.0.tar.bz2": {
+          "allowed_redirects": 1,
+          "compressed_bytes": 864510,
+          "notices": 1,
+          "owner_count": 1
+        },
+        "/nix/store/6fyrrw5whnaqglc25dv170r8p4qzwnqc-busybox-1.36.1.tar.bz2": {
+          "allowed_redirects": 0,
+          "compressed_bytes": 2525473,
+          "notices": 1,
+          "owner_count": 1
+        },
+        "/nix/store/8dxdg8w9khcxbxy5jw82adkzg370s6jr-nghttp3-1.12.0.tar.bz2": {
+          "allowed_redirects": 1,
+          "compressed_bytes": 525022,
+          "notices": 1,
+          "owner_count": 1
+        },
+        "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz": {
+          "allowed_redirects": 0,
+          "compressed_bytes": 95212220,
+          "notices": 5,
+          "owner_count": 3
+        },
+        "/nix/store/nl95ql07rlggvh6hy92ws4jh3fl3xlac-openssl-3.6.1.tar.gz": {
+          "allowed_redirects": 1,
+          "compressed_bytes": 54891951,
+          "notices": 1,
+          "owner_count": 1
+        }
+      }
+    },
+    "inert_scope_controls": {
+      "curl": {
+        "allowed_redirect_host": "release-assets.githubusercontent.com",
+        "has_globoff": true,
+        "local_stock_curl_literal_output": "literal",
+        "malformed_backslash_percent_and_fragment_values_rejected": true
+      },
+      "mutable_archive": {
+        "bytes_copied": 31,
+        "declared_bytes": 31,
+        "read_sizes": [
+          31,
+          1
+        ],
+        "reported_diagnostic": "Source archive bytes differ"
+      },
+      "notice_allocation": {
+        "broken_symlink_target": "Notice archive destination already exists",
+        "exact_aggregate_limit_allowed": 16,
+        "expanded_tar_limit": "Expanded source archive exceeds its bound",
+        "occupied_notice_target": "Notice archive destination already exists",
+        "per_member_limit": "Source notice exceeds its byte bound",
+        "per_source_total_limit": "Source notice exceeds its byte bound",
+        "racing_incumbent": "[Errno 17] File exists: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-flat-notices-finalreview.XjAg7uFW/tmpwdzfas3a' -> '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-flat-notices-finalreview.XjAg7uFW/racing-notice-output.tar.gz'"
+      }
+    }
+  },
+  "component": "P0-05-postgres-advertised-flat-notices",
+  "evidence_scope": [
+    "Five exact historical source archives and seven candidate owner associations.",
+    "Acquisition controls use system curl only on local files or stubbed process receipts. Actual source byte, digest, and notice checks use preexisting private archives.",
+    "Build attribution, patch scope and linked dependency notices remain separate."
+  ],
+  "findings": [],
+  "git_tree": "0f72210b64ca6110ad953ea96a1ad91d580498ae",
+  "offline_notice_tar_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-flat-notices-finalreview.XjAg7uFW/replayed-notices.tar.gz",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-flat-notices-finalreview.XjAg7uFW/replay.json",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-flat-notices-review.HELslTRs/independent-code-review.json",
+    "sha256": "c1c5c6fcb5b3688ff89c2621816559555a0ced106168e977d7d7f876b2f2f691"
+  },
+  "reviewed_at_utc": "2026-12-02T04:28:50.324064+00:00",
+  "revision": "f28fa2ef5fb326a5ecfb2195a98a77c5bc404eb8",
+  "role": "independent_code_review",
+  "sha256": {
+    "acquire.py": "82e13df9ce357b363eb4027cb6f9c92e4995f6ad60a9437169b9d4a217b3723d",
+    "download-attempts.json": "f78bc2f4d084ca67d840b36dede2c4798b04aca53fe32bf8c2a6dd522c3d9ad7",
+    "independent-notice-checks.json": "aa25005966135c0e614c13b7623e7cb767d2d6a741d8617d6376290cbc688e6b",
+    "independent-notice-checks.py": "c91286aebf2e9a87bc28b3e7dfc5ee685cd81f5692eac844e9a73eff32f44de7",
+    "inert-scope-controls.json": "077600a0aeeafa60ae0a01dfeb58a4a4e16d7f49cea162abc881882a203cb843",
+    "inert-scope-controls.py": "513177a37d24980b62344caedd02056ec5ffbc22c424d8645105c248593e4883",
+    "source-notices.tar.gz": "e041984a7cee430eacb2337664e8f2b925a79abc3a7e3e9edd783641db36df4e",
+    "verification.json": "022262e350dd67d9d7b087ea90b31e38af53b415fccb9ffefc5738839aa735dc",
+    "verify.py": "95e9fc78061c01f24fb1c5eb1dc54e92d9e9d30fecbe012e5ecb3791444c9464"
+  },
+  "verdict": "GREEN"
+}
