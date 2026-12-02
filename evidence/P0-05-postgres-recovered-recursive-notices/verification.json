@@ -1,0 +1,270 @@
+{
+  "coordinate_report_sha256": "58b68fe3f4483b30c6d465b554d44d195eccf30f0d2dd9cdeb49a81449aadcfd",
+  "download_attempts_sha256": "379b800c3d7cde8d685e7db96cb016d9a2df985086e7345c6b15ffe11c6594be",
+  "notice_archive_sha256": "86e9d43d3d6d04a925a0ca7d36888e0275aa14c143d1768c05db2cf884fb30c9",
+  "notice_count": 6,
+  "source_count": 4,
+  "sources": {
+    "/nix/store/34ld1bljnf3x3s3lhwdd2dqdgbp7srbk-source": {
+      "actual_nar": {
+        "hash": "sha256:a9c1c81c6e7d3c33df3ec5c0d6be211b84212b6ab213b0205cec140e3232ee51",
+        "size": 234992
+      },
+      "archive_root": "libcap-ng-0.8.5",
+      "download": {
+        "body_bytes": 59265,
+        "body_sha256": "e4be07fdd234f10b866433f224d183626003c65634ed0552b02e654a380244c2",
+        "curl_exit": 0,
+        "deriver": "/nix/store/cgidhkz537l1j5a5cmsg6k4xp0m9qc8v-source.drv",
+        "http_status": 200,
+        "nar_sha256": "a9c1c81c6e7d3c33df3ec5c0d6be211b84212b6ab213b0205cec140e3232ee51",
+        "observed_at_utc": "2026-12-02T00:50:41.991828+00:00",
+        "redirect_count": 1,
+        "remote_host": "codeload.github.com",
+        "store_path": "/nix/store/34ld1bljnf3x3s3lhwdd2dqdgbp7srbk-source",
+        "url": "https://github.com/stevegrubb/libcap-ng/archive/refs/tags/v0.8.5.tar.gz"
+      },
+      "notices": [
+        {
+          "artifact_path": "a9c1c81c6e7d3c33df3ec5c0d6be211b84212b6ab213b0205cec140e3232ee51/libcap-ng-0.8.5/COPYING",
+          "bytes": 17992,
+          "kind": "whole_file",
+          "path": "libcap-ng-0.8.5/COPYING",
+          "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670"
+        },
+        {
+          "artifact_path": "a9c1c81c6e7d3c33df3ec5c0d6be211b84212b6ab213b0205cec140e3232ee51/libcap-ng-0.8.5/COPYING.LIB",
+          "bytes": 26542,
+          "kind": "whole_file",
+          "path": "libcap-ng-0.8.5/COPYING.LIB",
+          "sha256": "f18a0811fa0e220ccbc42f661545e77f0388631e209585ed582a1c693029c6aa"
+        }
+      ],
+      "owners": [
+        {
+          "id": "9346bae02442dfff",
+          "licenses": [],
+          "name": "libcap-ng",
+          "store_path": "/nix/store/8ha23qaswya7ak6v1vz0xbq4k7p2i7sk-libcap-ng-0.8.5",
+          "version": "0.8.5"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/cgidhkz537l1j5a5cmsg6k4xp0m9qc8v-source.drv",
+        "deriver_sha256": "4ed7d71c9f297afe819454424fab0209b39f3834caaec7c092d97d37c6f47dcb",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/34ld1bljnf3x3s3lhwdd2dqdgbp7srbk-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v0.8.5",
+        "sha256": "a9c1c81c6e7d3c33df3ec5c0d6be211b84212b6ab213b0205cec140e3232ee51",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/stevegrubb/libcap-ng/archive/refs/tags/v0.8.5.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/5i4lslgn61n5f82v4w4l9x6ya9rfiqp1-source": {
+      "actual_nar": {
+        "hash": "sha256:520a2ee12cd8c7d12dcdc06da1c0aa842659694d529e0be4d48115008259e0a6",
+        "size": 1462848
+      },
+      "archive_root": "list-64ba165cf391818a086139239c8fa223264eebcc",
+      "download": {
+        "body_bytes": 300291,
+        "body_sha256": "da43992205ba854e5ab8acc70684b3a895f2b9542b868aab93448daec659e376",
+        "curl_exit": 0,
+        "deriver": "/nix/store/q17s6wn59zvjardj589xihjc44v9xzy2-source.drv",
+        "http_status": 200,
+        "nar_sha256": "520a2ee12cd8c7d12dcdc06da1c0aa842659694d529e0be4d48115008259e0a6",
+        "observed_at_utc": "2026-12-02T00:50:41.992057+00:00",
+        "redirect_count": 1,
+        "remote_host": "codeload.github.com",
+        "store_path": "/nix/store/5i4lslgn61n5f82v4w4l9x6ya9rfiqp1-source",
+        "url": "https://github.com/publicsuffix/list/archive/64ba165cf391818a086139239c8fa223264eebcc.tar.gz"
+      },
+      "notices": [
+        {
+          "artifact_path": "520a2ee12cd8c7d12dcdc06da1c0aa842659694d529e0be4d48115008259e0a6/list-64ba165cf391818a086139239c8fa223264eebcc/LICENSE",
+          "bytes": 16727,
+          "kind": "whole_file",
+          "path": "list-64ba165cf391818a086139239c8fa223264eebcc/LICENSE",
+          "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+        }
+      ],
+      "owners": [
+        {
+          "id": "f373900c88256a02",
+          "licenses": [],
+          "name": "publicsuffix-list-0",
+          "store_path": "/nix/store/rq56abvj404p0zc314w2mwgrrnkl11lg-publicsuffix-list-0-unstable-2025-11-14",
+          "version": "unstable-2025-11-14"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/q17s6wn59zvjardj589xihjc44v9xzy2-source.drv",
+        "deriver_sha256": "f88aedef6b096d2a53ab3df60383b076181b61e3681892ab563cc57af3fd69ed",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/5i4lslgn61n5f82v4w4l9x6ya9rfiqp1-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "64ba165cf391818a086139239c8fa223264eebcc",
+        "sha256": "520a2ee12cd8c7d12dcdc06da1c0aa842659694d529e0be4d48115008259e0a6",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/publicsuffix/list/archive/64ba165cf391818a086139239c8fa223264eebcc.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/779m9f03v6mkac58s5gsxbzjazsaci15-source": {
+      "actual_nar": {
+        "hash": "sha256:925f191edef5bf5ed04766c33fe69dff9ba2c5ff864ad10f2d0e68a05a02e62f",
+        "size": 2828704
+      },
+      "archive_root": "brotli-1.2.0",
+      "download": {
+        "body_bytes": 646315,
+        "body_sha256": "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec",
+        "curl_exit": 0,
+        "deriver": "/nix/store/4b80wkmallrd4ny26fay4vhqvkh0mnwy-source.drv",
+        "http_status": 200,
+        "nar_sha256": "925f191edef5bf5ed04766c33fe69dff9ba2c5ff864ad10f2d0e68a05a02e62f",
+        "observed_at_utc": "2026-12-02T00:50:41.992133+00:00",
+        "redirect_count": 1,
+        "remote_host": "codeload.github.com",
+        "store_path": "/nix/store/779m9f03v6mkac58s5gsxbzjazsaci15-source",
+        "url": "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz"
+      },
+      "notices": [
+        {
+          "artifact_path": "925f191edef5bf5ed04766c33fe69dff9ba2c5ff864ad10f2d0e68a05a02e62f/brotli-1.2.0/LICENSE",
+          "bytes": 1084,
+          "kind": "whole_file",
+          "path": "brotli-1.2.0/LICENSE",
+          "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+        }
+      ],
+      "owners": [
+        {
+          "id": "2a765bdd3e44847c",
+          "licenses": [],
+          "name": "brotli",
+          "store_path": "/nix/store/vjzhdc08d8qkfrw89qrlkm8grpwkl3ln-brotli-1.2.0-lib",
+          "version": "1.2.0"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/4b80wkmallrd4ny26fay4vhqvkh0mnwy-source.drv",
+        "deriver_sha256": "e7d9ac52563221cfcb72ebf9ff6349586598f3142b1332854285bc10631bff0a",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/779m9f03v6mkac58s5gsxbzjazsaci15-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "refs/tags/v1.2.0",
+        "sha256": "925f191edef5bf5ed04766c33fe69dff9ba2c5ff864ad10f2d0e68a05a02e62f",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    },
+    "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source": {
+      "actual_nar": {
+        "hash": "sha256:b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e",
+        "size": 8501088
+      },
+      "archive_root": "zstd-1.5.7",
+      "download": {
+        "body_bytes": 2451884,
+        "body_sha256": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+        "curl_exit": 0,
+        "deriver": "/nix/store/avpfazgl0c0xlmi5n88z00j495pkrhks-source.drv",
+        "http_status": 200,
+        "nar_sha256": "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e",
+        "observed_at_utc": "2026-12-02T00:50:41.994726+00:00",
+        "redirect_count": 2,
+        "remote_host": "codeload.github.com",
+        "store_path": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+        "url": "https://github.com/facebook/zstd/archive/v1.5.7.tar.gz"
+      },
+      "notices": [
+        {
+          "artifact_path": "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e/zstd-1.5.7/COPYING",
+          "bytes": 18091,
+          "kind": "whole_file",
+          "path": "zstd-1.5.7/COPYING",
+          "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+        },
+        {
+          "artifact_path": "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e/zstd-1.5.7/LICENSE",
+          "bytes": 1549,
+          "kind": "whole_file",
+          "path": "zstd-1.5.7/LICENSE",
+          "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+        }
+      ],
+      "owners": [
+        {
+          "id": "5771ff62e3c83f5b",
+          "licenses": [],
+          "name": "zstd",
+          "store_path": "/nix/store/g41q9md9rdcr3lkydi6f8zd6fza3h1q4-zstd-1.5.7-dev",
+          "version": "1.5.7"
+        },
+        {
+          "id": "61829aa4a6099c24",
+          "licenses": [],
+          "name": "zstd",
+          "store_path": "/nix/store/fqy9nkaahib56gcy0r77qjk7n03cvnfs-zstd-1.5.7",
+          "version": "1.5.7"
+        },
+        {
+          "id": "6eb85124597e3b20",
+          "licenses": [],
+          "name": "zstd",
+          "store_path": "/nix/store/9igc4mjxby5fdrgi5rj4ziiwdqd18k5c-zstd-1.5.7-bin",
+          "version": "1.5.7"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/avpfazgl0c0xlmi5n88z00j495pkrhks-source.drv",
+        "deriver_sha256": "d0b0199b0279e85b9c14bedd80719d25c555750cddb0482602cc87ab12b2368d",
+        "download_to_temp": true,
+        "hash_mode": "recursive",
+        "output": "out",
+        "path": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+        "platform": "aarch64-linux",
+        "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+        "present_in_copy_layer": false,
+        "revision": "v1.5.7",
+        "sha256": "b4d156213f7275fa3307c7567264ccb992c242642e7531492244abd1a1bb4b8e",
+        "state": "fixed_source_coordinates",
+        "strip_root": true,
+        "urls": [
+          "https://github.com/facebook/zstd/archive/v1.5.7.tar.gz"
+        ]
+      },
+      "state": "source_tree_verified"
+    }
+  },
+  "verified_tree_count": 4
+}
