@@ -39,3 +39,12 @@ attribution with zero admitted outcomes and an unset phase score.
 ```sh
 python3 -B evidence/P0-05-native-fallback-assertion-behavior/verify.py --repository .
 ```
+
+Independent code review and testing were both green on exact revision
+`addc6e9bdfc340679d2ff8075645f783ab97db8c`. The tester checked all 56
+failure traces and 238 source frames and rejected all 34 private
+controls. Initial review and testing found incomplete method, source
+trace, simulator and pristine workspace checks. Their original red
+receipts remain available with the final verdicts.
+[Final review](independent-review.json) · [Final test](independent-test.json) ·
+[Initial review](initial-review.json) · [Initial test](initial-test.json)

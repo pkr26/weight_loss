@@ -1,0 +1,120 @@
+{
+  "actual_archive_replay_matched": true,
+  "actual_causal_observation_verified": true,
+  "actual_primary_details": {
+    "testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()": {
+      "cleanup_defer_line": 601,
+      "detail_sha256": "dd86bcd7141258ebbb1ab715a42bdedb7387085435c265a15ec71532fdb3bf75",
+      "direct_test_call_line": 602
+    },
+    "testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()": {
+      "cleanup_defer_line": 576,
+      "detail_sha256": "c5d30c0bc91429860c361e63e61420800ac8dd0659acadd4a14e1fccb5a93073",
+      "direct_test_call_line": 577
+    },
+    "testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()": {
+      "cleanup_defer_line": 802,
+      "detail_sha256": "02184fa62981752be5a07799b0d32adbc22ae11db40ffd256960795faa35ba11",
+      "direct_test_call_line": 803
+    },
+    "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()": {
+      "cleanup_defer_line": 721,
+      "detail_sha256": "24071cf20c8a6eb314ed3726e2bb196194eed9ba12adaedc12afc7bfeeb21157",
+      "direct_test_call_line": 722
+    },
+    "testExploreAndMeShowTheSameOriginalStudyAttempt()": {
+      "cleanup_defer_line": 746,
+      "detail_sha256": "37289dbb2ce7bd92bf9992552f25484e002383436d9d24163eb0863281f1391e",
+      "direct_test_call_line": 747
+    },
+    "testFoodAndMedicationEditorsIdentifyTheirDrafts()": {
+      "cleanup_defer_line": 247,
+      "detail_sha256": "0afbb2b10eb124fa301aa9afe00c25662ad933c00c0b1c93f4251b3d1693da1a",
+      "direct_test_call_line": 248
+    },
+    "testFoodDraftReviewExplainsFoodNavigationAndStorage()": {
+      "cleanup_defer_line": 472,
+      "detail_sha256": "1a7c80e4c836fb2eb110fc6a464b2d7c6aa56421480862569c1da218236067ad",
+      "direct_test_call_line": 473
+    },
+    "testFoodDraftStatusDistinguishesRetainedAndSessionSaved()": {
+      "cleanup_defer_line": 274,
+      "detail_sha256": "6302f1f277f7aa84153c08edccebbbe5516ab74347b92a3c5630baef5edeed5f",
+      "direct_test_call_line": 275
+    },
+    "testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()": {
+      "cleanup_defer_line": 763,
+      "detail_sha256": "b6f4517c375accdd4ff1e6a34f9ded00f752d6de23420288f2555fd76310a958",
+      "direct_test_call_line": 764
+    },
+    "testMedicationDraftReviewExplainsMedsRemovalAndStorage()": {
+      "cleanup_defer_line": 507,
+      "detail_sha256": "fe151313df16f03188053fb4b38d00f0ebc86af27da2de9ddc9fd4a9ca7177bb",
+      "direct_test_call_line": 508
+    },
+    "testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()": {
+      "cleanup_defer_line": 675,
+      "detail_sha256": "f20fad9d8af507f4c0e65e485f1c9adcd7e8e05d00cc8844f7f1abbcf30831a1",
+      "direct_test_call_line": 676
+    },
+    "testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()": {
+      "cleanup_defer_line": 625,
+      "detail_sha256": "0be325a1a6d4096cc72024815ac174ca66888df8511baf09f9e04e8a36c71d2f",
+      "direct_test_call_line": 626
+    },
+    "testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()": {
+      "cleanup_defer_line": 655,
+      "detail_sha256": "02fda0afb658bc61c5b0f9193cc73e59faba6750de5ea8eecee0ae0659fd6719",
+      "direct_test_call_line": 656
+    },
+    "testUnavailableLearningShowsReviewTruthAndManualEndRecovery()": {
+      "cleanup_defer_line": 828,
+      "detail_sha256": "736e1eec8f772a32560025f737d42bf8f86565a5d5e2e02c6b1f3b7aa9b424ff",
+      "direct_test_call_line": 829
+    }
+  },
+  "actual_primary_seconds": 814.8550000190735,
+  "admitted_mutant_outcomes": 0,
+  "binding": {
+    "challenge.json": "7b1ebe41b499d5c5318fab05e4b482ee766c0ca75a68d0e4724e74e174306c17",
+    "challenge.py": "151ba2523c63b39a7881bf64053effc1b4116466fa2c609e5338e693eb1afb51",
+    "evidence/P0-05-native-fallback-assertion-behavior/README.md": "8162a1ee6bc5c308ed8221b67113c03c634987b592ae4e684f1b78649a2154ec",
+    "evidence/P0-05-native-fallback-assertion-behavior/verify.py": "46af91cac189e90787c8d5e8e940dff4be10ebfc1e9cd99aa2b623df8d4a02ce",
+    "replay.json": "d875af6e9624c3676af3935a07c2ea7c15ceee5849671337ba087b1871f177b0"
+  },
+  "exact_revision": "5eb1f5a4489d9a8addd7327d71ddd1add96a9d28",
+  "filesystem": "Repository and closed data read only. All notes and controls written in private scratch. Zero simulator runs.",
+  "findings": {
+    "cleanup_chain": "assertions accepted a cleanup failure headline with its helper and defer frames removed.",
+    "control_workspace": "confirmation accepted a known differently mutated point product clone as the claimed pristine control.",
+    "method_identity": "assertions accepted a second genuine test method frame under the original method URL by trusting detail testName as separate data.",
+    "repeat_destination": "confirmation accepted a syntactically valid different simulator for the repeat."
+  },
+  "phase_score": null,
+  "pristine_product_origin": "Pinned MutantKit BaselineControlSource.swift:41\u201357 captures baseline-control before stock tests. MutationConfirmationCoordinator+BaselineControl.swift:12\u201364 memoizes whole-suite and clones pristine into baseline-control-<random UUID>. WorkspaceManager.swift:298\u2013304,329\u2013336 derives prd_ plus SHA-256 prefix 20. Exact sealed name prd_402bf7ac4120860a4dcd binds that historical control. The random UUID is not present.",
+  "raw_repeat_or_control_retained": false,
+  "role": "independent code reviewer",
+  "scope": "evidence/P0-05-native-fallback-assertion-behavior/",
+  "scoped_limit": "Synthetic negative inputs exercised parsed callables. Exact input hashes on the public CLI reject changed report and archive bytes. The real sealed result supports the narrow attribution and retains no raw repeat or control bundle.",
+  "sealed_control_passed": 29,
+  "sealed_repeat_seconds": 812.2660000324249,
+  "synthetic_callable_controls": {
+    "different_real_method_under_retained_failed_method_url": {
+      "actual": "accepted",
+      "expected": "rejected"
+    },
+    "different_simulator_in_confirmation_against_primary_and_control": {
+      "actual": "accepted",
+      "expected": "rejected"
+    },
+    "erase_cleanup_source_frames_from_known_cleanup_message": {
+      "actual": "accepted",
+      "expected": "rejected"
+    },
+    "other_planned_mutant_build_product_workspace_for_claimed_pristine_control": {
+      "actual": "accepted",
+      "expected": "rejected"
+    }
+  },
+  "verdict": "RED"
+}

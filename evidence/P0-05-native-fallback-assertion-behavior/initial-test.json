@@ -1,0 +1,236 @@
+{
+  "actual_primary": {
+    "direct_reset_lines": {
+      "testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()": 602,
+      "testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()": 577,
+      "testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()": 803,
+      "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()": 722,
+      "testExploreAndMeShowTheSameOriginalStudyAttempt()": 747,
+      "testFoodAndMedicationEditorsIdentifyTheirDrafts()": 248,
+      "testFoodDraftReviewExplainsFoodNavigationAndStorage()": 473,
+      "testFoodDraftStatusDistinguishesRetainedAndSessionSaved()": 275,
+      "testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()": 764,
+      "testMedicationDraftReviewExplainsMedsRemovalAndStorage()": 508,
+      "testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()": 676,
+      "testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()": 626,
+      "testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()": 656,
+      "testUnavailableLearningShowsReviewTruthAndManualEndRecovery()": 829
+    },
+    "duration_seconds": 814.8550000190735,
+    "failures": 14,
+    "named_source_traces": 56,
+    "passes": 15,
+    "re_exported_and_exact_archived_files": 16,
+    "source_frames": 238,
+    "status_total": 29
+  },
+  "actual_repeat_and_control": {
+    "clean_passes": 29,
+    "clean_recipe": "unmutatedBuildProducts",
+    "identity": "sealed typed records",
+    "raw_repeat_and_control_bundles_removed": true,
+    "repeat_duration_seconds": 812.2660000324249,
+    "same_ordered_failure_methods": 14,
+    "simulator": "A9DE0DDD-88F6-48E7-AB28-143A7A341F22"
+  },
+  "admitted_mutant_outcomes": 0,
+  "agent": "/root/native_audit",
+  "artifacts": {
+    "mutated_source_sha256": "6577bf4b7a87873e4d5af7d31799a25339d1f1fd5688bcb4f1adaf4234a8935d",
+    "report_sha256": "d875af6e9624c3676af3935a07c2ea7c15ceee5849671337ba087b1871f177b0",
+    "source_sha256": "126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+    "test_sha256": "0e89f1defa81cbb871cf26433d73a7c025ad7db46671fe3235dc878ebdfa92d3",
+    "verifier_sha256": "46af91cac189e90787c8d5e8e940dff4be10ebfc1e9cd99aa2b623df8d4a02ce"
+  },
+  "closed_run_writes": false,
+  "controls": {
+    "absent exact assertion export": {
+      "accepted": false,
+      "exit": 1,
+      "expected_accepted_on_this_revision": false,
+      "reason": "Expected a direct evidence file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-behavior-independent-5eb1f5a.eJ9A4unD/private-cli/evidence/P0-05-native-full-suite-fallback/terminal/assertion-exports.tar.gz"
+    },
+    "alter solely the short test identifier": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "alternate spelling of pristine workspace path": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: Whole-suite XCTest command, destination or result path differs"
+    },
+    "archive exported claim wrongly marked admitted": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: Assertion export inventory or disposition differs"
+    },
+    "archive lacks one of fourteen original method detail files": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "KeyError: 'mut_02753abeb94e1c22/test-details-1.json'"
+    },
+    "changed repeat application command exit code": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: Named retest and whole-suite pristine control differ"
+    },
+    "control failed a method": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: Named retest and whole-suite pristine control differ"
+    },
+    "duplicate detail URL": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: A failed method detail does not correspond to the primary suite"
+    },
+    "immutable assertion-exports.tar.gz append": {
+      "accepted": false,
+      "exit": 1,
+      "expected_accepted_on_this_revision": false,
+      "reason": "Changed archived native evidence assertion-exports.tar.gz"
+    },
+    "immutable baseline-binding.json append": {
+      "accepted": false,
+      "exit": 1,
+      "expected_accepted_on_this_revision": false,
+      "reason": "Archived input changed at baseline-binding.json"
+    },
+    "immutable plan.json append": {
+      "accepted": false,
+      "exit": 1,
+      "expected_accepted_on_this_revision": false,
+      "reason": "Archived input changed at plan.json"
+    },
+    "immutable results.json append": {
+      "accepted": false,
+      "exit": 1,
+      "expected_accepted_on_this_revision": false,
+      "reason": "Archived input changed at results.json"
+    },
+    "immutable sealed-observations.tar.gz append": {
+      "accepted": false,
+      "exit": 1,
+      "expected_accepted_on_this_revision": false,
+      "reason": "Changed archived native evidence sealed-observations.tar.gz"
+    },
+    "immutable verify.py append": {
+      "accepted": false,
+      "exit": 1,
+      "expected_accepted_on_this_revision": false,
+      "reason": "Archived input changed at verify.py"
+    },
+    "missing cleanup defer frame": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "missing thrown error helper frame": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "original repeat selection relabeled batch attribution": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: Named retest and whole-suite pristine control differ"
+    },
+    "other known mutant product reused as pristine control": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "pristine destination different than measured primary": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "repeat and pristine consistently point at a different device": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "repeat destination different than measured primary": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "same URL with both other method identity fields and legitimate direct frame": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "same URL with other method name and legitimate direct frame": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "same methods but wrong repeat duration vs final engine row": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: Named retest and whole-suite pristine control differ"
+    },
+    "selector narrows supposed whole-suite repeat": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: Whole-suite XCTest command context differs"
+    },
+    "stock roster substitutes Skip for genuine Pass": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: Whole-suite XCTest roster or reported failure differs"
+    },
+    "swapped cleanup/follow-on error names": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: XCTest failure records disagree"
+    },
+    "symlink for exact assertion export": {
+      "accepted": false,
+      "exit": 1,
+      "expected_accepted_on_this_revision": false,
+      "reason": "Expected a direct evidence file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-behavior-independent-5eb1f5a.eJ9A4unD/private-cli/evidence/P0-05-native-full-suite-fallback/terminal/assertion-exports.tar.gz"
+    },
+    "unrecognized arbitrary product directory relabeled pristine": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "wrong canonical-shaped product directory relabeled pristine": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "wrong cleanup finish frame": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "wrong direct XCTest file path": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: XCTest assertion source frame differs"
+    },
+    "wrong direct helper function name with same correct line": {
+      "accepted": true,
+      "expected_accepted_on_this_revision": true
+    },
+    "wrong direct helper line": {
+      "accepted": false,
+      "expected_accepted_on_this_revision": false,
+      "reason": "ValueError: not enough values to unpack (expected 1, got 0)"
+    }
+  },
+  "false_accept_findings": [
+    "same URL with other method name and legitimate direct frame",
+    "same URL with both other method identity fields and legitimate direct frame",
+    "alter solely the short test identifier",
+    "wrong direct helper function name with same correct line",
+    "missing cleanup defer frame",
+    "wrong cleanup finish frame",
+    "missing thrown error helper frame",
+    "repeat destination different than measured primary",
+    "pristine destination different than measured primary",
+    "repeat and pristine consistently point at a different device",
+    "other known mutant product reused as pristine control",
+    "unrecognized arbitrary product directory relabeled pristine",
+    "wrong canonical-shaped product directory relabeled pristine"
+  ],
+  "phase_score": null,
+  "repo_edits": false,
+  "revision": "5eb1f5a4489d9a8addd7327d71ddd1add96a9d28",
+  "role": "independent tester",
+  "scope": "only P0 native fallback identity assertion behavior",
+  "simulator_launches": 0,
+  "unexpected_control_behavior": [],
+  "verdict": "RED"
+}

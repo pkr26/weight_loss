@@ -1,0 +1,202 @@
+{
+  "actual_archive_replay_matched": true,
+  "actual_causal_observation_verified": true,
+  "actual_primary_details": {
+    "testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview()": {
+      "cleanup_defer_line": 601,
+      "detail_sha256": "dd86bcd7141258ebbb1ab715a42bdedb7387085435c265a15ec71532fdb3bf75",
+      "direct_test_call_line": 602
+    },
+    "testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline()": {
+      "cleanup_defer_line": 576,
+      "detail_sha256": "c5d30c0bc91429860c361e63e61420800ac8dd0659acadd4a14e1fccb5a93073",
+      "direct_test_call_line": 577
+    },
+    "testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview()": {
+      "cleanup_defer_line": 802,
+      "detail_sha256": "02184fa62981752be5a07799b0d32adbc22ae11db40ffd256960795faa35ba11",
+      "direct_test_call_line": 803
+    },
+    "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()": {
+      "cleanup_defer_line": 721,
+      "detail_sha256": "24071cf20c8a6eb314ed3726e2bb196194eed9ba12adaedc12afc7bfeeb21157",
+      "direct_test_call_line": 722
+    },
+    "testExploreAndMeShowTheSameOriginalStudyAttempt()": {
+      "cleanup_defer_line": 746,
+      "detail_sha256": "37289dbb2ce7bd92bf9992552f25484e002383436d9d24163eb0863281f1391e",
+      "direct_test_call_line": 747
+    },
+    "testFoodAndMedicationEditorsIdentifyTheirDrafts()": {
+      "cleanup_defer_line": 247,
+      "detail_sha256": "0afbb2b10eb124fa301aa9afe00c25662ad933c00c0b1c93f4251b3d1693da1a",
+      "direct_test_call_line": 248
+    },
+    "testFoodDraftReviewExplainsFoodNavigationAndStorage()": {
+      "cleanup_defer_line": 472,
+      "detail_sha256": "1a7c80e4c836fb2eb110fc6a464b2d7c6aa56421480862569c1da218236067ad",
+      "direct_test_call_line": 473
+    },
+    "testFoodDraftStatusDistinguishesRetainedAndSessionSaved()": {
+      "cleanup_defer_line": 274,
+      "detail_sha256": "6302f1f277f7aa84153c08edccebbbe5516ab74347b92a3c5630baef5edeed5f",
+      "direct_test_call_line": 275
+    },
+    "testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()": {
+      "cleanup_defer_line": 763,
+      "detail_sha256": "b6f4517c375accdd4ff1e6a34f9ded00f752d6de23420288f2555fd76310a958",
+      "direct_test_call_line": 764
+    },
+    "testMedicationDraftReviewExplainsMedsRemovalAndStorage()": {
+      "cleanup_defer_line": 507,
+      "detail_sha256": "fe151313df16f03188053fb4b38d00f0ebc86af27da2de9ddc9fd4a9ca7177bb",
+      "direct_test_call_line": 508
+    },
+    "testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts()": {
+      "cleanup_defer_line": 675,
+      "detail_sha256": "f20fad9d8af507f4c0e65e485f1c9adcd7e8e05d00cc8844f7f1abbcf30831a1",
+      "direct_test_call_line": 676
+    },
+    "testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()": {
+      "cleanup_defer_line": 625,
+      "detail_sha256": "0be325a1a6d4096cc72024815ac174ca66888df8511baf09f9e04e8a36c71d2f",
+      "direct_test_call_line": 626
+    },
+    "testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch()": {
+      "cleanup_defer_line": 655,
+      "detail_sha256": "02fda0afb658bc61c5b0f9193cc73e59faba6750de5ea8eecee0ae0659fd6719",
+      "direct_test_call_line": 656
+    },
+    "testUnavailableLearningShowsReviewTruthAndManualEndRecovery()": {
+      "cleanup_defer_line": 828,
+      "detail_sha256": "736e1eec8f772a32560025f737d42bf8f86565a5d5e2e02c6b1f3b7aa9b424ff",
+      "direct_test_call_line": 829
+    }
+  },
+  "actual_primary_seconds": 814.8550000190735,
+  "actual_shared_destination": "A9DE0DDD-88F6-48E7-AB28-143A7A341F22",
+  "admitted_mutant_outcomes": 0,
+  "base_revision": "5eb1f5a4489d9a8addd7327d71ddd1add96a9d28",
+  "binding": {
+    "challenge.json": "705adad4d9572dd7394f50d37b2066d77cb16d260f1763a88291db310e6f4816",
+    "challenge.py": "99f5315254ee8baa7e40f142293484aa265f7f833f11ce533e6874f2fe196754",
+    "evidence/P0-05-native-fallback-assertion-behavior/README.md": "8162a1ee6bc5c308ed8221b67113c03c634987b592ae4e684f1b78649a2154ec",
+    "evidence/P0-05-native-fallback-assertion-behavior/verification.json": "d875af6e9624c3676af3935a07c2ea7c15ceee5849671337ba087b1871f177b0",
+    "evidence/P0-05-native-fallback-assertion-behavior/verify.py": "ca0988f3b1ed7167a7990d45e3b41157488e96cfdfc7cdd3769bce670da4e828",
+    "negative-cli.json": "9a36b236d48e55ab61c324c06f94a13829b61c29198fa7ce6912e27c8053693c",
+    "replay.json": "d875af6e9624c3676af3935a07c2ea7c15ceee5849671337ba087b1871f177b0"
+  },
+  "candidate": "mut_02753abeb94e1c22",
+  "checks": [
+    "Replayed the verifier from the exact Git revision and obtained bytes equal to both the committed evidence and prior genuine positive replay.",
+    "Verified primary sources, exact app change, independently reconstructed UTF-8 splice, unchanged intended test source, and the sealed successful mutated build tied to the clean baseline product digest.",
+    "Confirmed all 14 detailed primary failure records and an independent method-to-defer map. The executable now derives the method from the failed URL, reconciles the detail and case names and identifiers, and compares all four ordered frame chains by exact frozen method lines and helper symbols.",
+    "Verified primary and repeat summary differ only in the evidenced execution fields as expected; all 14 failing method IDs are identical. The final report summary equals the repeat summary. The selector-free stock control passes all 29 on the same simulator.",
+    "The matcher now accepts only canonical primary and product workspace names and exact argv. It binds the known clean workspace from the sealed record and rejects any of the eight identified mutant product workspaces used as the control.",
+    "Retested the four initial false accepts plus six distinct parsed-input challenges and three CLI hash/alias challenges. All malformed controls were rejected. No output from negative CLI runs claimed completion or admission."
+  ],
+  "compared_both_committed_and_prior_positive_replay": true,
+  "exact_revision": "addc6e9bdfc340679d2ff8075645f783ab97db8c",
+  "filesystem": "Repository and closed data read only. All notes and controls written in private scratch. Zero simulator runs.",
+  "findings": [],
+  "frozen_revision": "20575840daedb99fd160d3f7749888261ead332a",
+  "frozen_source_splice": {
+    "build_product_hash": "sha256:4aef6eb4f457ee4766f8ea34e9b19b5c89f33e06156109e7644990d78348b0e8",
+    "end": 1377,
+    "file": "Sources/NavigationUI/NavigationStudyView.swift",
+    "line": 40,
+    "original": "true",
+    "replacement": "false",
+    "source_after_hash": "sha256:6577bf4b7a87873e4d5af7d31799a25339d1f1fd5688bcb4f1adaf4234a8935d",
+    "source_before_hash": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+    "start": 1373
+  },
+  "frozen_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "negative_cli_controls": {
+    "altered_exact_provenance_helper": {
+      "complete_result_emitted": false,
+      "diagnostic": "Archived input changed at verify.py",
+      "exit": 1
+    },
+    "altered_sealed_observations": {
+      "complete_result_emitted": false,
+      "diagnostic": "Changed archived native evidence sealed-observations.tar.gz",
+      "exit": 1
+    },
+    "direct_path_requires_regular_evidence": {
+      "complete_result_emitted": false,
+      "diagnostic": "Expected a direct evidence file at /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-assertion-behavior-review-v2.OvEocDvo/control-direct_path_requires_regular_evidence/P0-05-native-full-suite-fallback/terminal/baseline-binding.json",
+      "exit": 1
+    }
+  },
+  "phase_score": null,
+  "primary_method_count": 29,
+  "prior_red_receipt": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-assertion-behavior-review.NLKfmGOh/review.json",
+    "sha256": "7a396db5e0a99893e0b311ee494eb58384acba6d195fb1464cb5194c6e1e2629"
+  },
+  "raw_repeat_or_control_retained": false,
+  "role": "independent code reviewer",
+  "scope": "evidence/P0-05-native-fallback-assertion-behavior/",
+  "scope_and_custody_limits": [
+    "The causal claim is the missing or unhittable confirmation action when the synthetic identity-clear review fails to present. All fourteen method bodies reached shared reset and failed before later test-specific assertions.",
+    "Pinned MutantKit creates its retained stock products before baseline tests. It creates an exact whole-suite control clone from that pristine tree using a random UUID. The offline run binds the observed canonical workspace from the sealed command; it retains no raw repeat or control bundle after cleanup.",
+    "This evidence attributes one raw fallback result. The review conveys zero phase admissions and no release, whole-phase or physical-device finding."
+  ],
+  "sealed_control_passed": 29,
+  "sealed_observation_hash": "sha256:62ece396836ecc69c905d5137c12967da9f9b9de4587f0984654c48c14b80359",
+  "sealed_repeat_seconds": 812.2660000324249,
+  "synthetic_callable_controls": {
+    "case_detail_identifier_swapped": {
+      "actual": "rejected",
+      "exception": "A failed method detail does not correspond to the primary suite",
+      "expected": "rejected"
+    },
+    "different_real_method_under_retained_failed_method_url": {
+      "actual": "rejected",
+      "exception": "A failed method detail does not correspond to the primary suite",
+      "expected": "rejected"
+    },
+    "different_simulator_in_confirmation_against_primary_and_control": {
+      "actual": "rejected",
+      "exception": "Named retest and whole-suite pristine control differ",
+      "expected": "rejected"
+    },
+    "erase_cleanup_source_frames_from_known_cleanup_message": {
+      "actual": "rejected",
+      "exception": "The direct, cleanup and follow-on XCTest source traces differ",
+      "expected": "rejected"
+    },
+    "missing_nested_source_frame_path": {
+      "actual": "rejected",
+      "exception": "'filePath'",
+      "expected": "rejected"
+    },
+    "noncanonical_primary_workspace": {
+      "actual": "rejected",
+      "exception": "Whole-suite XCTest command context differs",
+      "expected": "rejected"
+    },
+    "other_planned_mutant_build_product_workspace_for_claimed_pristine_control": {
+      "actual": "rejected",
+      "exception": "Named retest and whole-suite pristine control differ",
+      "expected": "rejected"
+    },
+    "repeat_has_a_method_selector": {
+      "actual": "rejected",
+      "exception": "Whole-suite XCTest command context differs",
+      "expected": "rejected"
+    },
+    "source_frame_helper_symbol_substitution": {
+      "actual": "rejected",
+      "exception": "The direct, cleanup and follow-on XCTest source traces differ",
+      "expected": "rejected"
+    },
+    "terminal_report_carries_primary_instead_of_repeat_summary": {
+      "actual": "rejected",
+      "exception": "Named retest and whole-suite pristine control differ",
+      "expected": "rejected"
+    }
+  },
+  "verdict": "GREEN"
+}
