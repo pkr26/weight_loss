@@ -1,0 +1,37 @@
+{
+  "actual_paths": 52,
+  "actual_verified_response_bodies": 106,
+  "controlled_no_network_survey_matches_retained_report": true,
+  "counts": {
+    "nixos": {
+      "descriptor_present": 52
+    },
+    "supabase": {
+      "not_found": 52
+    }
+  },
+  "discover_sha256": "a9297673329ebd5ec66c53452bbdd16bfe1878b5a27854f4ac88709b62a0c400",
+  "negative_control_count": 12,
+  "negative_controls": {
+    "distinct names sharing a single .narinfo hash prefix": "Missing dependency scope differs",
+    "failed transport plus 404 is unconfirmed": "transport_unconfirmed",
+    "invalid relative path": "Missing dependency scope differs",
+    "matching narinfo body for the wrong queried identity": "descriptor_unrecognized",
+    "missing canonical row": "Missing dependency scope differs",
+    "owner not an object": "Invalid owner dependency list",
+    "owner reports duplicate direct dependency": "Invalid owner dependency list",
+    "repeated canonical path": "Missing dependency scope differs",
+    "tampered pinned recovered coordinates": "Changed reviewed missing dependency inventory",
+    "tampered reviewed transport": "Changed reviewed Nix cache transport",
+    "unclear distinction between absent and present uninspected": "Missing dependency owner scope differs",
+    "unsorted scope": "Missing dependency scope differs"
+  },
+  "positive_controls": 2,
+  "recorded_at": "2026-12-02T00:16:54.777901+00:00",
+  "revision": "85715880a94a66eb599766f278ef6f375177bd4d",
+  "role": "independent code review",
+  "scope": "Pinned missing dependency and HTTP descriptor observations only. No live requests, object retrieval, recipe authentication, source license interpretation, or phase decision.",
+  "tree": "3e3cad1ca3b080c11a568e91d4996c25b5fe0771",
+  "uncompressed_observations_sha256": "a12d1eb9f6b00760ed2e366bbf41c3560ac0e521e853750ef46d1bed0abbbe0a",
+  "verdict": "GREEN"
+}

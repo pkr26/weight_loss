@@ -15,6 +15,7 @@ source matches a selected child output and its fixed flat hash. Three
 other direct dependencies for that owner remain absent. The report
 counts zero fully resolved sources.
 [Report and replay](../../evidence/P0-05-postgres-cached-source-coordinates/README.md)
+· [Cache lookup for all 52 dependencies](P0-05-postgres-missing-dependencies.md)
 
 The first reader inflated the cached receipt without a limit and
 exposed a traceback for truncated data. The final reader applies the
