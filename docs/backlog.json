@@ -4333,6 +4333,7 @@
         "evidence/P0-05-native-full-suite-fallback/independent-test.json",
         "evidence/P0-05-native-full-suite-fallback/launch-preflight/independent-test.json",
         "evidence/P0-05-native-full-suite-fallback/live-start/independent-test.json",
+        "evidence/P0-05-native-full-suite-fallback/live-baseline/independent-test.json",
         "evidence/P0-05-native-fallback-baseline-binding/independent-test.json",
         "evidence/P0-05-native-product-digest/independent-test.json",
         "evidence/P0-05-native-baseline-binding/independent-test.json",
@@ -4359,6 +4360,14 @@
           "review_evidence": "evidence/P0-05-native-assertion-provenance/independent-review.json",
           "test_evidence": "evidence/P0-05-native-assertion-provenance/independent-test.json",
           "handoff": "docs/handoffs/P0-05-native-assertion-provenance.md"
+        },
+        {
+          "task_id": "P0-05-native-fallback-retained-baseline",
+          "scope": "Independently replayed the actual retained fallback stock result and exact 29 passing Debug methods. Bound 254 result files, 29 pristine product files and the original selector-free process. Terminal product binding and candidate reconciliation remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-full-suite-fallback/live-baseline/independent-review.json",
+          "test_evidence": "evidence/P0-05-native-full-suite-fallback/live-baseline/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-native-fallback-retained-baseline.md"
         },
         {
           "task_id": "P0-05-native-fallback-baseline-binding",

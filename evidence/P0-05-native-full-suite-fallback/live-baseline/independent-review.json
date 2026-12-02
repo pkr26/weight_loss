@@ -1,0 +1,117 @@
+{
+  "actual_candidate_ids": [
+    "mut_02753abeb94e1c22",
+    "mut_0e2a98617af84ca9",
+    "mut_3038ff33a9a96456",
+    "mut_5df9477a163f6899",
+    "mut_c5c930a571a8a25e",
+    "mut_cabe4d320c1296e5",
+    "mut_e693b770de5dc684",
+    "mut_fb984bd31867ca39"
+  ],
+  "admitted_outcomes": 0,
+  "base": "1a36df8",
+  "candidate_files_sha256": {
+    "evidence/P0-05-native-full-suite-fallback/live-baseline/README.md": "1435825dd2eff9ed689b04a57dd6e1411b1dee137f501be6f2e853f5d12de4c0",
+    "evidence/P0-05-native-full-suite-fallback/live-baseline/verify.py": "dfb8fe1691b68dbb8e4dbf4ceb5d2c4fcad72a8e7541088294ded27f9800f8cc"
+  },
+  "clean_product_files": 29,
+  "component": "P0-05-native-fallback-retained-baseline",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "A9DE0DDD-88F6-48E7-AB28-143A7A341F22",
+    "deviceName": "P0 Full Suite Fallback UxcudKR1",
+    "modelName": "iPhone 17e",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "exact_replay_sha256": "22e7cbd18c09ae8e82cccb20c2c05f892dc76e1213ab17deff906161349e08b3",
+  "findings": [],
+  "frozen_source_files": 22,
+  "initial_code_review": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-fallback-retained-stock-review.iibNahky/review.json",
+    "sha256": "609c4d7cd988d9f8b7732cecb3d57fa3fa2bb3b59cd73fd7203e9b525a442643"
+  },
+  "initial_revision": "51560578f01bf36e0f5f84e421ebd06dc9c156be",
+  "limits": [
+    "Only raw separately retained closed baseline/result and specifically authorized outer source, launch and capture receipts. The active workspaces and terminal evidence were excluded from file and subprocess access.",
+    "Semantic code digest, terminal evidence and every mutant outcome remain pending. No simulator, build or repository modifications."
+  ],
+  "phase_score": null,
+  "raw_capture_sha256": "e1d6fab5da6a2b9a6ef6c436d09e73b0e34ab5fb53fc709be0798c3e9832faad",
+  "retained_result_files": 254,
+  "reviewed_console": {
+    "altered_prefix_rejected": true,
+    "append_only_3_MiB_fixture_passed": true,
+    "capture_bytes": 812,
+    "capture_hash": "f57d7ab225c90fe3b7db96e47e9d8e493011cdc0ffa1657010d6c13ecd491849",
+    "final_replay_queried_bytes": [
+      812,
+      812
+    ]
+  },
+  "revision": "5591dc48c57808011effdc120c1cd12351639c0c",
+  "role": "independent_code_review",
+  "scope_and_commands": {
+    "active_workspace_access": false,
+    "actual_retained_xctestrun_target": "NavigationStudyUITests",
+    "earlier_independent_live_observation": "00:05:26 MST plain outer process argv during baseline only",
+    "outer_receipt_names": [
+      "baseline-capture-1.json",
+      "baseline-capture-1.stderr",
+      "campaign.log",
+      "declared-debug-tests.txt",
+      "engine-pid.txt",
+      "fallback-plan.json",
+      "full-plan.json",
+      "mutantkit.yml",
+      "native-source.tar",
+      "plan.json",
+      "repository.txt",
+      "revision.txt",
+      "runtime.json",
+      "seed-device.txt",
+      "selection.json",
+      "source-tree.txt",
+      "started-at.txt",
+      "wrapper-pid.txt"
+    ],
+    "reviewer_test_export_count": 2,
+    "startup_selector_free_command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun -destination platform=iOS Simulator,id=A9DE0DDD-88F6-48E7-AB28-143A7A341F22 -resultBundlePath /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/Results/baseline.xcresult -collect-test-diagnostics never"
+  },
+  "stock_method_ids": [
+    "NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview",
+    "NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline",
+    "NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft",
+    "NavigationStudyUITests/NavigationStudyUITests/testColdOSLinkWaitsForExplicitLayoutChoice",
+    "NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview",
+    "NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+    "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+    "NavigationStudyUITests/NavigationStudyUITests/testDiscardAndRemoveMedsDropsOnlyUnsavedText",
+    "NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize",
+    "NavigationStudyUITests/NavigationStudyUITests/testExplicitLayoutAndSyntheticEndAreDiscoverable",
+    "NavigationStudyUITests/NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt",
+    "NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts",
+    "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage",
+    "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved",
+    "NavigationStudyUITests/NavigationStudyUITests/testGlobalAddPreservesDraftAcrossSupportedTabReturn",
+    "NavigationStudyUITests/NavigationStudyUITests/testGlobalAddRespondsAcrossIts44PointTarget",
+    "NavigationStudyUITests/NavigationStudyUITests/testHiddenMedicationLinkDoesNotEnableTab",
+    "NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack",
+    "NavigationStudyUITests/NavigationStudyUITests/testLargestTextEndAccommodatesADoubledLabel",
+    "NavigationStudyUITests/NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage",
+    "NavigationStudyUITests/NavigationStudyUITests/testOSLinksRejectMutationParametersAndRecordIDs",
+    "NavigationStudyUITests/NavigationStudyUITests/testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts",
+    "NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft",
+    "NavigationStudyUITests/NavigationStudyUITests/testRootFocusRequestsFollowTheSheetAndReviewLifecycle",
+    "NavigationStudyUITests/NavigationStudyUITests/testSaveAndRemoveMedsPreservesDraftAndRestoresToday",
+    "NavigationStudyUITests/NavigationStudyUITests/testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch",
+    "NavigationStudyUITests/NavigationStudyUITests/testSubmittingUnsupportedStudyLinkReleasesTheKeyboard",
+    "NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery",
+    "NavigationStudyUITests/NavigationStudyUITests/testWarmOSLinkResolvesTheOpenDraftBeforeRouting"
+  ],
+  "terminal_binding_pending": true,
+  "verdict": "GREEN",
+  "work_unit_id": "a68c77bea88a9686"
+}
