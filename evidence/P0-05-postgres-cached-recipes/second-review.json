@@ -1,0 +1,46 @@
+{
+  "download_observations_sha256": "63475affefde17c9029453338b95705e494ac65d272c37c8080f89c46a09a4ee",
+  "full_real_replay_byte_identical": true,
+  "initial_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-cached-recipes-review.FZs1cH4H/independent-code-review.json",
+  "passed_boundary_controls": {
+    "acquisition preflight failure does not create destination": true,
+    "bounded large.json": true,
+    "bounded large.json.gz": true,
+    "changed helper rejected before launching": "rejected",
+    "concurrent destination preserved": true,
+    "fake acquisition publishes complete receipt once": true,
+    "invalid UTC timestamp": "isolated with 24 recipe successes retained",
+    "invalid header type": "isolated with 24 recipe successes retained",
+    "missing header": "isolated with 24 recipe successes retained",
+    "plain content instead of x-nix-nar": "isolated with 24 recipe successes retained",
+    "preexisting receipt blocks acquisition": true,
+    "private source snapshot and sanitized Swift environment proved": true,
+    "wrong URL": "isolated with 24 recipe successes retained",
+    "wrong UTC timestamp type": "isolated with 24 recipe successes retained"
+  },
+  "recorded_at": "2026-12-02T00:00:14.632820+00:00",
+  "remaining_failures": {
+    "duplicate contradictory status in JSON": {
+      "state": "recipe_verified"
+    },
+    "explicit timeout and contradictory success": {
+      "state": "recipe_verified"
+    },
+    "nonhashable store path": {
+      "clean_cli_status": false,
+      "failure": "TypeError"
+    },
+    "top-level JSON list": {
+      "clean_cli_status": false,
+      "failure": "AttributeError"
+    }
+  },
+  "report_sha256": "dd1c43aa7c04d78dc7e84ff7f1a2d207f7aecd740d77d73a1c23fb4d57d5f77d",
+  "revision": "4eb9ab3377d3b765d1d2229676f569356ccf91c7",
+  "role": "independent code review",
+  "scope": "Locked data verification and local receipt controls. No cache calls, source evaluation, repo edits, or live native information.",
+  "swift_helper_sha256": "f4b35293c8695cc883b393f726c24d98b71b699f82787579fc786884974ce4ae",
+  "tree": "99d030d9a8712f3b5c0cf4e5155bd1d522286ed3",
+  "verdict": "RED",
+  "verifier_sha256": "51268506767713bf4480cd9908a891171520a837a6fda9c44d72b4c35cb29665"
+}

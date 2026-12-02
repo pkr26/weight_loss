@@ -4292,6 +4292,7 @@
         "evidence/P0-05-postgres-flat-source-notices/independent-test.json",
         "evidence/P0-05-postgres-recursive-source-notices/independent-test.json",
         "evidence/P0-05-postgres-missing-derivations/independent-test.json",
+        "evidence/P0-05-postgres-cached-recipes/independent-test.json",
         "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
         "evidence/P0-05-native-end-control-cardinality/independent-test.json",
         "evidence/P0-05-native-confirmed-campaign/independent-test.json",
@@ -4308,8 +4309,15 @@
       "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A subsequent 66-candidate run retained 15 outcomes and no score. The preceding sealed 67-candidate run retained 61 engine assertion labels, five survivors and one uncovered point without confirmation records. Its observations remain unadmitted for phase scoring. The independent stock suite passed all 29 methods on the revised test tree. The fresh 67-point native run with assertion retesting passed its clean baseline and completed per-test profiling. Terminal mutation evidence, hosted Apple CI, publisher authentication and bundled PostgreSQL and Edge attribution and notices remain open. The current minimum OS and Watch coverage plan is reviewed; unavailable minimum simulator evidence stays pending at the applicable runtime gates.",
       "component_reviews": [
         {
+          "task_id": "P0-05-postgres-cached-recipes",
+          "scope": "Verified 25 NixOS signatures, exact downloaded XZ objects, signed canonical NARs, text store paths, input references and Linux ARM64 recipe outputs across 38 scanner owners. Source coordinates and complete notices remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-postgres-cached-recipes/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-postgres-cached-recipes.md"
+        },
+        {
           "task_id": "P0-05-postgres-missing-derivations",
-          "scope": "Queried both pinned public caches for 56 exact recipes absent from the image across 72 active owners. The 25 matching NixOS descriptors cover 38 owners. Retained 87 HTTP 404 records and both positive controls. Exact recipe and signature verification remain open.",
+          "scope": "Queried both pinned public caches for 56 exact recipes absent from the image across 72 active owners. The 25 matching NixOS descriptors cover 38 owners. Retained 87 HTTP 404 records and both positive controls. The cached recipe component verifies the 25 matching objects and signatures.",
           "state": "verified",
           "review_evidence": "evidence/P0-05-postgres-missing-derivations/independent-review.json",
           "handoff": "docs/handoffs/P0-05-postgres-missing-derivations.md"

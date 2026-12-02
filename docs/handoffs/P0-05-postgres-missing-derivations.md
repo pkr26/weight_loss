@@ -12,9 +12,10 @@ The 72 active scanner owners link to 56 exact recipes absent from the
 image. NixOS returned 25 descriptors covering 38 owners and 31 HTTP 404
 responses. Supabase returned 56 HTTP 404 responses. Both positive
 controls passed. The remaining 34 owners received 404s on both tested
-caches. The receipt retains these misses and the descriptors for recipe
-and signature verification.
+caches. The receipt retains these misses and the 25 descriptors. The
+follow-up verified the recipe bytes and signatures for all 25 hits.
 [Survey and replay](../../evidence/P0-05-postgres-missing-derivations/README.md)
+· [Verified cache recipes](P0-05-postgres-cached-recipes.md)
 
 The first two revisions accepted malformed descriptor and framing
 fields. The final tool checks complete bounded transfers, handles each

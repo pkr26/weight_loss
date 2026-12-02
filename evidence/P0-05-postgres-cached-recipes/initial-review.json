@@ -1,0 +1,39 @@
+{
+  "download_receipt_sha256": "63475affefde17c9029453338b95705e494ac65d272c37c8080f89c46a09a4ee",
+  "exact_swift_helper_sha256": "f4b35293c8695cc883b393f726c24d98b71b699f82787579fc786884974ce4ae",
+  "failed_boundaries": {
+    "integer Content-Encoding": "whole verification raises AttributeError",
+    "missing Content-Type": "whole verification raises KeyError",
+    "null timestamp": "whole verification raises TypeError",
+    "preflight leaves an unusable output file": "empty file left at requested path",
+    "unchecked Swift helper": {
+      "inherited_process_environment": true,
+      "not_read_or_hashed_before_subprocess": true,
+      "note": "Controlled subprocess stand-in, no replacement verifier was run"
+    }
+  },
+  "full_offline_replay_byte_identical": true,
+  "rejected_controls": {
+    "changed cache Ed25519 signature rejected by reviewed CryptoKit": "NixOS cache signature did not verify",
+    "changed compressed signed candidate": "Compressed cache object differs",
+    "changed recipe bytes": "Recipe text content address differs",
+    "executable derivation node": "Unexpected Nix archive token",
+    "one mismatched owner leaves the other 24 recipe records": "recipe_verification_failed",
+    "two root records": "NAR is not a single plain recipe file",
+    "unconsumed compressed tail": "Signed NAR bytes differ"
+  },
+  "report_sha256": "dd1c43aa7c04d78dc7e84ff7f1a2d207f7aecd740d77d73a1c23fb4d57d5f77d",
+  "revision": "1804f5af84396504157960a846a8a9719fa580cc",
+  "role": "independent code review",
+  "scope": "Exact NixOS cache signature and recipe data. No cache requests, no reverse engineering of target code, no repository writes, and no license or release claims.",
+  "timestamp_utc": "2026-12-01T23:57:04.288133+00:00",
+  "tree": "47c95baeb44a9df9d7afbe5e9ddc31cf66672c84",
+  "verdict": "RED",
+  "verified_real_candidates": {
+    "http_200": 25,
+    "owner_rows": 38,
+    "recipes": 25,
+    "signature_count": 25
+  },
+  "verifier_sha256": "e164331dd90d578e373bf9290169d956979eba25d221fb6747ef5f2aa9a782b0"
+}
