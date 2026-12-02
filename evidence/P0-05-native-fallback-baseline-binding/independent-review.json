@@ -1,0 +1,71 @@
+{
+  "actual_fallback_bound": false,
+  "admitted_mutant_outcomes": 0,
+  "changed_paths_sha256": {
+    "evidence/P0-05-native-fallback-baseline-binding/README.md": "dcb0d4aa369527871dab414fef6fe5fc83b091f5c6c3b384917971b48d39a51e",
+    "evidence/P0-05-native-fallback-baseline-binding/cold-smoke.json": "89bc7e65dce6e34479d2145d17fff185e8db774fb6d47473144392ef33871e16",
+    "evidence/P0-05-native-fallback-baseline-binding/verify.py": "c82f47ef686daa4191f18039a929b4bf8534dcd8a3fb0b17dbe4a05e9dff2b45"
+  },
+  "component": "P0-05-native-fallback-baseline-binding",
+  "earlier_real_stock": {
+    "methods": 29,
+    "product_digest": "sha256:e718ddf4f42b01df6cca2fea5bf94ce80ecf5899bb68a30ac649a3ec1443d759",
+    "product_files": 29,
+    "result_files": 254,
+    "sealed_prior_run": "170856c2-c84b-4a91-8d12-4c7ddb2d7f95",
+    "selectors_in_prior_receipt": "covered full stock target; only raw stock methods and product digest re-used here"
+  },
+  "findings": [],
+  "independent_targeted_negatives": [
+    {
+      "case": "active exact wrapper even with wrong PID and no terminal artifacts",
+      "rejected_with": "The fallback wrapper is still active"
+    },
+    {
+      "case": "unexpected wrapper bytes",
+      "rejected_with": "The fallback wrapper, launch readiness, cleanup or toolchain evidence differs"
+    },
+    {
+      "case": "narrowed readiness roster",
+      "rejected_with": "The fallback wrapper, launch readiness, cleanup or toolchain evidence differs"
+    },
+    {
+      "case": "prior unrelated nine-candidate progress with internally matching capture",
+      "rejected_with": "Unexpected earlier candidate progress in the retained prefix"
+    },
+    {
+      "case": "genuine XCResult duration against impossible one-second command",
+      "rejected_with": "The raw XCTest roster, simulator or time interval differs"
+    },
+    {
+      "case": "measured nonoverlapping test/build intervals cannot exceed total",
+      "rejected_with": "The retained run does not describe a selector-free baseline without coverage"
+    }
+  ],
+  "initial_revision": "f197e120009b54224da69ab62cafdd1cc0325f82",
+  "limits": [
+    "Only previous sealed stock result, product and command outputs and private synthetic imitations were read. No active fallback, device changes, or repository edits.",
+    "This is verification logic/cold evidence only. No current baseline, mutation outcomes, release or phase acceptance."
+  ],
+  "phase_score": null,
+  "previous_code_review": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-baseline-binding-review.d6uhiT1X/review.json",
+    "sha256": "848310740e52226671f3febd50777eff8ddb2de4041902e4ae0c1bcdb786e5b0"
+  },
+  "reviewed": [
+    "Wrapper closure checks actual full invoked script path token before reading terminal files. Receipt PID cannot switch the checked wrapper. An owned synthetic child supplied the only PID evidence queried.",
+    "Pinned wrapper bytes and 29-method readiness for the owned seed bind launch inputs. Stable terminal files are rehashed after review.",
+    "First bound progress marker rejects any earlier plain engine candidate line, including another candidate count.",
+    "Genuine duration fits both command wall time and measured suite wall time. Combined measured build and suite phases fit baseline total, with one representable floating-point step of slack.",
+    "Exact prior code-review measurements continue to apply to unchanged baseline input parsing, work-unit inventory, plan and until-closure evidence scope."
+  ],
+  "revision": "e7059356cd4d08271f2c0ef40f9c00b5ac90f85b",
+  "role": "independent_code_review",
+  "updated_root_smoke": {
+    "actual_fallback_bound": false,
+    "byte_bound_root_output_matches": true,
+    "checked": 21,
+    "sha256": "89bc7e65dce6e34479d2145d17fff185e8db774fb6d47473144392ef33871e16"
+  },
+  "verdict": "GREEN"
+}

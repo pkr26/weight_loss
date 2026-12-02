@@ -1,0 +1,140 @@
+{
+  "admitted_mutant_outcomes": 0,
+  "base": "9f8bba2",
+  "candidate_scope_sha256": {
+    "docs/tasks/P0-05-native-fallback-baseline-binding.md": "be2349ae687e8304f2af8a2192e2388f36013f87123270c7f4f64fd225c1a83a",
+    "evidence/P0-05-native-fallback-baseline-binding/README.md": "ede3a4dc2f49d57b92a56679961327666d3e8a2d9ecf98e7f9838b83674bb480",
+    "evidence/P0-05-native-fallback-baseline-binding/cold-smoke.json": "46233b7d3da0127a529aa7bdf6abfeb6bfda1919612a435f1f967ea3bd0dfcc0",
+    "evidence/P0-05-native-fallback-baseline-binding/verify.py": "e20bb471e093a4e7c87407d2a25d3d376f35386b077ed0b2fc16d4d50b724195"
+  },
+  "closure_and_integrity_controls": [
+    {
+      "case": "missing cleanup before report access",
+      "reason": "[Errno 2] No such file or directory: '$REVIEW/synthetic.machine/no-cleanup/cleanup-exit.txt'",
+      "rejected": true
+    },
+    {
+      "case": "synthetic stock command with -only-testing:NavigationStudyUITests",
+      "reason": "Unexpected completed test-without-building command",
+      "rejected": true
+    },
+    {
+      "case": "synthetic stock command with -skip-testing:NavigationStudyUITests",
+      "reason": "Unexpected completed test-without-building command",
+      "rejected": true
+    },
+    {
+      "case": "synthetic stock command with -enableCodeCoverage",
+      "reason": "Unexpected completed test-without-building command",
+      "rejected": true
+    },
+    {
+      "case": "sealed candidate substitution",
+      "reason": "The terminal work unit, candidate inventory or confirmation policy differs",
+      "rejected": true
+    },
+    {
+      "case": "test-only timeout substituted for manifest total",
+      "reason": "The fallback run manifest differs from its exact configuration and seed",
+      "rejected": true
+    },
+    {
+      "case": "manifest outside wrapper window",
+      "reason": "The fallback manifest or measured baseline is outside the invocation window",
+      "rejected": true
+    },
+    {
+      "case": "malformed preceding progress",
+      "reason": "Unexpected earlier candidate progress in the retained prefix",
+      "rejected": true
+    },
+    {
+      "case": "changed capture subject PID",
+      "reason": "The retained baseline progress receipt differs from the terminal log",
+      "rejected": true
+    },
+    {
+      "case": "capture acknowledgement has stderr",
+      "reason": "The retained baseline lacks its exact capture attempt receipt",
+      "rejected": true
+    }
+  ],
+  "component": "P0-05-native-fallback-baseline-binding",
+  "findings": [],
+  "genuine_earlier_stock_replay": {
+    "details": {
+      "case": "earlier_real_stock_only",
+      "clean_product_files_verified": 29,
+      "exact_old_capture_sha256": "bbce9115f5dd9dcf1630cf56ae66c2c33fa07b927df04c6b3fd681222a3ff813",
+      "live_fallback_read": false,
+      "old_engine_cleanup_exits": [
+        0,
+        0
+      ],
+      "previous_terminal_report_sha256": "0f633c68e0a44b71ec1f0181f580c4dd73afcc0b15a12026f3e63684c9db208e",
+      "product_digest": "sha256:e718ddf4f42b01df6cca2fea5bf94ce80ecf5899bb68a30ac649a3ec1443d759",
+      "result_tree_files_verified": 254,
+      "run_id": "170856c2-c84b-4a91-8d12-4c7ddb2d7f95",
+      "staging_controls": [
+        {
+          "control": "reversed execution time",
+          "error": "The raw XCTest roster, simulator or time interval differs",
+          "passed_negative": true
+        },
+        {
+          "control": "omitted XCTest member hash",
+          "error": "The retained XCTest bundle files differ",
+          "passed_negative": true
+        }
+      ],
+      "stock_method_ids": [
+        "NavigationStudyUITests/NavigationStudyUITests/testAdaptationAppliesAtFutureDayAndRejectsExpiredPreview",
+        "NavigationStudyUITests/NavigationStudyUITests/testAdaptationRequiresReviewAndKeepsCancelledEditAndDecline",
+        "NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft",
+        "NavigationStudyUITests/NavigationStudyUITests/testColdOSLinkWaitsForExplicitLayoutChoice",
+        "NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview",
+        "NavigationStudyUITests/NavigationStudyUITests/testDarkAppearanceEndRemainsInViewAtLargestAccessibilityTextSize",
+        "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+        "NavigationStudyUITests/NavigationStudyUITests/testDiscardAndRemoveMedsDropsOnlyUnsavedText",
+        "NavigationStudyUITests/NavigationStudyUITests/testEndRemainsInViewAtLargestAccessibilityTextSize",
+        "NavigationStudyUITests/NavigationStudyUITests/testExplicitLayoutAndSyntheticEndAreDiscoverable",
+        "NavigationStudyUITests/NavigationStudyUITests/testExploreAndMeShowTheSameOriginalStudyAttempt",
+        "NavigationStudyUITests/NavigationStudyUITests/testFoodAndMedicationEditorsIdentifyTheirDrafts",
+        "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftReviewExplainsFoodNavigationAndStorage",
+        "NavigationStudyUITests/NavigationStudyUITests/testFoodDraftStatusDistinguishesRetainedAndSessionSaved",
+        "NavigationStudyUITests/NavigationStudyUITests/testGlobalAddPreservesDraftAcrossSupportedTabReturn",
+        "NavigationStudyUITests/NavigationStudyUITests/testGlobalAddRespondsAcrossIts44PointTarget",
+        "NavigationStudyUITests/NavigationStudyUITests/testHiddenMedicationLinkDoesNotEnableTab",
+        "NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack",
+        "NavigationStudyUITests/NavigationStudyUITests/testLargestTextEndAccommodatesADoubledLabel",
+        "NavigationStudyUITests/NavigationStudyUITests/testMedicationDraftReviewExplainsMedsRemovalAndStorage",
+        "NavigationStudyUITests/NavigationStudyUITests/testOSLinksRejectMutationParametersAndRecordIDs",
+        "NavigationStudyUITests/NavigationStudyUITests/testPreferenceCancelRetainsDraftAndUnknownEligibilityCannotGrantPrompts",
+        "NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft",
+        "NavigationStudyUITests/NavigationStudyUITests/testRootFocusRequestsFollowTheSheetAndReviewLifecycle",
+        "NavigationStudyUITests/NavigationStudyUITests/testSaveAndRemoveMedsPreservesDraftAndRestoresToday",
+        "NavigationStudyUITests/NavigationStudyUITests/testSavedReturnDismissalSurvivesTabChangeAndProcessRelaunch",
+        "NavigationStudyUITests/NavigationStudyUITests/testSubmittingUnsupportedStudyLinkReleasesTheKeyboard",
+        "NavigationStudyUITests/NavigationStudyUITests/testUnavailableLearningShowsReviewTruthAndManualEndRecovery",
+        "NavigationStudyUITests/NavigationStudyUITests/testWarmOSLinkResolvesTheOpenDraftBeforeRouting"
+      ]
+    },
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-fallback-baseline-binding-review.d6uhiT1X/earlier-genuine-stock.json",
+    "sha256": "e98df6c78bc00edf941df118ba897253ef1d60745240abe71557fb9bae3555d4"
+  },
+  "limits": [
+    "No actual fallback input or live process state queried, no simulator activity and no repository edits. Replaying the real fallback requires separate proven terminal closure.",
+    "The scope does not validate individual mutant observations or grant a mutation score."
+  ],
+  "phase_score": null,
+  "reviewed": [
+    "The pinned terminal helper guards engine JSON with both distinct terminal exit receipts and the writer process check. The binder additionally requires successful cleanup, empty list of owned devices, exact launcher capture attempt, and immutable receipt replay.",
+    "The exact eight candidate point identities remain bound to the pinned plan, ordered work unit, configuration, sealed manifest inventory and source. No candidate outcome is admitted.",
+    "The raw result replay verifies every method, original simulator and invocation times, real result tree and summary/test exports. The product replay verifies hash inventory including xctestrun and the four required files, and computes the original engine semantic code fingerprint from pinned Swift bytes.",
+    "Pinned RunCommand.swift lines 395\u2013401 writes the final manifest using total baseline duration; MutationRunner+Baseline.swift line 190 gives the actual engine timeout controller test-only baseline duration, as mirrored by two separate output values. Tested a fixture where both resolutions differ beneath the ceiling.",
+    "The earlier genuine sealed study bundle and its clean products were copied and replayed independently. Remaining fallback-specific checks were exercised only on explicitly synthetic envelope fields."
+  ],
+  "revision": "f197e120009b54224da69ab62cafdd1cc0325f82",
+  "role": "independent_code_review",
+  "verdict": "GREEN"
+}

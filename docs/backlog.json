@@ -4333,6 +4333,7 @@
         "evidence/P0-05-native-full-suite-fallback/independent-test.json",
         "evidence/P0-05-native-full-suite-fallback/launch-preflight/independent-test.json",
         "evidence/P0-05-native-full-suite-fallback/live-start/independent-test.json",
+        "evidence/P0-05-native-fallback-baseline-binding/independent-test.json",
         "evidence/P0-05-native-product-digest/independent-test.json",
         "evidence/P0-05-native-baseline-binding/independent-test.json",
         "evidence/P0-05-python-after-repairs/completed-components.json"
@@ -4358,6 +4359,14 @@
           "review_evidence": "evidence/P0-05-native-assertion-provenance/independent-review.json",
           "test_evidence": "evidence/P0-05-native-assertion-provenance/independent-test.json",
           "handoff": "docs/handoffs/P0-05-native-assertion-provenance.md"
+        },
+        {
+          "task_id": "P0-05-native-fallback-baseline-binding",
+          "scope": "Reviewed the terminal verifier against genuine earlier stock XCTest and pristine products and synthetic fallback receipts. Verified closure, selector-free commands, source and timing bindings. The live fallback still needs its own terminal evidence.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-fallback-baseline-binding/independent-review.json",
+          "test_evidence": "evidence/P0-05-native-fallback-baseline-binding/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-native-fallback-baseline-binding.md"
         },
         {
           "task_id": "P0-05-native-fallback-live-start",
