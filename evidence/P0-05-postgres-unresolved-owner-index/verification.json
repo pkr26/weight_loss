@@ -1,0 +1,2694 @@
+{
+  "declared_output_count": 7687,
+  "distinct_declared_output_paths": 7404,
+  "image_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "initial_report_sha256": "36478a5c145675f46a89ca74a64dd26d11a29367414bc33393afe9aca616fff1",
+  "observed_states": {
+    "no_registered_deriver": {
+      "multiple_matching_outputs_observed": 1,
+      "no_matching_output_observed": 126,
+      "one_matching_output_observed": 17
+    },
+    "registered_deriver_absent": {
+      "one_matching_output_observed": 34
+    }
+  },
+  "owners": {
+    "0227046e3a8bbbfd": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "0227046e3a8bbbfd",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:bc1885790e2cf24e543eef6a5922ab257bcb4cde7fe2ea360c1dac20e7cbeba3",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/bd12hf82k0sqka3rwis91fi7vfhgqy2l-CVE-2025-5244.diff",
+      "version": "2025-5244.diff"
+    },
+    "02f5a4e5cd65afd1": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "02f5a4e5cd65afd1",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:1edef469ae110ee83f0215e23552a72247311a8728279c0871b7d037e0e1b33f",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/sz6rhpf50kqh75fhqwl75q6dm6fr9xyd-CVE-2018-1000156.patch",
+      "version": "2018-1000156.patch"
+    },
+    "049f1248bb6c7f4f": {
+      "active_profile": true,
+      "deriver": "/nix/store/7cj8blrrc7b422w4fihg3nz4zr9lrm6d-msgpack-c-6.1.0.drv",
+      "id": "049f1248bb6c7f4f",
+      "name": "msgpack-c",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/ssxqs8la91m1nw28bbbga4p70apm8j3d-msgpack-c-6.1.0.drv",
+          "deriver_sha256": "0c0501283b8684af4ddb9b3ac080f6387155764bad0669f805a13e8ea9933347",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:935b38fa306bf48738cac5542c50729b3c04a3fc218e542f66044342c0738f4a",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/h1pm1n7vm8a5ykhznrpx7hj9ypfrgvh4-msgpack-c-6.1.0",
+      "version": "6.1.0"
+    },
+    "04abe36132436a3f": {
+      "active_profile": true,
+      "deriver": "/nix/store/a32jsx9s610d8j3kgc9b2f1f6smz289p-geos-3.14.1.drv",
+      "id": "04abe36132436a3f",
+      "name": "geos",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/11qs57n7ysi9j1mlq0zm4g1jxqzr0fnc-geos-3.14.1.drv",
+          "deriver_sha256": "6e79fa2c5d39237b82dbe15ca3c3fd5d8b0dadcd19a173990c9debf3a2550a66",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:82123f0368e8da2441e8badeefb6d00f78cffca7a5c1871fcd7b4f4c5a39b154",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/a7zzvrkgal6hds7w190mx265jb2n1m2h-geos-3.14.1",
+      "version": "3.14.1"
+    },
+    "066da1314640025c": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "066da1314640025c",
+      "name": "brotli",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:973342079c096928d6f08721cad8b7d365165510de5dcb20029b6b7cb38d4271",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/liwmx0ry990ipf6705fqy16l6ksshsm3-brotli-1.1.0-lib",
+      "version": "1.1.0"
+    },
+    "0a145870800ee2bb": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "0a145870800ee2bb",
+      "name": "aws-crt-cpp",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:fcfcea558010458e92cd73c7d0b86619593b2ec1d4dc6fe205e171440b5fc5da",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/4m7v76l99phy3gkd0ri2jwmq57x1yzlr-aws-crt-cpp-0.34.3",
+      "version": "0.34.3"
+    },
+    "0a7770b9f1e3267d": {
+      "active_profile": true,
+      "deriver": "/nix/store/hcypv1sqx31j5akfl2bbdssvmfl1ypd8-linux-pam-1.7.1.drv",
+      "id": "0a7770b9f1e3267d",
+      "name": "linux-pam",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/d82aiwv9lqc0k1a6swdwp43ql4z4d8dm-linux-pam-1.7.1.drv",
+          "deriver_sha256": "67c26aba3b941d4b8ca46bbe0c56ff70673479306f3b3c0c7b0720ae0b9e18d0",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:108f39de82866cdc31ceefa5c325b4df099462d32f63100c1bf9a4e96e59226d",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/p711vqjvd78jz7q6ryzdp5jnnnb48s6j-linux-pam-1.7.1",
+      "version": "1.7.1"
+    },
+    "0f073059e6abf5e9": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "0f073059e6abf5e9",
+      "name": "acl",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:55d5b517d5f321a488f83252b22172bd662914971a5fec321944eb0c09b428ca",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/szfjg8zg6i2ggxk72vdvma269ly8whbw-acl-2.3.2",
+      "version": "2.3.2"
+    },
+    "0f141fa1900f612e": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "0f141fa1900f612e",
+      "name": "clang",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:4147f5b8bfb55065a6fe917b9aee6f6ab7dcbccda57b9269a68bc264660257fe",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/n4vnsynn6k5zv24fqwfg8668v89arh2m-clang-4.8.patch",
+      "version": "4.8"
+    },
+    "118105b9b2b0be4d": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "118105b9b2b0be4d",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:503ac3c61f4d1c365a2bbfa1a507c831160fa712df4214328447d4dd72e2d8b0",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/1cl09g0szzjgchiy7dz2xs8w5nqi2004-CVE-2015-7747.patch",
+      "version": "2015-7747.patch"
+    },
+    "118e759c4654cefc": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "118e759c4654cefc",
+      "name": "curl",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:f2d35d2d4ff768b4f1e8b4116a79b9692c1c89f01db22c0943e1acbcdc3099ed",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/z3v2172ingnl4zfkrsybxa1klmlfki3g-curl-8.18.0",
+      "version": "8.18.0"
+    },
+    "121c0a0f76283ac4": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "121c0a0f76283ac4",
+      "name": "cp",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:55a8803ac3c517e8b6ad190729f68b2efdba326842b4e963977a74c49e6e19c7",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/1qs5dym4930r8r59n0d9dcfyva654bz8-cp-3.patch",
+      "version": "3"
+    },
+    "12aec5f1b5a05004": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "12aec5f1b5a05004",
+      "name": "tzdata",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:6973bdbd737965def148cbc2455de1f47266b45c93774b31f2f44ec79e83519e",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/g8ksnqqpc13ahsciqqnm9jsnf1fh72r6-tzdata-1.19.patch",
+      "version": "1.19"
+    },
+    "1461d5ee9592b1e1": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "1461d5ee9592b1e1",
+      "name": "no-sys-dirs",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:31cd8c0654631da13c0d5dd2231114d0b712a9218e7f62ffdcb718b6b9d19df1",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/55lbvcqz3z97jcqf2zxqwav58wq52z8l-no-sys-dirs-5.38.0.patch",
+      "version": "5.38.0"
+    },
+    "16069b59f6e29c98": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "16069b59f6e29c98",
+      "name": "libseccomp",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:c37d4fab3997bd798ee76d99c1efc42d91f3573604cd290889ef1519546efeec",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/mhra134gkw1z4q2alg6hsj9x39lzh5wk-libseccomp-2.6.0-lib",
+      "version": "2.6.0"
+    },
+    "17251969105d87a0": {
+      "active_profile": true,
+      "deriver": "/nix/store/ak4kz9n51i5kpyjid7q625ia13z0b92p-xxHash-0.8.3.drv",
+      "id": "17251969105d87a0",
+      "name": "xxHash",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/vxl24ahbpjqrb5qz6l707ss12zily46f-xxHash-0.8.3.drv",
+          "deriver_sha256": "0c8fa115237bf08d91d94b288813545c15a4cfb4e74a15f5a3cdaef9c3257d4d",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:6ae125c702b254207497e320327ae37e0fc28e45a68cc9150a6531f4cad24a7e",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/gysam7z6ak3fvw6vxsi6aapvln8y4lgc-xxHash-0.8.3",
+      "version": "0.8.3"
+    },
+    "18139860b73fa17e": {
+      "active_profile": true,
+      "deriver": "/nix/store/yznf6d09f8b1dimlijxyvlf8rbrnnbk3-libjpeg-turbo-3.1.3.drv",
+      "id": "18139860b73fa17e",
+      "name": "libjpeg-turbo",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/zvb94d361is5dxa89lin57ncj5wajkvw-libjpeg-turbo-3.1.3.drv",
+          "deriver_sha256": "70eaae87e518a201e7c8327fae011d912ce46cb6af92880cb9f949f70a07e0bc",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:1f255a97c88dc2fb16a67eff4d1b3e39e5dfd06a7420726b0c60b08dbaf41dba",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/27g206wjs60cdzsvxvv6ncpcjprk8d6r-libjpeg-turbo-3.1.3",
+      "version": "3.1.3"
+    },
+    "1a482d08e79f481d": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "1a482d08e79f481d",
+      "name": "xml-parser",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:16259c4fbc4587aaf4ec9668129ddcc7d9cfc64019c23c4ada05f11b68a32c19",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/qhmvfms1yjagdi8981n1chpxx88xhg9y-xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch",
+      "version": "0001-HACK-Assumes-Expat-paths-are"
+    },
+    "1ab7d07284a64aa0": {
+      "active_profile": true,
+      "deriver": "/nix/store/5c94fxf9667cdsqnliq8yd60wlabg99q-libtiff-4.7.1.drv",
+      "id": "1ab7d07284a64aa0",
+      "name": "libtiff",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/k66mjy8z8lngnwv8a7hylg3xr7fmg2ly-libtiff-4.7.1.drv",
+          "deriver_sha256": "e452ef28c7b0c6a549746a09dedeb6e75ec1a804ddbb6702159b2d4500c04e5b",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:3d4eedcde3e08d97ef613be9e3ecdbc0022ae3544de9a2245c9d42e426792a0b",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/4xsk01d4xa5mfi18jfbh521nihsfrsbf-libtiff-4.7.1",
+      "version": "4.7.1"
+    },
+    "1b66cbbd3e839412": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "1b66cbbd3e839412",
+      "name": "fuse2-gettext",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:a1a7bbbae178cd56045707ba5aba84228421dd89dedba33e2c8ea77852feb33a",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/0d0x34svkix4cvjmvhbz2b0f1hbcbcw3-fuse2-gettext-0.25.patch",
+      "version": "0.25"
+    },
+    "1cb70a7e9befad3b": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "1cb70a7e9befad3b",
+      "name": "no-arch_only",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:9028264be9014ae915cfb0bb267b86d2da518149a18ee98f182576d7dc71bc01",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/0v7w62jca8nw6w31zs4y2805jj670f6p-no-arch_only-8.2.patch",
+      "version": "8.2"
+    },
+    "1d9536cbf2a3af01": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "1d9536cbf2a3af01",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:cab36d750fd38269b5f8260b13e20b54510f8849b2e67f8a35894badbfce273a",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/2cq4hsc1v8ylccspw8351r72s56w1fia-CVE-2015-7697.diff",
+      "version": "2015-7697.diff"
+    },
+    "2130c41defe6451c": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "2130c41defe6451c",
+      "name": "gcc",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/k7s4lhn403c15mdk6ldkzz0q2r5iy4cd-gcc-13.2.0.drv",
+          "deriver_sha256": "6a7e8ce92d8277925b545e2b9cb056e3d1772c1b6586f1bce1a68a7d9c205adb",
+          "evidence": "locked_image",
+          "output": "libgcc",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:e589dbbee7a6cb8d4c0dec4606af3618ffbeec3717a266cc234cbed6ad8fc53b",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/d1yb0arh6k658anwsgl8d5sks6zcqrgm-gcc-13.2.0-libgcc",
+      "version": "13.2.0"
+    },
+    "213e0adb33aa5088": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "213e0adb33aa5088",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:3523b53f790f26ecc435131a2c14ecd861f4bc74ce7f67c81b771fbc80085ec0",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/pdcj2chp5c2gvm2jc3shbajfc62kbx1i-CVE-2014-9636.diff",
+      "version": "2014-9636.diff"
+    },
+    "21609438d0a54d17": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "21609438d0a54d17",
+      "name": "onetbb",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:9d329eae4f9ac124437653e025c26d094a616711ad5eb0dbf4943c7fec582d2d",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/w2cmxp47xzgnvnyhknvnwq47yvq55k8w-onetbb-2022.3.0",
+      "version": "2022.3.0"
+    },
+    "29624a6e8b7e6ab3": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "29624a6e8b7e6ab3",
+      "name": "nghttp2",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:2f6fb2ca066cffed0300b1c653602e130b879166b4d7332b8c535872a4ef8c2e",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/02gl7c25s3balvy564pra8li5b8x6rbl-nghttp2-1.67.1-lib",
+      "version": "1.67.1"
+    },
+    "317e60717f6e8806": {
+      "active_profile": true,
+      "deriver": "/nix/store/s106w6dcbc5yg7vz3s7h54sb65hh18wa-mecab-0.996.drv",
+      "id": "317e60717f6e8806",
+      "name": "mecab",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/ivb13r5dyss8jbbvp12dl9ixhjyqb63f-mecab-0.996.drv",
+          "deriver_sha256": "fc371d4a40d69379c2565e37b14544aca11eccf53df132831564730c215e24e8",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:8d914252d3de64ea1b2bd932649a4f439c94d3ee9358ddbf153288dc2f6521ea",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/9jjk6xi7fwy8lfzymsh9bizdr7a6ay7w-mecab-0.996",
+      "version": "0.996"
+    },
+    "31948f5db2ff4c13": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "31948f5db2ff4c13",
+      "name": "xgcc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:2b95ba8ef5e838d9ad3f16972f3cdceb133a03fa339e8796e883f34629b7ed21",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/7yd21750d8mfw2ycsp2fiifa4l4wsscp-xgcc-14.3.0-libgcc",
+      "version": "14.3.0"
+    },
+    "328c0f0fe6ec24a0": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "328c0f0fe6ec24a0",
+      "name": "nix",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:97208eabf13a15dd1890436d1d7399b0acd2d297c9dd20729f059483bb4ad62d",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/ryr7lng2ippsrqlf7vh03f9ramad33id-nix-2.34.6",
+      "version": "2.34.6"
+    },
+    "35753b49f9f91638": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "35753b49f9f91638",
+      "name": "aws-c-compression",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:4f12305e0dc14dee86fe3a8009215994c92f1bf05ceb74428778ccca5bb95ad7",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/xk9bas2g00lsyxvv7zw6dyrcy8si0f3q-aws-c-compression-0.3.1",
+      "version": "0.3.1"
+    },
+    "390d45e322db44f8": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "390d45e322db44f8",
+      "name": "zlib",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/lvvpjfkdg0fjqxhqif9hrp0y30q6zzns-zlib-1.3.1.drv",
+          "deriver_sha256": "40b99c0a186853c4fb1f4c114f9a61398d8d84523ec71ec0f1607037b91940aa",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:64bd96e773b673f579e7ba256a3c401bcb4a6ec4e9821365bd0419b265320686",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/ymav8nb29vsdryddi435xcig3pk7i00q-zlib-1.3.1",
+      "version": "1.3.1"
+    },
+    "3a9d01f75c9a7b7f": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "3a9d01f75c9a7b7f",
+      "name": "c++",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:8bd5cedba848cdaebac9986f72a1c57bf06170656399f0b26f306c1b3fa45958",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/nnbj0dichvkbnf7zabd9is9wcw4lf93n-c++-17-fixes.patch",
+      "version": "17"
+    },
+    "3b1ce812ad94b570": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "3b1ce812ad94b570",
+      "name": "disable-graphviz",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:1348e4501c57ea5d5361b88faa709221d05bdb6146420f61a789db1bf6641402",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/dv3c5yj9jn03lmqmad6fchvbz7ck1pm6-disable-graphviz-0.56.8.patch",
+      "version": "0.56.8"
+    },
+    "3c43ab2d0f978713": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "3c43ab2d0f978713",
+      "name": "xgcc",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/rxps85390wpi9aw4h1rxjxswr1ql1zc2-xgcc-13.2.0.drv",
+          "deriver_sha256": "cd7835c46443eba441473cc5c8526587363639e8eb58a52ff22d23696f9e4e34",
+          "evidence": "locked_image",
+          "output": "libgcc",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:a1bdfb94c147b51be2587ea8a3636d9f81c4d2491014b1f27b632a72a1e58825",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/yavi60qz9ls7mjf87mkhad621l9p2d4l-xgcc-13.2.0-libgcc",
+      "version": "13.2.0"
+    },
+    "3dee16e665dc19c8": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "3dee16e665dc19c8",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:e7c6d3ea1a4d04330f8e16c6195247f6e285537cfe4ee15871b0e6ddbddcc7b5",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/ky3k9vamivjyji36043nrkz194l7966g-CVE-2017-10140-cwd-db_config.patch",
+      "version": "2017-10140-cwd"
+    },
+    "3f8927181aef09e2": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "3f8927181aef09e2",
+      "name": "ngtcp2",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:5b28198d13941a6df0ad97fd46a1ed66c4d70f665eabe1fb3ee868c2a74506f1",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/j679r11d39cmgxc0sczrkgcvdgzzx44g-ngtcp2-1.17.0",
+      "version": "1.17.0"
+    },
+    "40d1c278e63b3c78": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "40d1c278e63b3c78",
+      "name": "gcc",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/k7s4lhn403c15mdk6ldkzz0q2r5iy4cd-gcc-13.2.0.drv",
+          "deriver_sha256": "6a7e8ce92d8277925b545e2b9cb056e3d1772c1b6586f1bce1a68a7d9c205adb",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:db78622cdce60fdceb0e0f4b884625fe02e81e04457e0f27c0debef7311747c7",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/i578g2ws943hl9crhapvy35l6j662xpj-gcc-13.2.0-lib",
+      "version": "13.2.0"
+    },
+    "43fd4bfcd1a18ea9": {
+      "active_profile": true,
+      "deriver": "/nix/store/hiwparz1s6j4rg8hy98i979mfq046h24-libcap-2.77.drv",
+      "id": "43fd4bfcd1a18ea9",
+      "name": "libcap",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/4iwld42sad3ss6f9xd5j668ci3w5a41j-libcap-2.77.drv",
+          "deriver_sha256": "62ddf19ccc2082947b9b2064a738f3f00881ba7274a5f9d26ad39a050229d24e",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:44e539b10a654392b51c6dea5f22ac8e92faf41044c014b778bc88183d92b3e6",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/6li9zg9pswfcb3r3585wayv8c71jr13m-libcap-2.77-lib",
+      "version": "2.77"
+    },
+    "44b3fd46c5a04aed": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "44b3fd46c5a04aed",
+      "name": "keyutils",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/1raxv9igc61qc0xlj4n7zrh21c8w8bd9-keyutils-1.6.3.drv",
+          "deriver_sha256": "09367bf46bf89f356465106867aa41c4ff04e630c78409a95a4e05b2e7030895",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        },
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/hzm7pplwp0lhid3kj78rvfaapb9ynhy4-keyutils-1.6.3.drv",
+          "deriver_sha256": "dc890ee8b7cb13b771620deef6363299ec0e3da78fbe3a1286442b15059471bd",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:c0155d586d940e1f2222b88b132fed23a39097e472c876d5a371dee2e09b72df",
+      "registry_state": "no_registered_deriver",
+      "state": "multiple_matching_outputs_observed",
+      "store_path": "/nix/store/0ljg4yw8siyvsivyg457w2skp0bgd4xk-keyutils-1.6.3-lib",
+      "version": "1.6.3"
+    },
+    "45d41c17cb36f8a0": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "45d41c17cb36f8a0",
+      "name": "gcc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:be7c959984b80fc7293743cba95cda1c54a29356723a41eaf3e49e4907b1f76d",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/nr3snpsrc4nb946zcacw8y9knryiw5zi-gcc-14.3.0-libgcc",
+      "version": "14.3.0"
+    },
+    "46106ca4765e675d": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "46106ca4765e675d",
+      "name": "aws-c-io",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:2d75e4df7a1d3b026b748c80b096b309824bc06d6c650fa390815823e1e14700",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/s4ns9by3vyzss5gj3wpxvm5p5ys8vgm1-aws-c-io-0.22.0",
+      "version": "0.22.0"
+    },
+    "47068fa4f9c6e45a": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "47068fa4f9c6e45a",
+      "name": "fix-build",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:2e5144120951728f7319a1ced6f8981f1211718155234ddee65a82eeedf89257",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/qzci3vb5im5dwz5pllyk2j9bi621mlai-fix-build-32bit-lfs.patch",
+      "version": "32bit"
+    },
+    "49590ca9d217c915": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "49590ca9d217c915",
+      "name": "gcc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:c0b5119f891a7c18515a0558ab11dadfe76264a871537166341c6468c19e92d7",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/d77svhhwwqkvacx0gdyscjp4jdfjkh9d-gcc-15.patch",
+      "version": "15"
+    },
+    "4f7369db4214f649": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "4f7369db4214f649",
+      "name": "nix-main",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:353891d1c20abc3cdbc3443a5627b1db6c4db4b591f9c852584c780b415df47b",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/bnv27cxbw26cdsra7v2f9fdfjpa9g0ha-nix-main-2.34.6",
+      "version": "2.34.6"
+    },
+    "522ce901261a184d": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "522ce901261a184d",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:1be32c6232b92431bbaa6949aa79a4032bd3534b3f136777bff6c7a082e68e45",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/97d26l91h0db8h0qkmhxwi5d8shrilv6-CVE-2016-9844.patch",
+      "version": "2016-9844.patch"
+    },
+    "5449af8ee0b1914a": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "5449af8ee0b1914a",
+      "name": "nix-store",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:3725acb1f75f68f4d8f71dda9cabd76ad974a9013d1c30c3c7fe0f10cd39077c",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/mjh6kq86c13bmlsxirsncil7c0i1hasd-nix-store-2.34.6",
+      "version": "2.34.6"
+    },
+    "54bbf5e1b026e34e": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "54bbf5e1b026e34e",
+      "name": "nss-cacert",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:37b3f911c357a3a117afa98bdef96e72f6f88047dc30a822658687ec6873ad4b",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/2g4zfwsrkydpisqk3lz42cf9ak2lfvnc-nss-cacert-3.117",
+      "version": "3.117"
+    },
+    "55766b88755f7fde": {
+      "active_profile": true,
+      "deriver": "/nix/store/i22ld570i6ahz1dsnicgxw2px6iy3px5-libossp-uuid-1.6.2.drv",
+      "id": "55766b88755f7fde",
+      "name": "libossp-uuid",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/in9rclx340f6dgw92461qjb4dxz6w2vi-libossp-uuid-1.6.2.drv",
+          "deriver_sha256": "20254a5aab26968ac85102e062ce566659c516d87bd75a8d0f41f2f3cd8a48b2",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:c4a3707a7fa1a91873e004cc4b1d4306aa96e3605d8b0c295689be1f2eae9386",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/d9yx9zhqs16ynrinkkvlajs2m36s3gv9-libossp-uuid-1.6.2",
+      "version": "1.6.2"
+    },
+    "55bd2d0f613d9180": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "55bd2d0f613d9180",
+      "name": "curl",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/9wmmhjaz4w08pcnlynwykks0wp17bydi-curl-8.6.0.drv",
+          "deriver_sha256": "e88ea25b7d5ac95e0272cc62ce10d0661e655ce1571da070d2bc84ce247c5f3d",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:d8682c8a75f85ba0bdc41fe6a7b1198fe1dad9ba76f2267ec2e60869616ec5af",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/r0ba9cj4vknh9lnbrz349sa7ghjilfp0-curl-8.6.0",
+      "version": "8.6.0"
+    },
+    "575bf90a02d2c711": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "575bf90a02d2c711",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:a1615ace2c996df12740e7f6736b1666d2fd0ee2cee27e77068255296486cf2f",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/rxgi2l6jrgd5xmrrsbcv5cwi558lb36m-CVE-2019-13638-and-CVE-2018-20969.patch",
+      "version": "2019-13638-and-CVE-2018-20969.patch"
+    },
+    "5b0619274cf4d4e3": {
+      "active_profile": true,
+      "deriver": "/nix/store/931crg8ay3csl80nqyigvjf1mm5wgvr8-kytea-0.4.7.drv",
+      "id": "5b0619274cf4d4e3",
+      "name": "kytea",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/k60dchza1swspvsi5ia7h8l7ifv7hpvp-kytea-0.4.7.drv",
+          "deriver_sha256": "14aadb9583d731b33ac49bd87cb031c4f432202c08a92b90648479ee47959b9e",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:e4d90a365702b82dc40d3a83a9d42acab4b459179068bd2482975ed9532110de",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/y182xw6ad3jfzc12444vzl6c8agi0qwa-kytea-0.4.7",
+      "version": "0.4.7"
+    },
+    "5c562220c11c8cb1": {
+      "active_profile": true,
+      "deriver": "/nix/store/91bhqyx6l9zsdmaw287gd00w4h3sizwp-db-4.8.30.drv",
+      "id": "5c562220c11c8cb1",
+      "name": "db",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/hxwxmdp25z95ql3wi1r1frvwan85lsr4-db-4.8.30.drv",
+          "deriver_sha256": "de56bdd65d9ea94780289aff820843e8af6f977b1d9235d03f15699c2d1d6bd1",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:8371b427ca5614154d6bad945251c4187ac7f981030184ec12b0627d10d4cbda",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/h84cj9a22cnlc8cnjf94rsgd9jcbn6kv-db-4.8.30",
+      "version": "4.8.30"
+    },
+    "5c8d9f1804c84b22": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "5c8d9f1804c84b22",
+      "name": "boehm-gc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:560da35d3c5c9b1bc2db704bbc95dc3146ef6e7e98f15dba74e8be1cb4382195",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/3pjdijax43pm34r9a0cbsfnjaanhscc3-boehm-gc-8.2.8",
+      "version": "8.2.8"
+    },
+    "5cb04c2057dc0d0b": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "5cb04c2057dc0d0b",
+      "name": "libssh2",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/p9dyc31gpx6bmrn16xi0dvl0ailiamzk-libssh2-1.11.0.drv",
+          "deriver_sha256": "fe488fc41823014b0cd62f9796cc9b35f302e0023611e329f7ffe8a3cfdc3107",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:78a4c7f3133ec6dbe500248be5eb7ccaf9245337d5cfd6df3aa1fab36df4d874",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/hm27y1hbsa2k3xqmas2ax6gc9b2m0cmv-libssh2-1.11.0",
+      "version": "1.11.0"
+    },
+    "5d26ed5311c1d28e": {
+      "active_profile": true,
+      "deriver": "/nix/store/rcnpniilr15jkxmn327h2b4sv6f5yl5d-libpng-apng-1.6.52.drv",
+      "id": "5d26ed5311c1d28e",
+      "name": "libpng-apng",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/hm3knpl59273fy8qpciqxk7khc1yhjsd-libpng-apng-1.6.52.drv",
+          "deriver_sha256": "cb1cfa47dba220c4353440102553fd0363ca5e653da9333b1d3c05ec430dc63c",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:b63dcb59fca362a0e6f296c8802244eb8bf59f6f106cf8b2b88e78a2f21d534e",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/g8wvpj8xw7csaxg5ks0xzkdhijfylv3k-libpng-apng-1.6.52",
+      "version": "1.6.52"
+    },
+    "5e9ade082f72e00f": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "5e9ade082f72e00f",
+      "name": "nix-fetchers",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:e8efa1f1ccdd6cb2aeddec03c119cd8136cb8ddc230c4553388c7da30aa53353",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/45gbvkgwjjv74ayy4wblb825qan6a5kh-nix-fetchers-2.34.6",
+      "version": "2.34.6"
+    },
+    "61e058d20012c7cc": {
+      "active_profile": true,
+      "deriver": "/nix/store/fx7n1bsc56752kigzssz24is9jr2cf32-systemd-minimal-libs-258.2.drv",
+      "id": "61e058d20012c7cc",
+      "name": "systemd-minimal-libs",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/6gy7mzkkvlqffvxzmhc8sm8wwir3d3bi-systemd-minimal-libs-258.2.drv",
+          "deriver_sha256": "20531ceddb85f7d90908c701aa5e6145ba6a263e7ae5c9447bd4ee190038e7e6",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:9b750797d49cb8cda70806d5af57540262b54ccc516a479423b4795689cd0d1c",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/92bxysqjh9wv18ybfmsikhpdngplzfz6-systemd-minimal-libs-258.2",
+      "version": "258.2"
+    },
+    "62cdbdad3ef00fd4": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "62cdbdad3ef00fd4",
+      "name": "pcre2",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:5da656b586ef088661e9a070aab495f6def62efab1aef9b869a5dfac1ae24072",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/q45wdz11cvckr82fcvr754mcx0bbcyb2-pcre2-10.46",
+      "version": "10.46"
+    },
+    "62fed51f6e127fdc": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "62fed51f6e127fdc",
+      "name": "libxml2",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:fda11003b65c18cd17f9a33fd5eb58c712393d0b01ffe3111e01018b688babde",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/1f506q3h2p1gr8vl9350ks33v62n4ayw-libxml2-2.15.1",
+      "version": "2.15.1"
+    },
+    "64c4c4ca386fdd02": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "64c4c4ca386fdd02",
+      "name": "nix-cmd",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:fb94fc3f25a7b62ba2ce256d520b5557368c9b130347d6006751b0ffe7bf2ef4",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/n0chxy587xwgh2j14pz9g68rbr7kvdxj-nix-cmd-2.34.6",
+      "version": "2.34.6"
+    },
+    "66a6540abdda8799": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "66a6540abdda8799",
+      "name": "aws-c-http",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:ec3e9797ad1462a96300c64797e4a8216a1ba2f2f3461c23b9543d65c7181cd5",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/8022rzka3x00wa85vb8h935016gfj9ky-aws-c-http-0.10.4",
+      "version": "0.10.4"
+    },
+    "678c398bef4daad5": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "678c398bef4daad5",
+      "name": "libpsl",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/2d9spd4ypyyw11i49ry8991iznhprfnv-libpsl-0.21.5.drv",
+          "deriver_sha256": "bad90d2b699684209588711e6affb160ff91b68923d6895c61bf9211beeafadc",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:8e80f2acff2067a0196eaa264942ede34f740844d10e383c062aeb1809a2788a",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/0vmif2nanhgi07807i8bjymqj664xcwd-libpsl-0.21.5",
+      "version": "0.21.5"
+    },
+    "698fdff81d030653": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "698fdff81d030653",
+      "name": "xz",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:afe98720ebf8eb5fe3f1f03653933cca1a4f9bee225745688999f3c8ad36fcb6",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/zb0djsfmmdzzl1caawg5jn3h3ppw01xd-xz-5.8.1",
+      "version": "5.8.1"
+    },
+    "6b6dcee64e861683": {
+      "active_profile": true,
+      "deriver": "/nix/store/facj01qkzs1v7fp7v0nlbx5jsyb118d5-flex-2.6.4.drv",
+      "id": "6b6dcee64e861683",
+      "name": "flex",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/hs4yhi5ajd1ydnyl3azh0hygd23xxmgn-flex-2.6.4.drv",
+          "deriver_sha256": "968deadfb45d985a7cf46123d8c48643d884a95192266baf88725d4364b177e5",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:d639d9a5e2ae4e66f0bf27601c7495236def318961fb9a0704bc9535941d5b21",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/m9j8ybi4ll8lbf261hj5rwkck7ik17fk-flex-2.6.4",
+      "version": "2.6.4"
+    },
+    "6debaed174a64cc3": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "6debaed174a64cc3",
+      "name": "zstd",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:e1bc02072c01d946185e32642bd9fc7a8aca4368590d71433533e35d38deeec3",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/id9c3qjv98nlfxms47ihg8kxkw5s8wkr-zstd-1.5.7",
+      "version": "1.5.7"
+    },
+    "70667d5b14f7aa85": {
+      "active_profile": true,
+      "deriver": "/nix/store/r23gkk6nqv563an6v3lj47rbhkfgap97-sfcgal-2.2.0.drv",
+      "id": "70667d5b14f7aa85",
+      "name": "sfcgal",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/qcmhlhmq8bl5bk4w6gjs9ccj2dczqsjz-sfcgal-2.2.0.drv",
+          "deriver_sha256": "a6b5c2e842af524978aa53c45416968876ee51398fd19ad2779d4c959ad958b0",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:8c6b8e49377c26c3b4b70e4d5e865658e5481d3f4a24d3405c445e31d53a361d",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/nwkn0xg8gif120nxdwpb19wz0a2sj4mg-sfcgal-2.2.0",
+      "version": "2.2.0"
+    },
+    "709ef02551151fb2": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "709ef02551151fb2",
+      "name": "zstd",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/9g2gndyn7qk2ds9sx6m2w8x0x9rv065k-zstd-1.5.5.drv",
+          "deriver_sha256": "1302b8354f3e63b470cfe58b540c186071b61453e4b2dbbf36817c47c0ffadf5",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:7a5f09dc4c289dff1d12987106561fba5caf225ada7fd75bd5f296751488c49e",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/mxvqrp4jj6zklxc1i32ra8iapnzynyzc-zstd-1.5.5",
+      "version": "1.5.5"
+    },
+    "70d151091df6d032": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "70d151091df6d032",
+      "name": "apr",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:18741a560cc844262dc09d76ed3f43c7687a3ea01b181329dc86542608f18626",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/y2pxmsc6py9zpqzikz4zr061rbphs478-apr-1.patch",
+      "version": "1"
+    },
+    "7212b58b31644ea9": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "7212b58b31644ea9",
+      "name": "clang",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:ebd4a4d6880588636a87dddda5615ca2014bf09f6bdce68dcd8267d935264f97",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/p56njrk3dmlrjy3ah8c36swji3kiym60-clang-5.3.patch",
+      "version": "5.3"
+    },
+    "723c39a088ec9050": {
+      "active_profile": true,
+      "deriver": "/nix/store/carqc2wx98nl6ns3hxsxbf35c8d9q8bk-boost-1.87.0.drv",
+      "id": "723c39a088ec9050",
+      "name": "boost",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/0sgrngk2kyc3jjh02vq65rd501b22dxa-boost-1.87.0.drv",
+          "deriver_sha256": "1a83e769fce41004cbe5e206d7d7a8800d29139d4d0ee98abf4504edd1189636",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:bbeb11ddd539fef479acfa207137bea17fa17373d35fe5d58f29620a450b3f2c",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/w344znmz4py9xqdradpmmy949w4vnda8-boost-1.87.0",
+      "version": "1.87.0"
+    },
+    "72466c6eba710c0f": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "72466c6eba710c0f",
+      "name": "cmake-paths",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:f8e9868b816cd178c3121c596c23712eb6d6d2c209b2f1fc8be924fd6c026a2c",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/wpbcp7kf7xcjaf7kd7nqx23y6n8h86lf-cmake-paths-173.patch",
+      "version": "173"
+    },
+    "726a11544bf8902f": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "726a11544bf8902f",
+      "name": "char_traits-clang",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:072e4efa90835e5c0610cd936fb104a3b37d5d448eb497b3faee5db84c5e19b9",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/igjsld4cm55sb5afngyxcgw8q7r7nbf2-char_traits-clang-19-errors.diff",
+      "version": "19"
+    },
+    "741d14a264d35564": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "741d14a264d35564",
+      "name": "cp",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:9995918a9d1f97b130f8441d8492fc27fd18b428652e7b4380fd1cc198a2088f",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/684dl45bs9f7iij1vl7dfg4zms710zhy-cp-2.patch",
+      "version": "2"
+    },
+    "74cf7f376b5db4cc": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "74cf7f376b5db4cc",
+      "name": "aws-c-s3",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:12ed30f98aa5368d6b32e13b1543328f96e907a7e908f1340c4a0d2edc709fc6",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/k1xcm4ikw0d7h9cs40hvr21dwgwyrv4i-aws-c-s3-0.8.7",
+      "version": "0.8.7"
+    },
+    "7551d25f2ab7e5eb": {
+      "active_profile": true,
+      "deriver": "/nix/store/wkv0rg29x10aj74f8khc77rvn5059a41-mpfr-4.2.2.drv",
+      "id": "7551d25f2ab7e5eb",
+      "name": "mpfr",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/vdglv3pvgh1w7qyvkx7dwfpgdv71q8iv-mpfr-4.2.2.drv",
+          "deriver_sha256": "75c575a308e029618cdcc2c5b76016bf9ca092b8c6c75ba0574a96ceffe3d5ab",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:dd7e2d9782cc808864b3abbf44acaa80b3c7b83fcaca4d05fd15c1f4cb1fea76",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/d89wfc961hclhqfrk87w4g8whdyx6ngf-mpfr-4.2.2",
+      "version": "4.2.2"
+    },
+    "75811fe7ee93a03c": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "75811fe7ee93a03c",
+      "name": "aws-c-mqtt",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:374b5dd324186280914801302e955f759e52d1c8d65e6c8151be6cf5945838f2",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/mlscbkprwssrjp8miw28y90brfbrabaq-aws-c-mqtt-0.13.3",
+      "version": "0.13.3"
+    },
+    "75ace89afbf402b4": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "75ace89afbf402b4",
+      "name": "always-check-for-pkg-config",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:5122b85f69980cf9ddaa1f7b93b15f53693c12f8d6d38415f6758f20a39e1ba8",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/a5brf1j052pj4lw4kbr123wi90q9jyyz-always-check-for-pkg-config-128.patch",
+      "version": "128"
+    },
+    "76862c0bf17bfa83": {
+      "active_profile": true,
+      "deriver": "/nix/store/c9psnqncaq3rcqpjc7l5wl6wlm93j5gb-libdeflate-1.25.drv",
+      "id": "76862c0bf17bfa83",
+      "name": "libdeflate",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/gnhhw17n7xg30zaflam35gb49h7nw17k-libdeflate-1.25.drv",
+          "deriver_sha256": "54abbfb030776f0e892e47591551018fd351d188f07023a93ab2ca6f5fd48485",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:83be0da24491a491bf6fc4e14a5468deb3610bedd8f209dc1520d865220482f3",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/j0l6xc8kfzfbhym8fnz4pjwgx6jwh39g-libdeflate-1.25",
+      "version": "1.25"
+    },
+    "793d5be76fa91c2b": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "793d5be76fa91c2b",
+      "name": "mailcap",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:cd514de0eb3d0eedb7a105d295ffb095dd674cc669b3bdb23ed7ba9f443b28ea",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/1wkgppp780gjssb6zrqyawilh4razvc3-mailcap-1.17.patch",
+      "version": "1.17"
+    },
+    "7d76665cfaf8b064": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "7d76665cfaf8b064",
+      "name": "openssl",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/rr83cfv5fagxhvv94yl7p0j5mcn2a5aj-openssl-3.0.13.drv",
+          "deriver_sha256": "6b746443db587e1534c69843466fb635dd6124c38816b9ecd59b084f7672021b",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:ea9f059c77e62fd4d3ac1f8064dee88f891f9bdfd4657847220725ca3ff9eaff",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/0kfbzhd8qdsxsd4qf9dkpcd3f916krvr-openssl-3.0.13",
+      "version": "3.0.13"
+    },
+    "831c3553f054295d": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "831c3553f054295d",
+      "name": "libsodium-1.0.20",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:012ef26e3eef068d7a55f3173e1a92cfa2e83a1a615b4599fed073fbc1ef668c",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/y23xgi35rjqzk32lw94sim6crnzp1315-libsodium-1.0.20-unstable-2025-12-31",
+      "version": "unstable-2025-12-31"
+    },
+    "87354cb47c222d22": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "87354cb47c222d22",
+      "name": "darwin-mutexes",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:d0662b89a5f6a6a10716ce3a70b3d80b0351c9117289a3ffbabfaf8af577d75f",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/gamz3ch89qq558irc2m03j6kkj5wjn58-darwin-mutexes-4.8.patch",
+      "version": "4.8"
+    },
+    "87d7f227cda3c959": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "87d7f227cda3c959",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:6872a21345acfff5a0125abeb5f7301f1b77dbfe26c060474e783cacda74cb40",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/mf8knl8ljf0ia6c7fxy1mlqk2gbpca8y-CVE-2023-48795.patch",
+      "version": "2023-48795.patch"
+    },
+    "8a2f7424e62d97ed": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "8a2f7424e62d97ed",
+      "name": "aws-c-cal",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:030f85fc508cf011ed324bf39893eb638d3cfb98a2553911f7447547fc5d9863",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/yrp496j3ws1jq8ndvldzv2v4958vyf9q-aws-c-cal-0.9.2",
+      "version": "0.9.2"
+    },
+    "8a6059f3fca2a6d5": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "8a6059f3fca2a6d5",
+      "name": "gcc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:e6f3cd9f63d80f9ec061720ee7c82bff56d133b4254daaa29931ea2c889084c1",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/z3pqhg6lbygziw6gbv0nwmmsm81s6lfi-gcc-6.patch",
+      "version": "6"
+    },
+    "8ae522a13a2d824f": {
+      "active_profile": true,
+      "deriver": "/nix/store/48snzi6d18mldyl01xd1jr2z5y6h27yy-lz4-1.10.0.drv",
+      "id": "8ae522a13a2d824f",
+      "name": "lz4",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/n6wi1j7anf92syf2mc3fpx4a7j83sg7y-lz4-1.10.0.drv",
+          "deriver_sha256": "135e81f0d606a1a4e2c03c3c290b897e889fa5acc3c66c7e926233e1a3402804",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:8e08daee5564e42af4b283dfb54f8b8e6b24415796e37237094c23069660ce6b",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/62b24z1igfh6ws654fhsgnm3fm7j1z3c-lz4-1.10.0-lib",
+      "version": "1.10.0"
+    },
+    "8c6cb66369da53fe": {
+      "active_profile": true,
+      "deriver": "/nix/store/48snzi6d18mldyl01xd1jr2z5y6h27yy-lz4-1.10.0.drv",
+      "id": "8c6cb66369da53fe",
+      "name": "lz4",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/n6wi1j7anf92syf2mc3fpx4a7j83sg7y-lz4-1.10.0.drv",
+          "deriver_sha256": "135e81f0d606a1a4e2c03c3c290b897e889fa5acc3c66c7e926233e1a3402804",
+          "evidence": "locked_image",
+          "output": "dev",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:3c6a235813721057d11a00010a5cdfc453993991868c44948816cce40332fe16",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/mglbi4dy4kpx7v1dcgf6iincp5x38hsc-lz4-1.10.0-dev",
+      "version": "1.10.0"
+    },
+    "8f5bc6b0e443bca8": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "8f5bc6b0e443bca8",
+      "name": "aws-c-common",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:09315fd47548de2ee4f3f3537830ce154a9dca09c80482b4880577c6c886f05a",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/rzndpwdf6zq7k3cj069kk7j4i83b1cy9-aws-c-common-0.12.4",
+      "version": "0.12.4"
+    },
+    "8f63aee183280793": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "8f63aee183280793",
+      "name": "go_no_vendor_checks",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:67d2960f9fbafc8338b5b2fd25885d5543b86be17eb9c70e751643882c27b56e",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/lb4rwkznywz4l367dmnwyhac4rcyq85s-go_no_vendor_checks-1.23.patch",
+      "version": "1.23"
+    },
+    "90f9d0b30e3b8425": {
+      "active_profile": true,
+      "deriver": "/nix/store/3jqxh5bx1dl3ir8r5vwgjp95b59mx2c8-icu4c-75.1.drv",
+      "id": "90f9d0b30e3b8425",
+      "name": "icu4c",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/744ar9zmh9n3aggzvsdp6zznzjj3lhza-icu4c-75.1.drv",
+          "deriver_sha256": "bcec2befaf3b85476db42c24bc58d429f51e37c3870dc56cec9f76f9566e0c02",
+          "evidence": "locked_image",
+          "output": "dev",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:9070fd78cabf574202cae9fc719200cdac19c99b8e41b8c1f3f696a47053dae9",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/n2vnr7ycfk6midbzxcwd28qj3bgb50cz-icu4c-75.1-dev",
+      "version": "75.1"
+    },
+    "91014a1d6cd94f2a": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "91014a1d6cd94f2a",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:540884174f125586f73cb9192b81f5569001c6a7712e256de7d3eebb82ad5138",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/1k1wn8807yizgz3ghnbd4k6zsc0dzfkr-CVE-2014-9913.patch",
+      "version": "2014-9913.patch"
+    },
+    "9123d74d9638ab1b": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "9123d74d9638ab1b",
+      "name": "libidn2",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/gzhkyzv25w9g8cl1m4x5c2q2d1bdxxyi-libidn2-2.3.7.drv",
+          "deriver_sha256": "fb58d70f6c50221fdfedd82cc6e48e233f7df9daa6cb27a8dd34bad2e11c4cda",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:7abe1495b0d6a9eef3458d776ce9c9fac3e99c63e9144f0f99c75bf176bf2246",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/dwmy24cx39bl39df1i8nrj2l4wjpgvd0-libidn2-2.3.7",
+      "version": "2.3.7"
+    },
+    "92cb55d5c28753a6": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "92cb55d5c28753a6",
+      "name": "publicsuffix-list-0",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:f363d9f5ca440c30d07eb1ecb13d5403516499b53b971d3577a5c71243870e9f",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/bq288qgksshsd7gx2wyg8dfwr1c1gwpv-publicsuffix-list-0-unstable-2025-12-28",
+      "version": "unstable-2025-12-28"
+    },
+    "939402fcefaf505d": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "939402fcefaf505d",
+      "name": "gcc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:0098d51410caf67233d99df73387f6ef01f01ce210e6ca2a1e356382aa80fd99",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/9577hmdlmhki67cg8ar85cvidyg7xr7p-gcc-12-no-sys-dirs.patch",
+      "version": "12-no-sys"
+    },
+    "945aec92e77c3561": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "945aec92e77c3561",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:7297c569d36cf14c6e3e126dbeed7afa3e9d62d29d94759cfb5cd5bc71a7c9c6",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/6np2acjv1nxcg0xzsv9a76wyrpxznkna-CVE-2014-8141.diff",
+      "version": "2014-8141.diff"
+    },
+    "94849f84c8f2cba3": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "94849f84c8f2cba3",
+      "name": "abseil",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:b62c482da09a804088da10357d6dc8df439e819b3733cb40017d80228fe6e6b7",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/m0arxd5gqa9an6dnhps6s4cg3nd8dlrx-abseil-202508.patch",
+      "version": "202508"
+    },
+    "985ac026d1d355f2": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "985ac026d1d355f2",
+      "name": "libkrb5",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/nhas8difcnf846zr9bxhsz1bldcjhw0x-libkrb5-1.21.2.drv",
+          "deriver_sha256": "527d4acb9dea25b25774ab6c845dcdf3eb859af348d62fbc01558147360815f8",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:07d1a3d20fb0420f56c7bec345c18f354f9150cd165b4eaa96d86c71a0dd767d",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/vaz0prypndg3y6zxmdcpabinwg9dmmq9-libkrb5-1.21.2",
+      "version": "1.21.2"
+    },
+    "9947669d0f3b0c41": {
+      "active_profile": true,
+      "deriver": "/nix/store/pxn27b82wl2rcx1x1zdg6kg8yqcxq7g6-audit-4.1.2-unstable-2025-09-06.drv",
+      "id": "9947669d0f3b0c41",
+      "name": "audit",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/mzvnn5cyasfjriznyy3v5h1wfd1wzg5h-audit-4.1.2-unstable-2025-09-06.drv",
+          "deriver_sha256": "52f944b0abe1fc709e778267adcf89ba98bbfa9b18f87b0da589216489615242",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:99f69c9af588b08b20d1ca09d9cc8212c64796804414a259676231903600d1b1",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/9ax7a3wx70ib233y6wm92iq16h73s0d5-audit-4.1.2-unstable-2025-09-06-lib",
+      "version": "4.1.2-unstable-2025-09-06"
+    },
+    "9b1aa65564391690": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "9b1aa65564391690",
+      "name": "ssh-keysign",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:82a724bc2180b969aba40cc231960307dca59f26055118415e9f4e1b1e8ea143",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/7jbzj9s2wkbznn93ga3aqka6vfx06gjg-ssh-keysign-8.5.patch",
+      "version": "8.5"
+    },
+    "9d1b548c183825cb": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "9d1b548c183825cb",
+      "name": "aws-checksums",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:ebdaa0d3c0a577168a41cd2bbc7e7618c3f53bde1f99d4c7cb4c1c01a46c1362",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/0vwl3aik5riz14ppn8nps3jyzd0gya4v-aws-checksums-0.2.7",
+      "version": "0.2.7"
+    },
+    "9dcbba60c7dc9d62": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "9dcbba60c7dc9d62",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:b16065fab10e0a19f815fc2cf447fd1c5fffb554190c9f25698ff3ebc7445b34",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/8p3z4jsrxr5ck92iasc9bc7bmapb5mmg-CVE-2018-6951.patch",
+      "version": "2018-6951.patch"
+    },
+    "a02217677e2f6fa5": {
+      "active_profile": true,
+      "deriver": "/nix/store/f6li53avipbz4kxadsx2k8h5yn7p2zp1-icu4c-76.1.drv",
+      "id": "a02217677e2f6fa5",
+      "name": "icu4c",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/6mkv2fdg76434kaaiqpiqz7cwh35zhib-icu4c-76.1.drv",
+          "deriver_sha256": "c5071a716f25fcb273465e0e79001e11863fa48d396d3a85796c71ef82cfba37",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:a576f4311827af1ff850918b649c748c777f8447393f4ab53f069bbdaa45167d",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/bz625najk9nscafylc4968hmcp4mp2n7-icu4c-76.1",
+      "version": "76.1"
+    },
+    "a04ee3141324e9a4": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "a04ee3141324e9a4",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:5be2ae0471d140cc47fdd48c31ff4606ca3bd0a4b43e942fa892218a3cb45dbe",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/d9b2qrrq32jzdsdx4y33inzrra5n5z5n-CVE-2014-8140.diff",
+      "version": "2014-8140.diff"
+    },
+    "a2be80d1fe160c04": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "a2be80d1fe160c04",
+      "name": "allow-system-s-nspr-and-icu-on-bootstrapped-sysroot",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:23570e788db4a4de8cf4e7bfd1b951f9763361ca81d63624856ed987eacf1fa6",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/3v238khingccmb5nsndd35sv17k2dxqk-allow-system-s-nspr-and-icu-on-bootstrapped-sysroot-128.patch",
+      "version": "128"
+    },
+    "a46bd8054abbccad": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "a46bd8054abbccad",
+      "name": "nix-flake",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:416dfe58840424ef9432b9bcac15f5b65151335121b0ca6454d9963a40d3d5e4",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/5jg54drm3n3icbhma554dqcsy1rpmsrg-nix-flake-2.34.6",
+      "version": "2.34.6"
+    },
+    "a4a55b8716a0e458": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "a4a55b8716a0e458",
+      "name": "gcc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:99eac0b1f8975c942b8a6469125ce6b8090193bcc0a1e256d7261eea620d4309",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/n5kkahb82ykkcjwakgx2h6jbs7d9avji-gcc-15.patch",
+      "version": "15"
+    },
+    "a4b93e0388b0628a": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "a4b93e0388b0628a",
+      "name": "fix-cmake",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:dfbcfcb428f2bd4d54f20d4f308852d6a9e28232b70b5ab8c3eda5eaede4cb23",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/gp6cci56yxjbw5a9dqjk5bjmxmqs1w34-fix-cmake-4.patch",
+      "version": "4"
+    },
+    "a8facaa68aef7b7f": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "a8facaa68aef7b7f",
+      "name": "busybox",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:85f6ceaff4843679ea96ebe42843cb45225cf3351224f3a6df4d74f738cb53c7",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/vslb1xrl1vkjf27hp1g4nrk9bzlb6g6j-busybox-1.36.1",
+      "version": "1.36.1"
+    },
+    "a9193b936ddf2947": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "a9193b936ddf2947",
+      "name": "iana-etc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:e6fb2750ad771f0f66d810b10186546cb6cbb36e7003f905bf86831ab7f66245",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/n98shav7jzqibj0maijvqfv287ilpdfw-iana-etc-1.25.patch",
+      "version": "1.25"
+    },
+    "a9aa94e395edbbea": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "a9aa94e395edbbea",
+      "name": "nghttp2",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/ny0qifhfkbrda3j7bcw4j2vq1c5ggn8r-nghttp2-1.60.0.drv",
+          "deriver_sha256": "cead81843eb3945ea529715757e13e47d56d5d5716fb9fd767f7187a819c450f",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:64809b58a9e75305e689f8e1aba44161976f5fdcbbdb8e02f259897531ab1cdb",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/wsg75l5h74gaamnp2my4yqpvkiv42q5w-nghttp2-1.60.0-lib",
+      "version": "1.60.0"
+    },
+    "ad40eab08b1878b0": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "ad40eab08b1878b0",
+      "name": "libunistring",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/3jgvdc18bhp43kym0rgd88p8507z4kz7-libunistring-1.1.drv",
+          "deriver_sha256": "79c317f941b87e7fb0fc1652632ff446fbb8e8035ff3cdc323f2d2a970f280bd",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:cbdcf7cada7ed5ecff4025dede31194496bb532988f90ed7ba8d989f1539e259",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/3jdf9aw58nkncyw3d3x36pb37p39k4ia-libunistring-1.1",
+      "version": "1.1"
+    },
+    "adbabcebda6e2d74": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "adbabcebda6e2d74",
+      "name": "bzip2",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:bbb64aafd8a9401c88c95dbe4bbc73034665955f16022a29651a4544700e62d7",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/lpw1q2ska8qrwyc4fnwfb0iliklcygrv-bzip2-1.0.6.2-autoconfiscated.patch",
+      "version": "1.0.6.2"
+    },
+    "ae32c7685fd9c82a": {
+      "active_profile": true,
+      "deriver": "/nix/store/zbkixhb0ad0a97q0c7bk2wgd2mgr7jlz-protobuf-c-1.5.2.drv",
+      "id": "ae32c7685fd9c82a",
+      "name": "protobuf-c",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/0im7xs5pf1l1zjnmq35zn8bqp49dnvh6-protobuf-c-1.5.2.drv",
+          "deriver_sha256": "7325f10027272ce32679ec1b09c51d0ba6a900da70efc4213ce0a2f811b94ebf",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:a466766195f4180726307a085607292f4339e72780a848ade8fc9e9886f0928a",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/qw2d0aw0jq9halvid5dpnjsgig2gbv5x-protobuf-c-1.5.2-lib",
+      "version": "1.5.2"
+    },
+    "aeed96aa1e1cc855": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "aeed96aa1e1cc855",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:c86cee1d9d8704c847fe97b08521a36c07d29949a6a913cedd5951273e1710de",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/p55a764pi2f4kkx3adb43bxb2dnb4z6r-CVE-2018-18384.patch",
+      "version": "2018-18384.patch"
+    },
+    "af884bca470d5fc0": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "af884bca470d5fc0",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:d3f2b387696cabb5fd60a3ddca0577066fecee39e65a6444224ce44edb98dc9f",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/rdkdki1f24q8mqgnbsyk7gmh28c027ks-CVE-2014-8139.diff",
+      "version": "2014-8139.diff"
+    },
+    "afdd33bca5010152": {
+      "active_profile": true,
+      "deriver": "/nix/store/g5bhzk4zm67vmq131qf0h72sclknzck2-libsodium-1.0.20.drv",
+      "id": "afdd33bca5010152",
+      "name": "libsodium",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/g7pxlj44x32z5dqkhil8xvdppqfilkmw-libsodium-1.0.20.drv",
+          "deriver_sha256": "6890c3eb60618331ae8a34688de6d53046c55f7a0c7e852fde32095b7d0c2cea",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:3ef50eab5ec634a25e47739c9ce5e363c62a31d6c619e90e9742657d73031ca5",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/a0b176pw5faa5l9xmvl74crz4r6al7dd-libsodium-1.0.20",
+      "version": "1.0.20"
+    },
+    "b259e185c888d434": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "b259e185c888d434",
+      "name": "socketdir-in-run",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:0ba4ba16f18786e3917e473a39305803e0bfae9bca33539c3e944af857cf4535",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/5103krcj82l78xz6dkqw8scwf510wfz3-socketdir-in-run-13+.patch",
+      "version": "13+.patch"
+    },
+    "b3ed82881d23ebb3": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "b3ed82881d23ebb3",
+      "name": "clang",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:ab2805fd5b9d1b5e3f2299c754988685710fd075d2ae21fcb11701aeb2585c64",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/p9dgjffm5l85ssm37ij9r6xb91yzhn40-clang-4.8.patch",
+      "version": "4.8"
+    },
+    "b415b0416c311cff": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "b415b0416c311cff",
+      "name": "clang-at-least",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:52bc469354e42fb2c7438b7b35f6ca86e0f3a311f181dc26e1549c5185859d11",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/qibwgql63779mj8q70zhggjp0qcil8yn-clang-at-least-16-LLVMgold-path.patch",
+      "version": "16-LLVMgold"
+    },
+    "b7deabbd7c19ac00": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "b7deabbd7c19ac00",
+      "name": "llhttp",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:073c60b2fd3d598e3f398e15b5e153a4a085219b9cdd831c6e609b4f3e5532b0",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/3x6n07vxb2mbw218wywfc8zjb5x8vjx5-llhttp-9.3.0",
+      "version": "9.3.0"
+    },
+    "bb5d8b2c0a40111f": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "bb5d8b2c0a40111f",
+      "name": "libidn2",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:197d67ea95ef13c900b15df026a8eb3a099dcf212c62cd3f4b65b8b0179d9a10",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/fdy9f9amsb4c7qgvq5ifsk923p8sd3w5-libidn2-2.3.8",
+      "version": "2.3.8"
+    },
+    "bd7ad51b7384e752": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "bd7ad51b7384e752",
+      "name": "glibc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:00d202eb696baf3b506bf6eb278a84e303d26aa8d46bc926af621de2c2cde7b1",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/86wgxj5p9yry03cg7czian66bvz1r1bj-glibc-2.40-218",
+      "version": "2.40-218"
+    },
+    "be0ace6c184bce5a": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "be0ace6c184bce5a",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:19500ab7052647bfeffebb3e47e1f8df50dfd1ffd7fd51a662040a0f984b305f",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/q1h4sripay9b2vp64nfwk879a8p2z413-CVE-2025-5245.diff",
+      "version": "2025-5245.diff"
+    },
+    "bf2c40bf63b2cfe6": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "bf2c40bf63b2cfe6",
+      "name": "sqlite",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:4fae1823730bde4c80851eeebbfdfe402585c6d025a8de331fb46dde5fad6978",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/i00sbir59slrvb2wf709x5wd6hlfds57-sqlite-3.50.4",
+      "version": "3.50.4"
+    },
+    "c004d1e95f06a671": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c004d1e95f06a671",
+      "name": "libblake3",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:6dfc917b742355b4f93491298c4f5b87e83523ee6bd72564dbd1c1693a06516c",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/nfk7vkm8bwh2ln4zi9ykqx1da4f84qga-libblake3-1.8.2",
+      "version": "1.8.2"
+    },
+    "c0e6b148bce553f5": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "c0e6b148bce553f5",
+      "name": "setup-hook",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:f2f7c52c0050d1f920c9161e927da7cb29f537d90ebdf29dbefa522f3fbd26d9",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/mgbk0rn5zy3szd81jh5a9gdiv1bnckqw-setup-hook-2.2.sh",
+      "version": "2.2"
+    },
+    "c27e07db6764234d": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c27e07db6764234d",
+      "name": "aws-c-sdkutils",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:e041b6b9362e1c38902bd74965fddb40adb21bb2af793067cdd2c1d5b70006b9",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/xis3q8n70m6rblsw3qfayrp7z0cz10mj-aws-c-sdkutils-0.2.4",
+      "version": "0.2.4"
+    },
+    "c30d1392e0cb10d2": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c30d1392e0cb10d2",
+      "name": "nghttp3",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:a43731fa4fb7938d8c31f8a904f190e9d249b36e33e742d682bbb762c10f5093",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/1pc400w84m9pi5x4r1nbqvzrrr4502d3-nghttp3-1.12.0",
+      "version": "1.12.0"
+    },
+    "c3cb219703019cf9": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c3cb219703019cf9",
+      "name": "nix-util",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:09937aaacffe1f331eef1f4c8381aae8383a2f29cde6c10b94eb0067861219a7",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/7y4qs73hk0vj7gav1crigcvrq5x7l1yf-nix-util-2.34.6",
+      "version": "2.34.6"
+    },
+    "c3e2b59a9caff2dd": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "c3e2b59a9caff2dd",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:4fa3261ca49a3d8594b44386822cc403fe34337a0b36826e70aaf0cb0e11b82e",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/6zqn6w9rwkgfa6z1hpagnh5xhz2dag6m-CVE-2015-7696.diff",
+      "version": "2015-7696.diff"
+    },
+    "c4317f97505e9807": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c4317f97505e9807",
+      "name": "openssl",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:30b9c5a85a33e0bdd23d8b60f02ec4d7cd073dd12dfdd74aec4e2dc6449d819c",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/avdwa9rdrfhq29s7pnqr32iyfx82b5i3-openssl-3.6.1",
+      "version": "3.6.1"
+    },
+    "c4a47053fef691ca": {
+      "active_profile": true,
+      "deriver": "/nix/store/9wjdzajksjgssdk0i3swwmz8q42ihxwi-giflib-5.2.2.drv",
+      "id": "c4a47053fef691ca",
+      "name": "giflib",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/3f5yg8dn8apacs09wjvhmx0svlmg7g2k-giflib-5.2.2.drv",
+          "deriver_sha256": "073d20d505d399ad8b67b4b1f9a66034b109b8a52cc2cbcbf8eceb1e55d46494",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:36cd79719776b22b11894b706ce54a9960858738d359ab7b437d904219a729d0",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/mcbrid72x46miha3jmym9l1dxzijknb4-giflib-5.2.2",
+      "version": "5.2.2"
+    },
+    "c59ed465442e436e": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c59ed465442e436e",
+      "name": "bash",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/d4vcd38af14s0ihmdgpg4rcaa6l84f8r-bash-5.2p26.drv",
+          "deriver_sha256": "c5150e1af4467f38424fbfcd8f1ec7aa4668eab8ae330b413127c7e6eeaf18be",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:7280ec02fa3497cc3e4bfb09f16054efdc601b5f9324e850efcfe50086484791",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/q36009ll4v7ay3xv4na856w715nfrbn8-bash-5.2p26",
+      "version": "5.2p26"
+    },
+    "c6bbc26e28abd468": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c6bbc26e28abd468",
+      "name": "krb5",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:7b07198ea361e20d59a452fbf434f975b374e6f6a8f3346c23d2a210959d8a7c",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/pqr04imyirfjh3w8blyd9mw03afv8hc0-krb5-1.22.1-lib",
+      "version": "1.22.1"
+    },
+    "c6edb7313377e8f0": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c6edb7313377e8f0",
+      "name": "libssh2",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:d65674b48819940e8fee8ef2a57f13a7ee6cb528b1d82f9f4c2ef85fb4a4cadf",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/pc5xgd4p8jmawkbvxgz4ws5y3zm0pdws-libssh2-1.11.1",
+      "version": "1.11.1"
+    },
+    "c8f2efb616f108f4": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c8f2efb616f108f4",
+      "name": "bzip2",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:aef53f88d0eb439264ba00d1287bb0847c658a17cee0009c8df982ad59ebaac8",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/3mq0snz6k3z8n0f43prps9i9lkd58xag-bzip2-1.0.8",
+      "version": "1.0.8"
+    },
+    "c90c3f9521af8e06": {
+      "active_profile": true,
+      "deriver": "/nix/store/d09h8zmj584mzmr4rpb70g6yy0s4gvi8-lerc-4.0.0.drv",
+      "id": "c90c3f9521af8e06",
+      "name": "lerc",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/lpqc803d02ijhfrpm6nfwzmjx502qakz-lerc-4.0.0.drv",
+          "deriver_sha256": "80530843e68b37fee2ad91e54180b8a4e88626a982bd76dd5861f76a85844c47",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:4b35be5f7d36011dd85bff2e0f8e880df10cfa831a2cf8ed9f36a54da42dd349",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/ivpqr1z0akvdjghh30n4jwigf7d7x65i-lerc-4.0.0",
+      "version": "4.0.0"
+    },
+    "c929b82439798244": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "c929b82439798244",
+      "name": "cp",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:992d94870f97dafdcd13967f1dac4fb6309922ce30048fe36487471635217c6b",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/gmgzj0bgxnpzrcb6n4wn3h965v18brmx-cp-1.patch",
+      "version": "1"
+    },
+    "c97f3548991bb92b": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "c97f3548991bb92b",
+      "name": "libgit2",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:890fb66dac27c6d52688139f8fefbafdb8fe2a087cd2fe11358d093fbd2dbdfd",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/pqs77wvmprygb29wy4s6ahi5cirw23a3-libgit2-1.9.2-lib",
+      "version": "1.9.2"
+    },
+    "ca4832116d2dd288": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "ca4832116d2dd288",
+      "name": "gcc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:170affade87de5bb3d70be1dfa1d9bd34471e15a66126418a4d6ac5fe4ad396d",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/b072105qs6av7xadbl69sn8xrqm09bgx-gcc-14.3.0-lib",
+      "version": "14.3.0"
+    },
+    "ca56e4a06bdfabc3": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "ca56e4a06bdfabc3",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:c25a41d6a77b85a022acd389117ae1d7cf87101e497a3694c02f455f852c52ad",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/d9rcqkwyn32vs4lcrr7j5j90abhwdbln-CVE-2025-31344.patch",
+      "version": "2025-31344.patch"
+    },
+    "ccec7c0eb067af31": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "ccec7c0eb067af31",
+      "name": "nix-expr",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:50e9e0317689fa3d1372c104c04cc4e4254e24094ec323be974ce28a2894c62b",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/hxklj00xlxdll2abhxzcvnqs3s874ay8-nix-expr-2.34.6",
+      "version": "2.34.6"
+    },
+    "cd6ba499cf8a262c": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "cd6ba499cf8a262c",
+      "name": "zlib",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:465fbe7b2ab282a360a51cbd5867149382eb1350ab8fe3bbdcdb77d74e87efae",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/046lzpf3pxmv5mmvmlkf9vpcpqp0kmnm-zlib-1.3.1",
+      "version": "1.3.1"
+    },
+    "cfdd480b7d1e72f4": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "cfdd480b7d1e72f4",
+      "name": "libarchive",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:90e0276be374573b7ae92ae177296b7226a07e7804196ef0a2c777612691e8f5",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/b562l44i9w6iw58lfd9ryf1sa9r1ir5l-libarchive-3.8.4-lib",
+      "version": "3.8.4"
+    },
+    "cff70da366eab12b": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "cff70da366eab12b",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:38730ab176a25bd58ef3bf10554b9d58ccf2a3de82129e907088b94d50e50def",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/0y5flakfvnf813cwrr8rygf1jnk0gfnc-CVE-2019-13636.patch",
+      "version": "2019-13636.patch"
+    },
+    "d1ca5805b65872e8": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "d1ca5805b65872e8",
+      "name": "lowdown",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:700f4ec4901c97537752b5c8799756f7501224c8f02fa2ada4d6d53824cea170",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/86l35ny8k19pxfinqiak2fdi6zscmsrx-lowdown-2.0.2-lib",
+      "version": "2.0.2"
+    },
+    "d4e49debf9450be4": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "d4e49debf9450be4",
+      "name": "pgrouting",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:99c2ccc5f4e64bb72dfdebd591b6c5b0b2f7acac4bac870beb913cde3a0d295a",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/8whvf7xqdswq3yq0f6sgmwrdkyv7vrvm-pgrouting-3.4.1-pg17.patch",
+      "version": "3.4.1-pg17.patch"
+    },
+    "d5fb734613fb6819": {
+      "active_profile": true,
+      "deriver": "/nix/store/3jqxh5bx1dl3ir8r5vwgjp95b59mx2c8-icu4c-75.1.drv",
+      "id": "d5fb734613fb6819",
+      "name": "icu4c",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/744ar9zmh9n3aggzvsdp6zznzjj3lhza-icu4c-75.1.drv",
+          "deriver_sha256": "bcec2befaf3b85476db42c24bc58d429f51e37c3870dc56cec9f76f9566e0c02",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:cb184f258a13bf3158a5784faf58dcbc748d0f02ba70506f3f8a0308d1b39809",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/hfvij74k1g635qrgqajdsfb2krn8fj2f-icu4c-75.1",
+      "version": "75.1"
+    },
+    "d7a9651748d6f481": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "d7a9651748d6f481",
+      "name": "boost",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:147ea22b6613bdbb3df97a2a3df9f1801a877c710baee4b26da73419f281babf",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/rvcrzgy2mvbc55wv8vgx1b8cl139l05v-boost-1.87.0",
+      "version": "1.87.0"
+    },
+    "d940c9e3f07e57eb": {
+      "active_profile": true,
+      "deriver": "/nix/store/w56vg919br8iczph63d7k06iwsxa1wb8-json-c-0.18.drv",
+      "id": "d940c9e3f07e57eb",
+      "name": "json-c",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/dyr0qjf77a44d7zk4myq28jbklbxv4hf-json-c-0.18.drv",
+          "deriver_sha256": "89c2bc1effc0301dde7e40ac9dc01d6c267320b30120914bb9fcc5f9366196a4",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:39f638fb05cef5338c7d4c0a551c99e70e5a9a3d7cf4c88aaa83292ebef9e404",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/vw4dcj2ingb65q0xg2fdqjjzynx1w23q-json-c-0.18",
+      "version": "0.18"
+    },
+    "d957cefd2915936d": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "d957cefd2915936d",
+      "name": "keyutils",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:92ef6aa2eec1cdc3217fea4a457fd7c1a1b8e35f672befdbaa000240ee801a6e",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/v7k83531arfzrhyzg4j3qxwx9x3bn0yk-keyutils-1.6.3-lib",
+      "version": "1.6.3"
+    },
+    "dd1c29ff98beff97": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "dd1c29ff98beff97",
+      "name": "aws-c-event-stream",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:823e693b949ea81d32f65bae2600f62973961bcff7a823a5d356ed4cbf60ac11",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/ja1wwzab2sqsirnfbanv1rvixgjvbahw-aws-c-event-stream-0.5.7",
+      "version": "0.5.7"
+    },
+    "dd583733382a7113": {
+      "active_profile": true,
+      "deriver": "/nix/store/48snzi6d18mldyl01xd1jr2z5y6h27yy-lz4-1.10.0.drv",
+      "id": "dd583733382a7113",
+      "name": "lz4",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/n6wi1j7anf92syf2mc3fpx4a7j83sg7y-lz4-1.10.0.drv",
+          "deriver_sha256": "135e81f0d606a1a4e2c03c3c290b897e889fa5acc3c66c7e926233e1a3402804",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:45cceb16add160899d6066b2b1f9e849de6e18a99f981fae9315abd92129731e",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/6s7wypbdm0ipzh14yzk653zq8phwhraq-lz4-1.10.0",
+      "version": "1.10.0"
+    },
+    "de5bbbfef5471076": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "de5bbbfef5471076",
+      "name": "libpsl",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:16205137d0a34bf6ca2446794b1daecf17f9504ee79a78850cbf90cd94870520",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/xr3432h5fy4f2yxd0iw1z3sd6fnzvcrn-libpsl-0.21.5",
+      "version": "0.21.5"
+    },
+    "df9d3fed3229d51a": {
+      "active_profile": true,
+      "deriver": "/nix/store/r7jaiss169dnsfma3syr7jqw8r7zk3hz-mecab-ipadic-2.7.0-20070801.drv",
+      "id": "df9d3fed3229d51a",
+      "name": "mecab-ipadic",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/ql3s3bywql1ga2jgcdx8wv747rvqv4dk-mecab-ipadic-2.7.0-20070801.drv",
+          "deriver_sha256": "fc37227ec9cbf66f4599de142cd22b074dbc03dbf5d37a09727dc2435542d559",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:98894ad62d6a6c7f5fb8f9f5fbe1b655adb4fb848377fea6973ac787e2ae2521",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/lzfs6hbqms9gm3zgqzp46nfa6h79fgp5-mecab-ipadic-2.7.0-20070801",
+      "version": "2.7.0-20070801"
+    },
+    "e1176eda13c54a8c": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "e1176eda13c54a8c",
+      "name": "gcc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:6f659972a35e8b16816cca183f3d4473a2808bb9dcfc8faa6e7cc0250bb0fcd1",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/bx3k6fjl3jx85c1w28ng73gdwka0kbpz-gcc-12-gfortran-driving.patch",
+      "version": "12-gfortran"
+    },
+    "e16d6315235809c4": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "e16d6315235809c4",
+      "name": "s2n-tls",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:44268c8a1753279bbf4255c0d1e6976b9f625ccfa68a2a9eddb35c7d232ce025",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/x8aljr5wc6ijvzpn8mnxn30nsnk3dhrz-s2n-tls-1.5.27",
+      "version": "1.5.27"
+    },
+    "e1b268fc9a922d58": {
+      "active_profile": true,
+      "deriver": "/nix/store/f15811d4jysnam8i0r2qdpbfhj6gnmkj-libwebp-1.6.0.drv",
+      "id": "e1b268fc9a922d58",
+      "name": "libwebp",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/qbn49a6lhbi47qri02pddbjrr3rpdh8y-libwebp-1.6.0.drv",
+          "deriver_sha256": "b3484b09e60c47a16bfdd3ecfd2d6576a60dfa7b3e29af6a5b2e4603bcbcff1d",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:0ccd095d49d517acf19e0ba07eefb2a11b5b7cfd9c2d038645ca8aae07017f25",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/sl9cd2h0iklmmnwq5f3q5bsdmzppzj7g-libwebp-1.6.0",
+      "version": "1.6.0"
+    },
+    "e636dfe80f3fe6ba": {
+      "active_profile": true,
+      "deriver": "/nix/store/zrcynqvj4df68l3vj444yz1n5ifbxncq-proj-9.7.1.drv",
+      "id": "e636dfe80f3fe6ba",
+      "name": "proj",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/bidk37qggkbmqkhz5m0b1pn8vky8a6r5-proj-9.7.1.drv",
+          "deriver_sha256": "a2c1204f75bafe851e55d5f697117cce85508f8b1c5af0544a34cb2003e6410f",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:b5bb304c11d14695364f3f8db1ac4b0194ff645f69614338dfd4ca158e19bbf0",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/mrcx18lcjf77z0l557g1sm46kvrfjx3v-proj-9.7.1",
+      "version": "9.7.1"
+    },
+    "e6619e0e25254a26": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "e6619e0e25254a26",
+      "name": "Fix-autoreconf-with-gettext",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:20f20b260381a70fb441f0c3be9424bb89b109620f7c9fba0ddb8dc73cb2c62f",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/fixnh9qd70lgpp043zkb64pjlfjxw0hs-Fix-autoreconf-with-gettext-0.25.patch",
+      "version": "0.25"
+    },
+    "e75c259bf4d47bfe": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "e75c259bf4d47bfe",
+      "name": "relative-to-symlinks",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:a2852fa8f01235c8c858d9b69e0e34bb9a22b08f4f012603833c8bac31d90509",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/2hippmr9naclnhlk1w0ddz4prhk1ggih-relative-to-symlinks-16+.patch",
+      "version": "16+.patch"
+    },
+    "eb2bcf1356ac2f1f": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "eb2bcf1356ac2f1f",
+      "name": "libunistring",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:13695b8d56f5d28d6a4ceaacf30f5c80d3800e1f06bfd87feeaec9e5d9547880",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/qmgi5gdgg4vf1lhshlwsr3i5hpsk8w4a-libunistring-1.4.1",
+      "version": "1.4.1"
+    },
+    "eb938b888834d7a2": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "eb938b888834d7a2",
+      "name": "attr",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:8c62de85ced51721019983e72cac38591f368374b413d434a4ae66d4e6974219",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/4bcdxnl6xr93mndh3a37cn77ablvjhhh-attr-2.5.2",
+      "version": "2.5.2"
+    },
+    "ec9761d8271c00a3": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "ec9761d8271c00a3",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:8a1d2d17cfb3e158077aaf6e03644fd9f796028b3114d6c4359b29882d7fde01",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/wbgiyhlnih7pl2d67700940cwf6qp5i8-CVE-2017-10140-4.8-cwd-db_config.patch",
+      "version": "2017-10140-4.8-cwd"
+    },
+    "ed92d68e8ecb6a48": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "ed92d68e8ecb6a48",
+      "name": "nix-manual",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:7a4e6230a7ffae9d5b92b09ae12b800626aa408037f4a07b77fa80c9e5d118c2",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/zch1g57lvkkzmm5ajhxfic6kjd3wvqph-nix-manual-2.34.6-man",
+      "version": "2.34.6"
+    },
+    "ede197a14fcfe442": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "ede197a14fcfe442",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:2d342e2900628545998df9998b1f1910c11cb1efbf8a74e32c8c462abec6ea19",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/npqvgz8c8w9kpj1gdma5bbn0pdkisyzp-CVE-2018-6952.patch",
+      "version": "2018-6952.patch"
+    },
+    "eea2f420ce41f5dc": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "eea2f420ce41f5dc",
+      "name": "hwloc",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:2212f9c62e1296038ab561e13c49ca642cb8505a9ba259494463fa21f6d3061b",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/328ndc9x811ba2wxxhiah9primlk095z-hwloc-2.12.2-lib",
+      "version": "2.12.2"
+    },
+    "efcc5f05bd8bc9eb": {
+      "active_profile": true,
+      "deriver": "/nix/store/q95q4gvxngh5jcdwgk0j1w5b130l5m9l-libgeotiff-1.7.4.drv",
+      "id": "efcc5f05bd8bc9eb",
+      "name": "libgeotiff",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/88y1i1h2lxrq0pvs15aj247352jd585l-libgeotiff-1.7.4.drv",
+          "deriver_sha256": "1c03d550b8ed6f794779de9be7c8d9a0f78ac871e51dcf317fdb8957c9444fe6",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:ec81bb4533c69a118d1f2c3aaf92ab7e62e3ebea501c9aa0e5cc4d6d30c78764",
+      "registry_state": "registered_deriver_absent",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/b2zx8xygxfcglaw6w2b9nqbkbsf94kcb-libgeotiff-1.7.4",
+      "version": "1.7.4"
+    },
+    "f0c86da4e1ba538e": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "f0c86da4e1ba538e",
+      "name": "cfi_startproc-reorder-label",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:f88ec919ed3adbc839dfca3a5219e29faf8ba26474ea0bd3713a57621a3824c2",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/3cj8qm3xjz1g5f7qnnxlc95i9imkicbk-cfi_startproc-reorder-label-14-1.diff",
+      "version": "14-1.diff"
+    },
+    "f123b30b1d3bd04b": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "f123b30b1d3bd04b",
+      "name": "remove-tools",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:1412c677035dbe2dd05e50acd03b2fd6d211b0abbc563fe13cc8a1a3bc949dcb",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/x48d0s4gns4jrck6qkwrpqn7nh9ygpx6-remove-tools-1.11.patch",
+      "version": "1.11"
+    },
+    "f248136445916460": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "f248136445916460",
+      "name": "pgrp-pipe",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:b29f10821f97e39e0ecf995e077e8589a397631021b30d42767aec2d8e41ec32",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/yq0lz1byj4v2rym2ng23a3nj4n6pvqdj-pgrp-pipe-5.patch",
+      "version": "5"
+    },
+    "f400ba77fd7c3499": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "f400ba77fd7c3499",
+      "name": "brotli",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/sq4mp3q6mjwzasmikfd9qnniqfmrrr3j-brotli-1.1.0.drv",
+          "deriver_sha256": "f43e1f1ed956fa08596bf95dd5f220f754f3098daa9c9df0f6911bf5a623166d",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:1b16b94248cc14d45e496720d55f82fe16768422920ee70443ba4a2fa1d7013d",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/dypwvnkgx6njpn6shlsa5b48d7f8nnn5-brotli-1.1.0-lib",
+      "version": "1.1.0"
+    },
+    "f75fd60e16384788": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "f75fd60e16384788",
+      "name": "glibc",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/gndycn879nyc9a8ixb7qq4b4d4sphka0-glibc-2.39-5.drv",
+          "deriver_sha256": "76c537a2be7f96eacfae4c753a1957aa1320e58725ec0602abe8ad29d403c791",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:e51c43ba7468bccee1e6595597a5a7ca92161ee7b5348f0770676bb27274b8bb",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/10pd749c2v3m35d4hk5xdfylyfr1hzqz-glibc-2.39-5",
+      "version": "2.39-5"
+    },
+    "f9157a06ec976da5": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "f9157a06ec976da5",
+      "name": "CVE",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:461e0f6162e784d28b6007270ea1a5f377bdc3ba898db860c81dfaaf217015b7",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/p1980d0fdsgdjdkpdrjjxspqhq7dlv70-CVE-2021-40633.patch",
+      "version": "2021-40633.patch"
+    },
+    "fb364791965e6253": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "fb364791965e6253",
+      "name": "aws-c-auth",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:4ce7454410e43c7cbaec2def7c5623eda44fe0e29c0f69ab61647f4f6146bae9",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/5dbkjw8w25aygrm0id6yx5ql94j77471-aws-c-auth-0.9.1",
+      "version": "0.9.1"
+    },
+    "fb81465b20db2a95": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "fb81465b20db2a95",
+      "name": "publicsuffix-list-0",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/z7rz7rx41vpwjgw06n1r1iizskrbasml-publicsuffix-list-0-unstable-2024-01-07.drv",
+          "deriver_sha256": "1aaf3470849f8d922bf694377044c754d0a54bd07f2a7cdfa2b907a9271c6546",
+          "evidence": "locked_image",
+          "output": "out",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:91ef57a44290e5d10a3f6f81bc600387703d5a04da7b5cf37e12835b7044bb9f",
+      "registry_state": "no_registered_deriver",
+      "state": "one_matching_output_observed",
+      "store_path": "/nix/store/87j9nfa1jvcdx4x7hz5byv0fs9wlqdxp-publicsuffix-list-0-unstable-2024-01-07",
+      "version": "unstable-2024-01-07"
+    },
+    "fc34869018103046": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "fc34869018103046",
+      "name": "editline-1.17.1",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:1dc83cbbdcb7f30d957a5d2f92495c9a1d5967d842ba9013102651f55ce3f53d",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/syx2mmjdmld1kcbalhlk4bll1clhwiv7-editline-1.17.1-unstable-2025-05-24",
+      "version": "unstable-2025-05-24"
+    },
+    "fe5749485aab4f0c": {
+      "active_profile": false,
+      "deriver": null,
+      "id": "fe5749485aab4f0c",
+      "name": "sixel",
+      "observed_outputs": [],
+      "registered_nar_hash": "sha256:2e50f29fb9e404355169d2cf4e30207d48578a998bc901846b1ec11373162a1b",
+      "registry_state": "no_registered_deriver",
+      "state": "no_matching_output_observed",
+      "store_path": "/nix/store/q1ay87z4wbz4skql89jsn13bdsjqhhhp-sixel-256.support.patch",
+      "version": "256"
+    }
+  },
+  "parsed_recipe_count": 5924,
+  "paths_with_multiple_declarations": 255,
+  "profile_output_recipe_count": 3,
+  "recipe_count": 5924,
+  "recovered_report_sha256": "58b68fe3f4483b30c6d465b554d44d195eccf30f0d2dd9cdeb49a81449aadcfd",
+  "registry_states": {
+    "no_registered_deriver": 144,
+    "registered_deriver_absent": 34
+  },
+  "unreadable_recipes": [],
+  "unresolved_owner_count": 178
+}
