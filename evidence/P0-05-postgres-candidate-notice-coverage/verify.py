@@ -76,6 +76,8 @@ def proof_value(record, fields):
 
 
 def bind_roles(name, component, review, test):
+    require(review.get("component", component) == test.get("component", component) == component
+            and test.get("role", "independent_tester") == "independent_tester", "Conflicting notice evidence role or component")
     if name in LEGACY_TESTS:
         expected_scope, report_name, archive_name = LEGACY_TESTS[name]
         require(review.get("role") == "independent code review" and test.get("scope") == expected_scope,
