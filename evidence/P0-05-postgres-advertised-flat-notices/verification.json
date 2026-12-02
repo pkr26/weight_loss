@@ -1,0 +1,309 @@
+{
+  "download_receipt_sha256": "d4c5117b8108450e3a11e642bb067c90c56af0e53ca42cde0695b0c9f1ccffc3",
+  "notice_archive_sha256": "e041984a7cee430eacb2337664e8f2b925a79abc3a7e3e9edd783641db36df4e",
+  "notice_count": 9,
+  "source_coordinate_report_sha256": "d7f06a35daae4ea5520af2a25d3cf8da86e09bb4f1f8309f344aa179a02ce369",
+  "source_count": 5,
+  "sources": {
+    "/nix/store/4sicadvx5y6k03ivcs8qrlqk5xsqparc-ngtcp2-1.17.0.tar.bz2": {
+      "acquisition": {
+        "body_bytes": 864510,
+        "body_sha256": "8fc85819d169e62978a4e0db3655482ce74951a7eab0c766737b57a31418da61",
+        "curl_exit": 0,
+        "deriver": "/nix/store/x377nb6xdx49spiglv6vkha6cq5730jb-ngtcp2-1.17.0.tar.bz2.drv",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T04:21:25.457571+00:00",
+        "redirect_count": 1,
+        "remote_host": "release-assets.githubusercontent.com",
+        "sha256": "8fc85819d169e62978a4e0db3655482ce74951a7eab0c766737b57a31418da61",
+        "state": "flat_hash_verified",
+        "store_path": "/nix/store/4sicadvx5y6k03ivcs8qrlqk5xsqparc-ngtcp2-1.17.0.tar.bz2",
+        "transfer_bytes": 864510,
+        "url": "https://github.com/ngtcp2/ngtcp2/releases/download/v1.17.0/ngtcp2-1.17.0.tar.bz2"
+      },
+      "candidate_owners": [
+        {
+          "advertised_recipe": "/nix/store/g0c9h4i88hn7c7nfhp99vfg921vx93jk-ngtcp2-1.17.0.drv",
+          "id": "3f8927181aef09e2",
+          "name": "ngtcp2",
+          "registered_deriver": null,
+          "store_path": "/nix/store/j679r11d39cmgxc0sczrkgcvdgzzx44g-ngtcp2-1.17.0",
+          "version": "1.17.0"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "8fc85819d169e62978a4e0db3655482ce74951a7eab0c766737b57a31418da61/ngtcp2-1.17.0/COPYING",
+          "bytes": 1080,
+          "sha256": "542dd526d2ea23565f0571cc68df6f05ed11248a90ff0f32de19d8ba589db513",
+          "source_path": "ngtcp2-1.17.0/COPYING"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/x377nb6xdx49spiglv6vkha6cq5730jb-ngtcp2-1.17.0.tar.bz2.drv",
+        "deriver_sha256": "7eb6ee027488c9a32d3afe45ab4b38864db1fb0014dd7c39c8cfcc2cb877d277",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/4sicadvx5y6k03ivcs8qrlqk5xsqparc-ngtcp2-1.17.0.tar.bz2",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "8fc85819d169e62978a4e0db3655482ce74951a7eab0c766737b57a31418da61",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/ngtcp2/ngtcp2/releases/download/v1.17.0/ngtcp2-1.17.0.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained",
+      "url": "https://github.com/ngtcp2/ngtcp2/releases/download/v1.17.0/ngtcp2-1.17.0.tar.bz2"
+    },
+    "/nix/store/6fyrrw5whnaqglc25dv170r8p4qzwnqc-busybox-1.36.1.tar.bz2": {
+      "acquisition": {
+        "body_bytes": 2525473,
+        "body_sha256": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314",
+        "curl_exit": 0,
+        "deriver": "/nix/store/58p70c90iqhg1xax3dj9kfi1rkamb5rm-busybox-1.36.1.tar.bz2.drv",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T04:21:25.457875+00:00",
+        "redirect_count": 0,
+        "remote_host": "busybox.net",
+        "sha256": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314",
+        "state": "flat_hash_verified",
+        "store_path": "/nix/store/6fyrrw5whnaqglc25dv170r8p4qzwnqc-busybox-1.36.1.tar.bz2",
+        "transfer_bytes": 2525473,
+        "url": "https://busybox.net/downloads/busybox-1.36.1.tar.bz2"
+      },
+      "candidate_owners": [
+        {
+          "advertised_recipe": "/nix/store/49fcq70b3j2xi0l5k57rfyl39m9dbxnj-busybox-1.36.1.drv",
+          "id": "a8facaa68aef7b7f",
+          "name": "busybox",
+          "registered_deriver": null,
+          "store_path": "/nix/store/vslb1xrl1vkjf27hp1g4nrk9bzlb6g6j-busybox-1.36.1",
+          "version": "1.36.1"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314/busybox-1.36.1/LICENSE",
+          "bytes": 18348,
+          "sha256": "bbfc9843646d483c334664f651c208b9839626891d8f17604db2146962f43548",
+          "source_path": "busybox-1.36.1/LICENSE"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/58p70c90iqhg1xax3dj9kfi1rkamb5rm-busybox-1.36.1.tar.bz2.drv",
+        "deriver_sha256": "a230d334ec2973ae900238ba08733982e450704761692f974b4c0d73c02c0092",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/6fyrrw5whnaqglc25dv170r8p4qzwnqc-busybox-1.36.1.tar.bz2",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://busybox.net/downloads/busybox-1.36.1.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained",
+      "url": "https://busybox.net/downloads/busybox-1.36.1.tar.bz2"
+    },
+    "/nix/store/8dxdg8w9khcxbxy5jw82adkzg370s6jr-nghttp3-1.12.0.tar.bz2": {
+      "acquisition": {
+        "body_bytes": 525022,
+        "body_sha256": "2859783537af213d67a5ce4277ddb79c8941ad45edbfa5ccdd52d9cf4ffa422d",
+        "curl_exit": 0,
+        "deriver": "/nix/store/l3zv5ny8nx26w6hcn8b3jvs29ikqinka-nghttp3-1.12.0.tar.bz2.drv",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T04:21:25.457945+00:00",
+        "redirect_count": 1,
+        "remote_host": "release-assets.githubusercontent.com",
+        "sha256": "2859783537af213d67a5ce4277ddb79c8941ad45edbfa5ccdd52d9cf4ffa422d",
+        "state": "flat_hash_verified",
+        "store_path": "/nix/store/8dxdg8w9khcxbxy5jw82adkzg370s6jr-nghttp3-1.12.0.tar.bz2",
+        "transfer_bytes": 525022,
+        "url": "https://github.com/ngtcp2/nghttp3/releases/download/v1.12.0/nghttp3-1.12.0.tar.bz2"
+      },
+      "candidate_owners": [
+        {
+          "advertised_recipe": "/nix/store/4rk9fbsqp90i2b67znc76sh7h81ag210-nghttp3-1.12.0.drv",
+          "id": "c30d1392e0cb10d2",
+          "name": "nghttp3",
+          "registered_deriver": null,
+          "store_path": "/nix/store/1pc400w84m9pi5x4r1nbqvzrrr4502d3-nghttp3-1.12.0",
+          "version": "1.12.0"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "2859783537af213d67a5ce4277ddb79c8941ad45edbfa5ccdd52d9cf4ffa422d/nghttp3-1.12.0/COPYING",
+          "bytes": 1081,
+          "sha256": "58cc3fc8c6d6cb2485ab35eb5918e849b5bf1e56522974e106d7a39a88d61dcd",
+          "source_path": "nghttp3-1.12.0/COPYING"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/l3zv5ny8nx26w6hcn8b3jvs29ikqinka-nghttp3-1.12.0.tar.bz2.drv",
+        "deriver_sha256": "6125b76b9f3fcffeb9f2837a9ae78647d646a72ac4e7bbbd6dd2447c0b2cb7f8",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/8dxdg8w9khcxbxy5jw82adkzg370s6jr-nghttp3-1.12.0.tar.bz2",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "2859783537af213d67a5ce4277ddb79c8941ad45edbfa5ccdd52d9cf4ffa422d",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/ngtcp2/nghttp3/releases/download/v1.12.0/nghttp3-1.12.0.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained",
+      "url": "https://github.com/ngtcp2/nghttp3/releases/download/v1.12.0/nghttp3-1.12.0.tar.bz2"
+    },
+    "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz": {
+      "acquisition": {
+        "body_bytes": 95212220,
+        "body_sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "curl_exit": 0,
+        "deriver": "/nix/store/xnqgvd0v3sq1x2w8ydyp10vmxb0412l1-gcc-14.3.0.tar.xz.drv",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T04:21:25.929754+00:00",
+        "redirect_count": 0,
+        "remote_host": "mirror.koddos.net",
+        "sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "state": "flat_hash_verified",
+        "store_path": "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz",
+        "transfer_bytes": 95212220,
+        "url": "https://mirror.koddos.net/gcc/releases/gcc-14.3.0/gcc-14.3.0.tar.xz"
+      },
+      "candidate_owners": [
+        {
+          "advertised_recipe": "/nix/store/pjsi50dn4f3val9j9mar1s8isda9airi-xgcc-14.3.0.drv",
+          "id": "31948f5db2ff4c13",
+          "name": "xgcc",
+          "registered_deriver": null,
+          "store_path": "/nix/store/7yd21750d8mfw2ycsp2fiifa4l4wsscp-xgcc-14.3.0-libgcc",
+          "version": "14.3.0"
+        },
+        {
+          "advertised_recipe": "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv",
+          "id": "45d41c17cb36f8a0",
+          "name": "gcc",
+          "registered_deriver": null,
+          "store_path": "/nix/store/nr3snpsrc4nb946zcacw8y9knryiw5zi-gcc-14.3.0-libgcc",
+          "version": "14.3.0"
+        },
+        {
+          "advertised_recipe": "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv",
+          "id": "ca4832116d2dd288",
+          "name": "gcc",
+          "registered_deriver": null,
+          "store_path": "/nix/store/b072105qs6av7xadbl69sn8xrqm09bgx-gcc-14.3.0-lib",
+          "version": "14.3.0"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING",
+          "bytes": 18002,
+          "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+          "source_path": "gcc-14.3.0/COPYING"
+        },
+        {
+          "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING.LIB",
+          "bytes": 26527,
+          "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+          "source_path": "gcc-14.3.0/COPYING.LIB"
+        },
+        {
+          "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING.RUNTIME",
+          "bytes": 3324,
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "source_path": "gcc-14.3.0/COPYING.RUNTIME"
+        },
+        {
+          "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING3",
+          "bytes": 35147,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "source_path": "gcc-14.3.0/COPYING3"
+        },
+        {
+          "artifact_path": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a/gcc-14.3.0/COPYING3.LIB",
+          "bytes": 7639,
+          "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+          "source_path": "gcc-14.3.0/COPYING3.LIB"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/xnqgvd0v3sq1x2w8ydyp10vmxb0412l1-gcc-14.3.0.tar.xz.drv",
+        "deriver_sha256": "313604eca64dddbafb3aeb1d80fc8a72ddd0a92ef0ba26233b649ab4e41aba74",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://mirror.koddos.net/gcc/releases/gcc-14.3.0/gcc-14.3.0.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained",
+      "url": "https://mirror.koddos.net/gcc/releases/gcc-14.3.0/gcc-14.3.0.tar.xz"
+    },
+    "/nix/store/nl95ql07rlggvh6hy92ws4jh3fl3xlac-openssl-3.6.1.tar.gz": {
+      "acquisition": {
+        "body_bytes": 54891951,
+        "body_sha256": "b1bfedcd5b289ff22aee87c9d600f515767ebf45f77168cb6d64f231f518a82e",
+        "curl_exit": 0,
+        "deriver": "/nix/store/nzsqypyzqh4r5b0s4slp9r3wcl2141dy-openssl-3.6.1.tar.gz.drv",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T04:21:26.009716+00:00",
+        "redirect_count": 1,
+        "remote_host": "release-assets.githubusercontent.com",
+        "sha256": "b1bfedcd5b289ff22aee87c9d600f515767ebf45f77168cb6d64f231f518a82e",
+        "state": "flat_hash_verified",
+        "store_path": "/nix/store/nl95ql07rlggvh6hy92ws4jh3fl3xlac-openssl-3.6.1.tar.gz",
+        "transfer_bytes": 54891951,
+        "url": "https://github.com/openssl/openssl/releases/download/openssl-3.6.1/openssl-3.6.1.tar.gz"
+      },
+      "candidate_owners": [
+        {
+          "advertised_recipe": "/nix/store/yy7j6v1rvmkys8jjbf5mqfl9c691m6lr-openssl-3.6.1.drv",
+          "id": "c4317f97505e9807",
+          "name": "openssl",
+          "registered_deriver": null,
+          "store_path": "/nix/store/avdwa9rdrfhq29s7pnqr32iyfx82b5i3-openssl-3.6.1",
+          "version": "3.6.1"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "b1bfedcd5b289ff22aee87c9d600f515767ebf45f77168cb6d64f231f518a82e/openssl-3.6.1/LICENSE.txt",
+          "bytes": 10175,
+          "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+          "source_path": "openssl-3.6.1/LICENSE.txt"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/nzsqypyzqh4r5b0s4slp9r3wcl2141dy-openssl-3.6.1.tar.gz.drv",
+        "deriver_sha256": "7d4801c5fe2ec3c153aa944cc1310e054b97c750f9931587afab5e47c20c2cd9",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/nl95ql07rlggvh6hy92ws4jh3fl3xlac-openssl-3.6.1.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "b1bfedcd5b289ff22aee87c9d600f515767ebf45f77168cb6d64f231f518a82e",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/openssl/openssl/releases/download/openssl-3.6.1/openssl-3.6.1.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.6.1/openssl-3.6.1.tar.gz"
+    }
+  }
+}
