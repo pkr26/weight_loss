@@ -61,7 +61,7 @@ def capture(run, kit, repository):
     expected = engine_command(kit, run)
     marker = None
     terminal = ("results.json", "exit.txt", "exited-at.txt", "cleanup-exit.txt")
-    while active_engine(pid, expected) and not any((run / name).exists() for name in terminal):
+    while active_engine(pid, expected) and not any((run / name).exists() or (run / name).is_symlink() for name in terminal):
         marker = completed_stock_marker(pid, run, seed)
         if marker:
             break
@@ -81,7 +81,8 @@ def capture(run, kit, repository):
         summary, tests = helper.export_tests(snapshot / "baseline.xcresult", snapshot)
         methods = helper.verify_roster(summary, tests, {METHOD})
         device = helper.verify_destination(summary, run, json.loads(helper.direct_file(run / "runtime.json").read_bytes()))
-        helper.require(active_engine(pid, expected) and not any((run / name).exists() for name in terminal),
+        helper.require(active_engine(pid, expected) and
+                       not any((run / name).exists() or (run / name).is_symlink() for name in terminal),
                        "The focused engine closed during stock capture")
         receipt = {"engine_pid": pid, "engine_arguments": expected, "completed_stock_marker": marker,
                    "helper_sha256": HELPER_SHA256, "original_bundle": str(bundle), "original_clean_products": str(products),
@@ -90,8 +91,8 @@ def capture(run, kit, repository):
                    "passed_method_ids": methods, "device": device, "admitted_mutant_outcomes": 0, "phase_score": None}
         (snapshot / "capture.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
         destination = run / "stock-retained"
-        helper.require(not destination.exists() and not destination.is_symlink(), "The retained stock output already exists")
-        snapshot.rename(destination)
+        destination.mkdir(mode=0o700)
+        snapshot.rename(destination / "baseline")
 
 
 def main():
