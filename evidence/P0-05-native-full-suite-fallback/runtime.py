@@ -17,6 +17,15 @@ CAPTURE = "26494b2344c7ea00ee79bf4af6269448042ffb1335e5a8794d552e84611d8750"
 RUNTIME_ID = "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
 INPUTS = {"mutantkit.yml": "resolved_config_sha256", "full-plan.json": "full_plan_sha256",
           "fallback-plan.json": "fallback_plan_sha256"}
+RECEIPTS = ("plan.json", "declared-debug-tests.txt", "results.json", "campaign.log", "exit.txt", "cleanup-exit.txt",
+            "started-at.txt", "exited-at.txt", "wrapper-pid.txt", "engine-pid.txt", "remaining-seed-or-clones.json",
+            "runtime.py", "owned-launch-preflight.json", "input-sha256.txt", "baseline-retained", "seed-boot.log",
+            "seed-appearance.txt", "seed-text-size.txt", "seed-shutdown.log", "seed-delete.log", "settling-samples.txt",
+            "input-verification.txt", "frozen-source-symlinks.txt", "full-source-verification.txt", "invocation-clones.json",
+            "launch-ready.json", "baseline-capture-status.json")
+DURATION = r"[0-9]+(?:h[0-5][0-9]m|m[0-5][0-9]s|s)"
+PROGRESS = re.compile((rf"^mutants \[([1-8])/8\] ([0-9]+)% — elapsed {DURATION}, ETA ~{DURATION}"
+                       r" — killed ([0-9]+), survived ([0-9]+), unstable ([0-9]+), other ([0-9]+)\n").encode(), re.MULTILINE)
 
 
 def require(condition, message):
@@ -52,12 +61,17 @@ def inputs(run, evidence, kit):
     return planner, capture, selection, runtime
 
 
-def check(run, repository, kit, evidence):
+def check(run, repository, kit, evidence, *, ready=False):
     planner, _, selection, _ = inputs(run, evidence, kit)
-    for name in ("plan.json", "declared-debug-tests.txt", "results.json", "campaign.log", "exit.txt", "cleanup-exit.txt",
-                 "started-at.txt", "exited-at.txt", "wrapper-pid.txt", "engine-pid.txt", "remaining-seed-or-clones.json",
-                 "runtime.py", "owned-launch-preflight.json", "input-sha256.txt", "baseline-retained"):
-        require(not os.path.lexists(run / name), f"Fallback launch receipt already exists: {name}")
+    if ready:
+        require(sha256(planner["read"](run / "plan.json")).hexdigest() == selection["fallback_plan_sha256"]
+                and planner["read"](run / "declared-debug-tests.txt").decode().splitlines() == selection["declared_debug_tests"],
+                "The engine plan or declared roster changed before launch")
+    else:
+        for name in RECEIPTS:
+            require(not os.path.lexists(run / name), f"Fallback launch receipt already exists: {name}")
+        require(not any(run.glob("baseline-capture-*")) and not any(run.glob("verified-source.*")),
+                "Fallback capture or source receipts already exist")
     require(planner["frozen_source"](run, repository, evidence) == selection["frozen_files"], "The fallback source changed after preflight")
     methods = planner["roster"](run / "Navigation", evidence / "P0-05-native-confirmed-campaign" / "terminal")
     require(methods == selection["declared_debug_tests"], "The fallback XCTest roster changed after preflight")
@@ -67,10 +81,12 @@ def check(run, repository, kit, evidence):
     devices = planner["json_record"](subprocess.check_output(["xcrun", "simctl", "list", "devices", "-j"], timeout=15))["devices"]
     all_devices = [item for group in devices.values() for item in group]
     seed = [item for item in devices[RUNTIME_ID] if item["udid"] == selection["seed"]]
+    expected_state = "Booted" if ready else "Shutdown"
     require(len(seed) == 1 and seed[0]["name"] == "P0 Full Suite Fallback " + run.name.rsplit(".", 1)[-1]
-            and seed[0]["isAvailable"] is True and seed[0]["state"] == "Shutdown"
+            and seed[0]["isAvailable"] is True and seed[0]["state"] == expected_state
             and seed[0]["deviceTypeIdentifier"] == "com.apple.CoreSimulator.SimDeviceType.iPhone-17e", "Owned fallback seed differs")
-    require(not any(item["name"].startswith("mutantkit-clone-") or item["state"] in {"Booted", "Booting"} for item in all_devices),
+    require(not any(item["name"].startswith("mutantkit-clone-") or (item["udid"] != selection["seed"]
+                    and item["state"] in {"Booted", "Booting"}) for item in all_devices),
             "The fallback requires an idle host simulator list")
     return {"plan_id": selection["plan_id"], "work_unit_id": selection["work_unit_id"], "seed": seed[0],
             "checked_methods": len(methods), "ordered_ids": selection["ordered_ids"], "state": "launch_inputs_verified"}
@@ -86,8 +102,16 @@ def progress(run, capture, kit):
                 "--plan", str(run / "plan.json"), "--output", str(run / "results.json"), "--no-resume", "--require-healthy-host"]
     require(command == " ".join(expected), "The expected fallback engine is no longer active")
     log = capture["direct_file"](run / "campaign.log").read_bytes()
-    marker = re.search(rb"^mutants \[([1-7])/8\] [^\r\n]*\n", log, re.MULTILINE)
-    require(marker is not None, "The fallback has no completed candidate progress receipt")
+    require(re.search(rb"^mutants \[8/8\] ", log, re.MULTILINE) is None, "Capture the baseline before the last fallback candidate completes")
+    matches = list(PROGRESS.finditer(log))
+    require(matches, "The fallback has no completed candidate progress receipt")
+    require(len(matches) == len(re.findall(rb"^mutants \[[0-9]+/8\] ", log, re.MULTILINE)),
+            "The fallback progress receipt format differs")
+    for ordinal, item in enumerate(matches, 1):
+        completed, percent, *counts = map(int, item.groups())
+        require(completed == ordinal and percent == (100 * ordinal + 4) // 8 and sum(counts) == ordinal,
+                "The fallback progress receipt counters differ")
+    marker = matches[0]
     prefix = log[:marker.end()]
     return {"engine_pid": int(pid), "completed_candidates_at_marker": int(marker[1]), "log_prefix_bytes": len(prefix),
             "log_prefix_sha256": sha256(prefix).hexdigest(), "line": marker[0].decode().rstrip("\n")}
@@ -158,12 +182,14 @@ def main():
     parser.add_argument("--evidence", type=Path, default=Path(__file__).resolve().parents[1])
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check-repository", type=Path)
+    mode.add_argument("--ready-repository", type=Path)
     mode.add_argument("--capture", type=Path)
     args = parser.parse_args()
     evidence = args.evidence
     try:
-        result = (check(args.run, args.check_repository, args.mutantkit, evidence) if args.check_repository
-                  else preserve(args.run, args.capture, args.mutantkit, evidence))
+        repository = args.check_repository or args.ready_repository
+        result = (check(args.run, repository, args.mutantkit, evidence, ready=args.ready_repository is not None)
+                  if repository else preserve(args.run, args.capture, args.mutantkit, evidence))
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     except (OSError, EOFError, ValueError, TypeError, KeyError, AttributeError, tarfile.TarError, subprocess.SubprocessError) as error:
         parser.exit(1, f"{error}\n")

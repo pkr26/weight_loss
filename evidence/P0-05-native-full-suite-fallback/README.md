@@ -23,9 +23,11 @@ Read-only `bash launch.sh CAMPAIGN --check` validates the paired plan and
 the named owned simulator without booting. For the authorized fallback,
 copy the approved launcher into `CAMPAIGN/launch.sh`, then run
 `bash CAMPAIGN/launch.sh CAMPAIGN`. The launcher checks again, waits for
-host readiness, and records the owned simulator and engine receipts.
-It automatically attempts baseline capture after the first candidate
-finishes. The capture checks the exact active process, completed log
-prefix, detached source, raw XCTest roster and pristine product tree.
+host readiness, and checks the exact runtime inputs once more before the
+engine starts. It attempts baseline capture after the first candidate
+finishes. The capture checks the exact active process, complete progress
+lines, detached source, raw XCTest roster and pristine product tree.
+The wrapper retains the engine exit and capture disposition in separate
+receipts.
 [Launch check](launch-preflight/check.json) · [Cold smoke scope](launch-preflight/cold-capture.json) ·
 [Launch and capture acceptance](../../docs/tasks/P0-05-native-fallback-launch.md)
