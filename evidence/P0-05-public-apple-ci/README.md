@@ -11,13 +11,18 @@ and the release asset matches its advertised SHA-256.
 
 Official job metadata records successful native ARM64 iOS and Catalyst
 jobs on the selected label. The immutable workflow selects Xcode 27.2
-and builds, boots, installs and launches an iOS app. The run author's
-first-hand report supplies the exact per-job image and runtime build.
+and builds, boots and installs an iOS app. Successful assertion steps
+run an immutable parser that requires application start/end markers
+and expected console rows. The launch command tolerates a nonzero exit.
+The report published under the run actor's account supplies the
+per-job image and runtime build. It identifies an AI assistant as
+drafting and posting on the account owner's behalf.
 Anonymous access to the raw job log returned HTTP 403.
 [Job facts and attribution](public-job-facts.json) ·
 [Hosted iOS job](https://github.com/TheCodeTraveler/maui-navigatedto-before-loaded-repro/actions/runs/45938619727/job/140307518597) ·
 [Immutable workflow](https://github.com/TheCodeTraveler/maui-navigatedto-before-loaded-repro/blob/f3ee72d22186c1e124eac7358026c9bc3add7893/.github/workflows/repro.yml) ·
-[Run author's report](https://github.com/dotnet/maui/issues/40686)
+[Account-published report](https://github.com/dotnet/maui/issues/40686) ·
+[Assertion parser](https://github.com/TheCodeTraveler/maui-navigatedto-before-loaded-repro/blob/f3ee72d22186c1e124eac7358026c9bc3add7893/ci/assert-results.py)
 
 The proposed qualification covers P0 CI environment availability and
 compatibility. The project's own hosted application build remains
