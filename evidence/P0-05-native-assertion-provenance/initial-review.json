@@ -1,0 +1,49 @@
+{
+  "agent": "/root/execution_review",
+  "baseline": "14631ee",
+  "component": "P0-05-native-assertion-provenance",
+  "confirmed": [
+    "Exact full offline replay reproduced the checked report byte-for-byte. It reports all 59 source/primary provenance rows, zero admissions and no score.",
+    "All 59 real applied build and test commands match their corresponding sealed command records. All 59 real typed application product differences bind the pristine baseline digest and respective mutant digest.",
+    "All 59 real repeats select the single named failure. Every actual clean control preserves one selected method as its last command of an aggregated pass summary. Each actual primary, repeat and clean uses a different working directory."
+  ],
+  "evidence": {
+    "probes.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-review.qd8w9YtT/probes.json",
+      "sha256": "8ab4307972c407eecd63873a896c62609ad48f45b1be587a3e760a6e1345ea2c"
+    },
+    "replay.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-review.qd8w9YtT/replay.json",
+      "sha256": "2f8b086acb41230fc68ae48f9baea4de03688f13895eadc01d3bb414339c0016"
+    }
+  },
+  "findings": [
+    {
+      "detail": "Direct exact observation validation accepts contradictory applied build exit 65, incompatible isolated baseline digest and mismatched sealed planned mutation identity. The matching actual records retain applied.buildCommand, typed isolated application evidence, and plannedMutation/mutationRef. Validate them explicitly.",
+      "file": "verify.py",
+      "lines": "87\u2013106, 214\u2013221"
+    },
+    {
+      "detail": "Direct primary provenance validation accepts a substituted raw resultArtifactPath and a mismatched source-application test selector. Link raw primary artifact URI and command to its resultBundlePath, sanitizer-relative artifact, applied command and engine command.",
+      "file": "verify.py",
+      "lines": "125\u2013144"
+    },
+    {
+      "detail": "A wrong repeat -only-testing method, pristine command using the mutant xctestrun, and failed repeat summary with zero failed tests each pass separately. Bind actual repeat selector/counts, and bind the clean last selector to its aggregate roster and separate clean products workspace.",
+      "file": "verify.py",
+      "lines": "162\u2013186"
+    }
+  ],
+  "limits": [
+    "Archived file SHA pins remain intact. Inconsistencies were probed at the parsed record verifier boundaries, without repinning or changing archived Git evidence.",
+    "Used only immutable Git inputs and existing pinned frozen Git tree. No live fallback reads, simulator access, repository edits, or behavioral mutation admissions."
+  ],
+  "revision": "cc3e3ccf2eab2ae249195c57c964d995b0bcdfb6",
+  "role": "independent_code_reviewer",
+  "sha256": {
+    "verification.json.gz": "9ef0bb6eb97fef88305eee9dfae5a19517cbbd53eb35434d3540f679ae463108",
+    "verify.py": "793338f802017cc5f1b79ef264b37d3f097d6a09b3e4a3d02c482d1b32fb52dd"
+  },
+  "tree": "04536191cb3618ec5647ba5b9e0adef104e5e3fd",
+  "verdict": "RED"
+}

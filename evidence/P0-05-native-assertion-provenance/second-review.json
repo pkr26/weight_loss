@@ -1,0 +1,54 @@
+{
+  "agent": "/root/execution_review",
+  "baseline": "14631ee",
+  "component": "P0-05-native-assertion-provenance",
+  "confirmed": [
+    "Exact replay is byte-identical with 59 primary candidates, 80 additional failure messages, zero admissions and a null phase score.",
+    "All eight initial adverse controls and three earlier ordinary negative checks now reject. Actual primary/repeat/pristine command, artifact and one-method result checks all passed.",
+    "Independent reconstruction of the pinned Swift canonical point digest exactly matches every one of the 59 sealed SHA256 digests.",
+    "Both genuine XCTest exports contain the same 139 failure message/line pairs. The 59 genuine raw primary isolated application receipts match the application receipts, and all 59 clean selections match their corresponding raw primary selection."
+  ],
+  "evidence": {
+    "joins.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-826-review.cwA2rdVI/joins.json",
+      "sha256": "41395bfd31babd2cbd4a9431dc46bd8b13865a89cec4cf179cde0917577639c2"
+    },
+    "probes.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-826-review.cwA2rdVI/probes.json",
+      "sha256": "2fefc60e96e9c52244ad58a7b966020851016f82a171d508a3c7279588d1720d"
+    },
+    "replay.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-826-review.cwA2rdVI/replay.json",
+      "sha256": "3379f0e53dae666ea31db0f24df572519afceae768bb99cfb74ae39753d06b97"
+    }
+  },
+  "findings": [
+    {
+      "detail": "A coordinated wrong pointDigest in the report ref and sealed planned reference is accepted. The expected digest must come from the frozen canonical point independently, as specified by pinned PlannedMutationRef.swift lines 49\u201365.",
+      "file": "verify.py"
+    },
+    {
+      "detail": "The separately sealed primary test.applicationEvidence can contradict the applied isolated baseline product digest without rejection. Join it with the expected product fingerprint and applied/report evidence.",
+      "file": "verify.py"
+    },
+    {
+      "detail": "A clean selected roster of the same size can substitute a different stock method while retaining the named failure and last command selector. It must match the exact primary execution selectedTests for this pinned campaign. All 59 genuine rows do, and all 15 selection keys are memoized consistently in the retained archive.",
+      "file": "verify.py"
+    }
+  ],
+  "limits": [
+    "No live fallback evidence, simulator use or repository writes. Controls operate on independently copied parsed records while unchanged CLI hash pins remain effective. No attribution admission."
+  ],
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-review.qd8w9YtT/independent-code-review.json",
+    "sha256": "4bc15383fa760830c8b9b6a7ac20900b3033dbad8f8d1b06fcccc597e65140b2"
+  },
+  "revision": "826bdeadd433210f6cb9c53fd10f8f0c203fd309",
+  "role": "independent_code_reviewer",
+  "sha256": {
+    "verification.json.gz": "cc12e8bff1404c1184f1e7ccae0676d40c16d3aad1cdf160e7471bcced358675",
+    "verify.py": "a43071b394d25dadd640c796b44006d6ea4d5505f2c1c9c1dcc61dba1b287813"
+  },
+  "tree": "52e91f2cd97d55541eba780a866318cef16eb91b",
+  "verdict": "RED"
+}

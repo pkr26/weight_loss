@@ -1,0 +1,52 @@
+{
+  "agent": "/root/execution_review",
+  "baseline": "14631ee",
+  "component": "P0-05-native-assertion-provenance",
+  "confirmed": [
+    "Independent exact full replay from immutable Git evidence was byte-identical. It covers 59 canonical frozen source splice and assertion rows, 80 additional matched failure messages, and 15 exact memoized pristine selections.",
+    "All eight initial and three subsequent inconsistent record controls reject, alongside the original three correct negatives. Additional failure text mismatch and coordinated primary movement to a non-assertion source line reject.",
+    "Two full CLI pin tests rejected an exact-byte helper symlink and a changed primary artifact archive, leaving stdout empty. A joined cold fixture with a single otherwise valid differing command duration for one memoized selection rejected at the intended memo identity check.",
+    "Zero admitted outcomes, per-row admission false and null phase score."
+  ],
+  "evidence": {
+    "memo.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-655-review.aqSOZ19a/memo.json",
+      "sha256": "bf7d46293af32feea4e975c959b0f4c9480cbebee254704620125872a1ea193a"
+    },
+    "pins.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-655-review.aqSOZ19a/pins.json",
+      "sha256": "de008c1ebfc10d6c24753ddec0b5d2cfe3c3e6652d2f49359abe056b7f97bff4"
+    },
+    "probes.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-655-review.aqSOZ19a/probes.json",
+      "sha256": "15c64893603c244e1cac8342f91af4c3d63ea073e6080df1c694ec41639c6264"
+    },
+    "replay.json": {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-655-review.aqSOZ19a/replay.json",
+      "sha256": "851b7adcafb9a1c7ca3c77bbd8759ce465ed84d9f67224470c68d394d499a1b6"
+    }
+  },
+  "findings": [],
+  "limits": [
+    "Only closed inputs from Git and a static pinned MutantKit source reference were examined. No live fallback reads, simulator use or repository writes.",
+    "This review covers source and execution evidence provenance. Behavioral grading, full-suite fallback terminal evidence and phase admission remain separate."
+  ],
+  "prior_exact_reviews": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-review.qd8w9YtT/independent-code-review.json",
+      "sha256": "4bc15383fa760830c8b9b6a7ac20900b3033dbad8f8d1b06fcccc597e65140b2"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-assertion-provenance-826-review.cwA2rdVI/independent-code-review.json",
+      "sha256": "6f9b93176b360c41c7c92e8c86a6ebadce49a2b8a49bbb11d0975f7702a87528"
+    }
+  ],
+  "revision": "655b76c738168267f367598b8dd2d1596e4ed7ff",
+  "role": "independent_code_reviewer",
+  "sha256": {
+    "verification.json.gz": "8ae145d4fd394d107c6da7e94cffdb756eba9505a49fceabed5138cddd7072c2",
+    "verify.py": "bf1cb99776eb6873df4b25ed4a45b444ffbb4595ee4d795aeb3874e84c5cc1e0"
+  },
+  "tree": "348f63d686ce039bc476e016707b6eec38baf250",
+  "verdict": "GREEN"
+}
