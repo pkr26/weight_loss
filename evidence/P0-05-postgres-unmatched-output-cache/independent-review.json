@@ -1,0 +1,119 @@
+{
+  "additional_exact_revision_controls": {
+    "rejected_contradictions_and_types": {
+      "boolean_exit": "Invalid cache process exit code",
+      "boolean_size": "Invalid cache HTTP metadata",
+      "boolean_status": "Invalid cache HTTP metadata",
+      "missing_status_nonnull_headers": "Invalid cache HTTP metadata",
+      "non_ascii_http_header": "Invalid cache HTTP metadata",
+      "non_utc_timestamp": "Cache response timestamp differs",
+      "noncanonical_utc_timestamp": "Cache response timestamp differs",
+      "null_exit_claiming_http": "Invalid cache process failure record",
+      "unexpected_header_key": "Invalid cache HTTP metadata",
+      "unexpected_raw_key": "Cache response transport record differs",
+      "unknown_http_version": "Invalid cache HTTP metadata",
+      "unspecified_process_reason": "Invalid cache process failure record",
+      "unsupported_process_reason": "Invalid cache process failure record",
+      "wrong_encoding_type": "Invalid cache HTTP metadata"
+    },
+    "retained_correct_outcomes": {
+      "complete_status_without_readable_body": true,
+      "failed_connection": true,
+      "http10_transfer_encoding": "transport_unconfirmed",
+      "http11_both_framings": "transport_unconfirmed",
+      "http2_transfer_encoding": "transport_unconfirmed",
+      "http_301": "http_error",
+      "http_403": "access_denied",
+      "http_404": "not_found",
+      "http_429": "rate_limited",
+      "http_500": "http_error",
+      "incorrect_content_length": "transport_unconfirmed",
+      "launch_failed_shape": true,
+      "process_timeout_shape": true,
+      "range_not_full": "transport_unconfirmed",
+      "same_path_size_hash_confirmed": true,
+      "signal_exit": true,
+      "valid_http11_chunked": true
+    }
+  },
+  "checks": {
+    "advertised_recipe_observations": 65,
+    "advertised_recipe_paths": 61,
+    "body_hash_size_and_framing_check": 254,
+    "cases_with_legacy_nixos_media_type": 4,
+    "compression_observations": {
+      "nixos:xz": 57,
+      "nixos:zstd": 69,
+      "supabase:xz": 4
+    },
+    "controls_http_200": 2,
+    "exact_receipt_sha256": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9",
+    "matched_active_paths": 62,
+    "matched_paths": 125,
+    "offline_survey_byte_match": true,
+    "optional_reference_fields_omitted": 19,
+    "reviewed_requests": 254,
+    "scoped_content_addresses": 54,
+    "state_counts": {
+      "nixos:not_found": 1,
+      "nixos:registry_nar_match": 125,
+      "supabase:not_found": 123,
+      "supabase:registry_nar_match": 3
+    },
+    "unmatched_outputs": 126,
+    "valid_matches": 128
+  },
+  "component": "P0-05-postgres-unmatched-output-cache",
+  "evidence_limits": [
+    "Offline replay used recorded response bytes and exact scheduled requests.",
+    "Descriptor matching preserves published facts and does not establish signatures, object byte identity or recipe attribution."
+  ],
+  "exact_prior_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-unmatched-output-cache-finalreview.tOXeBOEZ/independent-code-review.json",
+    "sha256": "7616eb11f5213abc6939e8eb4bfc696dd2618116319e23da0cd79085b876288f"
+  },
+  "findings": [],
+  "git_tree": "bc9a15142a126326ecb2377229a1e51ef9c1a6f9",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-unmatched-output-cache-sealedreview.kWm5cD95/offline-replay.json",
+  "raw_response_consistency_controls": {
+    "confirmed_miss_with_explicit_launch_failure": {
+      "rejected": "Cache response transport record differs"
+    },
+    "confirmed_miss_with_prepopulated_publication": {
+      "rejected": "Cache response transport record differs"
+    },
+    "successful_response_with_explicit_timeout": {
+      "rejected": "Cache response transport record differs"
+    }
+  },
+  "resolved_boundary_controls": {
+    "body_hash_mismatch_miss": "Cache response transport record differs",
+    "changed_owner_index_name": "Unmatched owner or registered output scope differs",
+    "changed_owner_index_version": "Unmatched owner or registered output scope differs",
+    "changed_registry_scanner_id": "Unmatched owner or registered output scope differs",
+    "changed_registry_scanner_name": "Unmatched owner or registered output scope differs",
+    "changed_registry_scanner_version": "Unmatched owner or registered output scope differs",
+    "curl_error_miss": "Cache response transport record differs",
+    "different_fixed_address": true,
+    "http_status_miss": "Cache response transport record differs",
+    "incomplete_body_miss": "Incomplete or oversized cache response body",
+    "invalid_address": true,
+    "matching_address": true,
+    "oversized_body_base64_miss": "Incomplete or oversized cache response body",
+    "range_framing_miss": "Cache response transport record differs"
+  },
+  "reviewed_at_utc": "2026-12-02T03:20:44.081376+00:00",
+  "revision": "9c10db7d6612da9b5fb9f0319c06adfad34490bb",
+  "role": "independent_code_review",
+  "sha256": {
+    "contradictions.json": "5ef0005ab6c42052b02aba294141a1e478e9c2c9de1dcaab15f7e940582c8948",
+    "discover.py": "504bcac13db288755021b4347039561b51c2e0d899f6f475f1c835dde10687bd",
+    "extra-controls.json": "33f45d077c63d9639df43d9aacae3519ba87c6797cfd92c58827995583cdfe79",
+    "independent-replay-results.json": "588f89620597db85c6b236087737af023cfeb5de3f9aaf01f72a469262a6f2f2",
+    "independent-replay.py": "441ff066b2457683708704ac376f0e04963b766276ca782e720e73fa1a5664a7",
+    "observations.json.gz": "4b946b5abcbf296c8b24b61473329084359a2638ddc5799205fb211e460059b8",
+    "offline-replay.json": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9",
+    "rerun-controls.json": "a4ae081bdd7f25b2826cf7a235f3b056a71d842e05c49e9dc44a63282fc883bc"
+  },
+  "verdict": "GREEN"
+}

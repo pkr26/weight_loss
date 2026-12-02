@@ -1,0 +1,96 @@
+{
+  "checks": {
+    "advertised_recipe_observations": 65,
+    "advertised_recipe_paths": 61,
+    "body_hash_size_and_framing_check": 254,
+    "cases_with_legacy_nixos_media_type": 4,
+    "compression_observations": {
+      "nixos:xz": 57,
+      "nixos:zstd": 69,
+      "supabase:xz": 4
+    },
+    "controls_http_200": 2,
+    "exact_receipt_sha256": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9",
+    "matched_active_paths": 62,
+    "matched_paths": 125,
+    "offline_survey_byte_match": true,
+    "optional_reference_fields_omitted": 19,
+    "reviewed_requests": 254,
+    "scoped_content_addresses": 54,
+    "state_counts": {
+      "nixos:not_found": 1,
+      "nixos:registry_nar_match": 125,
+      "supabase:not_found": 123,
+      "supabase:registry_nar_match": 3
+    },
+    "unmatched_outputs": 126,
+    "valid_matches": 128
+  },
+  "component": "P0-05-postgres-unmatched-output-cache",
+  "evidence_limits": [
+    "Offline replay used recorded response bytes and exact scheduled requests.",
+    "Descriptor matching preserves published facts and does not establish signatures, object byte identity or recipe attribution."
+  ],
+  "exact_prior_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-unmatched-output-cache-review.2qqb0oWB/independent-code-review.json",
+    "sha256": "2a498482f88c9ab13d15f46c28d0139c9f867af29180e9eec273b296cafd7b47"
+  },
+  "findings": [
+    {
+      "detail": "The raw response admission guard verifies an intersection of wire keys. It leaves explicit contradictory transport_error and prepopulated published_descriptor fields unvalidated. A real 200 row plus process_timeout still yields registry_nar_match. A real 404 plus launch_failed or prepopulated publication still yields not_found and retains the conflicting data. The pinned native probe never emits those contradictory combinations.",
+      "file": "evidence/P0-05-postgres-unmatched-output-cache/discover.py",
+      "lines": [
+        108,
+        120
+      ]
+    }
+  ],
+  "git_tree": "46cc9f741b325f27e0624f5aa671fc426791eb7a",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-unmatched-output-cache-finalreview.tOXeBOEZ/offline-replay.json",
+  "raw_response_consistency_controls": {
+    "confirmed_miss_with_explicit_launch_failure": {
+      "has_published_descriptor": false,
+      "reported_transport_error": "launch_failed",
+      "state": "not_found"
+    },
+    "confirmed_miss_with_prepopulated_publication": {
+      "has_published_descriptor": true,
+      "reported_transport_error": null,
+      "state": "not_found"
+    },
+    "successful_response_with_explicit_timeout": {
+      "has_published_descriptor": true,
+      "reported_transport_error": "process_timeout",
+      "state": "registry_nar_match"
+    }
+  },
+  "resolved_boundary_controls": {
+    "body_hash_mismatch_miss": "Cache response transport record differs",
+    "changed_owner_index_name": "Unmatched owner or registered output scope differs",
+    "changed_owner_index_version": "Unmatched owner or registered output scope differs",
+    "changed_registry_scanner_id": "Unmatched owner or registered output scope differs",
+    "changed_registry_scanner_name": "Unmatched owner or registered output scope differs",
+    "changed_registry_scanner_version": "Unmatched owner or registered output scope differs",
+    "curl_error_miss": "Cache response transport record differs",
+    "different_fixed_address": true,
+    "http_status_miss": "Cache response transport record differs",
+    "incomplete_body_miss": "Incomplete or oversized cache response body",
+    "invalid_address": true,
+    "matching_address": true,
+    "oversized_body_base64_miss": "Incomplete or oversized cache response body",
+    "range_framing_miss": "Cache response transport record differs"
+  },
+  "reviewed_at_utc": "2026-12-02T03:19:14.563636+00:00",
+  "revision": "ecca3d922b1e73e97d721d2c5c563559dfd56040",
+  "role": "independent_code_review",
+  "sha256": {
+    "contradictions.json": "76dc55b876ac9f2872611a4d6f1396b462092eaecd05d620fc21ed12c862ba74",
+    "discover.py": "871b02b05067fe5ac069728591474438d5b8c66a0936f85aea3a639ff801ea62",
+    "independent-replay-results.json": "588f89620597db85c6b236087737af023cfeb5de3f9aaf01f72a469262a6f2f2",
+    "independent-replay.py": "441ff066b2457683708704ac376f0e04963b766276ca782e720e73fa1a5664a7",
+    "observations.json.gz": "4b946b5abcbf296c8b24b61473329084359a2638ddc5799205fb211e460059b8",
+    "offline-replay.json": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9",
+    "rerun-controls.json": "a4ae081bdd7f25b2826cf7a235f3b056a71d842e05c49e9dc44a63282fc883bc"
+  },
+  "verdict": "RED"
+}

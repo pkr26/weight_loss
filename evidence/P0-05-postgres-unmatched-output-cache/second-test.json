@@ -1,0 +1,146 @@
+{
+  "archived_compressed_sha256": "4b946b5abcbf296c8b24b61473329084359a2638ddc5799205fb211e460059b8",
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-unmatched-output-cache.md evidence",
+    "gzip -dc <exact observations.json.gz> > <private>/archived-observations.json",
+    "python3 -I -B -S <private>/independent.py <private> <independent-locked-registry>",
+    "python3 -I -B -S <private>/fixture-tests.py <private>"
+  ],
+  "controls": {
+    "failed": [
+      {
+        "actual": {
+          "accepted_state": "not_found"
+        },
+        "match": false,
+        "name": "custody 404 carries stale published descriptor"
+      },
+      {
+        "actual": {
+          "accepted_state": "registry_nar_match"
+        },
+        "match": false,
+        "name": "custody verified success carries contradictory transport error"
+      },
+      {
+        "actual": {
+          "accepted_state": "not_found"
+        },
+        "match": false,
+        "name": "custody complete 404 carries contradictory transport error"
+      },
+      {
+        "actual": {
+          "accepted_state": "transport_unconfirmed"
+        },
+        "match": false,
+        "name": "custody unconfirmed row has invalid declared transport error"
+      }
+    ],
+    "passed": 60,
+    "total": 64
+  },
+  "counts": {
+    "advertised_recipe_count": 61,
+    "compression": {
+      "nixos xz": 56,
+      "nixos zstd": 69,
+      "supabase xz": 3
+    },
+    "framing": {
+      "1.1 chunked": 123,
+      "1.1 fixed": 4,
+      "2 fixed": 127
+    },
+    "inactive_both_miss": "/nix/store/8whvf7xqdswq3yq0f6sgmwrdkyv7vrvm-pgrouting-3.4.1-pg17.patch",
+    "legacy_binary_rows": [
+      "/nix/store/1cl09g0szzjgchiy7dz2xs8w5nqi2004-CVE-2015-7747.patch",
+      "/nix/store/q1ay87z4wbz4skql89jsn13bdsjqhhhp-sixel-256.support.patch",
+      "/nix/store/y2pxmsc6py9zpqzikz4zr061rbphs478-apr-1.patch",
+      "/nix/store/z3pqhg6lbygziw6gbv0nwmmsm81s6lfi-gcc-6.patch"
+    ],
+    "matching_counts": {
+      "nixos": {
+        "not_found": 1,
+        "registry_nar_match": 125
+      },
+      "supabase": {
+        "not_found": 123,
+        "registry_nar_match": 3
+      }
+    },
+    "media": {
+      "nixos binary/octet-stream": 4,
+      "nixos text/plain": 1,
+      "nixos text/x-nix-narinfo": 122,
+      "supabase application/xml": 123,
+      "supabase text/x-nix-narinfo": 4
+    },
+    "published_recipe_identities_for_shared_output_paths": {
+      "/nix/store/7yd21750d8mfw2ycsp2fiifa4l4wsscp-xgcc-14.3.0-libgcc": "/nix/store/pjsi50dn4f3val9j9mar1s8isda9airi-xgcc-14.3.0.drv",
+      "/nix/store/fdy9f9amsb4c7qgvq5ifsk923p8sd3w5-libidn2-2.3.8": "/nix/store/cypym5sl2k2p370v0m6fhsdb80rdig0j-libidn2-2.3.8.drv",
+      "/nix/store/qmgi5gdgg4vf1lhshlwsr3i5hpsk8w4a-libunistring-1.4.1": "/nix/store/hpylw5cav8a6n5fg8hqcb1iwh3x3ifql-libunistring-1.4.1.drv"
+    },
+    "total_bodies": 254
+  },
+  "finding": "A remaining isolated malformed custody or scope fixture was admitted.",
+  "offline_replay": {
+    "bound_archived_raw_rows": 254,
+    "byte_identical": true,
+    "full_named_checks": [
+      "all frozen owner and store index pins match independent hash",
+      "reused own SQLite from actual earlier identical locked OCI bytes",
+      "actual registry contains 6677 paths including 830 indexed entries",
+      "126 unique exact unmatched path prefixes and 62 active rows",
+      "254 retained rows follow exact path and origin schedule with no duplicates",
+      "254 complete retained raw hashes, framing, media, ordering and exactly paired bodies reproduced",
+      "positive control paths publish one descriptor each",
+      "all archived outcome counts match independently decoded raw responses",
+      "128 matching responses cover 125 exact owners and all 62 active owners",
+      "same sole inactive output misses both cache hosts",
+      "65 advertised results, 62 advertised paths, 61 distinct recipes, all three shared paths agree",
+      "four independent NixOS alternate media cases and precise compression scope",
+      "published metadata records references, path family and signatures distinctly from admission"
+    ]
+  },
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-unmatched-output-cache-independent-ecca3d9.vFVxuz9X/archived-observations.json",
+      "sha256": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-unmatched-output-cache-independent-ecca3d9.vFVxuz9X/replayed-from-retained-fixtures.json",
+      "sha256": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-unmatched-output-cache-independent-ecca3d9.vFVxuz9X/independent-reconciliation.json",
+      "sha256": "e278556c04f42f251ef745442c48b77e5e2d691a80abaa19b5f9ebb38df10986"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-unmatched-output-cache-independent-ecca3d9.vFVxuz9X/independent-reconciliation.log",
+      "sha256": "f11d957a58ee65cff88b0320a84b9ff45650e855a47a0eb1a85f4cf554eb4bd3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-unmatched-output-cache-independent-ecca3d9.vFVxuz9X/independent.py",
+      "sha256": "5e14d8a7e8da87b203608c555faad9ee6269b5ca69c843bfcf996861f2d7ec00"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-unmatched-output-cache-independent-ecca3d9.vFVxuz9X/fixture-tests.py",
+      "sha256": "666826f3a1aaaf769d66b037229ada9d3eeacd0005298ab118497292fc9a85fe"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-unmatched-output-cache-independent-ecca3d9.vFVxuz9X/controls.json",
+      "sha256": "c398953342b670c21a1134052ad93ca843d47f958d8392ce8b463ea853163449"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-unmatched-output-cache-independent-ecca3d9.vFVxuz9X/controls.log",
+      "sha256": "1fb40c864ec4c456b499ef4cbce8316b0df1e731bdd3f037f1d007c8e7be8763"
+    }
+  ],
+  "revision": "ecca3d922b1e73e97d721d2c5c563559dfd56040",
+  "scope": "P0-05-postgres-unmatched-output-cache",
+  "scope_limit": "Retained descriptor and response evidence only. The original captured headers, complete bodies and ordering were replayed without network. No NAR-object downloads, signature, build, source or license attribution, live native reads, or repository changes.",
+  "uncompressed_report_sha256": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9",
+  "verdict": "RED",
+  "verifier_sha256": "871b02b05067fe5ac069728591474438d5b8c66a0936f85aea3a639ff801ea62"
+}

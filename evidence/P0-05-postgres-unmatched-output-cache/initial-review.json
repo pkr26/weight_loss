@@ -1,0 +1,94 @@
+{
+  "checks": {
+    "advertised_recipe_observations": 65,
+    "advertised_recipe_paths": 61,
+    "body_hash_size_and_framing_check": 254,
+    "cases_with_legacy_nixos_media_type": 4,
+    "compression_observations": {
+      "nixos:xz": 57,
+      "nixos:zstd": 69,
+      "supabase:xz": 4
+    },
+    "controls_http_200": 2,
+    "exact_receipt_sha256": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9",
+    "matched_active_paths": 62,
+    "matched_paths": 125,
+    "offline_survey_byte_match": true,
+    "optional_reference_fields_omitted": 19,
+    "reviewed_requests": 254,
+    "scoped_content_addresses": 54,
+    "state_counts": {
+      "nixos:not_found": 1,
+      "nixos:registry_nar_match": 125,
+      "supabase:not_found": 123,
+      "supabase:registry_nar_match": 3
+    },
+    "unmatched_outputs": 126,
+    "valid_matches": 128
+  },
+  "component": "P0-05-postgres-unmatched-output-cache",
+  "evidence_limits": [
+    "Offline replay used retained bodies and exact scheduled requests. No new network calls.",
+    "The exact historical observation counts and registry joins were reproduced.",
+    "Descriptor receipt and NAR path/hash/size agreement do not establish signature, NAR byte or recipe attribution."
+  ],
+  "findings": [
+    {
+      "detail": "The derived non-200 state returns after request identity alone. An actual 404 row modified to exit 28, status 403, include Content-Range, or report a wrong body hash is still returned as not_found. The trusted pinned probe does classify its fresh raw responses correctly; the separate admission method does not check those inputs.",
+      "file": "evidence/P0-05-postgres-unmatched-output-cache/discover.py",
+      "lines": [
+        100,
+        112
+      ]
+    },
+    {
+      "detail": "Malformed CA and contradictory fixed:r CA are admitted as parsed descriptors and still reach registry_nar_match. All authentic recorded CA observations use fixed:r with the same NAR SHA-256 and empty references.",
+      "file": "evidence/P0-05-postgres-unmatched-output-cache/discover.py",
+      "lines": [
+        80,
+        97
+      ],
+      "synthetic_control_details": "Each synthetic body was rebuilt through the pinned response classifier with new exact framing, body size and body SHA-256; the separate parser admitted both."
+    }
+  ],
+  "git_tree": "f652038401f7d8c33474e89dcfffce22cd4bf043",
+  "malformed_inputs_accepted": {
+    "metadata_with_mismatched_recursive_content_address": {
+      "reported_ca": "fixed:r:sha256:0000000000000000000000000000000000000000000000000000",
+      "state": "registry_nar_match"
+    },
+    "metadata_with_nonsensical_content_address": {
+      "reported_ca": "not-a-nix-content-address",
+      "state": "registry_nar_match"
+    },
+    "miss_with_body_hash_mismatch": {
+      "reported_ca": null,
+      "state": "not_found"
+    },
+    "miss_with_content_range": {
+      "reported_ca": null,
+      "state": "not_found"
+    },
+    "miss_with_curl_failure": {
+      "reported_ca": null,
+      "state": "not_found"
+    },
+    "miss_with_wrong_status": {
+      "reported_ca": null,
+      "state": "not_found"
+    }
+  },
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-unmatched-output-cache-review.2qqb0oWB/offline-replay.json",
+  "reviewed_at_utc": "2026-12-02T03:17:25.417781+00:00",
+  "revision": "ead78eb0956d3965b599878dd56742305367e426",
+  "role": "independent_code_review",
+  "sha256": {
+    "discover.py": "92cdd4d163c99d5f7dc96d0111f3dbd2d4ee83b601465fe8727b646dc9ae4691",
+    "first-controls.json": "b6328eb0fd5e21e181cbc62d2cf686de9843aee0b5b1e41c2e73a26690fa2da7",
+    "independent-replay-results.json": "588f89620597db85c6b236087737af023cfeb5de3f9aaf01f72a469262a6f2f2",
+    "independent-replay.py": "441ff066b2457683708704ac376f0e04963b766276ca782e720e73fa1a5664a7",
+    "observations.json.gz": "4b946b5abcbf296c8b24b61473329084359a2638ddc5799205fb211e460059b8",
+    "offline-replay.json": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9"
+  },
+  "verdict": "RED"
+}
