@@ -68,13 +68,21 @@ def output_term(recipe, raw, coord, reader):
     term = ast.parse(raw.decode("utf-8"), mode="eval").body
     require(isinstance(term, ast.Call) and isinstance(term.func, ast.Name) and term.func.id == "Derive"
             and len(term.args) == 7 and not term.keywords, "Unsupported profile term")
-    outputs, platform, builder = (ast.literal_eval(term.args[index]) for index in (0, 3, 4))
-    require(platform == "builtin" and builder == "builtin:buildenv" and isinstance(outputs, list) and len(outputs) == 1,
+    outputs, dependencies, sources, platform, builder, arguments, env = (ast.literal_eval(field) for field in term.args)
+    require(platform == "builtin" and builder == "builtin:buildenv" and isinstance(outputs, list) and len(outputs) == 1
+            and dependencies == [] and arguments == [] and reader["string_list"](sources) and len(sources) == 1
+            and coord["STORE_PATH"].fullmatch(sources[0]),
             "Unexpected profile builder or output inventory")
     output = outputs[0]
     require(isinstance(output, tuple) and len(output) == 4 and reader["string_list"](list(output)), "Unexpected profile output term")
     name, path, algorithm, digest = output
     require(name == "out" and coord["STORE_PATH"].fullmatch(path) and algorithm == digest == "", "Invalid profile output declaration")
+    require(isinstance(env, list) and all(isinstance(pair, tuple) and len(pair) == 2 and reader["string_list"](list(pair)) for pair in env),
+            "Unexpected profile environment shape")
+    attributes = reader["spec_pairs"](env)
+    require(set(attributes) == {"allowSubstitutes", "builder", "derivations", "manifest", "name", "out", "preferLocalBuild", "system"}
+            and attributes["builder"] == builder and attributes["system"] == platform and attributes["name"] == "user-environment"
+            and attributes["manifest"] == sources[0] and attributes["out"] == path, "Profile environment disagrees with its term")
     return {name: [path, algorithm, digest]}, platform, True
 
 
