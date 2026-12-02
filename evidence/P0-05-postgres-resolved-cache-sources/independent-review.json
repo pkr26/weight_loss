@@ -1,0 +1,34 @@
+{
+  "actual": {
+    "combined_recipes": 5924,
+    "direct_dependencies": 52,
+    "fixed_outputs": 26,
+    "owner_states": {
+      "declared_sources_unresolved": 4,
+      "fixed_source_coordinates": 34
+    },
+    "source_associations": 39,
+    "source_states": {
+      "fixed_hash_without_safe_origin": 4,
+      "fixed_source_coordinates": 35
+    },
+    "usable_origin_outputs": 24
+  },
+  "byte_identical_locked_offline_replay": true,
+  "negative_controls": {
+    "authenticated extension collides with actual-registry membership": "Direct dependency recipes differ from the unresolved inventory",
+    "missing authenticated sibling even with same other inputs": "Direct dependency recipes differ from the unresolved inventory",
+    "one path conflicting hash modes across origin states": "Fixed source path has conflicting content claims",
+    "overlap at constant 52 size": "Direct dependency recipes differ from the unresolved inventory",
+    "true gzip truncation receives controlled CLI diagnostic": "Compressed file ended before the end-of-stream marker was reached",
+    "valid compressed payload with changed dependency receipt": "Changed verified dependency download receipt"
+  },
+  "recorded_at": "2026-12-02T00:32:58.956734+00:00",
+  "report_sha256": "58b68fe3f4483b30c6d465b554d44d195eccf30f0d2dd9cdeb49a81449aadcfd",
+  "revision": "437c637d9d788793a8820480d775c67938bfbc98",
+  "role": "independent code review",
+  "scope": "Verified archived recipe and source-coordinate correspondence only. No upstream source retrieval, recipe execution, licensing or release determination.",
+  "tree": "63464bbeee1a17ead48b0a4e554c16d1e4fcc21c",
+  "verdict": "GREEN",
+  "verifier_sha256": "94509292c18a5a723587c3fdb730806c3dfe16479a5c033142a9bb5a07bc9490"
+}

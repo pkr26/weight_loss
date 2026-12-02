@@ -12,11 +12,11 @@ independent arithmetic.
 All 52 exact NixOS object requests returned HTTP 200. The compressed
 bytes, signed NARs and text content addresses match the exact store
 paths. All 52 Linux ARM64 recipes reproduce their signed reference sets.
-The evidence supplies the missing direct recipes for the next source
-coordinate replay. Source and distribution notice verification remain
-open.
+The follow-up uses these direct recipes to resolve the owner source
+coordinates. Source and distribution notice verification remain open.
 [Verification and replay](../../evidence/P0-05-postgres-cached-dependencies/README.md)
 · [Direct dependency survey](P0-05-postgres-missing-dependencies.md)
+· [Resolved source coordinates](P0-05-postgres-resolved-cache-sources.md)
 
 The first revision accepted malformed builder paths and unsupported or
 empty recipe outputs. The final reader checks canonical builder paths,

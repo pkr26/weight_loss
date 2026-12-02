@@ -1,0 +1,115 @@
+{
+  "artifacts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/README.sh",
+      "sha256": "98f566e963340af872afbd235179cb94f85e0001f16f92e5a0eaaaa4539483c7"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/readme-replay.trace",
+      "sha256": "b7b651090bcfb708089715bbf53a950e7f84f59b78ee0bd20ef4ed435dc7e89c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/readme-command-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/replayed-verification.json",
+      "sha256": "58b68fe3f4483b30c6d465b554d44d195eccf30f0d2dd9cdeb49a81449aadcfd"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/independent.py",
+      "sha256": "1fbd7061f0d76e5dd11fb012542efd2e23d7389b5425e49e9a3f923273a69399"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/independent-reconstruction.json",
+      "sha256": "2ea8d8b7b869ea2699e20fb29f367b768a95a6e6ae492d3d48c357d587f1299c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/independent-registry.sqlite",
+      "sha256": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/controls.py",
+      "sha256": "bcc3613fb08634c8d2937f363d1879d01b761ccf57527faccb46828b4764fbd6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/controls.json",
+      "sha256": "9f651b694e4cbb9b269f2e98106585f708b21b43d8307596cf931a0171d255b5"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/frozen/evidence/P0-05-postgres-resolved-cache-sources/README.md",
+      "sha256": "b2278d7202c9cd0db2f6fe8264cc4ac2e6ecbe34255dce387d81ab185b4a9835"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/frozen/evidence/P0-05-postgres-resolved-cache-sources/verify.py",
+      "sha256": "94509292c18a5a723587c3fdb730806c3dfe16479a5c033142a9bb5a07bc9490"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-auth-closure-independent-437c637.1foW5Fn0/frozen/evidence/P0-05-postgres-resolved-cache-sources/verification.json",
+      "sha256": "58b68fe3f4483b30c6d465b554d44d195eccf30f0d2dd9cdeb49a81449aadcfd"
+    }
+  ],
+  "controls": {
+    "findings": [],
+    "matched": 26,
+    "total": 26
+  },
+  "documented_replay_byte_identical": true,
+  "independent_reconstruction": {
+    "absent_direct_dependency_files": 0,
+    "associated_recovered_owners": 38,
+    "cached_direct_drv_count": 52,
+    "cached_owner_drv_count": 25,
+    "distinct_source_outputs": 26,
+    "hash_only_outputs": {
+      "/nix/store/n1djrrflvxnwdd735304l23r2qdnjrm6-gmp-6.3.0.tar.bz2": {
+        "candidate_derivation": "/nix/store/k224p6ycqqcw5jad58yvw8arcdm0wa2d-gmp-6.3.0.tar.bz2.drv",
+        "raw_origin_coordinates": [
+          "mirror://gnu/gmp/gmp-6.3.0.tar.bz2",
+          "ftp://ftp.gmplib.org/pub/gmp-6.3.0/gmp-6.3.0.tar.bz2"
+        ],
+        "recorded_unconfirmed_reason_tested": "unsupported-scheme"
+      },
+      "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source": {
+        "candidate_derivation": "/nix/store/7mclz9l3b9jc5b8fkw0m6mvcbsgnfrc9-source.drv",
+        "raw_origin_coordinates": [
+          "https://gitlab.gnome.org/api/v4/projects/GNOME%2Flibxml2/repository/archive.tar.gz?sha=refs%2Ftags%2Fv2.15.1"
+        ],
+        "recorded_unconfirmed_reason_tested": "queried-URI"
+      }
+    },
+    "hash_only_owners": 4,
+    "historical_overlap": {
+      "hash": [
+        "/nix/store/l66b2j7crhj29wk7sx4nycbq55np9fvh-glibc-2.40.tar.xz",
+        "/nix/store/n1djrrflvxnwdd735304l23r2qdnjrm6-gmp-6.3.0.tar.bz2"
+      ],
+      "usable": [
+        "/nix/store/l66b2j7crhj29wk7sx4nycbq55np9fvh-glibc-2.40.tar.xz"
+      ]
+    },
+    "original_drv_count": 5847,
+    "registry_exact_sha256": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+    "source_association_count": 39,
+    "source_output_modes": {
+      "flat": 20,
+      "recursive": 4
+    },
+    "source_outputs_present_in_copy_layer": 0,
+    "sqlite_registered_paths": 6677,
+    "union_derive_count": 5924,
+    "usable_distinct_sources": 24,
+    "usable_owners": 34,
+    "usable_source_links": 35
+  },
+  "native_evidence_read": false,
+  "recipe_or_image_executed": false,
+  "repository_edited": false,
+  "revision": "437c637d9d788793a8820480d775c67938bfbc98",
+  "scope": "P0-05 PostgreSQL source coordinates with authenticated direct recipe closure",
+  "scope_limits": [
+    "Static authenticated recipe inventory, fixed output identity and origin coordinates. Source content and licensing remain separate."
+  ],
+  "source_network_reads": 0,
+  "verdict": "GREEN"
+}
