@@ -5,8 +5,11 @@ derivations. The output index recovered 7,687 declarations over 7,404
 store paths, including the three `builtin:buildenv` profile outputs. It
 joins 178 unresolved scanner owners to their actual image registry
 entries and keeps every observed matching path and output name.
+The profile reader checks the literal term and the recorded package
+selection format without evaluating the builder.
 [Verification report](verification.json)
 · [Source input inventory](../P0-05-postgres-resolved-cache-sources/README.md)
+· [Pinned profile term reader](https://github.com/NixOS/nix/blob/2.34.6/src/libstore/builtins/buildenv.cc#L169-L189)
 
 | Image registry | One matching output | Multiple matching outputs | No matching output |
 | --- | ---: | ---: | ---: |
