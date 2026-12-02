@@ -19,6 +19,11 @@ MAX_RECEIPT = 32 * 1024
 MAX_SOURCE_COMPRESSED = 128 * 1024 * 1024
 MAX_SOURCE_NAR = 256 * 1024 * 1024
 STORE = "/nix/store/"
+ALTERNATE_SOURCE_RECIPE = STORE + "72pyn8synfqc7rk1hvpygwk4fdc691ab-source.drv"
+NSS_REVISION = "NSS_3_117_RTM"
+NSS_ARCHIVE = f"https://github.com/nss-dev/nss/archive/{NSS_REVISION}.tar.gz"
+NSS_RECIPE_TEXT = "f0376bfa411ee4a56c0ee580c08f8eac330fe32c29792aec1ea41619fc5d731c"
+ROOT_STRIP = "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459"
 
 
 def require(condition, message):
@@ -52,7 +57,8 @@ def output_spec(row, path, cache):
             and fields["object"] == f"nar/{fields['file_hash'][7:]}.nar.xz"
             and type(fields["file_size"]) is int and type(fields["nar_size"]) is int
             and 0 < fields["file_size"] <= MAX_SOURCE_COMPRESSED and 0 < fields["nar_size"] <= MAX_SOURCE_NAR
-            and fixed_source_path(nar_digest, cache) == path and len(fields["signatures"]) == 1,
+            and fixed_source_path(nar_digest, cache) == path and len(fields["signatures"]) == 1
+            and fields["advertised_deriver"] == ALTERNATE_SOURCE_RECIPE,
             "NSS published source descriptor scope differs")
     signer, signature = fields["signatures"][0].split(":", 1)
     require(signer == cache["CACHE_KEY_ID"], "Unexpected NSS source descriptor signer")
@@ -65,10 +71,15 @@ def output_spec(row, path, cache):
 
 def specifications(packet, trace, response, cache, transport):
     evidence = packet["trace"]
+    owner = evidence["candidate_owner"]
     source_recipe, source_path = trace["SOURCE_RECIPE"], trace["SOURCE_PATH"]
     require(packet["source_graph_sha256"] == trace["SOURCE_GRAPH"] and evidence["source_input_recipe"] == source_recipe
             and evidence["declared_source_path"] == source_path and evidence["source_input_label"] == "out"
-            and evidence["candidate_owner"]["registered_deriver"] is None and evidence["candidate_owner"]["id"] == trace["OWNER_ID"],
+            and evidence["certificate_relative_path"] == trace["CERTDATA_FILE"]
+            and evidence["original_image_has_source_recipe"] is False and evidence["original_image_has_source_path"] is False
+            and owner["registered_deriver"] is None and owner["id"] == trace["OWNER_ID"]
+            and owner["store_path"] == trace["OWNER_PATH"] and owner["advertised_recipe"] == trace["OWNER_RECIPE"]
+            and owner["active_profile"] is True,
             "Selected NSS source scope differs")
     controls = [(origin, path) for origin, (_, path) in transport["ORIGINS"].items()]
     schedule = controls + [(origin, path) for origin in transport["ORIGINS"] for path in (source_recipe, source_path)]
@@ -112,11 +123,14 @@ def receipt(args, specification, cache, transport):
 def bind_recipe(text, spec, source, coord, reader, dependency):
     meta = dependency["observed_recipe"](text, spec, coord, reader)
     outputs, _, env, platform = coord["parse_recipe"](text, reader)
-    require(platform == "aarch64-linux" and outputs == {"out": [source["store_path"], "r:sha256", source["nar_sha256"]]},
+    require(meta["recipe_sha256"] == NSS_RECIPE_TEXT and platform == "aarch64-linux"
+            and outputs == {"out": [source["store_path"], "r:sha256", source["nar_sha256"]]},
             "NSS source recipe fixed output differs from the signed metadata")
     details = coord["fixed_source"](outputs["out"], env)
     require(details["state"] == "fixed_source_coordinates" and details["hash_mode"] == "recursive"
-            and details["sha256"] == source["nar_sha256"], "NSS source recipe coordinates are incomplete")
+            and details["sha256"] == source["nar_sha256"] and details["revision"] == NSS_REVISION
+            and details["urls"] == [NSS_ARCHIVE] and details["post_fetch_sha256"] == ROOT_STRIP,
+            "NSS source recipe coordinates differ")
     return {"recipe": meta, "fixed_source": details}
 
 
@@ -161,7 +175,7 @@ def main():
         print(json.dumps({"trace_sha256": TRACE, "download_receipt_sha256": sha256(raw).hexdigest(),
                           "recipe_descriptor": spec, "source_descriptor": source, "verified_signer": cache["CACHE_KEY_ID"],
                           "coordinates": details}, indent=2, sort_keys=True, allow_nan=False))
-    except (OSError, ValueError, KeyError, TypeError, SyntaxError, lzma.LZMAError, subprocess.TimeoutExpired) as error:
+    except (OSError, ValueError, KeyError, TypeError, SyntaxError, RecursionError, lzma.LZMAError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"{error}\n")
 
 
