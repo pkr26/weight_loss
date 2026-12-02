@@ -1,0 +1,65 @@
+{
+  "actual_independent_checks": {
+    "associations": 28,
+    "libpsl_chromium_exact": "1d7f52747a9169751cdf2641a8299c0098e9ecdf9429296ffd55bdb14c9ed5b3",
+    "notices": 35,
+    "owners": 27,
+    "source_bodies": 19,
+    "sqlite_ranges": {
+      "sqlite-autoconf-3510100/shell.c": [
+        22,
+        27
+      ],
+      "sqlite-autoconf-3510100/sqlite3.c": [
+        35,
+        40
+      ],
+      "sqlite-autoconf-3510100/sqlite3.h": [
+        4,
+        9
+      ]
+    },
+    "util_linux_exact_paths": [
+      "util-linux-2.41.2/Documentation/licenses/COPYING.BSD-2-Clause",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.BSD-3-Clause",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.BSD-4-Clause-UC",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.EUPL-1.2",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.GPL-2.0-only",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.GPL-2.0-or-later",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.GPL-3.0-or-later",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.ISC",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.LGPL-2.1-or-later",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.MIT"
+    ]
+  },
+  "finding": {
+    "actual": "collector raises and loses verified unrelated output",
+    "diagnostic": "Notice archive file or directory names collide",
+    "fixture": "10 util-linux-shaped supplements including case aliases COPYING.MIT and COPYING.mit, after one valid source",
+    "issue": "Portable supplemental alias collision occurs outside source-local failure condition"
+  },
+  "full_offline_replay_byte_identical": true,
+  "notice_archive_sha256": "9d0bc04818173c4a0523f5beca17f1a9b8f5ad0d900f1489b0a0e2c345b40e2e",
+  "passed_negatives": {
+    "boolean status": "Malformed source acquisition attempt",
+    "changed CRC": "Lzip end marker, CRC32 or expanded size differs",
+    "concatenated Lzip members": "Unsupported Lzip member dimensions",
+    "dictionary too large": "Unsupported Lzip member dimensions",
+    "invalid dictionary fraction below minimum": "Unsupported Lzip member dimensions",
+    "larger declared member": "Unsupported Lzip member dimensions",
+    "misstated decoded size": "Lzip end marker, CRC32 or expanded size differs",
+    "successful body paired with nonzero process exit": "Failed attempt claims a source body",
+    "unconsumed encoded bytes": "Lzip end marker, CRC32 or expanded size differs",
+    "unexpected redirected hostname": "Incomplete source body observation",
+    "wrong Lzip magic": "Unsupported Lzip member header",
+    "wrong Lzip version": "Unsupported Lzip member header"
+  },
+  "recorded_at": "2026-12-02T00:46:23.416257+00:00",
+  "report_sha256": "d0356073e13c9fe6ebe18a0e6871d98a076d56298b02cd803806f830be3eb65b",
+  "revision": "ada337ad31fa5c6ed34822bc552cf52d05969f67",
+  "role": "independent code review",
+  "scope": "Cached upstream notice correspondence and local archive controls. No source download, recipe execution, image operation or license/release conclusion.",
+  "tree": "834efcac568084b4c37bdb04267f6cbe7cd41d0a",
+  "verdict": "RED",
+  "verifier_sha256": "51baa99bc8e8d3479edcf61ef522de7ab307e93dfc977875913adf7d74a4a89f"
+}

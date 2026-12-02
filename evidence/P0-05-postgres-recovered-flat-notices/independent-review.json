@@ -1,0 +1,69 @@
+{
+  "actual_independent_checks": {
+    "associations": 28,
+    "libpsl_chromium_exact": "1d7f52747a9169751cdf2641a8299c0098e9ecdf9429296ffd55bdb14c9ed5b3",
+    "notices": 35,
+    "owners": 27,
+    "source_bodies": 19,
+    "sqlite_ranges": {
+      "sqlite-autoconf-3510100/shell.c": [
+        22,
+        27
+      ],
+      "sqlite-autoconf-3510100/sqlite3.c": [
+        35,
+        40
+      ],
+      "sqlite-autoconf-3510100/sqlite3.h": [
+        4,
+        9
+      ]
+    },
+    "util_linux_exact_paths": [
+      "util-linux-2.41.2/Documentation/licenses/COPYING.BSD-2-Clause",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.BSD-3-Clause",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.BSD-4-Clause-UC",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.EUPL-1.2",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.GPL-2.0-only",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.GPL-2.0-or-later",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.GPL-3.0-or-later",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.ISC",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.LGPL-2.1-or-later",
+      "util-linux-2.41.2/Documentation/licenses/COPYING.MIT"
+    ]
+  },
+  "full_offline_replay_byte_identical": true,
+  "initial_red": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-recovered-flat-notices-review.rJAkV6ae/independent-code-review.json",
+  "negative_control_count": 20,
+  "notice_archive_sha256": "9d0bc04818173c4a0523f5beca17f1a9b8f5ad0d900f1489b0a0e2c345b40e2e",
+  "passed_negatives": {
+    "boolean status": "Malformed source acquisition attempt",
+    "changed CRC": "Lzip end marker, CRC32 or expanded size differs",
+    "concatenated Lzip members": "Unsupported Lzip member dimensions",
+    "dictionary too large": "Unsupported Lzip member dimensions",
+    "duplicate source path keeps raw length unchanged": "New source output inventory differs",
+    "https://[v1.vendor.example]outside/archive.tar": "Unexpected source HTTPS coordinate",
+    "https://localhost/archive.tar": "Unexpected source HTTPS coordinate",
+    "https://vendor.example/folder/%00archive.tar": "Unexpected source HTTPS coordinate",
+    "https://vendor.example/folder/%2e%2e/archive.tar": "Unexpected source HTTPS coordinate",
+    "invalid dictionary fraction below minimum": "Unsupported Lzip member dimensions",
+    "larger declared member": "Unsupported Lzip member dimensions",
+    "mirror://other/archive.tar": "Unexpected source HTTPS coordinate",
+    "misstated decoded size": "Lzip end marker, CRC32 or expanded size differs",
+    "successful body paired with nonzero process exit": "Failed attempt claims a source body",
+    "supplemental case collision retains an unaffected source, publishes no ambiguous blobs": "isolated",
+    "unconsumed encoded bytes": "Lzip end marker, CRC32 or expanded size differs",
+    "unexpected redirected hostname": "Incomplete source body observation",
+    "unordered new source path scope": "New source output inventory differs",
+    "wrong Lzip magic": "Unsupported Lzip member header",
+    "wrong Lzip version": "Unsupported Lzip member header"
+  },
+  "recorded_at": "2026-12-02T00:47:26.590037+00:00",
+  "report_sha256": "d0356073e13c9fe6ebe18a0e6871d98a076d56298b02cd803806f830be3eb65b",
+  "revision": "64ff80dc9ff04e1a96635e77e5238c16cddc609b",
+  "role": "independent code review",
+  "scope": "Cached upstream notice correspondence and local archive controls. No source download, recipe execution, image operation or license/release conclusion.",
+  "tree": "a285c4f9ad15c3b5946cefc427f2204bd88b2925",
+  "verdict": "GREEN",
+  "verifier_sha256": "ac49186268c32969166ddd6d6b7cb0f24f1c6959153d8770e9e3cfe0a26a4806"
+}
