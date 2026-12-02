@@ -30,7 +30,7 @@ xcrun simctl list devices -j |
 for output in results.json started-at.txt exited-at.txt exit.txt cleanup-exit.txt engine-pid.txt wrapper-pid.txt \
     campaign.log capture-exit.txt capture.stdout capture.stderr stock-retained seed-boot.log seed-bootstatus.log \
     seed-appearance.txt seed-text-size.txt invocation-input-verification.txt seed-shutdown.log seed-delete.log \
-    remaining-owned-device.json; do
+    remaining-owned-device.json launch-owner; do
     test ! -e "$run/$output"
     test ! -L "$run/$output"
 done
