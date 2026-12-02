@@ -23,7 +23,6 @@
       "requirement": "Actual moderated study with at least six target users and the specified critical-task and End criteria.",
       "sources": [
         "docs/quality-and-testing.md",
-        "docs/quality-and-testing.md",
         "docs/reviews/P0-06-prototype-protocol.md",
         "docs/decisions.md"
       ],
@@ -55,12 +54,13 @@
     },
     {
       "method": "Nix output cache and recursive source/build investigations",
-      "introduced_by": "887e5c9",
       "sources": [
         "docs/handoffs/P0-05-postgres-output-cache-signatures.md",
         "docs/security-and-privacy.md"
       ],
-      "conclusion": "The 125 paths are observed scope. Their signed fields do not prove source, build, patches or linked notices. Exhaustive reconstruction is an investigation method, while applicable dependency license and transitive obligations remain required."
+      "conclusion": "The 125 paths are observed scope. Their signed fields do not prove source, build, patches or linked notices. Exhaustive reconstruction is an investigation method, while applicable dependency license and transitive obligations remain required.",
+      "output_fingerprint_commit": "887e5c9",
+      "earlier_recursive_source_evidence_commit": "e4b4118"
     }
   ],
   "later_due": [
