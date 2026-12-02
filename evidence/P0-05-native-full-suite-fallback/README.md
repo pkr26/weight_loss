@@ -16,3 +16,16 @@ configuration. It publishes the projected plan after both verifier checks pass.
 No fallback mutation
 or runtime assertion is admitted by this preflight.
 [Task acceptance](../../docs/tasks/P0-05-native-full-suite-fallback.md)
+
+## Launch and live stock capture
+
+Read-only `bash launch.sh CAMPAIGN --check` validates the paired plan and
+the named owned simulator without booting. For the authorized fallback,
+copy the approved launcher into `CAMPAIGN/launch.sh`, then run
+`bash CAMPAIGN/launch.sh CAMPAIGN`. The launcher checks again, waits for
+host readiness, and records the owned simulator and engine receipts.
+It automatically attempts baseline capture after the first candidate
+finishes. The capture checks the exact active process, completed log
+prefix, detached source, raw XCTest roster and pristine product tree.
+[Launch check](launch-preflight/check.json) · [Cold smoke scope](launch-preflight/cold-capture.json) ·
+[Launch and capture acceptance](../../docs/tasks/P0-05-native-fallback-launch.md)
