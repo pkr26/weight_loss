@@ -12,7 +12,8 @@ rederived the single outcome from its sealed observation.
 
 The primary result contains three explicit failures. The chooser
 released root focus after closing, the editor/review release sequence
-differed, and the final trace lacked the expected Today End requests.
+differed, and the post-End suffix recorded a release before its final
+Today End request.
 The source mutation inverts the sheet-presence callback at line 247.
 The assertions establish recorded focus requests at the shared root
 binding. Physical assistive focus remains pending at P10-03.
@@ -30,6 +31,11 @@ accepts both exact Xcode executable paths.
 [Automatic failure](capture.stderr) · [Capture exit](capture-exit.txt) ·
 [Observed wrapper exit](observed-wrapper-exit.txt) · [Recovered stock receipt](stock-capture.json) ·
 [Stock result](stock-summary.json) · [Product digest binding](stock-product-binding.json)
+
+The original operator process snapshot recorded the direct child as
+defunct. The host transcript captured the resolved executable earlier
+in the run. The archived stock result, product hashes and subsequent
+independent driver-path checks support the recovery and diagnosis.
 
 The executed launcher and capture source remain archived with this
 packet. The primary XCResult and recovered stock files remain in the
