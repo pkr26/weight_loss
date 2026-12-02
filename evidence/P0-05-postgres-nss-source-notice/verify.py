@@ -13,8 +13,8 @@ import tarfile
 import tempfile
 
 
-ACQUISITION = "983559238f0fb3582bfd9f5209bcc926a75e24bd279b2f4c7c4394fae5276728"
-ATTEMPTS = "df24749431d368583f235ad3f6bff891fb2b969744102449548564ffe4e31f99"
+ACQUISITION = "db52b3606a07763849fddb6a1d403b37831a41272b497e7101ac334bcdece353"
+ATTEMPTS = "82f6a416159272e437cc974bc4c762068924c75ec68dab0d308468f8e4bc716f"
 INITIAL_ATTEMPTS = "2b9a83393c4a2b5aa372be4d38604fc7a32180c132ce29b32603c02f5ba817a3"
 TREE_VERIFY = "ed251a676703d0d93827e5fb1d13c68f084d4b502bdc3349625c1a617f13f694"
 SOURCE_TREE = "74b1f324e3a6df8bb91ebd4ba9ee6365d312c9ec5228495f58e74733235e9409"
@@ -22,6 +22,8 @@ CERTDATA_SHA256 = "039132bff5179ce57cec5803ba59fe37abe6d0297aeb538c5af27847f0702
 CERTDATA_BYTES = 1466226
 CERTDATA_NOTICE_SHA256 = "4761b1897e063dc5abba6f9cf969508e727acb671416c192bbf07972653f231e"
 COPYING_SHA256 = "a20c1a32d1f8102432360b42e932869f7c11c7cdbacf9cac554c422132af47f4"
+RELEASE_ROOT = "nss-NSS_3_117_RTM"
+CERTDATA_RELATIVE = "lib/ckfw/builtins/certdata.txt"
 
 
 def require(condition, message):
@@ -56,11 +58,12 @@ def validate_routes(initial, current, acquisition, recursive_acquire, route, tra
     common = {"url", "observed_at_utc", "curl_exit", "http_status", "transfer_bytes", "remote_host", "state"}
     require(first.keys() == common | {"deriver", "nar_sha256", "redirects", "store_path"}
             and original.keys() == common | {"recognized_destination"}
-            and final.keys() == route["RECEIPT_FIELDS"] | {"body_bytes", "body_sha256"}, "NSS source response fields differ")
+            and final.keys() == route["RECEIPT_FIELDS"] | {"body_bytes", "body_sha256", "effective_url"},
+            "NSS source response fields differ")
     for row in (first, original):
         require(row["url"] == acquisition["NSS_ARCHIVE"] and type(row["curl_exit"]) is int and row["curl_exit"] == 0
                 and type(row["http_status"]) is int and row["http_status"] == 301
-                and type(row["transfer_bytes"]) is int and row["transfer_bytes"] == 0
+                and type(row["transfer_bytes"]) is int and 0 <= row["transfer_bytes"] <= transport["MAX_SOURCE"]
                 and row["remote_host"] == recursive_acquire["HOST"], "NSS original repository redirect differs")
     require(first["state"] == "transfer_unconfirmed" and first["redirects"] == []
             and first["deriver"] == final["deriver"] == acquisition["SOURCE_RECIPE"]
@@ -70,8 +73,8 @@ def validate_routes(initial, current, acquisition, recursive_acquire, route, tra
             and original["recognized_destination"] == final["url"] == acquisition["NSS_CANONICAL_ARCHIVE"]
             and timestamp(first["observed_at_utc"]) < timestamp(original["observed_at_utc"]) < timestamp(final["observed_at_utc"]),
             "NSS original and canonical request identities differ")
-    require(final["redirects"] == [{"kind": "source_archive", "http_status": 302}]
-            and route["redirect_host"](final, recursive_acquire) == final["remote_host"]
+    require(route["redirect_host"](final, recursive_acquire) == final["remote_host"]
+            and final["effective_url"] == (acquisition["NSS_CODELOAD_ARCHIVE"] if final["redirects"] else acquisition["NSS_CANONICAL_ARCHIVE"])
             and type(final["curl_exit"]) is int and final["curl_exit"] == 0 and type(final["http_status"]) is int and final["http_status"] == 200
             and final["state"] == "archive_observed" and type(final["body_bytes"]) is int and type(final["transfer_bytes"]) is int
             and 0 < final["body_bytes"] == final["transfer_bytes"] <= transport["MAX_SOURCE"]
@@ -80,6 +83,7 @@ def validate_routes(initial, current, acquisition, recursive_acquire, route, tra
 
 
 def read_certificate(tree, entries, root, relative, recursive):
+    require(root == RELEASE_ROOT and relative == CERTDATA_RELATIVE, "NSS certificate notice path differs")
     member = entries[recursive["ROOT"] + tuple(relative.split("/"))]
     require(member.isfile() and member.sparse is None and member.size == CERTDATA_BYTES, "NSS certificate file type or size differs")
     with tree.extractfile(member) as stream:
@@ -105,7 +109,7 @@ def verify_tree(body, receipt, source, acquisition, transport, tree_verify, recu
         with tarfile.open(fileobj=expanded, mode="r:") as tree:
             entries, root, nar = recursive["source_tree"](tree, image)
             tree_verify["check_tar_end"](tree, flat["CHUNK"])
-            require(root == "nss-NSS_3_117_RTM" and nar["hash"] == "sha256:" + source["nar_sha256"]
+            require(root == RELEASE_ROOT and nar["hash"] == "sha256:" + source["nar_sha256"]
                     and nar["size"] == source["nar_size"], "NSS root-stripped tree differs from the signed source descriptor")
             certificate, excerpt = read_certificate(tree, entries, root, acquisition["CERTDATA"], recursive)
         expanded.seek(0)

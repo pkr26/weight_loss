@@ -1,9 +1,10 @@
 # NSS candidate source and certificate notice
 
 The declared NSS archive URL returned HTTP 301 to the exact matching
-archive path under Mozilla's GitHub repository. That URL redirected to
-codeload, which returned the 76,920,341-byte gzip archive with HTTP 200.
-Both acquisition rounds remain in the evidence.
+archive path under Mozilla's GitHub repository. The downloader checked
+the exact codeload repository and tag URL before following it. The
+76,920,341-byte gzip archive returned HTTP 200. Both acquisition rounds
+remain in the evidence.
 [Original request](initial-download-attempts.json) · [Completed route](download-attempts.json)
 
 The verifier checked the compressed snapshot, TAR framing and exact
@@ -16,7 +17,7 @@ Public License notice from lines 2–4 of `certdata.txt`.
 · [Signed source metadata](../P0-05-postgres-nss-source-recipe/README.md)
 
 The report SHA-256 is
-`9da1973104b1d72cfbb816ac2b75ded8fe8cfd8abc09a8e6d392a09dff528ab2`.
+`9647640cf7ec6733fe2f2c69d6d5b2c109741bb68d7848090aaf296a8e570848`.
 The notice archive SHA-256 is
 `20930a2ddc7967ca3ae6facdf8852f289d201187972c21f92c826c4c160708bc`.
 The source objects and notices describe the candidate recipe. Installed

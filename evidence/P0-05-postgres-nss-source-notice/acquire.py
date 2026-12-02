@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -21,6 +22,7 @@ SOURCE_NAR_BYTES = 190466784
 CERTDATA = "lib/ckfw/builtins/certdata.txt"
 NSS_ARCHIVE = "https://github.com/nss-dev/nss/archive/NSS_3_117_RTM.tar.gz"
 NSS_CANONICAL_ARCHIVE = "https://github.com/mozilla/nss/archive/NSS_3_117_RTM.tar.gz"
+NSS_CODELOAD_ARCHIVE = "https://codeload.github.com/mozilla/nss/tar.gz/refs/tags/NSS_3_117_RTM"
 
 
 def require(condition, message):
@@ -61,7 +63,44 @@ def target(evidence):
             "candidate_owner": trace["candidate_owner"], "signed_source_descriptor": output}
 
 
-def acquire(group, archives, recursive, transport):
+def download_canonical(archives, recursive, transport):
+    receipt = {"url": NSS_CANONICAL_ARCHIVE, "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+               "store_path": SOURCE_PATH, "deriver": SOURCE_RECIPE, "nar_sha256": SOURCE_SHA256}
+    redirects = []
+    expected = NSS_CANONICAL_ARCHIVE
+    with tempfile.TemporaryDirectory(dir=archives) as temporary:
+        body = Path(temporary) / "archive"
+        try:
+            result = transport["request"](expected, body)
+            status, size, effective, location = transport["transfer_fields"](result.stdout)
+            if (result.returncode == 0 and effective == expected and status in recursive["REDIRECT_STATUSES"]
+                    and location == NSS_CODELOAD_ARCHIVE):
+                redirects.append({"kind": "source_archive", "http_status": status})
+                expected = NSS_CODELOAD_ARCHIVE
+                body = Path(temporary) / "codeload"
+                result = transport["request"](expected, body)
+                status, size, effective, _ = transport["transfer_fields"](result.stdout)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            return {**receipt, "curl_exit": None, "http_status": None, "transfer_bytes": None, "remote_host": None,
+                    "effective_url": None, "redirects": redirects, "state": "transfer_unconfirmed",
+                    "transport_error": "process_timeout" if isinstance(error, subprocess.TimeoutExpired) else "launch_failed"}
+        host = transport["https_host"](effective) if effective is not None else None
+        receipt.update({"curl_exit": result.returncode, "http_status": status, "transfer_bytes": size, "remote_host": host,
+                        "effective_url": effective if effective == expected else None, "redirects": redirects})
+        if (result.returncode != 0 or status != 200 or effective != expected or not size
+                or size > transport["MAX_SOURCE"] or not body.is_file()):
+            return {**receipt, "state": "transfer_unconfirmed"}
+        with body.open("rb") as stream:
+            if os.fstat(stream.fileno()).st_size != size:
+                return {**receipt, "state": "transfer_unconfirmed"}
+            digest = transport["bounded_digest"](stream, size)
+        if digest is None:
+            return {**receipt, "state": "transfer_unconfirmed"}
+        os.link(body, archives / SOURCE_PATH.rsplit("/", 1)[1].split("-", 1)[0])
+    return {**receipt, "state": "archive_observed", "body_bytes": size, "body_sha256": digest}
+
+
+def acquire(archives, recursive, transport):
     initial = {"url": NSS_ARCHIVE, "observed_at_utc": datetime.now(timezone.utc).isoformat()}
     with tempfile.TemporaryDirectory(dir=archives) as temporary:
         try:
@@ -76,8 +115,7 @@ def acquire(group, archives, recursive, transport):
     if result.returncode != 0 or status != 301 or effective != NSS_ARCHIVE or location != NSS_CANONICAL_ARCHIVE:
         return {**initial, "state": "transfer_unconfirmed"}, None
     initial.update({"recognized_destination": NSS_CANONICAL_ARCHIVE, "state": "repository_transfer_observed"})
-    canonical = {**group, "source": {**group["source"], "urls": [NSS_CANONICAL_ARCHIVE]}}
-    return initial, recursive["acquire"](SOURCE_PATH, canonical, archives, transport)
+    return initial, download_canonical(archives, recursive, transport)
 
 
 def main():
@@ -86,12 +124,12 @@ def main():
     args = parser.parse_args()
     evidence = Path(__file__).resolve().parents[1]
     try:
-        group = target(evidence)
+        target(evidence)
         acquisition = acquisition_reader(evidence / "P0-05-postgres-advertised-recursive-notices" / "acquire.py")
         transport = acquisition["load_reviewed"](evidence / "P0-05-postgres-advertised-flat-notices" / "acquire.py", acquisition["FLAT_ACQUISITION"])
         version = transport["curl_version"]()
         args.archives.mkdir(mode=0o700)
-        initial, received = acquire(group, args.archives, acquisition, transport)
+        initial, received = acquire(args.archives, acquisition, transport)
         print(json.dumps({"source_recipe_report_sha256": SOURCE_REPORT, "curl_version": version, "original_request": initial,
                           "canonical_wrapper_request": received},
                          indent=2, sort_keys=True, allow_nan=False))
