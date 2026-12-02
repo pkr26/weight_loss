@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "confirmed_recipe_owner_paths": 41,
+    "git_diff_check_clean": true,
+    "match_counts": {
+      "nixos": {
+        "descriptor_present": 40,
+        "not_found": 21
+      },
+      "supabase": {
+        "not_found": 61
+      }
+    },
+    "negative_controls": {
+      "all_state_error_custody": "Cache response transport record differs",
+      "duplicate_output_descriptor": "Unexpected output descriptor or signer",
+      "registry_mismatch": "Output descriptor does not bind the image registry",
+      "signature_false": "Unexpected output descriptor or signer",
+      "wrong_recipe_suffix": "Unsupported advertised recipe path",
+      "wrong_request_authority": "Cache response belongs to a different request"
+    },
+    "offline_exact_sha256": "71284ca575753ae80252c46b5525958b678ab0b0a03e3eee099af392dd530b53",
+    "original_hints": 65,
+    "published_owner_paths": 62,
+    "recipes": 61,
+    "reused_wire_admission_checks": 124,
+    "signed_report_role_controls": {
+      "accepted_original_recipe_groups": 61,
+      "negative_cases": {
+        "moved_nixos_control_substitute_valid_store_path": "Unexpected output descriptor or signer",
+        "moved_supabase_control_substitute_valid_store_path": "Unexpected output descriptor or signer",
+        "nixos_control_wrong_registry_state": "Output descriptor control scope differs",
+        "nonboolean_positive_control": "Output descriptor scope differs",
+        "signed_report_pin_rejects_modification_before_decode": "Changed reviewed cache survey input",
+        "signed_report_signer_field_mismatch": "Unexpected output descriptor or signer",
+        "supabase_control_wrong_registry_state": "Output descriptor control scope differs",
+        "truthy_integer_signature_flag": "Unexpected output descriptor or signer",
+        "unknown_signer_alongside_real_primary": "Unexpected output descriptor or signer",
+        "unsorted_recognized_signer_inventory": "Unexpected output descriptor or signer",
+        "wrong_primary_known_alternate": "Unexpected output descriptor or signer"
+      },
+      "verified_original_double_signed_supabase_targets": 3
+    },
+    "signed_report_scope_guard_probe": {
+      "rejected": "Unexpected output descriptor or signer"
+    },
+    "successful_recipe_text_addresses": 40,
+    "transport_framing_chunked_supabase_misses": 61,
+    "unique_concrete_requests": 124
+  },
+  "component": "P0-05-postgres-advertised-recipe-cache",
+  "evidence_scope": [
+    "Offline replay of 124 historical descriptor responses.",
+    "The pinned report and exact signer and control roles bind grouping. Recipe hints remain unsigned observations carried alongside verified fingerprint evidence.",
+    "The reused output observer provides request and raw response custody; the recipe transport classification preserves the witnessed text content addresses.",
+    "Recipe bytes, source attribution and licensing remain separate verification work."
+  ],
+  "findings": [],
+  "git_tree": "9f83077a7b84580363c5c532ea0dbbc182d34682",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-recipe-cache-finalreview.lgumv7sG/exact-offline-replay.json",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-recipe-cache-review.j4htmQeL/independent-code-review.json",
+    "sha256": "7bfef7f131d41befceec88546698bac4d8e73f499da177e78f9beb2d6827ba82"
+  },
+  "reviewed_at_utc": "2026-12-02T03:38:37.620785+00:00",
+  "revision": "b281f3e5791a9ab76295b54c574148017c48f102",
+  "role": "independent_code_review",
+  "sha256": {
+    "discover.py": "f9822dcd3e750cbfddf6fd886b48d184d0d921028f3286c2bd2322cd568863f8",
+    "exact-offline-replay.json": "71284ca575753ae80252c46b5525958b678ab0b0a03e3eee099af392dd530b53",
+    "independent-checks.json": "9739b00d6ce791fdd62cf8c7dfed418d23659760605bc70ee65dab987378668e",
+    "observations.json.gz": "33951a42c7654351de5d974e62ff91951c29ec3f54caaaa2ad80f0bacdf81e9a",
+    "offline-replay.py": "280565e62f97b40b2ffafb556b96fbcc1ed6ce5a1d66ff5dfc55dfa21cef35a9",
+    "scope-controls.json": "2b8fd0e3ab1ca33be30ba8b129f469c8703058758076d829a8460673292252a4",
+    "scope-controls.py": "35d82010403fecc6c99e6fa303fcec443ab229c5ea435020c87bfb319355bf24"
+  },
+  "verdict": "GREEN"
+}

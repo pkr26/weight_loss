@@ -1,0 +1,147 @@
+{
+  "adversarial": {
+    "failed": [
+      {
+        "detail": "admitted",
+        "match": false,
+        "name": "targets exact scope wrong expected primary signer"
+      },
+      {
+        "detail": "admitted",
+        "match": false,
+        "name": "targets exact scope unrecognized verified signer"
+      },
+      {
+        "detail": "admitted",
+        "match": false,
+        "name": "targets exact scope wrong advertised control registry claim"
+      },
+      {
+        "detail": "admitted",
+        "match": false,
+        "name": "targets exact scope real control replaced by an in-image descriptor without hints"
+      }
+    ],
+    "passed": 36,
+    "total": 40
+  },
+  "archived_container_sha256": "33951a42c7654351de5d974e62ff91951c29ec3f54caaaa2ad80f0bacdf81e9a",
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-advertised-recipe-cache.md evidence",
+    "gzip -dc <exact observations.json.gz>",
+    "python3 -I -B -S <private>/independent.py <private> <independently verified prior signature receipt>",
+    "python3 -I -B -S <private>/cli-offline.py <private>",
+    "python3 -I -B -S <private>/controls.py <private>"
+  ],
+  "finding": "The reviewed, pinned receipt is sound. The direct target guard admits synthetic contradictory positive control identities or registry associations and permits absent expected or unrecognized signers.",
+  "implementation_sha256": "58d23f452377e870141e7919181126aa9f213de5158d62b5b3f7f0ef6caa9a39",
+  "independent_counts": {
+    "archive_receipt_sha256": "71284ca575753ae80252c46b5525958b678ab0b0a03e3eee099af392dd530b53",
+    "checks": [
+      "input signature report SHA and independent prior replay match exactly",
+      "exact earlier retained survey SHA and independent 133 signature witness match scope",
+      "full previously verified descriptor identifiers and protected signature proof aligned",
+      "two real old controls excluded, all 65 raw unsigned hint records preserved",
+      "61 distinct exact .drv paths and hash prefixes joined from 62 output paths",
+      "exact one recipe shares multiple owners, three tips each proven from both origin bodies",
+      "two controls followed by exact two-origin schedule without omitted or duplicate requests",
+      "all 124 exact retained complete bodies cross-checked with framing and raw contents",
+      "40 NixOS recipe text addresses bind 41 distinct hinted owner paths",
+      "all 82 truthful HTTP 404s preserved and both controls exact",
+      "no signature, recipe body or attribution claimed by this evidence"
+    ],
+    "corroborated_names": {
+      "/nix/store/7yd21750d8mfw2ycsp2fiifa4l4wsscp-xgcc-14.3.0-libgcc": "/nix/store/pjsi50dn4f3val9j9mar1s8isda9airi-xgcc-14.3.0.drv",
+      "/nix/store/fdy9f9amsb4c7qgvq5ifsk923p8sd3w5-libidn2-2.3.8": "/nix/store/cypym5sl2k2p370v0m6fhsdb80rdig0j-libidn2-2.3.8.drv",
+      "/nix/store/qmgi5gdgg4vf1lhshlwsr3i5hpsk8w4a-libunistring-1.4.1": "/nix/store/hpylw5cav8a6n5fg8hqcb1iwh3x3ifql-libunistring-1.4.1.drv"
+    },
+    "exact_outputs": 62,
+    "hints": 65,
+    "shared_recipe": [
+      [
+        "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv",
+        [
+          "/nix/store/b072105qs6av7xadbl69sn8xrqm09bgx-gcc-14.3.0-lib",
+          "/nix/store/nr3snpsrc4nb946zcacw8y9knryiw5zi-gcc-14.3.0-libgcc"
+        ]
+      ]
+    ],
+    "states": {
+      "nixos": {
+        "descriptor_present": 40,
+        "not_found": 21
+      },
+      "supabase": {
+        "not_found": 61
+      }
+    },
+    "transport_counts": {
+      "nixos 200 text/x-nix-narinfo 2 fixed": 41,
+      "nixos 404 text/plain 2 fixed": 21,
+      "supabase 200 text/x-nix-narinfo 1.1 fixed": 1,
+      "supabase 404 application/xml 1.1 chunked": 61
+    },
+    "unique_recipes": 61
+  },
+  "observations_uncompressed_sha256": "71284ca575753ae80252c46b5525958b678ab0b0a03e3eee099af392dd530b53",
+  "offline_cli": {
+    "archives_match_except_fresh_timestamp": true,
+    "entrypoint": "runpy exact __main__ parser with only curl subprocess boundary fixture",
+    "request_count": 124,
+    "returncode": 0
+  },
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/archived-observations.json",
+      "sha256": "71284ca575753ae80252c46b5525958b678ab0b0a03e3eee099af392dd530b53"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/independent-reconciliation.json",
+      "sha256": "f4a2a5fb0c8e632b48fba2e0b30304da08a200a7d8b0e4dd4feeceeb202a0401"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/independent.py",
+      "sha256": "39ecb422c6c714110146e34349a8e1e672f70000c93b8cc2d8475270e594f61a"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/independent.log",
+      "sha256": "a0cdba41a2af460834f310ed5e1732d1369a3351b85f52c9e81db5b2dae19735"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/cli-offline.py",
+      "sha256": "76abfce84a6ea4dc1134940e81e783b49184fdc495d342d37e156b3d671216d6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/cli-replayed.json",
+      "sha256": "566d1846424e259a92c32dbb0a1d68d9e002716d0ae2a64c368b766e0c971b4b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/cli-replayed-with-archived-timestamps.json",
+      "sha256": "71284ca575753ae80252c46b5525958b678ab0b0a03e3eee099af392dd530b53"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/cli.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/offline-cli-request-log.json",
+      "sha256": "81ac373d88b68b0fcd956164834ab39a8aa85f0d07685a30848e772f279cda54"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/controls.py",
+      "sha256": "f3660d1d4aa62597c2b83d98e068a1699190919ac23cb0b529d9fd30f50a21fa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/controls.json",
+      "sha256": "24e8c5082d690fda609ce58a73ae56b523a4d8c3667a45d95f05837c2e638cf3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recipe-cache-independent-d4af000.avACPRuv/controls.log",
+      "sha256": "43a61947a0363eaff29f462c7dcb001c3b838fdbc74045fae6d02d81226ed5aa"
+    }
+  ],
+  "revision": "d4af0007381ebc1d8fba1f0b2aa27ce420d99bd1",
+  "scope": "P0-05-postgres-advertised-recipe-cache",
+  "scope_limit": "Read-only offline response/body and recipe name discovery. No new requests, recipe content authentication, source or license attribution, live native reads or repository changes.",
+  "verdict": "RED"
+}
