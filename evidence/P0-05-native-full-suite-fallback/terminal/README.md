@@ -45,3 +45,11 @@ file. Raw sandbox confirmation records remain visible in the sealed
 observations.
 [Custody](custody.json) · [Primary XCTest file inventory](raw-xcresult-inventory.json.gz) ·
 [Packet checksums](SHA256SUMS) · [Task acceptance](../../../docs/tasks/P0-05-native-full-suite-fallback.md)
+
+Independent code review and testing were both green on exact revision
+`eace12133088ad7862bc5534e7d51db36954895c`. The tester passed 21 checks,
+including offline replay of all four terminal commands and validation
+of all 2,346 raw primary XCTest files. The engine cleaned its
+temporary confirmation and control XCResult bundles. The sealed
+observations retain their recorded commands and results.
+[Independent review](independent-review.json) · [Independent test](independent-test.json)
