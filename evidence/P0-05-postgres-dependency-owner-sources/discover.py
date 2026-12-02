@@ -131,9 +131,9 @@ def observations(rows, schedule, roles, response, cache, transport):
         role = roles.get(path, "positive_control")
         state = checked["state"]
         descriptor = checked.get("published_descriptor")
-        if role == "source_input_recipe" and row["state"] == "descriptor_present":
+        if role == "source_input_recipe" and state in {"descriptor_present", "descriptor_unrecognized"}:
             state, descriptor = "text_descriptor_unrecognized", None
-            if origin == "nixos":
+            if origin == "nixos" and row["state"] == "descriptor_present":
                 try:
                     descriptor = cache["decode_descriptor"](row, transport)
                 except (ValueError, KeyError):
