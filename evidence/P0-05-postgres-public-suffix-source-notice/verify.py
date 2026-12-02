@@ -39,7 +39,10 @@ def require(condition, message):
 
 
 def read_bytes(path, limit):
-    with path.open("rb") as file:
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, "rb") as file:
+        metadata = os.fstat(file.fileno())
+        require(stat.S_ISREG(metadata.st_mode) and metadata.st_size <= limit, f"Invalid evidence file {path.name}")
         raw = file.read(limit + 1)
     require(len(raw) <= limit, f"Evidence exceeds the size bound for {path.name}")
     return raw
@@ -104,6 +107,7 @@ def request(url, body, transport):
 def redirected(row, acquisition):
     return (row["url"] == row["effective_url"] == ORIGIN and type(row["curl_exit"]) is int and row["curl_exit"] == 0
             and type(row["http_status"]) is int and row["http_status"] in acquisition["REDIRECT_STATUSES"]
+            and type(row["transfer_bytes"]) is int and 0 <= row["transfer_bytes"] <= LIMIT
             and row["location"] == ARCHIVE_URL)
 
 
@@ -159,6 +163,7 @@ def validate(packet, acquisition, transport):
             require(row.keys() == keys and type(row["curl_exit"]) is int
                     and ((status is size is effective is location is None)
                          or (type(status) is int and 0 <= status <= 999 and type(size) is int and 0 <= size < 10**12
+                             and (row["curl_exit"] != 0 or size <= LIMIT)
                              and isinstance(effective, str) and transport["https_host"](effective) is not None and isinstance(location, str))),
                     "Invalid Public Suffix List transfer record")
     require((len(rows) == 2) == redirected(rows[0], acquisition)
@@ -233,6 +238,7 @@ def main():
         acquisition = reviewed(package / "acquire.py", GITHUB_ACQUIRE)
         route = reviewed(package / "verify.py", TREE_VERIFY)
         transport = reviewed(evidence / "P0-05-postgres-advertised-flat-notices" / "acquire.py", acquisition["FLAT_ACQUISITION"])
+        transport["MAX_SOURCE"] = min(transport["MAX_SOURCE"], LIMIT)
         limits = reviewed(evidence / "P0-05-postgres-advertised-flat-notices" / "verify.py", route["FLAT_VERIFY"])
         root = reviewed(evidence / "P0-05-postgres-recovered-recursive-notices" / "verify.py", acquisition["ROOT_RECIPE"])
         recursive = reviewed(evidence / "P0-05-postgres-recursive-source-notices" / "verify.py", root["RECURSIVE_TOOL"])
