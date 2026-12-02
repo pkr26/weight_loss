@@ -1,0 +1,59 @@
+{
+  "declared_origins": [
+    "mirror://gnu/gmp/gmp-6.3.0.tar.bz2",
+    "ftp://ftp.gmplib.org/pub/gmp-6.3.0/gmp-6.3.0.tar.bz2"
+  ],
+  "notices": [
+    {
+      "artifact_path": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb/gmp-6.3.0/COPYING",
+      "path": "gmp-6.3.0/COPYING",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "size": 35147
+    },
+    {
+      "artifact_path": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb/gmp-6.3.0/COPYING.LESSERv3",
+      "path": "gmp-6.3.0/COPYING.LESSERv3",
+      "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+      "size": 7639
+    }
+  ],
+  "observation_sha256": "6d4b56d1f58cffc80a2eed5655ebaa1ae45e3a0a005ae857d907217f6af1201a",
+  "previous_notice_archive_sha256": "b3e7af703c768e5957d8fb6154aa053b828928960d68512762ac10e3cbe09e6d",
+  "previous_owners": [
+    {
+      "id": "cf33966d842ab2dc",
+      "licenses": [],
+      "name": "gmp-with-cxx",
+      "store_path": "/nix/store/1qhz8fshzn41sk26pyvc30cpg7b837cf-gmp-with-cxx-6.3.0",
+      "version": "6.3.0"
+    }
+  ],
+  "previous_source_recipe": "/nix/store/z4x4wa4ahsc6xn40j847dsrnagxd41w0-gmp-6.3.0.tar.bz2.drv",
+  "previous_source_report_sha256": "ef47ecb0b062158bcc6d7f6754d05efd3c655703db8b17480e1521825c4b6693",
+  "recovered_owner": {
+    "deriver": "/nix/store/yafqq57asvxr8viyk2qw3rhv07lcqywb-gmp-with-cxx-6.3.0.drv",
+    "id": "97d3452c4b8727ce",
+    "name": "gmp-with-cxx",
+    "registered_nar_hash": "sha256:52a70c7df9fd9a93f1960ffaa493e5fac90e604ef68e23cea5c326e28c524dd1",
+    "store_path": "/nix/store/s48kpwzasghzwp1skd4mdrn5m52h54m7-gmp-with-cxx-6.3.0",
+    "version": "6.3.0"
+  },
+  "recovered_source_recipe": "/nix/store/k224p6ycqqcw5jad58yvw8arcdm0wa2d-gmp-6.3.0.tar.bz2.drv",
+  "recovered_source_recipe_sha256": "a8aacf7494e878f711c5ef758abb7938aebbc3504625826c1095991cc77e0bee",
+  "source": "/nix/store/n1djrrflvxnwdd735304l23r2qdnjrm6-gmp-6.3.0.tar.bz2",
+  "source_coordinate_report_sha256": "58b68fe3f4483b30c6d465b554d44d195eccf30f0d2dd9cdeb49a81449aadcfd",
+  "source_coordinate_status": "fixed_hash_without_safe_origin",
+  "source_sha256": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb",
+  "verified_https_observation": {
+    "body_bytes": 2643888,
+    "body_sha256": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb",
+    "content_type": "application/x-bzip2",
+    "curl_exit": 0,
+    "declared_url": "mirror://gnu/gmp/gmp-6.3.0.tar.bz2",
+    "http_status": 200,
+    "observed_at_utc": "2026-12-02T01:16:39.661913+00:00",
+    "redirect_count": 0,
+    "remote_host": "ftp.gnu.org",
+    "url": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.bz2"
+  }
+}
