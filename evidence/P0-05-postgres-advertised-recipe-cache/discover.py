@@ -11,6 +11,8 @@ import subprocess
 
 SIGNED_OUTPUTS = "5fc7f067962f746feaad317c1a3121205b60aa46d1d65fbd5ad93478f90931f1"
 SURVEY = "504bcac13db288755021b4347039561b51c2e0d899f6f475f1c835dde10687bd"
+PRIMARY_SIGNER = {"nixos": "cache.nixos.org-1", "supabase": "nix-postgres-artifacts"}
+CONTROL_REGISTRY = {"nixos": None, "supabase": True}
 
 
 def require(condition, message):
@@ -28,6 +30,7 @@ def reviewed_reader(path):
 
 def targets(report, transport):
     paths = transport["STORE_PATH"]
+    controls = {(origin, path) for origin, (_, path) in transport["ORIGINS"].items()}
     grouped = defaultdict(lambda: defaultdict(list))
     selected = report["descriptors"]
     require(len(selected) == 130 and sum(row["positive_control"] is True for row in selected) == 2,
@@ -35,12 +38,17 @@ def targets(report, transport):
     observed = set()
     for row in selected:
         origin, output = row["origin"], row["store_path"]
-        require((origin, output) not in observed and row["id"] == f"{origin}:{output}"
+        key = (origin, output)
+        signatures = row["verified_signatures"]
+        require(key not in observed and row["id"] == f"{origin}:{output}"
                 and origin in transport["ORIGINS"] and paths.fullmatch(output)
-                and type(row["positive_control"]) is bool and row["verified_signatures"]
-                and all(flag is True for flag in row["verified_signatures"].values()), "Unexpected output descriptor")
-        observed.add((origin, output))
+                and row["positive_control"] is (key in controls)
+                and PRIMARY_SIGNER[origin] in signatures and signatures.keys() <= set(PRIMARY_SIGNER.values())
+                and row["signers"] == sorted(signatures) and all(flag is True for flag in signatures.values()),
+                "Unexpected output descriptor or signer")
+        observed.add(key)
         if row["positive_control"]:
+            require(row["image_registry_matches"] is CONTROL_REGISTRY[origin], "Output descriptor control scope differs")
             continue
         require(row["image_registry_matches"] is True, "Output descriptor does not bind the image registry")
         hint = row["published_deriver_hint"]
@@ -49,7 +57,7 @@ def targets(report, transport):
             grouped[hint][output].append(origin)
     outputs = [output for by_output in grouped.values() for output in by_output]
     records = sum(len(origins) for by_output in grouped.values() for origins in by_output.values())
-    require(len(grouped) == len({paths.fullmatch(path)[1] for path in grouped}) == 61
+    require(controls <= observed and len(grouped) == len({paths.fullmatch(path)[1] for path in grouped}) == 61
             and len(outputs) == len(set(outputs)) == 62 and records == 65,
             "Advertised recipe inventory differs")
     return {path: {output: sorted(origins) for output, origins in sorted(owners.items())}
