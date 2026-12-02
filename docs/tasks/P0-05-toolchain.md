@@ -14,7 +14,7 @@
 Reproduce the environment check, record available and missing tools without treating
 Command Line Tools as Xcode, and enforce the user's phase sequence and mutation
 kill rate strictly greater than 95%. The full P0-05 package remains open until
-native SDKs, exact dependency/CI locks and bootstrap evidence exist.
+native SDKs, exact dependency/CI locks and verified compatibility exist.
 
 ## Read first
 
@@ -53,9 +53,17 @@ outside the repository and cleaned. There is no store/API migration.
 
 ## Open items
 
-Full Xcode, iPhone/watch SDKs and simctl are unavailable as of the actual check.
-Toolchain, native prototype, authenticated navigation and representative-user
-accessibility evidence block P0. O002/O003/O004/O009/O015 qualified review and
+The December 2 reference host has full Xcode 27.2 build 27B52 and completed
+native simulator evidence. D022 still requires verified CI availability,
+exact locks and compatibility. P0-05 requires applicable license/SBOM
+triage and transitive review under SEC-033. The retained OCI signature
+and recursive Nix source investigations have their recorded bounded
+scope. Each outstanding licensing issue must identify the dependency,
+actual use, available evidence and applicable obligation. Reproducible
+signed release evidence and final security review are due at P10.
+Production bootstrap and build CI are owned by P1-06. Representative-user
+and applicable simulator accessibility evidence remain open at P0-06.
+O002/O003/O004/O009/O015 qualified review and
 provider/device gates remain required at their named later phases.
 
 ## Integration

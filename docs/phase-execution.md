@@ -39,6 +39,32 @@ verification each require their own evidence.
 
 ## Qualifying the whole phase
 
+P0-05 requires verified local and CI toolchain availability, exact pins,
+compatibility, and the applicable license/SBOM triage and transitive
+review. D022 and architecture section 2 govern environment evidence.
+The manual hosted Apple workflow is an available verification method.
+Equivalent verifiable evidence for the selected exact CI environment
+can meet the same requirement. Missing push authentication leaves local
+P0 implementation available.
+
+SEC-033 governs dependency locks, owners, update paths and review.
+Record each unresolved license issue against the actual dependency,
+use and applicable obligation. OCI publisher-signature discovery and
+recursive Nix build/patch/source reconstruction retain their bounded
+investigation scope. Additional proof methods become phase requirements
+only when an applicable specification or dependency obligation requires
+them. P1-06 owns production build/CI checks. P10 verifies signed release
+reproduction and final security review, including closure of the known
+exploitable critical/high findings required before release.
+[Toolchain contract](architecture.md) · [Supply-chain control](security-and-privacy.md#sec-033--review-and-pin-the-supply-chain)
+
+P0-06 retains the actual moderated findings required by Q-UX-01 and
+Q-UX-02, including at least six target participants, accessibility input, five
+of six completing each critical task unassisted and every participant
+finding End. The protocol records consent and reviewed findings before
+phase advancement. D045 defers physical-device execution to P10-03.
+[Quality requirements](quality-and-testing.md) · [Study protocol](reviews/P0-06-prototype-protocol.md)
+
 The gate supports Python AST component reports and the mixed-v1 phase report.
 P0-05 owns qualification of the complete Python, Swift and browser map scope.
 The reviewed phase plan pins component inventories. P0's phase status points to the

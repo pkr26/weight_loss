@@ -19,5 +19,8 @@ remain pending. The P1 production CI and app build retain their own scope.
 December 1 authenticated reads by the lead and `/root/p0_audit` confirmed
 that Actions is enabled, the remote has zero registered workflows, and
 the qualification path returns HTTP 404 on the default branch `main`.
-Hosted verification still requires an authorized remote workflow and an
-actual job result.
+This proof method needs an authorized remote workflow and an actual job
+result. D022 requires evidence for the selected CI environment's exact
+image, toolchain availability and compatibility. Evidence from another
+verifiable execution of that exact environment can satisfy the same
+requirement. Missing push authentication leaves local P0 work available.

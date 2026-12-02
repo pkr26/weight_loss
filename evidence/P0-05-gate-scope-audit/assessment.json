@@ -1,0 +1,89 @@
+{
+  "phase": "P0",
+  "baseline": "ee1908c027539211835d4062d41a6e92c77b250f",
+  "due_requirements": [
+    {
+      "requirement": "Verified local and selected CI environment availability, exact pins and compatibility.",
+      "sources": [
+        "docs/decisions.md",
+        "docs/architecture.md",
+        "docs/backlog.json"
+      ],
+      "state": "CI environment evidence remains pending. Local native observations are independently verified."
+    },
+    {
+      "requirement": "Dependency locks, applicable licenses, SBOM triage, transitive review, owners and update paths.",
+      "sources": [
+        "docs/security-and-privacy.md",
+        "docs/backlog.json"
+      ],
+      "state": "Applicable development-image triage remains open. Unknown source/build/publisher facts remain unverified."
+    },
+    {
+      "requirement": "Actual moderated study with at least six target users and the specified critical-task and End criteria.",
+      "sources": [
+        "docs/quality-and-testing.md",
+        "docs/quality-and-testing.md",
+        "docs/reviews/P0-06-prototype-protocol.md",
+        "docs/decisions.md"
+      ],
+      "original_source_commit": "43d46e1",
+      "state": "Actual consent and reviewed participant findings are unavailable."
+    },
+    {
+      "requirement": "Complete independently qualified phase inventory with a mutation kill rate strictly greater than 95%.",
+      "sources": [
+        "docs/decisions.md",
+        "docs/phase-execution.md",
+        "docs/backlog.json"
+      ],
+      "state": "Complete phase evidence and approval remain pending."
+    }
+  ],
+  "proof_method_scope": [
+    {
+      "method": "Manual hosted Apple qualification workflow",
+      "introduced_by": "2bf947e",
+      "source": "docs/handoffs/P0-05-hosted-apple-workflow.md",
+      "conclusion": "An available proof method. Equivalent verifiable evidence for the same exact CI environment may satisfy D022. Missing push authentication leaves local P0 work available."
+    },
+    {
+      "method": "Public OCI publisher artifact discovery",
+      "introduced_by": "7d1ff6e",
+      "source": "docs/handoffs/P0-05-oci-signature-discovery.md",
+      "conclusion": "A bounded investigation with unverified publisher signatures. A universal OCI publisher signature requirement does not appear in canonical P0 acceptance."
+    },
+    {
+      "method": "Nix output cache and recursive source/build investigations",
+      "introduced_by": "887e5c9",
+      "sources": [
+        "docs/handoffs/P0-05-postgres-output-cache-signatures.md",
+        "docs/security-and-privacy.md"
+      ],
+      "conclusion": "The 125 paths are observed scope. Their signed fields do not prove source, build, patches or linked notices. Exhaustive reconstruction is an investigation method, while applicable dependency license and transitive obligations remain required."
+    }
+  ],
+  "later_due": [
+    {
+      "scope": "Production build and CI checks",
+      "package": "P1-06",
+      "source": "docs/implementation-plan.md"
+    },
+    {
+      "scope": "Signed release reproduction and final SEC-033 review, with required serious-finding closure before release.",
+      "package": "P10-02",
+      "source": "docs/security-and-privacy.md"
+    },
+    {
+      "scope": "Actual physical-device checks",
+      "package": "P10-03",
+      "decision": "D045",
+      "source": "docs/deferred-device-verification.md"
+    }
+  ],
+  "package_states_changed": false,
+  "product_requirements_verified": 0,
+  "phase_scope_complete": false,
+  "phase_admissions": 0,
+  "phase_score": null
+}

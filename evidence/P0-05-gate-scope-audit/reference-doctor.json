@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "scope": "toolchain_only",
+  "passed": false,
+  "tools": [
+    {
+      "id": "xcode",
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "expected": "Xcode 27.2\nBuild version 27B52",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "Xcode 27.2\nBuild version 27B52"
+    },
+    {
+      "id": "swift",
+      "command": [
+        "swift",
+        "--version"
+      ],
+      "expected": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0"
+    },
+    {
+      "id": "iphoneos_sdk",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-version"
+      ],
+      "expected": "27.2",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "27.2"
+    },
+    {
+      "id": "iphonesimulator_sdk",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "expected": "27.2",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "27.2"
+    },
+    {
+      "id": "watchos_sdk",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "watchos",
+        "--show-sdk-version"
+      ],
+      "expected": "27.2",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "27.2"
+    },
+    {
+      "id": "watchsimulator_sdk",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "watchsimulator",
+        "--show-sdk-version"
+      ],
+      "expected": "27.2",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "27.2"
+    },
+    {
+      "id": "simulator_runtimes",
+      "command": [
+        "xcrun",
+        "simctl",
+        "list",
+        "runtimes"
+      ],
+      "expected": "== Runtimes ==\niOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2\niOS 27.2 (27.2 - 24B91016s) - com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "== Runtimes ==\niOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2\niOS 27.2 (27.2 - 24B91016s) - com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4"
+    },
+    {
+      "id": "xcodegen",
+      "command": [
+        "xcodegen",
+        "--version"
+      ],
+      "expected": "Version: 2.46.0",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "Version: 2.46.0"
+    },
+    {
+      "id": "swiftlint",
+      "command": [
+        "swiftlint",
+        "version"
+      ],
+      "expected": "0.65.1",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "0.65.1"
+    },
+    {
+      "id": "swiftformat",
+      "command": [
+        "swiftformat",
+        "--version"
+      ],
+      "expected": "0.64.7",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "0.64.7"
+    },
+    {
+      "id": "deno",
+      "command": [
+        "deno",
+        "--version"
+      ],
+      "expected": "deno 2.9.8 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "deno 2.9.8 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3"
+    },
+    {
+      "id": "supabase",
+      "command": [
+        "supabase",
+        "--version"
+      ],
+      "expected": "2.118.0",
+      "state": "passed",
+      "exit_code": 0,
+      "output": "2.118.0"
+    }
+  ],
+  "unresolved_locks": [
+    "Verify the selected CI environment's exact image, toolchain availability and compatibility under D022.",
+    "Complete applicable development-image license and SBOM triage and transitive review under SEC-033."
+  ]
+}
