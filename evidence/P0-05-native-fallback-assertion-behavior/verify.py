@@ -5,6 +5,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import subprocess
 import tarfile
 from types import ModuleType
@@ -21,6 +22,7 @@ EXPORTS = "c8e1ba274b709ef53cb67733f1ffb3fdaeb8b4c3898b6c507aa7b11d1be796c8"
 FAILURE = "failed - Expected hittable identity review action: study.identity.confirm"
 CLEANUP_FAILURE = "failed - Visible study-only receipt cleanup did not confirm reset"
 FOLLOW_ON_ERROR = 'failed: caught error: "unavailable"'
+CONTROL_PRODUCTS = "prd_402bf7ac4120860a4dcd"
 
 
 def require(condition, message):
@@ -50,7 +52,12 @@ def selector_free_command(provenance, run, project, identifier, workspace_kind):
     command = run["command"]
     workspace = Path(command["workingDirectory"])
     args = command["arguments"]
-    require(len(args) == 9 and workspace.parent == project / ".mutantkit" / "sandboxes"
+    require(workspace_kind in {"primary", "product"}
+            and len(args) == 9 and project.is_absolute() and ".." not in project.parts
+            and workspace.is_absolute() and ".." not in workspace.parts
+            and str(workspace) == command["workingDirectory"]
+            and re.fullmatch(r"sbx_[0-9a-f]{20}" if workspace_kind == "primary" else r"prd_[0-9a-f]{20}", workspace.name)
+            and workspace.parent == project / ".mutantkit" / "sandboxes"
             and command["executable"] == "/usr/bin/xcodebuild" and command["environmentOverrides"] == {},
             "Whole-suite XCTest command context differs")
     products = workspace / ".mutantkit/DerivedData/Build/Products" if workspace_kind == "primary" else workspace
@@ -73,11 +80,12 @@ def test_counts(run, names):
             and run["isBatchAttributedTimeout"] is False and summary["failingTests"] == names)
 
 
-def confirmation(provenance, row, raw, project, names):
+def confirmation(provenance, row, raw, project, names, identifiers):
     item, = raw["confirmations"]
     repeat = item["run"]
     control = item["baselineControl"]
     clean = control["run"]
+    _, primary_device = selector_free_command(provenance, raw["test"]["run"], project, IDENTIFIER, "primary")
     repeated_path, repeated_device = selector_free_command(provenance, repeat, project, IDENTIFIER, "product")
     clean_id = Path(clean["command"]["arguments"][6]).stem
     control_path, clean_device = selector_free_command(provenance, clean, project, clean_id, "product")
@@ -85,7 +93,9 @@ def confirmation(provenance, row, raw, project, names):
             and item["originalFailingTests"] == names and test_counts(repeat, names) and test_counts(clean, [])
             and row["testSummary"] == repeat["summary"]
             and repeated_path.name == provenance.mutant_products(IDENTIFIER)
-            and clean_id == IDENTIFIER and control_path != repeated_path
+            and repeated_device == clean_device == primary_device
+            and clean_id == IDENTIFIER and control_path.name == CONTROL_PRODUCTS
+            and control_path.name not in {provenance.mutant_products(identifier) for identifier in identifiers}
             and control["method"] == "unmutatedBuildProducts" and control["selectedTests"] == [],
             "Named retest and whole-suite pristine control differ")
     require(row["evidence"]["assertionKillConfirmation"] == {
@@ -98,6 +108,25 @@ def confirmation(provenance, row, raw, project, names):
             "pristine_control_passes": 29, "repeat_destination": repeated_device, "control_destination": clean_device,
             "repeat_test_duration_seconds": repeat["summary"]["durationSeconds"],
             "repeat_declared_bundle": repeat["resultArtifactPath"], "control_declared_bundle": clean["resultArtifactPath"]}
+
+
+def expected_traces(test_lines, method):
+    method_start = test_lines.index(f"    func {method}() throws {{")
+    method_end = test_lines.index("    }", method_start)
+    body = test_lines[method_start:method_end]
+    reset_line = method_start + body.index("        try resetStudy(app)") + 1
+    defer_line = method_start + body.index("        defer { finishStudy(app) }") + 1
+    caller = f"NavigationStudyUITests.{method}()"
+    cleanup = "$defer #1 () in " + caller
+    tap = "NavigationStudyUITests.tapIdentityAction(_:in:)"
+    reset = "NavigationStudyUITests.resetStudy(_:)"
+    finish = "NavigationStudyUITests.finishStudy(_:)"
+    return [
+        [(953, FAILURE), (953, tap), (873, reset), (reset_line, caller)],
+        [(953, FAILURE), (953, tap), (873, reset), (891, finish), (defer_line, cleanup)],
+        [(892, CLEANUP_FAILURE), (892, finish), (defer_line, cleanup)],
+        [(954, FOLLOW_ON_ERROR), (954, tap), (873, reset), (891, finish), (defer_line, cleanup)],
+    ]
 
 
 def assertions(provenance, exports, row, workspace, device, stock, test_lines, primary_duration):
@@ -143,7 +172,11 @@ def assertions(provenance, exports, row, workspace, device, stock, test_lines, p
     for path, content in details.items():
         result = json.loads(content)
         url = result["testIdentifierURL"]
+        method = url.removeprefix(provenance.TEST_URL).rsplit("/", 1)[-1]
+        short_identifier = "NavigationStudyUITests/" + method + "()"
         require(url in failed_urls and url not in observed and result["testResult"] == "Failed"
+                and result["testName"] == listed[url]["name"] == method + "()"
+                and result["testIdentifier"] == listed[url]["nodeIdentifier"] == short_identifier
                 and [device_info["deviceId"] for device_info in result["devices"]] == [device],
                 "A failed method detail does not correspond to the primary suite")
         failures = [node for node in provenance.nodes(result) if node.get("nodeType") == "Test Case Run"
@@ -157,12 +190,13 @@ def assertions(provenance, exports, row, workspace, device, stock, test_lines, p
         for failure in failures:
             frames = [provenance.source_frame(node, workspace, test_lines) for node in
                       [failure] + [child for child in failure["children"] if child["nodeType"] == "Source Code Reference"]]
-            expected_first_line = {FAILURE: 953, CLEANUP_FAILURE: 892, FOLLOW_ON_ERROR: 954}[failure["name"]]
-            require(frames[0]["line"] == expected_first_line, "Frozen XCTest failure site differs")
             frame_groups.append(frames)
-        direct = [frames for frames in frame_groups if frames[0]["name"] == FAILURE
-                  and [frame["line"] for frame in frames[1:3]] == [953, 873] and len(frames) == 4
-                  and frames[-1]["name"] == "NavigationStudyUITests." + result["testName"]]
+        expected = expected_traces(test_lines, method)
+        actual = [[(frame["line"], frame["name"]) for frame in frames] for frames in frame_groups]
+        require(Counter(map(tuple, actual)) == Counter(map(tuple, expected)),
+                "The direct, cleanup and follow-on XCTest source traces differ")
+        direct = [frames for frames in frame_groups
+                  if [(frame["line"], frame["name"]) for frame in frames] == expected[0]]
         direct_assertion, = direct
         require(direct_assertion[-1]["frozen_source_text"] == "try resetStudy(app)",
                 "The direct failed test frame is not the study reset action")
@@ -220,7 +254,7 @@ def verify(repository, evidence):
     primary_duration = primary["summary"]["durationSeconds"]
     methods = assertions(provenance, exports, row, workspace, device, stock,
                          files[provenance.TEST_SOURCE].decode().splitlines(), primary_duration)
-    retest = confirmation(provenance, row, raw, project, names)
+    retest = confirmation(provenance, row, raw, project, names, [candidate["id"] for candidate in plan["mutations"]])
     references = {}
     for path, line_numbers in (
         (point["file"], (39, 40, 228, 229, 236, 237, 312, 313)),
