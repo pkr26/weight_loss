@@ -1,0 +1,292 @@
+{
+  "agent": "/root/execution_review",
+  "component": "P0-05-postgres-dependency-owner-sources",
+  "controls": {
+    "descriptor_and_transport": {
+      "authentic_nixos_flat_descriptor": {
+        "descriptor_nonempty": true,
+        "raw_body_sha256": "85614dbc1ee6f52dfbe510c2cae00cf957633b72c01af0c0d9dce330487221a9",
+        "raw_state": "descriptor_unrecognized",
+        "state": "flat_descriptor_unverified"
+      },
+      "authentic_nixos_recursive_descriptor": {
+        "descriptor_nonempty": true,
+        "raw_body_sha256": "df475f951ebe857a7d169ed529476ea390e96f64b9fe080afe8c083d1552ab73",
+        "raw_state": "descriptor_present",
+        "state": "descriptor_present"
+      },
+      "authentic_nixos_text_descriptor": {
+        "descriptor_nonempty": true,
+        "raw_body_sha256": "5d44b2a8a6c09466c02495678bd6386d086cb35783e2b86289cd172ccb699fe9",
+        "raw_state": "descriptor_present",
+        "state": "text_descriptor_unverified"
+      },
+      "bad_body_hash": {
+        "error": "Cache response transport record differs"
+      },
+      "bad_request_scope": {
+        "error": "Cache response belongs to a different request"
+      },
+      "flat_content_address_rebinds_to_other_hash": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "d1c25171fcfefce63eb59f0f5de1e5fe6a9f88476929f0293e7a44c057799843",
+        "raw_state": "descriptor_unrecognized",
+        "state": "descriptor_unrecognized"
+      },
+      "nixos_child_http_403": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "4c1ead515d8e40c757ed6771fcfdad7b929e792e88ad026783e01797ed93d044",
+        "raw_state": "access_denied",
+        "state": "access_denied"
+      },
+      "nixos_child_http_404": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "4c1ead515d8e40c757ed6771fcfdad7b929e792e88ad026783e01797ed93d044",
+        "raw_state": "not_found",
+        "state": "not_found"
+      },
+      "nixos_child_http_429": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "4c1ead515d8e40c757ed6771fcfdad7b929e792e88ad026783e01797ed93d044",
+        "raw_state": "rate_limited",
+        "state": "rate_limited"
+      },
+      "nixos_child_http_500": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "4c1ead515d8e40c757ed6771fcfdad7b929e792e88ad026783e01797ed93d044",
+        "raw_state": "http_error",
+        "state": "http_error"
+      },
+      "nixos_child_invalid_framing": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": null,
+        "raw_state": "transport_unconfirmed",
+        "state": "transport_unconfirmed"
+      },
+      "nixos_flat_duplicate_content_address": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "cad3befdb593a405ccefb423c6ca51dd09cf0cc068a0ebda127c84f998791af3",
+        "raw_state": "descriptor_unrecognized",
+        "state": "descriptor_unrecognized"
+      },
+      "nixos_flat_with_references": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "d7d8e2989de083c82bd6bd5accc570d992dff93db26debfd3f744f42e3e470ef",
+        "raw_state": "descriptor_unrecognized",
+        "state": "descriptor_unrecognized"
+      },
+      "nixos_ordinary_no_text_content_address": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "a49aa2287a431b61f082c622a77c2c85aa5eca248b25c1e56287f93057bb4108",
+        "raw_state": "descriptor_present",
+        "state": "text_descriptor_unrecognized"
+      },
+      "nixos_zstd_ordinary_does_not_identify_expected_text_recipe": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "760a9fa2cad9e866e0e39fe22cf3f161366dce2172de9e971a386827b4808911",
+        "raw_state": "descriptor_unrecognized",
+        "state": "text_descriptor_unrecognized"
+      },
+      "process_failure": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": null,
+        "raw_state": "transport_unconfirmed",
+        "state": "transport_unconfirmed"
+      },
+      "recursive_content_address_rebinds_to_other_hash": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "6392e1d9e4d48f1bfff52d32ba2e4ebb4183d1bc4d7deffbe0cc9b388aef516c",
+        "raw_state": "descriptor_present",
+        "state": "descriptor_unrecognized"
+      },
+      "status_403_nonempty": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "933d333e874ba1ef5a2d2b40d4d4318bb61b63c997eeaf3a6168f22f748e3803",
+        "raw_state": "access_denied",
+        "state": "access_denied"
+      },
+      "status_404_nonempty": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "933d333e874ba1ef5a2d2b40d4d4318bb61b63c997eeaf3a6168f22f748e3803",
+        "raw_state": "not_found",
+        "state": "not_found"
+      },
+      "status_429_nonempty": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "933d333e874ba1ef5a2d2b40d4d4318bb61b63c997eeaf3a6168f22f748e3803",
+        "raw_state": "rate_limited",
+        "state": "rate_limited"
+      },
+      "status_500_nonempty": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "933d333e874ba1ef5a2d2b40d4d4318bb61b63c997eeaf3a6168f22f748e3803",
+        "raw_state": "http_error",
+        "state": "http_error"
+      },
+      "supabase_child_http_403": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "4c1ead515d8e40c757ed6771fcfdad7b929e792e88ad026783e01797ed93d044",
+        "raw_state": "access_denied",
+        "state": "access_denied"
+      },
+      "supabase_child_http_404": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "4c1ead515d8e40c757ed6771fcfdad7b929e792e88ad026783e01797ed93d044",
+        "raw_state": "not_found",
+        "state": "not_found"
+      },
+      "supabase_child_http_429": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "4c1ead515d8e40c757ed6771fcfdad7b929e792e88ad026783e01797ed93d044",
+        "raw_state": "rate_limited",
+        "state": "rate_limited"
+      },
+      "supabase_child_http_500": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "4c1ead515d8e40c757ed6771fcfdad7b929e792e88ad026783e01797ed93d044",
+        "raw_state": "http_error",
+        "state": "http_error"
+      },
+      "supabase_child_invalid_framing": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": null,
+        "raw_state": "transport_unconfirmed",
+        "state": "transport_unconfirmed"
+      },
+      "supabase_nixos_signer_text_structure": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "5d44b2a8a6c09466c02495678bd6386d086cb35783e2b86289cd172ccb699fe9",
+        "raw_state": "descriptor_present",
+        "state": "text_descriptor_unrecognized"
+      },
+      "supabase_ordinary_no_text_content_address": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "a49aa2287a431b61f082c622a77c2c85aa5eca248b25c1e56287f93057bb4108",
+        "raw_state": "descriptor_present",
+        "state": "text_descriptor_unrecognized"
+      },
+      "supabase_zstd_ordinary_does_not_identify_expected_text_recipe": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "760a9fa2cad9e866e0e39fe22cf3f161366dce2172de9e971a386827b4808911",
+        "raw_state": "descriptor_unrecognized",
+        "state": "text_descriptor_unrecognized"
+      },
+      "wrong_content_range": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": null,
+        "raw_state": "transport_unconfirmed",
+        "state": "transport_unconfirmed"
+      },
+      "wrong_content_type": {
+        "descriptor_nonempty": false,
+        "raw_body_sha256": "85614dbc1ee6f52dfbe510c2cae00cf957633b72c01af0c0d9dce330487221a9",
+        "raw_state": "descriptor_unrecognized",
+        "state": "descriptor_unrecognized"
+      }
+    },
+    "offline_deep_receipt": {
+      "bytes": 3001,
+      "exit": 1,
+      "stderr": "maximum recursion depth exceeded while decoding a JSON array from a unicode string",
+      "stdout_bytes": 0,
+      "traceback": false
+    },
+    "trace_negatives": {
+      "changed_declared_source_attr_even_when_raw_repinned": "Dependency output, authenticated source input or store scope differs",
+      "changed_parent_input_label_even_when_raw_repinned": "Dependency output, authenticated source input or store scope differs",
+      "changed_registry_hash": "Selected dependency owner differs from locked registry",
+      "child_suddenly_in_prior_cache": "Dependency output, authenticated source input or store scope differs",
+      "expected_child_missing_from_signed_refs": "Dependency output, authenticated source input or store scope differs",
+      "owner_absent_from_image": "Selected dependency owner differs from locked registry",
+      "wrong_owner_output": "Dependency output, authenticated source input or store scope differs",
+      "wrong_parent_platform": "Dependency output, authenticated source input or store scope differs",
+      "wrong_parent_raw_byte_count": "Dependency output, authenticated source input or store scope differs",
+      "wrong_registered_deriver": "Selected dependency owner differs from locked registry"
+    }
+  },
+  "exact_full_cli_replay_matches_report": true,
+  "findings": [],
+  "git_tree": "622fa430999d3bdcec32fc29d48002ac6f5e3157",
+  "independent_proof": {
+    "actual_exact_schedule": 18,
+    "exact_body_hash_and_size_reproduced": 18,
+    "keyutils_flat_content_address_reconstructed_store_path": true,
+    "owner_recipe_edges": {
+      "62fed51f6e127fdc": {
+        "child": "/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv",
+        "declared_output": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+        "name": "libxml2",
+        "output": "out",
+        "parent_hash": "ffc93a031f8fb365188667c63dfc41f712c028166777f9ff6c7f37760390eb8b",
+        "signed_reference_count": 11
+      },
+      "6debaed174a64cc3": {
+        "child": "/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv",
+        "declared_output": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+        "name": "zstd",
+        "output": "out",
+        "parent_hash": "b27e2d0bedff2002f5c18fd1b45958c64e42aefa7c720ebb35810f234fa65a0a",
+        "signed_reference_count": 10
+      },
+      "92cb55d5c28753a6": {
+        "child": "/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv",
+        "declared_output": "/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source",
+        "name": "publicsuffix-list-0",
+        "output": "out",
+        "parent_hash": "ee802f679e89a1b278e295e80e553f7d972a509c2726f0bdc66a65e42bc0fe1a",
+        "signed_reference_count": 5
+      },
+      "d957cefd2915936d": {
+        "child": "/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv",
+        "declared_output": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+        "name": "keyutils",
+        "output": "lib",
+        "parent_hash": "927f2547e25b43152a433c48e9ed8737efa002bc98229d34ea54c21244ec1355",
+        "signed_reference_count": 9
+      }
+    },
+    "state_counts": {
+      "nixos/declared_source_path/descriptor_present": 3,
+      "nixos/declared_source_path/flat_descriptor_unverified": 1,
+      "nixos/positive_control/descriptor_present": 1,
+      "nixos/source_input_recipe/text_descriptor_unverified": 4,
+      "supabase/declared_source_path/not_found": 4,
+      "supabase/positive_control/descriptor_present": 1,
+      "supabase/source_input_recipe/not_found": 4
+    }
+  },
+  "prior_reviews": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-dependency-owner-sources-review.aEs1NRtP/independent-code-review.json",
+      "sha256": "8acf9a8fe36e66b4f8be9806371989689be3aeb4c65eea08af91ceb1327d0d43"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-dependency-owner-sources-final-review.lw10t2mw/independent-code-review.json",
+      "sha256": "b4a23c71911122ca54c26fbe7596a637a529e6bea4e4d75460fdde17c9a29b1d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-dependency-owner-sources-final-review.lw10t2mw/independent-code-review-supplement.json",
+      "sha256": "690bb63d6a7524b2058ca7f068893f65ee88cebe45a2819ee164fe36bc0db5c8"
+    }
+  ],
+  "review_artifacts_sha256": {
+    "deep-receipt.json": "98ba95d50797aa344a32182ad1e03706625429100bf3ba23859fff64db6cff6d",
+    "deep.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "deep.stderr": "8b661c729adcd7bfbd11c346ba818c2294c21751248b49445a3bb8b6c0bdcd07",
+    "deep.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "descriptor-controls.json": "12f90237e7c7ac91d212d41d562e55d637095cd8bedfcea08ee458096e5de006",
+    "descriptor-controls.py": "b8bb846a20ce82d83a27d5f4d4dc162d1dccfda2dd1a90f9c8632b7e264503f8",
+    "evidence/P0-05-postgres-dependency-owner-sources/README.md": "526a89d32db263c60a347f63d076e3759b0e7cfd81cb4279cdbc5805d0329ffc",
+    "evidence/P0-05-postgres-dependency-owner-sources/discover.py": "94b2e19d6d22106f02ec7c6d9d1ce165e6cecc1ef00c7cca18c3c65f1db7f307",
+    "evidence/P0-05-postgres-dependency-owner-sources/observations.json": "a007460db3a00b4d4ef668c05f114c564935b135cf57135167ca68d58885546d",
+    "independent-proof.json": "55d196a5e380f045cd4dd5365cf1fe8f3421fb329bd000da629a5557db1363b7",
+    "independent-proof.py": "6a2110c0c9814865687f5c5bc0bc20f68b8542f199dd28b2619f25ea17e9ea48",
+    "replay.json": "a007460db3a00b4d4ef668c05f114c564935b135cf57135167ca68d58885546d",
+    "trace-controls.json": "af4fbb5b9e3120e7c320ed71e88c5ea4ed1917f7a48f17bf7fa615a922a95e14"
+  },
+  "revision": "83fd815da92aa6df83b8bafe5247ff1acc1cb6e2",
+  "role": "independent_code_review",
+  "scope": "Observational exact image, authenticated parent recipe terms, candidate source paths, and 18 cache response records. Child recipe bytes, published signature validation for this relationship, fetched source objects and installed source attribution remain open.",
+  "utc": "2026-12-02T05:55:16+00:00",
+  "verdict": "GREEN"
+}

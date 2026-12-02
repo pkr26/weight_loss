@@ -1,0 +1,100 @@
+{
+  "agent": "/root/execution_review",
+  "component": "P0-05-postgres-dependency-owner-sources",
+  "exact_full_cli_replay_matches_report": true,
+  "findings": [
+    {
+      "detail": "An ordinary Supabase xz HTTP 200 descriptor bound to the requested .drv path, with no text CA at all, is elevated to text_descriptor_unverified while published_descriptor is null. The synthetic control reproduced this from the actual Supabase positive control. The eight actual Supabase target responses remain correctly classified as 404.",
+      "id": "CHILD-TEXT-DESCRIPTOR-CLASSIFICATION",
+      "lines": [
+        117,
+        124
+      ]
+    },
+    {
+      "detail": "A syntactically canonical but unrelated flat hash is accepted for the locked Keyutils StorePath, even though the CA can independently derive the actual flat path and the mutation cannot. The actual Keyutils flat descriptor derives the exact path.",
+      "id": "FIXED-NARINFO-ADDRESS-IDENTITY",
+      "lines": [
+        99,
+        106
+      ]
+    },
+    {
+      "detail": "A 3001-byte nested malformed offline response produces status 1 and empty stdout but an uncaught RecursionError traceback because the CLI omits this exception.",
+      "id": "OFFLINE-RECEIPT-NESTING",
+      "lines": [
+        176,
+        179,
+        207
+      ]
+    }
+  ],
+  "git_tree": "38cac4e646009818e771552bd2292e6f7c15da44",
+  "independent_proof": {
+    "actual_exact_schedule": 18,
+    "exact_body_hash_and_size_reproduced": 18,
+    "keyutils_flat_content_address_reconstructed_store_path": true,
+    "owner_recipe_edges": {
+      "62fed51f6e127fdc": {
+        "child": "/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv",
+        "declared_output": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+        "name": "libxml2",
+        "output": "out",
+        "parent_hash": "ffc93a031f8fb365188667c63dfc41f712c028166777f9ff6c7f37760390eb8b",
+        "signed_reference_count": 11
+      },
+      "6debaed174a64cc3": {
+        "child": "/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv",
+        "declared_output": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+        "name": "zstd",
+        "output": "out",
+        "parent_hash": "b27e2d0bedff2002f5c18fd1b45958c64e42aefa7c720ebb35810f234fa65a0a",
+        "signed_reference_count": 10
+      },
+      "92cb55d5c28753a6": {
+        "child": "/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv",
+        "declared_output": "/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source",
+        "name": "publicsuffix-list-0",
+        "output": "out",
+        "parent_hash": "ee802f679e89a1b278e295e80e553f7d972a509c2726f0bdc66a65e42bc0fe1a",
+        "signed_reference_count": 5
+      },
+      "d957cefd2915936d": {
+        "child": "/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv",
+        "declared_output": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+        "name": "keyutils",
+        "output": "lib",
+        "parent_hash": "927f2547e25b43152a433c48e9ed8737efa002bc98229d34ea54c21244ec1355",
+        "signed_reference_count": 9
+      }
+    },
+    "state_counts": {
+      "nixos/declared_source_path/descriptor_present": 3,
+      "nixos/declared_source_path/flat_descriptor_unverified": 1,
+      "nixos/positive_control/descriptor_present": 1,
+      "nixos/source_input_recipe/text_descriptor_unverified": 4,
+      "supabase/declared_source_path/not_found": 4,
+      "supabase/positive_control/descriptor_present": 1,
+      "supabase/source_input_recipe/not_found": 4
+    }
+  },
+  "review_artifacts_sha256": {
+    "deep-receipt.json": "98ba95d50797aa344a32182ad1e03706625429100bf3ba23859fff64db6cff6d",
+    "deep.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "deep.stderr": "c4fbcc191eeec1c9fd91d7d0fb4e4a61037217a271f44f38ebda7a77cb993f23",
+    "deep.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/P0-05-postgres-dependency-owner-sources/README.md": "dbade4e764fb7a8c4c82f03f1d637a77752fcef535b74015bc53ff796a078924",
+    "evidence/P0-05-postgres-dependency-owner-sources/discover.py": "c62a9cea9dac9fcc1e16b7f7b795e8546c9aa03a3c5f353dce8ab69035d5e594",
+    "evidence/P0-05-postgres-dependency-owner-sources/observations.json": "a007460db3a00b4d4ef668c05f114c564935b135cf57135167ca68d58885546d",
+    "independent-proof.json": "55d196a5e380f045cd4dd5365cf1fe8f3421fb329bd000da629a5557db1363b7",
+    "independent-proof.py": "c300e8194b1c45a4c15c1b3d877fd5e1966fbd4896c604f5479be60d631e4515",
+    "observation-controls.json": "a1dd276e6aee9ae5fd4dd9c6762e7b68ec2d8ed42aa6253c4389635cd9c10d85",
+    "observation-controls.py": "7efb517c913cc07db0528f1bc24b74d096e29b236639cd0a7d50587d6549b114",
+    "replay.json": "a007460db3a00b4d4ef668c05f114c564935b135cf57135167ca68d58885546d"
+  },
+  "revision": "449c304e775844d888ff7ace7451eef08c85e11a",
+  "role": "independent_code_review",
+  "scope": "Observational exact images, authenticated parent recipe terms, fixed source paths, and exact 18 cache response records. Child recipe bytes, published signatures for this relationship, fetched source objects and installed source attribution are unclaimed.",
+  "utc": "2026-12-02T05:52:06+00:00",
+  "verdict": "RED"
+}

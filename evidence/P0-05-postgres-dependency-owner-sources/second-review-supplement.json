@@ -1,0 +1,32 @@
+{
+  "additional_finding": "A requested child .drv older raw classification may be descriptor_unrecognized for a structurally ordinary zstd descriptor. The generic checked parser recovers descriptor_present. The text-role branch selects only raw descriptor_present and then admits the ordinary descriptor as a published child receipt. Independently reproduced for both cache origins. Authentic earlier 18 responses and fixed canonical path checks are unchanged.",
+  "agent": "/root/execution_review",
+  "artifacts_sha256": {
+    "supplemental-descriptor-controls.json": "a8bde20644a559ab4f1a511dcb1ae6b27238e2690926819197f9319442a9110a",
+    "supplemental-descriptor-controls.py": "189e7d8262f92764808ef9cb2166c3a6ae486e68e3a228f6e6ee08afa48ee84a"
+  },
+  "component": "P0-05-postgres-dependency-owner-sources",
+  "controls": {
+    "nixos_zstd_ordinary_does_not_identify_expected_text_recipe": {
+      "descriptor_nonempty": true,
+      "raw_body_sha256": "760a9fa2cad9e866e0e39fe22cf3f161366dce2172de9e971a386827b4808911",
+      "raw_state": "descriptor_unrecognized",
+      "state": "descriptor_present"
+    },
+    "supabase_zstd_ordinary_does_not_identify_expected_text_recipe": {
+      "descriptor_nonempty": true,
+      "raw_body_sha256": "760a9fa2cad9e866e0e39fe22cf3f161366dce2172de9e971a386827b4808911",
+      "raw_state": "descriptor_unrecognized",
+      "state": "descriptor_present"
+    }
+  },
+  "git_tree": "859d33ca52f811e78f6ccf9d475551acfc6231d9",
+  "prior_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-dependency-owner-sources-final-review.lw10t2mw/independent-code-review.json",
+    "sha256": "b4a23c71911122ca54c26fbe7596a637a529e6bea4e4d75460fdde17c9a29b1d"
+  },
+  "revision": "e3989708b81b5c9a813db29a89897420fd864f26",
+  "role": "independent_code_review",
+  "utc": "2026-12-02T05:54:18+00:00",
+  "verdict": "RED"
+}
