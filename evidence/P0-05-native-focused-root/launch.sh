@@ -38,6 +38,7 @@ if [[ $# == 2 ]]; then exit 0; fi
 
 test "$0" = "$run/launch.sh"
 cmp "$run/launch.sh" "$scope/launch.sh"
+mkdir -m 700 "$run/launch-owner"
 
 engine_pid=
 capture_pid=
@@ -58,6 +59,7 @@ cleanup() {
     if (( original_exit == 0 && cleanup_exit != 0 )); then exit 1; fi
 }
 trap cleanup EXIT
+printf '%s\n' "$$" > "$run/launch-owner/pid.txt"
 
 xcrun simctl boot "$seed" > "$run/seed-boot.log" 2>&1
 xcrun simctl bootstatus "$seed" -b > "$run/seed-bootstatus.log" 2>&1
