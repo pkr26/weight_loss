@@ -84,7 +84,9 @@ def extend_corpus(previous, added, registry, image_paths, earlier, direct_rows):
             and earlier["present_uninspected_direct_dependencies"] == []
             and not additions & (previous.keys() | registry.keys() | image_paths)
             and sum(map(len, expectations.values())) == 243
-            and all(values == direct_rows[path]["candidate_owners"] for path, values in expectations.items()),
+            and all(values == direct_rows[path]["candidate_owners"] for path, values in expectations.items())
+            and all(row["state"] == "recipe_verified" and row["recipe_bytes"] == len(added[path])
+                    and row["recipe_sha256"] == sha256(added[path]).hexdigest() for path, row in direct_rows.items()),
             "Verified direct dependency union differs")
     return previous | added
 
