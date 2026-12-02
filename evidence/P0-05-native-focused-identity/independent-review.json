@@ -1,0 +1,51 @@
+{
+  "actual_focus_test_or_launch": false,
+  "admitted_mutant_outcomes": 0,
+  "base_revision": "dadf80541beb75776b5563b00fb5e7ee73613887",
+  "bindings": {
+    "final_readme_sha256": "3e01ace807b309fdbfd02a51d558f37062e78ea0ce48dcdbb17121547e1ffda0",
+    "normalized_equivalent_files": {
+      "capture.py": "f52190f738cebc25e1e1abc21727d4567723154ccbf60d75792261c01726542b",
+      "launch.sh": "6de03258cbac6b7d9fb2d7ac49ba74586e95c94e40fe9a992f42007aa7c2d6c2",
+      "mutantkit.yml": "ef06cd4d38827cf15802fbd02b2d09ba5a6950101acaa7460f091d08118e513d"
+    },
+    "read_only_dry_stdout_sha256": "ebef4dc0d1aef17c14bcdb9666ff492e2eca98dab802cfd5d2dfe71581528454",
+    "reconciliation_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-identity-code-review.vu0Ju3Kj/reconciliation.json",
+    "reconciliation_sha256": "f852c7d555ef83a90d531c6c7c8262603c3e4fa4d8448e5353613c1938b27ad2",
+    "verification_source_sha256": "72401e88adeb56d6286463c2501b3d7eefcb7ad7a62597bf715e33d0b285b660"
+  },
+  "exact_revision": "1fc7d1cf54167154903b4e9cadafca03da5f2be6",
+  "findings": [],
+  "frozen_revision": "20575840daedb99fd160d3f7749888261ead332a",
+  "frozen_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "phase_score": null,
+  "prepared_seed": {
+    "id": "39551023-CC38-4DFE-93AD-70A2CE873CD3",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "state": "Shutdown"
+  },
+  "previous_documentation_finding": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-identity-code-review.vu0Ju3Kj/initial-review.json",
+    "sha256": "cf112ba7ae9d048c0c6044689c7a3490bd457d8385a0cbaa68b293a15281ddfc"
+  },
+  "prior_full_suite_outcome": "flaky",
+  "prior_selected_suite_outcome": "survived",
+  "prior_selected_suite_pass_count": 14,
+  "prior_selection_included_current_method": true,
+  "role": "independent code reviewer",
+  "scope": [
+    "evidence/P0-05-native-focused-identity/",
+    "docs/tasks/P0-05-native-focused-identity.md",
+    "docs/backlog.json",
+    "docs/status.json"
+  ],
+  "scope_limit": "Preflight review only. No actual mutation, app build, simulator state changes, or phase admission on this review.",
+  "verdict": "GREEN",
+  "verified": [
+    "Exact final diff only distinguishes the earlier selected-suite survivor from the full-suite flaky result. Reconciled both against original sealed results, including 14 selected passing methods and the selector-free full fallback invocation.",
+    "Normalized only the declared scope, seed, plan, point, selector and associated digest substitutions. The identity launcher and capture are byte-identical to the independently reviewed focused-root flow after these data substitutions. The configuration changes only owned seed and existing method.",
+    "Confirmed all 32 exact prepared input hashes, the 22-file frozen Git subtree, all 67 point identities, three discovery source hashes, and the exact one-point projected plan.",
+    "Read the selected existing case and independently recomputed the frozen false-to-true splice at confirmIdentityClear line 48. The case has an initial shared reset and later explicit Confirm, History, cleared draft, and reopened review checks. The later causal interpretation requires actual source frames.",
+    "Ran exact Bash syntax and real read-only dry checks. The prepared owned iPhone 17e remained Shutdown on iOS 27.2. Status and backlog register the earlier exact paired focused-root approvals and preserve zero phase admission."
+  ]
+}

@@ -19,3 +19,12 @@ archives. The projected plan contains one of the unchanged 67
 discovered points. No phase outcome is admitted by preflight.
 [Configuration](mutantkit.yml) · [Full inventory](full-plan.json) ·
 [Projected plan](plan.json) · [Verification](plan-verification.json)
+
+Independent code review and testing were both green on exact preflight
+revision `1fc7d1cf54167154903b4e9cadafca03da5f2be6`. The separate
+checks matched all frozen files and points, the one existing method
+and the source mutation. The launcher and capture logic preserve the
+earlier verified guard and ownership behavior. The simulator remained
+shut down during preflight.
+[Review](independent-review.json) · [Test](independent-test.json) ·
+[Initial review](initial-review.json) · [Initial test](initial-test.json)

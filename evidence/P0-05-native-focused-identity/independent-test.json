@@ -1,0 +1,84 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "/root/native_audit",
+  "app_builds": 0,
+  "checks": {
+    "byte_exact_root_snapshot_after_data_normalization": true,
+    "capture_sha256": "f52190f738cebc25e1e1abc21727d4567723154ccbf60d75792261c01726542b",
+    "exact_old_outcomes": [
+      "survived",
+      "flaky"
+    ],
+    "files_in_mutation_plan": 3,
+    "fresh_unchanged_mutation_points": 67,
+    "genuine_dry_exit": 0,
+    "genuine_wrong_roster_fixture": {
+      "actual_archived_stock_pass": "testRootFocusRequestsFollowTheSheetAndReviewLifecycle",
+      "expected_method": "testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview",
+      "new_marker_cases": {
+        "exact new selected test": {
+          "accepted": true
+        },
+        "old mutation in new selector": {
+          "accepted": false
+        },
+        "old selector in new bundle": {
+          "accepted": false
+        },
+        "same selected method loses selector": {
+          "accepted": false
+        }
+      },
+      "real_reexport_sha256": {
+        "summary": "c56c68b9d016196e1354a661d2e94f6f3edef4fda466613e8dfaf78863c28756",
+        "tests": "db1a4b2477a9e07c5eb1f4af6126ca6004e2d876423e6d3b9511e7278fc401c9"
+      },
+      "result": "The baseline method roster differs",
+      "synthetic_process_table_only": true
+    },
+    "launch_script_sha256": "6de03258cbac6b7d9fb2d7ac49ba74586e95c94e40fe9a992f42007aa7c2d6c2",
+    "mutant": "mut_e693b770de5dc684",
+    "pinned_input_files_count": 32,
+    "point_byte_range": [
+      1525,
+      1530
+    ],
+    "point_frozen_line": 48,
+    "point_mutated_source_sha256": "23b939d1d181e05eb859e12de8958f16b5e18ce0c131bf8fc4c17752a42343ef",
+    "recreated_exact_frozen_source_tar": true,
+    "relevant_frozen_test_lines": {
+      "803": "try resetStudy(app)",
+      "811": "try tapIdentityAction(\"study.identity.confirm\", in: app)",
+      "812": "try openStudyURL(\"history\")",
+      "813": "XCTAssertTrue(app.navigationBars[\"History\"].waitForExistence(timeout: 5),",
+      "820": "XCTAssertNotEqual(field.value as? String, \"synthetic before clear\", \"The cleared draft must not return\")",
+      "822": "try tapStudyIdentityClear(in: app)",
+      "823": "try tapIdentityAction(\"study.identity.cancel\", in: app)"
+    },
+    "root_final_bound_verdict_sha256": "d51b6cc031651ad25cf0075636745b83a73761edfa9ef6aa6f28c2ac8b039bfb",
+    "runtime": "27.2/24B8117",
+    "seed": {
+      "dataPath": "/Users/tim/Library/Developer/CoreSimulator/Devices/39551023-CC38-4DFE-93AD-70A2CE873CD3/data",
+      "dataPathSize": 18337792,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17e",
+      "isAvailable": true,
+      "logPath": "/Users/tim/Library/Logs/CoreSimulator/39551023-CC38-4DFE-93AD-70A2CE873CD3",
+      "name": "P0 Focused Identity rmfg53zm",
+      "state": "Shutdown",
+      "udid": "39551023-CC38-4DFE-93AD-70A2CE873CD3"
+    },
+    "selector": "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testConfirmedIdentityClearAllowsSubsequentStudyLinkAndReview",
+    "skipped_points": 0,
+    "unique_source_files": 22
+  },
+  "engine_runs": 0,
+  "findings": [],
+  "original_run_writes": false,
+  "phase_score": null,
+  "repo_writes": false,
+  "revision": "1fc7d1cf54167154903b4e9cadafca03da5f2be6",
+  "role": "independent tester",
+  "scope": "P0-05 focused identity mutation preflight",
+  "simulator_launches": 0,
+  "verdict": "GREEN"
+}
