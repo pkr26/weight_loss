@@ -1,0 +1,81 @@
+{
+  "checks": {
+    "complete_historical_transport_rows": 254,
+    "exact_offline_sha256": "957a5fb4753dc38fbd92cea08ba7b94dfc8c7c6dfb45e14c7f6de3909cf438dd",
+    "git_diff_check_clean": true,
+    "link_count_controls": {
+      "add_existing_dependency_association": {
+        "links": 244,
+        "outcome": "accepted",
+        "unique_paths": 126
+      },
+      "added_path": "/nix/store/0biajn30xmnysc7i6ml4v51zw5fp2car-source.drv",
+      "changed_owner": "066da1314640025c",
+      "original": {
+        "links": 243,
+        "outcome": "accepted",
+        "unique_paths": 126
+      },
+      "remove_shared_association": {
+        "links": 242,
+        "outcome": "accepted",
+        "unique_paths": 126
+      },
+      "removed_path": "/nix/store/0fa83gl8d3xfvzjpjrm3nxcp6kwg39fw-cmake-4.1.2.drv"
+    },
+    "negative_cases": {
+      "available_unsupported_mixed_with_absent": "Reviewed unresolved direct dependency scope differs",
+      "claimed_registered_deriver": "Unresolved candidate owner differs",
+      "contradictory_http_miss_refused": "Cache response transport record differs",
+      "duplicate_owner_dependency": "Unresolved candidate owner differs",
+      "inactive_owner": "Unresolved candidate owner differs",
+      "partial_scope_falsely_complete": "Unresolved candidate owner differs",
+      "truthy_nonboolean_owner": "Unresolved candidate owner differs",
+      "wrong_cache_authority_refused": "Cache response belongs to a different request"
+    },
+    "retained_advertised_parent_count": 40,
+    "retained_dependency_count": 126,
+    "retained_link_count": 243,
+    "retained_owner_count": 41,
+    "state_counts": {
+      "nixos": {
+        "descriptor_present": 126
+      },
+      "supabase": {
+        "not_found": 126
+      }
+    },
+    "supabase_chunked_misses": 126,
+    "text_content_address_responses": 126
+  },
+  "component": "P0-05-postgres-advertised-dependency-cache",
+  "evidence_scope": [
+    "Offline archived survey matched the active unresolved owner scope.",
+    "Recipe descriptors, errors and HTTP misses are published observations. Signatures, body authenticity, source and licenses require separate validation."
+  ],
+  "findings": [
+    {
+      "detail": "The target helper preserves only coverage by unique path, allowing omission or addition of a shared owner\u2192recipe association while both the 126-path set and owner roster remain the same. Direct controls on actual owner data produced accepted 242- and 244-link plans. The immutable source pin protects the real archived workflow and the historical replay has exactly 243.",
+      "file": "evidence/P0-05-postgres-advertised-dependency-cache/discover.py",
+      "lines": [
+        46,
+        54
+      ]
+    }
+  ],
+  "git_tree": "4f0fbdd6d72f524a01270f78bf15ca3756b14680",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-dependency-cache-review.7iRBgkNK/offline-replay.json",
+  "reviewed_at_utc": "2026-12-02T04:00:46.577539+00:00",
+  "revision": "f2bc69c2eb7afb9f7b727df314389daebd46cea2",
+  "role": "independent_code_review",
+  "sha256": {
+    "discover.py": "f68c63b75513403136fa81ded4ec2fe98fbed3b6c5263d79b03c90f05a29d433",
+    "independent-checks.json": "27554ae193a55a06d7a239a8715fb0c54dab3e0a83f79cc50463a34dd2dd16a5",
+    "link-count-probe.json": "6c48988f86b892e045a1cfdcf7cf86bc3d37bc6ac89dd9331c646320200004b3",
+    "link-count-probe.py": "d5b8832174f4454edde4361ada2addb5c6b72f336d291a82965b4bc8837eb21f",
+    "observations.json.gz": "8d99bd6436a2aa923dd47e1c356af541d4f3b037fafca3a10369b579eab145d9",
+    "offline-replay.json": "957a5fb4753dc38fbd92cea08ba7b94dfc8c7c6dfb45e14c7f6de3909cf438dd",
+    "offline-replay.py": "3ff03540319d11fa0301320b2aa57e04804cb2e093191ca6c41279aa8fd96905"
+  },
+  "verdict": "RED"
+}

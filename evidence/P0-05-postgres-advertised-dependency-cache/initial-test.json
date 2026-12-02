@@ -1,0 +1,140 @@
+{
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-advertised-dependency-cache.md evidence",
+    "gzip -dc <exact observations.json.gz> > <private>/archived-observations.json",
+    "python3 -I -B -S <private>/independent.py <private> <previous independent source coordinate proof>",
+    "python3 -I -B -S <private>/cli-offline.py <private>",
+    "python3 -I -B -S <private>/normalize-cli.py <private>",
+    "python3 -I -B -S <private>/controls.py <private>"
+  ],
+  "discover_sha256": "f68c63b75513403136fa81ded4ec2fe98fbed3b6c5263d79b03c90f05a29d433",
+  "exact_cli": {
+    "complete_body_count": 254,
+    "request_count": 254,
+    "returncode": 0,
+    "run_mode": "real CLI parser + subprocess curl fixture",
+    "verified_schedule_byte_identity_after_archived_timestamps": true
+  },
+  "finding": "Inert target helpers accepted 242 or 244 links when the same 126 paths remained present and accepted changed dependency membership at the same total for two owners of one shared recipe. The pinned actual retained evidence and CLI replay passed.",
+  "focused_controls": {
+    "failed": [
+      {
+        "detail": "accepted",
+        "match": false,
+        "name": "scope one omitted repeated owner link still leaves 126 distinct"
+      },
+      {
+        "detail": "accepted",
+        "match": false,
+        "name": "scope one extra repeated owner link still leaves 126 distinct"
+      },
+      {
+        "detail": "accepted",
+        "match": false,
+        "name": "scope shared recipe diverges at same exact 243 total and 126 distinct"
+      }
+    ],
+    "passed": 38,
+    "total": 41
+  },
+  "independent_actual": {
+    "actual_counts": {
+      "nixos": {
+        "descriptor_present": 126
+      },
+      "supabase": {
+        "not_found": 126
+      }
+    },
+    "checks": [
+      "prior source coordinate pin and independent image rebuild agree exactly",
+      "41 scoped active candidate owners, all registered NULL, no present uninspected paths",
+      "full exact request scope 126 unique paths and prefixes, 243 links, 41 outputs, 40 source candidates",
+      "two exact control paths plus 2x126 exact request URLs in order and unique",
+      "all 254 complete retained response hashes, media and framed lengths exactly verified",
+      "all 126 NixOS exact text descriptors and S3 NoSuchKey 404s bind the same 126 canonical recipe paths",
+      "both positive controls preserve distinct path-specific HTTP 200 responses",
+      "untrusted publication body/CA remains metadata only without recipe or NAR admission"
+    ],
+    "framing": {
+      "nixos 200 2 text/x-nix-narinfo fixed": 127,
+      "supabase 200 1.1 text/x-nix-narinfo fixed": 1,
+      "supabase 404 1.1 application/xml chunked": 126
+    },
+    "link_count": 243,
+    "lookup_sha256": "957a5fb4753dc38fbd92cea08ba7b94dfc8c7c6dfb45e14c7f6de3909cf438dd",
+    "owner_count": 41,
+    "paths": 126,
+    "recipe_count": 40,
+    "scope_link_multiplicities": {
+      "1": 97,
+      "2": 17,
+      "20": 1,
+      "29": 2,
+      "3": 6,
+      "4": 1,
+      "5": 1,
+      "7": 1
+    }
+  },
+  "observations_container_sha256": "8d99bd6436a2aa923dd47e1c356af541d4f3b037fafca3a10369b579eab145d9",
+  "observations_uncompressed_sha256": "957a5fb4753dc38fbd92cea08ba7b94dfc8c7c6dfb45e14c7f6de3909cf438dd",
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/archived-observations.json",
+      "sha256": "957a5fb4753dc38fbd92cea08ba7b94dfc8c7c6dfb45e14c7f6de3909cf438dd"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/independent-reconciliation.json",
+      "sha256": "a45bc94bb11b548b099b6d4d22f01059c4c5391686ba793eb437cba4819be414"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/independent.py",
+      "sha256": "9db673b2e9f66f7e1286802eada721e8b58a05e93420a9b465680efb7084d571"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/independent.log",
+      "sha256": "7537420ee9cd4df76832a1a904a574ec9fe6372a961e8deaf8b5336115bef1e8"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/cli-offline.py",
+      "sha256": "30ccf763dec93935b17fc67888ada64f7085cc18f49870caf2439846b6c83992"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/cli-replayed.json",
+      "sha256": "0f85127a8dfaac5a04810ea5255e762af7bfabf46f1995b94f6c2b1cb47b5d6f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/cli-replayed-with-archived-timestamps.json",
+      "sha256": "957a5fb4753dc38fbd92cea08ba7b94dfc8c7c6dfb45e14c7f6de3909cf438dd"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/cli.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/offline-cli-request-log.json",
+      "sha256": "679af466b205ff9bc2fa2cc7cca3afc71fa274b94eb6316b5447aebb7c07d576"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/normalize-cli.py",
+      "sha256": "7dd3b19207e07b858ab951ef07d10adbbac75b3efd2c74d26eaf9b8589f384ff"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/controls.py",
+      "sha256": "21668538c0f39b2002f700f6634912bf727708306f8e7a8655cb2abd0147182e"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/controls.json",
+      "sha256": "1191b876f0ff587bcf26f11a9f148aae01828a27398b11cf43ffb45b8935d3ad"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-dependency-cache-independent-f2bc69c.kP7u1b24/controls.log",
+      "sha256": "a282130f968566ce5cf1500c977207450e4ccc5ce850297c2531e11c629d77ca"
+    }
+  ],
+  "revision": "f2bc69c2eb7afb9f7b727df314389daebd46cea2",
+  "scope": "P0-05-postgres-advertised-dependency-cache",
+  "scope_limit": "Offline bounded metadata lookup verification only. No repository edits, live network, signatures or recipe-object authenticity, source provenance, or license attribution.",
+  "verdict": "RED"
+}
