@@ -1,8 +1,10 @@
 # Full-suite fallback baseline binding
 
 Run the verifier after the owned engine and wrapper have closed and
-written both exit receipts. It replays the retained 29-method XCTest
-result, verifies the exact selector-free baseline commands and
+written both exit receipts. It checks the direct launcher identity and
+the active process list. It replays the retained 29-method XCTest
+result, verifies the exact selector-free baseline commands and measured
+test interval, and
 recomputes the pristine code fingerprint with the pinned MutantKit
 implementation. The captured product tree includes the clean clone's
 `.xctestrun`. The engine's digest covers product executable code.

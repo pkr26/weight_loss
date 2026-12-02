@@ -18,6 +18,7 @@ ORIGINAL = "P0-05-native-baseline-binding/bind-terminal-baseline.py"
 PRODUCT = "P0-05-native-product-digest/replay-product-digest.py"
 PINS = {
     f"{FALLBACK}/runtime.py": "b0dde220bd7d720e48a2a71c73fbe1aca8a533833e61b88db9436c47004cfaa5",
+    f"{FALLBACK}/launch.sh": "1e73f161a30161fbcd18b81935ebf8bb01be7f51810f52913acd95a345921a1c",
     TERMINAL: "4ebd93b40608ef12eeafd1ea64d915043b0e8e66d25dec45bfba9ba36f80ff0a",
     ORIGINAL: "b8bf2c28c681fe2f45ecefc08e11e8f810ccf20ee88e843b53f04dca49c3db71",
     PRODUCT: "23532bd811e69f5d45b284ddc78e13a05dfb11fd61c00168bb7bdad0be800492",
@@ -31,7 +32,7 @@ CAPTURE_INPUTS = (
 EXECUTION_INPUTS = (
     "exit.txt", "cleanup-exit.txt", "started-at.txt", "exited-at.txt", "wrapper-pid.txt",
     "engine-pid.txt", "baseline-capture-status.json", "remaining-seed-or-clones.json",
-    "campaign.log", "xcode-version.txt", "results.json", "runtime.py",
+    "campaign.log", "xcode-version.txt", "results.json", "runtime.py", "launch.sh", "launch-ready.json",
 )
 
 
@@ -60,6 +61,36 @@ def read_record(path, planner):
     return planner["json_record"](planner["read"](path))
 
 
+def require_wrapper_closed(root, terminal):
+    for name in ("exit.txt", "cleanup-exit.txt"):
+        terminal["exact_path"](root / name)
+    launcher = str(root / "launch.sh")
+    commands = subprocess.check_output(["/bin/ps", "-ww", "-Ao", "pid=,command="], text=True, timeout=10)
+    script = re.compile(r"(?<!\S)" + re.escape(launcher) + r"(?=\s|$)")
+    for line in commands.splitlines():
+        fields = line.split(maxsplit=2)
+        if len(fields) < 2:
+            continue
+        is_wrapper = (len(fields) == 3 and Path(fields[1]).name in {"bash", "sh", "zsh"}
+                      and script.search(fields[2]) is not None)
+        require(fields[1] != launcher and not is_wrapper, "The fallback wrapper is still active")
+
+
+def verify_launcher(root, selection, planner, before, product):
+    ready = read_record(root / "launch-ready.json", planner)
+    seed = ready["seed"]
+    require(before["runtime.py"] == PINS[f"{FALLBACK}/runtime.py"] and before["launch.sh"] == PINS[f"{FALLBACK}/launch.sh"]
+            and json.loads(planner["read"](root / "remaining-seed-or-clones.json")) == []
+            and planner["read"](root / "xcode-version.txt").decode() == product["XCODE_VERSION"]
+            and ready["state"] == "launch_inputs_verified" and ready["plan_id"] == selection["plan_id"]
+            and ready["work_unit_id"] == selection["work_unit_id"] and ready["ordered_ids"] == selection["ordered_ids"]
+            and type(ready["checked_methods"]) is int and ready["checked_methods"] == 29
+            and seed["udid"] == selection["seed"] and seed["state"] == "Booted" and seed["isAvailable"] is True
+            and seed["name"] == "P0 Full Suite Fallback " + root.name.rsplit(".", 1)[-1]
+            and seed["deviceTypeIdentifier"] == "com.apple.CoreSimulator.SimDeviceType.iPhone-17e",
+            "The fallback wrapper, launch readiness, cleanup or toolchain evidence differs")
+
+
 def verify_capture_status(root, selection, planner):
     status = read_record(root / "baseline-capture-status.json", planner)
     attempts = status["attempts"]
@@ -84,7 +115,7 @@ def verify_progress(root, snapshot, planner, runtime):
             and sum(int(value or b"0") for value in match.groups()[2:]) == 1,
             "The terminal log lacks valid first-candidate progress")
     prefix = log[:match.end()]
-    require(len(re.findall(rb"^mutants \[[0-9]+/8\] ", prefix, re.MULTILINE)) == 1,
+    require(len(re.findall(rb"^mutants \[", prefix, re.MULTILINE)) == 1,
             "Unexpected earlier candidate progress in the retained prefix")
     record = snapshot["progress_receipt"]
     expected = {"engine_pid": int(pid), "completed_candidates_at_marker": 1,
@@ -165,6 +196,7 @@ def verify_run_manifest(root, report, plan, selection, unit, target, planner, or
     require(valid_seconds(total) and valid_seconds(test) and valid_seconds(baseline["buildDurationSeconds"])
             and baseline["testCommand"]["durationSeconds"] <= test <= total
             and baseline["buildCommand"]["durationSeconds"] <= baseline["buildDurationSeconds"] <= total
+            and math.fsum((baseline["buildDurationSeconds"], test)) <= math.nextafter(total, math.inf)
             and baseline.get("profilingDurationSeconds") is None and baseline.get("coverageReused") is None,
             "The retained run does not describe a selector-free baseline without coverage")
     timeout = min(max(total * 3 + 120, 1320), 2400)
@@ -204,7 +236,7 @@ def replay_result(folder, staging, snapshot, methods, root, runtime, capture, wi
     observed = summary["finishTime"] - summary["startTime"]
     require(roster == snapshot["passed_method_ids"] and device == snapshot["device"]
             and start <= summary["startTime"] < summary["finishTime"] <= finish
-            and observed <= baseline["testDurationSeconds"],
+            and observed <= baseline["testCommand"]["durationSeconds"] <= baseline["testDurationSeconds"],
             "The raw XCTest roster, simulator or time interval differs")
     return bundle, tree, roster
 
@@ -233,6 +265,7 @@ def bind(run, archive, kit):
     require(run.is_dir() and run.resolve(strict=True) == run, "Use a direct fallback directory")
     terminal_api = reviewed(TERMINAL)
     # The terminal reader requires both launcher exit receipts before accessing engine files.
+    require_wrapper_closed(run, terminal_api)
     terminal = terminal_api["open_terminal_run"](run)
     require(terminal.exit_code == terminal.cleanup_exit == 0, "The fallback did not close with successful cleanup")
     runtime_api = reviewed(f"{FALLBACK}/runtime.py")
@@ -240,10 +273,7 @@ def bind(run, archive, kit):
     originals = reviewed(ORIGINAL)
     product = reviewed(PRODUCT)
     before = hash_files(run, EXECUTION_INPUTS + CAPTURE_INPUTS, capture)
-    require(before["runtime.py"] == PINS[f"{FALLBACK}/runtime.py"]
-            and json.loads(planner["read"](run / "remaining-seed-or-clones.json")) == []
-            and planner["read"](run / "xcode-version.txt").decode() == product["XCODE_VERSION"],
-            "The fallback wrapper, cleanup or toolchain evidence differs")
+    verify_launcher(run, selection, planner, before, product)
     attempts = verify_capture_status(run, selection, planner)
     attempt_files = (f"baseline-capture-{attempts}.json", f"baseline-capture-{attempts}.stderr")
     attempt_hashes = hash_files(run, attempt_files, capture)
