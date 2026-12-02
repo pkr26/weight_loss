@@ -4295,6 +4295,7 @@
         "evidence/P0-05-postgres-cached-recipes/independent-test.json",
         "evidence/P0-05-postgres-cached-source-coordinates/independent-test.json",
         "evidence/P0-05-postgres-missing-dependencies/independent-test.json",
+        "evidence/P0-05-postgres-cached-dependencies/independent-test.json",
         "evidence/P0-05-native-current-preflight/terminal/terminal-reconciliation.json",
         "evidence/P0-05-native-end-control-cardinality/independent-test.json",
         "evidence/P0-05-native-confirmed-campaign/independent-test.json",
@@ -4311,8 +4312,15 @@
       "blocker": "The original native report retained 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures. A subsequent 66-candidate run retained 15 outcomes and no score. The preceding sealed 67-candidate run retained 61 engine assertion labels, five survivors and one uncovered point without confirmation records. Its observations remain unadmitted for phase scoring. The independent stock suite passed all 29 methods on the revised test tree. The fresh 67-point native run with assertion retesting passed its clean baseline and completed per-test profiling. Terminal mutation evidence, hosted Apple CI, publisher authentication and bundled PostgreSQL and Edge attribution and notices remain open. The current minimum OS and Watch coverage plan is reviewed; unavailable minimum simulator evidence stays pending at the applicable runtime gates.",
       "component_reviews": [
         {
+          "task_id": "P0-05-postgres-cached-dependencies",
+          "scope": "Verified all 52 direct dependency signatures, XZ objects, canonical NARs, text store paths and exact ARM64 recipe references. Source attribution and distribution notices remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-postgres-cached-dependencies/independent-review.json",
+          "handoff": "docs/handoffs/P0-05-postgres-cached-dependencies.md"
+        },
+        {
           "task_id": "P0-05-postgres-missing-dependencies",
-          "scope": "Queried both public caches for 52 exact absent direct dependencies. NixOS returned 52 matched descriptors and Supabase returned 52 HTTP 404s. Both positive controls passed. Recipe and signature verification remain open.",
+          "scope": "Queried both public caches for 52 exact absent direct dependencies. NixOS returned 52 matched descriptors and Supabase returned 52 HTTP 404s. Both positive controls passed. The follow-up verifies the recipe and signature for every NixOS hit.",
           "state": "verified",
           "review_evidence": "evidence/P0-05-postgres-missing-dependencies/independent-review.json",
           "handoff": "docs/handoffs/P0-05-postgres-missing-dependencies.md"

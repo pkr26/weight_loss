@@ -11,7 +11,8 @@ bodies identify the exact requested object key.
 NixOS returned matching descriptors for all 52 direct dependencies in
 the recovered recipe report. Supabase returned HTTP 404 for all 52.
 Each positive control passed. The receipts preserve the original HTTP
-responses. Each matching object still needs signature and byte
-verification before source attribution.
+responses. The follow-up verifies the signatures and bytes for all 52
+objects. Source attribution remains open.
 [Lookup evidence](../../evidence/P0-05-postgres-missing-dependencies/README.md)
 · [Original dependency scope](P0-05-postgres-cached-source-coordinates.md)
+· [Verified dependency recipes](P0-05-postgres-cached-dependencies.md)
