@@ -4337,14 +4337,36 @@
         "evidence/P0-05-native-fallback-baseline-binding/independent-test.json",
         "evidence/P0-05-native-product-digest/independent-test.json",
         "evidence/P0-05-native-baseline-binding/independent-test.json",
-        "evidence/P0-05-python-after-repairs/completed-components.json"
+        "evidence/P0-05-python-after-repairs/completed-components.json",
+        "evidence/P0-05-native-full-suite-fallback/terminal/independent-review.json",
+        "evidence/P0-05-native-full-suite-fallback/terminal/independent-test.json",
+        "evidence/P0-05-native-full-suite-fallback/terminal/README.md",
+        "evidence/P0-05-native-fallback-assertion-behavior/independent-review.json",
+        "evidence/P0-05-native-fallback-assertion-behavior/independent-test.json",
+        "evidence/P0-05-native-fallback-assertion-behavior/README.md"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The fresh confirmed native campaign sealed and reverified all 67 outcomes. Its 29-method clean baseline binds to the pristine build. The 59 proposed assertion kills, five selected-suite survivors, one flaky result, one infrastructure failure and one uncovered candidate remain unadmitted. The individual assessment records 50 direct prototype observations, four diagnostic changes and five focused retests. Full frozen-suite fallback and mixed phase qualification are open. Earlier native results remain archived, including the original 41 kills, 22 survivors, one uncovered candidate and two infrastructure failures, the interrupted 66-point attempt, and the preceding 67-point run without confirmation records. Hosted Apple CI, publisher authentication, and bundled PostgreSQL and Edge attribution and notices remain open. The reviewed minimum OS and Watch coverage plan records unavailable simulator evidence at the applicable runtime gates.",
+      "blocker": "The 67-point confirmed campaign and eight-point full-suite fallback are sealed and independently verified. The fallback preserved four survivors, three flaky outcomes and one engine-proposed assertion kill. The identity-review claim has a narrow reviewed attribution. Resolve the three unstable points on the frozen source and complete the five focused attributions retained from the earlier 59 claims. The completed frozen validator campaign records 169 of 170 kills and one survivor. Changed status and documentation inputs require refreshed affected evidence before phase admission. All earlier native reports and survivors remain archived. Whole-phase mutation approval remains unset. Hosted Apple CI, publisher authentication, and remaining bundled PostgreSQL and Edge attribution and notices remain open. The minimum OS and Watch coverage plan records unavailable simulator evidence at the applicable runtime gates and physical checks at P10-03.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-native-fallback-terminal",
+          "scope": "Sealed all eight full-suite outcomes and bound the 29-method stock baseline and pristine products. Preserved one engine-proposed assertion kill, four survivors and three flaky results, all 2346 primary XCTest files and exact cleanup. Zero admission and unset phase score.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-full-suite-fallback/terminal/independent-review.json",
+          "test_evidence": "evidence/P0-05-native-full-suite-fallback/terminal/independent-test.json",
+          "handoff": "evidence/P0-05-native-full-suite-fallback/terminal/README.md"
+        },
+        {
+          "task_id": "P0-05-native-fallback-assertion-behavior",
+          "scope": "Bound the exact identity-review source mutation to 14 primary failures, 56 complete traces and 238 frozen source frames. Reconciled the same sealed repeated failures and 29-pass pristine control. Fixed initial verifier findings and obtained paired green verdicts on addc6e9. Zero admission and unset phase score.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-fallback-assertion-behavior/independent-review.json",
+          "test_evidence": "evidence/P0-05-native-fallback-assertion-behavior/independent-test.json",
+          "handoff": "evidence/P0-05-native-fallback-assertion-behavior/README.md"
+        },
         {
           "task_id": "P0-05-native-assertion-behavior",
           "scope": "Traced 59 frozen source changes to their actual XCTest failures and replayed 17 archived text attachments. Recorded 50 direct prototype observations, four diagnostic changes and five cases requiring focused retests. No phase admission or score.",
@@ -8969,7 +8991,10 @@
         "evidence/P0-07-map-regressions/independent-review.json",
         "evidence/P0-07-map-regressions/independent-test.txt",
         "evidence/P0-07-validator-current/independent-review.json",
-        "evidence/P0-07-validator-current/independent-test.txt"
+        "evidence/P0-07-validator-current/independent-test.txt",
+        "evidence/P0-07-planning-validator-refresh/completed-independent-review.json",
+        "evidence/P0-07-planning-validator-refresh/completed-independent-test.json",
+        "evidence/P0-07-planning-validator-refresh/README.md"
       ],
       "handoff": "docs/handoffs/P0-07-product-roadmap.md",
       "qa_case_ids": [],
@@ -8999,6 +9024,14 @@
         }
       ],
       "component_reviews": [
+        {
+          "task_id": "P0-07-planning-validator-refresh",
+          "scope": "Ran the complete frozen 170-point planning-validator inventory on f545bbf, with 169 kills, one survivor and zero infrastructure failures. Independently reconciled all 342 transcripts, 428 content inputs, 4627 tracked files and both 63-test baselines. Evidence belongs to the exact frozen inputs and admits no whole-phase outcomes.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-07-planning-validator-refresh/completed-independent-review.json",
+          "test_evidence": "evidence/P0-07-planning-validator-refresh/completed-independent-test.json",
+          "handoff": "evidence/P0-07-planning-validator-refresh/README.md"
+        },
         {
           "task_id": "P0-07-frontend-backend-layout",
           "scope": "Production directory boundary and ownership validation only.",
