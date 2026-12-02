@@ -40,3 +40,14 @@ fixture uses genuine earlier archived files with a synthetic
 one-method export. These checks supply no live focused result.
 [Final review](independent-review.json) · [Final test](independent-test.json) ·
 [Initial review](initial-review.json) · [Initial test](initial-test.json)
+
+## Completed focused run
+
+The engine reported a confirmed root-focus assertion failure after a
+passing stock test and a passing pristine control. The automatic
+capture failed, and the completed stock evidence was recovered with
+the reviewed helpers before teardown. The terminal packet records the
+failure and recovery separately, together with the corrected process
+matcher. Earlier classifications remain archived and phase admission
+is unset.
+[Terminal packet](terminal/README.md)

@@ -42,7 +42,9 @@ def completed_stock_marker(pid, run, seed):
         fields = line.split(None, 2)
         if len(fields) == 3 and fields[1] == str(pid):
             arguments = shlex.split(fields[2])
-            if arguments in (build, test):
+            if arguments and arguments[0] in {
+                "/usr/bin/xcodebuild", "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            } and arguments[1:] in (build[1:], test[1:]):
                 return {"pid": int(fields[0]), "ppid": pid, "arguments": arguments}
     return None
 
