@@ -6,8 +6,9 @@ also covers the paths that the validator checks for existence.
 [Task acceptance](../../docs/tasks/P0-07-planning-validator-refresh.md)
 
 The recorder invokes the unchanged frozen runner and retains the full
-merged stdout and stderr for the baseline and each candidate. Each
-receipt binds the command, workspace, exit code and output digest.
+merged stdout and stderr for the baseline and each candidate. It also
+retains the unittest process's original receipt alongside the command,
+workspace, exit code and output digest.
 The full logs support independent inspection for nested subprocess
 timeouts, setup failures and other infrastructure errors. The runner's
 raw classifications remain available for comparison.

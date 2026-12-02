@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from tempfile import gettempdir
 from threading import local
 from types import ModuleType, SimpleNamespace
 
@@ -94,22 +95,24 @@ def load_runner(root, expected):
     return runner
 
 
-def attach(runner, output):
+def attach(runner, output, observer=None):
     worker = local()
     evaluate = runner.evaluate
 
     def evaluate_one(root, group, candidate, timeout, **options):
-        worker.key = candidate_key(candidate)
+        worker.candidate = candidate
         try:
             return evaluate(root, group, candidate, timeout, **options)
         finally:
-            del worker.key
+            del worker.candidate
 
     def observe(command, **kwargs):
-        key = getattr(worker, "key", "baseline")
+        candidate = getattr(worker, "candidate", None)
+        key = "baseline" if candidate is None else candidate_key(candidate)
         log = output / f"{key}.txt"
         stream = kwargs["stdout"]
-        status = {"command": command, "workspace": str(kwargs["cwd"]), "exit_code": None, "exception": None}
+        status = {"command": command, "workspace": str(kwargs["cwd"]), "exit_code": None, "exception": None,
+                  "unittest_receipt": None, "candidate": candidate}
         try:
             process = subprocess.run(command, **kwargs)
             status["exit_code"] = process.returncode
@@ -127,6 +130,14 @@ def attach(runner, output):
                 stream.seek(offset)
             status["bytes"] = log.stat().st_size
             status["sha256"] = digest(log)
+            if observer is not None and len(command) >= 3 and command[1] == str(observer):
+                receipt = Path(command[2])
+                if receipt.exists():
+                    location = receipt.resolve(strict=True)
+                    require(not receipt.is_symlink() and not receipt.parent.is_symlink()
+                            and location.parent.parent == Path(gettempdir()).resolve(strict=True),
+                            "The runner's temporary unittest receipt differs")
+                    status["unittest_receipt"] = direct_file(location).read_text()
             with (output / f"{key}.json").open("x") as receipt:
                 receipt.write(json.dumps(status, sort_keys=True, allow_nan=False) + "\n")
 
@@ -134,11 +145,12 @@ def attach(runner, output):
     runner.subprocess = SimpleNamespace(run=observe, STDOUT=subprocess.STDOUT, TimeoutExpired=subprocess.TimeoutExpired)
 
 
-def verify_observations(logs, report, command, observer):
+def verify_observations(logs, report, command, observer, runner):
     rows = {candidate_key(row): row for row in report["results"] if row["state"] != "invalid"}
     require(len(rows) == sum(row["state"] != "invalid" for row in report["results"])
             and len(report["baselines"]) == 1, "Repeated candidate identity or missing baseline in raw report")
     rows["baseline"] = report["baselines"][0]
+    baseline_receipt = rows["baseline"].get("unittest")
     require({path.name for path in logs.iterdir()} == {key + suffix for key in rows for suffix in (".txt", ".json")},
             "The complete test transcript inventory differs")
     workspaces = set()
@@ -152,8 +164,21 @@ def verify_observations(logs, report, command, observer):
         prefix = "fasting-mutation-baseline-" if key == "baseline" else "fasting-mutant-"
         expected_tail = data[-2500:].decode("utf-8", errors="replace")
         code, exception, state = record["exit_code"], record["exception"], row["state"]
+        actual_receipt = record["unittest_receipt"]
+        receipt = json.loads(actual_receipt) if actual_receipt is not None else None
+        identity = record["candidate"]
+        if key == "baseline":
+            candidate_matches = identity is None
+        else:
+            fields = {"index", "operator", "replacement", "line"}
+            if "slot" in row:
+                fields.add("slot")
+            candidate_matches = identity == {field: row[field] for field in fields}
+        allowed_states = {"passed", "failed"} if key == "baseline" else {"killed", "survived"}
         if state in complete_states:
-            valid_exit = type(code) is int and code == complete_states[state] and exception is None
+            valid_exit = (state in allowed_states and type(code) is int and code == complete_states[state]
+                          and exception is None and runner.completed_unittest(receipt, code)
+                          and (key == "baseline" or runner.same_unittest_counts(baseline_receipt, receipt)))
         elif state == "timeout":
             valid_exit = code is None and exception == "TimeoutExpired"
         else:
@@ -167,7 +192,8 @@ def verify_observations(logs, report, command, observer):
                 and receipt_path.parent.name.startswith("fasting-test-receipt-") and args[3:] == command[3:]
                 and workspace.is_absolute() and ".." not in workspace.parts and workspace.name == "project"
                 and workspace.parent.name.startswith(prefix) and workspace not in workspaces
-                and code == row.get("exit_code") and valid_exit and tail_matches,
+                and code == row.get("exit_code") and receipt == row.get("unittest") and candidate_matches
+                and valid_exit and tail_matches,
                 f"The raw test transcript differs for {key}")
         workspaces.add(workspace)
 
@@ -205,13 +231,19 @@ def observe_campaign(root, repository, revision, freeze_path, output, jobs, time
     output.mkdir()
     logs = output / "observations"
     logs.mkdir()
-    attach(runner, logs)
+    observer = root / runner.UNITTEST_OBSERVER
+    attach(runner, logs, observer)
     code = runner.main(["--root", str(root), "--plan", str(root / PLAN), "--jobs", str(jobs),
                         "--timeout", str(timeout), "--output", str(output / "mutations.json")])
     check_inputs(root, frozen, inventory)
     report = json.loads(direct_file(output / "mutations.json").read_bytes())
     verify_report_inventory(report, candidates, source["source"], frozen["hashed_files"][PLAN])
-    verify_observations(logs, report, source["command"], root / runner.UNITTEST_OBSERVER)
+    verify_observations(logs, report, source["command"], observer, runner)
+    summary = runner.summary(report["results"])
+    baseline_passed = report["baselines"][0]["state"] == "passed"
+    summary["passed"] = summary["passed"] and baseline_passed
+    require(report["baselines_passed"] is baseline_passed and report["summary"] == summary
+            and code == (0 if summary["passed"] else 1), "The raw report summary or runner exit differs")
     return code
 
 
