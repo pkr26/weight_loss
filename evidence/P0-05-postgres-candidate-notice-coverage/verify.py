@@ -37,6 +37,17 @@ SCOPES = {
         "8979d94b2053f15d9836a4fa66af7db762b4edef", "9647640cf7ec6733fe2f2c69d6d5b2c109741bb68d7848090aaf296a8e570848",
         "6897cec7530cb76f2a8502ad3c63dcbdde707833d0c4918d69a6ff937e7a082e", "03b7818108c2e1046fd30ed78a9e00f57362930be2a5df63e42d6e21698b841a"),
 }
+ARTIFACT_PROOFS = {
+    "flat-source-notices": (("report_sha256",), ("notice_archive_sha256",), ("files", 4, "sha256"), ("files", 5, "sha256")),
+    "recovered-flat-notices": (("report_sha256",), ("notice_archive_sha256",), ("artifacts", 3, "sha256"), ("artifacts", 4, "sha256")),
+    "advertised-flat-notices": (("sha256", "verification.json"), ("sha256", "source-notices.tar.gz"),
+                               ("report_sha256",), ("notice_archive_sha256",)),
+    "advertised-recursive-notices": (("sha256", "verification.json"), ("sha256", "source-notices.tar.gz"),
+                                    ("report_sha256",), ("notice_archive_sha256",)),
+    "nss-source-notice": (("review_artifacts_sha256", "evidence/P0-05-postgres-nss-source-notice/verification.json"),
+                          ("review_artifacts_sha256", "evidence/P0-05-postgres-nss-source-notice/source-notices.tar.gz"),
+                          ("frozen", "verification.json", "sha256"), ("frozen", "source-notices.tar.gz", "sha256")),
+}
 
 
 def require(condition, message):
@@ -57,9 +68,19 @@ def reviewed(evidence, name, pins):
     report = json.loads(pinned(root / "verification.json", report_sha))
     review = json.loads(pinned(root / "independent-review.json", review_sha))
     test = json.loads(pinned(root / "independent-test.json", test_sha))
-    require(review["revision"] == test["revision"] == revision and review["verdict"] == test["verdict"] == "GREEN",
+    require(review_sha != test_sha and review["revision"] == test["revision"] == revision
+            and review["verdict"] == test["verdict"] == "GREEN"
+            and review["role"].replace(" ", "_") == "independent_code_review"
+            and test.get("role", "independent_tester") == "independent_tester",
             "Notice evidence review revision differs")
-    archive = pinned(root / "source-notices.tar.gz", report["notice_archive_sha256"])
+    archive_sha = report["notice_archive_sha256"]
+    records = (review, review, test, test)
+    expected = (report_sha, archive_sha, report_sha, archive_sha)
+    for record, fields, digest in zip(records, ARTIFACT_PROOFS[name], expected):
+        for field in fields:
+            record = record[field]
+        require(record == digest, "Independent verdict does not bind the exact notice report and archive")
+    archive = pinned(root / "source-notices.tar.gz", archive_sha)
     return report, archive, {"component": root.name, "reviewed_revision": revision, "verification_sha256": report_sha,
                              "notice_archive_sha256": report["notice_archive_sha256"], "review_sha256": review_sha, "test_sha256": test_sha}
 
@@ -128,23 +149,32 @@ def verify_archive(raw, expected, portable):
 
 
 def coverage(graph, indexed):
-    scopes = set(graph["new_usable_candidate_paths"])
-    shared = set(graph["shared_fixed_identity_paths"])
-    require(len(scopes) == 25 and len(shared) == 13 and not scopes & shared and graph["owner_count"] == len(graph["owners"]) == 41,
+    new_paths = graph["new_usable_candidate_paths"]
+    shared_paths = graph["shared_fixed_identity_paths"]
+    require(isinstance(new_paths, list) and isinstance(shared_paths, list)
+            and len(new_paths) == len(set(new_paths)) == 25 and len(shared_paths) == len(set(shared_paths)) == 13
+            and new_paths == sorted(new_paths) and shared_paths == sorted(shared_paths)
+            and all(STORE.fullmatch(path) for path in new_paths + shared_paths), "Candidate notice source path list differs")
+    scopes = set(new_paths)
+    shared = set(shared_paths)
+    require(not scopes & shared and type(graph["owner_count"]) is int and graph["owner_count"] == len(graph["owners"]) == 41,
             "Reviewed candidate notice scope differs")
     rows = {}
     used = set()
+    owner_paths = set()
     artifacts = set()
     attachments = Counter()
     bound_owners = defaultdict(list)
     for identifier, owner in sorted(graph["owners"].items()):
         declaration = owner["output_declaration"]
         require(owner["id"] == identifier and owner["active_profile"] is True and owner["registered_deriver"] is None
-                and STORE.fullmatch(owner["store_path"]) and STORE.fullmatch(owner["advertised_recipe"]) and owner["advertised_recipe"].endswith(".drv")
+                and STORE.fullmatch(owner["store_path"]) and owner["store_path"] not in owner_paths
+                and STORE.fullmatch(owner["advertised_recipe"]) and owner["advertised_recipe"].endswith(".drv")
                 and declaration.keys() == {"name", "hash_algorithm", "hash"} and re.fullmatch(r"[A-Za-z0-9_+.-]+", declaration["name"])
                 and declaration["hash_algorithm"] == declaration["hash"] == ""
                 and len(owner["candidate_sources"]) == 1 and owner["uninspected_direct_dependencies"] == [],
                 "Candidate owner declaration differs")
+        owner_paths.add(owner["store_path"])
         source = owner["candidate_sources"][0]
         declared_path = source["path"]
         nss = declared_path == NSS_DECLARATION
@@ -154,7 +184,8 @@ def coverage(graph, indexed):
         binding = indexed[path]
         if nss:
             require(owner["name"] == "nss-cacert" and source["state"] == "no_supported_fixed_hash"
-                    and binding["candidate_owners"] == [owner], "NSS candidate source notice edge differs")
+                    and binding["hash_mode"] == "recursive" and binding["candidate_owners"] == [owner],
+                    "NSS candidate source notice edge differs")
         else:
             require(source["state"] == "fixed_source_coordinates"
                     and (source["hash_mode"], source["sha256"]) == (binding["hash_mode"], binding["sha256"]),
