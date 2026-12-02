@@ -1,0 +1,160 @@
+{
+  "checks": {
+    "archive_stage_controls": {
+      "matching_prefix_with_invalid_tar_trailing_payload": {
+        "artifacts": [],
+        "report": {
+          "actual_nar": {
+            "hash": "sha256:5db99cbde5f49794e6c826b6e070430b0ab2d39bd230d27a5a15c5e2dc42fba7",
+            "size": 304
+          },
+          "archive_root": "release",
+          "state": "source_notice_scope_unavailable"
+        }
+      },
+      "valid_archive": {
+        "artifacts": [
+          "release/LICENSE"
+        ],
+        "report": {
+          "actual_nar": {
+            "hash": "sha256:5db99cbde5f49794e6c826b6e070430b0ab2d39bd230d27a5a15c5e2dc42fba7",
+            "size": 304
+          },
+          "archive_root": "release",
+          "skipped": [],
+          "state": "source_tree_verified"
+        }
+      },
+      "valid_archive_over_notice_limit": {
+        "artifacts": [],
+        "report": {
+          "actual_nar": {
+            "hash": "sha256:5db99cbde5f49794e6c826b6e070430b0ab2d39bd230d27a5a15c5e2dc42fba7",
+            "size": 304
+          },
+          "archive_root": "release",
+          "state": "source_notice_scope_unavailable"
+        }
+      }
+    },
+    "exact_offline_report_and_tar_byte_match": true,
+    "git_diff_check_clean": true,
+    "independent_recipe_nar_and_notice_replay": {
+      "actual_route_counts": {
+        "oneTBB_two_hops": 1,
+        "single_archive_redirect": 19
+      },
+      "actual_unique_recipe_terms": 20,
+      "compressed_bytes_checked": 34442883,
+      "direct_dependency_associations": 80,
+      "independent_nar_tree_hashes_and_sizes": 20,
+      "initial_oneTBB_301_bound_by_path_and_prior_body_absence": true,
+      "notice_member_count": 35
+    },
+    "route_and_recipe_controls": {
+      "bad_percent_escape_rejected": {
+        "request_count": 1,
+        "route": [],
+        "state": "transfer_unconfirmed"
+      },
+      "changed_bash_arguments": "Unsupported or changed advertised recursive source recipe",
+      "changed_direct_startup_terms": "Unsupported or changed advertised recursive source recipe",
+      "changed_initial_bytes_fail_digest_pin": "Reviewed recursive acquisition receipt differs",
+      "changed_root_strip_hook": "Unsupported or changed advertised recursive source recipe",
+      "codeload_second_redirect_refused": {
+        "request_count": 2,
+        "route": [
+          "source_archive"
+        ],
+        "state": "transfer_unconfirmed"
+      },
+      "exact_oneTBB": {
+        "request_count": 3,
+        "route": [
+          "repository_transfer",
+          "source_archive"
+        ],
+        "state": "archive_observed"
+      },
+      "extra_unpacked_hook_environment": "Unsupported or changed advertised recursive source recipe",
+      "foreign_origin_cannot_use_repo_transfer": {
+        "request_count": 1,
+        "route": [],
+        "state": "transfer_unconfirmed"
+      },
+      "forged_initial_body_fact": "Initial oneTBB repository transfer receipt differs",
+      "ordinary_codeload_once": {
+        "request_count": 2,
+        "route": [
+          "source_archive"
+        ],
+        "state": "archive_observed"
+      },
+      "other_source_302_instead_of_200": "Initial source archive response differs",
+      "transport_error_retains_taken_hops": {
+        "request_count": 2,
+        "route": [
+          "repository_transfer"
+        ],
+        "state": "transfer_unconfirmed"
+      },
+      "wrong_final_effective_same_host": {
+        "request_count": 2,
+        "route": [
+          "source_archive"
+        ],
+        "state": "transfer_unconfirmed"
+      },
+      "wrong_initial_onetbb_status": "Initial oneTBB repository transfer receipt differs",
+      "wrong_initial_order_timestamp": "Initial recursive acquisition transport fields differ",
+      "wrong_repo_transfer_path": {
+        "request_count": 1,
+        "route": [],
+        "state": "transfer_unconfirmed"
+      },
+      "wrong_repo_transfer_status": {
+        "request_count": 1,
+        "route": [],
+        "state": "transfer_unconfirmed"
+      }
+    }
+  },
+  "component": "P0-05-postgres-advertised-recursive-notices",
+  "findings": [
+    {
+      "detail": "A TAR with a matching tree prefix and nonzero trailing bytes is classified as notice-only failure and counted as a matched tree. TAR footer validation must precede tree admission.",
+      "file": "evidence/P0-05-postgres-advertised-recursive-notices/verify.py",
+      "function": "replay"
+    }
+  ],
+  "git_tree": "b34e4293dedafc796427e21fcf1af109256ea0f0",
+  "offline_notice_tar_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-recursive-notices-finalreview.hW9oTcnD/replayed-notices.tar.gz",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-recursive-notices-finalreview.hW9oTcnD/replay.json",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-advertised-recursive-notices-review.K9AmGBf0/independent-code-review.json",
+    "sha256": "3c23558307ce6522ad3b49db4fedb72e4f0be50769a28f7289f12747effe6ac8"
+  },
+  "reviewed_at_utc": "2026-12-02T04:43:09.456196+00:00",
+  "revision": "51b942738051359659fcdd3e85115812b42244e4",
+  "role": "independent_code_review",
+  "scope": [
+    "Exact received source trees and 35 bounded retained regular notices were replayed offline.",
+    "Both historical transport receipts describe publication claims. Build, patch and linked dependency attribution require separate evidence."
+  ],
+  "sha256": {
+    "acquire.py": "f00ec4f3622548e50f96129de81ab0573b2d4c4d6348f6d555ae2bc6d71839e2",
+    "archive-stage-probe.json": "fe2943fe2f1152ec9792de14b3b974e030a31ea50ca7ab90835a41949e8b5be2",
+    "archive-stage-probe.py": "406d46d22a946c33bd4cc93a1e81492a593acb7c36d00a37adb22ddab7594aa8",
+    "download-attempts.json": "844adab6705224f8d68cdfc3127d38bdee5857d779ca0a262e25fa93b1bed1de",
+    "independent-checks.json": "06eb4868dce757b320c02641776d98c6397afb69cbc9607893d0c800944b8c8d",
+    "independent-checks.py": "4f4fdd07b995fa59b68e6c15bd81a5a8090c8e994065016887a648f6ebe5bedd",
+    "initial-download-attempts.json": "04deef20b9dab00ddf0504eca5c800ba38a28a354edf97cd313cde1f72af51cb",
+    "route-and-recipe-controls.json": "333324f22c26a0ac0607ba2eff4110aa90922ef8dbf058b9d4e8b49766d7cdee",
+    "route-and-recipe-controls.py": "887559587ff201e96e9105c70b9f6c14844db5dbaf85a47c9faffae38b06e1b1",
+    "source-notices.tar.gz": "4571bdc3ae309919e42a6de5f6f46974e3238a8c5c9be5e68c4f15915912f144",
+    "verification.json": "6e38930c355ddc221b1f89da8f0bfd785cf41d4fc341a16b4e511c85c00899e5",
+    "verify.py": "354561ba58898be1f0a5d633b3e41deb640794cc363f4e11723bb05de623343e"
+  },
+  "verdict": "RED"
+}

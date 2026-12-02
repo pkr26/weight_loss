@@ -1,0 +1,160 @@
+{
+  "acquire_sha256": "f00ec4f3622548e50f96129de81ab0573b2d4c4d6348f6d555ae2bc6d71839e2",
+  "actual": {
+    "checks": [
+      "all 20 target recipes derive from paired independent resolved evidence with exact staged coordinate/report bytes",
+      "20 distinct active exact candidates and source recursive paths with all prior NULL registry identities preserved",
+      "initial and final attempted 20 exact paths and preserved both independently timestamped rounds",
+      "all 20 independently reserialized root-stripped canonical NARs, paths and unstructured literal recipes match",
+      "oneTBB exact initial 301 and final two hops preserved alongside 19 one-hop transfers",
+      "35 exact raw regular notice bytes collected from original trees",
+      "independent normalized sorted PAX/gzip output is byte-identical and scope does not promote source to build attribution"
+    ],
+    "exact_oneTBB": {
+      "earlier_exact_row": {
+        "curl_exit": 0,
+        "deriver": "/nix/store/afpry4s1py4lcq163s3x77j7xvbgwpql-source.drv",
+        "http_status": 301,
+        "nar_sha256": "1c81c5e8a1e5108e2b810f44a5ed3e0e635ed72f792bd8986b857fc059c97c45",
+        "observed_at_utc": "2026-12-02T04:34:13.138468+00:00",
+        "redirect_count": 0,
+        "remote_host": "github.com",
+        "state": "transfer_unconfirmed",
+        "store_path": "/nix/store/aj6jixcw39zpslgc98m6fbb0nd85kxp3-source",
+        "transfer_bytes": 0,
+        "url": "https://github.com/oneapi-src/oneTBB/archive/refs/tags/v2022.3.0.tar.gz"
+      },
+      "exact_allowed_rename": "https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2022.3.0.tar.gz",
+      "final_exact_row": {
+        "body_bytes": 6836514,
+        "body_sha256": "01598a46c1162c27253a0de0236f520fd8ee8166e9ebb84a4243574f88e6e50a",
+        "curl_exit": 0,
+        "deriver": "/nix/store/afpry4s1py4lcq163s3x77j7xvbgwpql-source.drv",
+        "http_status": 200,
+        "nar_sha256": "1c81c5e8a1e5108e2b810f44a5ed3e0e635ed72f792bd8986b857fc059c97c45",
+        "observed_at_utc": "2026-12-02T04:35:23.871814+00:00",
+        "redirects": [
+          {
+            "http_status": 301,
+            "kind": "repository_transfer"
+          },
+          {
+            "http_status": 302,
+            "kind": "source_archive"
+          }
+        ],
+        "remote_host": "codeload.github.com",
+        "state": "archive_observed",
+        "store_path": "/nix/store/aj6jixcw39zpslgc98m6fbb0nd85kxp3-source",
+        "transfer_bytes": 6836514,
+        "url": "https://github.com/oneapi-src/oneTBB/archive/refs/tags/v2022.3.0.tar.gz"
+      }
+    },
+    "full_deterministic_notices_sha256": "4571bdc3ae309919e42a6de5f6f46974e3238a8c5c9be5e68c4f15915912f144",
+    "initial_receipt_sha256": "04deef20b9dab00ddf0504eca5c800ba38a28a354edf97cd313cde1f72af51cb",
+    "literal_environment_sha256": "c4c23b1c470a39c7f5864801f3c37f1576274873db51dc1c8486d214e0497e35",
+    "notice_count": 35,
+    "root_strip_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+    "source_count": 20
+  },
+  "cold_acquisition": {},
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-advertised-recursive-notices.md evidence",
+    "python3 -I -B -S evidence/P0-05-postgres-advertised-recursive-notices/verify.py --archives <exact archived source bodies> --notices <private fresh output>",
+    "cmp <private>/replayed-verification.json evidence/P0-05-postgres-advertised-recursive-notices/verification.json",
+    "cmp <private>/replayed-source-notices.tar.gz evidence/P0-05-postgres-advertised-recursive-notices/source-notices.tar.gz",
+    "python3 -I -B -S <private>/independent.py <private> <paired independent raw recipes> <exact compressed bodies>",
+    "python3 -I -B -S <private>/controls.py <private> <paired independent raw recipes> <exact compressed bodies>"
+  ],
+  "final_receipt_sha256": "844adab6705224f8d68cdfc3127d38bdee5857d779ca0a262e25fa93b1bed1de",
+  "finding": "Two malformed TAR envelopes returned matched-tree proof when only the valid prefix members matched. The initial receipt and genuine notice-only handling passed.",
+  "first_receipt_sha256": "04deef20b9dab00ddf0504eca5c800ba38a28a354edf97cd313cde1f72af51cb",
+  "focused_controls": {
+    "failed": [
+      {
+        "detail": {
+          "actual_nar": {
+            "hash": "sha256:a862453ecb39d7de32d2efbcbaeb489e29f16f83b66122e4e2cb098a6759b7af",
+            "size": 288
+          },
+          "archive_root": "release",
+          "state": "source_notice_scope_unavailable"
+        },
+        "match": false,
+        "name": "invalid archive envelope cannot become matching tree valid prefix with appended nonpadding"
+      },
+      {
+        "detail": {
+          "actual_nar": {
+            "hash": "sha256:a862453ecb39d7de32d2efbcbaeb489e29f16f83b66122e4e2cb098a6759b7af",
+            "size": 288
+          },
+          "archive_root": "release",
+          "state": "source_notice_scope_unavailable"
+        },
+        "match": false,
+        "name": "invalid archive envelope cannot become matching tree valid members without terminating blocks"
+      }
+    ],
+    "passed": 50,
+    "total": 52
+  },
+  "notice_archive_sha256": "4571bdc3ae309919e42a6de5f6f46974e3238a8c5c9be5e68c4f15915912f144",
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/replayed-verification.json",
+      "sha256": "6e38930c355ddc221b1f89da8f0bfd785cf41d4fc341a16b4e511c85c00899e5"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/replayed-source-notices.tar.gz",
+      "sha256": "4571bdc3ae309919e42a6de5f6f46974e3238a8c5c9be5e68c4f15915912f144"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/independent-reconciliation.json",
+      "sha256": "1af4e3bb9c11a4b1ede66e56bde23f82a6eb728f7fcbf5835dd78d27a09b7fc6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/independent-root-strip-script.txt",
+      "sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/independent-source-notices.tar.gz",
+      "sha256": "4571bdc3ae309919e42a6de5f6f46974e3238a8c5c9be5e68c4f15915912f144"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/independent.log",
+      "sha256": "ef7d4b8f756b3edcdfa3ee2506f9ee9224ff056803231a14f518f3e3acbb34bc"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/independent.py",
+      "sha256": "1a2a85a10ea820f442109050268d205aa09a8515809d7919a4f55a824348b3ee"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/controls.py",
+      "sha256": "3e94db075742501a6c4ee9ac8a3b24d3519e1d11731784761b46f02e1007497f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/controls.json",
+      "sha256": "3f3f299e9970faf16df9667dab0bb275393f1a1e7cd35089f2c1364eb4eb12d5"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/controls.log",
+      "sha256": "5241bd5fdaded15562fcd81445a4945efb81069b4e5ca5c9928e1160a4a24bd3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-advertised-recursive-notices-independent-51b9427.H6ThmeJN/fixtures/altered-initial.stderr",
+      "sha256": "ac8cb4c457a2169ffe6f81f14e9f980581e9a5b1427ad4cd25e6d061b1c806a9"
+    }
+  ],
+  "replayed_report_and_notice_bytes_exact": true,
+  "report_sha256": "6e38930c355ddc221b1f89da8f0bfd785cf41d4fc341a16b4e511c85c00899e5",
+  "revision": "51b942738051359659fcdd3e85115812b42244e4",
+  "scope": "P0-05-postgres-advertised-recursive-notices",
+  "scope_limit": "Offline retained evidence only. Codeload requests for the cold test are inert curl subprocess fixtures. No new network or repo changes, recipe/source execution, build attribution or linked dependency notice claims.",
+  "verdict": "RED",
+  "verifier_sha256": "354561ba58898be1f0a5d633b3e41deb640794cc363f4e11723bb05de623343e"
+}
