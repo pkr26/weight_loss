@@ -1,0 +1,206 @@
+{
+  "agent": "native_audit",
+  "complete_focused_count": 65,
+  "complete_focused_passed": 61,
+  "component": "P0-05-postgres-dependency-source-recipes",
+  "exact_publicsuffix_commit": "1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f",
+  "findings": [
+    {
+      "detail": {
+        "accepted": true,
+        "result": [
+          "store_path",
+          "hash_mode",
+          "output_sha256",
+          "nar_sha256",
+          "nar_size",
+          "signature",
+          "fingerprint",
+          "references_field_present",
+          "published_deriver_hint",
+          "descriptor_body_sha256"
+        ]
+      },
+      "match": false,
+      "name": "descriptor missing exact fixed prefix"
+    },
+    {
+      "detail": {
+        "accepted": true,
+        "result": [
+          "state",
+          "recipe_sha256",
+          "recipe_bytes",
+          "platform",
+          "output_names",
+          "input_reference_state",
+          "fixed_output",
+          "declared_coordinates"
+        ]
+      },
+      "match": false,
+      "name": "child recipe contradictory recursive recipe env becomes flat"
+    },
+    {
+      "detail": {
+        "accepted": true,
+        "result": [
+          "state",
+          "recipe_sha256",
+          "recipe_bytes",
+          "platform",
+          "output_names",
+          "input_reference_state",
+          "fixed_output",
+          "declared_coordinates"
+        ]
+      },
+      "match": false,
+      "name": "child recipe contradictory recursive recipe env uses unknown hash algo"
+    },
+    {
+      "detail": {
+        "accepted": true,
+        "result": [
+          "state",
+          "recipe_sha256",
+          "recipe_bytes",
+          "platform",
+          "output_names",
+          "input_reference_state",
+          "fixed_output",
+          "declared_coordinates"
+        ]
+      },
+      "match": false,
+      "name": "child recipe contradictory recursive recipe env digest"
+    }
+  ],
+  "frozen_inputs": {
+    "README.md": {
+      "bytes": 904,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/frozen/evidence/P0-05-postgres-dependency-source-recipes/README.md",
+      "sha256": "133b58104760c236a7b7b369f9d6e3dae54d3a37e7f009232cdcdad048a0576e"
+    },
+    "downloads.json": {
+      "bytes": 11432,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/frozen/evidence/P0-05-postgres-dependency-source-recipes/downloads.json",
+      "sha256": "af547b4bfc84d1bc68f230ae284bc5a3ff01d48e22f336f918481ec81d0af750"
+    },
+    "verification.json": {
+      "bytes": 18765,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/frozen/evidence/P0-05-postgres-dependency-source-recipes/verification.json",
+      "sha256": "ec561d8a7c331bbaa7eb3d8918135c1553d1253cb28d35fb8030953781434823"
+    },
+    "verify.py": {
+      "bytes": 13523,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/frozen/evidence/P0-05-postgres-dependency-source-recipes/verify.py",
+      "sha256": "7fabdf6e8e82d38b48413375d376ceb777b0981f439502177e826143a7708eb4"
+    }
+  },
+  "independent_material_checks": [
+    "exact image SHA, prior survey observed response hashes and current raw receipt hash",
+    "actual published NixOS cache key and independently sourced field serialization",
+    "all eight unique fingerprints pass independent Ed25519 and each signature/path/hash/size/refs negative fails",
+    "four exact XZ hashes/size, canonical NAR, canonical text address and exact signed recipe reference sets",
+    "one flat and three recursive fixed terms, Keyutils flat content SHA distinct from signed NAR SHA",
+    "publicsuffix exact source upstream commit and zstd tag, libxml query fallback retained raw",
+    "three raw unsigned aliases distinct from the selected child recipes, flat record remains null"
+  ],
+  "keyutils_distinct_digests": {
+    "nar_sha256": "29213c486f7c0dbd2c0d75e80e963257eeff17617fdacdbd644c4f1ad8c5faa7",
+    "output_sha256": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+  },
+  "prior_exact_verdicts": [],
+  "raw_owner_records": {
+    "62fed51f6e127fdc": {
+      "owner": "libxml2",
+      "raw_recipe_bytes": 3988,
+      "raw_recipe_sha256": "5603e3dfc292a74ba7dbdeed765b2ad73cff4ffcb9d6956dd40bf8246a2b56fb"
+    },
+    "6debaed174a64cc3": {
+      "owner": "zstd",
+      "raw_recipe_bytes": 3763,
+      "raw_recipe_sha256": "0bc53f3d729a7ecf5aa6e043c78a1d20bbd4490756f9a27ea7ab5553bfed8f4b"
+    },
+    "92cb55d5c28753a6": {
+      "owner": "publicsuffix-list-0",
+      "raw_recipe_bytes": 3873,
+      "raw_recipe_sha256": "d7fe585363562f301e0699b761e8aed208096d4876b7e3ec62fb6990a4cae865"
+    },
+    "d957cefd2915936d": {
+      "owner": "keyutils",
+      "raw_recipe_bytes": 3146,
+      "raw_recipe_sha256": "0b9c2f3e4056967c91136c208d0ad697f724d6d1ed01bf9ed8a02c6a41f4cb83"
+    }
+  },
+  "replay": {
+    "bytes": 18765,
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/replayed-verification.json",
+    "sha256": "ec561d8a7c331bbaa7eb3d8918135c1553d1253cb28d35fb8030953781434823"
+  },
+  "revision": "a10389935b7ed14a5135a8169f88ead9572da9c4",
+  "role": "independent_tester",
+  "scope": "Exact frozen offline replay and private fixtures. No new cache network queries, repo edits, native artifacts, source tar bytes or installed claims.",
+  "scope_counts": {
+    "owners": 4,
+    "recipe_signatures": 4,
+    "recipe_verified": 4,
+    "source_signatures": 4
+  },
+  "signature_field_negatives": {
+    "nar_hash": 8,
+    "path": 8,
+    "references": 8,
+    "signature": 8,
+    "size": 8
+  },
+  "verdict": "RED",
+  "verification_artifacts": {
+    "controls.json": {
+      "bytes": 13581,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/controls.json",
+      "sha256": "1a645ca8c34d7da4c047d8d5f078c41db8143a458c20fac0ed3b7e2ffa27679c"
+    },
+    "controls.log": {
+      "bytes": 1114,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/controls.log",
+      "sha256": "21640333f0a4887b8c840451e9d79a3675a5ce9b80352e44fcc8759a499eee1f"
+    },
+    "controls.py": {
+      "bytes": 15056,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/controls.py",
+      "sha256": "cbe826212c93ee89770d57bf78a9df74c8f3f3738d4e17e48d031fbf99faf132"
+    },
+    "controls.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/controls.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent-reconstruction.json": {
+      "bytes": 17965,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/independent-reconstruction.json",
+      "sha256": "21651b40ca1a8bf6a39efbcf3b3cdd2caffc4d3ceed2b97e9365aa489eabca77"
+    },
+    "independent.log": {
+      "bytes": 81,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/independent.log",
+      "sha256": "8e35ea51c55e04a74c2c287ea5f6810ce52e37f86604a63979ee3bd5341eb117"
+    },
+    "independent.py": {
+      "bytes": 13676,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/independent.py",
+      "sha256": "013ed99366740ebb5c0bebda72e20ef0cf1a7590eaa6e580236e8f0a6709b67b"
+    },
+    "independent.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/independent.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "replay.stderr": {
+      "bytes": 0,
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-dependency-source-recipes-independent-a103899.lSUL0C8q/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

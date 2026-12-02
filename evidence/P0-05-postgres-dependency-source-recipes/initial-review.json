@@ -1,0 +1,99 @@
+{
+  "agent": "/root/execution_review",
+  "component": "P0-05-postgres-dependency-source-recipes",
+  "exact_full_cli_replay_matches_report": true,
+  "findings": [
+    {
+      "detail": "A naked sha256: address is interpreted as flat by source_descriptor when passed directly with the flat descriptor state. Canonical locked survey bytes prevent a current CLI false positive, but this helper must enforce the fixed: or fixed:r: address type.",
+      "id": "SOURCE-ADDRESS-ROLE-TYPE",
+      "lines": [
+        43,
+        53
+      ]
+    },
+    {
+      "detail": "A zstd child term with recursive formal output and explicitly contradictory flat outputHashMode is accepted as fixed_source_output_verified and recipe_verified despite fixed_hash_metadata_unresolved coordinates. The authentic locked signed terms are coherent. Genuine fixed_hash_without_safe_origin on libxml2 is distinct and should be preserved.",
+      "id": "SOURCE-COORDINATE-METADATA-CONSISTENCY",
+      "lines": [
+        120,
+        134
+      ]
+    }
+  ],
+  "git_tree": "7bdee2bb00fd271050531c616e536d460eaafd7c",
+  "independent_crypto": {
+    "actual_signatures_verified": 8,
+    "mutated_signed_length_rejected": 8
+  },
+  "independent_recipe_and_output_proof": {
+    "62fed51f6e127fdc": {
+      "bounded_compressed_bytes": 1824,
+      "coordinate_state": "fixed_hash_without_safe_origin",
+      "fixed_hash_equals_NAR_hash": true,
+      "hash_mode": "recursive",
+      "name": "libxml2",
+      "recipe_reference_count": 8,
+      "retained_raw_origin_fields": {
+        "outputHashMode": "recursive",
+        "urls": "https://gitlab.gnome.org/api/v4/projects/GNOME%2Flibxml2/repository/archive.tar.gz?sha=refs%2Ftags%2Fv2.15.1"
+      }
+    },
+    "6debaed174a64cc3": {
+      "bounded_compressed_bytes": 1704,
+      "coordinate_state": "fixed_source_coordinates",
+      "fixed_hash_equals_NAR_hash": true,
+      "hash_mode": "recursive",
+      "name": "zstd",
+      "recipe_reference_count": 6,
+      "retained_raw_origin_fields": {
+        "outputHashMode": "recursive",
+        "rev": "v1.5.7",
+        "urls": "https://github.com/facebook/zstd/archive/v1.5.7.tar.gz"
+      }
+    },
+    "92cb55d5c28753a6": {
+      "bounded_compressed_bytes": 1732,
+      "coordinate_state": "fixed_source_coordinates",
+      "fixed_hash_equals_NAR_hash": true,
+      "hash_mode": "recursive",
+      "name": "publicsuffix-list-0",
+      "recipe_reference_count": 6,
+      "retained_raw_origin_fields": {
+        "outputHashMode": "recursive",
+        "rev": "1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f",
+        "urls": "https://github.com/publicsuffix/list/archive/1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f.tar.gz"
+      }
+    },
+    "d957cefd2915936d": {
+      "bounded_compressed_bytes": 1400,
+      "coordinate_state": "fixed_source_coordinates",
+      "fixed_hash_equals_NAR_hash": false,
+      "hash_mode": "flat",
+      "name": "keyutils",
+      "recipe_reference_count": 6,
+      "retained_raw_origin_fields": {
+        "outputHashMode": "flat",
+        "urls": "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-1.6.3.tar.gz"
+      }
+    }
+  },
+  "review_artifacts_sha256": {
+    "ed25519-input.json": "69dc2c157923e777fa5c908ac555507ef974260fac498f5e9d0c2a2bdcdb95e2",
+    "ed25519-results.json": "4209848eafb882662974873a3a03838736ce698919634be8f38536da590850bf",
+    "evidence/P0-05-postgres-dependency-source-recipes/README.md": "133b58104760c236a7b7b369f9d6e3dae54d3a37e7f009232cdcdad048a0576e",
+    "evidence/P0-05-postgres-dependency-source-recipes/downloads.json": "af547b4bfc84d1bc68f230ae284bc5a3ff01d48e22f336f918481ec81d0af750",
+    "evidence/P0-05-postgres-dependency-source-recipes/verification.json": "ec561d8a7c331bbaa7eb3d8918135c1553d1253cb28d35fb8030953781434823",
+    "evidence/P0-05-postgres-dependency-source-recipes/verify.py": "7fabdf6e8e82d38b48413375d376ceb777b0981f439502177e826143a7708eb4",
+    "independent-ed25519.swift": "9b6e8e581d4bf53414478e3ab9c2babd04d9ca3d044984e38918e014edbd442f",
+    "independent-proof.json": "c93c9c2c08e93e0a246fae17d9c9b3004907763c3658d885c32c0fd55c90ff97",
+    "independent-proof.py": "5f3a0068d28d984dd7418fc23925c3d283b3a4fad18f79743e203541a7b8fd82",
+    "replay.json": "ec561d8a7c331bbaa7eb3d8918135c1553d1253cb28d35fb8030953781434823",
+    "semantic-controls.json": "f840d78718049685549760691ddb0d1539920373f535202a6a300769d4ff798f",
+    "semantic-controls.py": "29d0003e447666f55d49696dc89c8530b0fe13f850875a4c0c0e6019fd813364"
+  },
+  "revision": "a10389935b7ed14a5135a8169f88ead9572da9c4",
+  "role": "independent_code_review",
+  "scope": "The exact image, witnessed cache descriptors and four compressed child recipe objects. No source archives or trees, installed build attribution, or distribution clearance.",
+  "utc": "2026-12-02T06:02:54+00:00",
+  "verdict": "RED"
+}
