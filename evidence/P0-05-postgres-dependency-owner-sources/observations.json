@@ -1,0 +1,836 @@
+{
+  "counts": {
+    "nixos": {
+      "descriptor_present": 3,
+      "flat_descriptor_unverified": 1,
+      "text_descriptor_unverified": 4
+    },
+    "supabase": {
+      "not_found": 8
+    }
+  },
+  "curl_version": "8.7.1",
+  "image_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "observations": [
+    {
+      "published_descriptor": {
+        "descriptor_body_sha256": "5d44b2a8a6c09466c02495678bd6386d086cb35783e2b86289cd172ccb699fe9",
+        "file_sha256": "50571455ffde74354091e2a7363a8dacfe3be58240a966da3ad299dc635548fe",
+        "file_size": 1732,
+        "fingerprint": "1;/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv;sha256:06mzw49xmgghfs33444rwfssdxxh1bsn69r3mk59bgnbdcds55i2;3992;/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv,/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv,/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh,/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv,/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv,/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh",
+        "name": "source.drv",
+        "nar_sha256": "2296a21b6bcbbe95caac232763f50ab0f7a6b5e39910328676f0bdda13e1bf1a",
+        "nar_size": 3992,
+        "references": [
+          "/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv",
+          "/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv",
+          "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
+          "/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv",
+          "/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv",
+          "/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh"
+        ],
+        "signature": "FxXh1RI0Fl9YrkZNxA78fHT60GbzetfyAfGKbz/3Y3DfQk6E58JDiddhcj+fzNg7TgTMLqt5Z037KwX+kgDqCA==",
+        "store_path": "/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv",
+        "text_address": "text:sha256:0rg8raj90sgvcbnf7dvn91nhj26jmvl63dwr0qg30bsncd9miznp",
+        "url": "https://cache.nixos.org/nar/1zj8amixr6fj7bd6daa0hbjkpzmcilx3d9z2j503ax6yzxai8msh.nar.xz"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlLzFoempkcjAyanFtamtjZzQxaTVtaTNwc3I4MTA0MTMwLXNvdXJjZS5kcnYKVVJMOiBuYXIvMXpqOGFtaXhyNmZqN2JkNmRhYTBoYmprcHptY2lseDNkOXoyajUwM2F4Nnl6eGFpOG1zaC5uYXIueHoKQ29tcHJlc3Npb246IHh6CkZpbGVIYXNoOiBzaGEyNTY6MXpqOGFtaXhyNmZqN2JkNmRhYTBoYmprcHptY2lseDNkOXoyajUwM2F4Nnl6eGFpOG1zaApGaWxlU2l6ZTogMTczMgpOYXJIYXNoOiBzaGEyNTY6MDZtenc0OXhtZ2doZnMzMzQ0NHJ3ZnNzZHh4aDFic242OXIzbWs1OWJnbmJkY2RzNTVpMgpOYXJTaXplOiAzOTkyClJlZmVyZW5jZXM6IGQxaDcwM2F5dzA0cDNtMzl3OHh6MTFuNmxhaGZxbnY2LXN0ZGVudi1saW51eC5kcnYgbDI5bXNpZjc1MGZncmlkZGRjejRhZHdsYjc3d3Y3Y2ItY3VybC04LjE4LjAuZHJ2IGw2MjJwNzB2eThrNXNoN3k1d2l6aTVmMm1pYzZ5bnBnLXNvdXJjZS1zdGRlbnYuc2ggcDVpODhtanA3bHcycHJkeWtnZndzdzA3M2M2M3dmYm4tYmFzaC01LjNwMy5kcnYgdmZkaDc4ZzE3NHJyNTFuOWRybnc3Z3B2YzZtbGc5cnktbWlycm9ycy1saXN0LmRydiB3MDAzeHd5c3d3NWh3bjRhNzU5a2ppNnMzMTU3eG1yYy1idWlsZGVyLnNoClNpZzogY2FjaGUubml4b3Mub3JnLTE6RnhYaDFSSTBGbDlZcmtaTnhBNzhmSFQ2MEdiemV0ZnlBZkdLYnovM1kzRGZRazZFNThKRGlkZGhjaitmek5nN1RnVE1McXQ1WjAzN0t3WCtrZ0RxQ0E9PQpDQTogdGV4dDpzaGEyNTY6MHJnOHJhajkwc2d2Y2JuZjdkdm45MW5oajI2am12bDYzZHdyMHFnMzBic25jZDltaXpucAo=",
+        "body_bytes": 803,
+        "body_sha256": "5d44b2a8a6c09466c02495678bd6386d086cb35783e2b86289cd172ccb699fe9",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 803,
+        "descriptor": {
+          "file_hash_nix32": "sha256:1zj8amixr6fj7bd6daa0hbjkpzmcilx3d9z2j503ax6yzxai8msh",
+          "file_size": 1732,
+          "nar_hash_nix32": "sha256:06mzw49xmgghfs33444rwfssdxxh1bsn69r3mk59bgnbdcds55i2",
+          "nar_size": 3992,
+          "object": "nar/1zj8amixr6fj7bd6daa0hbjkpzmcilx3d9z2j503ax6yzxai8msh.nar.xz",
+          "reference_count": 6,
+          "store_path": "/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv"
+        },
+        "headers": {
+          "content_encoding": null,
+          "content_length": "803",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "2"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.726398+00:00",
+        "origin": "nixos",
+        "state": "descriptor_present",
+        "store_path": "/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv",
+        "url": "https://cache.nixos.org/1hzjdr02jqmjkcg41i5mi3psr8104130.narinfo"
+      },
+      "role": "source_input_recipe",
+      "state": "text_descriptor_unverified"
+    },
+    {
+      "published_descriptor": {
+        "descriptor_body_sha256": "736c62804c8942e2b181480647ce166df380fad31a1f541dac0c73b73f05bd83",
+        "file_sha256": "24c227e9d4d530fbf31325ee48452943d8b660cc51a919fd9ad1082a07264f66",
+        "file_size": 1400,
+        "fingerprint": "1;/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv;sha256:07zmvpjzycq8k7n2r8kbkgc03mwrc1qwx45hd8p4dvrzsnfw7rgb;3264;/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv,/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv,/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh,/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv,/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv,/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh",
+        "name": "keyutils-1.6.3.tar.gz.drv",
+        "nar_sha256": "ebe5c39dd53fef462e6ab090ce716099d701d89b6ba22cec990833ffe5ddf51f",
+        "nar_size": 3264,
+        "references": [
+          "/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv",
+          "/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv",
+          "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
+          "/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv",
+          "/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv",
+          "/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh"
+        ],
+        "signature": "KgTDPYaytRg3sf9l0uYcAWogtD2A5q/CL4OVyiYU/JpQ9+qWRhbgoFOTydtlrH3L8SrTSGmns+ChEuN4lFeaDg==",
+        "store_path": "/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv",
+        "text_address": "text:sha256:10ybyi0nlb50v2gby0gds7b29xwpsq58s83c2f8pr5jn80z2z70b",
+        "url": "https://cache.nixos.org/nar/0rjg4q3jl26ikbyikaairihbdn23552livi52grznc6mskljghi4.nar.xz"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlLzk1eDByY2huYXlkaDdoZ2lkaGJ2dzJkZnJoeGg2MjY1LWtleXV0aWxzLTEuNi4zLnRhci5nei5kcnYKVVJMOiBuYXIvMHJqZzRxM2psMjZpa2J5aWthYWlyaWhiZG4yMzU1Mmxpdmk1Mmdyem5jNm1za2xqZ2hpNC5uYXIueHoKQ29tcHJlc3Npb246IHh6CkZpbGVIYXNoOiBzaGEyNTY6MHJqZzRxM2psMjZpa2J5aWthYWlyaWhiZG4yMzU1Mmxpdmk1Mmdyem5jNm1za2xqZ2hpNApGaWxlU2l6ZTogMTQwMApOYXJIYXNoOiBzaGEyNTY6MDd6bXZwanp5Y3E4azduMnI4a2JrZ2MwM213cmMxcXd4NDVoZDhwNGR2cnpzbmZ3N3JnYgpOYXJTaXplOiAzMjY0ClJlZmVyZW5jZXM6IGQxaDcwM2F5dzA0cDNtMzl3OHh6MTFuNmxhaGZxbnY2LXN0ZGVudi1saW51eC5kcnYgbDI5bXNpZjc1MGZncmlkZGRjejRhZHdsYjc3d3Y3Y2ItY3VybC04LjE4LjAuZHJ2IGw2MjJwNzB2eThrNXNoN3k1d2l6aTVmMm1pYzZ5bnBnLXNvdXJjZS1zdGRlbnYuc2ggcDVpODhtanA3bHcycHJkeWtnZndzdzA3M2M2M3dmYm4tYmFzaC01LjNwMy5kcnYgdmZkaDc4ZzE3NHJyNTFuOWRybnc3Z3B2YzZtbGc5cnktbWlycm9ycy1saXN0LmRydiB3MDAzeHd5c3d3NWh3bjRhNzU5a2ppNnMzMTU3eG1yYy1idWlsZGVyLnNoClNpZzogY2FjaGUubml4b3Mub3JnLTE6S2dURFBZYXl0Umczc2Y5bDB1WWNBV29ndEQyQTVxL0NMNE9WeWlZVS9KcFE5K3FXUmhiZ29GT1R5ZHRsckgzTDhTclRTR21ucytDaEV1TjRsRmVhRGc9PQpDQTogdGV4dDpzaGEyNTY6MTB5YnlpMG5sYjUwdjJnYnkwZ2RzN2IyOXh3cHNxNThzODNjMmY4cHI1am44MHoyejcwYgo=",
+        "body_bytes": 818,
+        "body_sha256": "736c62804c8942e2b181480647ce166df380fad31a1f541dac0c73b73f05bd83",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 818,
+        "descriptor": {
+          "file_hash_nix32": "sha256:0rjg4q3jl26ikbyikaairihbdn23552livi52grznc6mskljghi4",
+          "file_size": 1400,
+          "nar_hash_nix32": "sha256:07zmvpjzycq8k7n2r8kbkgc03mwrc1qwx45hd8p4dvrzsnfw7rgb",
+          "nar_size": 3264,
+          "object": "nar/0rjg4q3jl26ikbyikaairihbdn23552livi52grznc6mskljghi4.nar.xz",
+          "reference_count": 6,
+          "store_path": "/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv"
+        },
+        "headers": {
+          "content_encoding": null,
+          "content_length": "818",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "2"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.730341+00:00",
+        "origin": "nixos",
+        "state": "descriptor_present",
+        "store_path": "/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv",
+        "url": "https://cache.nixos.org/95x0rchnaydh7hgidhbvw2dfrhxh6265.narinfo"
+      },
+      "role": "source_input_recipe",
+      "state": "text_descriptor_unverified"
+    },
+    {
+      "published_descriptor": {
+        "advertised_deriver": null,
+        "compression": "zstd",
+        "content_address": "fixed:sha256:1d4vng0wy969jphy61sippc8vn6vrxmii1lgsidw1r3a2c35f7d6",
+        "file_hash": "sha256:00qgwg2wnk3b4s9xbk9n1yiwx2a1ibmri8pzk1mmlyqwlkfhjamj",
+        "file_size": 137148,
+        "nar_hash_nix32": "sha256:19zsqpc1lksccjywvnkzc4bzzvjp6ab0xs3m1lnbs3bwdx43q899",
+        "nar_size": 137136,
+        "object": "nar/19zsqpc1lksccjywvnkzc4bzzvjp6ab0xs3m1lnbs3bwdx43q899.nar.zst",
+        "references": [],
+        "references_field_present": false,
+        "signatures": [
+          "cache.nixos.org-1:UfZZ4WE9xyL0fX/UzeNJgoGlST/MS26sCqlLVu855ZRpFh+/1uI9uANbxjnFSoSnbuNf9Ybqf+i2Mf6lLps7Aw=="
+        ],
+        "store_path": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlLzluM2QyZzFwcGxwN2JhY2doeGtxYjczejBmaXBnbjJoLWtleXV0aWxzLTEuNi4zLnRhci5negpVUkw6IG5hci8xOXpzcXBjMWxrc2Njanl3dm5remM0Ynp6dmpwNmFiMHhzM20xbG5iczNid2R4NDNxODk5Lm5hci56c3QKQ29tcHJlc3Npb246IHpzdGQKRmlsZUhhc2g6IHNoYTI1NjowMHFnd2cyd25rM2I0czl4Yms5bjF5aXd4MmExaWJtcmk4cHprMW1tbHlxd2xrZmhqYW1qCkZpbGVTaXplOiAxMzcxNDgKTmFySGFzaDogc2hhMjU2OjE5enNxcGMxbGtzY2NqeXd2bmt6YzRienp2anA2YWIweHMzbTFsbmJzM2J3ZHg0M3E4OTkKTmFyU2l6ZTogMTM3MTM2ClNpZzogY2FjaGUubml4b3Mub3JnLTE6VWZaWjRXRTl4eUwwZlgvVXplTkpnb0dsU1QvTVMyNnNDcWxMVnU4NTVaUnBGaCsvMXVJOXVBTmJ4am5GU29TbmJ1TmY5WWJxZitpMk1mNmxMcHM3QXc9PQpDQTogZml4ZWQ6c2hhMjU2OjFkNHZuZzB3eTk2OWpwaHk2MXNpcHBjOHZuNnZyeG1paTFsZ3NpZHcxcjNhMmMzNWY3ZDYK",
+        "body_bytes": 519,
+        "body_sha256": "85614dbc1ee6f52dfbe510c2cae00cf957633b72c01af0c0d9dce330487221a9",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 519,
+        "headers": {
+          "content_encoding": null,
+          "content_length": "519",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "2"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.868690+00:00",
+        "origin": "nixos",
+        "state": "descriptor_unrecognized",
+        "store_path": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+        "url": "https://cache.nixos.org/9n3d2g1pplp7bacghxkqb73z0fipgn2h.narinfo"
+      },
+      "role": "declared_source_path",
+      "state": "flat_descriptor_unverified"
+    },
+    {
+      "published_descriptor": {
+        "advertised_deriver": "/nix/store/nd7kxfgbzi0bvfjz1yvxwxfna07x13ba-source.drv",
+        "compression": "xz",
+        "content_address": "fixed:r:sha256:0alm4zqpbfy0cxmz3556sg9bqq0nlkk9v4wjrvqgb0fblndnw1xd",
+        "file_hash": "sha256:0zn67v5rrx8hlmcfq41kjd27pydkfng4fhmp5kvp28bvsyqmlzqd",
+        "file_size": 251636,
+        "nar_hash_nix32": "sha256:0alm4zqpbfy0cxmz3556sg9bqq0nlkk9v4wjrvqgb0fblndnw1xd",
+        "nar_size": 1464920,
+        "object": "nar/0zn67v5rrx8hlmcfq41kjd27pydkfng4fhmp5kvp28bvsyqmlzqd.nar.xz",
+        "references": [],
+        "references_field_present": true,
+        "signatures": [
+          "cache.nixos.org-1:mbPxaxOC3sQmxLHPjMDCPqdEc7e28gBRdRilJfOVWNBs8ztmtFc5S+0b5EdYAYQW8iBCbnFtYKdW+IEstcO8Bg=="
+        ],
+        "store_path": "/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlL2txc2Y5dzFtczhtd3N3OWxrZmlhbG1kbng5N2cyeDZsLXNvdXJjZQpVUkw6IG5hci8wem42N3Y1cnJ4OGhsbWNmcTQxa2pkMjdweWRrZm5nNGZobXA1a3ZwMjhidnN5cW1senFkLm5hci54egpDb21wcmVzc2lvbjogeHoKRmlsZUhhc2g6IHNoYTI1Njowem42N3Y1cnJ4OGhsbWNmcTQxa2pkMjdweWRrZm5nNGZobXA1a3ZwMjhidnN5cW1senFkCkZpbGVTaXplOiAyNTE2MzYKTmFySGFzaDogc2hhMjU2OjBhbG00enFwYmZ5MGN4bXozNTU2c2c5YnFxMG5sa2s5djR3anJ2cWdiMGZibG5kbncxeGQKTmFyU2l6ZTogMTQ2NDkyMApSZWZlcmVuY2VzOiAKRGVyaXZlcjogbmQ3a3hmZ2J6aTBidmZqejF5dnh3eGZuYTA3eDEzYmEtc291cmNlLmRydgpTaWc6IGNhY2hlLm5peG9zLm9yZy0xOm1iUHhheE9DM3NRbXhMSFBqTURDUHFkRWM3ZTI4Z0JSZFJpbEpmT1ZXTkJzOHp0bXRGYzVTKzBiNUVkWUFZUVc4aUJDYm5GdFlLZFcrSUVzdGNPOEJnPT0KQ0E6IGZpeGVkOnI6c2hhMjU2OjBhbG00enFwYmZ5MGN4bXozNTU2c2c5YnFxMG5sa2s5djR3anJ2cWdiMGZibG5kbncxeGQK",
+        "body_bytes": 570,
+        "body_sha256": "df475f951ebe857a7d169ed529476ea390e96f64b9fe080afe8c083d1552ab73",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 570,
+        "descriptor": {
+          "file_hash_nix32": "sha256:0zn67v5rrx8hlmcfq41kjd27pydkfng4fhmp5kvp28bvsyqmlzqd",
+          "file_size": 251636,
+          "nar_hash_nix32": "sha256:0alm4zqpbfy0cxmz3556sg9bqq0nlkk9v4wjrvqgb0fblndnw1xd",
+          "nar_size": 1464920,
+          "object": "nar/0zn67v5rrx8hlmcfq41kjd27pydkfng4fhmp5kvp28bvsyqmlzqd.nar.xz",
+          "reference_count": 0,
+          "store_path": "/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source"
+        },
+        "headers": {
+          "content_encoding": null,
+          "content_length": "570",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "2"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.868777+00:00",
+        "origin": "nixos",
+        "state": "descriptor_present",
+        "store_path": "/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source",
+        "url": "https://cache.nixos.org/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l.narinfo"
+      },
+      "role": "declared_source_path",
+      "state": "descriptor_present"
+    },
+    {
+      "published_descriptor": {
+        "descriptor_body_sha256": "3ac1be50b632b9bdf147803e34f226092b47a0f9aedbf73970992ef45fd0da7b",
+        "file_sha256": "5487818d2bd2535f203394723156d848463b07aa3096d72c8de5d84339d07c4f",
+        "file_size": 1704,
+        "fingerprint": "1;/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv;sha256:0hzi9iy2m83qi5zy4ffr487ai1nx5lvvn4am6yfgylilw0izwwzj;3880;/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv,/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv,/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh,/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv,/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv,/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh",
+        "name": "source.drv",
+        "nar_sha256": "f273fe23e03452ff9c375511bb372ddd86a80e22d939e27f8978a02a7c4cf143",
+        "nar_size": 3880,
+        "references": [
+          "/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv",
+          "/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv",
+          "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
+          "/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv",
+          "/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv",
+          "/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh"
+        ],
+        "signature": "8KhDzpDyo7nQJbbIb7F7stDfE0IP7z/kdByFljrI4AB4F5AopPuGjP7mVlS88vLjdZxU1lzScl09F5KYZrjXDg==",
+        "store_path": "/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv",
+        "text_address": "text:sha256:0jwgxnzm6mdblxza5yan0x4x9fr03n5cfhz0lrdcyzlsf8ykzi8b",
+        "url": "https://cache.nixos.org/nar/0kvws0wl7n75ilndg5ihm83knij8v1b32wll6ch5ylyj5f6q31sl.nar.xz"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlL2tzNnpuOXhuNmxkZHYxa25oczNkeml3cWkybTI4czZ6LXNvdXJjZS5kcnYKVVJMOiBuYXIvMGt2d3Mwd2w3bjc1aWxuZGc1aWhtODNrbmlqOHYxYjMyd2xsNmNoNXlseWo1ZjZxMzFzbC5uYXIueHoKQ29tcHJlc3Npb246IHh6CkZpbGVIYXNoOiBzaGEyNTY6MGt2d3Mwd2w3bjc1aWxuZGc1aWhtODNrbmlqOHYxYjMyd2xsNmNoNXlseWo1ZjZxMzFzbApGaWxlU2l6ZTogMTcwNApOYXJIYXNoOiBzaGEyNTY6MGh6aTlpeTJtODNxaTV6eTRmZnI0ODdhaTFueDVsdnZuNGFtNnlmZ3lsaWx3MGl6d3d6agpOYXJTaXplOiAzODgwClJlZmVyZW5jZXM6IGQxaDcwM2F5dzA0cDNtMzl3OHh6MTFuNmxhaGZxbnY2LXN0ZGVudi1saW51eC5kcnYgbDI5bXNpZjc1MGZncmlkZGRjejRhZHdsYjc3d3Y3Y2ItY3VybC04LjE4LjAuZHJ2IGw2MjJwNzB2eThrNXNoN3k1d2l6aTVmMm1pYzZ5bnBnLXNvdXJjZS1zdGRlbnYuc2ggcDVpODhtanA3bHcycHJkeWtnZndzdzA3M2M2M3dmYm4tYmFzaC01LjNwMy5kcnYgdmZkaDc4ZzE3NHJyNTFuOWRybnc3Z3B2YzZtbGc5cnktbWlycm9ycy1saXN0LmRydiB3MDAzeHd5c3d3NWh3bjRhNzU5a2ppNnMzMTU3eG1yYy1idWlsZGVyLnNoClNpZzogY2FjaGUubml4b3Mub3JnLTE6OEtoRHpwRHlvN25RSmJiSWI3RjdzdERmRTBJUDd6L2tkQnlGbGpySTRBQjRGNUFvcFB1R2pQN21WbFM4OHZMamRaeFUxbHpTY2wwOUY1S1lacmpYRGc9PQpDQTogdGV4dDpzaGEyNTY6MGp3Z3huem02bWRibHh6YTV5YW4weDR4OWZyMDNuNWNmaHowbHJkY3l6bHNmOHlremk4Ygo=",
+        "body_bytes": 803,
+        "body_sha256": "3ac1be50b632b9bdf147803e34f226092b47a0f9aedbf73970992ef45fd0da7b",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 803,
+        "descriptor": {
+          "file_hash_nix32": "sha256:0kvws0wl7n75ilndg5ihm83knij8v1b32wll6ch5ylyj5f6q31sl",
+          "file_size": 1704,
+          "nar_hash_nix32": "sha256:0hzi9iy2m83qi5zy4ffr487ai1nx5lvvn4am6yfgylilw0izwwzj",
+          "nar_size": 3880,
+          "object": "nar/0kvws0wl7n75ilndg5ihm83knij8v1b32wll6ch5ylyj5f6q31sl.nar.xz",
+          "reference_count": 6,
+          "store_path": "/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv"
+        },
+        "headers": {
+          "content_encoding": null,
+          "content_length": "803",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "2"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.868839+00:00",
+        "origin": "nixos",
+        "state": "descriptor_present",
+        "store_path": "/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv",
+        "url": "https://cache.nixos.org/ks6zn9xn6lddv1knhs3dziwqi2m28s6z.narinfo"
+      },
+      "role": "source_input_recipe",
+      "state": "text_descriptor_unverified"
+    },
+    {
+      "published_descriptor": {
+        "advertised_deriver": "/nix/store/az5akmzxgqfjzh1pksm030b77yb1glms-source.drv",
+        "compression": "xz",
+        "content_address": "fixed:r:sha256:1914kzlpg9sv74r3pjpp89lyp1samp9w6j4py2y6hkvimqrdhiqm",
+        "file_hash": "sha256:0mc9rhk89allv91k993j6jg1qpgv9n50iy57x9yh7yrnndl9lbk4",
+        "file_size": 1725876,
+        "nar_hash_nix32": "sha256:1914kzlpg9sv74r3pjpp89lyp1samp9w6j4py2y6hkvimqrdhiqm",
+        "nar_size": 20824848,
+        "object": "nar/0mc9rhk89allv91k993j6jg1qpgv9n50iy57x9yh7yrnndl9lbk4.nar.xz",
+        "references": [],
+        "references_field_present": true,
+        "signatures": [
+          "cache.nixos.org-1:RrxN6pG9+XMXyfmnlKgnkoclr2RE8uWdjS+Tbhhux4Lon5UnuZRSj0FTM7KksAc6Bjy7dgur1CFpnTBB9KibBw=="
+        ],
+        "store_path": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlL254eXk4N2dpaGk1MWppNHh2cmprZzlkNTdxbmI3aG5rLXNvdXJjZQpVUkw6IG5hci8wbWM5cmhrODlhbGx2OTFrOTkzajZqZzFxcGd2OW41MGl5NTd4OXloN3lybm5kbDlsYms0Lm5hci54egpDb21wcmVzc2lvbjogeHoKRmlsZUhhc2g6IHNoYTI1NjowbWM5cmhrODlhbGx2OTFrOTkzajZqZzFxcGd2OW41MGl5NTd4OXloN3lybm5kbDlsYms0CkZpbGVTaXplOiAxNzI1ODc2Ck5hckhhc2g6IHNoYTI1NjoxOTE0a3pscGc5c3Y3NHIzcGpwcDg5bHlwMXNhbXA5dzZqNHB5Mnk2aGt2aW1xcmRoaXFtCk5hclNpemU6IDIwODI0ODQ4ClJlZmVyZW5jZXM6IApEZXJpdmVyOiBhejVha216eGdxZmp6aDFwa3NtMDMwYjc3eWIxZ2xtcy1zb3VyY2UuZHJ2ClNpZzogY2FjaGUubml4b3Mub3JnLTE6UnJ4TjZwRzkrWE1YeWZtbmxLZ25rb2NscjJSRTh1V2RqUytUYmhodXg0TG9uNVVudVpSU2owRlRNN0trc0FjNkJqeTdkZ3VyMUNGcG5UQkI5S2liQnc9PQpDQTogZml4ZWQ6cjpzaGEyNTY6MTkxNGt6bHBnOXN2NzRyM3BqcHA4OWx5cDFzYW1wOXc2ajRweTJ5NmhrdmltcXJkaGlxbQo=",
+        "body_bytes": 572,
+        "body_sha256": "8088f31f6a3458068f8769b2eba9d547728f695eb06d0fc5739085d2468ebe5f",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 572,
+        "descriptor": {
+          "file_hash_nix32": "sha256:0mc9rhk89allv91k993j6jg1qpgv9n50iy57x9yh7yrnndl9lbk4",
+          "file_size": 1725876,
+          "nar_hash_nix32": "sha256:1914kzlpg9sv74r3pjpp89lyp1samp9w6j4py2y6hkvimqrdhiqm",
+          "nar_size": 20824848,
+          "object": "nar/0mc9rhk89allv91k993j6jg1qpgv9n50iy57x9yh7yrnndl9lbk4.nar.xz",
+          "reference_count": 0,
+          "store_path": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source"
+        },
+        "headers": {
+          "content_encoding": null,
+          "content_length": "572",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "2"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.971070+00:00",
+        "origin": "nixos",
+        "state": "descriptor_present",
+        "store_path": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+        "url": "https://cache.nixos.org/nxyy87gihi51ji4xvrjkg9d57qnb7hnk.narinfo"
+      },
+      "role": "declared_source_path",
+      "state": "descriptor_present"
+    },
+    {
+      "published_descriptor": {
+        "descriptor_body_sha256": "7f2f2041b8716466e3d43c68095091af346dc728deae284eeaa2888bda56a53a",
+        "file_sha256": "0ff21e8a50c797efa60e26c3bfc43b39929106a4803c1f5f8f353c9959cf32e4",
+        "file_size": 1824,
+        "fingerprint": "1;/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv;sha256:16ifw0iyxq98n514zvy2mf6fmr99hdx5bhxmzaiwvqznscfsa1y0;4104;/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv,/nix/store/d335v01gp0rrbdbbz619ixrnwr1k08h4-glibc-locales-2.40-218.drv,/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv,/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh,/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv,/nix/store/qvwa1xnrfz45939xkf42bn68a6rx20wb-unzip-6.0.drv,/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv,/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh",
+        "name": "source.drv",
+        "nar_sha256": "c007a51dd3f6e3cda3fab5c3557a8329e5ea8cabc2ef4f42b128e1ee23e02e9a",
+        "nar_size": 4104,
+        "references": [
+          "/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv",
+          "/nix/store/d335v01gp0rrbdbbz619ixrnwr1k08h4-glibc-locales-2.40-218.drv",
+          "/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv",
+          "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
+          "/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv",
+          "/nix/store/qvwa1xnrfz45939xkf42bn68a6rx20wb-unzip-6.0.drv",
+          "/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv",
+          "/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh"
+        ],
+        "signature": "27lYZ9/UBixXeXq3iCOYEGCGLFy7NyjFgA++MwN2U4GZBsSNKUp4AY3J1A7s4Bp9Qw1u7dvLoILulFVHhAeRCw==",
+        "store_path": "/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv",
+        "text_address": "text:sha256:1ysn5dm29y0bsinrbmmrzi7zyg6p59dpdvfyvfklp9wjqbgy60sn",
+        "url": "https://cache.nixos.org/nar/1r1jrxcrjg1mixgiyg40lh3934ir7g2bzhr61skfz5y7a251xwhg.nar.xz"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlL3N3OGdpd3NpMm1hbWt6aXh3Zjk1OW00amNnaGZ2M3hiLXNvdXJjZS5kcnYKVVJMOiBuYXIvMXIxanJ4Y3JqZzFtaXhnaXlnNDBsaDM5MzRpcjdnMmJ6aHI2MXNrZno1eTdhMjUxeHdoZy5uYXIueHoKQ29tcHJlc3Npb246IHh6CkZpbGVIYXNoOiBzaGEyNTY6MXIxanJ4Y3JqZzFtaXhnaXlnNDBsaDM5MzRpcjdnMmJ6aHI2MXNrZno1eTdhMjUxeHdoZwpGaWxlU2l6ZTogMTgyNApOYXJIYXNoOiBzaGEyNTY6MTZpZncwaXl4cTk4bjUxNHp2eTJtZjZmbXI5OWhkeDViaHhtemFpd3Zxem5zY2ZzYTF5MApOYXJTaXplOiA0MTA0ClJlZmVyZW5jZXM6IGQxaDcwM2F5dzA0cDNtMzl3OHh6MTFuNmxhaGZxbnY2LXN0ZGVudi1saW51eC5kcnYgZDMzNXYwMWdwMHJyYmRiYno2MTlpeHJud3IxazA4aDQtZ2xpYmMtbG9jYWxlcy0yLjQwLTIxOC5kcnYgbDI5bXNpZjc1MGZncmlkZGRjejRhZHdsYjc3d3Y3Y2ItY3VybC04LjE4LjAuZHJ2IGw2MjJwNzB2eThrNXNoN3k1d2l6aTVmMm1pYzZ5bnBnLXNvdXJjZS1zdGRlbnYuc2ggcDVpODhtanA3bHcycHJkeWtnZndzdzA3M2M2M3dmYm4tYmFzaC01LjNwMy5kcnYgcXZ3YTF4bnJmejQ1OTM5eGtmNDJibjY4YTZyeDIwd2ItdW56aXAtNi4wLmRydiB2ZmRoNzhnMTc0cnI1MW45ZHJudzdncHZjNm1sZzlyeS1taXJyb3JzLWxpc3QuZHJ2IHcwMDN4d3lzd3c1aHduNGE3NTlramk2czMxNTd4bXJjLWJ1aWxkZXIuc2gKU2lnOiBjYWNoZS5uaXhvcy5vcmctMToyN2xZWjkvVUJpeFhlWHEzaUNPWUVHQ0dMRnk3TnlqRmdBKytNd04yVTRHWkJzU05LVXA0QVkzSjFBN3M0QnA5UXcxdTdkdkxvSUx1bEZWSGhBZVJDdz09CkNBOiB0ZXh0OnNoYTI1NjoxeXNuNWRtMjl5MGJzaW5yYm1tcnppN3p5ZzZwNTlkcGR2Znl2ZmtscDl3anFiZ3k2MHNuCg==",
+        "body_bytes": 910,
+        "body_sha256": "7f2f2041b8716466e3d43c68095091af346dc728deae284eeaa2888bda56a53a",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 910,
+        "descriptor": {
+          "file_hash_nix32": "sha256:1r1jrxcrjg1mixgiyg40lh3934ir7g2bzhr61skfz5y7a251xwhg",
+          "file_size": 1824,
+          "nar_hash_nix32": "sha256:16ifw0iyxq98n514zvy2mf6fmr99hdx5bhxmzaiwvqznscfsa1y0",
+          "nar_size": 4104,
+          "object": "nar/1r1jrxcrjg1mixgiyg40lh3934ir7g2bzhr61skfz5y7a251xwhg.nar.xz",
+          "reference_count": 8,
+          "store_path": "/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv"
+        },
+        "headers": {
+          "content_encoding": null,
+          "content_length": "910",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "2"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.976501+00:00",
+        "origin": "nixos",
+        "state": "descriptor_present",
+        "store_path": "/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv",
+        "url": "https://cache.nixos.org/sw8giwsi2mamkzixwf959m4jcghfv3xb.narinfo"
+      },
+      "role": "source_input_recipe",
+      "state": "text_descriptor_unverified"
+    },
+    {
+      "published_descriptor": {
+        "advertised_deriver": "/nix/store/qvlhpkds0iks1m6yyvh05kni89vm016z-source.drv",
+        "compression": "zstd",
+        "content_address": "fixed:r:sha256:13jbpfhx3as4494k2x9fci1c54mrrij74mn70wrzlxbj7whmdldl",
+        "file_hash": "sha256:17f9ykmv9g9jz4yvsfid70h0j542hfspygd5fsz3pwnxb5yy458i",
+        "file_size": 2267628,
+        "nar_hash_nix32": "sha256:13jbpfhx3as4494k2x9fci1c54mrrij74mn70wrzlxbj7whmdldl",
+        "nar_size": 8501088,
+        "object": "nar/13jbpfhx3as4494k2x9fci1c54mrrij74mn70wrzlxbj7whmdldl.nar.zst",
+        "references": [],
+        "references_field_present": false,
+        "signatures": [
+          "cache.nixos.org-1:IhxUKbsM1Cl01OCUOeFh4tvbpBc2byfx8EVwfDpI1lVUZtVXP0ZzNECJVNIMosQ2IoADvahXUvW0v47J5p+dBA=="
+        ],
+        "store_path": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlL3cwZnlxN3ZkcGphM3lhd2c5NDNhbjN6cjY0NGNxeDF2LXNvdXJjZQpVUkw6IG5hci8xM2picGZoeDNhczQ0OTRrMng5ZmNpMWM1NG1ycmlqNzRtbjcwd3J6bHhiajd3aG1kbGRsLm5hci56c3QKQ29tcHJlc3Npb246IHpzdGQKRmlsZUhhc2g6IHNoYTI1NjoxN2Y5eWttdjlnOWp6NHl2c2ZpZDcwaDBqNTQyaGZzcHlnZDVmc3ozcHdueGI1eXk0NThpCkZpbGVTaXplOiAyMjY3NjI4Ck5hckhhc2g6IHNoYTI1NjoxM2picGZoeDNhczQ0OTRrMng5ZmNpMWM1NG1ycmlqNzRtbjcwd3J6bHhiajd3aG1kbGRsCk5hclNpemU6IDg1MDEwODgKRGVyaXZlcjogcXZsaHBrZHMwaWtzMW02eXl2aDA1a25pODl2bTAxNnotc291cmNlLmRydgpTaWc6IGNhY2hlLm5peG9zLm9yZy0xOkloeFVLYnNNMUNsMDFPQ1VPZUZoNHR2YnBCYzJieWZ4OEVWd2ZEcEkxbFZVWnRWWFAwWnpORUNKVk5JTW9zUTJJb0FEdmFoWFV2VzB2NDdKNXArZEJBPT0KQ0E6IGZpeGVkOnI6c2hhMjU2OjEzamJwZmh4M2FzNDQ5NGsyeDlmY2kxYzU0bXJyaWo3NG1uNzB3cnpseGJqN3dobWRsZGwK",
+        "body_bytes": 561,
+        "body_sha256": "0c8528b90fee8323b76359404ab833cf3bf30b7b30acb87543ada3c7b27427ed",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 561,
+        "headers": {
+          "content_encoding": null,
+          "content_length": "561",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "2"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.984204+00:00",
+        "origin": "nixos",
+        "state": "descriptor_unrecognized",
+        "store_path": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+        "url": "https://cache.nixos.org/w0fyq7vdpja3yawg943an3zr644cqx1v.narinfo"
+      },
+      "role": "declared_source_path",
+      "state": "descriptor_present"
+    },
+    {
+      "published_descriptor": null,
+      "response": {
+        "body_base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPEVycm9yPjxDb2RlPk5vU3VjaEtleTwvQ29kZT48TWVzc2FnZT5UaGUgc3BlY2lmaWVkIGtleSBkb2VzIG5vdCBleGlzdC48L01lc3NhZ2U+PEtleT4xaHpqZHIwMmpxbWprY2c0MWk1bWkzcHNyODEwNDEzMC5uYXJpbmZvPC9LZXk+PFJlcXVlc3RJZD4wR1Y3U05ESFFYWlpCVkE5PC9SZXF1ZXN0SWQ+PEhvc3RJZD5OeXBVenZPNmkzSjk5YzJZMDY3VXlKTEJlNkErWTJmK015V3JLMjZlSFI5OXY5UGJQV1F2eC9kVDJVTmFnbUhNNmc0SU9tcnkzQzVJY2ltMkZUNm91S2NjTnpqRjR2SG88L0hvc3RJZD48L0Vycm9yPg==",
+        "body_bytes": 331,
+        "body_sha256": "3b79594c74073a236f64f10d8bb66985a5a39ec8f41a92b91818dc205e8d3a8e",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 331,
+        "headers": {
+          "content_encoding": null,
+          "content_length": null,
+          "content_range": null,
+          "content_type": "application/xml",
+          "transfer_encoding": "chunked",
+          "version": "1.1"
+        },
+        "http_status": 404,
+        "observed_at_utc": "2026-12-02T05:48:56.060961+00:00",
+        "origin": "supabase",
+        "state": "not_found",
+        "store_path": "/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv",
+        "url": "https://nix-postgres-artifacts.s3.amazonaws.com/1hzjdr02jqmjkcg41i5mi3psr8104130.narinfo"
+      },
+      "role": "source_input_recipe",
+      "state": "not_found"
+    },
+    {
+      "published_descriptor": null,
+      "response": {
+        "body_base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPEVycm9yPjxDb2RlPk5vU3VjaEtleTwvQ29kZT48TWVzc2FnZT5UaGUgc3BlY2lmaWVkIGtleSBkb2VzIG5vdCBleGlzdC48L01lc3NhZ2U+PEtleT45NXgwcmNobmF5ZGg3aGdpZGhidncyZGZyaHhoNjI2NS5uYXJpbmZvPC9LZXk+PFJlcXVlc3RJZD4wR1Y3SzdDMEI5M1BZWVhaPC9SZXF1ZXN0SWQ+PEhvc3RJZD55ODdhbEJMOVJFZThtQW9pNkkxZlhTbTVUZXlEWEE4U1oxdklZZWNDODU0aGkveGdCZG1ZNzY5QU1ZTjRoQ1lkdmw5dlIrY2h1TGdqbmtUcE1GQWsrZXVsdGh5SnNUemc8L0hvc3RJZD48L0Vycm9yPg==",
+        "body_bytes": 331,
+        "body_sha256": "d9973d796dfb8fa783b121f88ea37b465ccf5147a050de45372e40c50d2a7dde",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 331,
+        "headers": {
+          "content_encoding": null,
+          "content_length": null,
+          "content_range": null,
+          "content_type": "application/xml",
+          "transfer_encoding": "chunked",
+          "version": "1.1"
+        },
+        "http_status": 404,
+        "observed_at_utc": "2026-12-02T05:48:56.072979+00:00",
+        "origin": "supabase",
+        "state": "not_found",
+        "store_path": "/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv",
+        "url": "https://nix-postgres-artifacts.s3.amazonaws.com/95x0rchnaydh7hgidhbvw2dfrhxh6265.narinfo"
+      },
+      "role": "source_input_recipe",
+      "state": "not_found"
+    },
+    {
+      "published_descriptor": null,
+      "response": {
+        "body_base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPEVycm9yPjxDb2RlPk5vU3VjaEtleTwvQ29kZT48TWVzc2FnZT5UaGUgc3BlY2lmaWVkIGtleSBkb2VzIG5vdCBleGlzdC48L01lc3NhZ2U+PEtleT45bjNkMmcxcHBscDdiYWNnaHhrcWI3M3owZmlwZ24yaC5uYXJpbmZvPC9LZXk+PFJlcXVlc3RJZD4wR1ZERU0xREZINjZON0ZaPC9SZXF1ZXN0SWQ+PEhvc3RJZD5tQklLZ082bUxpcmxnYWFKYlVVZ2JkUUcrVklGeklFV05yNTR5WTMvdk5ZOU42UStaWjRDbUZWdHUvN2ZKQTkwNmJDang0dENzQW1oS0FkeFowanpCVEYxd0lRQU5jOXM8L0hvc3RJZD48L0Vycm9yPg==",
+        "body_bytes": 331,
+        "body_sha256": "73170d633490fb37a3d6f057ed1421d5b5bcbf56a68f0fe4f8c4fe0c43deb438",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 331,
+        "headers": {
+          "content_encoding": null,
+          "content_length": null,
+          "content_range": null,
+          "content_type": "application/xml",
+          "transfer_encoding": "chunked",
+          "version": "1.1"
+        },
+        "http_status": 404,
+        "observed_at_utc": "2026-12-02T05:48:56.076573+00:00",
+        "origin": "supabase",
+        "state": "not_found",
+        "store_path": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+        "url": "https://nix-postgres-artifacts.s3.amazonaws.com/9n3d2g1pplp7bacghxkqb73z0fipgn2h.narinfo"
+      },
+      "role": "declared_source_path",
+      "state": "not_found"
+    },
+    {
+      "published_descriptor": null,
+      "response": {
+        "body_base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPEVycm9yPjxDb2RlPk5vU3VjaEtleTwvQ29kZT48TWVzc2FnZT5UaGUgc3BlY2lmaWVkIGtleSBkb2VzIG5vdCBleGlzdC48L01lc3NhZ2U+PEtleT5rcXNmOXcxbXM4bXdzdzlsa2ZpYWxtZG54OTdnMng2bC5uYXJpbmZvPC9LZXk+PFJlcXVlc3RJZD4wR1Y3RUdDV0ZQM01DQVlGPC9SZXF1ZXN0SWQ+PEhvc3RJZD5WMzl1eDAvK1VyNjFHRm85MjJqdWFxSHZzVE94V1dCZVdabVZYZ1NaVm9wQ0szSThZZE5ndE04eEVsRStmMXd6d2RXNk9zUFg3RThuUFB4R2FqQUt0SC8zZzZ4YjJoU3A8L0hvc3RJZD48L0Vycm9yPg==",
+        "body_bytes": 331,
+        "body_sha256": "6402a3422fbc0c8293b9d3cc856fccdf5730e9769701d5dc84279a736660eab0",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 331,
+        "headers": {
+          "content_encoding": null,
+          "content_length": null,
+          "content_range": null,
+          "content_type": "application/xml",
+          "transfer_encoding": "chunked",
+          "version": "1.1"
+        },
+        "http_status": 404,
+        "observed_at_utc": "2026-12-02T05:48:56.105482+00:00",
+        "origin": "supabase",
+        "state": "not_found",
+        "store_path": "/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source",
+        "url": "https://nix-postgres-artifacts.s3.amazonaws.com/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l.narinfo"
+      },
+      "role": "declared_source_path",
+      "state": "not_found"
+    },
+    {
+      "published_descriptor": null,
+      "response": {
+        "body_base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPEVycm9yPjxDb2RlPk5vU3VjaEtleTwvQ29kZT48TWVzc2FnZT5UaGUgc3BlY2lmaWVkIGtleSBkb2VzIG5vdCBleGlzdC48L01lc3NhZ2U+PEtleT5rczZ6bjl4bjZsZGR2MWtuaHMzZHppd3FpMm0yOHM2ei5uYXJpbmZvPC9LZXk+PFJlcXVlc3RJZD4wR1YxRDY5TjE1TlBXUjZKPC9SZXF1ZXN0SWQ+PEhvc3RJZD5NUEtRdHBYQUFIRGRYNEljam92TlFlSnJ5d1FRWmFzYmZKTy9NTFVWVk40aUhzRVhXM3pscEZaaWVjVVYxOHdiRTFFalA5bllpZlFDSy9ZOEM4TmNxaXJ1Ti9FckR5dFk8L0hvc3RJZD48L0Vycm9yPg==",
+        "body_bytes": 331,
+        "body_sha256": "c55e6299080adee60ef5f5298c731ad49c53a94bd8c8916d5e73f8837efb51fb",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 331,
+        "headers": {
+          "content_encoding": null,
+          "content_length": null,
+          "content_range": null,
+          "content_type": "application/xml",
+          "transfer_encoding": "chunked",
+          "version": "1.1"
+        },
+        "http_status": 404,
+        "observed_at_utc": "2026-12-02T05:48:56.401835+00:00",
+        "origin": "supabase",
+        "state": "not_found",
+        "store_path": "/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv",
+        "url": "https://nix-postgres-artifacts.s3.amazonaws.com/ks6zn9xn6lddv1knhs3dziwqi2m28s6z.narinfo"
+      },
+      "role": "source_input_recipe",
+      "state": "not_found"
+    },
+    {
+      "published_descriptor": null,
+      "response": {
+        "body_base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPEVycm9yPjxDb2RlPk5vU3VjaEtleTwvQ29kZT48TWVzc2FnZT5UaGUgc3BlY2lmaWVkIGtleSBkb2VzIG5vdCBleGlzdC48L01lc3NhZ2U+PEtleT5ueHl5ODdnaWhpNTFqaTR4dnJqa2c5ZDU3cW5iN2huay5uYXJpbmZvPC9LZXk+PFJlcXVlc3RJZD4wR1Y5RTRGUFZHTjJTMDExPC9SZXF1ZXN0SWQ+PEhvc3RJZD5UdzFBMWF5TFBubGd1djgrWGFzNzhFSVpyc0pLdldkUjZWZStaczZKUHkyT2FtVTh1NC9LVk1BdnkvYXVPcmE2QmNKbVJmNWo3cmI3Z3Q4Tk5jWTJHd05jWTI3c0xxTTA8L0hvc3RJZD48L0Vycm9yPg==",
+        "body_bytes": 331,
+        "body_sha256": "bb05474b4a255bb821abfa77005b1b2ee738b4c4da24c44d026c2cfb1eeb5413",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 331,
+        "headers": {
+          "content_encoding": null,
+          "content_length": null,
+          "content_range": null,
+          "content_type": "application/xml",
+          "transfer_encoding": "chunked",
+          "version": "1.1"
+        },
+        "http_status": 404,
+        "observed_at_utc": "2026-12-02T05:48:56.419418+00:00",
+        "origin": "supabase",
+        "state": "not_found",
+        "store_path": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+        "url": "https://nix-postgres-artifacts.s3.amazonaws.com/nxyy87gihi51ji4xvrjkg9d57qnb7hnk.narinfo"
+      },
+      "role": "declared_source_path",
+      "state": "not_found"
+    },
+    {
+      "published_descriptor": null,
+      "response": {
+        "body_base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPEVycm9yPjxDb2RlPk5vU3VjaEtleTwvQ29kZT48TWVzc2FnZT5UaGUgc3BlY2lmaWVkIGtleSBkb2VzIG5vdCBleGlzdC48L01lc3NhZ2U+PEtleT5zdzhnaXdzaTJtYW1reml4d2Y5NTltNGpjZ2hmdjN4Yi5uYXJpbmZvPC9LZXk+PFJlcXVlc3RJZD4wR1Y1RTlERlZSNUpRSFdNPC9SZXF1ZXN0SWQ+PEhvc3RJZD5VaW45Szg3L0pxc01pMHUrMHU3YUt4Qm91Qi8zY2M4K2xnUEpKSUI4NnNRTGhTOTJqMUMyaGJqT2libXR4T1V5dG1sZWxwK1F3L056ZGtIOVMwY0c3L0Vnd0VrZDlMOUs8L0hvc3RJZD48L0Vycm9yPg==",
+        "body_bytes": 331,
+        "body_sha256": "529244aa38c9cbc4a72de619e88c446e963fd223a4e71dad7a6a4607a3c1ca6c",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 331,
+        "headers": {
+          "content_encoding": null,
+          "content_length": null,
+          "content_range": null,
+          "content_type": "application/xml",
+          "transfer_encoding": "chunked",
+          "version": "1.1"
+        },
+        "http_status": 404,
+        "observed_at_utc": "2026-12-02T05:48:56.423794+00:00",
+        "origin": "supabase",
+        "state": "not_found",
+        "store_path": "/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv",
+        "url": "https://nix-postgres-artifacts.s3.amazonaws.com/sw8giwsi2mamkzixwf959m4jcghfv3xb.narinfo"
+      },
+      "role": "source_input_recipe",
+      "state": "not_found"
+    },
+    {
+      "published_descriptor": null,
+      "response": {
+        "body_base64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPEVycm9yPjxDb2RlPk5vU3VjaEtleTwvQ29kZT48TWVzc2FnZT5UaGUgc3BlY2lmaWVkIGtleSBkb2VzIG5vdCBleGlzdC48L01lc3NhZ2U+PEtleT53MGZ5cTd2ZHBqYTN5YXdnOTQzYW4zenI2NDRjcXgxdi5uYXJpbmZvPC9LZXk+PFJlcXVlc3RJZD4wR1ZBTkZZOVFNR01GVlBEPC9SZXF1ZXN0SWQ+PEhvc3RJZD5FM2JtT1dvUkQvTnpadTVpM0NLeTVRSlpXaGoxQmc3b3lWd2xSd1FsK3lTd2lKeEVmMldieVlzbTAxRkhLeXhkMjVnSHF1Qjd6YTJjZGI1a08rSEppMkx3alE2MUt3V0Y8L0hvc3RJZD48L0Vycm9yPg==",
+        "body_bytes": 331,
+        "body_sha256": "8829bc38c6fa02593f59bc4861630c278c17e2dc686c5c3a723649747aef3b7f",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 331,
+        "headers": {
+          "content_encoding": null,
+          "content_length": null,
+          "content_range": null,
+          "content_type": "application/xml",
+          "transfer_encoding": "chunked",
+          "version": "1.1"
+        },
+        "http_status": 404,
+        "observed_at_utc": "2026-12-02T05:48:56.435811+00:00",
+        "origin": "supabase",
+        "state": "not_found",
+        "store_path": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+        "url": "https://nix-postgres-artifacts.s3.amazonaws.com/w0fyq7vdpja3yawg943an3zr644cqx1v.narinfo"
+      },
+      "role": "declared_source_path",
+      "state": "not_found"
+    }
+  ],
+  "owner_index_sha256": "25cd22fcda09c901c8584a11d94fd4e9368d9341df9033e555118d8a9a890670",
+  "owners": {
+    "62fed51f6e127fdc": {
+      "active_profile": true,
+      "candidate_output": "out",
+      "candidate_recipe": "/nix/store/vqjpkyg201ln351040gqcz945m3bw2xh-libxml2-2.15.1.drv",
+      "candidate_recipe_sha256": "ffc93a031f8fb365188667c63dfc41f712c028166777f9ff6c7f37760390eb8b",
+      "declared_source_path": "/nix/store/nxyy87gihi51ji4xvrjkg9d57qnb7hnk-source",
+      "id": "62fed51f6e127fdc",
+      "input_reference_state": "declared_input_output_unverified",
+      "name": "libxml2",
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:fda11003b65c18cd17f9a33fd5eb58c712393d0b01ffe3111e01018b688babde",
+      "source_input_label": "out",
+      "source_input_recipe": "/nix/store/sw8giwsi2mamkzixwf959m4jcghfv3xb-source.drv",
+      "store_path": "/nix/store/1f506q3h2p1gr8vl9350ks33v62n4ayw-libxml2-2.15.1",
+      "version": "2.15.1"
+    },
+    "6debaed174a64cc3": {
+      "active_profile": true,
+      "candidate_output": "out",
+      "candidate_recipe": "/nix/store/g15jy9b7d3yn5jf04qxcpngn4zwbzmlr-zstd-1.5.7.drv",
+      "candidate_recipe_sha256": "b27e2d0bedff2002f5c18fd1b45958c64e42aefa7c720ebb35810f234fa65a0a",
+      "declared_source_path": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+      "id": "6debaed174a64cc3",
+      "input_reference_state": "declared_input_output_unverified",
+      "name": "zstd",
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:e1bc02072c01d946185e32642bd9fc7a8aca4368590d71433533e35d38deeec3",
+      "source_input_label": "out",
+      "source_input_recipe": "/nix/store/ks6zn9xn6lddv1knhs3dziwqi2m28s6z-source.drv",
+      "store_path": "/nix/store/id9c3qjv98nlfxms47ihg8kxkw5s8wkr-zstd-1.5.7",
+      "version": "1.5.7"
+    },
+    "92cb55d5c28753a6": {
+      "active_profile": true,
+      "candidate_output": "out",
+      "candidate_recipe": "/nix/store/84biyw86i7mm5z5sfhdzcdr48b5b9gim-publicsuffix-list-0-unstable-2025-12-28.drv",
+      "candidate_recipe_sha256": "ee802f679e89a1b278e295e80e553f7d972a509c2726f0bdc66a65e42bc0fe1a",
+      "declared_source_path": "/nix/store/kqsf9w1ms8mwsw9lkfialmdnx97g2x6l-source",
+      "id": "92cb55d5c28753a6",
+      "input_reference_state": "declared_input_output_unverified",
+      "name": "publicsuffix-list-0",
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:f363d9f5ca440c30d07eb1ecb13d5403516499b53b971d3577a5c71243870e9f",
+      "source_input_label": "out",
+      "source_input_recipe": "/nix/store/1hzjdr02jqmjkcg41i5mi3psr8104130-source.drv",
+      "store_path": "/nix/store/bq288qgksshsd7gx2wyg8dfwr1c1gwpv-publicsuffix-list-0-unstable-2025-12-28",
+      "version": "unstable-2025-12-28"
+    },
+    "d957cefd2915936d": {
+      "active_profile": true,
+      "candidate_output": "lib",
+      "candidate_recipe": "/nix/store/gxhqlqbn2vi0skby9wq3xa3r2ih6d79x-keyutils-1.6.3.drv",
+      "candidate_recipe_sha256": "927f2547e25b43152a433c48e9ed8737efa002bc98229d34ea54c21244ec1355",
+      "declared_source_path": "/nix/store/9n3d2g1pplp7bacghxkqb73z0fipgn2h-keyutils-1.6.3.tar.gz",
+      "id": "d957cefd2915936d",
+      "input_reference_state": "declared_input_output_unverified",
+      "name": "keyutils",
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:92ef6aa2eec1cdc3217fea4a457fd7c1a1b8e35f672befdbaa000240ee801a6e",
+      "source_input_label": "out",
+      "source_input_recipe": "/nix/store/95x0rchnaydh7hgidhbvw2dfrhxh6265-keyutils-1.6.3.tar.gz.drv",
+      "store_path": "/nix/store/v7k83531arfzrhyzg4j3qxwx9x3bn0yk-keyutils-1.6.3-lib",
+      "version": "1.6.3"
+    }
+  },
+  "positive_controls": [
+    {
+      "published_descriptor": {
+        "advertised_deriver": "/nix/store/cb1mqcdgpz8cwk4ymjlm78s11lw6s9b4-source.drv",
+        "compression": "xz",
+        "content_address": "fixed:r:sha256:11mbh14hx9p0vx9d318srwqnnl5i3d2yiq5lmy602cdx81aazk6m",
+        "file_hash": "sha256:0c70j0077kvsza36rxkvb39906yg56iyhzv188gil3l4cn3n065w",
+        "file_size": 3376,
+        "nar_hash_nix32": "sha256:11mbh14hx9p0vx9d318srwqnnl5i3d2yiq5lmy602cdx81aazk6m",
+        "nar_size": 10416,
+        "object": "nar/0c70j0077kvsza36rxkvb39906yg56iyhzv188gil3l4cn3n065w.nar.xz",
+        "references": [],
+        "references_field_present": true,
+        "signatures": [
+          "cache.nixos.org-1:KSZwCZKjW0BL9lgRKyJ2dBjvvHVbtNgzTNjZprZ8OqDg1YxCyRPLcExbNEMsQUF9VVdXFM5zhCIFmfVsVy47AA=="
+        ],
+        "store_path": "/nix/store/z7c2kqbk0jk2f1hknycri991q5zpbv8a-source"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlL3o3YzJrcWJrMGprMmYxaGtueWNyaTk5MXE1enBidjhhLXNvdXJjZQpVUkw6IG5hci8wYzcwajAwNzdrdnN6YTM2cnhrdmIzOTkwNnlnNTZpeWh6djE4OGdpbDNsNGNuM24wNjV3Lm5hci54egpDb21wcmVzc2lvbjogeHoKRmlsZUhhc2g6IHNoYTI1NjowYzcwajAwNzdrdnN6YTM2cnhrdmIzOTkwNnlnNTZpeWh6djE4OGdpbDNsNGNuM24wNjV3CkZpbGVTaXplOiAzMzc2Ck5hckhhc2g6IHNoYTI1NjoxMW1iaDE0aHg5cDB2eDlkMzE4c3J3cW5ubDVpM2QyeWlxNWxteTYwMmNkeDgxYWF6azZtCk5hclNpemU6IDEwNDE2ClJlZmVyZW5jZXM6IApEZXJpdmVyOiBjYjFtcWNkZ3B6OGN3azR5bWpsbTc4czExbHc2czliNC1zb3VyY2UuZHJ2ClNpZzogY2FjaGUubml4b3Mub3JnLTE6S1Nad0NaS2pXMEJMOWxnUkt5SjJkQmp2dkhWYnROZ3pUTmpacHJaOE9xRGcxWXhDeVJQTGNFeGJORU1zUVVGOVZWZFhGTTV6aENJRm1mVnNWeTQ3QUE9PQpDQTogZml4ZWQ6cjpzaGEyNTY6MTFtYmgxNGh4OXAwdng5ZDMxOHNyd3Fubmw1aTNkMnlpcTVsbXk2MDJjZHg4MWFhems2bQo=",
+        "body_bytes": 566,
+        "body_sha256": "c2d5f67101ca0727a5c45c6a43e5290ee4a4c26cd8d8ce55d90da80ebdc00704",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 566,
+        "descriptor": {
+          "file_hash_nix32": "sha256:0c70j0077kvsza36rxkvb39906yg56iyhzv188gil3l4cn3n065w",
+          "file_size": 3376,
+          "nar_hash_nix32": "sha256:11mbh14hx9p0vx9d318srwqnnl5i3d2yiq5lmy602cdx81aazk6m",
+          "nar_size": 10416,
+          "object": "nar/0c70j0077kvsza36rxkvb39906yg56iyhzv188gil3l4cn3n065w.nar.xz",
+          "reference_count": 0,
+          "store_path": "/nix/store/z7c2kqbk0jk2f1hknycri991q5zpbv8a-source"
+        },
+        "headers": {
+          "content_encoding": null,
+          "content_length": "566",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "2"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.724042+00:00",
+        "origin": "nixos",
+        "state": "descriptor_present",
+        "store_path": "/nix/store/z7c2kqbk0jk2f1hknycri991q5zpbv8a-source",
+        "url": "https://cache.nixos.org/z7c2kqbk0jk2f1hknycri991q5zpbv8a.narinfo"
+      },
+      "role": "positive_control",
+      "state": "descriptor_present"
+    },
+    {
+      "published_descriptor": {
+        "advertised_deriver": "/nix/store/q9i9a4b4y5a125lwfr6mnx8szy96rjj3-postgresql-17.6.drv",
+        "compression": "xz",
+        "content_address": null,
+        "file_hash": "sha256:0xj3948i0ls87ksvy6n576padi44fb82hiw0gqg0l762ag5nahk7",
+        "file_size": 5635164,
+        "nar_hash_nix32": "sha256:1hg3gz342g9akk8n44m68v948093n1bz4pcr4kqk3ska748rdk7a",
+        "nar_size": 29325544,
+        "object": "nar/0xj3948i0ls87ksvy6n576padi44fb82hiw0gqg0l762ag5nahk7.nar.xz",
+        "references": [
+          "0gfsfmgbyy35akc4waha0cq3gf6xan1r-perl-5.42.0",
+          "397hikj37spr81f8yypxpjgf8vs27sii-libxcrypt-4.5.2",
+          "5486iybnvp4rf20h38vsjb2m4pq23303-ncurses-6.5-dev",
+          "62b24z1igfh6ws654fhsgnm3fm7j1z3c-lz4-1.10.0-lib",
+          "6s7wypbdm0ipzh14yzk653zq8phwhraq-lz4-1.10.0",
+          "843ahdalwl120986c7ilk5q1c47biyap-coreutils-9.8",
+          "9igc4mjxby5fdrgi5rj4ziiwdqd18k5c-zstd-1.5.7-bin",
+          "axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+          "az0zr7lywx12xf86bxvrw1ds1m584jqh-tzdata-2025b",
+          "ckm86lqsa8knk6gkvkibxh9lawdixzf4-libxml2-2.15.1-bin",
+          "d9yx9zhqs16ynrinkkvlajs2m36s3gv9-libossp-uuid-1.6.2",
+          "fqy9nkaahib56gcy0r77qjk7n03cvnfs-zstd-1.5.7",
+          "g41q9md9rdcr3lkydi6f8zd6fza3h1q4-zstd-1.5.7-dev",
+          "h3h9bd42vx194fv2y6hr30vj0r385nx4-postgresql-17.6-lib",
+          "hfvij74k1g635qrgqajdsfb2krn8fj2f-icu4c-75.1",
+          "iyalzzlr5qhbjydg6p5nw4j0m1jh9l8s-libxslt-1.1.45-bin",
+          "jjlds4xk8r6d79gq19pma3f2d0l7c07b-krb5-1.22.1-lib",
+          "jpz9kf5na20507i3iww35ar9zlwv42qj-krb5-1.22.1-dev",
+          "js3xsm649ghc28r1hvrmrwjjghgrs8s5-glibc-2.40-66-bin",
+          "k0wfscy8mjfzkhrzm4r6yy8bxs3v4s5w-openssl-3.6.0",
+          "l6i35y2hlmdz0hvz690h3k4ilq9ahhzy-zlib-1.3.1",
+          "m9j8ybi4ll8lbf261hj5rwkck7ik17fk-flex-2.6.4",
+          "mbb76ijw62506if9caayivz1mc0p3qr0-readline-8.3p1-dev",
+          "mglbi4dy4kpx7v1dcgf6iincp5x38hsc-lz4-1.10.0-dev",
+          "n2vnr7ycfk6midbzxcwd28qj3bgb50cz-icu4c-75.1-dev",
+          "nvsv3nacw4mlyaw57b49k4fdjyfhnryv-bison-3.8.2",
+          "p17klc3qq4nl9ihfwqfpi8cnqvcf92xz-libxml2-2.15.1-dev",
+          "p711vqjvd78jz7q6ryzdp5jnnnb48s6j-linux-pam-1.7.1",
+          "pzqq7d1nnx8xkvccmgl51cf1aqim3x59-openssl-3.6.0-dev",
+          "q1lr86rzsxxbbqdz8m6bcv94saaz8wlv-bash-5.3p3",
+          "sbbffcm8ad1linmjywplw55n26baj2mz-readline-8.3p1",
+          "snvrlxnzmc3y4xwzpmq1jdqwkzxkb67c-openssl-3.6.0-bin",
+          "vawd4kk3lfqf4430hlcm077b5r2pd74a-gnutar-1.35",
+          "vpj7nxx7l4qkaqh91fwxk2d5jvi5i6v3-zlib-1.3.1-dev",
+          "wfk1mrpj1r5f7iyihjnh0jjixr900z7y-libxml2-2.15.1",
+          "wjxpaix0cdpww0bldvzsq2d1bjc6g62b-glibc-2.40-66",
+          "z2320501hq8agbhi1mhhsyynyacx25bx-libxslt-1.1.45-dev"
+        ],
+        "references_field_present": true,
+        "signatures": [
+          "nix-postgres-artifacts:txSD05pNPYn5Hluuy+FodvtCWTxw7GRUu6yToEUvZCT/P/OQypyhGsJ+xICDNfG6+ilMgd2a7yjJViCUcR5iCQ=="
+        ],
+        "store_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6"
+      },
+      "response": {
+        "body_base64": "U3RvcmVQYXRoOiAvbml4L3N0b3JlL2F4enc0eTh6bTRpMXE2a2F5NXJna3Fhdm4ycDFsemxsLXBvc3RncmVzcWwtMTcuNgpVUkw6IG5hci8weGozOTQ4aTBsczg3a3N2eTZuNTc2cGFkaTQ0ZmI4MmhpdzBncWcwbDc2MmFnNW5haGs3Lm5hci54egpDb21wcmVzc2lvbjogeHoKRmlsZUhhc2g6IHNoYTI1NjoweGozOTQ4aTBsczg3a3N2eTZuNTc2cGFkaTQ0ZmI4MmhpdzBncWcwbDc2MmFnNW5haGs3CkZpbGVTaXplOiA1NjM1MTY0Ck5hckhhc2g6IHNoYTI1NjoxaGczZ3ozNDJnOWFrazhuNDRtNjh2OTQ4MDkzbjFiejRwY3I0a3FrM3NrYTc0OHJkazdhCk5hclNpemU6IDI5MzI1NTQ0ClJlZmVyZW5jZXM6IDBnZnNmbWdieXkzNWFrYzR3YWhhMGNxM2dmNnhhbjFyLXBlcmwtNS40Mi4wIDM5N2hpa2ozN3NwcjgxZjh5eXB4cGpnZjh2czI3c2lpLWxpYnhjcnlwdC00LjUuMiA1NDg2aXlibnZwNHJmMjBoMzh2c2piMm00cHEyMzMwMy1uY3Vyc2VzLTYuNS1kZXYgNjJiMjR6MWlnZmg2d3M2NTRmaHNnbm0zZm03ajF6M2MtbHo0LTEuMTAuMC1saWIgNnM3d3lwYmRtMGlwemgxNHl6azY1M3pxOHBod2hyYXEtbHo0LTEuMTAuMCA4NDNhaGRhbHdsMTIwOTg2YzdpbGs1cTFjNDdiaXlhcC1jb3JldXRpbHMtOS44IDlpZ2M0bWp4Ynk1ZmRyZ2k1cmo0emlpd2RxZDE4azVjLXpzdGQtMS41LjctYmluIGF4enc0eTh6bTRpMXE2a2F5NXJna3Fhdm4ycDFsemxsLXBvc3RncmVzcWwtMTcuNiBhejB6cjdseXd4MTJ4Zjg2Ynh2cncxZHMxbTU4NGpxaC10emRhdGEtMjAyNWIgY2ttODZscXNhOGtuazZna3ZraWJ4aDlsYXdkaXh6ZjQtbGlieG1sMi0yLjE1LjEtYmluIGQ5eXg5emhxczE2eW5yaW5ra3ZsYWpzMm0zNnMzZ3Y5LWxpYm9zc3AtdXVpZC0xLjYuMiBmcXk5bmthYWhpYjU2Z2N5MHI3N3FqazduMDNjdm5mcy16c3RkLTEuNS43IGc0MXE5bWQ5cmRjcjNsa3lkaTZmOHpkNmZ6YTNoMXE0LXpzdGQtMS41LjctZGV2IGgzaDliZDQydngxOTRmdjJ5NmhyMzB2ajByMzg1bng0LXBvc3RncmVzcWwtMTcuNi1saWIgaGZ2aWo3NGsxZzYzNXFyZ3FhamRzZmIya3JuOGZqMmYtaWN1NGMtNzUuMSBpeWFsenpscjVxaGJqeWRnNnA1bnc0ajBtMWpoOWw4cy1saWJ4c2x0LTEuMS40NS1iaW4gampsZHM0eGs4cjZkNzlncTE5cG1hM2YyZDBsN2MwN2Ita3JiNS0xLjIyLjEtbGliIGpwejlrZjVuYTIwNTA3aTNpd3czNWFyOXpsd3Y0MnFqLWtyYjUtMS4yMi4xLWRldiBqczN4c202NDlnaGMyOHIxaHZybXJ3ampnaGdyczhzNS1nbGliYy0yLjQwLTY2LWJpbiBrMHdmc2N5OG1qZnpraHJ6bTRyNnl5OGJ4czN2NHM1dy1vcGVuc3NsLTMuNi4wIGw2aTM1eTJobG1kejBodno2OTBoM2s0aWxxOWFoaHp5LXpsaWItMS4zLjEgbTlqOHliaTRsbDhsYmYyNjFoajVyd2tjazdpazE3ZmstZmxleC0yLjYuNCBtYmI3NmlqdzYyNTA2aWY5Y2FheWl2ejFtYzBwM3FyMC1yZWFkbGluZS04LjNwMS1kZXYgbWdsYmk0ZHk0a3B4N3YxZGNnZjZpaW5jcDV4Mzhoc2MtbHo0LTEuMTAuMC1kZXYgbjJ2bnI3eWNmazZtaWRienhjd2QyOHFqM2JnYjUwY3otaWN1NGMtNzUuMS1kZXYgbnZzdjNuYWN3NG1seWF3NTdiNDlrNGZkanlmaG5yeXYtYmlzb24tMy44LjIgcDE3a2xjM3FxNG5sOWloZndxZnBpOGNucXZjZjkyeHotbGlieG1sMi0yLjE1LjEtZGV2IHA3MTF2cWp2ZDc4ano3cTZyeXpkcDVqbm5uYjQ4czZqLWxpbnV4LXBhbS0xLjcuMSBwenFxN2Qxbm54OHhrdmNjbWdsNTFjZjFhcWltM3g1OS1vcGVuc3NsLTMuNi4wLWRldiBxMWxyODZyenN4eGJicWR6OG02YmN2OTRzYWF6OHdsdi1iYXNoLTUuM3AzIHNiYmZmY204YWQxbGlubWp5d3BsdzU1bjI2YmFqMm16LXJlYWRsaW5lLTguM3AxIHNudnJseG56bWMzeTR4d3pwbXExamRxd2t6eGtiNjdjLW9wZW5zc2wtMy42LjAtYmluIHZhd2Q0a2szbGZxZjQ0MzBobGNtMDc3YjVyMnBkNzRhLWdudXRhci0xLjM1IHZwajdueHg3bDRxa2FxaDkxZnd4azJkNWp2aTVpNnYzLXpsaWItMS4zLjEtZGV2IHdmazFtcnBqMXI1ZjdpeWloam5oMGpqaXhyOTAwejd5LWxpYnhtbDItMi4xNS4xIHdqeHBhaXgwY2Rwd3cwYmxkdnpzcTJkMWJqYzZnNjJiLWdsaWJjLTIuNDAtNjYgejIzMjA1MDFocThhZ2JoaTFtaGhzeXlueWFjeDI1YngtbGlieHNsdC0xLjEuNDUtZGV2CkRlcml2ZXI6IHE5aTlhNGI0eTVhMTI1bHdmcjZtbng4c3p5OTZyamozLXBvc3RncmVzcWwtMTcuNi5kcnYKU2lnOiBuaXgtcG9zdGdyZXMtYXJ0aWZhY3RzOnR4U0QwNXBOUFluNUhsdXV5K0ZvZHZ0Q1dUeHc3R1JVdTZ5VG9FVXZaQ1QvUC9PUXlweWhHc0oreElDRE5mRzYraWxNZ2QyYTd5akpWaUNVY1I1aUNRPT0K",
+        "body_bytes": 2304,
+        "body_sha256": "899ad007e5fdd8ad49fdec36d2ba1917bd201aff2c4e2ed08574ec5d10ca15b3",
+        "curl_exit": 0,
+        "curl_transfer_bytes": 2304,
+        "descriptor": {
+          "file_hash_nix32": "sha256:0xj3948i0ls87ksvy6n576padi44fb82hiw0gqg0l762ag5nahk7",
+          "file_size": 5635164,
+          "nar_hash_nix32": "sha256:1hg3gz342g9akk8n44m68v948093n1bz4pcr4kqk3ska748rdk7a",
+          "nar_size": 29325544,
+          "object": "nar/0xj3948i0ls87ksvy6n576padi44fb82hiw0gqg0l762ag5nahk7.nar.xz",
+          "reference_count": 37,
+          "store_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6"
+        },
+        "headers": {
+          "content_encoding": null,
+          "content_length": "2304",
+          "content_range": null,
+          "content_type": "text/x-nix-narinfo",
+          "transfer_encoding": null,
+          "version": "1.1"
+        },
+        "http_status": 200,
+        "observed_at_utc": "2026-12-02T05:48:55.724273+00:00",
+        "origin": "supabase",
+        "state": "descriptor_present",
+        "store_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+        "url": "https://nix-postgres-artifacts.s3.amazonaws.com/axzw4y8zm4i1q6kay5rgkqavn2p1lzll.narinfo"
+      },
+      "role": "positive_control",
+      "state": "descriptor_present"
+    }
+  ],
+  "positive_controls_passed": true
+}
