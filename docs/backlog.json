@@ -4343,14 +4343,25 @@
         "evidence/P0-05-native-full-suite-fallback/terminal/README.md",
         "evidence/P0-05-native-fallback-assertion-behavior/independent-review.json",
         "evidence/P0-05-native-fallback-assertion-behavior/independent-test.json",
-        "evidence/P0-05-native-fallback-assertion-behavior/README.md"
+        "evidence/P0-05-native-fallback-assertion-behavior/README.md",
+        "evidence/P0-05-native-focused-root/terminal/independent-review.json",
+        "evidence/P0-05-native-focused-root/terminal/independent-test.json",
+        "evidence/P0-05-native-focused-root/terminal/README.md"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The 67-point confirmed campaign and eight-point full-suite fallback are sealed and independently verified. The fallback preserved four survivors, three flaky outcomes and one engine-proposed assertion kill. The identity-review claim has a narrow reviewed attribution. Resolve the three unstable points on the frozen source and complete the five focused attributions retained from the earlier 59 claims. The completed frozen validator campaign records 169 of 170 kills and one survivor. Changed status and documentation inputs require refreshed affected evidence before phase admission. All earlier native reports and survivors remain archived. Whole-phase mutation approval remains unset. Hosted Apple CI, publisher authentication, and remaining bundled PostgreSQL and Edge attribution and notices remain open. The minimum OS and Watch coverage plan records unavailable simulator evidence at the applicable runtime gates and physical checks at P10-03.",
+      "blocker": "The 67-point confirmed campaign and eight-point full-suite fallback are sealed and independently verified. The fallback preserved four survivors, three flaky outcomes and one engine-proposed assertion kill. The identity-review claim has a narrow reviewed attribution. The root-focus point has a reviewed focused confirmation. Resolve the two remaining unstable points on the frozen source and complete the five focused attributions retained from the earlier 59 claims. The completed frozen validator campaign records 169 of 170 kills and one survivor. Changed status and documentation inputs require refreshed affected evidence before phase admission. All earlier native reports and survivors remain archived. Whole-phase mutation approval remains unset. Hosted Apple CI, publisher authentication, and remaining bundled PostgreSQL and Edge attribution and notices remain open. The minimum OS and Watch coverage plan records unavailable simulator evidence at the applicable runtime gates and physical checks at P10-03.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-native-focused-root",
+          "scope": "Confirmed the exact frozen root-focus mutation using one selected method, repeated mutant and pristine control. Preserved automatic capture and wrapper failure, operator recovery and independently bound stock products. Final matcher handles resolved Xcode path. Paired green on 3c8cf17, no phase admission.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-native-focused-root/terminal/independent-review.json",
+          "test_evidence": "evidence/P0-05-native-focused-root/terminal/independent-test.json",
+          "handoff": "evidence/P0-05-native-focused-root/terminal/README.md"
+        },
         {
           "task_id": "P0-05-native-fallback-terminal",
           "scope": "Sealed all eight full-suite outcomes and bound the 29-method stock baseline and pristine products. Preserved one engine-proposed assertion kill, four survivors and three flaky results, all 2346 primary XCTest files and exact cleanup. Zero admission and unset phase score.",
