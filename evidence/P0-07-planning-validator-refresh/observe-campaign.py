@@ -1,7 +1,6 @@
 """Retain complete test output from the unchanged frozen Python mutation runner."""
 
 import argparse
-import importlib.util
 from hashlib import sha1, sha256
 import json
 from pathlib import Path
@@ -9,7 +8,7 @@ import re
 import shutil
 import subprocess
 from threading import local
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 
 
 PLAN = "config/mutation-plan.P0-planning-validator-current.json"
@@ -66,13 +65,18 @@ def check_inputs(root, frozen, inventory):
     require(RUNNER in files and PLAN in files and len(files) == frozen["hashed_file_count"]
             and frozen["phase_scope_complete"] is False and files.keys() <= inventory.keys(),
             "Frozen planner inputs are incomplete")
-    observed = set()
+    observed, directories = set(), set()
+    expected_directories = {parent.as_posix() for name in inventory for parent in Path(name).parents if parent != Path(".")}
     for path in root.rglob("*"):
         require(not path.is_symlink(), f"Unexpected alias in the frozen planner tree at {path}")
-        if not path.is_dir():
+        name = path.relative_to(root).as_posix()
+        if path.is_dir():
+            directories.add(name)
+        else:
             require(path.is_file(), f"Expected a regular frozen planner file at {path}")
-            observed.add(path.relative_to(root).as_posix())
-    require(observed == inventory.keys(), "The frozen planner link-existence inventory differs")
+            observed.add(name)
+    require(observed == inventory.keys() and directories == expected_directories,
+            "The frozen planner link-existence inventory differs")
     for name, expected in files.items():
         raw = direct_file(root / name).read_bytes()
         blob = sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
@@ -80,11 +84,13 @@ def check_inputs(root, frozen, inventory):
                 f"Frozen planner input differs at {name}")
 
 
-def load_runner(root):
+def load_runner(root, expected):
     path = root / RUNNER
-    spec = importlib.util.spec_from_file_location("frozen_planning_mutation_runner", path)
-    runner = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(runner)
+    raw = direct_file(path).read_bytes()
+    require(sha256(raw).hexdigest() == expected, "The frozen runner source changed before it could be loaded")
+    runner = ModuleType("frozen_planning_mutation_runner")
+    runner.__file__ = str(path)
+    exec(compile(raw, str(path), "exec", dont_inherit=True), runner.__dict__)
     return runner
 
 
@@ -136,6 +142,7 @@ def verify_observations(logs, report, command, observer):
     require({path.name for path in logs.iterdir()} == {key + suffix for key in rows for suffix in (".txt", ".json")},
             "The complete test transcript inventory differs")
     workspaces = set()
+    complete_states = {"passed": 0, "survived": 0, "failed": 1, "killed": 1}
     for key, row in rows.items():
         data = direct_file(logs / f"{key}.txt").read_bytes()
         record = json.loads(direct_file(logs / f"{key}.json").read_bytes())
@@ -144,13 +151,15 @@ def verify_observations(logs, report, command, observer):
         workspace = Path(record["workspace"])
         prefix = "fasting-mutation-baseline-" if key == "baseline" else "fasting-mutant-"
         expected_tail = data[-2500:].decode("utf-8", errors="replace")
-        code, exception = record["exit_code"], record["exception"]
-        if code is not None:
-            valid_exit = type(code) is int and exception is None
-        elif row["state"] == "timeout":
-            valid_exit = exception == "TimeoutExpired"
+        code, exception, state = record["exit_code"], record["exception"], row["state"]
+        if state in complete_states:
+            valid_exit = type(code) is int and code == complete_states[state] and exception is None
+        elif state == "timeout":
+            valid_exit = code is None and exception == "TimeoutExpired"
         else:
-            valid_exit = isinstance(exception, str) and row["state"] == "infrastructure_error"
+            valid_exit = state == "infrastructure_error" and (
+                (code is None and isinstance(exception, str)) or (type(code) is int and exception is None)
+            )
         tail_matches = row.get("output_tail") == expected_tail if code is not None else "output_tail" not in row
         require(type(record["bytes"]) is int and record["bytes"] == len(data) and record["sha256"] == sha256(data).hexdigest()
                 and args[:2] == [command[0], str(observer)] and len(args) == len(command)
@@ -184,7 +193,7 @@ def observe_campaign(root, repository, revision, freeze_path, output, jobs, time
     frozen = json.loads(direct_file(freeze_path).read_bytes())
     inventory = git_inventory(repository, revision, frozen)
     check_inputs(root, frozen, inventory)
-    runner = load_runner(root)
+    runner = load_runner(root, frozen["hashed_files"][RUNNER])
     plan = json.loads((root / PLAN).read_bytes())
     source, = plan["groups"]
     inputs = set(runner.input_paths(root, source)) | set(source["tests"]) | {source["source"], PLAN}
