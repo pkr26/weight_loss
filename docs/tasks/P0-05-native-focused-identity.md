@@ -20,9 +20,17 @@ supports bounded survival. An incomplete observation supplies no
 kill. The pinned engine confirms proposed kills with identical
 mutant and pristine control executions.
 
-Retain raw selected stock and primary results, actual commands,
+Retain every completed stock and primary result, actual commands,
 pristine product digest, original source and input hashes and owned
-simulator cleanup. Obtain final separate independent code review and
+simulator cleanup. Record an attempt that stops before baseline as
+incomplete and give it no mutation outcome. The existing selector-free
+29-method passing repeat may support a conservative survivor when
+the exact point, active mutant product, commands and stock baseline
+bind independently. Preserve the raw flaky verdict and its primary
+failures. This route gives no kill credit and makes no equivalence
+claim. It requires no additional execution of the same candidate.
+
+Obtain final separate independent code review and
 testing on the same revision before starting another component.
 Leave whole-phase mutation admission and score unset. Physical
 verification remains pending at P10-03.

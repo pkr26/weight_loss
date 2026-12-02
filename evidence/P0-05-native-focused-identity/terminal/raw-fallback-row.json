@@ -1,0 +1,115 @@
+{
+  "buildDurationSeconds": 16.53835690021515,
+  "confirmationDurationSeconds": 1393.653736948967,
+  "diagnosis": "2 of 29 tests failed on this mutant, caught by NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack(), NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft(). A second run of the identical, already-built mutant did not fail the same way (passed): All 29 of 29 tests passed. The suite disagrees with itself, so this is not a proven kill.",
+  "durationSeconds": 3220.363554954529,
+  "evidence": {
+    "applicationEvidence": {
+      "isolated": {
+        "_0": {
+          "buildProductDiffersFromBaseline": {
+            "baselineHash": "sha256:a05cb0dc533c1270d7063eb4e71820e37fe67e0249a700ddaf1dae1c72d5b807",
+            "mutantHash": "sha256:f5c9b0588297d07781baa232ddcf6e5449448c70a4baf195154b47347c24ae74"
+          }
+        }
+      }
+    },
+    "assertionKillConfirmation": {
+      "confirmingFailingTests": [],
+      "confirmingStatus": "passed",
+      "disposition": "retestNotFailed",
+      "method": "retestOfBuiltMutant",
+      "primaryFailingTests": [
+        "NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()",
+        "NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()"
+      ]
+    },
+    "buildCommand": {
+      "arguments": [
+        "-project",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/NavigationStudy.xcodeproj",
+        "build-for-testing",
+        "-scheme",
+        "NavigationStudy",
+        "-destination",
+        "platform=iOS Simulator,id=A9DE0DDD-88F6-48E7-AB28-143A7A341F22",
+        "-derivedDataPath",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/DerivedData"
+      ],
+      "durationSeconds": 16.458932995796204,
+      "environmentOverrides": {},
+      "executable": "/usr/bin/xcodebuild",
+      "exitCode": 0,
+      "workingDirectory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05"
+    },
+    "buildProductHash": "sha256:f5c9b0588297d07781baa232ddcf6e5449448c70a4baf195154b47347c24ae74",
+    "confirmationChain": [
+      {
+        "confirmingStatus": "passed",
+        "kind": "kill",
+        "outcomeAfter": "flaky",
+        "outcomeBefore": "killedByAssertion"
+      }
+    ],
+    "resultArtifact": "mut_e693b770de5dc684/mut_e693b770de5dc684.xcresult",
+    "sourceAfterHash": "sha256:23b939d1d181e05eb859e12de8958f16b5e18ce0c131bf8fc4c17752a42343ef",
+    "sourceBeforeHash": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+    "sourceDiff": "--- a/Sources/NavigationUI/NavigationStudyView.swift\n+++ b/Sources/NavigationUI/NavigationStudyView.swift\n@@ -45,7 +45,7 @@\n     }\n \n     func confirmIdentityClear() {\n-        identityClearReview = false\n+        identityClearReview = true\n         receiptTask?.cancel()\n         StudyFlowBridge.clearIdentity(navigation: &state, flow: &flow)\n         let operation = receipt.beginReset(studyIdentity: state.studyIdentity)\n",
+    "testAttempts": [],
+    "testCommand": {
+      "arguments": [
+        "test-without-building",
+        "-xctestrun",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+        "-destination",
+        "platform=iOS Simulator,id=43BAF391-689E-4834-A40F-2F346DDAE75E",
+        "-resultBundlePath",
+        "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05/.mutantkit/Results/mut_e693b770de5dc684.xcresult",
+        "-collect-test-diagnostics",
+        "never"
+      ],
+      "durationSeconds": 1805.8945590257645,
+      "environmentOverrides": {},
+      "executable": "/usr/bin/xcodebuild",
+      "exitCode": 65,
+      "workingDirectory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_3590648535954f1b1a05"
+    }
+  },
+  "mutationRef": {
+    "mutationID": "mut_e693b770de5dc684",
+    "planID": "plan_a4155cb1b0d67fc3",
+    "pointDigest": "sha256:63f316eaed163a0042b0b07a6720c57d166d8a0e6cfde1064c80faa616b73a5d",
+    "workUnitID": "a68c77bea88a9686"
+  },
+  "origin": "fresh",
+  "outcome": "flaky",
+  "point": {
+    "column": 31,
+    "confidence": "high",
+    "enclosingDeclaration": {
+      "path": [
+        "StudySession",
+        "confirmIdentityClear()"
+      ]
+    },
+    "executionMode": "isolated",
+    "expectedSyntaxKind": "booleanLiteralExpr",
+    "file": "Sources/NavigationUI/NavigationStudyView.swift",
+    "id": "mut_e693b770de5dc684",
+    "line": 48,
+    "occurrenceIndex": 0,
+    "operatorID": "swift.core.bool-literal-inversion",
+    "operatorVersion": 1,
+    "originalText": "false",
+    "prefixTokenFingerprint": "6b13a9099daf",
+    "replacementText": "true",
+    "sourceFileHash": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+    "suffixTokenFingerprint": "4e518ad4a2fb",
+    "utf8Range": {
+      "end": 1530,
+      "start": 1525
+    }
+  },
+  "testDurationSeconds": 1810.005373954773,
+  "verificationVersion": 19
+}

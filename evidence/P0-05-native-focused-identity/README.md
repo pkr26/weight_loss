@@ -28,3 +28,13 @@ earlier verified guard and ownership behavior. The simulator remained
 shut down during preflight.
 [Review](independent-review.json) · [Test](independent-test.json) ·
 [Initial review](initial-review.json) · [Initial test](initial-test.json)
+
+## Evidence qualification
+
+The selected attempt stopped before baseline because of host
+resource pressure. The existing full-suite fallback contains a
+29-method passing repeat on the exact active mutant product. The
+qualification packet retains the raw flaky verdict and proposes one
+conservative survivor with zero kill credit. A further execution of
+the same candidate adds no required evidence for that proposal.
+[Qualification packet](terminal/README.md)
