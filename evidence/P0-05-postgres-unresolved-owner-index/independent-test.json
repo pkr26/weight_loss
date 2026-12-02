@@ -1,0 +1,336 @@
+{
+  "adversarial": {
+    "failed": [],
+    "passed": 90,
+    "total": 90
+  },
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-unresolved-owner-index.md evidence | tar -xf - -C <private>/frozen",
+    "python3 -I -B -S evidence/P0-05-postgres-unresolved-owner-index/verify.py --image <locked postgres image>",
+    "cmp <private>/replay.json evidence/P0-05-postgres-unresolved-owner-index/verification.json",
+    "python3 -I -B -S <private>/cached-owner-crypto.py <private>",
+    "python3 -I -B -S <private>/cached-derive-crypto.py <private>",
+    "python3 -I -B -S <private>/independent-image.py <private> <locked postgres image>",
+    "python3 -I -B -S <private>/independent-index.py <private>",
+    "python3 -I -B -S <private>/controls.py <private> <private>",
+    "python3 -I -B -S <private>/separators.py <private> <retained 4ef97ca exact control>"
+  ],
+  "finding": null,
+  "limits": "Offline candidate evidence only. No source attribution, license attribution, recipe executions, native campaign reads, or repository modifications.",
+  "method": "Independent exact frozen Git archive, actual offline recipe decode and declaration-only tests",
+  "positive": {
+    "actual_profile_terms": {
+      "/nix/store/bcns94j1gyfycc1y0wrpdql38kl5xf53-user-environment.drv": {
+        "argv": [],
+        "builder": "builtin:buildenv",
+        "env": [
+          [
+            "allowSubstitutes",
+            ""
+          ],
+          [
+            "builder",
+            "builtin:buildenv"
+          ],
+          [
+            "derivations",
+            "true 5 1 /nix/store/zch1g57lvkkzmm5ajhxfic6kjd3wvqph-nix-manual-2.34.6-man true 5 1 /nix/store/ryr7lng2ippsrqlf7vh03f9ramad33id-nix-2.34.6"
+          ],
+          [
+            "manifest",
+            "/nix/store/i6vcrj295n42ri40kgxqrrdwmywibgsj-env-manifest.nix"
+          ],
+          [
+            "name",
+            "user-environment"
+          ],
+          [
+            "out",
+            "/nix/store/xs4158b8d2sdfg6y3jp5pl18askdybd5-user-environment"
+          ],
+          [
+            "preferLocalBuild",
+            "1"
+          ],
+          [
+            "system",
+            "builtin"
+          ]
+        ],
+        "input_derivations": [],
+        "outputs": [
+          [
+            "out",
+            "/nix/store/xs4158b8d2sdfg6y3jp5pl18askdybd5-user-environment",
+            "",
+            ""
+          ]
+        ],
+        "platform": "builtin",
+        "sha256": "e2cc627f893eded5db482c12e415802c377c980bbeb86508505c4d566c034760",
+        "source_paths": [
+          "/nix/store/i6vcrj295n42ri40kgxqrrdwmywibgsj-env-manifest.nix"
+        ]
+      },
+      "/nix/store/gg1x974xxcshcglw5mm7853m53jxib5s-user-environment.drv": {
+        "argv": [],
+        "builder": "builtin:buildenv",
+        "env": [
+          [
+            "allowSubstitutes",
+            ""
+          ],
+          [
+            "builder",
+            "builtin:buildenv"
+          ],
+          [
+            "derivations",
+            "true 5 1 /nix/store/ryr7lng2ippsrqlf7vh03f9ramad33id-nix-2.34.6"
+          ],
+          [
+            "manifest",
+            "/nix/store/kzjhs39y4xibybyksy8a4hly07d581rf-env-manifest.nix"
+          ],
+          [
+            "name",
+            "user-environment"
+          ],
+          [
+            "out",
+            "/nix/store/dwms6sqiwmyfka351bhw2401572jx84r-user-environment"
+          ],
+          [
+            "preferLocalBuild",
+            "1"
+          ],
+          [
+            "system",
+            "builtin"
+          ]
+        ],
+        "input_derivations": [],
+        "outputs": [
+          [
+            "out",
+            "/nix/store/dwms6sqiwmyfka351bhw2401572jx84r-user-environment",
+            "",
+            ""
+          ]
+        ],
+        "platform": "builtin",
+        "sha256": "a8661527a0df23497815af80ca4af55b93108a46557fc642230a977b74cdb8d8",
+        "source_paths": [
+          "/nix/store/kzjhs39y4xibybyksy8a4hly07d581rf-env-manifest.nix"
+        ]
+      },
+      "/nix/store/m4llgcqxikzff020j5xji0akfvbm4zs8-user-environment.drv": {
+        "argv": [],
+        "builder": "builtin:buildenv",
+        "env": [
+          [
+            "allowSubstitutes",
+            ""
+          ],
+          [
+            "builder",
+            "builtin:buildenv"
+          ],
+          [
+            "derivations",
+            "true 5 1 /nix/store/2g4zfwsrkydpisqk3lz42cf9ak2lfvnc-nss-cacert-3.117 true 5 1 /nix/store/zch1g57lvkkzmm5ajhxfic6kjd3wvqph-nix-manual-2.34.6-man true 5 1 /nix/store/ryr7lng2ippsrqlf7vh03f9ramad33id-nix-2.34.6"
+          ],
+          [
+            "manifest",
+            "/nix/store/jv3irnr0xazpmsizx8gj2760zz3sbb99-env-manifest.nix"
+          ],
+          [
+            "name",
+            "user-environment"
+          ],
+          [
+            "out",
+            "/nix/store/3cznxs95j3wh9cawxryb2v89809c06hp-user-environment"
+          ],
+          [
+            "preferLocalBuild",
+            "1"
+          ],
+          [
+            "system",
+            "builtin"
+          ]
+        ],
+        "input_derivations": [],
+        "outputs": [
+          [
+            "out",
+            "/nix/store/3cznxs95j3wh9cawxryb2v89809c06hp-user-environment",
+            "",
+            ""
+          ]
+        ],
+        "platform": "builtin",
+        "sha256": "da0f1d87f240b3da722caa8def41dfe7a36188638fbd38dd3ce4c8b3d356c74b",
+        "source_paths": [
+          "/nix/store/jv3irnr0xazpmsizx8gj2760zz3sbb99-env-manifest.nix"
+        ]
+      }
+    },
+    "candidate_digests_match_all": true,
+    "corpus": {
+      "cached_dependencies": 52,
+      "cached_owners": 25,
+      "declared_outputs": 7687,
+      "distinct_declared_paths": 7404,
+      "image": 5847,
+      "paths_multi": 255,
+      "unreadable_recipes": []
+    },
+    "independent_checks": [
+      "binding witness fingerprints reproduced from retained image, initial and recovered data",
+      "immutable actual SQLite registry rows 6677 and no duplicates",
+      "25 owner and 52 direct cached recipes authenticated across public key, content and signed references",
+      "exact disjoint recipe inventory and actual 5847 image SQLite NAR rehash before read",
+      "all 274 scanner owner identifiers uniquely tied to index entries",
+      "all known 38 recovered owners excluded and 178 unresolved exact registry joins retained",
+      "three authenticated OCI profile terms have one declared out apiece",
+      "all 5924 read and unreadable results preserved",
+      "declaration counts and overlap preserved",
+      "complete per-owner path/output/membership fields and ordered candidate digests equal checked-in report",
+      "all 34 missing registry recipes retain identity alongside one different observed candidate",
+      "sole ambiguous case is actual Keyutils strict lib output path with two recipe witnesses",
+      "registry-null unresolved rows split 17 single, one multiple and 126 missing",
+      "evidence limited to candidate declarations and observed states"
+    ],
+    "initial_registry_states": {
+      "fixed_source_coordinates": 56,
+      "no_declared_source": 2,
+      "no_registered_deriver": 144,
+      "registered_deriver_absent": 72
+    },
+    "keyutils": {
+      "active_profile": true,
+      "deriver": null,
+      "id": "44b3fd46c5a04aed",
+      "name": "keyutils",
+      "observed_outputs": [
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/1raxv9igc61qc0xlj4n7zrh21c8w8bd9-keyutils-1.6.3.drv",
+          "deriver_sha256": "09367bf46bf89f356465106867aa41c4ff04e630c78409a95a4e05b2e7030895",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        },
+        {
+          "declared_output_hash": "",
+          "declared_output_hash_algorithm": "",
+          "deriver": "/nix/store/hzm7pplwp0lhid3kj78rvfaapb9ynhy4-keyutils-1.6.3.drv",
+          "deriver_sha256": "dc890ee8b7cb13b771620deef6363299ec0e3da78fbe3a1286442b15059471bd",
+          "evidence": "locked_image",
+          "output": "lib",
+          "platform": "aarch64-linux"
+        }
+      ],
+      "registered_nar_hash": "sha256:c0155d586d940e1f2222b88b132fed23a39097e472c876d5a371dee2e09b72df",
+      "registry_state": "no_registered_deriver",
+      "state": "multiple_matching_outputs_observed",
+      "store_path": "/nix/store/0ljg4yw8siyvsivyg457w2skp0bgd4xk-keyutils-1.6.3-lib",
+      "version": "1.6.3"
+    },
+    "observed_owner_buckets": {
+      "no_registered_deriver": {
+        "multiple_matching_outputs_observed": 1,
+        "no_matching_output_observed": 126,
+        "one_matching_output_observed": 17
+      },
+      "registered_deriver_absent": {
+        "one_matching_output_observed": 34
+      }
+    },
+    "oci": {
+      "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+      "compressed_copy_layer": "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b",
+      "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+      "image_recipe_count": 5847,
+      "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+      "registry_count": 6677,
+      "registry_digest": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+      "uncompressed_copy_layer": "sha256:39fbae7f30f264f0d330cf9c12184cfdafb73ea1bd2704881ac2d4f0c66a5196"
+    }
+  },
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/replay.json",
+      "sha256": "32c5fde8fc09ada333cf0ec9c60f29859989f4128133a8c5f5bfd5d16063e58e"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/independent-oci.json",
+      "sha256": "ddff647c3d90ea10d33b1529e6a444942e802793d68a3828b27eadfc7e860477"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/independent-index.json",
+      "sha256": "e752f8ed202959814bf3a9b018172d8191317994c2722bff30b0e6a73506ab62"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/image-reconstruction.log",
+      "sha256": "7ae606475e91f610d56c5c73ad853781fb8f9432b2ddfeb155d4148d596a5e54"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/independent-index.log",
+      "sha256": "01c5a295875faba1c8c3c6c05db925f7e76e23826ce0ca615e04e51fa920dead"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/controls.json",
+      "sha256": "ff579714a109404caff57e36132cbe30f8981b7b553fbb62839647a94f6b1226"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/controls.log",
+      "sha256": "3823a2affcbc00638afadeb371e388e572b06675e04d922ecc6c81a64a82a63a"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/owner-crypto-reconstruction.json",
+      "sha256": "adad46ee319a253d1b5c8d8c716d51000da95ee5101268459d7ae6cc4e7750fa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/child-crypto-reconstruction.json",
+      "sha256": "b82991f2b8825b88621a09ad274550c41a9a095fbd936ec6d377069c54d7546d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/drv-digests.json.gz",
+      "sha256": "8bea879aeaee6b66e7cf89f04bd9df5d875f434e879d25f42001831c8d165237"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/controls.py",
+      "sha256": "0064b82ae16c995318dfdbab18a1b3942cc9477ee4d70808c6456a7e5db79b5f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/independent-image.py",
+      "sha256": "ad609a9f7da077f52a8d355e2f55b1d82946e41a43ba03f20b58f5bddcd3d15b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/independent-index.py",
+      "sha256": "cc383f8bfb3146521c3336ccc2d421736683dd7a8abac2ae7b9f5ef212eb9139"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/separators.py",
+      "sha256": "ca611d8768acc9ec93f7666a2864abf83a5636f293aee36fcb7b568be850bdd0"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-owner-index-independent-66e5547.SzUrAF8U/separator-controls.json",
+      "sha256": "7b63c9b83c21c8ff702f0f00f6bea0a2d1101765fcf810f1dcbbcf952d91f0e3"
+    }
+  ],
+  "readme_sha256": "df054797a5c70e469264ab59dad5482553a7c1bc5761c266e84b7200db689e02",
+  "report_sha256": "32c5fde8fc09ada333cf0ec9c60f29859989f4128133a8c5f5bfd5d16063e58e",
+  "revision": "66e55479fe8c6c724aed0bbd53d06cbe5e4348bf",
+  "scope": "P0-05-postgres-unresolved-owner-index",
+  "verdict": "GREEN",
+  "verifier_sha256": "d1d4c58c187abb9f06ec092dc901e69294d7e47755f10522354e1db21da88ae6"
+}

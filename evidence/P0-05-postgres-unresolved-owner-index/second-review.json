@@ -1,0 +1,162 @@
+{
+  "checks": {
+    "authenticated_77_cache_recipes_replayed": true,
+    "controls": {
+      "both_exact_ambiguous_keyutils_recipes_preserved": true,
+      "duplicate_environment_key": {
+        "deriver": "/nix/store/bcns94j1gyfycc1y0wrpdql38kl5xf53-user-environment.drv",
+        "evidence": "locked_image",
+        "sha256": "67611ec6b7d7acf9b515f96cc66cc29483220101b608ee98007b541c9395f80d"
+      },
+      "duplicate_target_path": "Unresolved owner scope differs",
+      "garbled_manifest_binding": {
+        "deriver": "/nix/store/bcns94j1gyfycc1y0wrpdql38kl5xf53-user-environment.drv",
+        "evidence": "locked_image",
+        "sha256": "0e10c623e47bb0276d4d93aedda6fee5b4e40203360f696e7741fcb78f22e17e"
+      },
+      "garbled_output_binding": {
+        "deriver": "/nix/store/bcns94j1gyfycc1y0wrpdql38kl5xf53-user-environment.drv",
+        "evidence": "locked_image",
+        "sha256": "d8e06407aedbb9318f00a973fe3083c5190f4e5d635cc80bbb41073c2e003988"
+      },
+      "invalid_argument_list": {
+        "matches": 0,
+        "profile_count": 0,
+        "unreadable_count": 1
+      },
+      "invalid_dependency_list": {
+        "matches": 0,
+        "profile_count": 0,
+        "unreadable_count": 1
+      },
+      "invalid_environment": {
+        "matches": 0,
+        "profile_count": 0,
+        "unreadable_count": 1
+      },
+      "invalid_profile_output_path": "rejected",
+      "invalid_source_path_list": {
+        "matches": 0,
+        "profile_count": 0,
+        "unreadable_count": 1
+      },
+      "malformed_kept_alongside_unaffected_match": true,
+      "missing_recovered_owner": "Reviewed owner inventories differ",
+      "missing_registry_deriver_contradiction": "Unresolved owner scope differs",
+      "nonliteral_argument_list": {
+        "matches": 0,
+        "profile_count": 0,
+        "unreadable_count": 1
+      },
+      "scanner_registry_nar_conflict": "Owner status differs from the locked image registry"
+    },
+    "corpus": {
+      "cached_direct_dependency": 52,
+      "cached_owner": 25,
+      "locked_image": 5847
+    },
+    "declared_output_count": 7687,
+    "distinct_declared_paths": 7404,
+    "each_output_candidate_and_registry_owner_matched_independently": true,
+    "exact_git_archive_replay_matched_report": true,
+    "git_diff_check_clean": true,
+    "independent_oci_layer_and_sqlite_registry_reconstruction": true,
+    "matching_owner_count": 52,
+    "multiple_declaration_paths": 255,
+    "observed_states": {
+      "no_registered_deriver": {
+        "multiple_matching_outputs_observed": 1,
+        "no_matching_output_observed": 126,
+        "one_matching_output_observed": 17
+      },
+      "registered_deriver_absent": {
+        "one_matching_output_observed": 34
+      }
+    },
+    "output_hash_modes": {
+      "": 4810,
+      "r:sha256": 344,
+      "sha256": 2532,
+      "sha512": 1
+    },
+    "owner_count": 178,
+    "platforms": {
+      "aarch64-linux:store-builder": 5791,
+      "builtin:builtin:buildenv": 3,
+      "builtin:builtin:fetchurl": 130
+    },
+    "profiles": [
+      {
+        "deriver": "/nix/store/bcns94j1gyfycc1y0wrpdql38kl5xf53-user-environment.drv",
+        "literal_slots": [
+          "list",
+          "list",
+          "list",
+          "str",
+          "str",
+          "list",
+          "list"
+        ],
+        "output": "/nix/store/xs4158b8d2sdfg6y3jp5pl18askdybd5-user-environment",
+        "sha256": "e2cc627f893eded5db482c12e415802c377c980bbeb86508505c4d566c034760"
+      },
+      {
+        "deriver": "/nix/store/gg1x974xxcshcglw5mm7853m53jxib5s-user-environment.drv",
+        "literal_slots": [
+          "list",
+          "list",
+          "list",
+          "str",
+          "str",
+          "list",
+          "list"
+        ],
+        "output": "/nix/store/dwms6sqiwmyfka351bhw2401572jx84r-user-environment",
+        "sha256": "a8661527a0df23497815af80ca4af55b93108a46557fc642230a977b74cdb8d8"
+      },
+      {
+        "deriver": "/nix/store/m4llgcqxikzff020j5xji0akfvbm4zs8-user-environment.drv",
+        "literal_slots": [
+          "list",
+          "list",
+          "list",
+          "str",
+          "str",
+          "list",
+          "list"
+        ],
+        "output": "/nix/store/3cznxs95j3wh9cawxryb2v89809c06hp-user-environment",
+        "sha256": "da0f1d87f240b3da722caa8def41dfe7a36188638fbd38dd3ce4c8b3d356c74b"
+      }
+    ],
+    "registry_states": {
+      "no_registered_deriver": 144,
+      "registered_deriver_absent": 34
+    },
+    "target_matches": 53,
+    "unreadable_exact_terms": 0
+  },
+  "component": "P0-05-postgres-unresolved-owner-index",
+  "evidence_limits": [
+    "The index preserves observed declarations; registry identity and candidate derivations are kept separate.",
+    "Source provenance, package ownership conclusions and license attribution for these rows remain open.",
+    "No recipe was executed and all cache/registry evidence was replayed from local frozen inputs."
+  ],
+  "findings": [],
+  "git_tree": "578f0e986ea1853738d4dd64b3234ab301292698",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-unresolved-owner-index-review.shjfWSBO/independent-code-review.json",
+    "sha256": "f8df456cff82ab0595f613cb42674053816cec879748cd85a8b2cea84fc8074e"
+  },
+  "replay_report_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-unresolved-owner-index-finalreview.KjLqbkhC/replay.json",
+  "reviewed_at_utc": "2026-12-02T03:01:52.359900+00:00",
+  "revision": "3793f16965027863e2e2da33f78cf39de0f8274c",
+  "role": "independent_code_review",
+  "sha256": {
+    "independent-inventory.json": "8d46b1ce0e6a70c5009d1b9d61ed26255051f76c8c8395a5f4bff9bcbcebeb62",
+    "independent-inventory.py": "49b7a555a36d283c9dd6acc81a3982360c284bdb66e9eaf6f57313599680de76",
+    "verification.json": "32c5fde8fc09ada333cf0ec9c60f29859989f4128133a8c5f5bfd5d16063e58e",
+    "verify.py": "82e13f6a6d82d5155dac6931af2f2f0356d1759011f3f7840fd605ce63b3a55b"
+  },
+  "verdict": "GREEN"
+}

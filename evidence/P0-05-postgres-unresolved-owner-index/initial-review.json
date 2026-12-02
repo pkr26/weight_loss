@@ -1,0 +1,154 @@
+{
+  "checks": {
+    "authenticated_77_cache_recipes_replayed": true,
+    "controls": {
+      "both_exact_ambiguous_keyutils_recipes_preserved": true,
+      "invalid_argument_list": {
+        "matches": 1,
+        "profile_count": 1,
+        "unreadable_count": 0
+      },
+      "invalid_dependency_list": {
+        "matches": 1,
+        "profile_count": 1,
+        "unreadable_count": 0
+      },
+      "invalid_environment": {
+        "matches": 1,
+        "profile_count": 1,
+        "unreadable_count": 0
+      },
+      "invalid_profile_output_path": "rejected",
+      "invalid_source_path_list": {
+        "matches": 1,
+        "profile_count": 1,
+        "unreadable_count": 0
+      },
+      "nonliteral_argument_list": {
+        "matches": 1,
+        "profile_count": 1,
+        "unreadable_count": 0
+      }
+    },
+    "corpus": {
+      "cached_direct_dependency": 52,
+      "cached_owner": 25,
+      "locked_image": 5847
+    },
+    "declared_output_count": 7687,
+    "distinct_declared_paths": 7404,
+    "each_output_candidate_and_registry_owner_matched_independently": true,
+    "exact_git_archive_replay_matched_report": true,
+    "git_diff_check_clean": true,
+    "independent_oci_layer_and_sqlite_registry_reconstruction": true,
+    "matching_owner_count": 52,
+    "multiple_declaration_paths": 255,
+    "observed_states": {
+      "no_registered_deriver": {
+        "multiple_matching_outputs_observed": 1,
+        "no_matching_output_observed": 126,
+        "one_matching_output_observed": 17
+      },
+      "registered_deriver_absent": {
+        "one_matching_output_observed": 34
+      }
+    },
+    "output_hash_modes": {
+      "": 4810,
+      "r:sha256": 344,
+      "sha256": 2532,
+      "sha512": 1
+    },
+    "owner_count": 178,
+    "platforms": {
+      "aarch64-linux:store-builder": 5791,
+      "builtin:builtin:buildenv": 3,
+      "builtin:builtin:fetchurl": 130
+    },
+    "profiles": [
+      {
+        "deriver": "/nix/store/bcns94j1gyfycc1y0wrpdql38kl5xf53-user-environment.drv",
+        "literal_slots": [
+          "list",
+          "list",
+          "list",
+          "str",
+          "str",
+          "list",
+          "list"
+        ],
+        "output": "/nix/store/xs4158b8d2sdfg6y3jp5pl18askdybd5-user-environment",
+        "sha256": "e2cc627f893eded5db482c12e415802c377c980bbeb86508505c4d566c034760"
+      },
+      {
+        "deriver": "/nix/store/gg1x974xxcshcglw5mm7853m53jxib5s-user-environment.drv",
+        "literal_slots": [
+          "list",
+          "list",
+          "list",
+          "str",
+          "str",
+          "list",
+          "list"
+        ],
+        "output": "/nix/store/dwms6sqiwmyfka351bhw2401572jx84r-user-environment",
+        "sha256": "a8661527a0df23497815af80ca4af55b93108a46557fc642230a977b74cdb8d8"
+      },
+      {
+        "deriver": "/nix/store/m4llgcqxikzff020j5xji0akfvbm4zs8-user-environment.drv",
+        "literal_slots": [
+          "list",
+          "list",
+          "list",
+          "str",
+          "str",
+          "list",
+          "list"
+        ],
+        "output": "/nix/store/3cznxs95j3wh9cawxryb2v89809c06hp-user-environment",
+        "sha256": "da0f1d87f240b3da722caa8def41dfe7a36188638fbd38dd3ce4c8b3d356c74b"
+      }
+    ],
+    "registry_states": {
+      "no_registered_deriver": 144,
+      "registered_deriver_absent": 34
+    },
+    "target_matches": 53,
+    "unreadable_exact_terms": 0
+  },
+  "component": "P0-05-postgres-unresolved-owner-index",
+  "evidence_limits": [
+    "The index preserves observed declarations; registry identity and candidate derivations are kept separate.",
+    "Source provenance, package ownership conclusions and license attribution for these rows remain open.",
+    "No recipe was executed and all cache/registry evidence was replayed from local frozen inputs."
+  ],
+  "findings": [
+    {
+      "controls": [
+        "invalid_argument_list",
+        "invalid_dependency_list",
+        "invalid_environment",
+        "invalid_source_path_list",
+        "nonliteral_argument_list"
+      ],
+      "detail": "Profile fallback admits Derive terms with an inert nonliteral argument expression or wrong typed dependency, source, argv or environment fields. It then reports accepted output and no unreadable term. All exact image profiles independently decode as literal data and the exact replay remains accurate.",
+      "file": "evidence/P0-05-postgres-unresolved-owner-index/verify.py",
+      "lines": [
+        65,
+        78
+      ]
+    }
+  ],
+  "git_tree": "26afc4e428397b5ffb9b51dab68e33355d73c73d",
+  "replay_report_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-unresolved-owner-index-review.shjfWSBO/replay.json",
+  "reviewed_at_utc": "2026-12-02T03:01:52.299033+00:00",
+  "revision": "f1dc29ffdac99f2e061a0a3182458c25873b078e",
+  "role": "independent_code_review",
+  "sha256": {
+    "independent-inventory.json": "5c65cef01896c3064e53356bfeb81b30473b1726f01622862cb9515f10bfaa04",
+    "independent-inventory.py": "ff0f0c9e73cc441b431a890c4f73991dbd1f2ce01277e5ed27cd04337a5d4396",
+    "verification.json": "32c5fde8fc09ada333cf0ec9c60f29859989f4128133a8c5f5bfd5d16063e58e",
+    "verify.py": "f082462ba7dc5c1c738d3148d6cd13d72e312dbf52bf6c4bfc2d3395f26bbd74"
+  },
+  "verdict": "RED"
+}
