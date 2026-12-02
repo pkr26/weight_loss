@@ -1,0 +1,1619 @@
+{
+  "candidate_owner_states": {
+    "declared_sources_unresolved": 1,
+    "fixed_source_coordinates": 40
+  },
+  "candidate_source_states": {
+    "fixed_source_coordinates": 40,
+    "no_supported_fixed_hash": 1
+  },
+  "declared_source_path_count": 39,
+  "direct_recipe_report_sha256": "1a713b8d7598bb11e9c0d65bbd14bc353647316d941e8351f1cd96ab4c8c36cb",
+  "fixed_hash_candidate_path_count": 38,
+  "hash_only_candidate_paths": [],
+  "image_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+  "new_usable_candidate_paths": [
+    "/nix/store/33qy6zq9lhzs9m9vafq7rwgwnvlrrzxf-source",
+    "/nix/store/3m81l0wfjs5a3n6wwlvf4lpd7cf7ia26-source",
+    "/nix/store/401xyv127azxbd36q38qdd2v3ivifc4k-source",
+    "/nix/store/46490kwwq4s8y9x26jxbqzkfpswcszs5-source",
+    "/nix/store/4sicadvx5y6k03ivcs8qrlqk5xsqparc-ngtcp2-1.17.0.tar.bz2",
+    "/nix/store/6fyrrw5whnaqglc25dv170r8p4qzwnqc-busybox-1.36.1.tar.bz2",
+    "/nix/store/8dxdg8w9khcxbxy5jw82adkzg370s6jr-nghttp3-1.12.0.tar.bz2",
+    "/nix/store/8iysly4b179ygsmw21b0vdspxr16kf95-source",
+    "/nix/store/aj6jixcw39zpslgc98m6fbb0nd85kxp3-source",
+    "/nix/store/al2zmyliav911r043bi827mc9kbv15ky-source",
+    "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz",
+    "/nix/store/fns4v89v3cqzprx2vs1svvy56qh3a7as-source",
+    "/nix/store/k2vnj2m5rzqcq0c6bxw90d1lyck74dxf-source",
+    "/nix/store/lkp5fzlssn55ys050g005ymynqz3ibpv-source",
+    "/nix/store/m02k42lp544d4bdsy78f4h187781gvb4-source",
+    "/nix/store/mdi00sy3rfwjg8vs32q6arcw9hcnjmlh-source",
+    "/nix/store/nl95ql07rlggvh6hy92ws4jh3fl3xlac-openssl-3.6.1.tar.gz",
+    "/nix/store/wizrq2cjhm87cn3xb8fc4wahg1kqdhn9-source",
+    "/nix/store/wk7jwvz4acfgla23gk8gs0ja8xi5w3pi-source",
+    "/nix/store/y62ad10mwwmrgirp2j37zvsrrab2wjsm-source",
+    "/nix/store/yc7mqaqcszgq9b25hsdnbjc0yqv7ap5v-source",
+    "/nix/store/z5s3bcrv9jabff7vf3dh0mp0pg828y37-source",
+    "/nix/store/zfknv52vh9k7nkaxqwzkccp2g8bpl4b1-source",
+    "/nix/store/zmy43c2fg1gas7pxqmjvhbdy4cn7sv62-source",
+    "/nix/store/zqcbj9jpjj8ha9acixd52gaac7xal5y8-source"
+  ],
+  "owner_count": 41,
+  "owners": {
+    "066da1314640025c": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/brw7ljm9rszd4j1jcgfj7pjxcn8kqai8-brotli-1.1.0.drv",
+      "advertised_recipe_sha256": "d3f7f8b071d5fa984140b29f71f6fc0a32de03a792a6bc0cf350c47160f5e698",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/wkh9alc7z82pjdhcmrbw00xb5yill4vn-source.drv",
+          "deriver_sha256": "075c2f877c9d543061cb61db3f3e84d8269b2082e72690d8e32b38d97f06d19a",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/mdi00sy3rfwjg8vs32q6arcw9hcnjmlh-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v1.1.0",
+          "sha256": "32f71e45c95ed9d4a492e702d8f96c0a2cec21ff22bfde5df178ea7b0dbaeb07",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/google/brotli/archive/v1.1.0.tar.gz"
+          ]
+        }
+      ],
+      "id": "066da1314640025c",
+      "name": "brotli",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "lib"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:973342079c096928d6f08721cad8b7d365165510de5dcb20029b6b7cb38d4271",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/liwmx0ry990ipf6705fqy16l6ksshsm3-brotli-1.1.0-lib",
+      "uninspected_direct_dependencies": [],
+      "version": "1.1.0"
+    },
+    "0a145870800ee2bb": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/7wgdsa27a8n7ingc2g4l8w8fhffrzx7m-aws-crt-cpp-0.34.3.drv",
+      "advertised_recipe_sha256": "5652c6edde69c2f7f1bd50d77b3701880e03cc50bd538047260796cf31f91a0a",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/g7i6dla7hdrcjsr6c9sji0z1yisz83z5-source.drv",
+          "deriver_sha256": "412c8edec2580a4132c7cb8aa3a0cc6757d7c35813ca249585bee49de4ff00b4",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/33qy6zq9lhzs9m9vafq7rwgwnvlrrzxf-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.34.3",
+          "sha256": "8ca988b16033c677ec3601dabd1e9cae12105d526afcf6d081a8f82951ab30fd",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-crt-cpp/archive/v0.34.3.tar.gz"
+          ]
+        }
+      ],
+      "id": "0a145870800ee2bb",
+      "name": "aws-crt-cpp",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:fcfcea558010458e92cd73c7d0b86619593b2ec1d4dc6fe205e171440b5fc5da",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/4m7v76l99phy3gkd0ri2jwmq57x1yzlr-aws-crt-cpp-0.34.3",
+      "uninspected_direct_dependencies": [],
+      "version": "0.34.3"
+    },
+    "0f073059e6abf5e9": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/4i1j2cfys6bd6mr9cvbkxhnyg8blz2g8-acl-2.3.2.drv",
+      "advertised_recipe_sha256": "b12c2fd5ebc5812302ccb1ef9e3e788a9991640ce78f57515f3fc3e5c773f394",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/0442lf73plz43gym6ahgydmp752dxczk-acl-2.3.2.tar.gz.drv",
+          "deriver_sha256": "0976d31762c162b914829c1c61c428bae5c0570f96114eb458d235871fb68717",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/kfa6p4i5dmvgirqw87557qbg53xif0qh-acl-2.3.2.tar.gz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "5f2bdbad629707aa7d85c623f994aa8a1d2dec55a73de5205bac0bf6058a2f7c",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://download.savannah.gnu.org/releases/acl/acl-2.3.2.tar.gz"
+          ]
+        }
+      ],
+      "id": "0f073059e6abf5e9",
+      "name": "acl",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:55d5b517d5f321a488f83252b22172bd662914971a5fec321944eb0c09b428ca",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/szfjg8zg6i2ggxk72vdvma269ly8whbw-acl-2.3.2",
+      "uninspected_direct_dependencies": [],
+      "version": "2.3.2"
+    },
+    "21609438d0a54d17": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/30w64qzbv75w8nhf0klf0b45d2w9fvqb-onetbb-2022.3.0.drv",
+      "advertised_recipe_sha256": "ea80d5406860990ced887f51ed98c346fab565905789d7842169b8b94a0c0971",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/afpry4s1py4lcq163s3x77j7xvbgwpql-source.drv",
+          "deriver_sha256": "f3bb86cda38c9165d19f7dd7a457696001c525cc160eaf416a25bc07d03effd8",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/aj6jixcw39zpslgc98m6fbb0nd85kxp3-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "refs/tags/v2022.3.0",
+          "sha256": "1c81c5e8a1e5108e2b810f44a5ed3e0e635ed72f792bd8986b857fc059c97c45",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/oneapi-src/oneTBB/archive/refs/tags/v2022.3.0.tar.gz"
+          ]
+        }
+      ],
+      "id": "21609438d0a54d17",
+      "name": "onetbb",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:9d329eae4f9ac124437653e025c26d094a616711ad5eb0dbf4943c7fec582d2d",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/w2cmxp47xzgnvnyhknvnwq47yvq55k8w-onetbb-2022.3.0",
+      "uninspected_direct_dependencies": [],
+      "version": "2022.3.0"
+    },
+    "29624a6e8b7e6ab3": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/9g3kyf21xnjrnlj4kwlha6sz526qmlnl-nghttp2-1.67.1.drv",
+      "advertised_recipe_sha256": "7e669bf13bf9c49e32c7d38ec95d3a7b4624d05491551751b22ea2ed8f6fb095",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/dg9j7sczls6ijncd66h1bbx5fk6v5cvl-nghttp2-1.67.1.tar.bz2.drv",
+          "deriver_sha256": "b1b6e182dd5d75db71dd5537315bb5edababdebb05730ac98055d28f2fe8fede",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/fdzm1ik98hv030w6qfpbm17vnixhvmws-nghttp2-1.67.1.tar.bz2",
+          "platform": "aarch64-linux",
+          "present_in_copy_layer": false,
+          "sha256": "dfb720d4243a7950589fa2632378beb5ee9ad442e94b794b3b8e2ca28c1d7e2a",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/nghttp2/nghttp2/releases/download/v1.67.1/nghttp2-1.67.1.tar.bz2"
+          ]
+        }
+      ],
+      "id": "29624a6e8b7e6ab3",
+      "name": "nghttp2",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "lib"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:2f6fb2ca066cffed0300b1c653602e130b879166b4d7332b8c535872a4ef8c2e",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/02gl7c25s3balvy564pra8li5b8x6rbl-nghttp2-1.67.1-lib",
+      "uninspected_direct_dependencies": [],
+      "version": "1.67.1"
+    },
+    "31948f5db2ff4c13": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/pjsi50dn4f3val9j9mar1s8isda9airi-xgcc-14.3.0.drv",
+      "advertised_recipe_sha256": "68b004490c24d930feeb87165f792307ec73a281d9909fb411daab4e70d16568",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/xnqgvd0v3sq1x2w8ydyp10vmxb0412l1-gcc-14.3.0.tar.xz.drv",
+          "deriver_sha256": "313604eca64dddbafb3aeb1d80fc8a72ddd0a92ef0ba26233b649ab4e41aba74",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://mirror.koddos.net/gcc/releases/gcc-14.3.0/gcc-14.3.0.tar.xz"
+          ]
+        }
+      ],
+      "id": "31948f5db2ff4c13",
+      "name": "xgcc",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "libgcc"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:2b95ba8ef5e838d9ad3f16972f3cdceb133a03fa339e8796e883f34629b7ed21",
+      "reported_by": [
+        "nixos",
+        "supabase"
+      ],
+      "store_path": "/nix/store/7yd21750d8mfw2ycsp2fiifa4l4wsscp-xgcc-14.3.0-libgcc",
+      "uninspected_direct_dependencies": [],
+      "version": "14.3.0"
+    },
+    "35753b49f9f91638": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/31ac3pvwapmvqarhvl3cssk7z8aaar9g-aws-c-compression-0.3.1.drv",
+      "advertised_recipe_sha256": "8504a4be5b0693b6710d40c34c4a21dd4f554396fd7643a39ff36860555fcbfe",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/hg26hi5prf5140f8qwdph9w5qr1ylnar-source.drv",
+          "deriver_sha256": "3df355e7e30ef4250824f23d4f50aa4bb23e8c45a1507a5c087873fce91f4486",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/al2zmyliav911r043bi827mc9kbv15ky-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.3.1",
+          "sha256": "829aeefa19e9a602c785c3df54139a31d713e9ef3052366663b09a69afca016e",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-compression/archive/v0.3.1.tar.gz"
+          ]
+        }
+      ],
+      "id": "35753b49f9f91638",
+      "name": "aws-c-compression",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:4f12305e0dc14dee86fe3a8009215994c92f1bf05ceb74428778ccca5bb95ad7",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/xk9bas2g00lsyxvv7zw6dyrcy8si0f3q-aws-c-compression-0.3.1",
+      "uninspected_direct_dependencies": [],
+      "version": "0.3.1"
+    },
+    "3f8927181aef09e2": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/g0c9h4i88hn7c7nfhp99vfg921vx93jk-ngtcp2-1.17.0.drv",
+      "advertised_recipe_sha256": "b3e2bc905d9cd3db9f9dfdac8ca26dc789476dafbda27f6580f0ff3b3862f70c",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/x377nb6xdx49spiglv6vkha6cq5730jb-ngtcp2-1.17.0.tar.bz2.drv",
+          "deriver_sha256": "7eb6ee027488c9a32d3afe45ab4b38864db1fb0014dd7c39c8cfcc2cb877d277",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/4sicadvx5y6k03ivcs8qrlqk5xsqparc-ngtcp2-1.17.0.tar.bz2",
+          "platform": "aarch64-linux",
+          "present_in_copy_layer": false,
+          "sha256": "8fc85819d169e62978a4e0db3655482ce74951a7eab0c766737b57a31418da61",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/ngtcp2/ngtcp2/releases/download/v1.17.0/ngtcp2-1.17.0.tar.bz2"
+          ]
+        }
+      ],
+      "id": "3f8927181aef09e2",
+      "name": "ngtcp2",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:5b28198d13941a6df0ad97fd46a1ed66c4d70f665eabe1fb3ee868c2a74506f1",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/j679r11d39cmgxc0sczrkgcvdgzzx44g-ngtcp2-1.17.0",
+      "uninspected_direct_dependencies": [],
+      "version": "1.17.0"
+    },
+    "45d41c17cb36f8a0": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv",
+      "advertised_recipe_sha256": "cb309015e6b8e9ef9624377fbec83c37fcf9fde138f1e0cad4b9df101f419184",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/xnqgvd0v3sq1x2w8ydyp10vmxb0412l1-gcc-14.3.0.tar.xz.drv",
+          "deriver_sha256": "313604eca64dddbafb3aeb1d80fc8a72ddd0a92ef0ba26233b649ab4e41aba74",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://mirror.koddos.net/gcc/releases/gcc-14.3.0/gcc-14.3.0.tar.xz"
+          ]
+        }
+      ],
+      "id": "45d41c17cb36f8a0",
+      "name": "gcc",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "libgcc"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:be7c959984b80fc7293743cba95cda1c54a29356723a41eaf3e49e4907b1f76d",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/nr3snpsrc4nb946zcacw8y9knryiw5zi-gcc-14.3.0-libgcc",
+      "uninspected_direct_dependencies": [],
+      "version": "14.3.0"
+    },
+    "46106ca4765e675d": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/i9lf1cbsg5lx3lrrcprgy931j47f03gk-aws-c-io-0.22.0.drv",
+      "advertised_recipe_sha256": "1c1be4666a3b42c0234fcb9045082580478139bf6a2e2c5a1a99584eb06a948d",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/3s0f8qljh7bf5h0p4ai2fs1ra36rv9v8-source.drv",
+          "deriver_sha256": "229adfe285235139f0d49102d17bf4178cf43026725dd2e23bfcf5a0370e0731",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/fns4v89v3cqzprx2vs1svvy56qh3a7as-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.22.0",
+          "sha256": "34e1235e4e2cfc557809d9b25ceaf83a1db2fa914dad430ffd2cbe5fe7d541ce",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-io/archive/v0.22.0.tar.gz"
+          ]
+        }
+      ],
+      "id": "46106ca4765e675d",
+      "name": "aws-c-io",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:2d75e4df7a1d3b026b748c80b096b309824bc06d6c650fa390815823e1e14700",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/s4ns9by3vyzss5gj3wpxvm5p5ys8vgm1-aws-c-io-0.22.0",
+      "uninspected_direct_dependencies": [],
+      "version": "0.22.0"
+    },
+    "54bbf5e1b026e34e": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/2msp1s70fwwqa0f4yll2hkvsc2pvjjwv-nss-cacert-3.117.drv",
+      "advertised_recipe_sha256": "5d99f5047e363fca5aab6c6766e128078eea7be9a673e4620d06e7fbb0e2d8ca",
+      "candidate_source_state": "declared_sources_unresolved",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/sjn3zxwidnyi6swr9gsp0shjjsgsh0h6-nss-cacert-certdata-3.117.drv",
+          "deriver_sha256": "7f96916fca11a2124e153362d35abeb87b0e65ed953b1d804f4be1e8667f186d",
+          "output": "out",
+          "path": "/nix/store/474wql030ic28yyj0srcrlvriym55yii-nss-cacert-certdata-3.117",
+          "platform": "aarch64-linux",
+          "present_in_copy_layer": false,
+          "state": "no_supported_fixed_hash"
+        }
+      ],
+      "id": "54bbf5e1b026e34e",
+      "name": "nss-cacert",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:37b3f911c357a3a117afa98bdef96e72f6f88047dc30a822658687ec6873ad4b",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/2g4zfwsrkydpisqk3lz42cf9ak2lfvnc-nss-cacert-3.117",
+      "uninspected_direct_dependencies": [],
+      "version": "3.117"
+    },
+    "62cdbdad3ef00fd4": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/lw6wdyqwzz5wgqbf7df6qj4xgwq1zbwl-pcre2-10.46.drv",
+      "advertised_recipe_sha256": "23394e6007a4b821d3925914998574c284d209a31aa90a404f481f6d1d93906a",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/3siddy2kzlx0pj7h8s15jgqdicg3j3lr-pcre2-10.46.tar.bz2.drv",
+          "deriver_sha256": "96858a7819b2aa5bf4461db61df6e068bffb325b80535d7251d62cf134f0d2bd",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/np3ayc9gwp1li9m1fnl2qv0fvpcmi632-pcre2-10.46.tar.bz2",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "15fbc5aba6beee0b17aecb04602ae39432393aba1ebd8e39b7cabf7db883299f",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/PhilipHazel/pcre2/releases/download/pcre2-10.46/pcre2-10.46.tar.bz2"
+          ]
+        }
+      ],
+      "id": "62cdbdad3ef00fd4",
+      "name": "pcre2",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:5da656b586ef088661e9a070aab495f6def62efab1aef9b869a5dfac1ae24072",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/q45wdz11cvckr82fcvr754mcx0bbcyb2-pcre2-10.46",
+      "uninspected_direct_dependencies": [],
+      "version": "10.46"
+    },
+    "66a6540abdda8799": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/sbjsl529pqgfrkijlmsb97jjkn0vfaw2-aws-c-http-0.10.4.drv",
+      "advertised_recipe_sha256": "58fcd4a27eaa3f9152ba3fcab5a392cc24cb03559c1169bf7a284fb7618cb1bd",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/dd148a6gsl4xqsld961gcnh16gmk2nff-source.drv",
+          "deriver_sha256": "ecfce32ae385d4ffe9f2f718f65244bb7e1c2bfe63a56d40d8bd31dfa1633b93",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/y62ad10mwwmrgirp2j37zvsrrab2wjsm-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.10.4",
+          "sha256": "b7d3e8c4e8e057da8bae2b3e0b5f12684c17a1d0467202b9f752d997475a8f15",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-http/archive/v0.10.4.tar.gz"
+          ]
+        }
+      ],
+      "id": "66a6540abdda8799",
+      "name": "aws-c-http",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:ec3e9797ad1462a96300c64797e4a8216a1ba2f2f3461c23b9543d65c7181cd5",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/8022rzka3x00wa85vb8h935016gfj9ky-aws-c-http-0.10.4",
+      "uninspected_direct_dependencies": [],
+      "version": "0.10.4"
+    },
+    "698fdff81d030653": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/6irgabdficypm605bsrp7przw1zmi4yf-xz-5.8.1.drv",
+      "advertised_recipe_sha256": "5f24d8c27f883cb1f30c932e025eea6deb9595e637f3db0afaf74f3a4a9c1b99",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/qsxr00amrjgxry1hirafhlrzhl9ban5b-xz-5.8.1.tar.xz.drv",
+          "deriver_sha256": "4968a4899b21c52b76d70d6ceae968f59b3389c924114a18bea7424f6c676a06",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/6lq9l22b1w1jkj5ai31sads14qixmhb6-xz-5.8.1.tar.xz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "0b54f79df85912504de0b14aec7971e3f964491af1812d83447005807513cd9e",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/tukaani-project/xz/releases/download/v5.8.1/xz-5.8.1.tar.xz"
+          ]
+        }
+      ],
+      "id": "698fdff81d030653",
+      "name": "xz",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:afe98720ebf8eb5fe3f1f03653933cca1a4f9bee225745688999f3c8ad36fcb6",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/zb0djsfmmdzzl1caawg5jn3h3ppw01xd-xz-5.8.1",
+      "uninspected_direct_dependencies": [],
+      "version": "5.8.1"
+    },
+    "74cf7f376b5db4cc": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/b71dh0shwbn1k7xk66fjighy3wrs1awb-aws-c-s3-0.8.7.drv",
+      "advertised_recipe_sha256": "1912c575f3a60c119f759c8848bffabc236b6bb116f5012b225ff48c4ec7c175",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/a2q9968afdjj9z4s02x0j2ax3vqz6bwy-source.drv",
+          "deriver_sha256": "2602d676088870c5ef4d5d9455ae9a4f172d3ad0d2dde225168ea2afb106fd5d",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/3m81l0wfjs5a3n6wwlvf4lpd7cf7ia26-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.8.7",
+          "sha256": "f32530822679d01888b5aa5e834cc8739bebd3e3851efcc846bc161f89501413",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-s3/archive/v0.8.7.tar.gz"
+          ]
+        }
+      ],
+      "id": "74cf7f376b5db4cc",
+      "name": "aws-c-s3",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:12ed30f98aa5368d6b32e13b1543328f96e907a7e908f1340c4a0d2edc709fc6",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/k1xcm4ikw0d7h9cs40hvr21dwgwyrv4i-aws-c-s3-0.8.7",
+      "uninspected_direct_dependencies": [],
+      "version": "0.8.7"
+    },
+    "75811fe7ee93a03c": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/130lnvrj27wwh9wcyga9l3q2qpg4h6xc-aws-c-mqtt-0.13.3.drv",
+      "advertised_recipe_sha256": "461000ecfb77ff1bebe68f0260af82dda3d2d58940f557715a6ff7f4f64cd84a",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/8ygbacj87g16kzmyvcq6mq01bqybdbxv-source.drv",
+          "deriver_sha256": "5d49a6a119e15360f66c0438f5f2aad2ba04b76c46afce51015f8a203c93acd2",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/8iysly4b179ygsmw21b0vdspxr16kf95-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.13.3",
+          "sha256": "35ff1ce62565f8d38f6458ec00f08c386ab67bb0fc7bb3da7ee31087ab740d8c",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-mqtt/archive/v0.13.3.tar.gz"
+          ]
+        }
+      ],
+      "id": "75811fe7ee93a03c",
+      "name": "aws-c-mqtt",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:374b5dd324186280914801302e955f759e52d1c8d65e6c8151be6cf5945838f2",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/mlscbkprwssrjp8miw28y90brfbrabaq-aws-c-mqtt-0.13.3",
+      "uninspected_direct_dependencies": [],
+      "version": "0.13.3"
+    },
+    "8a2f7424e62d97ed": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/7p0n12gyski575nfaln1j6lsclsi613c-aws-c-cal-0.9.2.drv",
+      "advertised_recipe_sha256": "a75f5e61918d62deaecffdd3f5e2fa1369d27a78e9d8e44f101ff8bb5f99947b",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/0hx9xsn83mxsq8y18yg5fnhwvf9z7szq-source.drv",
+          "deriver_sha256": "8222cb286ed82841bb86e4ed377298a25d2b175b51ea8c9fcb0004b71792649b",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/zfknv52vh9k7nkaxqwzkccp2g8bpl4b1-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.9.2",
+          "sha256": "b9f32807bd7179bc4efc2bbfc5543704cadc0a0225906f8c5c7d91bb68bab97a",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-cal/archive/v0.9.2.tar.gz"
+          ]
+        }
+      ],
+      "id": "8a2f7424e62d97ed",
+      "name": "aws-c-cal",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:030f85fc508cf011ed324bf39893eb638d3cfb98a2553911f7447547fc5d9863",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/yrp496j3ws1jq8ndvldzv2v4958vyf9q-aws-c-cal-0.9.2",
+      "uninspected_direct_dependencies": [],
+      "version": "0.9.2"
+    },
+    "8f5bc6b0e443bca8": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/1a2717ngys6g8hyg2yym4civkxfpwhcg-aws-c-common-0.12.4.drv",
+      "advertised_recipe_sha256": "1cfe42368ee6295a538f90e930f4f31ccbe7040a568f3fe30f7e3777e4374d5d",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/wxk1higj11zbclrzgviljj16ygza0m0v-source.drv",
+          "deriver_sha256": "ddd4686e1904496bf03d1006ca7db32b83abb7dc02ed69b2109fffd365b0ffed",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/wizrq2cjhm87cn3xb8fc4wahg1kqdhn9-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.12.4",
+          "sha256": "84a0883d994b3f21fb0f70deae4da89f2a93cd6194b42c7e7f6f842ad00a9700",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-common/archive/v0.12.4.tar.gz"
+          ]
+        }
+      ],
+      "id": "8f5bc6b0e443bca8",
+      "name": "aws-c-common",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:09315fd47548de2ee4f3f3537830ce154a9dca09c80482b4880577c6c886f05a",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/rzndpwdf6zq7k3cj069kk7j4i83b1cy9-aws-c-common-0.12.4",
+      "uninspected_direct_dependencies": [],
+      "version": "0.12.4"
+    },
+    "9d1b548c183825cb": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/qanxfr303maz02bhm4vywpy2qspkvzly-aws-checksums-0.2.7.drv",
+      "advertised_recipe_sha256": "ce661cb4995fe7e05b9db17b9655fcf34744652b3c2bf529bb060ce274017427",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/c5z0ncz0qynkridiggxrvc15lmf4hfn9-source.drv",
+          "deriver_sha256": "a810e5a46c45bd3e1f10eb7b4c96c6e83ae568fee644a4e3506513f87e31c6b7",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/yc7mqaqcszgq9b25hsdnbjc0yqv7ap5v-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.2.7",
+          "sha256": "7580d30d6649274265be431f2d2dfbeae52de50cd299b57450d442e1aab7e536",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-checksums/archive/v0.2.7.tar.gz"
+          ]
+        }
+      ],
+      "id": "9d1b548c183825cb",
+      "name": "aws-checksums",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:ebdaa0d3c0a577168a41cd2bbc7e7618c3f53bde1f99d4c7cb4c1c01a46c1362",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/0vwl3aik5riz14ppn8nps3jyzd0gya4v-aws-checksums-0.2.7",
+      "uninspected_direct_dependencies": [],
+      "version": "0.2.7"
+    },
+    "a8facaa68aef7b7f": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/49fcq70b3j2xi0l5k57rfyl39m9dbxnj-busybox-1.36.1.drv",
+      "advertised_recipe_sha256": "96541729dbd39cf7147a5636ff42a328d9bc13c53646460ae1fb12cb3d47033a",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/58p70c90iqhg1xax3dj9kfi1rkamb5rm-busybox-1.36.1.tar.bz2.drv",
+          "deriver_sha256": "a230d334ec2973ae900238ba08733982e450704761692f974b4c0d73c02c0092",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/6fyrrw5whnaqglc25dv170r8p4qzwnqc-busybox-1.36.1.tar.bz2",
+          "platform": "aarch64-linux",
+          "present_in_copy_layer": false,
+          "sha256": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://busybox.net/downloads/busybox-1.36.1.tar.bz2"
+          ]
+        }
+      ],
+      "id": "a8facaa68aef7b7f",
+      "name": "busybox",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:85f6ceaff4843679ea96ebe42843cb45225cf3351224f3a6df4d74f738cb53c7",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/vslb1xrl1vkjf27hp1g4nrk9bzlb6g6j-busybox-1.36.1",
+      "uninspected_direct_dependencies": [],
+      "version": "1.36.1"
+    },
+    "b7deabbd7c19ac00": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/bva4rwna2gsg2gcjl1lccswpvjzqnn3h-llhttp-9.3.0.drv",
+      "advertised_recipe_sha256": "cd111fc5ccb71f571feefd3a16f7dee31f74759dc0c9cba7fd87ff0fc392d5c1",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/w8srdyc0axqn9c87bz44w61zspx185ym-source.drv",
+          "deriver_sha256": "3b3c680268274d0b3507b07a259a9616eb2bea848456d538456883843e4ec697",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/m02k42lp544d4bdsy78f4h187781gvb4-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "refs/tags/release/v9.3.0",
+          "sha256": "54be7c87cb1d248a7332258da93bdfa7ca084e36f46f75ff17cca0684f5c1fde",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.3.0.tar.gz"
+          ]
+        }
+      ],
+      "id": "b7deabbd7c19ac00",
+      "name": "llhttp",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:073c60b2fd3d598e3f398e15b5e153a4a085219b9cdd831c6e609b4f3e5532b0",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/3x6n07vxb2mbw218wywfc8zjb5x8vjx5-llhttp-9.3.0",
+      "uninspected_direct_dependencies": [],
+      "version": "9.3.0"
+    },
+    "bb5d8b2c0a40111f": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/cypym5sl2k2p370v0m6fhsdb80rdig0j-libidn2-2.3.8.drv",
+      "advertised_recipe_sha256": "810b063e5e2e357c61ef5d551371ebf3d670d2330fbbc63bfa6a6a638cb35b28",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/3xs5n9hmbbmc5qis9zzs764ilbjk0v72-libidn2-2.3.8.tar.gz.drv",
+          "deriver_sha256": "70bee5ca23eb44439757a8ca4525afc15da412437124a5db68c8f961e25150b7",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/9dcs318zy7jbxz8kfdjnxd1c6s1xd2vy-libidn2-2.3.8.tar.gz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz"
+          ]
+        }
+      ],
+      "id": "bb5d8b2c0a40111f",
+      "name": "libidn2",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:197d67ea95ef13c900b15df026a8eb3a099dcf212c62cd3f4b65b8b0179d9a10",
+      "reported_by": [
+        "nixos",
+        "supabase"
+      ],
+      "store_path": "/nix/store/fdy9f9amsb4c7qgvq5ifsk923p8sd3w5-libidn2-2.3.8",
+      "uninspected_direct_dependencies": [],
+      "version": "2.3.8"
+    },
+    "bd7ad51b7384e752": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/j07yazdiz2pnn5fvkzsnc13x90rbdzsv-glibc-2.40-218.drv",
+      "advertised_recipe_sha256": "7a76caae8571af2fa0f3b1c88994ace9c4b710eedbabbc07d026e284702f59c7",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/5fia0s7sl13hsqbhcmgmjpq84i0rqczs-glibc-2.40.tar.xz.drv",
+          "deriver_sha256": "b3c48e1aa45427f41c1e30184924609893c75374e21c90a90876de5b1083d76f",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/l66b2j7crhj29wk7sx4nycbq55np9fvh-glibc-2.40.tar.xz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "19a890175e9263d748f627993de6f4b1af9cd21e03f080e4bfb3a1fac10205a2",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://ftpmirror.gnu.org/glibc/glibc-2.40.tar.xz"
+          ]
+        }
+      ],
+      "id": "bd7ad51b7384e752",
+      "name": "glibc",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:00d202eb696baf3b506bf6eb278a84e303d26aa8d46bc926af621de2c2cde7b1",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/86wgxj5p9yry03cg7czian66bvz1r1bj-glibc-2.40-218",
+      "uninspected_direct_dependencies": [],
+      "version": "2.40-218"
+    },
+    "c004d1e95f06a671": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/az8gs9c12ljphv8zy5vq3ylziv3mfx5m-libblake3-1.8.2.drv",
+      "advertised_recipe_sha256": "51c057f9e3bcdfdc05f766df94e80c1460f93520be62db372d05652c62eb7072",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/843h8wz39ka77vw8kk6adcw5sll8pmmh-source.drv",
+          "deriver_sha256": "ed2fc2bba87aec904c4e998f636357151c38310937556dc9fd73169f80696026",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/lkp5fzlssn55ys050g005ymynqz3ibpv-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "refs/tags/1.8.2",
+          "sha256": "20005512b5d661015765cc2c14a7d0866de8c7b51951c5b9bb356b1b0b12a7de",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.2.tar.gz"
+          ]
+        }
+      ],
+      "id": "c004d1e95f06a671",
+      "name": "libblake3",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:6dfc917b742355b4f93491298c4f5b87e83523ee6bd72564dbd1c1693a06516c",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/nfk7vkm8bwh2ln4zi9ykqx1da4f84qga-libblake3-1.8.2",
+      "uninspected_direct_dependencies": [],
+      "version": "1.8.2"
+    },
+    "c27e07db6764234d": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/nfbz021xfjaldzkflffl3rnqa2ki67kr-aws-c-sdkutils-0.2.4.drv",
+      "advertised_recipe_sha256": "70ffa47b254b40cb99d08fb8d1c2ced51f402abd58a0539f9296b30de4b8c520",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/g38ry03bxlcayn8x5ks0zk4hwvr7dy2k-source.drv",
+          "deriver_sha256": "b7cf1ff0be8083b55fdcb03cff49046b97a11a37a177564a28bb5cad2496c353",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/401xyv127azxbd36q38qdd2v3ivifc4k-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.2.4",
+          "sha256": "cdcf04e44499c57049e9603f5798b652ceb551c35ff705dada4eb7356a8646d2",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-sdkutils/archive/v0.2.4.tar.gz"
+          ]
+        }
+      ],
+      "id": "c27e07db6764234d",
+      "name": "aws-c-sdkutils",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:e041b6b9362e1c38902bd74965fddb40adb21bb2af793067cdd2c1d5b70006b9",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/xis3q8n70m6rblsw3qfayrp7z0cz10mj-aws-c-sdkutils-0.2.4",
+      "uninspected_direct_dependencies": [],
+      "version": "0.2.4"
+    },
+    "c30d1392e0cb10d2": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/4rk9fbsqp90i2b67znc76sh7h81ag210-nghttp3-1.12.0.drv",
+      "advertised_recipe_sha256": "4cf61f7b6055d65972559b5ee84387936fa5e42e302fa04f18669c55cf51137f",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/l3zv5ny8nx26w6hcn8b3jvs29ikqinka-nghttp3-1.12.0.tar.bz2.drv",
+          "deriver_sha256": "6125b76b9f3fcffeb9f2837a9ae78647d646a72ac4e7bbbd6dd2447c0b2cb7f8",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/8dxdg8w9khcxbxy5jw82adkzg370s6jr-nghttp3-1.12.0.tar.bz2",
+          "platform": "aarch64-linux",
+          "present_in_copy_layer": false,
+          "sha256": "2859783537af213d67a5ce4277ddb79c8941ad45edbfa5ccdd52d9cf4ffa422d",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/ngtcp2/nghttp3/releases/download/v1.12.0/nghttp3-1.12.0.tar.bz2"
+          ]
+        }
+      ],
+      "id": "c30d1392e0cb10d2",
+      "name": "nghttp3",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:a43731fa4fb7938d8c31f8a904f190e9d249b36e33e742d682bbb762c10f5093",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/1pc400w84m9pi5x4r1nbqvzrrr4502d3-nghttp3-1.12.0",
+      "uninspected_direct_dependencies": [],
+      "version": "1.12.0"
+    },
+    "c4317f97505e9807": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/yy7j6v1rvmkys8jjbf5mqfl9c691m6lr-openssl-3.6.1.drv",
+      "advertised_recipe_sha256": "419a04790d9ccc765fb84446c8089271d5520e512ecce59b371be4b321889250",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/nzsqypyzqh4r5b0s4slp9r3wcl2141dy-openssl-3.6.1.tar.gz.drv",
+          "deriver_sha256": "7d4801c5fe2ec3c153aa944cc1310e054b97c750f9931587afab5e47c20c2cd9",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/nl95ql07rlggvh6hy92ws4jh3fl3xlac-openssl-3.6.1.tar.gz",
+          "platform": "aarch64-linux",
+          "present_in_copy_layer": false,
+          "sha256": "b1bfedcd5b289ff22aee87c9d600f515767ebf45f77168cb6d64f231f518a82e",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/openssl/openssl/releases/download/openssl-3.6.1/openssl-3.6.1.tar.gz"
+          ]
+        }
+      ],
+      "id": "c4317f97505e9807",
+      "name": "openssl",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:30b9c5a85a33e0bdd23d8b60f02ec4d7cd073dd12dfdd74aec4e2dc6449d819c",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/avdwa9rdrfhq29s7pnqr32iyfx82b5i3-openssl-3.6.1",
+      "uninspected_direct_dependencies": [],
+      "version": "3.6.1"
+    },
+    "c6bbc26e28abd468": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/h3w2jvyr8f8jc43pvxyp1ghvshlclc7k-krb5-1.22.1.drv",
+      "advertised_recipe_sha256": "8d1b3697a6ef27d82a1e1b3b5942e72ee815f384c779b618d3e9ffdc5946ab28",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/x24m8h0fnmkhmckf62lqcb6h1985zq0b-krb5-1.22.1.tar.gz.drv",
+          "deriver_sha256": "433de70f848f4c61fc52b98ec3b3437bacc448356eb905931010401953fd76d1",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/3y6wrd1c4xfjld9xjr6dyb8zi4v192p2-krb5-1.22.1.tar.gz",
+          "platform": "aarch64-linux",
+          "present_in_copy_layer": false,
+          "sha256": "1a8832b8cad923ebbf1394f67e2efcf41e3a49f460285a66e35adec8fa0053af",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://kerberos.org/dist/krb5/1.22/krb5-1.22.1.tar.gz"
+          ]
+        }
+      ],
+      "id": "c6bbc26e28abd468",
+      "name": "krb5",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "lib"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:7b07198ea361e20d59a452fbf434f975b374e6f6a8f3346c23d2a210959d8a7c",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/pqr04imyirfjh3w8blyd9mw03afv8hc0-krb5-1.22.1-lib",
+      "uninspected_direct_dependencies": [],
+      "version": "1.22.1"
+    },
+    "c6edb7313377e8f0": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/l5v5l7akcdca6ay8qkq1kj6vmh8k39x9-libssh2-1.11.1.drv",
+      "advertised_recipe_sha256": "890a159fd6f8fc750700638b9d0c42dc4c609eb789106a95e5d813a261a1ff6f",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/r2mf556d6ddzm06mx3b0832qcn1imx8h-libssh2-1.11.1.tar.gz.drv",
+          "deriver_sha256": "765f6c2d98aff8f8bd2899a7835d8fb4e167a2f42bbf3266dc0e344dca191bba",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/j04yfblg6sk5abb4n067xv0x0dfraf73-libssh2-1.11.1.tar.gz",
+          "platform": "aarch64-linux",
+          "present_in_copy_layer": false,
+          "sha256": "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://www.libssh2.org/download/libssh2-1.11.1.tar.gz"
+          ]
+        }
+      ],
+      "id": "c6edb7313377e8f0",
+      "name": "libssh2",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:d65674b48819940e8fee8ef2a57f13a7ee6cb528b1d82f9f4c2ef85fb4a4cadf",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/pc5xgd4p8jmawkbvxgz4ws5y3zm0pdws-libssh2-1.11.1",
+      "uninspected_direct_dependencies": [],
+      "version": "1.11.1"
+    },
+    "c8f2efb616f108f4": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/wg5m7cgdx6lks43yl936ry2jim93s18l-bzip2-1.0.8.drv",
+      "advertised_recipe_sha256": "63b5177031f969277d3250e1a45c7de8d49c1d41902c79db8db5a8720bd2a8d8",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/mhrxc5w6drwi4m5ykbdrayz7869i9mx9-bzip2-1.0.8.tar.gz.drv",
+          "deriver_sha256": "7769f4bf3b2e057ec03b3f5d3f0a61d9bdca5e4b9e4a72d37674775d8e88d982",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/slpdqm3wlhwbkzyijjz3xpifa219ac0x-bzip2-1.0.8.tar.gz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz"
+          ]
+        }
+      ],
+      "id": "c8f2efb616f108f4",
+      "name": "bzip2",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:aef53f88d0eb439264ba00d1287bb0847c658a17cee0009c8df982ad59ebaac8",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/3mq0snz6k3z8n0f43prps9i9lkd58xag-bzip2-1.0.8",
+      "uninspected_direct_dependencies": [],
+      "version": "1.0.8"
+    },
+    "c97f3548991bb92b": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/l5r5a0i9x0802zwql53rwv22jgfskq40-libgit2-1.9.2.drv",
+      "advertised_recipe_sha256": "d37b45a3e625c1193574dfc307eea7e86d1d858b5ca1de67c311108e449fa0e4",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/0biajn30xmnysc7i6ml4v51zw5fp2car-source.drv",
+          "deriver_sha256": "7dbeac6f2a793f371cbf19f9f552bdbfdaafca1a3251e756bcce45f34161c446",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/z5s3bcrv9jabff7vf3dh0mp0pg828y37-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v1.9.2",
+          "sha256": "4c278487c0e9568c6917f1e46a1c4cdce3438dac0090888ca3a4bba201b77cb8",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/libgit2/libgit2/archive/v1.9.2.tar.gz"
+          ]
+        }
+      ],
+      "id": "c97f3548991bb92b",
+      "name": "libgit2",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "lib"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:890fb66dac27c6d52688139f8fefbafdb8fe2a087cd2fe11358d093fbd2dbdfd",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/pqs77wvmprygb29wy4s6ahi5cirw23a3-libgit2-1.9.2-lib",
+      "uninspected_direct_dependencies": [],
+      "version": "1.9.2"
+    },
+    "ca4832116d2dd288": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/fr0pc0mnipp31wfj242yrmxa3587rn8f-gcc-14.3.0.drv",
+      "advertised_recipe_sha256": "cb309015e6b8e9ef9624377fbec83c37fcf9fde138f1e0cad4b9df101f419184",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/xnqgvd0v3sq1x2w8ydyp10vmxb0412l1-gcc-14.3.0.tar.xz.drv",
+          "deriver_sha256": "313604eca64dddbafb3aeb1d80fc8a72ddd0a92ef0ba26233b649ab4e41aba74",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/bdnxgjaj28ga549imawzkassy3i1icxg-gcc-14.3.0.tar.xz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://mirror.koddos.net/gcc/releases/gcc-14.3.0/gcc-14.3.0.tar.xz"
+          ]
+        }
+      ],
+      "id": "ca4832116d2dd288",
+      "name": "gcc",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "lib"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:170affade87de5bb3d70be1dfa1d9bd34471e15a66126418a4d6ac5fe4ad396d",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/b072105qs6av7xadbl69sn8xrqm09bgx-gcc-14.3.0-lib",
+      "uninspected_direct_dependencies": [],
+      "version": "14.3.0"
+    },
+    "cd6ba499cf8a262c": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/js3v00rvf8f424mcy0zsdwzxv30x0wwx-zlib-1.3.1.drv",
+      "advertised_recipe_sha256": "ae96674ae8627d135d1a1ca2fb440fb2c62688326ceda09c68a5be9784e67f5c",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/gyks6vvl7x0gq214ldjhi3w4rg37nh8i-zlib-1.3.1.tar.gz.drv",
+          "deriver_sha256": "da14c83f23c61d0cee8743fa3d6832f1406c193aa97f147866a32efdf8914d36",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/n22iqgfwr3jr08f9hl4140y3sqmrzf2z-zlib-1.3.1.tar.gz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz"
+          ]
+        }
+      ],
+      "id": "cd6ba499cf8a262c",
+      "name": "zlib",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:465fbe7b2ab282a360a51cbd5867149382eb1350ab8fe3bbdcdb77d74e87efae",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/046lzpf3pxmv5mmvmlkf9vpcpqp0kmnm-zlib-1.3.1",
+      "uninspected_direct_dependencies": [],
+      "version": "1.3.1"
+    },
+    "cfdd480b7d1e72f4": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/2bn3ir55h8cs1ir9i8k8zj3fan54mv0k-libarchive-3.8.4.drv",
+      "advertised_recipe_sha256": "accea023a61961829567f77b02e37b479873316bb641ab9e2b7ea2fd6290d19d",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/n6l1v2wh045brjlyhi08gam4bazxlfba-source.drv",
+          "deriver_sha256": "61321e6e8ce845e73d48723deb1ad189377200e4a02130c4d949367cb5229309",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/zqcbj9jpjj8ha9acixd52gaac7xal5y8-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v3.8.4",
+          "sha256": "a8dcfb040be2ddd4cd83a073d9c7ea69818a14994ce02fb2fc6011b1045162c6",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/libarchive/libarchive/archive/v3.8.4.tar.gz"
+          ]
+        }
+      ],
+      "id": "cfdd480b7d1e72f4",
+      "name": "libarchive",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "lib"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:90e0276be374573b7ae92ae177296b7226a07e7804196ef0a2c777612691e8f5",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/b562l44i9w6iw58lfd9ryf1sa9r1ir5l-libarchive-3.8.4-lib",
+      "uninspected_direct_dependencies": [],
+      "version": "3.8.4"
+    },
+    "dd1c29ff98beff97": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/q5ny1jgax9xykgh910nrmjf4i3bv4gaq-aws-c-event-stream-0.5.7.drv",
+      "advertised_recipe_sha256": "05418c50e9e03d86299c0810eaf30d6524e6aaa8c12d0cc083ef863349068e1b",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/nfgqpw3m4jglyvzvcgdwmg682l5csg03-source.drv",
+          "deriver_sha256": "8cdd63fd790b2599123cb4e3a89a72b24f567d759c34153d7ca1a58f123466d0",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/46490kwwq4s8y9x26jxbqzkfpswcszs5-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v0.5.7",
+          "sha256": "26f8d4ac88f56e1e56644ce46ae2d22c8a25c6b4fc08a20c8ceee9d5cdf95d92",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-event-stream/archive/v0.5.7.tar.gz"
+          ]
+        }
+      ],
+      "id": "dd1c29ff98beff97",
+      "name": "aws-c-event-stream",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:823e693b949ea81d32f65bae2600f62973961bcff7a823a5d356ed4cbf60ac11",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/ja1wwzab2sqsirnfbanv1rvixgjvbahw-aws-c-event-stream-0.5.7",
+      "uninspected_direct_dependencies": [],
+      "version": "0.5.7"
+    },
+    "de5bbbfef5471076": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/wlwzjzrjyr08fdjagqcsn4kkbxbyndg9-libpsl-0.21.5.drv",
+      "advertised_recipe_sha256": "893764c303998a6121f8dc46ff6913a1b3d962a14dafc6666d8e8234f39d1730",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/s36pwb2y9l0bfbm0gr6ss94vx1p8vd6n-libpsl-0.21.5.tar.lz.drv",
+          "deriver_sha256": "cfe78e83215534c55e39ac9fa308553be9fb7b226fcbd3b64995ea125cf2520a",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/mkgbzcbcfi0wnb9cf243rp3vk3djaj5l-libpsl-0.21.5.tar.lz",
+          "platform": "aarch64-linux",
+          "present_in_copy_layer": false,
+          "sha256": "9a9f6a8c6edba650cf9ea55475cd172dd28487316804e9c73202d97572cd3a2d",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.lz"
+          ]
+        }
+      ],
+      "id": "de5bbbfef5471076",
+      "name": "libpsl",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:16205137d0a34bf6ca2446794b1daecf17f9504ee79a78850cbf90cd94870520",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/xr3432h5fy4f2yxd0iw1z3sd6fnzvcrn-libpsl-0.21.5",
+      "uninspected_direct_dependencies": [],
+      "version": "0.21.5"
+    },
+    "e16d6315235809c4": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/m9q3l18v1rnkd8v6xwi55nhyr8w5x4y6-s2n-tls-1.5.27.drv",
+      "advertised_recipe_sha256": "0999735f66a549233a209df71a682d9561b2bf12a902b7d7edf9805b7b77a4e9",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/kf8cp1xzl9pbbjz6jqbwnnj55h91d2w2-source.drv",
+          "deriver_sha256": "5ac6f25ea1847288b1aabfa7dd023f9f0907fcad5f7a10423b98797e741b3fe6",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/zmy43c2fg1gas7pxqmjvhbdy4cn7sv62-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "v1.5.27",
+          "sha256": "689470d5afd7262bcd652dcd919e14ea70b5dbec18fdaa0dbf7de66c0ccd9749",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/aws/s2n-tls/archive/v1.5.27.tar.gz"
+          ]
+        }
+      ],
+      "id": "e16d6315235809c4",
+      "name": "s2n-tls",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:44268c8a1753279bbf4255c0d1e6976b9f625ccfa68a2a9eddb35c7d232ce025",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/x8aljr5wc6ijvzpn8mnxn30nsnk3dhrz-s2n-tls-1.5.27",
+      "uninspected_direct_dependencies": [],
+      "version": "1.5.27"
+    },
+    "eb2bcf1356ac2f1f": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/hpylw5cav8a6n5fg8hqcb1iwh3x3ifql-libunistring-1.4.1.drv",
+      "advertised_recipe_sha256": "1de7e9f1835bb996b357385cf7ffc03b83a71a729f5c7bcb7d60a28ae6abc18a",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/9b6fqyahkq36md44m6fwnzvh2xm8666n-libunistring-1.4.1.tar.gz.drv",
+          "deriver_sha256": "4408dea8010e90ecc531b6346afb89be9a7be394a99bb6a9ba0702fc43a3f1f1",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/509khq4vhlijy88l3bzgfxig9v58kv5p-libunistring-1.4.1.tar.gz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "12542ad7619470efd95a623174dcd4b364f2483caf708c6bee837cb53a54cb9d",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://ftpmirror.gnu.org/libunistring/libunistring-1.4.1.tar.gz"
+          ]
+        }
+      ],
+      "id": "eb2bcf1356ac2f1f",
+      "name": "libunistring",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:13695b8d56f5d28d6a4ceaacf30f5c80d3800e1f06bfd87feeaec9e5d9547880",
+      "reported_by": [
+        "nixos",
+        "supabase"
+      ],
+      "store_path": "/nix/store/qmgi5gdgg4vf1lhshlwsr3i5hpsk8w4a-libunistring-1.4.1",
+      "uninspected_direct_dependencies": [],
+      "version": "1.4.1"
+    },
+    "eb938b888834d7a2": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/lri7cn7fr8rdy9shr75jadjycb4jfbya-attr-2.5.2.drv",
+      "advertised_recipe_sha256": "0563c590cb7f1594b897aed3c983fdb2501d15a4bc9b6ac51d3e6cd00d1c0963",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/7byvrfyi1f00i8jxsc1q8z997j9r10y5-attr-2.5.2.tar.gz.drv",
+          "deriver_sha256": "16c3bf669f508dd71ffbe66bd60044cf276452ec62f7394d33e89b2fc7575135",
+          "hash_mode": "flat",
+          "output": "out",
+          "path": "/nix/store/hskjhnyx00gy9hk9napqkv0qzvpa20sy-attr-2.5.2.tar.gz",
+          "platform": "builtin",
+          "present_in_copy_layer": false,
+          "sha256": "39bf67452fa41d0948c2197601053f48b3d78a029389734332a6309a680c6c87",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://download.savannah.gnu.org/releases/attr/attr-2.5.2.tar.gz"
+          ]
+        }
+      ],
+      "id": "eb938b888834d7a2",
+      "name": "attr",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:8c62de85ced51721019983e72cac38591f368374b413d434a4ae66d4e6974219",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/4bcdxnl6xr93mndh3a37cn77ablvjhhh-attr-2.5.2",
+      "uninspected_direct_dependencies": [],
+      "version": "2.5.2"
+    },
+    "eea2f420ce41f5dc": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/0jpz1cazjd58m4m3803ijlrq6q6z24f0-hwloc-2.12.2.drv",
+      "advertised_recipe_sha256": "8af92ce886acc66c8f0fc8d15ba691ee3bd48d785e82e5dcdd91d0ab4e7e5839",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/p6yxy57qcsmzqz4i2b9wrjs2b281kgrc-source.drv",
+          "deriver_sha256": "6eeb4be0dac9598d10f73be586acc017beb789768c2f333a05c7de3d919fbfd0",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/wk7jwvz4acfgla23gk8gs0ja8xi5w3pi-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "refs/tags/hwloc-2.12.2",
+          "sha256": "c4bae17dfcfaa434a392f02c3d648cde6f0ec4c575e3fea452058e948daeea0a",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/open-mpi/hwloc/archive/refs/tags/hwloc-2.12.2.tar.gz"
+          ]
+        }
+      ],
+      "id": "eea2f420ce41f5dc",
+      "name": "hwloc",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "lib"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:2212f9c62e1296038ab561e13c49ca642cb8505a9ba259494463fa21f6d3061b",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/328ndc9x811ba2wxxhiah9primlk095z-hwloc-2.12.2-lib",
+      "uninspected_direct_dependencies": [],
+      "version": "2.12.2"
+    },
+    "fb364791965e6253": {
+      "active_profile": true,
+      "advertised_recipe": "/nix/store/d2sm3037s1gs4ci0dxcq8ifzghfycmyj-aws-c-auth-0.9.1.drv",
+      "advertised_recipe_sha256": "f3d82fdb925126023a3bf62d084841617ce797e5351fa2524ff627b239e63fe2",
+      "candidate_source_state": "fixed_source_coordinates",
+      "candidate_sources": [
+        {
+          "deriver": "/nix/store/n2ksls082acwvwrhnymhj1rwh8x5j07r-source.drv",
+          "deriver_sha256": "4081ec18da56ec17711e2f6406dfbcee67240040970f6de89b132aa467c89e62",
+          "hash_mode": "recursive",
+          "output": "out",
+          "path": "/nix/store/k2vnj2m5rzqcq0c6bxw90d1lyck74dxf-source",
+          "platform": "aarch64-linux",
+          "post_fetch_sha256": "757b457002f681dd7f97ad0223ec904cf736cd669699f746ba5440d5e4796459",
+          "present_in_copy_layer": false,
+          "revision": "refs/tags/v0.9.1",
+          "sha256": "f284134ea06e133841516a971d562b1ad697e384a6076b094197218b07877a43",
+          "state": "fixed_source_coordinates",
+          "urls": [
+            "https://github.com/awslabs/aws-c-auth/archive/refs/tags/v0.9.1.tar.gz"
+          ]
+        }
+      ],
+      "id": "fb364791965e6253",
+      "name": "aws-c-auth",
+      "output_declaration": {
+        "hash": "",
+        "hash_algorithm": "",
+        "name": "out"
+      },
+      "registered_deriver": null,
+      "registered_nar_hash": "sha256:4ce7454410e43c7cbaec2def7c5623eda44fe0e29c0f69ab61647f4f6146bae9",
+      "reported_by": [
+        "nixos"
+      ],
+      "store_path": "/nix/store/5dbkjw8w25aygrm0id6yx5ql94j77471-aws-c-auth-0.9.1",
+      "uninspected_direct_dependencies": [],
+      "version": "0.9.1"
+    }
+  },
+  "prior_trace_sha256": "39b353b36df4e7502284d19ef2c79dccdf5679457018efc609e7615fdd7fc26e",
+  "recipe_count": 6090,
+  "shared_fixed_identity_paths": [
+    "/nix/store/3y6wrd1c4xfjld9xjr6dyb8zi4v192p2-krb5-1.22.1.tar.gz",
+    "/nix/store/509khq4vhlijy88l3bzgfxig9v58kv5p-libunistring-1.4.1.tar.gz",
+    "/nix/store/6lq9l22b1w1jkj5ai31sads14qixmhb6-xz-5.8.1.tar.xz",
+    "/nix/store/9dcs318zy7jbxz8kfdjnxd1c6s1xd2vy-libidn2-2.3.8.tar.gz",
+    "/nix/store/fdzm1ik98hv030w6qfpbm17vnixhvmws-nghttp2-1.67.1.tar.bz2",
+    "/nix/store/hskjhnyx00gy9hk9napqkv0qzvpa20sy-attr-2.5.2.tar.gz",
+    "/nix/store/j04yfblg6sk5abb4n067xv0x0dfraf73-libssh2-1.11.1.tar.gz",
+    "/nix/store/kfa6p4i5dmvgirqw87557qbg53xif0qh-acl-2.3.2.tar.gz",
+    "/nix/store/l66b2j7crhj29wk7sx4nycbq55np9fvh-glibc-2.40.tar.xz",
+    "/nix/store/mkgbzcbcfi0wnb9cf243rp3vk3djaj5l-libpsl-0.21.5.tar.lz",
+    "/nix/store/n22iqgfwr3jr08f9hl4140y3sqmrzf2z-zlib-1.3.1.tar.gz",
+    "/nix/store/np3ayc9gwp1li9m1fnl2qv0fvpcmi632-pcre2-10.46.tar.bz2",
+    "/nix/store/slpdqm3wlhwbkzyijjz3xpifa219ac0x-bzip2-1.0.8.tar.gz"
+  ],
+  "uninspected_direct_dependencies": [],
+  "usable_fixed_candidate_path_count": 38
+}
