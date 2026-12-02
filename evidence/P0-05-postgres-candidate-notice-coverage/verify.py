@@ -48,6 +48,10 @@ ARTIFACT_PROOFS = {
                           ("review_artifacts_sha256", "evidence/P0-05-postgres-nss-source-notice/source-notices.tar.gz"),
                           ("frozen", "verification.json", "sha256"), ("frozen", "source-notices.tar.gz", "sha256")),
 }
+LEGACY_TESTS = {
+    "flat-source-notices": ("P0-05 PostgreSQL flat-source upstream notice evidence", "verification.json", "source-notices.tar.gz"),
+    "recovered-flat-notices": ("P0-05 recovered PostgreSQL flat-source notices", "replayed-verification.json", "replayed-source-notices.tar.gz"),
+}
 
 
 def require(condition, message):
@@ -62,6 +66,33 @@ def pinned(path, digest):
     return contents
 
 
+def proof_value(record, fields):
+    try:
+        for field in fields:
+            record = record[field]
+    except (KeyError, IndexError, TypeError) as error:
+        raise ValueError("Notice evidence proof record differs") from error
+    return record
+
+
+def bind_roles(name, component, review, test):
+    if name in LEGACY_TESTS:
+        expected_scope, report_name, archive_name = LEGACY_TESTS[name]
+        require(review.get("role") == "independent code review" and test.get("scope") == expected_scope,
+                "Legacy notice evidence role or scope differs")
+        for fields, basename in zip(ARTIFACT_PROOFS[name][2:], (report_name, archive_name)):
+            address = proof_value(test, (*fields[:-1], "path"))
+            require(isinstance(address, str) and Path(address).name == basename, "Legacy notice artifact identity differs")
+    else:
+        require(review.get("role") == "independent_code_review" and review.get("component") == component,
+                "Notice code-review identity differs")
+        if name == "nss-source-notice":
+            require(test.get("role") == "independent_tester" and test.get("component") == component,
+                    "NSS notice test identity differs")
+        else:
+            require(test.get("scope") == component, "Notice test scope differs")
+
+
 def reviewed(evidence, name, pins):
     revision, report_sha, review_sha, test_sha = pins
     root = evidence / ("P0-05-postgres-" + name)
@@ -69,18 +100,14 @@ def reviewed(evidence, name, pins):
     review = json.loads(pinned(root / "independent-review.json", review_sha))
     test = json.loads(pinned(root / "independent-test.json", test_sha))
     require(review_sha != test_sha and review["revision"] == test["revision"] == revision
-            and review["verdict"] == test["verdict"] == "GREEN"
-            and review["role"].replace(" ", "_") == "independent_code_review"
-            and test.get("role", "independent_tester") == "independent_tester"
-            and review.get("component", root.name) == test.get("component", root.name) == root.name,
+            and review["verdict"] == test["verdict"] == "GREEN",
             "Notice evidence review revision differs")
+    bind_roles(name, root.name, review, test)
     archive_sha = report["notice_archive_sha256"]
     records = (review, review, test, test)
     expected = (report_sha, archive_sha, report_sha, archive_sha)
     for record, fields, digest in zip(records, ARTIFACT_PROOFS[name], expected):
-        for field in fields:
-            record = record[field]
-        require(record == digest, "Independent verdict does not bind the exact notice report and archive")
+        require(proof_value(record, fields) == digest, "Independent verdict does not bind the exact notice report and archive")
     archive = pinned(root / "source-notices.tar.gz", archive_sha)
     return report, archive, {"component": root.name, "reviewed_revision": revision, "verification_sha256": report_sha,
                              "notice_archive_sha256": report["notice_archive_sha256"], "review_sha256": review_sha, "test_sha256": test_sha}
