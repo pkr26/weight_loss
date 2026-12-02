@@ -14,7 +14,8 @@ original inventory's origin status.
 The public NixOS descriptor has the same tree digest and exact size.
 Its Ed25519 signature verifies under the published cache key. The
 descriptor records a distinct cache derivation. The archive bytes come
-from the exact GNOME GitLab request. The selected `Copyright` is the
+from the exact GNOME GitLab request. The signed fields are the store
+path, NAR hash, NAR size and references. The selected `Copyright` is the
 1,314-byte regular file in the verified release tree.
 [Original copyright file](Copyright)
 · [Cache descriptor](source.narinfo.gz)

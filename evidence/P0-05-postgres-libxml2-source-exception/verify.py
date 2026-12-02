@@ -25,6 +25,7 @@ NAR_SHA256 = "1547d832ae714f68bcf09748c3d3ad4a87eb6942f7ca3b32395ba777e99f24a4"
 POST_FETCH = "2a5e47dee2b004b164058e50231964ef5dc21aac62866e760da16dc9fa0d70bf"
 ORIGIN = "https://gitlab.gnome.org/api/v4/projects/GNOME%2Flibxml2/repository/archive.tar.gz?sha=refs%2Ftags%2Fv2.15.1"
 NARINFO_URL = "https://cache.nixos.org/nxyy87gihi51ji4xvrjkg9d57qnb7hnk.narinfo"
+CACHE_DERIVER = "/nix/store/az5akmzxgqfjzh1pksm030b77yb1glms-source.drv"
 NOTICE = "libxml2-v2.15.1/Copyright"
 FIXED_SCOPE = {"state": "fixed_hash_without_safe_origin", "hash_mode": "recursive", "sha256": NAR_SHA256}
 
@@ -103,11 +104,12 @@ def signed_descriptor(raw, actual, cache, transport):
     signer, _, signature = parsed["Sig"].partition(":")
     require(sum(line.startswith(b"Sig: ") for line in raw.splitlines()) == 1 and signer == cache["CACHE_KEY_ID"]
             and parsed["CA"] == "fixed:r:" + nar_hash and parsed["References"] == ""
-            and re.fullmatch(r"[0-9abcdfghijklmnpqrsvwxyz]{32}-source\.drv", parsed["Deriver"]), "Invalid cache origin details")
+            and "/nix/store/" + parsed["Deriver"] == CACHE_DERIVER, "Invalid cache origin details")
     fingerprint = ";".join(("1", SOURCE, nar_hash, str(actual["size"]), ""))
     candidate = {"store_path": SOURCE, "signature": signature, "fingerprint": fingerprint}
     return candidate, {**fields, "signer": signer, "fingerprint_sha256": sha256(fingerprint.encode("ascii")).hexdigest(),
-                       "cache_deriver": "/nix/store/" + parsed["Deriver"]}
+                       "signed_fields": ["store_path", "nar_hash_nix32", "nar_size", "references"],
+                       "references": [], "cache_deriver": CACHE_DERIVER}
 
 
 def collect(evidence, source_archive):
@@ -142,6 +144,7 @@ def collect(evidence, source_archive):
     notice = selected[NOTICE]
     return {"source_coordinates_sha256": COORDINATES, "request_observations_sha256": PROBES, "source": SOURCE, "owners": owners,
             "image_recipe": RECIPE, "image_recipe_sha256": RECIPE_SHA256, "post_fetch_sha256": POST_FETCH,
+            "source_coordinate_status": FIXED_SCOPE["state"], "cache_descriptor_observation": probes["nixos_narinfo"],
             "declared_archive": probes["declared_archive"], "tree": tree, "verified_cache_descriptor": descriptor,
             "notice": {"path": NOTICE, "sha256": sha256(notice).hexdigest(), "bytes": len(notice)}}, notice
 
