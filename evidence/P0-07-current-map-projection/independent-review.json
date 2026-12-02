@@ -1,0 +1,179 @@
+{
+  "base": "6f446bf",
+  "browser_checks": {
+    "baseline_assertions": 1140,
+    "component_gate_issues": [],
+    "exact_input_hashes": {
+      "config/mutation-plan.P0-map-browser.json": "908a819a6c7a83c7ce9fd32a9ecb61ec1d031b59b4f26af62eb7056090bac671",
+      "output/ios-implementation-map.html": "af9c51ff6db2c001fd81348f512442bf7fb0b8d46c0ec7be8f24671a6e881e48",
+      "scripts/tests/check_implementation_map_browser.py": "959066abb270929809b981a4c3e20d11330ccd951da4227a391c31334cd94d78",
+      "scripts/tests/fixtures/implementation-map-browser.js": "acbc0c9a43eca82b43a0890a2c300c3aef5517417b2cf0bf4b026cf2ce9ba86c"
+    },
+    "genuine_prior_report_sha256": "cd48d71cbc050a57f3ba0fdab194fd4653373de17ed3f692ed25a6b9ebbd5cb1",
+    "named_assertion_kills": 20,
+    "unchanged_since_initial_code_review": true
+  },
+  "byte_identical_scope_sha256": {
+    "config/mutation-plan.P0-map-browser.json": "908a819a6c7a83c7ce9fd32a9ecb61ec1d031b59b4f26af62eb7056090bac671",
+    "config/mutation-plan.P0-map.json": "7c3d8d496963506166e9226785ef279fb5742248639f13d173f9a2409d3f76a0",
+    "docs/tasks/P0-07-current-map-projection.md": "7af3e1a674c9039e05904bd7a257bc7b666d0acdbec86d22724c25bc7336cbcd",
+    "evidence/P0-07-current-map-projection/browser-mutations.json": "cd48d71cbc050a57f3ba0fdab194fd4653373de17ed3f692ed25a6b9ebbd5cb1",
+    "output/ios-implementation-map.html": "af9c51ff6db2c001fd81348f512442bf7fb0b8d46c0ec7be8f24671a6e881e48",
+    "scripts/render_implementation_map.py": "7fee1d29bb9838d16e3eb46c39d3e22c85f4b922152690a439858b67f29e5441"
+  },
+  "canonical_projection": {
+    "active_phase": "P0",
+    "map_sha256": "af9c51ff6db2c001fd81348f512442bf7fb0b8d46c0ec7be8f24671a6e881e48",
+    "outside_payload_byte_identical": true,
+    "phase_count": 11,
+    "registry_entries": 196,
+    "renderer_summary": "11 phases \u00b7 63 work packages \u00b7 79 screen/surface IDs \u00b7 0/109 product requirements verified \u00b7 196 QA and security registry entries",
+    "renderer_twice_byte_identical": true,
+    "serialized_payload_sha256": "098382564ea72a21ba707f71eef8541f7fde14a5130705d91ff2d9158c5e40df",
+    "state": "blocked",
+    "work_package_count": 63
+  },
+  "changed_package_fields": {
+    "P0-05": [
+      "blocker",
+      "evidence"
+    ],
+    "P0-06": [
+      "blocker",
+      "evidence"
+    ]
+  },
+  "changed_scope_sha256": {
+    "evidence/P0-07-current-map-projection/projection.json": "7237cdc2a9eb00940b0a88ceccf3ebe58c979b60d37958d7aa06007895f8394b",
+    "evidence/P0-07-current-map-projection/renderer-mutations.json": "9b7d10d87f923d304dce847c42b6ccc0b45af28b23cbcef8917ea3d59cf3c61c",
+    "scripts/tests/test_render_implementation_map.py": "e4a1f2ef82f1b0d97186a5944d64e9b8a32c0b1d3bf95497eeb546d9a079a4ff"
+  },
+  "component": "P0-07-current-map-projection",
+  "exact_delta": [
+    "evidence/P0-07-current-map-projection/projection.json",
+    "evidence/P0-07-current-map-projection/renderer-mutations.json",
+    "scripts/tests/test_render_implementation_map.py"
+  ],
+  "findings": [],
+  "initial_code_review": {
+    "receipt": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-current-map-projection-review.DbuoL1wY/review.json",
+    "resolved_runtime_only_indexes": [
+      253,
+      539,
+      1087
+    ],
+    "sha256": "4442e1fd40add67cbca302e1972ae2c15b612639e393257058b36c183655def4"
+  },
+  "initial_revision": "e62cebdbc7564b54dede233df8d1606e9c92a72f",
+  "limits": [
+    "No browser replay in this code review. Independent browser testing is separately assigned. No active native workspace, simulator, repository or external I/O."
+  ],
+  "new_package_evidence_paths_existing": 71,
+  "phase_scope_complete": false,
+  "phase_score": null,
+  "renderer_checks": {
+    "archive_and_replay_named_failures_match": true,
+    "baseline_passed_tests": 7,
+    "baseline_skipped_tests": 0,
+    "completed_candidates": 21,
+    "exit": 0,
+    "infrastructure_errors": 0,
+    "live_replay_command": [
+      "python3",
+      "-B",
+      "scripts/mutation_test.py",
+      "--plan",
+      "config/mutation-plan.P0-map.json",
+      "--jobs",
+      "1",
+      "--timeout",
+      "60",
+      "--output",
+      "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-current-map-projection-final-review.ilsWleGH/renderer-replay.json"
+    ],
+    "named_failure_tests_by_index": {
+      "112": [
+        "test_cli_publishes_map_in_a_separate_workspace"
+      ],
+      "170": [
+        "test_cli_publishes_map_in_a_separate_workspace",
+        "test_unmapped_screen_rejects_the_projection"
+      ],
+      "248": [
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag",
+        "test_missing_or_duplicate_payload_slots_preserve_existing_output"
+      ],
+      "253": [
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag"
+      ],
+      "254": [
+        "test_cli_publishes_map_in_a_separate_workspace",
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag"
+      ],
+      "257": [
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag",
+        "test_one_megabyte_output_is_rejected_without_writing"
+      ],
+      "262": [
+        "test_missing_or_duplicate_payload_slots_preserve_existing_output",
+        "test_one_megabyte_output_is_rejected_without_writing"
+      ],
+      "281": [
+        "test_cli_publishes_map_in_a_separate_workspace",
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag"
+      ],
+      "309": [
+        "test_unmapped_screen_rejects_the_projection"
+      ],
+      "515": [
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag",
+        "test_missing_or_duplicate_payload_slots_preserve_existing_output"
+      ],
+      "516": [
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag",
+        "test_missing_or_duplicate_payload_slots_preserve_existing_output"
+      ],
+      "517": [
+        "test_one_megabyte_output_is_rejected_without_writing"
+      ],
+      "539": [
+        "test_cli_publishes_map_in_a_separate_workspace"
+      ],
+      "555": [
+        "test_cli_publishes_map_in_a_separate_workspace"
+      ],
+      "602": [
+        "test_cli_publishes_map_in_a_separate_workspace"
+      ],
+      "819": [
+        "test_cli_publishes_map_in_a_separate_workspace"
+      ],
+      "1087": [
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag"
+      ],
+      "1305": [
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag"
+      ],
+      "1353": [
+        "test_screen_ids_expand_closed_ranges_and_reject_mixed_prefixes"
+      ],
+      "1526": [
+        "test_cli_publishes_map_in_a_separate_workspace",
+        "test_inline_payload_round_trips_unicode_and_a_script_end_tag"
+      ],
+      "1537": [
+        "test_cli_publishes_map_in_a_separate_workspace"
+      ]
+    },
+    "replay_sha256": "9b5591749576db5e7349dc623e92103eb26eed6415c73420c974f8a61ab722b3"
+  },
+  "reviewed": [
+    "Valid multiline projection explicitly asserts successful rendering while leaving missing, duplicate and oversized payload exceptions covered by separate negative tests.",
+    "The subprocess fixture stages canonical document bytes itself. The CLI still runs real renderer.read operations on the supplied docs and reports the former runtime-only error through the existing exit assertion.",
+    "All 21 frozen renderer cases have completed suites and source-relevant named assertion failures. The 20 browser rows retain completed named DOM assertion failures and their exact unchanged inputs.",
+    "Two renders from exact repository inputs produced identical HTML bytes. Only P0-05 and P0-06 blocker/evidence fields differ from base, with no phase state or product change."
+  ],
+  "revision": "1a54c4f0bb6552d4ce106f82de52fbbb8b7e330d",
+  "role": "independent_code_review",
+  "verdict": "GREEN"
+}

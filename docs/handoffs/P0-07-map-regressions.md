@@ -12,3 +12,6 @@ screen/surface entries and 196 QA and security registry entries. The bounded
 mutation runner reported 21 of 21 kills with no invalid, timeout or infrastructure
 classifications. Changes to the live map status require fresh input fingerprints
 for any later phase report. [Independent test](../../evidence/P0-07-map-regressions/independent-test.txt) · [Mutation report](../../evidence/P0-07-map-regressions/mutations.json)
+
+The refreshed P0 projection and both current mutation inventories have
+their own [verification record](P0-07-current-map-projection.md).

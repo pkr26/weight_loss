@@ -1,0 +1,148 @@
+{
+  "base": "6f446bf",
+  "canonical_projection": {
+    "active_phase": "P0",
+    "map_sha256": "af9c51ff6db2c001fd81348f512442bf7fb0b8d46c0ec7be8f24671a6e881e48",
+    "outside_payload_byte_identical": true,
+    "phase_count": 11,
+    "registry_entries": 196,
+    "renderer_summary": "11 phases \u00b7 63 work packages \u00b7 79 screen/surface IDs \u00b7 0/109 product requirements verified \u00b7 196 QA and security registry entries",
+    "renderer_twice_byte_identical": true,
+    "serialized_payload_sha256": "098382564ea72a21ba707f71eef8541f7fde14a5130705d91ff2d9158c5e40df",
+    "state": "blocked",
+    "work_package_count": 63
+  },
+  "changed_package_fields": {
+    "P0-05": [
+      "blocker",
+      "evidence"
+    ],
+    "P0-06": [
+      "blocker",
+      "evidence"
+    ]
+  },
+  "changed_phases": [],
+  "component": "P0-07-current-map-projection",
+  "findings": [
+    {
+      "candidate_indexes": [
+        253,
+        539,
+        1087
+      ],
+      "description": "These rows record runtime ValueError/TypeError as unittest ERROR entries without a named failing behavioral assertion. They are real renderer regressions and the general Python gate accepts them, but they do not satisfy this component\u2019s express named-assertion criterion.",
+      "path": "evidence/P0-07-current-map-projection/renderer-mutations.json",
+      "requirement": "Require passing unmutated tests and named behavioral assertions for kills.",
+      "severity": "blocking"
+    }
+  ],
+  "limits": [
+    "Report validation read exact frozen file bytes. Renderer replay wrote only private scratch. No browser mutation replay, active native work, devices or repository writes.",
+    "Browser has named DOM assertion failures for every mutation. Retained viewer errors on three security-filter rows are source TypeErrors alongside completed named DOM assertions."
+  ],
+  "mutation_evidence": {
+    "browser": {
+      "candidate_count": 20,
+      "named_DOM_failures": 20,
+      "plan_sha256": "908a819a6c7a83c7ce9fd32a9ecb61ec1d031b59b4f26af62eb7056090bac671",
+      "raw_states": {
+        "killed": 20
+      },
+      "report_sha256": "cd48d71cbc050a57f3ba0fdab194fd4653373de17ed3f692ed25a6b9ebbd5cb1",
+      "source_viewer_TypeError_cases": {
+        "security-filter-connector": 64,
+        "security-filter-control": 38,
+        "security-filter-test": 25
+      }
+    },
+    "renderer": {
+      "candidate_count": 21,
+      "error_only": [
+        {
+          "exit_code": 1,
+          "index": 253,
+          "line": 140,
+          "named_unittest_errors": [
+            "test_inline_payload_round_trips_unicode_and_a_script_end_tag (test_render_implementation_map.ImplementationMapTests)"
+          ],
+          "observed_exception": [
+            "ValueError: The map must contain one embedded JSON payload and fit within 1 MB."
+          ],
+          "operator": "Add",
+          "replacement": "Sub",
+          "state": "killed",
+          "unittest": {
+            "fixture_failure": false,
+            "ran": 7,
+            "skipped": 0,
+            "summary": "FAILED"
+          }
+        },
+        {
+          "exit_code": 1,
+          "index": 539,
+          "line": 30,
+          "named_unittest_errors": [
+            "test_one_megabyte_output_is_rejected_without_writing (test_render_implementation_map.ImplementationMapTests)",
+            "test_unmapped_screen_rejects_the_projection (test_render_implementation_map.ImplementationMapTests)"
+          ],
+          "observed_exception": [
+            "TypeError: can't multiply sequence by non-int of type 'PosixPath'",
+            "TypeError: can't multiply sequence by non-int of type 'PosixPath'",
+            "TypeError: can't multiply sequence by non-int of type 'PosixPath'"
+          ],
+          "operator": "Div",
+          "replacement": "Mult",
+          "state": "killed",
+          "unittest": {
+            "fixture_failure": false,
+            "ran": 7,
+            "skipped": 0,
+            "summary": "FAILED"
+          }
+        },
+        {
+          "exit_code": 1,
+          "index": 1087,
+          "line": 140,
+          "named_unittest_errors": [
+            "test_inline_payload_round_trips_unicode_and_a_script_end_tag (test_render_implementation_map.ImplementationMapTests)"
+          ],
+          "observed_exception": [
+            "ValueError: The map must contain one embedded JSON payload and fit within 1 MB."
+          ],
+          "operator": "Add",
+          "replacement": "Sub",
+          "state": "killed",
+          "unittest": {
+            "fixture_failure": false,
+            "ran": 7,
+            "skipped": 0,
+            "summary": "FAILED"
+          }
+        }
+      ],
+      "named_assertion_failures": 18,
+      "plan_sha256": "7c3d8d496963506166e9226785ef279fb5742248639f13d173f9a2409d3f76a0",
+      "raw_states": {
+        "killed": 21
+      },
+      "report_sha256": "ac1dc28812e4fe136b05af5211a151bc5437cf94252c6bf4e9fef6563bf1e84c"
+    }
+  },
+  "new_package_evidence_paths_existing": 71,
+  "phase_score": null,
+  "reviewed_scope": [
+    "docs/tasks/P0-07-current-map-projection.md",
+    "evidence/P0-07-current-map-projection/README.md",
+    "evidence/P0-07-current-map-projection/browser-mutations.json",
+    "evidence/P0-07-current-map-projection/projection.json",
+    "evidence/P0-07-current-map-projection/renderer-mutations.json",
+    "output/ios-implementation-map.html"
+  ],
+  "revision": "e62cebdbc7564b54dede233df8d1606e9c92a72f",
+  "role": "independent_code_review",
+  "verdict": "RED",
+  "whole_phase_scope_complete": false
+}
