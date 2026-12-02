@@ -41,7 +41,9 @@ def source_descriptor(row, survey, cache, transport):
     response = row["response"]
     path = response["store_path"]
     address = fields["content_address"]
-    recursive = address.startswith("fixed:r:")
+    require(isinstance(address, str) and address.startswith(("fixed:sha256:", "fixed:r:sha256:")),
+            "Fixed source content address kind differs")
+    recursive = address.startswith("fixed:r:sha256:")
     prefix = "fixed:r:" if recursive else "fixed:"
     digest = cache["hash_from_nix32"](address.removeprefix(prefix)).hex()
     nar_hash = fields["nar_hash_nix32"]
