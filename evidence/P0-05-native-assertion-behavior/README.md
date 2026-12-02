@@ -21,6 +21,7 @@ python3 -B evidence/P0-05-native-assertion-behavior/verify.py --repository .
 ```
 
 The verifier replays the frozen source and XCTest provenance, checks
-every assessment link and compares the captured End geometry. Assessment
-wording and judgments are subject to independent review. The ledger and
-replay retain zero admissions and an unset phase score.
+every assessment link and compares the captured End geometry. It pins
+the exact ledger bytes so any change to a judgment requires a new
+review. The ledger and replay retain zero admissions and an unset phase
+score.

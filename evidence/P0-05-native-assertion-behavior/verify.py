@@ -16,6 +16,7 @@ import zlib
 
 PROVENANCE = "sha256:851b7adcafb9a1c7ca3c77bbd8759ce465ed84d9f67224470c68d394d499a1b6"
 PROVENANCE_VERIFIER = "sha256:bf1cb99776eb6873df4b25ed4a45b444ffbb4595ee4d795aeb3874e84c5cc1e0"
+LEDGER = "sha256:414ce7f7d288d0367f88a15f5f2d374157d9aad5219d035bba38c20e57b6caaf"
 ATTACHMENTS = "sha256:89b9e551bf1fec24892ebab56a8fdf46e4df6920e340aa4c8496bec3b08bb9a0"
 MAX_BYTES = 2 * 1024 * 1024
 DOUBLED_LABEL = "mut_638abfa2dbee2783"
@@ -164,6 +165,7 @@ def verify(repository, folder):
         for ref in refs:
             expected_attachments[ref] = (identifier, candidate["primary_assertion"])
 
+    require(digest(ledger_raw) == LEDGER, "Reviewed assessments or class assignments differ")
     attachment_bytes = read(folder / "attachments.json.gz")
     require(digest(attachment_bytes) == ledger["attachment_manifest_sha256"] == ATTACHMENTS,
             "Reviewed native text attachments differ")
@@ -174,7 +176,7 @@ def verify(repository, folder):
         "candidate_count": len(rows),
         "attachment_count": len(attachments),
         "attachment_manifest_sha256": ATTACHMENTS,
-        "ledger_sha256": digest(ledger_raw),
+        "ledger_sha256": LEDGER,
         "provenance_sha256": PROVENANCE,
         "doubled_end_geometry": doubled_geometry(attachments),
         "admitted_outcomes": 0,
