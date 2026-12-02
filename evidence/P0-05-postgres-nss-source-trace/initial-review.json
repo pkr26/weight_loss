@@ -1,0 +1,65 @@
+{
+  "checks": {
+    "embedded_scope_controls": {
+      "conflicting_candidate_output_name": {
+        "emitted_conflict": true
+      },
+      "conflicting_candidate_platform": {
+        "emitted_conflict": true
+      }
+    },
+    "exact_offline_regeneration_byte_match": true,
+    "git_diff_check_clean": true,
+    "locked_image_registry_and_archived_response_custody": {
+      "archived_response_replay_count": 6,
+      "cache_descriptor_domains": {
+        "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv": "text",
+        "/nix/store/6f5hzr8ripy2zf6vq6vxmhr8648bc28v-source": "fixed:r"
+      },
+      "cache_nixos_target_hits": 2,
+      "cache_positive_controls": 2,
+      "cache_supabase_target_misses": 2,
+      "exact_selected_edges": [
+        "parent.src==extraction:out",
+        "extraction.src==source:out"
+      ],
+      "input_addressed_owner_output_count": 4,
+      "null_owner_derivation": true,
+      "proof_report_sha256": "4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a",
+      "retained_verified_cached_cohorts": 243,
+      "verified_against_image_store_entries": 6677
+    }
+  },
+  "component": "P0-05-postgres-nss-source-trace",
+  "evidence_scope": [
+    "The active installed owner retains an empty registry derivation. The authenticated candidate and extraction terms declare the selected input-output edges only.",
+    "The queried .drv and output rows preserve distinct published observations and the alternative advertised deriver. Later source authentication and installed attribution remain separate."
+  ],
+  "findings": [
+    {
+      "detail": "A mutated recorded output label is returned unmodified in candidate_owner, although the authenticated parent term still declares the registered image candidate as out. Direct p11kit label mutation established the contradiction.",
+      "file": "evidence/P0-05-postgres-nss-source-trace/discover.py",
+      "function": "trace"
+    },
+    {
+      "detail": "A mutated recorded extraction platform is returned unmodified in candidate_owner even though the authenticated extraction is aarch64-linux. Direct builtin platform mutation established the contradiction.",
+      "file": "evidence/P0-05-postgres-nss-source-trace/discover.py",
+      "function": "trace"
+    }
+  ],
+  "git_tree": "d53e9333848801a2603e0030b00c6d01a3b4e46d",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-nss-source-trace-review.4IYDfoom/offline-replay.json",
+  "reviewed_at_utc": "2026-12-02T04:52:07.664832+00:00",
+  "revision": "ca6d24a2ccccb258891feb90cb42aaf6b9c94cf8",
+  "role": "independent_code_review",
+  "sha256": {
+    "discover.py": "a43519d0171d3fdfba7d8d6fb27c70dd7aa40283dbd0cf2db9ca7687a32223e4",
+    "observations.json": "4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a",
+    "offline-replay-checks.json": "aec7c13c8c07bfeb01460375cc559a077644b4b7da9110ba25992c0e06b633f6",
+    "offline-replay.json": "4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a",
+    "offline-replay.py": "6779e0547f9b950646a4edb1017130b2bb8f3e2cff6f380f8ffb7d5db4ef910a",
+    "scope-probes.json": "70dd077da8bd1e58707fac39caf0680968a182a488a47022ba8f090f2fa172b3",
+    "scope-probes.py": "7a7a2af5970778904b751c315dbc113e0bd0f36950d39eef551fd20e8a63d8ea"
+  },
+  "verdict": "RED"
+}

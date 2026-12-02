@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "embedded_scope_controls": {
+      "conflicting_candidate_output_name": {
+        "rejected": "NSS candidate owner scope differs"
+      },
+      "conflicting_candidate_platform": {
+        "rejected": "NSS registered or extraction identity differs"
+      }
+    },
+    "exact_offline_regeneration_byte_match": true,
+    "git_diff_check_clean": true,
+    "locked_image_registry_and_archived_response_custody": {
+      "archived_response_replay_count": 6,
+      "cache_descriptor_domains": {
+        "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv": "text",
+        "/nix/store/6f5hzr8ripy2zf6vq6vxmhr8648bc28v-source": "fixed:r"
+      },
+      "cache_nixos_target_hits": 2,
+      "cache_positive_controls": 2,
+      "cache_supabase_target_misses": 2,
+      "exact_selected_edges": [
+        "parent.src==extraction:out",
+        "extraction.src==source:out"
+      ],
+      "input_addressed_owner_output_count": 4,
+      "null_owner_derivation": true,
+      "proof_report_sha256": "4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a",
+      "retained_verified_cached_cohorts": 243,
+      "verified_against_image_store_entries": 6677
+    },
+    "trace_and_transport_controls": {
+      "advertised_derivation_distinct_from_selected_raw_input": true,
+      "changed_extract_label": "NSS certificate source declarations differ",
+      "changed_extraction_file": "NSS certificate source declarations differ",
+      "changed_parent_label": "NSS certificate source declarations differ",
+      "conflicting_recipe_descriptor_path_kept_unrecognized": true,
+      "explicit_transport_failure_conflict": "Cache response transport record differs",
+      "unexpected_image_membership_SOURCE_PATH": "NSS registered or extraction identity differs",
+      "unexpected_image_membership_SOURCE_RECIPE": "NSS registered or extraction identity differs",
+      "wrong_narinfo_url": "Cache response belongs to a different request"
+    }
+  },
+  "component": "P0-05-postgres-nss-source-trace",
+  "evidence_scope": [
+    "The active installed owner retains an empty registry derivation. The authenticated candidate and extraction terms declare the selected input-output edges only.",
+    "The queried .drv and output rows preserve distinct published observations and the alternative advertised deriver. Later source authentication and installed attribution remain separate."
+  ],
+  "findings": [],
+  "git_tree": "9bb21d77a974a12b5e0a3fffaad0205bfd708afa",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-nss-source-trace-finalreview.J4xlNGaT/offline-replay.json",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-nss-source-trace-review.4IYDfoom/independent-code-review.json",
+    "sha256": "4c67028d53c2b9914e5537d458f742196a2e9194d9e33200ee07de31a22a5eeb"
+  },
+  "reviewed_at_utc": "2026-12-02T04:52:07.745303+00:00",
+  "revision": "fa51bedea55e49f9439ed6676e98fe3cb3513a11",
+  "role": "independent_code_review",
+  "sha256": {
+    "discover.py": "8c5c9a5bfb4354a863773b697ea723959463c4d2fbdeac75045d7fee53858c38",
+    "observations.json": "4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a",
+    "offline-replay-checks.json": "aec7c13c8c07bfeb01460375cc559a077644b4b7da9110ba25992c0e06b633f6",
+    "offline-replay.json": "4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a",
+    "offline-replay.py": "6779e0547f9b950646a4edb1017130b2bb8f3e2cff6f380f8ffb7d5db4ef910a",
+    "scope-probes.json": "e9330a57e5d732c0aa06f4ecc07f002824e114a9744c01a93ddc4f588e094b75",
+    "scope-probes.py": "7a7a2af5970778904b751c315dbc113e0bd0f36950d39eef551fd20e8a63d8ea",
+    "trace-and-transport-controls.json": "f2822540bf584ae6012339c659efff1a6bde3943929b08efb3b100919e72f86f",
+    "trace-and-transport-controls.py": "9ce87c0d548cd94d02661c2a332e5ea9c3257ac1868867bb96b43d95519e7ecb"
+  },
+  "verdict": "GREEN"
+}

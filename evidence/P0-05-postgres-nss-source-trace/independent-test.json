@@ -1,0 +1,200 @@
+{
+  "actual": {
+    "actual_descriptor_kinds": {
+      "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv": {
+        "advertised_deriver": null,
+        "content_address": "text:sha256:073kbpy1j5m43vn2ly995kihycxcis7w10751rnabr0y87x6ndzh",
+        "file_sha256": "34a40b2a25e0ff65300be098a813ce89f2dea3a7f27829d3be19538e44f48cc8",
+        "nar_sha256": "d626a69324bd8af1c6a20fcab16eefffac08564098f42b6381b7a9cbcfde533a",
+        "raw_sha": "1917406e6555b7a4f0026c7ef93ff696f4a23f79435841ebec9e6c2e442597e5",
+        "reported_signer": "cache.nixos.org-1",
+        "signed_reference_list_as_published": [
+          "/nix/store/d1h703ayw04p3m39w8xz11n6lahfqnv6-stdenv-linux.drv",
+          "/nix/store/l29msif750fgridddcz4adwlb77wv7cb-curl-8.18.0.drv",
+          "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
+          "/nix/store/p5i88mjp7lw2prdykgfwsw073c63wfbn-bash-5.3p3.drv",
+          "/nix/store/vfdh78g174rr51n9drnw7gpvc6mlg9ry-mirrors-list.drv",
+          "/nix/store/w003xwysww5hwn4a759kji6s3157xmrc-builder.sh"
+        ]
+      },
+      "/nix/store/6f5hzr8ripy2zf6vq6vxmhr8648bc28v-source": {
+        "advertised_deriver": "/nix/store/72pyn8synfqc7rk1hvpygwk4fdc691ab-source.drv",
+        "content_address": "fixed:r:sha256:1h80yscqxcf98nf8jrcnpiwj0l18fqwi5vq1nvbayk3p4m7382xh",
+        "file_sha256": "ae6b2be06616be001320a71d9c2050dc0f1ca83aeb90b2423d41ca8c9d330646",
+        "nar_sha256": "b00b344e25774cafd6b601ef12397628502079bc9665899c45c9b18e99f600c1",
+        "raw_sha": "9a40b4b7ad469a56516b7d18c2bc326a655676d1145c2f9939f3bc25f50ed952",
+        "reported_signer": "cache.nixos.org-1",
+        "signed_reference_list_as_published": []
+      }
+    },
+    "actual_outputs": {
+      "hashed": "/nix/store/d9s4asmyvjwn24d8pv304y6acv8ny8jk-nss-cacert-3.117-hashed",
+      "out": "/nix/store/2g4zfwsrkydpisqk3lz42cf9ak2lfvnc-nss-cacert-3.117",
+      "p11kit": "/nix/store/l28nmvjzb5kdxplwlc8r1p25xb201c91-nss-cacert-3.117-p11kit",
+      "unbundled": "/nix/store/176yb2pa10ff5dskgb8rj8pjz8ys0srw-nss-cacert-3.117-unbundled"
+    },
+    "actual_s3_misses": {
+      "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv": "0cfb59539a062b9547d954ae5a93f0dfd0727f2a7fc93d8e6ff740918d307444",
+      "/nix/store/6f5hzr8ripy2zf6vq6vxmhr8648bc28v-source": "13fab1f2caf672cc4bb5273aeaa8c30b8b605f3a3e39e4677de6cd7c4ddc80d9"
+    },
+    "all_body_receipts": [
+      {
+        "bytes": 566,
+        "origin": "nixos",
+        "path": "/nix/store/z7c2kqbk0jk2f1hknycri991q5zpbv8a-source",
+        "raw_sha256": "c2d5f67101ca0727a5c45c6a43e5290ee4a4c26cd8d8ce55d90da80ebdc00704",
+        "status": 200
+      },
+      {
+        "bytes": 2304,
+        "origin": "supabase",
+        "path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6",
+        "raw_sha256": "899ad007e5fdd8ad49fdec36d2ba1917bd201aff2c4e2ed08574ec5d10ca15b3",
+        "status": 200
+      },
+      {
+        "bytes": 803,
+        "origin": "nixos",
+        "path": "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv",
+        "raw_sha256": "1917406e6555b7a4f0026c7ef93ff696f4a23f79435841ebec9e6c2e442597e5",
+        "status": 200
+      },
+      {
+        "bytes": 574,
+        "origin": "nixos",
+        "path": "/nix/store/6f5hzr8ripy2zf6vq6vxmhr8648bc28v-source",
+        "raw_sha256": "9a40b4b7ad469a56516b7d18c2bc326a655676d1145c2f9939f3bc25f50ed952",
+        "status": 200
+      },
+      {
+        "bytes": 331,
+        "origin": "supabase",
+        "path": "/nix/store/0vwj6hn3qwa12bf0is45n60dr46rqmz7-source.drv",
+        "raw_sha256": "0cfb59539a062b9547d954ae5a93f0dfd0727f2a7fc93d8e6ff740918d307444",
+        "status": 404
+      },
+      {
+        "bytes": 331,
+        "origin": "supabase",
+        "path": "/nix/store/6f5hzr8ripy2zf6vq6vxmhr8648bc28v-source",
+        "raw_sha256": "13fab1f2caf672cc4bb5273aeaa8c30b8b605f3a3e39e4677de6cd7c4ddc80d9",
+        "status": 404
+      }
+    ],
+    "cached_cohort_count": 243,
+    "certdata_extraction_script_sha256": "77f984177422d515e8530a284a01533a380c642f2bc3887842e1edf0f40b2989",
+    "certdata_extractor_sha256": "7f96916fca11a2124e153362d35abeb87b0e65ed953b1d804f4be1e8667f186d",
+    "certificate_file": "lib/ckfw/builtins/certdata.txt",
+    "checks": [
+      "exact resolved source graph, immutable OCI SHA and candidate owner match independent prior evidence",
+      "fresh locked 6677 SQLite rows and full reference graph re-establish active owner and literal NULL registered deriver",
+      "candidate, extraction, and source recipe paths absent from original registry and image recipe corpus",
+      "243 disjoint authenticated cached recipes exclude declared source recipe",
+      "exact raw NSS parent and cert extraction recipes match earlier digest and independent Ed25519/NAR proof",
+      "all four actual input-addressed labels and selected active out match archived exact declarations",
+      "raw parent out pins extraction out; extraction out pins the source out and exact certificate relative path",
+      "all six immutable retained request paths, response hashes and two genuine controls match",
+      "distinct text and recursive metadata match published Nix32 paths; both isolated Supabase NoSuchKey misses preserved"
+    ],
+    "copy_layer_source_absent": true,
+    "network_requests": 0,
+    "parent_sha256": "5d99f5047e363fca5aab6c6766e128078eea7be9a673e4620d06e7fbb0e2d8ca",
+    "published_hint_differs_from_declared_extraction_source_recipe": true,
+    "registry_count": 6677
+  },
+  "cli_byte_identical_after_fresh_timestamp_substitution": true,
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-nss-source-trace.md evidence",
+    "python3 -I -B -S <private>/cli-offline.py <private exact snapshot> <locked postgres.tar>",
+    "python3 -I -B -S <private>/normalize-cli.py <private exact snapshot>",
+    "python3 -I -B -S <private>/independent-image.py <private exact snapshot> <locked postgres.tar>",
+    "python3 -I -B -S <private>/independent.py <private exact snapshot> <paired source coordinates>",
+    "python3 -I -B -S <private>/controls.py <private exact snapshot>"
+  ],
+  "discover_sha256": "8c5c9a5bfb4354a863773b697ea723959463c4d2fbdeac75045d7fee53858c38",
+  "finding": null,
+  "focused_controls": {
+    "failed": [],
+    "passed": 46,
+    "total": 46
+  },
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/archived-observations.json",
+      "sha256": "4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/cli-replayed.json",
+      "sha256": "2f2061c3a4ff41bffb0dbb5268c21e443e14ced13c0381e007a01a123eb8bd56"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/cli-replayed-with-archived-timestamps.json",
+      "sha256": "4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/cli.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/offline-cli-request-log.json",
+      "sha256": "8d082f7d79ff3b2bab1fa3b45f31e06ff8a00ab404805e0495ea648220024553"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/independent-oci.json",
+      "sha256": "ddff647c3d90ea10d33b1529e6a444942e802793d68a3828b27eadfc7e860477"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/independent-reconciliation.json",
+      "sha256": "56859eaac5ef4cb171990a9da468ac235e7c2095ec7caa92ec56d1edd6abf72e"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/owner-crypto-reconstruction.json",
+      "sha256": "adad46ee319a253d1b5c8d8c716d51000da95ee5101268459d7ae6cc4e7750fa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/child-crypto-reconstruction.json",
+      "sha256": "b82991f2b8825b88621a09ad274550c41a9a095fbd936ec6d377069c54d7546d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/advertised-auth-reconstruction.json",
+      "sha256": "3f8bd0a5371465bb3fd7f6db718ed6daf1e9480aebbb3b32fe9017b68b890a1f"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/dependency-auth-reconstruction.json",
+      "sha256": "3fc4d8233c3bae822cf94565cce4b1c469b59c95a971d401fb02af64a2eb3fe6"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/independent.py",
+      "sha256": "771bdd3a113d8c1f1d57174f99a385598cca82f5a2f4a49095f81e0b4fa410a8"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/independent.log",
+      "sha256": "3b8914648d3e5c18592032fdbf1e1c63491acb0e2a4115e316df3073faf6db33"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/controls.py",
+      "sha256": "4c276c754548e7a091ad2cd8190cff477007534c2b7792de541aadd80b1491c7"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/controls.json",
+      "sha256": "879c3d56acb6d4eb39facd7fbb224c3bf7a6088021cd2789951a6f4de7b04e1b"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/controls.log",
+      "sha256": "d46b9a817cf18c9e5782a35d3507582f33253caefe8c684f5f5ca62fd681dd8a"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/invalid-outline.stderr",
+      "sha256": "5d840b698a603832b819688d52016b38da44e02039ea5e88c6d9b533a39ab511"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-nss-source-trace-independent-fa51bed.u3FzZ2px/invalid-image-request-log.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "report_sha256": "4e82ad29cc85333df6c56e93d5ddd4bc11026c8db55e9ec08fc657eff5e5bd3a",
+  "revision": "fa51bedea55e49f9439ed6676e98fe3cb3513a11",
+  "scope": "P0-05-postgres-nss-source-trace",
+  "scope_limit": "Offline metadata observation, archived recipe/registry evidence and structural published address checks. No new network or repository edits. No source recipe/object, certificate file bytes, or installed build attribution claims.",
+  "verdict": "GREEN"
+}
