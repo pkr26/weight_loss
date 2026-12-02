@@ -1,0 +1,267 @@
+{
+  "agent": "/root/execution_review",
+  "cache": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-ci-post-rollout-discovery.d9edlnnc",
+  "image_identity_basis": "Inference from official fully-deployed label window bracketing both jobs, joined to exact immutable image inventory. No direct per-job ImageVersion output was obtained.",
+  "pairpane": {
+    "app_plist_archive_member": "Pairpane.app/Contents/Info.plist",
+    "app_plist_fields": {
+      "BuildMachineOSBuild": "26A434",
+      "CFBundleIdentifier": "app.pairpane.Pairpane",
+      "CFBundleShortVersionString": "0.4.0",
+      "CFBundleVersion": "7",
+      "DTPlatformName": "macosx",
+      "DTPlatformVersion": "27.2",
+      "DTSDKBuild": "26B118",
+      "DTSDKName": "macosx27.2",
+      "DTXcode": "2720",
+      "DTXcodeBuild": "27B52"
+    },
+    "app_plist_sha256": "a27dcc719aae241a4d5f3e63c1b46af6a64f1ccd3847f667accd6a776c4d048c",
+    "asset": {
+      "browser_download_url": "https://github.com/michalkos/pairpane/releases/download/v0.4.0/Pairpane-0.4.0.zip",
+      "created_at": "2026-12-01T20:56:08Z",
+      "digest": "sha256:fa674a85bcf7514a61371ca1eed4aa52e1939847ca20c6a7d8ae35c5f14356e7",
+      "id": 819195800,
+      "name": "Pairpane-0.4.0.zip",
+      "size": 4552552,
+      "updated_at": "2026-12-01T20:56:09Z"
+    },
+    "digest_limit": "SHA-256 matches GitHub release asset metadata and SHA256SUMS; no independent publisher signature verification claimed.",
+    "job": {
+      "completed_at": "2026-12-01T20:56:18Z",
+      "conclusion": "success",
+      "head_sha": "40c79ea731cfebafb88ee9f39681f38f640feae3",
+      "html_url": "https://github.com/michalkos/pairpane/actions/runs/46741722181/job/142980398198",
+      "id": 142980398198,
+      "labels": [
+        "xcode-27"
+      ],
+      "name": "release",
+      "run_id": 46741722181,
+      "runner_group_name": "GitHub Actions",
+      "started_at": "2026-12-01T20:53:46Z",
+      "steps": {
+        "Build, sign, notarize": "success",
+        "Clean up signing material": "success",
+        "Complete job": "success",
+        "Generate appcast": "success",
+        "Import signing certificate": "success",
+        "Install XcodeGen": "success",
+        "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": "success",
+        "Publish GitHub Release": "success",
+        "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": "success",
+        "Set up job": "success",
+        "Write App Store Connect API key": "success"
+      }
+    },
+    "release_published_at": "2026-12-01T20:56:09Z",
+    "release_script_sha256": "ed136f39571cc40b5f4ea2c3fd1627090f059b48e647e76659ce4263eec9cc2d",
+    "run": {
+      "conclusion": "success",
+      "created_at": "2026-12-01T20:47:56Z",
+      "event": "push",
+      "head_branch": "v0.4.0",
+      "head_sha": "40c79ea731cfebafb88ee9f39681f38f640feae3",
+      "html_url": "https://github.com/michalkos/pairpane/actions/runs/46741722181",
+      "id": 46741722181,
+      "path": ".github/workflows/release.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-12-01T20:56:19Z"
+    },
+    "tag_commit": "40c79ea731cfebafb88ee9f39681f38f640feae3",
+    "tag_object": "b4bd13e023155b5e2f5862467eb2f725e98b9a16",
+    "workflow_sha256": "303061dc383f4e3b7a8a19fbd56726082b755c926a1ea7b05e80dc5dd5a5859e"
+  },
+  "pasofi": {
+    "archive_source_audit": {
+      "archive_lines": [
+        588,
+        590
+      ],
+      "behavior": "command wrapper rejects nonzero subprocess status; sign_ios invokes xcodebuild archive and exportArchive. Downloaded helper inspected, not executed.",
+      "export_line": 597,
+      "python_helper": "scripts/mobile_release/release.py"
+    },
+    "artifact_body_read": false,
+    "artifact_metadata_digest": "sha256:f7fea6613787f6ced06771b18f772b28b367d46701045de5f0b78d462bd0202e",
+    "build_shell_sha256": "3d13c34035b919ce2c67e6e724d7e03a8d9900be48562e921b0776e1b75013a5",
+    "capability_job": {
+      "completed_at": "2026-11-30T18:29:08Z",
+      "conclusion": "success",
+      "head_sha": "f475834229d8f8f1f0767c54790f0f72db05a5f5",
+      "html_url": "https://github.com/DruHustle/pasofi/actions/runs/46484286973/job/142080949027",
+      "id": 142080949027,
+      "labels": [
+        "xcode-27"
+      ],
+      "name": "Verify Apple upload tool capabilities",
+      "run_id": 46484286973,
+      "runner_group_name": "GitHub Actions",
+      "started_at": "2026-11-30T18:28:36Z",
+      "steps": {
+        "Complete job": "success",
+        "Inspect both help streams before authenticated release validation": "success",
+        "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803": "success",
+        "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803": "success",
+        "Set up job": "success",
+        "Verify pinned Apple release toolchain": "success"
+      }
+    },
+    "executed_guard": {
+      "developer_directory": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "iphoneos_sdk": "27.2",
+      "iphonesimulator_sdk": "27.2",
+      "limit": "These comparisons reject output mismatches; command-substitution exit status is not separately checked by this third-party shell guard. Native archive command return status is checked by its Python wrapper.",
+      "nonzero_mismatch_fails_step": true,
+      "xcode": "Xcode 27.2\nBuild version 27B52"
+    },
+    "ios_job": {
+      "completed_at": "2026-11-30T18:45:16Z",
+      "conclusion": "success",
+      "head_sha": "f475834229d8f8f1f0767c54790f0f72db05a5f5",
+      "html_url": "https://github.com/DruHustle/pasofi/actions/runs/46484286973/job/142081351430",
+      "id": 142081351430,
+      "labels": [
+        "xcode-27"
+      ],
+      "name": "Sign and publish internal TestFlight build",
+      "run_id": 46484286973,
+      "runner_group_name": "GitHub Actions",
+      "started_at": "2026-11-30T18:29:15Z",
+      "steps": {
+        "Archive, export and verify the existing distribution identity": "success",
+        "Check protected Apple input names": "success",
+        "Complete job": "success",
+        "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803": "success",
+        "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38": "success",
+        "Prepare native source and CocoaPods without signing credentials": "success",
+        "Recheck exact main source": "success",
+        "Remove temporary release material": "success",
+        "Retain only signed IPA and sanitized receipt": "success",
+        "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803": "success",
+        "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38": "success",
+        "Set up job": "success",
+        "Upload and assign the processed build to the existing internal group": "success",
+        "Verify pinned Apple release toolchain": "success"
+      }
+    },
+    "release_python_sha256": "fb536ea324e820f6fee10de5ffdbd9337165c2eaeab40ea7f2a53eabc3a6d2c4",
+    "run": {
+      "conclusion": "success",
+      "created_at": "2026-11-30T18:26:20Z",
+      "event": "workflow_dispatch",
+      "head_branch": "main",
+      "head_sha": "f475834229d8f8f1f0767c54790f0f72db05a5f5",
+      "html_url": "https://github.com/DruHustle/pasofi/actions/runs/46484286973",
+      "id": 46484286973,
+      "path": ".github/workflows/mobile-internal-release.yml",
+      "run_attempt": 1,
+      "updated_at": "2026-11-30T18:45:17Z"
+    },
+    "workflow_sha256": "ce1666a31a00e5965441153cd3b787b90272817f3887d7d162e42052a9b64cb1"
+  },
+  "provider": {
+    "arm_arch": "arm64",
+    "chronology": [
+      {
+        "api_revision_verified_in_this_capture": true,
+        "gist_revision": "4b0d31fa36d86a6d4f29cc0820b7883786c3d9d1",
+        "provider_timestamp_utc": "2026-11-27T18:03:14Z",
+        "raw_gist_revision": "6420f1fdb1fcf5e59f6a03606c1a164114eed196",
+        "raw_sha256": "e826bc531fa63b6275ba9813bff928e7551854b238a2f8d5507178143a19f12a",
+        "record": {
+          "color": "#edca05",
+          "label": "20261119.0378",
+          "message": "Deploying to 20261123.0387",
+          "schemaVersion": 1
+        },
+        "role": "last_mixed"
+      },
+      {
+        "api_revision_verified_in_this_capture": true,
+        "gist_revision": "bb2f9dadfb89c2757ddcb0714c88fa5abba2282d",
+        "provider_timestamp_utc": "2026-11-28T09:03:04Z",
+        "raw_gist_revision": "225ad482a937012cd5d1fabecf18851b01cd74f2",
+        "raw_sha256": "17b81a5adc74b71226876f2168d2f1c99eae310373d9dce0d66cd69810dc8c52",
+        "record": {
+          "color": "#17781c",
+          "label": "20261123.0387",
+          "message": "Deployed",
+          "schemaVersion": 1
+        },
+        "role": "first_full"
+      },
+      {
+        "api_revision_verified_in_this_capture": true,
+        "gist_revision": "de14d08f2f96c52074e547a61ef74201522966db",
+        "provider_timestamp_utc": "2026-11-30T18:03:25Z",
+        "raw_gist_revision": "04e0f20c9b111d38655b764deecc41fd49948c7f",
+        "raw_sha256": "3909c2fa2b6cb39838ddf17b1535c5d262c4857e0d715309e79528c80b0ea27c",
+        "record": {
+          "color": "#17781c",
+          "label": "20261123.0387",
+          "message": "Deployed",
+          "schemaVersion": 1
+        },
+        "role": "nov30_evening"
+      },
+      {
+        "api_revision_verified_in_this_capture": true,
+        "gist_revision": "a7bdcc396ca0c5f17fbb6385bdb2582b973679ce",
+        "provider_timestamp_utc": "2026-12-01T09:04:13Z",
+        "raw_gist_revision": "bfcc0f97e44640846b0f2da456d3aa2b61bd794a",
+        "raw_sha256": "914f42ee5444270b24e39c10fee304ab6665302c6db0037f304a3732f40a78d2",
+        "record": {
+          "color": "#17781c",
+          "label": "20261123.0387",
+          "message": "Deployed",
+          "schemaVersion": 1
+        },
+        "role": "dec01_morning"
+      },
+      {
+        "api_revision_verified_in_this_capture": true,
+        "gist_revision": "6dd6caa170e258a15500d2e1840818e1d0c15a0f",
+        "provider_timestamp_utc": "2026-12-01T18:04:32Z",
+        "raw_gist_revision": "435eb85b6e94b02591f53fc1f257bbbb04e05cc4",
+        "raw_sha256": "e00e9a8eafb5a519a3205c366556f1dc4fa386bcb6b174114078071e5ea734aa",
+        "record": {
+          "color": "#17781c",
+          "label": "20261123.0387",
+          "message": "Deployed",
+          "schemaVersion": 1
+        },
+        "role": "dec01_evening"
+      },
+      {
+        "api_revision_verified_in_this_capture": true,
+        "gist_revision": "d64efd9b6a740c7af2fa48c4406c2d37904b1b5b",
+        "provider_timestamp_utc": "2026-12-02T09:03:56Z",
+        "raw_gist_revision": "78106e89ef288fd11c2be5a7823cc47cdae3941f",
+        "raw_sha256": "b6d4553315cc8c8eca4c7f262810f88b07be5b6659931c9398928233630383b8",
+        "record": {
+          "color": "#17781c",
+          "label": "20261123.0387",
+          "message": "Deployed",
+          "schemaVersion": 1
+        },
+        "role": "dec02_morning"
+      }
+    ],
+    "commit": "47e4e47888c992309cee867799c417dbb89598f6",
+    "image_version": "20261123.0387.2",
+    "macos_build": "26A434",
+    "manifest_sha256": "e40c26d35f629805809cccdb3307434bea6a1f54ab848fb808aad51edb85e571",
+    "release_tag": "xcode-27-arm64/20261123.0387",
+    "runner_label": "xcode-27",
+    "xcode_build": "27B52",
+    "xcode_version": "27.2"
+  },
+  "request_receipts": "public-get-receipts.json",
+  "scope": "P0 selected hosted environment availability and native compatibility. Third-party job execution only; this project hosted build is pending P1-06.",
+  "scope_limits": [
+    "Per-job raw setup console remains inaccessible without credentials. The published rollout state brackets both jobs, independently combined with source and exact executed guards or compiler-produced release metadata.",
+    "PasoFi verifies both iOS SDKs and archives a device app. It does not establish an iOS simulator test run for our repository.",
+    "Pairpane artifact identifies macOS build machine 26A434 and Xcode27.2 build 27B52. No downloaded artifact or source was executed."
+  ]
+}

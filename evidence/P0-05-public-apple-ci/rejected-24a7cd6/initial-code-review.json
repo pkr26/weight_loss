@@ -1,0 +1,24 @@
+{
+  "bindings": {
+    "reconciliation_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-public-apple-ci-code-review.jP9ijYY7/reconciliation.json",
+    "reconciliation_sha256": "ed976ff2c5f08e679b80bf90c40dc2e4cf995ad9f857d360a8bbe8accbb9455c",
+    "review_source_sha256": "53870d507dcd2adf23d7b60a3d7473657d1860132cea781ab509c2b2c1e0d176"
+  },
+  "exact_revision": "5976d0ca9207f2be73faec38ae954f07f94195c2",
+  "execution_scope": "Read-only local exact commit and original cached GET receipts. No remote writes, jobs, simulator operations or app builds.",
+  "findings": [
+    "The evidence describes the author-provided version statement as the run author\u2019s first-hand report. The exact issue body explicitly says it was drafted and posted by the account holder\u2019s AI assistant on their behalf. Official run actor and issue account match. Archive text must retain the precise attribution without implying personal authorship or independent job-log verification."
+  ],
+  "phase_admission": 0,
+  "phase_score": null,
+  "required_environment_criterion_assessment": "The public evidence supports D022\u2019s bounded selected-runner environment requirement when the source attribution is precise. Exact deployment and image facts are provider-side. Public job records validate the selected label, source and successful Apple build/setup steps. The per-job exact OS/image/runtime statement is author-account testimony with direct raw log unavailable; no project run, deployment or Watch execution is proven.",
+  "role": "independent code reviewer",
+  "scope": "Public Apple CI environment evidence and exact reference/phase metadata",
+  "verdict": "RED",
+  "verified": [
+    "All 14 exact evidence-source hashes and nine committed evidence files reconciled with no new network requests.",
+    "The exact deployed provider label, immutable image inventory, official release asset and all eight guard expectations matched.",
+    "Official job IDs and success steps, exact run Git SHA, native ARM64 build, boot and installation commands, job author and author-account original issue body reconciled.",
+    "Verified reference doctor 12/12 local probes, aggregate failure with one license lock, null approval, and both P0 packages still blocked."
+  ]
+}

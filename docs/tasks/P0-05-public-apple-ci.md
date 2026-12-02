@@ -8,8 +8,11 @@ Bind the exact selected ARM64 image, Xcode build, developer path and
 four SDK versions to the existing guard. Check current deployment
 against the pinned provider source and release inventory. Bind
 successful public job IDs to the immutable workflow and source
-revision. Distinguish provider facts, job metadata and the author's
-per-job image attribution. Retain anonymous log-access limits.
+revision. Distinguish provider facts, job metadata and account-published image
+attribution. Preserve the rejected mixed-rollout candidate and independent
+RED. For the replacement, verify a fully deployed window bracketing actual
+native compilation with fail-closed exact toolchain guards. State the
+image-identity inference and anonymous log-access limits explicitly.
 
 Qualify only the selected CI environment's availability and
 compatibility. The project's own production CI remains due at P1-06.

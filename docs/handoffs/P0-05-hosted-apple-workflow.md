@@ -15,8 +15,9 @@ and matched the installed Xcode and four SDKs.
 
 The workflow is committed locally and its hosted execution remains
 pending. The separate public environment assessment binds the provider's
-deployment, image inventory and successful native job records. It records
-the run-author attribution and anonymous log-access limits. The P1
+deployment history, image inventory and successful native job records
+after full rollout. It preserves the rejected mixed-rollout candidate,
+exact-image inference and anonymous log-access limits. The P1
 production CI and app build retain their own scope.
 [Public environment assessment](../../evidence/P0-05-public-apple-ci/README.md)
 

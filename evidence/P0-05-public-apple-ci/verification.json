@@ -1,6 +1,11 @@
 {
+  "additional_source_hashes_verified": 36,
+  "doctor_unit_test_command": "python3 -B -m unittest discover -s scripts/tests -p test_doctor.py -v",
   "doctor_unit_tests_passed": 11,
   "hosted_guard_executed_for_this_project": false,
+  "local_mode": "Temporary explicit PATH to independently pinned cached tools. Default PATH was not changed.",
+  "new_executable_code": false,
+  "old_candidate_preserved": true,
   "phase_advanced": false,
   "phase_approval": {
     "approved_plan_sha256": null,
@@ -10,7 +15,16 @@
     "package not verified: P0-05",
     "package not verified: P0-06"
   ],
+  "phase_score": null,
+  "planning_validator_exit_code": 0,
+  "planning_validator_verified_product_requirements": 0,
+  "preliminary_wrong_test_invocation": {
+    "command": "python3 -B -m unittest scripts.tests.test_doctor -v",
+    "exit_code": 1,
+    "reason": "test helper not importable through package mode; reran using documented discovery"
+  },
   "reference_local_aggregate_passed": false,
+  "reference_local_exit_code": 1,
   "reference_local_probes_passed": 12,
   "remaining_reference_locks": [
     "Complete applicable development-image license and SBOM triage and transitive review under SEC-033."

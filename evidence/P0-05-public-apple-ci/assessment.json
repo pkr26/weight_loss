@@ -1,19 +1,20 @@
 {
+  "additional_cache": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-ci-post-rollout-discovery.d9edlnnc",
   "basis": [
-    "Current provider deployment matches the pinned image.",
-    "Provider inventories bind exact Xcode build, developer path and four SDK versions.",
-    "Official job records show successful native ARM64 iOS build and simulator operations with an immutable workflow selecting Xcode 27.2.",
-    "The report published under the run actor's account attributes the jobs to the exact image and runtime build and discloses posting by an AI assistant on their behalf."
+    "Current provider inventory and immutable release pin exact image, Xcode build, developer path and all four SDK versions.",
+    "Historical provider observations record full deployment before the November 30 and December 1 native jobs and bracket each job without a competing rollout.",
+    "Successful official PasoFi iOS job executes fail-closed exact Xcode27.2/27B52 and both iOS27.2 SDK guards before native archive/export.",
+    "Successful official Pairpane native job selects Xcode27.2; a same-run public release artifact corroborates Xcode27B52 and host26A434."
   ],
   "cache": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-public-apple-ci.szmohsvd",
   "future_environment_guard": "config/toolchain.P0-apple-ci.json",
   "independent_attribution_limits": [
-    "Per-job image version comes from an account-published report that identifies an AI assistant as drafting and posting on the account owner's behalf.",
-    "Full per-job raw logs were unavailable anonymously.",
-    "The public job exercises another application's native toolchain.",
-    "This project's hosted application build remains pending under P1-06.",
-    "Watch simulator execution and all physical-device checks retain their owning phase requirements.",
-    "Launch commands tolerate nonzero exit. The official assertion step successes and immutable parser's required console markers support execution."
+    "Exact per-job ImageVersion is inferred from official deployment chronology and hosted runner label, not directly observed in setup logs.",
+    "Anonymous raw job logs were unavailable; the old mixed-rollout candidate is insufficient and retained with its independent RED.",
+    "Third-party native jobs verify environment compatibility. This project hosted application build remains pending at P1-06.",
+    "PasoFi verifies the iOS simulator SDK but does not execute a simulator test. Watch SDK inventory does not prove Watch runtime execution.",
+    "Pairpane artifact digest matches advertised metadata; it is not an independently verified publisher signature and build metadata alone does not uniquely identify an image.",
+    "All physical-device execution remains pending at P10-03."
   ],
   "known_provider_issue": {
     "scope": "Reported 27.0 simulator runtime behavior",
@@ -27,7 +28,12 @@
   "phase_advanced": false,
   "phase_scope_complete": false,
   "phase_score": null,
-  "proposed_result": "sufficient_for_p0_environment",
+  "proposed_result": "environment_availability_and_native_compatibility_sufficient",
+  "rejected_candidate_test": {
+    "reason": "Mixed rollout at job execution leaves exact job image unverified.",
+    "revision": "24a7cd63693dca7229db6acd32c1cc256bcc8015",
+    "verdict": "RED"
+  },
   "requirement": "D022 and P0-05 exact CI environment availability and compatibility",
   "verified_product_requirements": 0
 }
