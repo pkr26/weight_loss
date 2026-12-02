@@ -70,6 +70,9 @@ def capture(run, kit, repository):
     sandboxes = run / "Navigation/.mutantkit/sandboxes"
     bundle = sandboxes / helper.BASELINE_SANDBOX / ".mutantkit/Results/baseline.xcresult"
     products = sandboxes / helper.CLEAN_PRODUCTS
+    helper.direct_file(products / helper.XCTESTRUN)
+    for binary in helper.BINARIES:
+        helper.direct_file(products / "Debug-iphonesimulator" / binary)
     with tempfile.TemporaryDirectory(prefix="focused-stock.", dir=run) as temporary:
         snapshot = Path(temporary) / "baseline"
         snapshot.mkdir()

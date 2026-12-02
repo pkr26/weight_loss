@@ -18,7 +18,7 @@ seed=B67FE8EA-2C6A-4BF3-926F-1E979F0DF438
 test "$(cat "$run/seed-device.txt")" = "$seed"
 test "$(shasum -a 256 "$kit" | awk '{print $1}')" = b838653c3eb201e012127d945a236dddfd991c6f034eab69aca792d77ba08be3
 test "$(shasum -a 256 "$run/launch-inputs.sha256" | awk '{print $1}')" = 6b8d12f3b9527fd38412e8613f72b54997889456f5197467661d587c524007b2
-test "$(shasum -a 256 "$scope/capture.py" | awk '{print $1}')" = d16a33dc28a1f31932864ad0df229f2b2dfe28b1c3a8889d09c802ed6bc980df
+test "$(shasum -a 256 "$scope/capture.py" | awk '{print $1}')" = 739033aaada0b8f54aa849de155751e66b425e1b485139066b4de1b3d4860479
 (cd "$run" && shasum -a 256 -c launch-inputs.sha256)
 test "$(find "$run/Navigation" -type l | wc -l | tr -d ' ')" = 0
 test "$(find "$run/Navigation" -type f | wc -l | tr -d ' ')" = 22
@@ -29,7 +29,8 @@ xcrun simctl list devices -j |
     jq -e --arg seed "$seed" '[.devices[][] | select(.udid == $seed and .isAvailable and .state == "Shutdown")] | length == 1'
 for output in results.json started-at.txt exited-at.txt exit.txt cleanup-exit.txt engine-pid.txt wrapper-pid.txt \
     campaign.log capture-exit.txt capture.stdout capture.stderr stock-retained; do
-    test ! -e "$run/$output" && test ! -L "$run/$output"
+    test ! -e "$run/$output"
+    test ! -L "$run/$output"
 done
 if [[ $# == 2 ]]; then exit 0; fi
 
