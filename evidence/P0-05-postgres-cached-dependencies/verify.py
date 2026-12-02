@@ -66,6 +66,17 @@ def observed_recipe(recipe, specification, coord, reader):
     # The reviewed parser validates the term before this read of its input-source field.
     call = ast.parse(recipe.decode("utf-8"), mode="eval").body
     inputs = ast.literal_eval(call.args[2])
+    builder = ast.literal_eval(call.args[4])
+    store_path = coord["STORE_PATH"]
+    if platform == "aarch64-linux":
+        root, *components = builder.removeprefix("/nix/store/").split("/")
+        require(store_path.fullmatch("/nix/store/" + root) and all(
+            re.fullmatch(r"[A-Za-z0-9+._?=-]+", part) and part not in {".", ".."} for part in components),
+            "Linux builder path is outside the canonical store object")
+    require(outputs and all(re.fullmatch(r"[A-Za-z0-9_+.-]{1,128}", name) and name not in {".", ".."}
+                            and store_path.fullmatch(path) and ((algorithm, digest) == ("", "")
+                            or algorithm in {"sha256", "r:sha256"} and re.fullmatch(r"[0-9a-f]{64}", digest))
+                            for name, (path, algorithm, digest) in outputs.items()), "Unsupported dependency recipe output")
     require(len(inputs) == len(set(inputs)) and sorted(set(dependencies).union(inputs)) == specification["references"],
             "Recipe inputs differ from signed reference set")
     return {"state": "recipe_verified", "recipe_sha256": sha256(recipe).hexdigest(), "recipe_bytes": len(recipe),
