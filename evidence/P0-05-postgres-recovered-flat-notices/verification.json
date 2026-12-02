@@ -1,0 +1,1149 @@
+{
+  "coordinate_report_sha256": "58b68fe3f4483b30c6d465b554d44d195eccf30f0d2dd9cdeb49a81449aadcfd",
+  "download_attempts_sha256": "b3e0de136e76e21778df89097aaa6ca3453eaa53c935b5a07d62166049154076",
+  "notice_archive_sha256": "9d0bc04818173c4a0523f5beca17f1a9b8f5ad0d900f1489b0a0e2c345b40e2e",
+  "notice_count": 35,
+  "source_count": 19,
+  "sources": {
+    "/nix/store/3y6wrd1c4xfjld9xjr6dyb8zi4v192p2-krb5-1.22.1.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 8747101,
+          "body_sha256": "1a8832b8cad923ebbf1394f67e2efcf41e3a49f460285a66e35adec8fa0053af",
+          "curl_exit": 0,
+          "declared_url": "https://kerberos.org/dist/krb5/1.22/krb5-1.22.1.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:44.643021+00:00",
+          "redirect_count": 0,
+          "remote_host": "kerberos.org",
+          "url": "https://kerberos.org/dist/krb5/1.22/krb5-1.22.1.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "1a8832b8cad923ebbf1394f67e2efcf41e3a49f460285a66e35adec8fa0053af/krb5-1.22.1/NOTICE",
+          "bytes": 63690,
+          "kind": "whole_file",
+          "sha256": "83914195f655de4f4970014a26f38b16bf4c5ff357ea51645ca2aea3a92764eb",
+          "source_path": "krb5-1.22.1/NOTICE"
+        },
+        {
+          "artifact_path": "1a8832b8cad923ebbf1394f67e2efcf41e3a49f460285a66e35adec8fa0053af/krb5-1.22.1/doc/copyright.rst",
+          "bytes": 212,
+          "kind": "whole_file",
+          "sha256": "f5c2c7eaf0521b7988bece1ac620acaaab1b7d03f5f99184dfd615a74c69b8b9",
+          "source_path": "krb5-1.22.1/doc/copyright.rst"
+        },
+        {
+          "artifact_path": "1a8832b8cad923ebbf1394f67e2efcf41e3a49f460285a66e35adec8fa0053af/krb5-1.22.1/doc/notice.rst",
+          "bytes": 62479,
+          "kind": "whole_file",
+          "sha256": "0fcd5f293ef3b6fa806d31147d6cdbc99e5950f0d7615792265c2782e3e28d98",
+          "source_path": "krb5-1.22.1/doc/notice.rst"
+        }
+      ],
+      "owners": [
+        {
+          "id": "2574e5f2f0164343",
+          "licenses": [],
+          "name": "krb5",
+          "store_path": "/nix/store/jpz9kf5na20507i3iww35ar9zlwv42qj-krb5-1.22.1-dev",
+          "version": "1.22.1"
+        },
+        {
+          "id": "468c83845fda67f3",
+          "licenses": [],
+          "name": "krb5",
+          "store_path": "/nix/store/dw4d8sys9ma9ac6bnrl1hck6r9ybzhm2-krb5-1.22.1",
+          "version": "1.22.1"
+        },
+        {
+          "id": "ffbf8502d2907349",
+          "licenses": [],
+          "name": "krb5",
+          "store_path": "/nix/store/jjlds4xk8r6d79gq19pma3f2d0l7c07b-krb5-1.22.1-lib",
+          "version": "1.22.1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/s3pl80z51ah8fkqlkd45cyx5jnsj6269-krb5-1.22.1.tar.gz.drv",
+        "deriver_sha256": "06f76782ea7b636dd1fce7ebbeb7e39be52f2852e03011a47ab7f38ab4f28e44",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/3y6wrd1c4xfjld9xjr6dyb8zi4v192p2-krb5-1.22.1.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "1a8832b8cad923ebbf1394f67e2efcf41e3a49f460285a66e35adec8fa0053af",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://kerberos.org/dist/krb5/1.22/krb5-1.22.1.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/4f5r16c8974czm23arn0g22vh8lb7hhp-libedit-20251016-3.1.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 549005,
+          "body_sha256": "21362b00653bbfc1c71f71a7578da66b5b5203559d43134d2dd7719e313ce041",
+          "curl_exit": 0,
+          "declared_url": "https://thrysoee.dk/editline/libedit-20251016-3.1.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:44.643272+00:00",
+          "redirect_count": 0,
+          "remote_host": "thrysoee.dk",
+          "url": "https://thrysoee.dk/editline/libedit-20251016-3.1.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "21362b00653bbfc1c71f71a7578da66b5b5203559d43134d2dd7719e313ce041/libedit-20251016-3.1/COPYING",
+          "bytes": 1615,
+          "kind": "whole_file",
+          "sha256": "9da6c9c74987a36c84302982799d17d2f748ba1c1c0c471425716173c1d07649",
+          "source_path": "libedit-20251016-3.1/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "6e31f35e7052c1e5",
+          "licenses": [],
+          "name": "libedit",
+          "store_path": "/nix/store/iwa7i46bbw0mnq7k7bfsrq5zcc781ab9-libedit-20251016-3.1",
+          "version": "20251016-3.1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/m0c0qj3spn1f0qq9rv7w4fk1jn5znb7i-libedit-20251016-3.1.tar.gz.drv",
+        "deriver_sha256": "845414bfa69a4d8d07427ca81253b0f42c48c268d8372dababff45d42e4c18e9",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/4f5r16c8974czm23arn0g22vh8lb7hhp-libedit-20251016-3.1.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "21362b00653bbfc1c71f71a7578da66b5b5203559d43134d2dd7719e313ce041",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://thrysoee.dk/editline/libedit-20251016-3.1.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/4jfw4j2lr1zvr5ygvbifmc692lz38xrl-tzcode2025b.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 309411,
+          "body_sha256": "05f8fedb3525ee70d49c87d3fae78a8a0dbae4fe87aa565c65cda9948ae135ec",
+          "curl_exit": 0,
+          "declared_url": "https://data.iana.org/time-zones/releases/tzcode2025b.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:44.643360+00:00",
+          "redirect_count": 0,
+          "remote_host": "data.iana.org",
+          "url": "https://data.iana.org/time-zones/releases/tzcode2025b.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "05f8fedb3525ee70d49c87d3fae78a8a0dbae4fe87aa565c65cda9948ae135ec/LICENSE",
+          "bytes": 252,
+          "kind": "whole_file",
+          "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
+          "source_path": "LICENSE"
+        }
+      ],
+      "owners": [
+        {
+          "id": "8a947ec24517ffd7",
+          "licenses": [],
+          "name": "tzdata",
+          "store_path": "/nix/store/az0zr7lywx12xf86bxvrw1ds1m584jqh-tzdata-2025b",
+          "version": "2025b"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/ai6g1f44r4wa4vhi8sxzpczbj3ihys87-tzcode2025b.tar.gz.drv",
+        "deriver_sha256": "b1ee707178f74ec29fe01489300dcb7a47958095402587a479ade75576b4e61d",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/4jfw4j2lr1zvr5ygvbifmc692lz38xrl-tzcode2025b.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "05f8fedb3525ee70d49c87d3fae78a8a0dbae4fe87aa565c65cda9948ae135ec",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://data.iana.org/time-zones/releases/tzcode2025b.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/4wzrbkgi3m2dz7acyg2224l2kw7f1pc2-readline-8.3.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 3419642,
+          "body_sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+          "curl_exit": 0,
+          "declared_url": "mirror://gnu/readline/readline-8.3.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:44.643676+00:00",
+          "redirect_count": 0,
+          "remote_host": "ftp.gnu.org",
+          "url": "https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc/readline-8.3/COPYING",
+          "bytes": 35147,
+          "kind": "whole_file",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "source_path": "readline-8.3/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "16f964f8bb4cd27c",
+          "licenses": [],
+          "name": "readline",
+          "store_path": "/nix/store/sbbffcm8ad1linmjywplw55n26baj2mz-readline-8.3p1",
+          "version": "8.3p1"
+        },
+        {
+          "id": "3aaaf940c95c72ae",
+          "licenses": [],
+          "name": "readline",
+          "store_path": "/nix/store/mbb76ijw62506if9caayivz1mc0p3qr0-readline-8.3p1-dev",
+          "version": "8.3p1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/chrwxgjf6v90vzsp27lhb65ppbjghgmj-readline-8.3.tar.gz.drv",
+        "deriver_sha256": "91e558045574c3e542b9178272cd33f149496463b9ef1c2a9a23f3694917a5fd",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/4wzrbkgi3m2dz7acyg2224l2kw7f1pc2-readline-8.3.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "mirror://gnu/readline/readline-8.3.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/5s73rix0h26w8xyy0fxh4wcb9kjc0viz-nghttp3-1.13.1.tar.bz2": {
+      "attempts": [
+        {
+          "body_bytes": 517851,
+          "body_sha256": "f251fe566e2821dcfd042855375e50b1ebeac5f1ca7948d00e21563c58221e20",
+          "curl_exit": 0,
+          "declared_url": "https://github.com/ngtcp2/nghttp3/releases/download/v1.13.1/nghttp3-1.13.1.tar.bz2",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:45.063847+00:00",
+          "redirect_count": 1,
+          "remote_host": "release-assets.githubusercontent.com",
+          "url": "https://github.com/ngtcp2/nghttp3/releases/download/v1.13.1/nghttp3-1.13.1.tar.bz2"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "f251fe566e2821dcfd042855375e50b1ebeac5f1ca7948d00e21563c58221e20/nghttp3-1.13.1/COPYING",
+          "bytes": 1081,
+          "kind": "whole_file",
+          "sha256": "58cc3fc8c6d6cb2485ab35eb5918e849b5bf1e56522974e106d7a39a88d61dcd",
+          "source_path": "nghttp3-1.13.1/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "f46643c736fcdd27",
+          "licenses": [],
+          "name": "nghttp3",
+          "store_path": "/nix/store/3dj2qaaq9mvkri2kphq4gjfbscksi6fy-nghttp3-1.13.1",
+          "version": "1.13.1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/y1s5l2rswz8dy79rpc83pa9xlddgw2nc-nghttp3-1.13.1.tar.bz2.drv",
+        "deriver_sha256": "60727ac25ac27832d6d549efba0ca23aebdbe5ee04ef4f5625628c1b49782167",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/5s73rix0h26w8xyy0fxh4wcb9kjc0viz-nghttp3-1.13.1.tar.bz2",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "f251fe566e2821dcfd042855375e50b1ebeac5f1ca7948d00e21563c58221e20",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/ngtcp2/nghttp3/releases/download/v1.13.1/nghttp3-1.13.1.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/6pm2a7mnn1jiby9phw04h20hgp8j88gj-tzdata2025b.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 464295,
+          "body_sha256": "11810413345fc7805017e27ea9fa4885fd74cd61b2911711ad038f5d28d71474",
+          "curl_exit": 0,
+          "declared_url": "https://data.iana.org/time-zones/releases/tzdata2025b.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:45.898072+00:00",
+          "redirect_count": 0,
+          "remote_host": "data.iana.org",
+          "url": "https://data.iana.org/time-zones/releases/tzdata2025b.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "11810413345fc7805017e27ea9fa4885fd74cd61b2911711ad038f5d28d71474/LICENSE",
+          "bytes": 252,
+          "kind": "whole_file",
+          "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
+          "source_path": "LICENSE"
+        }
+      ],
+      "owners": [
+        {
+          "id": "8a947ec24517ffd7",
+          "licenses": [],
+          "name": "tzdata",
+          "store_path": "/nix/store/az0zr7lywx12xf86bxvrw1ds1m584jqh-tzdata-2025b",
+          "version": "2025b"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/yvgyrx7jcvpdvzkspqlq5nh2v7s7mrvl-tzdata2025b.tar.gz.drv",
+        "deriver_sha256": "10f596ccd81c5c639cd8054efc72ed12c0f0376d625a218f6972f6a210612f0c",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/6pm2a7mnn1jiby9phw04h20hgp8j88gj-tzdata2025b.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "11810413345fc7805017e27ea9fa4885fd74cd61b2911711ad038f5d28d71474",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://data.iana.org/time-zones/releases/tzdata2025b.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/8xlbf3mss1brx97gv2819hf9k1iv4b57-sqlite-autoconf-3510100.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 3207679,
+          "body_sha256": "4f2445cd70479724d32ad015ec7fd37fbb6f6130013bd4bfbc80c32beb42b7e0",
+          "curl_exit": 0,
+          "declared_url": "https://sqlite.org/2025/sqlite-autoconf-3510100.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:46.068978+00:00",
+          "redirect_count": 0,
+          "remote_host": "sqlite.org",
+          "url": "https://sqlite.org/2025/sqlite-autoconf-3510100.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "4f2445cd70479724d32ad015ec7fd37fbb6f6130013bd4bfbc80c32beb42b7e0/sqlite-autoconf-3510100/shell.c.notice",
+          "bytes": 271,
+          "kind": "verbatim_lines",
+          "lines": [
+            22,
+            27
+          ],
+          "sha256": "ad89cf5f9a0ca133418eae187ae954f2805fd3261aa00716642ed93fc7f3892d",
+          "source_path": "sqlite-autoconf-3510100/shell.c",
+          "source_sha256": "24c01ff9eef7b2416981da1b8e2be535c8ee278d452f72f1f6909ba981451ec0"
+        },
+        {
+          "artifact_path": "4f2445cd70479724d32ad015ec7fd37fbb6f6130013bd4bfbc80c32beb42b7e0/sqlite-autoconf-3510100/sqlite3.c.notice",
+          "bytes": 271,
+          "kind": "verbatim_lines",
+          "lines": [
+            35,
+            40
+          ],
+          "sha256": "ad89cf5f9a0ca133418eae187ae954f2805fd3261aa00716642ed93fc7f3892d",
+          "source_path": "sqlite-autoconf-3510100/sqlite3.c",
+          "source_sha256": "ff57e8d0a1572b35c17cab9a7dea34616bc12b6fb8b29acf5cb00b6ecf025149"
+        },
+        {
+          "artifact_path": "4f2445cd70479724d32ad015ec7fd37fbb6f6130013bd4bfbc80c32beb42b7e0/sqlite-autoconf-3510100/sqlite3.h.notice",
+          "bytes": 271,
+          "kind": "verbatim_lines",
+          "lines": [
+            4,
+            9
+          ],
+          "sha256": "ad89cf5f9a0ca133418eae187ae954f2805fd3261aa00716642ed93fc7f3892d",
+          "source_path": "sqlite-autoconf-3510100/sqlite3.h",
+          "source_sha256": "4340a24cda7bc436d62459c3c5237f67b9ab716ddca872faf8052d0ce0d97119"
+        }
+      ],
+      "owners": [
+        {
+          "id": "73eb660cfb6b3a39",
+          "licenses": [],
+          "name": "sqlite",
+          "store_path": "/nix/store/kg79jrqc5cpf4y8xdq4skxfhwnwkv4nq-sqlite-3.51.1",
+          "version": "3.51.1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/194q0sq58p9h719i88ilqpj2bqkkgn1r-sqlite-autoconf-3510100.tar.gz.drv",
+        "deriver_sha256": "b5d013eccc9626cc01c02820565289d1fa7b02e694d4ab475d3721f83d8dd633",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/8xlbf3mss1brx97gv2819hf9k1iv4b57-sqlite-autoconf-3510100.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "4f2445cd70479724d32ad015ec7fd37fbb6f6130013bd4bfbc80c32beb42b7e0",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://sqlite.org/2025/sqlite-autoconf-3510100.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/98fxsarvjnk51yyglijwv1f10q9nckya-openssl-3.6.0.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 54974351,
+          "body_sha256": "b6a5f44b7eb69e3fa35dbf15524405b44837a481d43d81daddde3ff21fcbb8e9",
+          "curl_exit": 0,
+          "declared_url": "https://github.com/openssl/openssl/releases/download/openssl-3.6.0/openssl-3.6.0.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:46.984097+00:00",
+          "redirect_count": 1,
+          "remote_host": "release-assets.githubusercontent.com",
+          "url": "https://github.com/openssl/openssl/releases/download/openssl-3.6.0/openssl-3.6.0.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "b6a5f44b7eb69e3fa35dbf15524405b44837a481d43d81daddde3ff21fcbb8e9/openssl-3.6.0/LICENSE.txt",
+          "bytes": 10175,
+          "kind": "whole_file",
+          "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+          "source_path": "openssl-3.6.0/LICENSE.txt"
+        }
+      ],
+      "owners": [
+        {
+          "id": "05e14c7efac80a7c",
+          "licenses": [],
+          "name": "openssl",
+          "store_path": "/nix/store/k0wfscy8mjfzkhrzm4r6yy8bxs3v4s5w-openssl-3.6.0",
+          "version": "3.6.0"
+        },
+        {
+          "id": "35a955af62a6d80f",
+          "licenses": [],
+          "name": "openssl",
+          "store_path": "/nix/store/snvrlxnzmc3y4xwzpmq1jdqwkzxkb67c-openssl-3.6.0-bin",
+          "version": "3.6.0"
+        },
+        {
+          "id": "8145d73c919e0930",
+          "licenses": [],
+          "name": "openssl",
+          "store_path": "/nix/store/pzqq7d1nnx8xkvccmgl51cf1aqim3x59-openssl-3.6.0-dev",
+          "version": "3.6.0"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/m0xmiwi33hh49755rmgk372ps34dhmm1-openssl-3.6.0.tar.gz.drv",
+        "deriver_sha256": "91576861cbe45766c972308fe43d07990bf4b5acb1f7eeeebe5bbe67b637b73d",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/98fxsarvjnk51yyglijwv1f10q9nckya-openssl-3.6.0.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "b6a5f44b7eb69e3fa35dbf15524405b44837a481d43d81daddde3ff21fcbb8e9",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/openssl/openssl/releases/download/openssl-3.6.0/openssl-3.6.0.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/9vm1ihdg1ysmrjdbb80g834iizzxb4yk-bison-3.8.2.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 5643795,
+          "body_sha256": "06c9e13bdf7eb24d4ceb6b59205a4f67c2c7e7213119644430fe82fbd14a0abb",
+          "curl_exit": 0,
+          "declared_url": "mirror://gnu/bison/bison-3.8.2.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:47.260505+00:00",
+          "redirect_count": 0,
+          "remote_host": "ftp.gnu.org",
+          "url": "https://ftp.gnu.org/gnu/bison/bison-3.8.2.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "06c9e13bdf7eb24d4ceb6b59205a4f67c2c7e7213119644430fe82fbd14a0abb/bison-3.8.2/COPYING",
+          "bytes": 35149,
+          "kind": "whole_file",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "source_path": "bison-3.8.2/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "9d2ba0c796132762",
+          "licenses": [],
+          "name": "bison",
+          "store_path": "/nix/store/nvsv3nacw4mlyaw57b49k4fdjyfhnryv-bison-3.8.2",
+          "version": "3.8.2"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/66126pyi0g57hwck7x3hacfp5v839mcf-bison-3.8.2.tar.gz.drv",
+        "deriver_sha256": "8597c297e95fd76599bee07816c2657578274398b47aa64037dea30b47c26ceb",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/9vm1ihdg1ysmrjdbb80g834iizzxb4yk-bison-3.8.2.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "06c9e13bdf7eb24d4ceb6b59205a4f67c2c7e7213119644430fe82fbd14a0abb",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "mirror://gnu/bison/bison-3.8.2.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/bacsxj8xh608y0n8hmyhjgajxgdswgq9-expat-2.7.3.tar.xz": {
+      "attempts": [
+        {
+          "body_bytes": 504744,
+          "body_sha256": "71df8f40706a7bb0a80a5367079ea75d91da4f8c65c58ec59bcdfbf7decdab9f",
+          "curl_exit": 0,
+          "declared_url": "https://github.com/libexpat/libexpat/releases/download/R_2_7_3/expat-2.7.3.tar.xz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:47.624305+00:00",
+          "redirect_count": 1,
+          "remote_host": "release-assets.githubusercontent.com",
+          "url": "https://github.com/libexpat/libexpat/releases/download/R_2_7_3/expat-2.7.3.tar.xz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "71df8f40706a7bb0a80a5367079ea75d91da4f8c65c58ec59bcdfbf7decdab9f/expat-2.7.3/COPYING",
+          "bytes": 1144,
+          "kind": "whole_file",
+          "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+          "source_path": "expat-2.7.3/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "15d0bb66254bcff0",
+          "licenses": [],
+          "name": "expat",
+          "store_path": "/nix/store/2p5qjk1lznfc13qwn2skc264zgh4c3xg-expat-2.7.3",
+          "version": "2.7.3"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/d45kjj6x0n8fyilkzbzy6yhiaaccv7wz-expat-2.7.3.tar.xz.drv",
+        "deriver_sha256": "91d3149b1c1c42bef3802daa3203e5c5c9601127b5251905075d98f4daba6039",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/bacsxj8xh608y0n8hmyhjgajxgdswgq9-expat-2.7.3.tar.xz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "71df8f40706a7bb0a80a5367079ea75d91da4f8c65c58ec59bcdfbf7decdab9f",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/libexpat/libexpat/releases/download/R_2_7_3/expat-2.7.3.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/c73vb87wjw0fc4lph74x8wdqhmwl63by-ncurses-6.5.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 3688489,
+          "body_sha256": "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6",
+          "curl_exit": 0,
+          "declared_url": "https://invisible-island.net/archives/ncurses/ncurses-6.5.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:48.492454+00:00",
+          "redirect_count": 0,
+          "remote_host": "invisible-island.net",
+          "url": "https://invisible-island.net/archives/ncurses/ncurses-6.5.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6/ncurses-6.5/COPYING",
+          "bytes": 1447,
+          "kind": "whole_file",
+          "sha256": "b2feb54f39529abe226f709a292584fde48a2e5721559fee417d2cdd51cb7cc1",
+          "source_path": "ncurses-6.5/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "83d21ca0b974d2b1",
+          "licenses": [],
+          "name": "ncurses",
+          "store_path": "/nix/store/04kpg6rvmahpgmhz4dbzad9nm8y1rpvb-ncurses-6.5",
+          "version": "6.5"
+        },
+        {
+          "id": "d6a4612fbfaad27c",
+          "licenses": [],
+          "name": "ncurses",
+          "store_path": "/nix/store/zdis0d8iacya0izy3vi7jmhjz67y8cf6-ncurses-6.5-man",
+          "version": "6.5"
+        },
+        {
+          "id": "e67475704d056f4e",
+          "licenses": [],
+          "name": "ncurses",
+          "store_path": "/nix/store/5486iybnvp4rf20h38vsjb2m4pq23303-ncurses-6.5-dev",
+          "version": "6.5"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/0q8jzm948p072qli5wmb6618dhzvqcm2-ncurses-6.5.tar.gz.drv",
+        "deriver_sha256": "d4d991c94513b093dec61d62803a31484d5f73afb4aea4f468f96cd69ce66726",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/c73vb87wjw0fc4lph74x8wdqhmwl63by-ncurses-6.5.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://invisible-island.net/archives/ncurses/ncurses-6.5.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/d3xxm1zkiik0pkv9qijl3wclw4c9khh7-m4-1.4.20.tar.bz2": {
+      "attempts": [
+        {
+          "body_bytes": 2569533,
+          "body_sha256": "ac6989ee5d2aed81739780630cc2ce097e2a6546feb96a4a54db37d46a1452e4",
+          "curl_exit": 0,
+          "declared_url": "mirror://gnu/m4/m4-1.4.20.tar.bz2",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:48.543861+00:00",
+          "redirect_count": 0,
+          "remote_host": "ftp.gnu.org",
+          "url": "https://ftp.gnu.org/gnu/m4/m4-1.4.20.tar.bz2"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "ac6989ee5d2aed81739780630cc2ce097e2a6546feb96a4a54db37d46a1452e4/m4-1.4.20/COPYING",
+          "bytes": 35149,
+          "kind": "whole_file",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "source_path": "m4-1.4.20/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "7a9369471a84dbb7",
+          "licenses": [],
+          "name": "gnum4",
+          "store_path": "/nix/store/sqjwi1576l9fyzqn5s5s8bc6v73fsaal-gnum4-1.4.20",
+          "version": "1.4.20"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/hgbf8jd89ks2pad0vd3zlfsr2fkrrcj8-m4-1.4.20.tar.bz2.drv",
+        "deriver_sha256": "73f76f63ca679986c01e1410cbdbcc3a8e2ea2a4e3977aae1a0f61e6a665db32",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/d3xxm1zkiik0pkv9qijl3wclw4c9khh7-m4-1.4.20.tar.bz2",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "ac6989ee5d2aed81739780630cc2ce097e2a6546feb96a4a54db37d46a1452e4",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "mirror://gnu/m4/m4-1.4.20.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/fdzm1ik98hv030w6qfpbm17vnixhvmws-nghttp2-1.67.1.tar.bz2": {
+      "attempts": [
+        {
+          "body_bytes": 2060913,
+          "body_sha256": "dfb720d4243a7950589fa2632378beb5ee9ad442e94b794b3b8e2ca28c1d7e2a",
+          "curl_exit": 0,
+          "declared_url": "https://github.com/nghttp2/nghttp2/releases/download/v1.67.1/nghttp2-1.67.1.tar.bz2",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:50.410578+00:00",
+          "redirect_count": 1,
+          "remote_host": "release-assets.githubusercontent.com",
+          "url": "https://github.com/nghttp2/nghttp2/releases/download/v1.67.1/nghttp2-1.67.1.tar.bz2"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "dfb720d4243a7950589fa2632378beb5ee9ad442e94b794b3b8e2ca28c1d7e2a/nghttp2-1.67.1/COPYING",
+          "bytes": 1156,
+          "kind": "whole_file",
+          "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a",
+          "source_path": "nghttp2-1.67.1/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "f893092e77c4bf20",
+          "licenses": [],
+          "name": "nghttp2",
+          "store_path": "/nix/store/6jpri7g8bpbc3yka7sfk9ygrq7vzr7yp-nghttp2-1.67.1-lib",
+          "version": "1.67.1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/f2hbx7h4gxqs1dz65lpypm182vs2yipi-nghttp2-1.67.1.tar.bz2.drv",
+        "deriver_sha256": "60485dbd9087dd3a182be4bb7656e5d8970699dc08657a5aef94e8f53bda11bb",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/fdzm1ik98hv030w6qfpbm17vnixhvmws-nghttp2-1.67.1.tar.bz2",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "dfb720d4243a7950589fa2632378beb5ee9ad442e94b794b3b8e2ca28c1d7e2a",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/nghttp2/nghttp2/releases/download/v1.67.1/nghttp2-1.67.1.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/j04yfblg6sk5abb4n067xv0x0dfraf73-libssh2-1.11.1.tar.gz": {
+      "attempts": [
+        {
+          "body_bytes": 1093012,
+          "body_sha256": "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7",
+          "curl_exit": 0,
+          "declared_url": "https://www.libssh2.org/download/libssh2-1.11.1.tar.gz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:50.623159+00:00",
+          "redirect_count": 1,
+          "remote_host": "libssh2.org",
+          "url": "https://www.libssh2.org/download/libssh2-1.11.1.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7/libssh2-1.11.1/COPYING",
+          "bytes": 1959,
+          "kind": "whole_file",
+          "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe",
+          "source_path": "libssh2-1.11.1/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "9d6921f8ea2d72c6",
+          "licenses": [],
+          "name": "libssh2",
+          "store_path": "/nix/store/k074vgrqp86mcgd7np0bw2r3i0b0skj8-libssh2-1.11.1",
+          "version": "1.11.1"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/pqzgn7knscdzva2lqjg36zhfh76zqlp6-libssh2-1.11.1.tar.gz.drv",
+        "deriver_sha256": "7a809f5c83909911d50c989a84b9f55de77a03c278d0d647823db8754b839ab2",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/j04yfblg6sk5abb4n067xv0x0dfraf73-libssh2-1.11.1.tar.gz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://www.libssh2.org/download/libssh2-1.11.1.tar.gz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/jhb74qv6b1f6096hna3rf90qfqfkkjpp-util-linux-2.41.2.tar.xz": {
+      "attempts": [
+        {
+          "body_bytes": 9612488,
+          "body_sha256": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e",
+          "curl_exit": 0,
+          "declared_url": "https://cdn.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.2.tar.xz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:51.392836+00:00",
+          "redirect_count": 0,
+          "remote_host": "cdn.kernel.org",
+          "url": "https://cdn.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.2.tar.xz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/COPYING",
+          "bytes": 18092,
+          "kind": "whole_file",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "source_path": "util-linux-2.41.2/COPYING"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.BSD-2-Clause",
+          "bytes": 1245,
+          "kind": "whole_file",
+          "sha256": "527f738966ca396cd5a68c1509390de2a780c6b614d9ee57f7544a6161938ed1",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.BSD-2-Clause"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.BSD-3-Clause",
+          "bytes": 1391,
+          "kind": "whole_file",
+          "sha256": "9b718a9460fed5952466421235bc79eb49d4e9eacc920d7a9dd6285ab8fd6c6d",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.BSD-3-Clause"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.BSD-4-Clause-UC",
+          "bytes": 1824,
+          "kind": "whole_file",
+          "sha256": "ba7640f00d93e72e92b94b9d71f25ec53bac2f1682f5c4adcccb0018359f60f8",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.BSD-4-Clause-UC"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.EUPL-1.2",
+          "bytes": 13827,
+          "kind": "whole_file",
+          "sha256": "6fc9e709ccbfe0d77fbffa2427a983282be2eb88e47b1cdb49f21a83b4d1e665",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.EUPL-1.2"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.GPL-2.0-only",
+          "bytes": 18092,
+          "kind": "whole_file",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.GPL-2.0-only"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.GPL-2.0-or-later",
+          "bytes": 18092,
+          "kind": "whole_file",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.GPL-2.0-or-later"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.GPL-3.0-or-later",
+          "bytes": 35149,
+          "kind": "whole_file",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.GPL-3.0-or-later"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.ISC",
+          "bytes": 697,
+          "kind": "whole_file",
+          "sha256": "e53348ce276358e9997014071c5294b36a18c4b34f32f00ee57b9acce0aafd63",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.ISC"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.LGPL-2.1-or-later",
+          "bytes": 26530,
+          "kind": "whole_file",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.LGPL-2.1-or-later"
+        },
+        {
+          "artifact_path": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e/util-linux-2.41.2/Documentation/licenses/COPYING.MIT",
+          "bytes": 1054,
+          "kind": "whole_file",
+          "sha256": "8555341619542abb48c102afd954e42d4478e5be16ad3d5af7b0ff71009e7348",
+          "source_path": "util-linux-2.41.2/Documentation/licenses/COPYING.MIT"
+        }
+      ],
+      "owners": [
+        {
+          "id": "b94a51c0fc236c04",
+          "licenses": [],
+          "name": "util-linux-minimal",
+          "store_path": "/nix/store/sf699257mxqa316sg33j3w2wjcwr701z-util-linux-minimal-2.41.2-login",
+          "version": "2.41.2"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/x2mzaq4qw65bqj7c0r71hk078gacvqq3-util-linux-2.41.2.tar.xz.drv",
+        "deriver_sha256": "c9a98318253cde45b24a2ad84219c1a3b389ab9b83284c7e0a5206d85cfce900",
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/jhb74qv6b1f6096hna3rf90qfqfkkjpp-util-linux-2.41.2.tar.xz",
+        "platform": "builtin",
+        "present_in_copy_layer": false,
+        "sha256": "6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://cdn.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.2.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/mkgbzcbcfi0wnb9cf243rp3vk3djaj5l-libpsl-0.21.5.tar.lz": {
+      "attempts": [
+        {
+          "body_bytes": 2016549,
+          "body_sha256": "9a9f6a8c6edba650cf9ea55475cd172dd28487316804e9c73202d97572cd3a2d",
+          "curl_exit": 0,
+          "declared_url": "https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.lz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:51.708962+00:00",
+          "redirect_count": 1,
+          "remote_host": "release-assets.githubusercontent.com",
+          "url": "https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.lz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "9a9f6a8c6edba650cf9ea55475cd172dd28487316804e9c73202d97572cd3a2d/libpsl-0.21.5/COPYING",
+          "bytes": 1060,
+          "kind": "whole_file",
+          "sha256": "322392e6001b2b3b0fca705dc9f11f26e12441188ecde50eb1d22909980b2925",
+          "source_path": "libpsl-0.21.5/COPYING"
+        },
+        {
+          "artifact_path": "9a9f6a8c6edba650cf9ea55475cd172dd28487316804e9c73202d97572cd3a2d/libpsl-0.21.5/LICENSE",
+          "bytes": 1060,
+          "kind": "whole_file",
+          "sha256": "322392e6001b2b3b0fca705dc9f11f26e12441188ecde50eb1d22909980b2925",
+          "source_path": "libpsl-0.21.5/LICENSE"
+        },
+        {
+          "artifact_path": "9a9f6a8c6edba650cf9ea55475cd172dd28487316804e9c73202d97572cd3a2d/libpsl-0.21.5/src/LICENSE.chromium",
+          "bytes": 1664,
+          "kind": "whole_file",
+          "sha256": "1d7f52747a9169751cdf2641a8299c0098e9ecdf9429296ffd55bdb14c9ed5b3",
+          "source_path": "libpsl-0.21.5/src/LICENSE.chromium"
+        }
+      ],
+      "owners": [
+        {
+          "id": "20b5a7082ba47a2a",
+          "licenses": [],
+          "name": "libpsl",
+          "store_path": "/nix/store/45kspcpwdz33am1szf9910dg2kakxsh5-libpsl-0.21.5",
+          "version": "0.21.5"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/qi9ybq700lqfvbjpkb3mixxk5j79qy4l-libpsl-0.21.5.tar.lz.drv",
+        "deriver_sha256": "6f9a579a95e1b48ce32d194aa079cdfd87e1e518314532663b851d7db26a67e6",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/mkgbzcbcfi0wnb9cf243rp3vk3djaj5l-libpsl-0.21.5.tar.lz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "9a9f6a8c6edba650cf9ea55475cd172dd28487316804e9c73202d97572cd3a2d",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.lz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/wgfnwj03869aypv2r5xylq7b7vqvvaz7-libxslt-1.1.45.tar.xz": {
+      "attempts": [
+        {
+          "body_bytes": 1519992,
+          "body_sha256": "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e",
+          "curl_exit": 0,
+          "declared_url": "mirror://gnome/sources/libxslt/1.1/libxslt-1.1.45.tar.xz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:52.415713+00:00",
+          "redirect_count": 0,
+          "remote_host": "download.gnome.org",
+          "url": "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e/libxslt-1.1.45/Copyright",
+          "bytes": 2968,
+          "kind": "whole_file",
+          "sha256": "7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819",
+          "source_path": "libxslt-1.1.45/Copyright"
+        }
+      ],
+      "owners": [
+        {
+          "id": "3349aeb9d67fbf57",
+          "licenses": [],
+          "name": "libxslt",
+          "store_path": "/nix/store/iyalzzlr5qhbjydg6p5nw4j0m1jh9l8s-libxslt-1.1.45-bin",
+          "version": "1.1.45"
+        },
+        {
+          "id": "99ed26eb1466d020",
+          "licenses": [],
+          "name": "libxslt",
+          "store_path": "/nix/store/z2320501hq8agbhi1mhhsyynyacx25bx-libxslt-1.1.45-dev",
+          "version": "1.1.45"
+        },
+        {
+          "id": "d1d313b42e502493",
+          "licenses": [],
+          "name": "libxslt",
+          "store_path": "/nix/store/aflxg7bhgx0axp1cfv3iwc745n969j50-libxslt-1.1.45",
+          "version": "1.1.45"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/2dhpr0gk6s122pbyzmkvj2zp9mzg47v4-libxslt-1.1.45.tar.xz.drv",
+        "deriver_sha256": "bfd5a5db7b4baabdaef3559c74c428e3b8500e1afff255cf5cd2c033afe70ff4",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/wgfnwj03869aypv2r5xylq7b7vqvvaz7-libxslt-1.1.45.tar.xz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "mirror://gnome/sources/libxslt/1.1/libxslt-1.1.45.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/wh6ayavx1pjx6gvpzag5nfy7r3zfqdb8-curl-8.17.0.tar.xz": {
+      "attempts": [
+        {
+          "body_bytes": 2797000,
+          "body_sha256": "955f6e729ad6b3566260e8fef68620e76ba3c31acf0a18524416a185acf77992",
+          "curl_exit": 0,
+          "declared_url": "https://curl.haxx.se/download/curl-8.17.0.tar.xz",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:52.716701+00:00",
+          "redirect_count": 1,
+          "remote_host": "curl.se",
+          "url": "https://curl.haxx.se/download/curl-8.17.0.tar.xz"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "955f6e729ad6b3566260e8fef68620e76ba3c31acf0a18524416a185acf77992/curl-8.17.0/COPYING",
+          "bytes": 1088,
+          "kind": "whole_file",
+          "sha256": "e18f1989333b70044b2adfb7dc2f905d0119dbdcac3bc9f4bc9d540e3a29de5b",
+          "source_path": "curl-8.17.0/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "4062dada4f966a01",
+          "licenses": [],
+          "name": "curl",
+          "store_path": "/nix/store/dlzv7s6ggdqpi2l90g9wqsj7rh26pb0r-curl-8.17.0",
+          "version": "8.17.0"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/4b99hi0v6zrhkfj9i4sy57zdk5rdvs0z-curl-8.17.0.tar.xz.drv",
+        "deriver_sha256": "c06b2c5fee2fada7781e424920cd0ee5c57c29b9e814cc222ddb08e73eeddd48",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/wh6ayavx1pjx6gvpzag5nfy7r3zfqdb8-curl-8.17.0.tar.xz",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "955f6e729ad6b3566260e8fef68620e76ba3c31acf0a18524416a185acf77992",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://curl.haxx.se/download/curl-8.17.0.tar.xz",
+          "https://github.com/curl/curl/releases/download/curl-8_17_0/curl-8.17.0.tar.xz"
+        ]
+      },
+      "state": "source_notices_retained"
+    },
+    "/nix/store/xk29j6085w6ib7yf4jp74gg6790s95zk-ngtcp2-1.18.0.tar.bz2": {
+      "attempts": [
+        {
+          "body_bytes": 902925,
+          "body_sha256": "13bafb6c509dbf6a70d9605a2c892e13f5aeb9366739958778a857bc70ce1fa7",
+          "curl_exit": 0,
+          "declared_url": "https://github.com/ngtcp2/ngtcp2/releases/download/v1.18.0/ngtcp2-1.18.0.tar.bz2",
+          "http_status": 200,
+          "observed_at_utc": "2026-12-02T00:37:53.142280+00:00",
+          "redirect_count": 1,
+          "remote_host": "release-assets.githubusercontent.com",
+          "url": "https://github.com/ngtcp2/ngtcp2/releases/download/v1.18.0/ngtcp2-1.18.0.tar.bz2"
+        }
+      ],
+      "notices": [
+        {
+          "artifact_path": "13bafb6c509dbf6a70d9605a2c892e13f5aeb9366739958778a857bc70ce1fa7/ngtcp2-1.18.0/COPYING",
+          "bytes": 1080,
+          "kind": "whole_file",
+          "sha256": "542dd526d2ea23565f0571cc68df6f05ed11248a90ff0f32de19d8ba589db513",
+          "source_path": "ngtcp2-1.18.0/COPYING"
+        }
+      ],
+      "owners": [
+        {
+          "id": "8eeb2369f28527b7",
+          "licenses": [],
+          "name": "ngtcp2",
+          "store_path": "/nix/store/spb76sir6p4ra4ys91m5kf6ccslyzwj4-ngtcp2-1.18.0",
+          "version": "1.18.0"
+        }
+      ],
+      "skipped": [],
+      "source": {
+        "deriver": "/nix/store/dsplr46k6347wpj4ppfy5431jn61kh1h-ngtcp2-1.18.0.tar.bz2.drv",
+        "deriver_sha256": "167c305e1361758142fb73ba2625157e1b6a9e7b8792b12ed9f0a70fe33b84d7",
+        "download_to_temp": false,
+        "hash_mode": "flat",
+        "output": "out",
+        "path": "/nix/store/xk29j6085w6ib7yf4jp74gg6790s95zk-ngtcp2-1.18.0.tar.bz2",
+        "platform": "aarch64-linux",
+        "present_in_copy_layer": false,
+        "sha256": "13bafb6c509dbf6a70d9605a2c892e13f5aeb9366739958778a857bc70ce1fa7",
+        "state": "fixed_source_coordinates",
+        "urls": [
+          "https://github.com/ngtcp2/ngtcp2/releases/download/v1.18.0/ngtcp2-1.18.0.tar.bz2"
+        ]
+      },
+      "state": "source_notices_retained"
+    }
+  }
+}
