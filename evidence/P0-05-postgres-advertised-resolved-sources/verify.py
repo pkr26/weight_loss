@@ -101,7 +101,10 @@ def reconcile_sources(earlier, associations, rows):
         require(item["deriver"] == association["advertised_recipe"] and item["deriver_sha256"] == association["advertised_recipe_sha256"]
                 and all(previous[key] == value for key, value in association.items()) and association["registered_deriver"] is None
                 and all(previous[key] == item[key] for key in ("id", "name", "version", "store_path", "active_profile", "registered_nar_hash"))
-                and item["active_profile"] is True, "Candidate owner or recipe differs after direct dependency verification")
+                and previous["active_profile"] is True and item["active_profile"] is True,
+                "Candidate owner or recipe differs after direct dependency verification")
+        require(all(type(source["present_in_copy_layer"]) is bool for source in previous["candidate_sources"] + item["sources"]),
+                "Candidate source image membership must be Boolean")
         original_sources = {(source["path"], source["present_in_copy_layer"]) for source in previous["candidate_sources"]}
         final_sources = {(source["path"], source["present_in_copy_layer"]) for source in item["sources"]}
         require(len(original_sources) == len(previous["candidate_sources"]) == len(final_sources) == len(item["sources"])
