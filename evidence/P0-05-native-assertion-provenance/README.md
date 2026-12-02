@@ -2,12 +2,13 @@
 
 Replay `python3 -B verify.py --repository /path/to/weight_loss` to generate
 the full observation from the archived confirmed run and its frozen Git
-tree. The report binds each source splice and build observation to the
-archived primary XCTest case, failure text and frozen source frames. It
-cross-checks the primary location across both XCTest exports and retains
-their additional failure messages. It also binds the engine's sealed
-repeat and pristine-control summaries to their distinct commands,
-selectors and declared workspaces.
+tree. The report recomputes each point identity and source splice, checks
+the build observation, and reconciles every failure message and location
+across both XCTest exports. It checks the explicit assertion line against
+the frozen test source. The engine's sealed repeat and pristine-control
+summaries are bound to their commands and declared workspaces. Each clean
+control matches the exact primary selection and the memoized receipt for
+that selection.
 
 The provenance index supplies zero admitted outcomes. Deciding whether
 each failure proves a product assertion and completing the full-suite

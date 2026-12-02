@@ -1,6 +1,7 @@
 """Reconcile actual XCTest assertions with the sealed native mutation observations."""
 
 import argparse
+from collections import Counter
 import gzip
 from hashlib import sha256
 from io import BytesIO
@@ -87,6 +88,16 @@ def frozen_files(repository, plan):
     return files
 
 
+def point_digest(point):
+    # MutantKit 1.3.2 hashes this sorted, pretty JSON projection without a final newline.
+    fields = ("file", "originalText", "replacementText", "sourceFileHash", "operatorID", "operatorVersion", "executionMode")
+    canonical = {field: point[field] for field in fields}
+    canonical.update(enclosingDeclaration=point["enclosingDeclaration"]["path"],
+                     utf8RangeStart=point["utf8Range"]["start"], utf8RangeEnd=point["utf8Range"]["end"])
+    return digest(json.dumps(canonical, indent=2, sort_keys=True, ensure_ascii=False, separators=(",", " : "),
+                             allow_nan=False).encode("utf-8"))
+
+
 def observe_mutation(row, raw, files, baseline_hash, expected_context):
     point = row["point"]
     evidence = row["evidence"]
@@ -107,9 +118,8 @@ def observe_mutation(row, raw, files, baseline_hash, expected_context):
                          "-destination", args[6], "-derivedDataPath", str(workspace / ".mutantkit/DerivedData")],
             "Mutation Xcode build command differs")
     reference = row["mutationRef"]
-    identity = {**expected_context, "mutationID": point["id"], "pointDigest": reference["pointDigest"]}
-    require(identity == reference == raw["plannedMutation"]
-            and re.fullmatch(r"sha256:[0-9a-f]{64}", identity["pointDigest"]), "Planned mutation receipt differs")
+    identity = {**expected_context, "mutationID": point["id"], "pointDigest": point_digest(point)}
+    require(identity == reference == raw["plannedMutation"], "Planned mutation receipt differs")
     fingerprints = {"isolated": {"_0": {"buildProductDiffersFromBaseline": {
         "baselineHash": baseline_hash, "mutantHash": build["buildProductHash"]}}}}
     require(source_before == point["sourceFileHash"] == evidence["sourceBeforeHash"] == applied["sourceBeforeHash"]
@@ -120,7 +130,7 @@ def observe_mutation(row, raw, files, baseline_hash, expected_context):
             and type(build["command"]["exitCode"]) is int and build["command"]["exitCode"] == 0
             and build["command"]["executable"] == "/usr/bin/xcodebuild"
             and "build-for-testing" in build["command"]["arguments"]
-            and applied["applicationEvidence"] == evidence["applicationEvidence"] == fingerprints,
+            and raw["test"]["applicationEvidence"] == applied["applicationEvidence"] == evidence["applicationEvidence"] == fingerprints,
             "Mutation application or build receipt differs")
     require(applied["resultArtifact"] == evidence["resultArtifact"] == f"{point['id']}/{point['id']}.xcresult"
             and applied["sourceDiff"] == evidence["sourceDiff"], "The primary XCTest bundle or source diff differs")
@@ -174,11 +184,18 @@ def source_frame(frame, workspace, test_lines):
     return {"line": line, "frozen_source_text": test_lines[line - 1].strip(), "name": frame["name"]}
 
 
+def failure_site(node):
+    location = node["sourceLocation"]
+    return node["name"], location["filePath"], location["lineNumber"]
+
+
 def observe_assertion(row, raw, index, members, stock_methods, test_lines, decode, root):
     identifier = row["point"]["id"]
     evidence = row["evidence"]
     names = row["testSummary"]["failingTests"]
     primary = raw["test"]["run"]
+    execution = raw["test"]["execution"]
+    selected = execution["selectedTests"]
     workspace, chosen_method, device = test_command(primary, root, "primary", identifier)
     require(len(names) == 1 and names[0].endswith("()") and names[0][:-2] in stock_methods
             and chosen_method == names[0][:-2] and failed_method(primary, names)
@@ -188,6 +205,12 @@ def observe_assertion(row, raw, index, members, stock_methods, test_lines, decod
             and index["source_before_hash"] == evidence["sourceBeforeHash"] and index["source_after_hash"] == evidence["sourceAfterHash"]
             and index["build_product_hash"] == evidence["buildProductHash"] and index["review_questions"] == []
             and index["admitted"] is False, "Primary XCTest failure provenance differs")
+    require(execution == {"attribution": "standalone", "selection": "restricted", "selectedTests": selected}
+            and selected == sorted(set(selected)) and names[0] in selected
+            and all(name[:-2] in stock_methods and name.endswith("()") for name in selected)
+            and index["assertion_attribution"] == evidence["assertionKillAttribution"] == {
+                "attribution": "standalone", "disposition": "withinSelection", "failingTests": names,
+                "selectedTestCount": len(selected), "unmatchedFailingTests": []}, "Primary XCTest execution selection differs")
     method = names[0][:-2]
     url = TEST_URL + method
     files = {name: members[f"{identifier}/{name}"] for name in ("summary.json", "tests.json", "test-details-1.json")}
@@ -207,15 +230,20 @@ def observe_assertion(row, raw, index, members, stock_methods, test_lines, decod
     require(len(listed) == 1 and listed[0].get("result") == "Failed" and listed[0].get("nodeIdentifierURL") == url,
             "Primary XCTest roster differs")
     message = failures[0]["failureText"]
-    frames = [node for node in nodes(details) if node.get("name") == message and node.get("result") == "Failed" and node.get("sourceLocation")]
+    failed_runs = [node for node in nodes(details) if node.get("nodeType") == "Test Case Run"
+                   and node.get("result") == "Failed" and node.get("sourceLocation")]
+    frames = [node for node in failed_runs if node.get("name") == message]
     reported = [node for node in nodes(listed[0]) if node.get("nodeType") == "Failure Message"]
     corroborating = [node for node in reported if node.get("name") == message]
-    require(len(frames) == len(corroborating) == 1 and frames[0]["nodeType"] == "Test Case Run"
-            and corroborating[0]["sourceLocation"] == frames[0]["sourceLocation"],
-            "Primary XCTest failure location differs between the exports")
+    require(len(frames) == len(corroborating) == 1
+            and Counter(map(failure_site, failed_runs)) == Counter(map(failure_site, reported)),
+            "XCTest failure locations differ between the exports")
     locations = [frames[0]] + [node for node in frames[0].get("children", []) if node.get("nodeType") == "Source Code Reference"]
+    source_frames = [source_frame(frame, workspace, test_lines) for frame in locations]
+    require(re.match(r"(?:XCTAssert[A-Za-z]+|XCTFail)\(", source_frames[0]["frozen_source_text"]),
+            "The primary XCTest location does not identify an explicit assertion")
     return {"method": method, "failure_text": message, "source_file": TEST_SOURCE,
-            "source_frames": [source_frame(frame, workspace, test_lines) for frame in locations],
+            "source_frames": source_frames,
             "additional_failure_messages": [source_frame(node, workspace, test_lines) for node in reported if node is not corroborating[0]],
             "artifact_sha256": {name: sha256(body).hexdigest() for name, body in files.items()}}
 
@@ -243,7 +271,8 @@ def observe_confirmation(row, raw, method, stock_methods, root, identifiers):
             and confirmation["originalFailingTests"] == named and failed_method(repeat, named) and repeat_method == method
             and mutated.name == mutant_products(identifier) and pristine.name not in {mutant_products(point) for point in identifiers}
             and control_id in identifiers and clean_method + "()" in selected and control["method"] == "unmutatedBuildProducts"
-            and named[0] in selected and len(selected) == len(set(selected)) and all(name[:-2] in stock_methods and name.endswith("()") for name in selected)
+            and selected == raw["test"]["execution"]["selectedTests"]
+            and named[0] in selected and selected == sorted(set(selected)) and all(name[:-2] in stock_methods and name.endswith("()") for name in selected)
             and clean["status"] == "passed" and type(clean["command"]["exitCode"]) is int and clean["command"]["exitCode"] == 0
             and all(type(clean["summary"][field]) is int for field in ("total", "passed", "failed")) and clean["summary"]["failed"] == 0
             and clean["summary"]["passed"] == clean["summary"]["total"] == len(selected) and clean["summary"]["failingTests"] == [],
@@ -283,6 +312,7 @@ def collect(repository, evidence):
     identifiers = [point["id"] for point in plan["mutations"]]
     context = {"planID": plan["planID"], "workUnitID": sha256("\x1f".join([plan["planID"], *identifiers]).encode("ascii")).hexdigest()[:16]}
     rows = {}
+    memo = {}
     for identifier, result in expected.items():
         entry = entries[identifier]
         body = sealed["observations/" + entry["file"]]
@@ -293,10 +323,14 @@ def collect(repository, evidence):
         mutation = observe_mutation(result, raw, files, baseline_hash, context)
         primary = observe_assertion(result, raw, archived["rows"][identifier], exports, stock, test_lines, decode, project)
         confirmation = observe_confirmation(result, raw, primary["method"], stock, project, identifiers)
+        control = raw["confirmations"][0]["baselineControl"]
+        require(memo.setdefault(tuple(control["selectedTests"]), control) == control,
+                "Memoized pristine control differs for one exact selection")
         rows[identifier] = {"mutation": mutation, "sealed_observation_hash": entry["hash"], "primary_assertion": primary,
                             "confirmation": confirmation, "admitted": False}
     return {"plan_id": plan["planID"], "run_id": manifest["runID"], "frozen_revision": REVISION, "frozen_tree": TREE,
             "baseline_product_hash": baseline_hash, "test_source_hash": digest(files[TEST_SOURCE]), "assertion_count": len(rows),
+            "distinct_pristine_control_selections": len(memo),
             "candidate_assertion_provenance": rows, "admitted_outcomes": 0, "phase_score": None}
 
 
