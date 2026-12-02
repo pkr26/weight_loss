@@ -1,0 +1,74 @@
+{
+  "checks": {
+    "additional_owner_controls": {
+      "owner_dependency": "GMP owner recipe or selected source input differs",
+      "owner_out_path": "GMP owner recipe or selected source input differs",
+      "owner_src": "GMP owner recipe or selected source input differs",
+      "unverified_parent": "GMP owner recipe or selected source input differs",
+      "verified_owner_id": "GMP owner recipe or selected source input differs",
+      "verified_owner_store_path": "GMP owner recipe or selected source input differs"
+    },
+    "body_bytes": 2643888,
+    "body_digest": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb",
+    "controls": {
+      "absent_notice": "Earlier GMP notice binding differs",
+      "changed_notice_body": "GMP notice bytes differ from the previous receipt",
+      "ftp_fallback_omitted": "Authenticated GMP recipe or origin vector differs",
+      "ftp_promoted": "Authenticated GMP recipe or origin vector differs",
+      "https_substitution": "Authenticated GMP recipe or origin vector differs",
+      "observation_body_bytes": "GMP HTTPS response observation differs",
+      "observation_curl_exit": "GMP HTTPS response observation differs",
+      "observation_http_status": "GMP HTTPS response observation differs",
+      "observation_redirect_count": "GMP HTTPS response observation differs",
+      "observation_remote_host": "GMP HTTPS response observation differs",
+      "observation_url": "GMP HTTPS response observation differs",
+      "owner_active_profile": "Wrong recovered GMP owner",
+      "owner_deriver": "Wrong recovered GMP owner",
+      "owner_id": "Wrong recovered GMP owner",
+      "owner_store_path": "Wrong recovered GMP owner",
+      "source_deriver": "Wrong recovered GMP source",
+      "source_platform": "Wrong recovered GMP source",
+      "source_sha256": "Wrong recovered GMP source"
+    },
+    "distinct_original_and_recovered_owner_recipes_validated": true,
+    "distinct_owner_ids": [
+      "97d3452c4b8727ce",
+      "cf33966d842ab2dc"
+    ],
+    "exact_git_archive_replay_matched_report": true,
+    "git_diff_check_clean": true,
+    "notice_count": 2,
+    "owner_to_source_raw_binding_replayed": true,
+    "previous_source_recipe": "/nix/store/z4x4wa4ahsc6xn40j847dsrnagxd41w0-gmp-6.3.0.tar.bz2.drv",
+    "prior_approved_notice_tar_verified_byte_for_byte": true,
+    "verified_owner_dependencies": [
+      "out"
+    ],
+    "verified_owner_recipe": "/nix/store/yafqq57asvxr8viyk2qw3rhv07lcqywb-gmp-with-cxx-6.3.0.drv",
+    "verified_source_recipe": "/nix/store/k224p6ycqqcw5jad58yvw8arcdm0wa2d-gmp-6.3.0.tar.bz2.drv"
+  },
+  "component": "P0-05-postgres-gmp-source-exception",
+  "evidence_limits": [
+    "Historic HTTPS observation and the exact cached archive were replayed offline.",
+    "The FTP alternative is retained as declaration and was not used.",
+    "The component is one recovered owner and two previously retained source notice files. Phase-level decisions remain separate."
+  ],
+  "findings": [],
+  "git_tree": "bb72c8c6f675029591e4f0bfe97ba919e427a56a",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-gmp-source-exception-review.kpmNTCyB/independent-code-review.json",
+    "sha256": "6c1c040720ed4c9fe9386815474ade46b08f5162458314b4587c7564e4e3108a"
+  },
+  "replay_report_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-gmp-source-exception-finalreview.AnaxArXD/replay.json",
+  "reviewed_at_utc": "2026-12-02T02:50:53.285400+00:00",
+  "revision": "d0dfa025f460f03e233eb424c65cd578b89526f0",
+  "role": "independent_code_review",
+  "sha256": {
+    "independent-checks.json": "6879cab6ebc6403f98903a6b642b4f168a0b40ea537f1964146c51c009ff766c",
+    "independent-checks.py": "5d485712a58c073ae4b0c19d43e13077d7a077f15192907fdf98ecb24a0bf487",
+    "observation.json": "6d4b56d1f58cffc80a2eed5655ebaa1ae45e3a0a005ae857d907217f6af1201a",
+    "verification.json": "0dd2d318564a23419ab9a8a602575f03612c385abc5d436d6480f2038f27c25c",
+    "verify.py": "38bf4b4c4d991525ca0c4c762b2505bdde0ef627159eca2682af5fbfa49c2460"
+  },
+  "verdict": "GREEN"
+}

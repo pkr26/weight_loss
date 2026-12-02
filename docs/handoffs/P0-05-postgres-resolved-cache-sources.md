@@ -20,3 +20,5 @@ coordinates and leaves source retrieval and notice verification open.
 · [Authenticated dependencies](P0-05-postgres-cached-dependencies.md)
 · [Nineteen recovered flat source notices](P0-05-postgres-recovered-flat-notices.md)
 · [Four recovered recursive source notices](P0-05-postgres-recovered-recursive-notices.md)
+· [Libxml2 origin exception](P0-05-postgres-libxml2-source-exception.md)
+· [GMP mixed-origin exception](P0-05-postgres-gmp-source-exception.md)

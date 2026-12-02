@@ -1,0 +1,176 @@
+{
+  "adversarial": {
+    "failed": [],
+    "passed": 77,
+    "total": 77
+  },
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-gmp-source-exception.md evidence | tar -xf - -C <private>/frozen",
+    "python3 -I -B -S evidence/P0-05-postgres-gmp-source-exception/verify.py --archive <retained GNU archive>",
+    "cmp <private>/replay.json evidence/P0-05-postgres-gmp-source-exception/verification.json",
+    "python3 -I -B -S <private>/cached-owner-crypto.py <private>",
+    "python3 -I -B -S <private>/cached-derive-crypto.py <private>",
+    "python3 -I -B -S <private>/old-image-recipe.py <private> <locked postgres OCI archive>",
+    "python3 -I -B -S <private>/independent-gmp.py <private> <retained download directory>",
+    "python3 -I -B -S <private>/controls.py <private> <retained download directory>"
+  ],
+  "finding": null,
+  "independent_checks": {
+    "actual_observation": {
+      "body_bytes": 2643888,
+      "body_sha256": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb",
+      "content_type": "application/x-bzip2",
+      "curl_exit": 0,
+      "declared_url": "mirror://gnu/gmp/gmp-6.3.0.tar.bz2",
+      "http_status": 200,
+      "observed_at_utc": "2026-12-02T01:16:39.661913+00:00",
+      "redirect_count": 0,
+      "remote_host": "ftp.gnu.org",
+      "url": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.bz2"
+    },
+    "checks": [
+      "independent Ed25519 and actual object verification across both prerequisite archival scopes",
+      "recovered owner and selected child are two distinct cryptographically verified recipes",
+      "cached raw owner and child file hashes agree with original coordinate and signature proofs",
+      "authenticated owner chooses the exact child out and source file directly",
+      "exact ordered mixed mirror and FTP declarations",
+      "exact flat SHA lock and pristine structured inputs",
+      "old actual OCI image recipe carries identical flat lock, distinct builtin origin and identity",
+      "distinct registered owner ids and store outputs",
+      "pinned prior coordinate status and historical report are exact",
+      "actual raw observation pins only first GNU HTTPS expansion, with transfer result",
+      "actual bzip2 archive size and SHA match both recipes and receipt",
+      "independent bzip2 exact stream boundary and decoded tar terminator",
+      "two allowlisted full releases notices exactly",
+      "original retained notices archive matched byte hash",
+      "gmp-6.3.0/COPYING identical full regular bytes, matching strict unique paths",
+      "gmp-6.3.0/COPYING.LESSERv3 identical full regular bytes, matching strict unique paths",
+      "final report preserves owner hash and selected source edge"
+    ],
+    "child_source_path": "/nix/store/n1djrrflvxnwdd735304l23r2qdnjrm6-gmp-6.3.0.tar.bz2",
+    "network_requests": 0,
+    "notice_files": [
+      {
+        "bytes": 35147,
+        "path": "gmp-6.3.0/COPYING",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "bytes": 7639,
+        "path": "gmp-6.3.0/COPYING.LESSERv3",
+        "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+      }
+    ],
+    "old_image_recipe": {
+      "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+      "compressed_layer": "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b",
+      "decoded_diffid": "sha256:39fbae7f30f264f0d330cf9c12184cfdafb73ea1bd2704881ac2d4f0c66a5196",
+      "image_manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+      "image_recipe": "/nix/store/z4x4wa4ahsc6xn40j847dsrnagxd41w0-gmp-6.3.0.tar.bz2.drv",
+      "recipe_bytes": 713,
+      "recipe_sha256": "b6c2fbf4e3b0933cb43f34bef4481d004eca75703694e19cc073e5d4e4faa096"
+    },
+    "ordered_origins": [
+      "mirror://gnu/gmp/gmp-6.3.0.tar.bz2",
+      "ftp://ftp.gmplib.org/pub/gmp-6.3.0/gmp-6.3.0.tar.bz2"
+    ],
+    "owner_signed_receipt": {
+      "nar_bytes": 2480,
+      "nar_sha256": "64f6d5fc38d9d53e7066a09923ee6dd43d8f65ac27cc52ae00b1263fefcd3a34",
+      "owner_output_paths": [
+        "/nix/store/s48kpwzasghzwp1skd4mdrn5m52h54m7-gmp-with-cxx-6.3.0"
+      ],
+      "proof_key_id": "cache.nixos.org-1",
+      "public_signature_valid": true,
+      "recipe_bytes": 2365,
+      "recipe_sha256": "6950e7889cc23c998728cedd059ac313b36737032350af97b93154534c315026",
+      "signed_fingerprint_sha256": "b82a15731ce3c146639db59ea50ec77d04cce5648e56142efb021fa875109b26",
+      "transport_file_bytes": 1052,
+      "transport_file_sha256": "bff197c29f59e93d5b049577c23b82d48f5906b1f709e72740cbb25dfc999c38",
+      "verified_owners": 1
+    },
+    "owner_store_path": "/nix/store/s48kpwzasghzwp1skd4mdrn5m52h54m7-gmp-with-cxx-6.3.0",
+    "source_signed_receipt": {
+      "nar_bytes": 3624,
+      "nar_sha256": "0d6e6694d79d77444a09f677598f0fb9344a90d0edadb004bfe4664209ef7b91",
+      "proof_key_id": "cache.nixos.org-1",
+      "public_signature_valid": true,
+      "recipe_bytes": 3508,
+      "recipe_sha256": "a8aacf7494e878f711c5ef758abb7938aebbc3504625826c1095991cc77e0bee",
+      "signed_dependency_and_input_reference_count": 6,
+      "signed_fingerprint_sha256": "e7d078eea1b023a68d74906bede7e5fd43d1333e12d6a1ff2a4d86b7dbc9cbe0",
+      "source_coordinate_owner_ids": [
+        "97d3452c4b8727ce"
+      ],
+      "transport_file_bytes": 1452,
+      "transport_file_sha256": "701d0bde2947e4487acdc836c58287fb5529758fbb7769d2615e70487d7e2348"
+    }
+  },
+  "method": "Independent exact Git archive, offline README replay and separate authentication/reconstruction",
+  "network_requests": 0,
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/replay.json",
+      "sha256": "0dd2d318564a23419ab9a8a602575f03612c385abc5d436d6480f2038f27c25c"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/controls.log",
+      "sha256": "d5894eddf8a62643139c89600386e34d1b5f46b768e7f2e1a50fd8aae9277cb9"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/controls.json",
+      "sha256": "720cc57c2e1df0c950b83d1835b7effbf84cc0c5c533379a9dfe29c79f1c1f61"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/independent-values.json",
+      "sha256": "1df3f6467c94c13d7bc8abdc5d3d5c68d9388b3f0215c40b6b41271a10ddc5f3"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/owner-crypto.log",
+      "sha256": "22559db47b07802c71ab11f4376f939ee6c14d9e19a5737300d8d9ef307944af"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/child-crypto.log",
+      "sha256": "4925931594306b0c89eb9d46e8ef7c586838e460d8299b75c481782dc38dfccc"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/owner-crypto-reconstruction.json",
+      "sha256": "adad46ee319a253d1b5c8d8c716d51000da95ee5101268459d7ae6cc4e7750fa"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/child-crypto-reconstruction.json",
+      "sha256": "b82991f2b8825b88621a09ad274550c41a9a095fbd936ec6d377069c54d7546d"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/old-image-recipe.json",
+      "sha256": "ac6d50ebbbea5ac19739c0af4525b39ce149e5440181f4bf6002c3c379ff64f0"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/old-image-recipe.drv",
+      "sha256": "b6c2fbf4e3b0933cb43f34bef4481d004eca75703694e19cc073e5d4e4faa096"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/controls.py",
+      "sha256": "e663ad78d6b7a8417608274c56db68d454b226af4d9414417d2d06f9ca25e994"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/independent-gmp.py",
+      "sha256": "136ab74b8f698942cd911494ec3d09880a9d4a3e0320810eefb7ba52c744df34"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-gmp-independent-d0dfa02.YvLg5VEI/old-image-recipe.py",
+      "sha256": "88cf547dd525b93b99cb3f4c437e2cb2083218546e924a640d7e8194414ac16f"
+    }
+  ],
+  "readme_sha256": "d92fcf6bc299c29836c96b55e4e12433af3854d3d1c488e0621a75b369f3588e",
+  "report_sha256": "0dd2d318564a23419ab9a8a602575f03612c385abc5d436d6480f2038f27c25c",
+  "revision": "d0dfa025f460f03e233eb424c65cd578b89526f0",
+  "scope": "P0-05-postgres-gmp-source-exception",
+  "scope_limit": "Only the exact recorded HTTPS expansion of the first declared GNU mirror was observed. The original second FTP entry is retained as recipe evidence. No image binary, Nix recipe or archive file was executed. No phase or general license admission.",
+  "verdict": "GREEN",
+  "verifier_sha256": "38bf4b4c4d991525ca0c4c762b2505bdde0ef627159eca2682af5fbfa49c2460"
+}

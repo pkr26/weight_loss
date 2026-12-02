@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "body_bytes": 2643888,
+    "body_digest": "ac28211a7cfb609bae2e2c8d6058d66c8fe96434f740cf6fe2e47b000d1c20cb",
+    "controls": {
+      "absent_notice": "Earlier GMP notice binding differs",
+      "changed_notice_body": "GMP notice bytes differ from the previous receipt",
+      "ftp_fallback_omitted": "Authenticated GMP recipe or origin vector differs",
+      "ftp_promoted": "Authenticated GMP recipe or origin vector differs",
+      "https_substitution": "Authenticated GMP recipe or origin vector differs",
+      "observation_body_bytes": "GMP HTTPS response observation differs",
+      "observation_curl_exit": "GMP HTTPS response observation differs",
+      "observation_http_status": "GMP HTTPS response observation differs",
+      "observation_redirect_count": "GMP HTTPS response observation differs",
+      "observation_remote_host": "GMP HTTPS response observation differs",
+      "observation_url": "GMP HTTPS response observation differs",
+      "owner_active_profile": "Wrong recovered GMP owner",
+      "owner_deriver": "Wrong recovered GMP owner",
+      "owner_id": "Wrong recovered GMP owner",
+      "owner_store_path": "Wrong recovered GMP owner",
+      "source_deriver": "Wrong recovered GMP source",
+      "source_platform": "Wrong recovered GMP source",
+      "source_sha256": "Wrong recovered GMP source"
+    },
+    "distinct_original_and_recovered_owner_recipes_validated": true,
+    "distinct_owner_ids": [
+      "97d3452c4b8727ce",
+      "cf33966d842ab2dc"
+    ],
+    "exact_git_archive_replay_matched_report": true,
+    "git_diff_check_clean": true,
+    "notice_count": 2,
+    "previous_source_recipe": "/nix/store/z4x4wa4ahsc6xn40j847dsrnagxd41w0-gmp-6.3.0.tar.bz2.drv",
+    "prior_approved_notice_tar_verified_byte_for_byte": true,
+    "verified_owner_dependencies": [
+      "out"
+    ],
+    "verified_owner_recipe": "/nix/store/yafqq57asvxr8viyk2qw3rhv07lcqywb-gmp-with-cxx-6.3.0.drv",
+    "verified_source_recipe": "/nix/store/k224p6ycqqcw5jad58yvw8arcdm0wa2d-gmp-6.3.0.tar.bz2.drv"
+  },
+  "component": "P0-05-postgres-gmp-source-exception",
+  "evidence_limits": [
+    "Historic HTTPS observation and the exact cached archive were replayed offline.",
+    "The FTP alternative is retained as declaration and was not used.",
+    "The component is one recovered owner and two previously retained source notice files. Phase-level decisions remain separate."
+  ],
+  "findings": [
+    {
+      "detail": "The component authenticates and checks raw source recipe bytes. The owner association only comes from the digest-pinned prior source-coordinate report. It does not replay the owner recipe or check the direct selected-output edge to this exact source derivation. Independent decoding confirms the actual archived owner does select the expected out output.",
+      "file": "evidence/P0-05-postgres-gmp-source-exception/verify.py",
+      "lines": [
+        129,
+        132
+      ]
+    }
+  ],
+  "git_tree": "c9961bde9c5aea52b710ea764b6bb6bf5f1c66e7",
+  "replay_report_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-gmp-source-exception-review.kpmNTCyB/replay.json",
+  "reviewed_at_utc": "2026-12-02T02:50:52.458155+00:00",
+  "revision": "c4e85bc8441d693910e12542acd7a9e64921b97c",
+  "role": "independent_code_review",
+  "sha256": {
+    "independent-checks.json": "48859a5a5159249a679e773c3fb6d3df07ddf8e3fefe5a80954ed9da12950f65",
+    "independent-checks.py": "4fde57c97608796c70629aa0e6808837bbbb9e5779fc3fa78b863cb39be9087e",
+    "observation.json": "6d4b56d1f58cffc80a2eed5655ebaa1ae45e3a0a005ae857d907217f6af1201a",
+    "verification.json": "8e175185100098528ff16ba34c0ffa6f0fac5a749c816d0fe8000d2aca3ae6cd",
+    "verify.py": "35e73eea57b01daacd856216761ae3b5c50dc820d83ff5db0271e6a25585034d"
+  },
+  "verdict": "RED"
+}
