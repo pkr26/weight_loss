@@ -131,6 +131,9 @@ def bind_source(text, recipe, source, owner, coord, reader, dependency):
             and outputs == {"out": [source["store_path"], algorithm, source["output_sha256"]]},
             "Verified recipe does not produce the declared fixed source output")
     coordinates = coord["fixed_source"](outputs["out"], env)
+    require(coordinates["state"] in {"fixed_source_coordinates", "fixed_hash_without_safe_origin"}
+            and coordinates["hash_mode"] == mode and coordinates["sha256"] == source["output_sha256"],
+            "Recipe fixed output metadata contradicts its authenticated declaration")
     return {**metadata, "input_reference_state": "fixed_source_output_verified",
             "fixed_output": {"path": source["store_path"], "hash_mode": mode, "sha256": source["output_sha256"]},
             "declared_coordinates": coordinates}
