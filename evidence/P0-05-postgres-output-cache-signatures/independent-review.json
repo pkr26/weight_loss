@@ -1,0 +1,110 @@
+{
+  "checks": {
+    "active_paths": 62,
+    "additional_control_signature_count": 2,
+    "authenticated_registry_paths": 125,
+    "bounded_archive_controls": {
+      "altered_compressed_same_expansion": {
+        "diagnostic": "Reviewed cache archive container differs",
+        "returncode": 1,
+        "stdout_empty": true
+      },
+      "bad_crc_with_synthetic_container_repin": {
+        "diagnostic": "CRC check failed 0xd65b814e != 0xd65b814f",
+        "returncode": 1,
+        "stdout_empty": true
+      },
+      "bounded_expansion_even_after_synthetic_container_repin": {
+        "diagnostic": "Reviewed cache archive bytes differ",
+        "returncode": 1,
+        "stdout_empty": true
+      },
+      "checked_compressed_positive_sha256": "4b946b5abcbf296c8b24b61473329084359a2638ddc5799205fb211e460059b8",
+      "checked_raw_positive_sha256": "524d146bd53e8cbff284ed5c4159c1ad776e4dd1c2839300ce952ceadd10e5c9",
+      "larger_than_compressed_cap": {
+        "diagnostic": "Reviewed cache archive container differs",
+        "returncode": 1,
+        "stdout_empty": true
+      },
+      "observed_expanded_read_cap": 551312,
+      "same_length_bad_magic": {
+        "diagnostic": "Reviewed cache archive container differs",
+        "returncode": 1,
+        "stdout_empty": true
+      },
+      "same_length_crc_flip": {
+        "diagnostic": "Reviewed cache archive container differs",
+        "returncode": 1,
+        "stdout_empty": true
+      },
+      "same_length_raw_digest_mismatch_after_synthetic_container_repin": {
+        "diagnostic": "Reviewed cache archive bytes differ",
+        "returncode": 1,
+        "stdout_empty": true
+      },
+      "truncated_gzip_with_synthetic_container_repin": {
+        "diagnostic": "Compressed file ended before the end-of-stream marker was reached",
+        "returncode": 1,
+        "stdout_empty": true
+      },
+      "truncated_original": {
+        "diagnostic": "Reviewed cache archive container differs",
+        "returncode": 1,
+        "stdout_empty": true
+      }
+    },
+    "branch_controls": {
+      "changed_archive_reference_claim": "Archived cache response does not replay",
+      "changed_registry_reference_set": "equality_false",
+      "reordered_archive_rows": "Cache response belongs to a different request",
+      "reordered_checker_receipt": "CryptoKit signature result inventory differs"
+    },
+    "exact_descriptor_fingerprints": 130,
+    "exact_offline_replay_byte_match": true,
+    "git_diff_check_clean": true,
+    "http_misses": 124,
+    "independent_verification_counts": {
+      "negative": 10,
+      "positive": 133
+    },
+    "locked_db_sha256": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+    "registry_edges": 45462,
+    "registry_rows": 6677,
+    "registry_signature_count_by_origin": {
+      "nixos": 125,
+      "supabase": 6
+    },
+    "signed_reference_cases": {
+      "empty": 68,
+      "omitted_field": 19,
+      "self": 44
+    }
+  },
+  "component": "P0-05-postgres-output-cache-signatures",
+  "evidence_scope": [
+    "Offline archived descriptor and exact SQLite registry evidence.",
+    "Ed25519 proof covers store path, NAR hash, size and references including the legacy omitted reference lists that sign as empty.",
+    "Published recipe hints, compressed object bytes, source attribution and OCI identity are separate."
+  ],
+  "findings": [],
+  "git_tree": "a82cd4f553d8a28bfdee38290bcfbc3c6eaa7e66",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-output-cache-signatures-finalreview.iHyGBBoO/replay.json",
+  "prior_exact_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-output-cache-signatures-review.3EoYoJ57/independent-code-review.json",
+    "sha256": "85058e602f1b565e18d614eb8fd5c2ac7c6209bf7af358c95f85ab9b62712958"
+  },
+  "reviewed_at_utc": "2026-12-02T03:29:29.147262+00:00",
+  "revision": "8dc335c7d36c8c55c7856974df296c0974e90aaf",
+  "role": "independent_code_review",
+  "sha256": {
+    "bounded-archive-controls.json": "a13e2a00ebcccf0920e47bb011e88a845f0bc7cc822adce37f10ddd3f4ec9fb6",
+    "independent-checks.json": "7471dac0c0c6e931208433255ff77d9be2490103b9700c8ca968493496bddceb",
+    "independent-checks.py": "40f29e75b0405b185e75320e422680742efa04008046ab576ddefd40a2232952",
+    "independent-signature-checks.json": "234812736536fcdd26b1545e763e0eaf46af65678f3583dfe0a6ee554412c9f4",
+    "independent-signatures.swift": "a8e2c3587831f9bb0c20c88d37813daebe1a77f16c01235a19c8830dd9a3f149",
+    "truncated-archive-case/stderr.txt": "eb61f73539f9f36fb7175fc32a6444beb48548adcab5a289b22e26964b0de948",
+    "verification.json": "5fc7f067962f746feaad317c1a3121205b60aa46d1d65fbd5ad93478f90931f1",
+    "verify.py": "a34547458b11cb8f0021e3a42f7427ce4fc1c7c759c54133547e69f84af58d0b"
+  },
+  "verdict": "GREEN"
+}

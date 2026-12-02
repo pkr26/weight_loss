@@ -1,0 +1,125 @@
+{
+  "archived_compressed_observations_sha256": "4b946b5abcbf296c8b24b61473329084359a2638ddc5799205fb211e460059b8",
+  "commands": [
+    "git archive <exact revision> docs/tasks/P0-05-postgres-output-cache-signatures.md evidence",
+    "python3 -I -B -S evidence/P0-05-postgres-output-cache-signatures/verify.py --registry <independently extracted layer-4 sqlite>",
+    "cmp <private>/replayed-verification.json evidence/P0-05-postgres-output-cache-signatures/verification.json",
+    "python3 -I -B -S <private>/independent.py <private> <independent locked registry evidence>",
+    "python3 -I -B -S <private>/controls.py <private> <independent locked registry evidence>"
+  ],
+  "finding": null,
+  "focused_controls": {
+    "failed": [],
+    "passed": 60,
+    "total": 60
+  },
+  "independent_proof": {
+    "checks": [
+      "exact database bytes from independently locked OCI extraction and byte-count matched",
+      "archive, key, and signature checker pins match exact snapshot",
+      "both actual reviewed public cache keys equal the independently retained primary source bytes",
+      "published fingerprint source covers render path, Nix32 hash, size and store reference set",
+      "all actual SQLite rows and fully named reference edges present including self-cases",
+      "130 complete descriptor rows and 133 Ed25519 signatures independently checked",
+      "all 128 outputs and both controls match distinct witnessed scope",
+      "full refs equality holds for exact 68 empty output sets and 44 output self-references",
+      "124 complete 404 observations remain visible with exact optical scope",
+      "all 62 in-scope active owners covered by authenticated descriptors",
+      "each authenticated signature rejects each mutated signed field, bad key and signature bytes",
+      "all ten implemented first-message negative outcomes remain explicit false"
+    ],
+    "descriptor_count": 130,
+    "empty_reference_lists": {
+      "controls": 1,
+      "outputs": 68
+    },
+    "keys_source_sha256": {
+      "cache.nixos.org-1": "d2a9cc7e4248247bffdbeb4f3b9fa51111d6e3a545d4a7848477b65434650fe0",
+      "nix-postgres-artifacts": "4eff99fc93e2c4957d2a866249602f28c3f270f4d9cf775e0be1659e0ba26ff3"
+    },
+    "mutation_controls_by_kind": {
+      "hash": 133,
+      "path": 133,
+      "reference_order": 53,
+      "references": 133,
+      "self_reference_removed": 47,
+      "size": 133,
+      "wrong_key": 133,
+      "wrong_signature": 133
+    },
+    "original_oci": {
+      "archive_sha256": "0500b43fad8e9ea118e3f4ea00f3ead8f6c43bea97c62ddf8fe706139f2f1484",
+      "compressed_copy_layer": "sha256:4bc8eb6830337113c5c5105c32e55d9133b2956e53ba6972b6c8b469fefb5e5b",
+      "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+      "image_recipe_count": 5847,
+      "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+      "registry_count": 6677,
+      "registry_digest": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+      "uncompressed_copy_layer": "sha256:39fbae7f30f264f0d330cf9c12184cfdafb73ea1bd2704881ac2d4f0c66a5196"
+    },
+    "published_unsigned_recipe_hint_counts": {
+      "controls": 2,
+      "outputs": 65
+    },
+    "reference_edges": 45462,
+    "registered_paths": 6677,
+    "self_reference_lists": {
+      "controls": 1,
+      "outputs": 44
+    },
+    "signature_counts": {
+      "nixos cache.nixos.org-1 control": 1,
+      "nixos cache.nixos.org-1 output": 125,
+      "supabase cache.nixos.org-1 output": 3,
+      "supabase nix-postgres-artifacts control": 1,
+      "supabase nix-postgres-artifacts output": 3
+    },
+    "verified_signatures": 133
+  },
+  "lookup_misses": 124,
+  "raw_receipts": [
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-output-cache-signatures-independent-8dc335c.W0TzppvA/replayed-verification.json",
+      "sha256": "5fc7f067962f746feaad317c1a3121205b60aa46d1d65fbd5ad93478f90931f1"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-output-cache-signatures-independent-8dc335c.W0TzppvA/replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-output-cache-signatures-independent-8dc335c.W0TzppvA/independent-crypto-refs.json",
+      "sha256": "d6402274097dd40fd501679c7d8f0d3b6d8d5d89e84af25b64425aa3468bcf95"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-output-cache-signatures-independent-8dc335c.W0TzppvA/independent.log",
+      "sha256": "39c719027fb8855a1b8a9adfbdc57c0e28436a24c330d3e233d0058586df0ac0"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-output-cache-signatures-independent-8dc335c.W0TzppvA/controls.json",
+      "sha256": "8c4add8939f259532b8024ce66ce8e7c3e9e5dac591f6669dffd16331d85f215"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-output-cache-signatures-independent-8dc335c.W0TzppvA/controls.log",
+      "sha256": "80e6edd59542618976f8a2dffa331f1b13fbb8b8043ab1283b6a275327461614"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-output-cache-signatures-independent-8dc335c.W0TzppvA/independent.py",
+      "sha256": "5e5cd7d085e842220326946013c6129ff67f4d080ca82ef128fb2026d2bf7ca1"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-output-cache-signatures-independent-8dc335c.W0TzppvA/controls.py",
+      "sha256": "46517bed13c891fbdf22c2c069100098dd766992f7d612ea5d246db77370463a"
+    },
+    {
+      "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-pg-output-cache-signatures-independent-8dc335c.W0TzppvA/fixtures/truncated gzip CLI diagnostic.stderr",
+      "sha256": "eb61f73539f9f36fb7175fc32a6444beb48548adcab5a289b22e26964b0de948"
+    }
+  ],
+  "replayed_byte_identical": true,
+  "replayed_report_sha256": "5fc7f067962f746feaad317c1a3121205b60aa46d1d65fbd5ad93478f90931f1",
+  "revision": "8dc335c7d36c8c55c7856974df296c0974e90aaf",
+  "scope": "P0-05-postgres-output-cache-signatures",
+  "scope_limit": "Offline Ed25519 verification of exact retained signed path metadata and the original registered references. No fresh network, compressed NAR payload verification, build attribution, notice/license attribution, OCI publisher identity or repository changes.",
+  "verdict": "GREEN",
+  "verifier_sha256": "a34547458b11cb8f0021e3a42f7427ce4fc1c7c759c54133547e69f84af58d0b"
+}

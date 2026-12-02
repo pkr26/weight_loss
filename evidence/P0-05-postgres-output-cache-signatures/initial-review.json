@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "active_paths": 62,
+    "additional_control_signature_count": 2,
+    "authenticated_registry_paths": 125,
+    "branch_controls": {
+      "changed_archive_reference_claim": "Archived cache response does not replay",
+      "changed_registry_reference_set": "equality_false",
+      "reordered_archive_rows": "Cache response belongs to a different request",
+      "reordered_checker_receipt": "CryptoKit signature result inventory differs"
+    },
+    "exact_descriptor_fingerprints": 130,
+    "exact_offline_replay_byte_match": true,
+    "git_diff_check_clean": true,
+    "http_misses": 124,
+    "independent_verification_counts": {
+      "negative": 10,
+      "positive": 133
+    },
+    "locked_db_sha256": "130c25ceb428e0a66a8b865684f6f03a0a465ce759aaee783ff1425345309fc3",
+    "registry_edges": 45462,
+    "registry_rows": 6677,
+    "registry_signature_count_by_origin": {
+      "nixos": 125,
+      "supabase": 6
+    },
+    "signed_reference_cases": {
+      "empty": 68,
+      "omitted_field": 19,
+      "self": 44
+    }
+  },
+  "component": "P0-05-postgres-output-cache-signatures",
+  "evidence_scope": [
+    "Offline archived descriptor and exact SQLite registry evidence.",
+    "Ed25519 proof covers store path, NAR hash, size and references including the legacy omitted reference lists that sign as empty.",
+    "Published recipe hints, compressed object bytes, source attribution and OCI identity are separate."
+  ],
+  "findings": [
+    {
+      "detail": "The archived survey is expanded without a pre-decode bound before the raw evidence digest is checked. Removing three bytes from the exact retained gzip trailer produces an uncaught EOFError and a traceback instead of the evidence diagnostic. Real archived positive/negative results match exactly.",
+      "file": "evidence/P0-05-postgres-output-cache-signatures/verify.py",
+      "fixture_stderr": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-output-cache-signatures-review.3EoYoJ57/truncated-archive-case/stderr.txt",
+      "fixture_stdout_empty": true,
+      "lines": [
+        179,
+        180,
+        205
+      ]
+    }
+  ],
+  "git_tree": "17494363f9cdc6d985c488f03b8809061fd459ed",
+  "offline_replay_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-postgres-output-cache-signatures-review.3EoYoJ57/replay.json",
+  "reviewed_at_utc": "2026-12-02T03:28:09.533920+00:00",
+  "revision": "887e5c949b0e3c3aff9de019a44e036255208871",
+  "role": "independent_code_review",
+  "sha256": {
+    "independent-checks.json": "7471dac0c0c6e931208433255ff77d9be2490103b9700c8ca968493496bddceb",
+    "independent-checks.py": "40f29e75b0405b185e75320e422680742efa04008046ab576ddefd40a2232952",
+    "independent-signature-checks.json": "234812736536fcdd26b1545e763e0eaf46af65678f3583dfe0a6ee554412c9f4",
+    "independent-signatures.swift": "a8e2c3587831f9bb0c20c88d37813daebe1a77f16c01235a19c8830dd9a3f149",
+    "truncated-archive-case/stderr.txt": "9a3264ae5add43a0bc1512931bc3c51a300f38f5f843945cbdfd16247e76a6eb",
+    "verification.json": "5fc7f067962f746feaad317c1a3121205b60aa46d1d65fbd5ad93478f90931f1",
+    "verify.py": "f1c8c737d6b487c813e3cfa896d1a92711db15522e40f84b1a6c7ced14c76750"
+  },
+  "verdict": "RED"
+}
