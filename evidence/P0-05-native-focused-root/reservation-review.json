@@ -1,0 +1,54 @@
+{
+  "base_revision": "7ab60776db5306d1dc70ea40d85b39b8e35e9c7a",
+  "bindings": {
+    "concurrency-control.py": "f810c0cc071005e528e847c589b749ccab1ff2e21629181f2b47db3736fb0eaf",
+    "dry-positive.stdout": "ebef4dc0d1aef17c14bcdb9666ff492e2eca98dab802cfd5d2dfe71581528454",
+    "evidence/P0-05-native-focused-root/capture.py": "2fa6294c3c0e08dfb2df4792e47b4a17a1d986b73f39a765721a7efedc709d1e",
+    "evidence/P0-05-native-focused-root/launch.sh": "fc0d6c2303a4c14a92652845e87e856da042bad96e929d60457358e2b0369467",
+    "original-seed-readonly.json": "c89d88795a2eb2128af0a5b2a548aacb64981de6ed48438a40b9729c51bf2f90",
+    "synthetic-concurrent-launch.json": "d4bae365c75af9fd2c63ac85eee3763414c4d487b86a8793486ecb7eb5d831f4"
+  },
+  "checks": [
+    "Exact Git diff contains only reservation mkdir and owner PID write. The previously verified shell guards and capture input remain byte-identical aside from these additions.",
+    "Exact committed shell syntax and prepared read-only dry check succeeded, including pinned engine, all input hashes, plan compatibility and single available Shutdown seed.",
+    "Deterministic private scratch control synchronizes both exact launchers after their read-only checks and script comparison. Only the winner performs mock boot and later mock cleanup after the boot failure. The loser reports an existing ownership directory and never tries cleanup.",
+    "Preserved the 7ab6077 failure receipt and its 20 regular output collision, three dangling alias and complete/incomplete capture controls. The ownership change touches none of those paths."
+  ],
+  "closure": {
+    "actual_campaign_started": false,
+    "actual_device_touched": false,
+    "actual_preflight_exit": 0,
+    "admitted_mutant_outcomes": 0,
+    "original_seed": [
+      {
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17e",
+        "isAvailable": true,
+        "name": "P0 Focused Root vZoO45bz",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+        "state": "Shutdown",
+        "udid": "B67FE8EA-2C6A-4BF3-926F-1E979F0DF438"
+      }
+    ],
+    "phase_score": null
+  },
+  "exact_revision": "460b1f124060a259a68310f91b83574aa5b2d569",
+  "findings": [],
+  "frozen_source_prerequisite": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-review.PLXWlxTJ/positive-reconciliation.json",
+    "sha256": "07c5ca7df3c4b0023c774b1a9febd9ed20e0d3df96b64f70df2eb876417339ee"
+  },
+  "previous_exact_red": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-code-review-v4.HqlXAbQD/review.json",
+    "sha256": "91e664cfb9c531cb74899649639a6cf399d1e075dc6df3e7cd4739dd9acee779"
+  },
+  "resolved_finding": "Atomic mode-0700 mkdir claims the exact campaign directory before the EXIT cleanup trap. A competing invocation exits before the trap and device operations. Winner stores its own PID and retains the directory as provenance.",
+  "role": "independent code reviewer",
+  "scope": [
+    "evidence/P0-05-native-focused-root",
+    "docs/tasks/P0-05-native-focused-root.md",
+    "docs/status.json",
+    "docs/backlog.json"
+  ],
+  "scope_limit": "Exact preflight on its approved prepared campaign directory. No claim about actual clean stock Xcode result or focused mutant behavior before execution.",
+  "verdict": "GREEN"
+}

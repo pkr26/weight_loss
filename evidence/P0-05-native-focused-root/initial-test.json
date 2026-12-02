@@ -1,0 +1,197 @@
+{
+  "actual_fresh_config_and_scoped_verify_match": true,
+  "actual_fresh_full_plan_matches": true,
+  "actual_read_only_check_exit": 0,
+  "agent": "/root/native_audit",
+  "app_builds": 0,
+  "blocker_and_phase_preserved": true,
+  "controls": {
+    "changed_config": {
+      "events": [],
+      "exit": 1,
+      "stderr": "shasum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    "changed_manifest": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "changed_plan": {
+      "events": [],
+      "exit": 1,
+      "stderr": "shasum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    "changed_source": {
+      "events": [],
+      "exit": 1,
+      "stderr": "shasum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    "config_link_same_bytes": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    "dangling_report_alias_launch": {
+      "events": [
+        "simctl list devices -j",
+        "simctl boot B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl list devices -j"
+      ],
+      "exit": 93,
+      "stderr": ""
+    },
+    "dangling_start_alias_launch": {
+      "events": [
+        "simctl list devices -j",
+        "simctl boot B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl list devices -j"
+      ],
+      "exit": 93,
+      "stderr": ""
+    },
+    "existing_report_launch": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_terminal_marker_launch": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "manifest_link_same_bytes": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    "mock_valid_read_only": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    "navigation_source_link": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "plan_link_same_bytes": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    "seed_mock_already_booted": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  },
+  "device_read_only": {
+    "build": "24B8117",
+    "model": "iPhone 17e",
+    "state": "Shutdown",
+    "udid": "B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+    "version": "27.2"
+  },
+  "findings": [
+    "config_link_same_bytes",
+    "plan_link_same_bytes",
+    "manifest_link_same_bytes",
+    "seed_mock_already_booted",
+    "dangling_report_alias_launch",
+    "dangling_start_alias_launch"
+  ],
+  "git_launch_input_sha256": "6b8d12f3b9527fd38412e8613f72b54997889456f5197467661d587c524007b2",
+  "git_launch_script_sha256": "e1dc3039edc685fd1a427c72d7ab642f1c0cc775f6abf022406063134cf8d4d6",
+  "mutantkit_runs": 0,
+  "native_source": {
+    "byte_range": [
+      10434,
+      10436
+    ],
+    "configured_selector": "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testRootFocusRequestsFollowTheSheetAndReviewLifecycle",
+    "full_exact_sealed_points": 67,
+    "git_revision": "20575840daedb99fd160d3f7749888261ead332a",
+    "mutant": "mut_0e2a98617af84ca9",
+    "plan_id": "plan_4ff6f3e99b438b1b",
+    "previous_outcomes": [
+      "infrastructureFailure",
+      "flaky"
+    ],
+    "selector_source_routes": {
+      "AppleBuildAdapters/XcodeBuildAdapter+TestSelection.swift": {
+        "return try await runTests(": [
+          45
+        ]
+      },
+      "AppleBuildAdapters/XcodeBuildAdapter.swift": {
+        "arguments.append(contentsOf: extraArguments)": [
+          409
+        ],
+        "extraArguments: configuration.tests.extraArguments,": [
+          800
+        ],
+        "invocationService.runSingle(": [
+          804
+        ],
+        "label: \"baseline\",": [
+          517
+        ]
+      },
+      "MutationExecution/MutationConfirmationCoordinator+BaselineControl.swift": {
+        "run = try await runMutantTests(": [
+          56
+        ]
+      },
+      "MutationExecution/MutationConfirmationCoordinator.swift": {
+        "confirmingRun = try await runMutantTests(": [
+          233,
+          316,
+          429
+        ],
+        "test.runMutant(": [
+          133
+        ]
+      },
+      "MutationExecution/MutationRunner+Baseline.swift": {
+        "await test.runBaseline(": [
+          85
+        ]
+      },
+      "MutationExecution/MutationRunner+Mutants.swift": {
+        "await confirmationCoordinator.runMutantTests(": [
+          113
+        ]
+      }
+    },
+    "skipped": 0,
+    "source_archive_sha256": "0f323e77f701d5640ea4142596ecc02c0a0acab977623b7119c96405326d8844",
+    "source_members": 22,
+    "tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d"
+  },
+  "no_outcomes_admitted": true,
+  "original_run_writes": false,
+  "revision": "d16dd7cc153f0e66e39095cbe67735c36a553795",
+  "role": "independent tester",
+  "scope": "P0-05 focused root preflight only",
+  "simulator_boots": 0,
+  "verdict": "RED",
+  "workspace_writes": false
+}

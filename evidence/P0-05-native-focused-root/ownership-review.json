@@ -1,0 +1,68 @@
+{
+  "actual_simulator_launched": false,
+  "admitted_mutant_outcomes": 0,
+  "bindings": {
+    "capture-controls.json": "414be36c43a6cab9a02eb98bad7ef8629ba69fd2e991ad3c48abaf3d7dc8b66c",
+    "capture-controls.py": "d71a8e48d1d5afe437c6b2b4e8e5b1f13231f532a545882720edb068e67799fb",
+    "dry-positive.stdout": "ebef4dc0d1aef17c14bcdb9666ff492e2eca98dab802cfd5d2dfe71581528454",
+    "evidence/P0-05-native-focused-root/capture.py": "2fa6294c3c0e08dfb2df4792e47b4a17a1d986b73f39a765721a7efedc709d1e",
+    "evidence/P0-05-native-focused-root/launch.sh": "bcceeb41a8a1655e67453ebd395be2916342e8220df18afdd450caef1b305e20",
+    "negative-launch-controls.json": "081272931945f2c370a0b4ad745d7df8025e71bfbb5de963d1811b49f584a85f",
+    "synthetic-concurrent-launch.json": "2e08a7730c6e4c82368b2d69e57a96979ad77654af9bb4ee98a27beb00725955"
+  },
+  "exact_revision": "7ab60776db5306d1dc70ea40d85b39b8e35e9c7a",
+  "finding": {
+    "exact_anchor": "evidence/P0-05-native-focused-root/launch.sh from the output scan through the EXIT trap and seed-boot redirection",
+    "remedy": "Acquire an atomic per-run ownership reservation before arming cleanup. Only the winner may modify or clean the seed; a competing attempt exits without cleanup.",
+    "reproduced": "The same exact script ran twice against one private synthetic work directory. Both passed dry preconditions and exact cmp, and one won the seed-boot.log creation. The second lost that noclobber race and reached its cleanup trap, issuing mocked shutdown and delete before the first mocked boot finished. No real simulator or campaign was involved.",
+    "title": "Concurrent launcher entry can clean up a device while the invocation that won the write race is booting it."
+  },
+  "original_frozen_revision": "20575840daedb99fd160d3f7749888261ead332a",
+  "phase_score": null,
+  "previous_review": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-code-review-v3.M06GP6hN/review.json",
+    "sha256": "147b378f22905e92dd085964a7553ba2fa39852c0ddfbdbcf4b581ebbeae7015"
+  },
+  "role": "independent code reviewer",
+  "scope": [
+    "evidence/P0-05-native-focused-root",
+    "docs/tasks/P0-05-native-focused-root.md",
+    "docs/status.json",
+    "docs/backlog.json"
+  ],
+  "scope_limit": "Review and private-scratch synthetic controls only. Existing prepared owned simulator untouched. No actual Xcode build or campaign ran.",
+  "source_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "verdict": "RED",
+  "verified_previous_fixes": {
+    "actual_positive_dry_check_exit": 0,
+    "all_existing_outputs_rejected": 20,
+    "dangling_output_controls_rejected": 3,
+    "synthetic_stock_capture": {
+      "already_reserved": {
+        "accepted": false,
+        "diagnostic": "[Errno 17] File exists",
+        "published": false
+      },
+      "complete": {
+        "accepted": true,
+        "clean_products_size": 6,
+        "published": true
+      },
+      "dangling_terminal": {
+        "accepted": false,
+        "diagnostic": "The completed stock baseline was not observed before engine closure",
+        "published": false
+      },
+      "missing_test_binary": {
+        "accepted": false,
+        "diagnostic": "Expected regular file",
+        "published": false
+      },
+      "missing_xctestrun": {
+        "accepted": false,
+        "diagnostic": "Expected regular file",
+        "published": false
+      }
+    }
+  }
+}

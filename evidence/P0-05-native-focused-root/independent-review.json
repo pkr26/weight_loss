@@ -1,0 +1,37 @@
+{
+  "actual_campaign_started": false,
+  "admitted_mutant_outcomes": 0,
+  "base_revision": "460b1f124060a259a68310f91b83574aa5b2d569",
+  "bindings": {
+    "dry_stderr_sha256": {
+      "directory": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dry-positive": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dry_stdout_sha256": {
+      "directory": "ebef4dc0d1aef17c14bcdb9666ff492e2eca98dab802cfd5d2dfe71581528454",
+      "dry-positive": "ebef4dc0d1aef17c14bcdb9666ff492e2eca98dab802cfd5d2dfe71581528454",
+      "file": "ebef4dc0d1aef17c14bcdb9666ff492e2eca98dab802cfd5d2dfe71581528454"
+    },
+    "exact_launcher_sha256": "dc6d9615b005b3c492c31f37030738519463ccf339ceecde6853aa3df6261530",
+    "unchanged_capture_sha256": "2fa6294c3c0e08dfb2df4792e47b4a17a1d986b73f39a765721a7efedc709d1e"
+  },
+  "dry_check_exit": {
+    "directory": 1,
+    "dry-positive": 0,
+    "file": 1
+  },
+  "exact_revision": "5d034db2a4be5a98ef3273ea8f81d74f15013d68",
+  "findings": [],
+  "phase_score": null,
+  "previous_exact_green": {
+    "path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-code-review-v5.qfB1wY7T/review.json",
+    "sha256": "30b14a4c634687a9303234dcf318d06b2213fb6f2d9d453e03db866c2230ce90"
+  },
+  "regular_file_and_directory_markers_preserved": true,
+  "role": "independent code reviewer",
+  "scope": "evidence/P0-05-native-focused-root/launch.sh owner addition to existing output freshness list",
+  "scope_limit": "Exact preflight only. Device inventory read and no simulator command changed device state.",
+  "static_delta": "One line adds launch-owner to the existing set of paths that must be absent. The atomic ownership acquisition, cleanup, source pinning, and baseline capture logic are unchanged.",
+  "verdict": "GREEN"
+}

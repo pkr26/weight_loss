@@ -1,0 +1,157 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "/root/native_audit",
+  "app_builds": 0,
+  "checks": {
+    "expected_concurrency_fix_verified": true,
+    "independent_prior_controls_evidence_sha256": "dbe01513351dc64f2ca1a7f6758f7352c8fe49af40ac8435b65588b7baa0981b",
+    "mock_concurrency_and_freshness": {
+      "occupied_owner_cases": {
+        "dangling-symlink": {
+          "actual_launch": {
+            "events": [],
+            "exit": 1,
+            "pid": 50763,
+            "stderr": ""
+          },
+          "dry_check": {
+            "events": [],
+            "exit": 1,
+            "pid": 50769,
+            "stderr": ""
+          }
+        },
+        "directory": {
+          "actual_launch": {
+            "events": [
+              "simctl list devices -j"
+            ],
+            "exit": 1,
+            "pid": 50617,
+            "stderr": "mkdir: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/occupied-directory/launch-owner: File exists"
+          },
+          "dry_check": {
+            "events": [
+              "simctl list devices -j"
+            ],
+            "exit": 0,
+            "pid": 50655,
+            "stderr": ""
+          }
+        },
+        "file": {
+          "actual_launch": {
+            "events": [
+              "simctl list devices -j"
+            ],
+            "exit": 1,
+            "pid": 50690,
+            "stderr": "mkdir: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/occupied-file/launch-owner: File exists"
+          },
+          "dry_check": {
+            "events": [
+              "simctl list devices -j"
+            ],
+            "exit": 0,
+            "pid": 50728,
+            "stderr": ""
+          }
+        }
+      },
+      "races": {
+        "current": {
+          "cleanup_exit": "0",
+          "loser": "two",
+          "owner_pid": "50530",
+          "roles": {
+            "one": {
+              "events": [
+                "simctl list devices -j",
+                "simctl boot B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+                "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+                "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+                "simctl list devices -j"
+              ],
+              "exit": 93,
+              "pid": 50530,
+              "stderr": ""
+            },
+            "two": {
+              "events": [
+                "simctl list devices -j"
+              ],
+              "exit": 1,
+              "pid": 50529,
+              "stderr": "mkdir: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/current/launch-owner: File exists"
+            }
+          },
+          "winner": "one"
+        },
+        "previous": {
+          "cleanup_exit": "0",
+          "loser": "one",
+          "owner_pid": null,
+          "roles": {
+            "one": {
+              "events": [
+                "simctl list devices -j",
+                "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+                "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+                "simctl list devices -j"
+              ],
+              "exit": 1,
+              "pid": 50438,
+              "stderr": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/previous/launch.sh: line 62: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/previous/seed-boot.log: cannot overwrite existing file"
+            },
+            "two": {
+              "events": [
+                "simctl list devices -j",
+                "simctl boot B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+                "simctl list devices -j"
+              ],
+              "exit": 1,
+              "pid": 50437,
+              "stderr": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/previous/launch.sh: line 52: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/previous/seed-shutdown.log: cannot overwrite existing file\n/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/previous/launch.sh: line 53: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/previous/seed-delete.log: cannot overwrite existing file\n/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/previous/launch.sh: line 55: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/previous/remaining-owned-device.json: cannot overwrite existing file\n/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-460b1f1.WXZVJW2E/concurrency/previous/launch.sh: line 57: 1: cannot overwrite existing file"
+            }
+          },
+          "winner": "two"
+        }
+      }
+    },
+    "mock_concurrency_and_freshness_sha256": "720d98e32961278fbc73f234b4076aa2a2c8c4f47020bdb75ae7c110d3097dbf",
+    "original_dry_check_exit": 0,
+    "two_insertions_only": true,
+    "unchanged_prior_capture_rejections": 15,
+    "unchanged_prior_launcher_negative_count": 34,
+    "unmodified_real_seed": {
+      "dataPath": "/Users/tim/Library/Developer/CoreSimulator/Devices/B67FE8EA-2C6A-4BF3-926F-1E979F0DF438/data",
+      "dataPathSize": 18337792,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17e",
+      "isAvailable": true,
+      "logPath": "/Users/tim/Library/Logs/CoreSimulator/B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+      "name": "P0 Focused Root vZoO45bz",
+      "state": "Shutdown",
+      "udid": "B67FE8EA-2C6A-4BF3-926F-1E979F0DF438"
+    }
+  },
+  "findings": [
+    {
+      "controlled_inputs": [
+        "directory",
+        "file"
+      ],
+      "description": "The dry run exits 0 if a regular file or directory already occupies launch-owner. The actual launch safely exits 1 before mutating commands on the same two inputs.",
+      "scope": "dry check freshness"
+    }
+  ],
+  "launch_sha256": "fc0d6c2303a4c14a92652845e87e856da042bad96e929d60457358e2b0369467",
+  "mutation_engine_runs": 0,
+  "original_run_writes": false,
+  "phase_score": null,
+  "repo_writes": false,
+  "revision": "460b1f124060a259a68310f91b83574aa5b2d569",
+  "role": "independent tester",
+  "scope": "focused root launcher atomic-owner preflight only",
+  "simulator_changes": 0,
+  "verdict": "RED"
+}

@@ -32,3 +32,11 @@ The launcher treats a failed capture as an incomplete invocation.
 The primary mutant bundle is retained by MutantKit. Repeat and control
 commands and results are retained as sealed typed observations.
 [Stock capture](capture.py)
+
+Independent code review and testing were both green on exact preflight
+revision `5d034db2a4be5a98ef3273ea8f81d74f15013d68`. The tests include
+private input, capture and concurrent-launch controls. The capture
+fixture uses genuine earlier archived files with a synthetic
+one-method export. These checks supply no live focused result.
+[Final review](independent-review.json) · [Final test](independent-test.json) ·
+[Initial review](initial-review.json) · [Initial test](initial-test.json)

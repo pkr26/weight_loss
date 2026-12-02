@@ -1,0 +1,50 @@
+{
+  "actual_launch_or_device_test_performed": false,
+  "actual_read_only_dry_run": "Independent rerun after helper revision changed rejected at exact capture hash pin, as expected. Original reviewer supplied an earlier passing dry check while helper bytes matched.",
+  "admitted_mutant_outcomes": 0,
+  "bindings": {
+    "capture-controls.json": "58e4d849ad423bd457d44f2ae56b480497907bd7bc276fe4d83251a6e507569a",
+    "evidence/P0-05-native-focused-root/capture.py": "d16a33dc28a1f31932864ad0df229f2b2dfe28b1c3a8889d09c802ed6bc980df",
+    "evidence/P0-05-native-focused-root/launch.sh": "d7da72d4955ea99f5ce3ea82f4c201eda9896df4c8acd6baf339e286586be48c"
+  },
+  "exact_revision": "93728a90c18561fd5dee82c066036dd4e724bc96",
+  "findings": [
+    {
+      "evidence": "The failing file-existence test was the left command of a Bash AND list inside a for loop, so set -e did not halt when a regular prior output existed.",
+      "summary": "Output checks may skip errexit"
+    },
+    {
+      "evidence": "Both synthetic missing .xctestrun and missing XCTest binary admitted and published stock capture because retain_tree validated only nonempty copies.",
+      "summary": "Incomplete pristine product set passes capture"
+    }
+  ],
+  "phase_score": null,
+  "prior_review_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-review.PLXWlxTJ/review.json",
+  "prior_review_sha256": "936636f08b53f335a28b1354d732cefd9b05012fdde18e5e7056230ac2cd93cb",
+  "role": "independent code reviewer",
+  "scope": [
+    "evidence/P0-05-native-focused-root",
+    "docs/tasks/P0-05-native-focused-root.md",
+    "docs/status.json",
+    "docs/backlog.json"
+  ],
+  "scope_limit": "Only existing source and prepared device inventory were read. Synthetic process and XCTest controls run in private scratch. No actual campaign or simulator boot.",
+  "synthetic_capture_results": {
+    "complete": {
+      "accepted": true,
+      "clean_products_size": 6,
+      "published": true
+    },
+    "missing_test_binary": {
+      "accepted": true,
+      "clean_products_size": 5,
+      "published": true
+    },
+    "missing_xctestrun": {
+      "accepted": true,
+      "clean_products_size": 5,
+      "published": true
+    }
+  },
+  "verdict": "RED"
+}

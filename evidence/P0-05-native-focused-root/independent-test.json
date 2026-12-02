@@ -1,0 +1,92 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "/root/native_audit",
+  "app_builds": 0,
+  "checks": {
+    "full_points_verified_by_bound_prior_suite": 67,
+    "guard_modes_verified": [
+      "--check",
+      "launch"
+    ],
+    "native_files_verified_by_bound_prior_suite": 22,
+    "occupied_owner_controls": {
+      "dangling-symlink": {
+        "actual_launch": {
+          "events": [],
+          "exit": 1,
+          "pid": 51210,
+          "stderr": ""
+        },
+        "dry_check": {
+          "events": [],
+          "exit": 1,
+          "pid": 51216,
+          "stderr": ""
+        }
+      },
+      "directory": {
+        "actual_launch": {
+          "events": [
+            "simctl list devices -j"
+          ],
+          "exit": 1,
+          "pid": 51070,
+          "stderr": ""
+        },
+        "dry_check": {
+          "events": [
+            "simctl list devices -j"
+          ],
+          "exit": 1,
+          "pid": 51105,
+          "stderr": ""
+        }
+      },
+      "file": {
+        "actual_launch": {
+          "events": [
+            "simctl list devices -j"
+          ],
+          "exit": 1,
+          "pid": 51140,
+          "stderr": ""
+        },
+        "dry_check": {
+          "events": [
+            "simctl list devices -j"
+          ],
+          "exit": 1,
+          "pid": 51175,
+          "stderr": ""
+        }
+      }
+    },
+    "prior_owner_race_and_dry_mismatch_test_receipt_sha256": "575ccbccf33121efbc3a33e65711e6010c78146a47b8e0da87967d2df744eae6",
+    "real_dry_check_exit": 0,
+    "reused_unchanged_owner_reservation_and_cleanup_checks": "720d98e32961278fbc73f234b4076aa2a2c8c4f47020bdb75ae7c110d3097dbf",
+    "reused_unchanged_prior_capture_and_source_checks": "dbe01513351dc64f2ca1a7f6758f7352c8fe49af40ac8435b65588b7baa0981b",
+    "single_line_guard_change_only": true,
+    "unchanged_prior_capture_rejections": 15,
+    "unchanged_prior_launcher_negative_count": 34,
+    "unmodified_real_seed": {
+      "dataPath": "/Users/tim/Library/Developer/CoreSimulator/Devices/B67FE8EA-2C6A-4BF3-926F-1E979F0DF438/data",
+      "dataPathSize": 18337792,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17e",
+      "isAvailable": true,
+      "logPath": "/Users/tim/Library/Logs/CoreSimulator/B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+      "name": "P0 Focused Root vZoO45bz",
+      "state": "Shutdown",
+      "udid": "B67FE8EA-2C6A-4BF3-926F-1E979F0DF438"
+    }
+  },
+  "launch_sha256": "dc6d9615b005b3c492c31f37030738519463ccf339ceecde6853aa3df6261530",
+  "mutation_engine_runs": 0,
+  "original_run_writes": false,
+  "phase_score": null,
+  "repo_writes": false,
+  "revision": "5d034db2a4be5a98ef3273ea8f81d74f15013d68",
+  "role": "independent tester",
+  "scope": "focused root atomic launch ownership and dry readiness",
+  "simulator_changes": 0,
+  "verdict": "GREEN"
+}

@@ -1,0 +1,51 @@
+{
+  "actual_launch_or_device_test_performed": false,
+  "actual_read_only_dry_run": {
+    "dry-positive": 0,
+    "invocation-input-verification.txt": 0,
+    "results.json": 1,
+    "seed-boot.log": 0
+  },
+  "admitted_mutant_outcomes": 0,
+  "bindings": {
+    "capture-controls.json": "c4a0fc352aee5c4014323c13f08d2b4308cdd54ee6b0220c631025380fc661ac",
+    "evidence/P0-05-native-focused-root/capture.py": "739033aaada0b8f54aa849de155751e66b425e1b485139066b4de1b3d4860479",
+    "evidence/P0-05-native-focused-root/launch.sh": "92be1d22d5af3666e5d7e42b4a98f551ffaff129d3b2514112d3ebf666b25902"
+  },
+  "exact_revision": "0f2bbf70787171b81066478bb4ba4557ff1b0e90",
+  "findings": [
+    {
+      "evidence": "Exact full scratch dry check returned success with a regular seed-boot.log and separately invocation-input-verification.txt. A real launch arms cleanup before those noclobber errors, so its owned seed can be deleted before the engine begins.",
+      "summary": "Preflight accepts existing launcher output files omitted from guard list"
+    }
+  ],
+  "phase_score": null,
+  "prior_review_path": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-code-review-v2.p1UikO5d/review.json",
+  "prior_review_sha256": "3c6d4f912d724406cd05f4360905922041d82dd4d5b7f0c31acd92b91ddc3ebf",
+  "role": "independent code reviewer",
+  "scope": [
+    "evidence/P0-05-native-focused-root",
+    "docs/tasks/P0-05-native-focused-root.md",
+    "docs/status.json",
+    "docs/backlog.json"
+  ],
+  "scope_limit": "Only existing source and prepared device inventory were read. Synthetic process and XCTest controls run in private scratch. No actual campaign or simulator boot.",
+  "synthetic_capture_results": {
+    "complete": {
+      "accepted": true,
+      "clean_products_size": 6,
+      "published": true
+    },
+    "missing_test_binary": {
+      "accepted": false,
+      "diagnostic": "Expected regular file",
+      "published": false
+    },
+    "missing_xctestrun": {
+      "accepted": false,
+      "diagnostic": "Expected regular file",
+      "published": false
+    }
+  },
+  "verdict": "RED"
+}

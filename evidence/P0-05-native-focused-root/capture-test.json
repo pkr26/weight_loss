@@ -1,0 +1,144 @@
+{
+  "admitted_outcomes": 0,
+  "agent": "/root/native_audit",
+  "capture_sha256": "d16a33dc28a1f31932864ad0df229f2b2dfe28b1c3a8889d09c802ed6bc980df",
+  "controls": {
+    "changed_config": {
+      "events": [],
+      "exit": 1,
+      "stderr": "shasum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    "changed_manifest": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "changed_plan": {
+      "events": [],
+      "exit": 1,
+      "stderr": "shasum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    "changed_source": {
+      "events": [],
+      "exit": 1,
+      "stderr": "shasum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    "config_link_same_bytes": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "dangling_report_alias_launch": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "dangling_start_alias_launch": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_raw_mutation_log": {
+      "events": [
+        "simctl list devices -j",
+        "simctl boot B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl list devices -j"
+      ],
+      "exit": 93,
+      "stderr": ""
+    },
+    "existing_report_launch": {
+      "events": [
+        "simctl list devices -j",
+        "simctl boot B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl list devices -j"
+      ],
+      "exit": 93,
+      "stderr": ""
+    },
+    "existing_seed_boot_log": {
+      "events": [
+        "simctl list devices -j",
+        "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-93728a9.PeEWjVJS/controls/existing-seed-boot-log/launch.sh: line 59: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-93728a9.PeEWjVJS/controls/existing-seed-boot-log/seed-boot.log: cannot overwrite existing file\n"
+    },
+    "existing_terminal_marker_launch": {
+      "events": [
+        "simctl list devices -j",
+        "simctl boot B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl list devices -j"
+      ],
+      "exit": 93,
+      "stderr": ""
+    },
+    "manifest_link_same_bytes": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "mock_valid_read_only": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    "navigation_source_link": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "normal_stub_boundary": {
+      "events": [
+        "simctl list devices -j",
+        "simctl boot B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl list devices -j"
+      ],
+      "exit": 93,
+      "stderr": ""
+    },
+    "plan_link_same_bytes": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "seed_mock_already_booted": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    }
+  },
+  "findings": {
+    "existing_seed_boot_log_reaches_mock_delete_without_mock_boot": "existing_seed_boot_log",
+    "regular_existing_artifacts_reach_mock_boot_before_rejection": [
+      "existing_report_launch",
+      "existing_terminal_marker_launch",
+      "existing_raw_mutation_log"
+    ]
+  },
+  "fresh_real_check_exit": 0,
+  "launch_sha256": "d7da72d4955ea99f5ce3ea82f4c201eda9896df4c8acd6baf339e286586be48c",
+  "owned_run_writes": false,
+  "phase_score": null,
+  "repo_writes": false,
+  "revision": "93728a90c18561fd5dee82c066036dd4e724bc96",
+  "role": "independent tester",
+  "scope": "P0 focused root preflight exact intermediate",
+  "simulator_mutations": 0,
+  "verdict": "RED",
+  "verified_unchanged_parent_input_inventory_sha256": "59b7defd7490fa01b3b127a3135800f0ddb051d2a8241469c7ea23fe07303ec6"
+}

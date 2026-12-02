@@ -1,0 +1,478 @@
+{
+  "actual_fresh_config_and_scoped_verify_match": true,
+  "actual_fresh_full_plan_matches": true,
+  "actual_read_only_check_exit": 0,
+  "agent": "/root/native_audit",
+  "app_builds": 0,
+  "blocker_and_phase_preserved": true,
+  "device_read_only": {
+    "build": "24B8117",
+    "model": "iPhone 17e",
+    "state": "Shutdown",
+    "udid": "B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+    "version": "27.2"
+  },
+  "findings": [],
+  "git_launch_input_sha256": "6b8d12f3b9527fd38412e8613f72b54997889456f5197467661d587c524007b2",
+  "git_launch_script_sha256": "bcceeb41a8a1655e67453ebd395be2916342e8220df18afdd450caef1b305e20",
+  "launch_controls": {
+    "changed_config": {
+      "events": [],
+      "exit": 1,
+      "stderr": "shasum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    "changed_manifest": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "changed_plan": {
+      "events": [],
+      "exit": 1,
+      "stderr": "shasum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    "changed_source": {
+      "events": [],
+      "exit": 1,
+      "stderr": "shasum: WARNING: 1 computed checksum did NOT match\n"
+    },
+    "config_link_same_bytes": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "dangling_report_alias_launch": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "dangling_start_alias_launch": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_campaign_log": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_capture_exit_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_capture_stderr": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_capture_stdout": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_cleanup_exit_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_engine_pid_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_exit_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_exited_at_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_invocation_input_verification_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_raw_mutation_log": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_remaining_owned_device_json": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_report_launch": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_results_json": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_seed_appearance_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_seed_boot_log": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_seed_bootstatus_log": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_seed_delete_log": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_seed_shutdown_log": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_seed_text_size_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_started_at_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_stock_retained": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_terminal_marker_launch": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "existing_wrapper_pid_txt": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    },
+    "manifest_link_same_bytes": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "mock_valid_read_only": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    "navigation_source_link": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "normal_stub_boundary": {
+      "events": [
+        "simctl list devices -j",
+        "simctl boot B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl shutdown B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl delete B67FE8EA-2C6A-4BF3-926F-1E979F0DF438",
+        "simctl list devices -j"
+      ],
+      "exit": 93,
+      "stderr": ""
+    },
+    "plan_link_same_bytes": {
+      "events": [],
+      "exit": 1,
+      "stderr": ""
+    },
+    "seed_mock_already_booted": {
+      "events": [
+        "simctl list devices -j"
+      ],
+      "exit": 1,
+      "stderr": ""
+    }
+  },
+  "mutantkit_runs": 0,
+  "native_source": {
+    "byte_range": [
+      10434,
+      10436
+    ],
+    "configured_selector": "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testRootFocusRequestsFollowTheSheetAndReviewLifecycle",
+    "full_exact_sealed_points": 67,
+    "git_revision": "20575840daedb99fd160d3f7749888261ead332a",
+    "mutant": "mut_0e2a98617af84ca9",
+    "plan_id": "plan_4ff6f3e99b438b1b",
+    "previous_outcomes": [
+      "infrastructureFailure",
+      "flaky"
+    ],
+    "selector_source_routes": {
+      "AppleBuildAdapters/XcodeBuildAdapter+TestSelection.swift": {
+        "return try await runTests(": [
+          45
+        ]
+      },
+      "AppleBuildAdapters/XcodeBuildAdapter.swift": {
+        "arguments.append(contentsOf: extraArguments)": [
+          409
+        ],
+        "extraArguments: configuration.tests.extraArguments,": [
+          800
+        ],
+        "invocationService.runSingle(": [
+          804
+        ],
+        "label: \"baseline\",": [
+          517
+        ]
+      },
+      "MutationExecution/MutationConfirmationCoordinator+BaselineControl.swift": {
+        "run = try await runMutantTests(": [
+          56
+        ]
+      },
+      "MutationExecution/MutationConfirmationCoordinator.swift": {
+        "confirmingRun = try await runMutantTests(": [
+          233,
+          316,
+          429
+        ],
+        "test.runMutant(": [
+          133
+        ]
+      },
+      "MutationExecution/MutationRunner+Baseline.swift": {
+        "await test.runBaseline(": [
+          85
+        ]
+      },
+      "MutationExecution/MutationRunner+Mutants.swift": {
+        "await confirmationCoordinator.runMutantTests(": [
+          113
+        ]
+      }
+    },
+    "skipped": 0,
+    "source_archive_sha256": "0f323e77f701d5640ea4142596ecc02c0a0acab977623b7119c96405326d8844",
+    "source_members": 22,
+    "tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d"
+  },
+  "no_outcomes_admitted": true,
+  "original_run_writes": false,
+  "revision": "7ab60776db5306d1dc70ea40d85b39b8e35e9c7a",
+  "role": "independent tester",
+  "scope": "P0-05 focused root preflight only",
+  "simulator_boots": 0,
+  "stock_capture_controls": {
+    "capture_controls": {
+      "authentic complete three method XCResult rejected": {
+        "exports": 2,
+        "fixture": "real",
+        "queried_ps": 1,
+        "result": "ValueError: The retained baseline did not pass cleanly"
+      },
+      "dangling terminal alias after export": {
+        "exports": 2,
+        "fixture": "synthetic",
+        "queried_ps": 2,
+        "result": "ValueError: The focused engine closed during stock capture"
+      },
+      "dangling terminal alias before capture": {
+        "exports": 0,
+        "fixture": "synthetic",
+        "queried_ps": 1,
+        "result": "ValueError: The completed stock baseline was not observed before engine closure"
+      },
+      "engine closure after export": {
+        "exports": 2,
+        "fixture": "synthetic",
+        "queried_ps": 2,
+        "result": "ValueError: The focused engine closed during stock capture"
+      },
+      "existing dangling reservation": {
+        "exports": 2,
+        "fixture": "synthetic",
+        "queried_ps": 2,
+        "result": "FileExistsError: [Errno 17] File exists: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/concurrent-alias/stock-retained'"
+      },
+      "existing pristine evidence reservation": {
+        "exports": 2,
+        "fixture": "synthetic",
+        "queried_ps": 2,
+        "result": "FileExistsError: [Errno 17] File exists: '/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/concurrent-directory/stock-retained'"
+      },
+      "misidentified engine is rejected": {
+        "exports": 0,
+        "fixture": "synthetic",
+        "queried_ps": 1,
+        "result": "ValueError: The completed stock baseline was not observed before engine closure"
+      },
+      "missing essential binary 1": {
+        "exports": 0,
+        "fixture": "synthetic",
+        "queried_ps": 1,
+        "result": "ValueError: Expected regular file: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/missing-binary-1/Navigation/.mutantkit/sandboxes/prd_9ae40b8e885cd0d54e38/Debug-iphonesimulator/NavigationStudy.app/NavigationStudy"
+      },
+      "missing essential binary 2": {
+        "exports": 0,
+        "fixture": "synthetic",
+        "queried_ps": 1,
+        "result": "ValueError: Expected regular file: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/missing-binary-2/Navigation/.mutantkit/sandboxes/prd_9ae40b8e885cd0d54e38/Debug-iphonesimulator/NavigationStudy.app/NavigationStudy.debug.dylib"
+      },
+      "missing essential binary 3": {
+        "exports": 0,
+        "fixture": "synthetic",
+        "queried_ps": 1,
+        "result": "ValueError: Expected regular file: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/missing-binary-3/Navigation/.mutantkit/sandboxes/prd_9ae40b8e885cd0d54e38/Debug-iphonesimulator/NavigationStudyUITests-Runner.app/NavigationStudyUITests-Runner"
+      },
+      "missing essential binary 4": {
+        "exports": 0,
+        "fixture": "synthetic",
+        "queried_ps": 1,
+        "result": "ValueError: Expected regular file: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/missing-binary-4/Navigation/.mutantkit/sandboxes/prd_9ae40b8e885cd0d54e38/Debug-iphonesimulator/NavigationStudyUITests-Runner.app/PlugIns/NavigationStudyUITests.xctest/NavigationStudyUITests"
+      },
+      "missing xctestrun file": {
+        "exports": 0,
+        "fixture": "synthetic",
+        "queried_ps": 1,
+        "result": "ValueError: Expected regular file: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/missing-runner-config/Navigation/.mutantkit/sandboxes/prd_9ae40b8e885cd0d54e38/NavigationStudy_iphonesimulator27.2-arm64.xctestrun"
+      },
+      "pristine product leaf symlink": {
+        "exports": 0,
+        "fixture": "synthetic",
+        "queried_ps": 1,
+        "result": "ValueError: Expected regular file: /Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/aliased-product/Navigation/.mutantkit/sandboxes/prd_9ae40b8e885cd0d54e38/NavigationStudy_iphonesimulator27.2-arm64.xctestrun"
+      },
+      "terminal record before capture": {
+        "exports": 0,
+        "fixture": "synthetic",
+        "queried_ps": 1,
+        "result": "ValueError: The completed stock baseline was not observed before engine closure"
+      },
+      "wrong simulator export": {
+        "exports": 2,
+        "fixture": "wrong-device",
+        "queried_ps": 1,
+        "result": "ValueError: The baseline destination differs from the pinned seed and runtime"
+      }
+    },
+    "capture_sha256": "2fa6294c3c0e08dfb2df4792e47b4a17a1d986b73f39a765721a7efedc709d1e",
+    "exact_revision": "7ab60776db5306d1dc70ea40d85b39b8e35e9c7a",
+    "helper_sha256": "26494b2344c7ea00ee79bf4af6269448042ffb1335e5a8794d552e84611d8750",
+    "marker_controls": {
+      "exact build direct": {
+        "arguments": [
+          "/usr/bin/xcodebuild",
+          "-project",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/marker-commands/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/NavigationStudy.xcodeproj",
+          "build-for-testing",
+          "-scheme",
+          "NavigationStudy",
+          "-destination",
+          "platform=iOS Simulator,id=4F529362-AFE0-4D15-8C35-0A851E6EFE6E",
+          "-derivedDataPath",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/marker-commands/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/DerivedData"
+        ],
+        "pid": 97773,
+        "ppid": 91619
+      },
+      "exact selected test direct": {
+        "arguments": [
+          "/usr/bin/xcodebuild",
+          "test-without-building",
+          "-xctestrun",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/marker-commands/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+          "-destination",
+          "platform=iOS Simulator,id=4F529362-AFE0-4D15-8C35-0A851E6EFE6E",
+          "-resultBundlePath",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-focused-root-independent-7ab6077.aa8US0DK/capture-controls/marker-commands/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/Results/mut_0e2a98617af84ca9.xcresult",
+          "-collect-test-diagnostics",
+          "never",
+          "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testRootFocusRequestsFollowTheSheetAndReviewLifecycle"
+        ],
+        "pid": 97773,
+        "ppid": 91619
+      },
+      "unfocused test rejected": null,
+      "unrelated parent rejected": null,
+      "wrong mutant bundle rejected": null,
+      "wrong worker rejected": null
+    },
+    "no_real_build_or_test": true,
+    "positive_model": {
+      "exports": 2,
+      "fixture": "synthetic projected one-method export with same real raw stock bundle and genuine 29 pristine files",
+      "product_files": 29,
+      "queried_ps": 2,
+      "result": "PASS",
+      "retained_receipt_sha256": "bb4690c70b1ea475684fe6edd149465bf616d0d1e57fe992adb790ae2c47c796",
+      "stock_bundle_files": 42
+    },
+    "source_fixture": "earlier sealed three-method XCResult and pristine products from separately sealed fallback"
+  },
+  "stock_capture_receipt_sha256": "a50b7c2b7b53e46f4a52303395864e6a6a87c5a9d9af88fbc10a761850cd8e94",
+  "verdict": "GREEN",
+  "workspace_writes": false
+}
