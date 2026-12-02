@@ -62,7 +62,10 @@ class ImplementationMapTests(unittest.TestCase):
         suffix = "\n<script>ordinary()</script>\n"
         self.output.write_text(prefix + self.SLOT.replace("{}", "{\n}\n") + suffix)
         data = {"summary": "Résumé </script>", "registry": {}}
-        self.render(data)
+        try:
+            self.render(data)
+        except ValueError as error:
+            self.fail(f"The valid multiline map payload must render successfully. {error}")
         rendered = self.output.read_text()
         self.assertTrue(rendered.startswith(prefix))
         self.assertTrue(rendered.endswith(suffix))
@@ -106,10 +109,10 @@ class ImplementationMapTests(unittest.TestCase):
                          "docs/product-and-design.md", "docs/quality-and-testing.md", "docs/security-and-privacy.md"):
             target = self.root / relative
             target.parent.mkdir(exist_ok=True)
-            target.write_text(renderer.read(relative))
+            target.write_bytes((source.parents[1] / relative).read_bytes())
         self.output.write_text(self.SLOT)
         result = subprocess.run([sys.executable, str(script)], cwd=self.root, capture_output=True, text=True, timeout=15)
-        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.returncode, 0, f"The map CLI must render the canonical source files. {result.stderr}")
         self.assertIn("QA and security registry entries", result.stdout)
         self.assertIn('"activePhase"', self.output.read_text())
 
