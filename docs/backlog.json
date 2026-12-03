@@ -5630,13 +5630,16 @@
         "evidence/P1-02-bundle-contract-fixtures/independent-review.md",
         "evidence/P1-02-bundle-contract-fixtures/independent-test.md",
         "evidence/P1-02-optional-end-reason/independent-review.md",
-        "evidence/P1-02-optional-end-reason/independent-test.md"
+        "evidence/P1-02-optional-end-reason/independent-test.md",
+        "evidence/P1-02-fasting-history-read-port/implementation-checks.json",
+        "evidence/P1-02-fasting-history-read-port/independent-review.json",
+        "evidence/P1-02-fasting-history-read-port/independent-test.json"
       ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "Identifiers, clocks, quantities, fast.end and local command metadata passed bounded independent checks. Repository interfaces and P1/P0 prerequisites remain open.",
+      "blocker": "Identifiers, clocks, quantities, fast.end, local command metadata and raw fasting history lookup passed bounded independent checks. Remaining repository observation and domain interfaces and P1/P0 prerequisites are open.",
       "component_reviews": [
         {
           "task_id": "P1-02-domain-identifiers",
@@ -5686,6 +5689,14 @@
           "state": "verified",
           "review_evidence": "evidence/P1-02-optional-end-reason/independent-review.md",
           "handoff": "docs/handoffs/P1-02-optional-end-reason.md"
+        },
+        {
+          "task_id": "P1-02-fasting-history-read-port",
+          "scope": "Workspace-scoped raw read port and actual stable-ID and UTC interval selection. Paired GREEN on e16c08e; 29 independent XCTest cases passed and a disposable endpoint change failed its targeted check.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-02-fasting-history-read-port/independent-review.json",
+          "test_evidence": "evidence/P1-02-fasting-history-read-port/independent-test.json",
+          "handoff": "docs/handoffs/P1-02-fasting-history-read-port.md"
         }
       ]
     },

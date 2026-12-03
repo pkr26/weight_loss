@@ -1,0 +1,28 @@
+{
+  "agent": "/root/p1_targets_audit",
+  "boundary_negative_control": {
+    "assertion_failures": 1,
+    "change": "interval.lowerBound < end \u2192 <= in disposable source",
+    "exit_code": 1,
+    "infrastructure_errors": 0,
+    "log_sha256": "22fb860b30c3f2dac8fd8a20eb07b68759e3a8e7a9e5f06afe326dce7e1b734b",
+    "selected_test": "testRawHistoryQueryUsesHalfOpenIntervalsAndPreservesOrder"
+  },
+  "date": "2026-12-03",
+  "executed_xctest_cases": 29,
+  "failures": 0,
+  "log_sha256": "2535736c8554739119be02d0c07eb6d6a881fdee6552fe286dfdd152a838c2f6",
+  "new_cases": [
+    "testReadByStableIDReturnsOnlyAnExistingSession",
+    "testRawHistoryQueryUsesHalfOpenIntervalsAndPreservesOrder"
+  ],
+  "phase_approved": false,
+  "recorded_by": "/root from the independent agent verdict",
+  "revision": "e16c08e2a93f58c5a6aa8e9a8a8817c5c53c047a",
+  "role": "independent tester",
+  "scope": "Raw workspace-scoped stable-ID lookup and UTC half-open fasting history reads",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+  "task_id": "P1-02-fasting-history-read-port",
+  "verdict": "GREEN",
+  "work_package_id": "P1-02"
+}

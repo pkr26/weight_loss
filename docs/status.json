@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
   "active_phase": "P1",
-  "next_action": "Implement the P1-02 raw fasting history and stable-ID read boundary under D046. The hosted native test-target component passed independent review and testing. P0 acceptance, the actual moderated study, and P1 phase acceptance remain open.",
+  "next_action": "Add P1-06 reproducible native project generation using the reviewed XcodeGen pin. The P1-02 raw fasting history read boundary passed independent review and testing. P0 acceptance remains open under D046.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -269,7 +269,10 @@
         "evidence/P1-01-hosted-unit-tests/implementation-checks.json",
         "evidence/P1-01-hosted-unit-tests/independent-review.json",
         "evidence/P1-01-hosted-unit-tests/independent-test.json",
-        "evidence/P1-01-hosted-unit-tests/independent-summary.json"
+        "evidence/P1-01-hosted-unit-tests/independent-summary.json",
+        "evidence/P1-02-fasting-history-read-port/implementation-checks.json",
+        "evidence/P1-02-fasting-history-read-port/independent-review.json",
+        "evidence/P1-02-fasting-history-read-port/independent-test.json"
       ],
       "reviewer": null
     },
@@ -395,24 +398,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P1-02-fasting-history-read-port",
-      "work_package_id": "P1-02",
-      "owner": "/root",
-      "paths": [
-        "frontend/Packages/ProductCore/Sources/FastingDomain/FastingRepository.swift",
-        "frontend/Packages/ProductCore/Sources/FastingDomain/FastingSessionHistory.swift",
-        "frontend/Packages/ProductCore/Tests/FastingDomainTests/FastingSessionHistoryTests.swift",
-        "docs/tasks/P1-02-fasting-history-read-port.md",
-        "docs/handoffs/P1-02-fasting-history-read-port.md",
-        "evidence/P1-02-fasting-history-read-port",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",
