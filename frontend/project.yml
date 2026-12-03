@@ -25,7 +25,8 @@ targets:
       path: Apps/iOS/FastingApp/Info.plist
       properties:
         CFBundleURLTypes:
-          - CFBundleURLName: dev.local.FastingApp.navigation
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: dev.local.FastingApp.navigation
             CFBundleURLSchemes: [dev.local.fastingapp]
     dependencies:
       - target: FastingWatch
