@@ -1,0 +1,37 @@
+{
+  "agent": "/root/ci_reviewer",
+  "checks": [
+    "Matched GitHub run and job metadata, workflow and guard digests, Doctor bytes and prototype source tree.",
+    "Independently retrieved the setup observation and exact toolchain results from the GitHub log.",
+    "Confirmed the original mixed-rollout RED, receipt boundaries and phase gates are preserved.",
+    "Ran git diff --check, packet checksums, planning validator and Doctor unit tests."
+  ],
+  "date": "2026-12-03",
+  "job_id": 144227618840,
+  "job_log_sha256": "ee4a3178957b5e6d4409c169f31f2d50ac4def7a6d38eb1c04b1028f5bf55f4c",
+  "observations": {
+    "doctor_regressions_passed": 11,
+    "host_assertions_passed": 80644,
+    "host_failures": 0,
+    "host_scenarios_passed": 46,
+    "hosted_doctor_probes_passed": 8,
+    "packet_checksums_passed": 22,
+    "plan_validator": "passed",
+    "successful_hosted_steps": 7,
+    "unsigned_simulator_test_target_build": "passed"
+  },
+  "recorded_by": "/root from the independent agent verdict",
+  "revision": "3b3b61ff8ef7e7f6e3f75a4a84df612a437153d8",
+  "role": "independent code and evidence reviewer",
+  "run_id": 47099035302,
+  "run_source_revision": "cc081172f5f42f53cc714714cb106737478b460a",
+  "scope": "D022 selected Apple CI environment and unsigned synthetic prototype build",
+  "scope_limits": [
+    "The job built the simulator test target without executing simulator UI tests.",
+    "The remaining P0-05 license and mutation scope and P0-06 acceptance remain open.",
+    "P1-06 production CI remains pending."
+  ],
+  "task_id": "P0-05-public-apple-ci",
+  "verdict": "GREEN",
+  "work_package_id": "P0-05"
+}

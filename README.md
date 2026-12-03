@@ -27,10 +27,12 @@ fasting views. [Native baseline](evidence/P0-05-native-fresh-attempt/xcode-basel
 
 All 12 reference Mac toolchain probes passed. The isolated Docker engine,
 locked PostgreSQL executable and synthetic Supabase Edge request passed
-independent checks. The selected CI environment has public deployment
-and native-job evidence under qualification. Remaining bundled image
+independent checks. The project’s hosted Apple qualification passed the exact
+toolchain guard, Swift host checks and unsigned simulator build, with separate
+code review and testing on the same evidence revision. Remaining bundled image
 license triage is open. Production bootstrap and CI belong to P1.
 [Reference Mac checks](docs/handoffs/P0-05-reference-mac-toolchain.md) · [Container results](docs/handoffs/P0-05-supabase-image-compatibility.md) · [License inventory](docs/handoffs/P0-05-supabase-image-license-inventory.md)
+[Hosted Apple qualification](docs/handoffs/P0-05-hosted-apple-workflow.md)
 
 The playbook assigns 91 baseline requirements and 18 improvements to 63 work packages across 11 phases. Its verification registry contains 133 QA scenarios, 25 security test cases and 38 security controls. Full product requirements are still pending. The November 14 source refresh and product-roadmap documentation review are separate from implementation evidence.
 

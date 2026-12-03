@@ -1,0 +1,44 @@
+{
+  "agent": "/root/ci_tester",
+  "commands": [
+    "gh api repos/pkr26/weight_loss/actions/runs/47099035302",
+    "gh api repos/pkr26/weight_loss/actions/jobs/144227618840",
+    "gh run view 47099035302 --repo pkr26/weight_loss --job 144227618840 --log",
+    "shasum -a 256 -c SHA256SUMS",
+    "python3 -B -m unittest discover -s scripts/tests -p test_doctor.py -v",
+    "python3 -B scripts/validate_plan.py",
+    "git diff --check",
+    "python3 -B scripts/phase_gate.py --phase P0 --plan config/mutation-plan.P0.json --mutations evidence/P0-05-toolchain/mutations.json"
+  ],
+  "date": "2026-12-03",
+  "historical_replay_limit": "The two old mixed-rollout records reproduce the original deployment states. Their current raw response bytes differ from the original hashes retained in the rejected candidate.",
+  "job_id": 144227618840,
+  "job_log_sha256": "ee4a3178957b5e6d4409c169f31f2d50ac4def7a6d38eb1c04b1028f5bf55f4c",
+  "observations": {
+    "doctor_regressions_passed": 11,
+    "host_assertions_passed": 80644,
+    "host_failures": 0,
+    "host_scenarios_passed": 46,
+    "hosted_doctor_probes_passed": 8,
+    "packet_checksums_passed": 22,
+    "plan_validator": "passed",
+    "successful_hosted_steps": 7,
+    "unsigned_simulator_test_target_build": "passed"
+  },
+  "phase_gate": "Expected rejection of stale and incomplete Python-only evidence. P0-05 and P0-06 remain unverified and both whole-phase approval hashes are null.",
+  "prototype_git_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "recorded_by": "/root from the independent agent verdict",
+  "revision": "3b3b61ff8ef7e7f6e3f75a4a84df612a437153d8",
+  "role": "independent tester",
+  "run_id": 47099035302,
+  "run_source_revision": "cc081172f5f42f53cc714714cb106737478b460a",
+  "scope": "D022 selected Apple CI environment and unsigned synthetic prototype build",
+  "scope_limits": [
+    "The job built the simulator test target without executing simulator UI tests.",
+    "The remaining P0-05 license and mutation scope and P0-06 acceptance remain open.",
+    "P1-06 production CI remains pending."
+  ],
+  "task_id": "P0-05-public-apple-ci",
+  "verdict": "GREEN",
+  "work_package_id": "P0-05"
+}

@@ -4352,14 +4352,25 @@
         "evidence/P0-05-native-focused-identity/terminal/README.md",
         "evidence/P0-05-gate-scope-audit/independent-review.json",
         "evidence/P0-05-gate-scope-audit/independent-test.json",
-        "evidence/P0-05-gate-scope-audit/README.md"
+        "evidence/P0-05-gate-scope-audit/README.md",
+        "evidence/P0-05-public-apple-ci/project-hosted-run-47099035302.json",
+        "evidence/P0-05-public-apple-ci/independent-review.json",
+        "evidence/P0-05-public-apple-ci/independent-test.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "Complete independent qualification of corrected post-deployment CI evidence. Preserve the rejected mixed-rollout candidate and its independent RED. Complete native inventory qualification and fresh mixed phase evidence without infrastructure kills. Applicable development-image license/SBOM triage and transitive review remain open. Minimum OS and Watch coverage retain their plan; physical execution is pending at P10-03. Own-project production CI is due at P1-06. Whole-phase mutation approval is unset.",
+      "blocker": "Complete native inventory qualification and fresh mixed phase evidence without infrastructure kills. Applicable development-image license and SBOM triage and transitive review remain open. The selected hosted environment and unsigned synthetic prototype build passed direct project CI and paired review. Simulator execution remains due for applicable cases. Minimum OS and Watch coverage retain their plan, with physical execution pending at P10-03. P1-06 owns production CI. Whole-phase mutation approval is unset.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-public-apple-ci",
+          "scope": "D022 hosted environment verified on 3b3b61f by separate independent review and testing. Project GitHub run 47099035302 observed the exact image and passed all eight Doctor probes, 46 host scenarios and the unsigned synthetic iOS Simulator app and UI test target build.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-public-apple-ci/independent-review.json",
+          "test_evidence": "evidence/P0-05-public-apple-ci/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-hosted-apple-workflow.md"
+        },
         {
           "task_id": "P0-05-gate-scope-audit",
           "scope": "Reconciled gate descriptions to D022, SEC-033, actual moderated-study requirements and D033/D045. Retained material CI and license triage obligations, actual package barriers and all earlier evidence. Paired green on 83c827a. No product or phase approval.",

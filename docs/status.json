@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "project_state": "phase_0_blocked_after_reviewed_tools_and_synthetic_study_components",
   "active_phase": "P0",
-  "next_action": "Obtain paired independent verdicts on the corrected post-deployment public Apple CI environment evidence. Then qualify the complete frozen native inventory using retained source, action, primary, repeat and conservative-survivor records. Preserve all raw outcomes. Actual six-adult moderated findings, applicable simulator accessibility, development-image license/SBOM triage and transitive review, and the complete fresh mixed phase mutation gate remain open. Own-project hosted CI remains due at P1-06. All physical execution remains pending at P10-03. Whole-phase approval and score are unset.",
+  "next_action": "Close the actionable Edge image license triage against the exact locked image and retained dependency and notice evidence. Complete remaining native mutation evidence on a suitable simulator, applicable simulator accessibility, the six-adult moderated study, other development-image license/SBOM triage and transitive review, and the fresh complete mixed phase gate. Physical execution remains pending at P10-03. Whole-phase approval and score are unset.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -225,7 +225,10 @@
         "evidence/P0-05-native-focused-identity/terminal/README.md",
         "evidence/P0-05-gate-scope-audit/independent-review.json",
         "evidence/P0-05-gate-scope-audit/independent-test.json",
-        "evidence/P0-05-gate-scope-audit/README.md"
+        "evidence/P0-05-gate-scope-audit/README.md",
+        "evidence/P0-05-public-apple-ci/project-hosted-run-47099035302.json",
+        "evidence/P0-05-public-apple-ci/independent-review.json",
+        "evidence/P0-05-public-apple-ci/independent-test.json"
       ],
       "reviewer": null
     },
@@ -365,23 +368,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P0-05-public-apple-ci",
-      "work_package_id": "P0-05",
-      "owner": "/root",
-      "paths": [
-        "evidence/P0-05-public-apple-ci",
-        "docs/tasks/P0-05-public-apple-ci.md",
-        "config/toolchain.P0-local.json",
-        "config/toolchain.P0-apple-ci.json",
-        "README.md",
-        "docs/handoffs/P0-05-hosted-apple-workflow.md",
-        "docs/status.json",
-        "docs/backlog.json"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",
@@ -815,14 +802,14 @@
     ]
   },
   "current_environment": {
-    "as_of": "2026-11-29",
-    "native_build_available": true,
-    "reason": "Full Xcode 27.2 (27B52) is selected. Native NavigationStudy simulator build passed. iOS 27.2 runtime available. P0 platform, dependency and study gates remain open.",
-    "evidence": "evidence/P0-06-native-execution/toolchain.txt"
+    "as_of": "2026-12-03",
+    "native_build_available": false,
+    "reason": "The current Mac has Command Line Tools and Apple Swift 6.4.2, without full Xcode or an iOS Simulator SDK or runtime. The reference Mac evidence remains historical. The project hosted Apple qualification built the synthetic simulator target.",
+    "evidence": "evidence/P0-05-public-apple-ci/project-hosted-run-47099035302.json"
   },
   "navigation_alignment": {
     "as_of": "2026-11-14",
-    "user_choice": "Match features and closely follow Zero’s navigation",
+    "user_choice": "Match features and closely follow Zero\u2019s navigation",
     "decision_id": "D039",
     "base_destinations": [
       "Today",

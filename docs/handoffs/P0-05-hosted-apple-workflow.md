@@ -20,6 +20,11 @@ Simulator app and UI test target with `build-for-testing` on `cc08117`.
 [Hosted job](https://github.com/pkr26/weight_loss/actions/runs/47099035302/job/144227618840)
 · [Run receipt](../../evidence/P0-05-public-apple-ci/project-hosted-run-47099035302.json)
 
+Independent code review and testing were green on evidence revision `3b3b61f`.
+Both reproduced the exact hosted log, pinned guard and source binding.
+[Code review](../../evidence/P0-05-public-apple-ci/independent-review.json)
+· [Independent test](../../evidence/P0-05-public-apple-ci/independent-test.json)
+
 The separate public environment assessment binds the provider's
 deployment history, image inventory and successful native job records
 after full rollout. It preserves the rejected mixed-rollout candidate,
