@@ -8,6 +8,61 @@ final class FastingAppLaunchTests: XCTestCase {
     }
 
     @MainActor
+    func testSharedFoodDraftPreservesTabAndStackAcrossBothEntryPoints() {
+        let app = XCUIApplication()
+        app.launchEnvironment["FASTING_UI_TEST_PREFERENCE_STORE"] = "unavailable"
+        launchShell(app)
+        let tabs = app.tabBars.firstMatch
+        XCTAssertTrue(tabs.waitForExistence(timeout: 10))
+        XCTAssertEqual(tabs.buttons.allElementsBoundByIndex.map(\.label), ["Today", "Explore", "Me"])
+
+        tabs.buttons["Me"].tap()
+        app.buttons["settings.open"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+
+        tabs.buttons["Explore"].tap()
+        let add = app.buttons["logging.add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        add.tap()
+        let foodChoice = app.buttons["logging.food"]
+        XCTAssertTrue(foodChoice.waitForExistence(timeout: 5))
+        foodChoice.tap()
+
+        let note = app.descendants(matching: .any)["logging.food.note"].firstMatch
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        note.tap()
+        note.typeText("Sample meal 427")
+        XCTAssertEqual(note.value as? String, "Sample meal 427")
+        app.buttons["logging.food.keep"].tap()
+        XCTAssertTrue(note.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Explore"].waitForExistence(timeout: 5))
+        XCTAssertTrue(tabs.buttons["Explore"].isSelected)
+        XCTAssertTrue(add.isHittable)
+
+        tabs.buttons["Today"].tap()
+        let todayFood = app.buttons["logging.todayFood"]
+        XCTAssertTrue(todayFood.waitForExistence(timeout: 5))
+        todayFood.tap()
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        XCTAssertEqual(note.value as? String, "Sample meal 427")
+        app.buttons["logging.food.discard"].tap()
+        let discard = app.alerts["Discard draft?"]
+        XCTAssertTrue(discard.waitForExistence(timeout: 5))
+        discard.buttons["Discard"].tap()
+        XCTAssertTrue(note.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(tabs.buttons["Today"].isSelected)
+
+        todayFood.tap()
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["logging.food.discard"].exists)
+        app.buttons["logging.food.keep"].tap()
+        XCTAssertTrue(note.waitForNonExistence(timeout: 5))
+
+        tabs.buttons["Me"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testGuestWelcomeContinuesAndSurvivesRelaunch() {
         let app = XCUIApplication()
         app.launchEnvironment["FASTING_UI_TEST_RESET_WELCOME"] = "1"
@@ -120,6 +175,7 @@ final class FastingAppLaunchTests: XCTestCase {
         let medsRestored = app.tabBars.buttons["Meds"].waitForExistence(timeout: 10)
         XCTAssertTrue(medsRestored)
         app.tabBars.buttons["Meds"].tap()
+        XCTAssertTrue(app.buttons["logging.add"].firstMatch.waitForExistence(timeout: 5))
         app.buttons["settings.open"].tap()
         let switchRestored = medsSwitch.waitForExistence(timeout: 5)
         let switchValue = medsSwitch.value as? String
@@ -192,5 +248,13 @@ final class FastingAppLaunchTests: XCTestCase {
         dark.name = "Today, largest accessibility text"
         dark.lifetime = .keepAlways
         add(dark)
+
+        let addButton = app.buttons["logging.add"].firstMatch
+        XCTAssertTrue(addButton.isHittable)
+        addButton.tap()
+        XCTAssertTrue(app.buttons["logging.food"].waitForExistence(timeout: 5))
+        app.buttons["logging.close"].tap()
+        XCTAssertTrue(app.buttons["logging.food"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(addButton.isHittable)
     }
 }

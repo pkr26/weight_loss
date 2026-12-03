@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
   "active_phase": "P1",
-  "next_action": "Continue bounded P1 foundation development under D046. Hosted app unit tests, raw fasting history reads, and pinned native project generation passed paired review and testing. Actual P0 moderated findings, simulator accessibility, dependency triage and the complete mutation report remain due for P0 acceptance. P1 acceptance remains gated.",
+  "next_action": "Implement and verify the P1-03 shared Global Add and Today Food draft routes under D046. P0 and P1 acceptance remain open.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -402,7 +402,26 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P1-03-shared-food-draft-entry",
+      "work_package_id": "P1-03",
+      "owner": "/root",
+      "paths": [
+        "frontend/Apps/iOS/FastingApp/AppShellView.swift",
+        "frontend/Apps/iOS/FastingApp/SharedLoggingSheet.swift",
+        "frontend/Apps/iOS/FastingAppUITests/FastingAppLaunchTests.swift",
+        "frontend/FastingApp.xcodeproj",
+        "docs/tasks/P1-03-shared-food-draft-entry.md",
+        "docs/handoffs/P1-03-shared-food-draft-entry.md",
+        "evidence/P1-03-shared-food-draft-entry",
+        "docs/backlog.json",
+        "docs/status.json",
+        "output/ios-implementation-map.html",
+        "docs/deferred-device-verification.md"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
