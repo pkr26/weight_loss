@@ -313,8 +313,7 @@ public struct RecoveryAdmission: Sendable {
         let fd = Darwin.open(url.path, O_RDWR | O_NOFOLLOW | O_CLOEXEC)
         guard fd >= 0 else { throw RecoveryAdmissionError.unavailable }
         var a = stat(), b = stat()
-        guard fstat(fd, &a) == 0, lstat(url.path, &b) == 0, same(a, b),
-              (a.st_mode & S_IFMT) == S_IFREG, a.st_nlink == 1 else {
+        guard fstat(fd, &a) == 0, lstat(url.path, &b) == 0, Self.matchesLockFile(a, b) else {
             _ = Darwin.close(fd); throw RecoveryAdmissionError.invalidState
         }
         guard flock(fd, LOCK_EX | LOCK_NB) == 0 else { _ = Darwin.close(fd); throw RecoveryAdmissionError.busy }
@@ -327,11 +326,21 @@ public struct RecoveryAdmission: Sendable {
               info.st_nlink == 1, info.st_size >= 0 else { throw RecoveryAdmissionError.invalidState }
         return info
     }
+    static func matchesLockFile(_ descriptor: stat, _ path: stat) -> Bool {
+        // Change time may differ between calls for the same protected lock file.
+        sameFileAndModification(descriptor, path) &&
+            (descriptor.st_mode & S_IFMT) == S_IFREG && descriptor.st_nlink == 1
+    }
+
     private func same(_ lhs: stat, _ rhs: stat) -> Bool {
+        Self.sameFileAndModification(lhs, rhs) &&
+            lhs.st_ctimespec.tv_sec == rhs.st_ctimespec.tv_sec && lhs.st_ctimespec.tv_nsec == rhs.st_ctimespec.tv_nsec
+    }
+
+    private static func sameFileAndModification(_ lhs: stat, _ rhs: stat) -> Bool {
         lhs.st_dev == rhs.st_dev && lhs.st_ino == rhs.st_ino && lhs.st_size == rhs.st_size &&
-        lhs.st_mode == rhs.st_mode && lhs.st_nlink == rhs.st_nlink &&
-        lhs.st_mtimespec.tv_sec == rhs.st_mtimespec.tv_sec && lhs.st_mtimespec.tv_nsec == rhs.st_mtimespec.tv_nsec &&
-        lhs.st_ctimespec.tv_sec == rhs.st_ctimespec.tv_sec && lhs.st_ctimespec.tv_nsec == rhs.st_ctimespec.tv_nsec
+            lhs.st_mode == rhs.st_mode && lhs.st_nlink == rhs.st_nlink &&
+            lhs.st_mtimespec.tv_sec == rhs.st_mtimespec.tv_sec && lhs.st_mtimespec.tv_nsec == rhs.st_mtimespec.tv_nsec
     }
     private func copyFile(_ input: Int32, _ from: URL, _ to: URL, expected: stat, copied: inout UInt64, budget: UInt64) throws {
         var info = stat()

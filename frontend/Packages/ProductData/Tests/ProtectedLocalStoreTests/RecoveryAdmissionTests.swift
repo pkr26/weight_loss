@@ -1,4 +1,5 @@
 #if DEBUG
+import Darwin
 import DomainTypes
 import Foundation
 import SQLite3
@@ -8,6 +9,34 @@ import XCTest
 
 @MainActor
 final class RecoveryAdmissionTests: XCTestCase {
+    func testLockIdentityAcceptsChangeTimeDriftAndRejectsDifferentFiles() {
+        var descriptor = stat()
+        descriptor.st_dev = 1
+        descriptor.st_ino = 2
+        descriptor.st_mode = mode_t(S_IFREG) | 0o600
+        descriptor.st_nlink = 1
+
+        var path = descriptor
+        path.st_ctimespec.tv_nsec = 100
+        XCTAssertTrue(RecoveryAdmission.matchesLockFile(descriptor, path))
+
+        path.st_ino = 3
+        XCTAssertFalse(RecoveryAdmission.matchesLockFile(descriptor, path))
+        path = descriptor
+        path.st_dev = 4
+        XCTAssertFalse(RecoveryAdmission.matchesLockFile(descriptor, path))
+        path = descriptor
+        path.st_mtimespec.tv_nsec = 10
+        XCTAssertFalse(RecoveryAdmission.matchesLockFile(descriptor, path))
+
+        var hardLink = descriptor
+        hardLink.st_nlink = 2
+        XCTAssertFalse(RecoveryAdmission.matchesLockFile(hardLink, hardLink))
+        var symlink = descriptor
+        symlink.st_mode = mode_t(S_IFLNK) | 0o600
+        XCTAssertFalse(RecoveryAdmission.matchesLockFile(symlink, symlink))
+    }
+
     private func fixture(populated: Bool = false) async throws -> (URL, URL, GuestWorkspaceIdentity) {
         let base = ProcessInfo.processInfo.environment["WL_P2_TEST_ROOT"].map { URL(fileURLWithPath: $0, isDirectory: true) } ?? FileManager.default.temporaryDirectory
         let parent = base.appendingPathComponent("admission-test-" + UUID().uuidString, isDirectory: true)
