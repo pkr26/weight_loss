@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
-  "active_phase": "P7",
-  "next_action": "Continue ready P8 temporary context work. Award visibility has paired local evidence under D048.",
+  "active_phase": "P8",
+  "next_action": "Resolve finite temporary constraints for their declared local purposes under D048.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -471,7 +471,24 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P8-01-temporary-context-resolution",
+      "work_package_id": "P8-01",
+      "owner": "Codex lead (DOMAIN)",
+      "paths": [
+        "frontend/Packages/ProductCore/Package.swift",
+        "frontend/Packages/ProductCore/Sources/GuidanceDomain/",
+        "frontend/Packages/ProductCore/Tests/GuidanceDomainTests/",
+        "docs/tasks/P8-01-temporary-context-resolution.md",
+        "docs/handoffs/P8-01-temporary-context-resolution.md",
+        "evidence/P8-01-temporary-context-resolution/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
