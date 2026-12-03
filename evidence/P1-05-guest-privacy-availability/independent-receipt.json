@@ -1,0 +1,52 @@
+{
+  "checked_artifact_sha256": {
+    "boot.log": "7883aa6409111641e70d4e0d51d2192bb76c480d5b661547111b1c8e87fa638a",
+    "generate.log": "a402002a444fdacdb69012536553740db01b7a003953ae7397c9c948306ba48a",
+    "summary.json": "5bbb699c49b0c9abbccd632401341691d74c22069de4123f8f97d94f489eac17",
+    "test-command.sh": "e50a6149f16aedbed467af72af0e96f9ba49cb3058a18cce73276f38da8a50c3",
+    "tests.json": "bb1dd26d5803e22522be153d3c764bb113e45e00d6bcd3a6047573a995b66d0a",
+    "xcodebuild.log": "5bb82d4f43cd4288c549a7c2416a7ba9956751c2ab170b00e14937cd5ba828cf"
+  },
+  "configuration": "Debug",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "89332D49-8A66-4132-A81F-EE3F271B9FD2",
+    "deviceName": "P1-05 Guest Privacy Independent p1-guest-privacy-independent.7I8Rp3ru1n",
+    "modelName": "iPhone 17e",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "exit_records": {
+    "delete": 0,
+    "registry_check": 0,
+    "shutdown": 0,
+    "xcodebuild": 0
+  },
+  "failed": 0,
+  "methods": [
+    {
+      "duration": "1m 7s",
+      "name": "testGuestPrivacyReportsAccountAndPurposeAvailability()",
+      "result": "Passed"
+    },
+    {
+      "duration": "18s",
+      "name": "testUnavailablePreferenceDisablesMedsAndOffersRetry()",
+      "result": "Passed"
+    }
+  ],
+  "owned_device_deleted": true,
+  "passed": 2,
+  "project_byte_identical": true,
+  "result_bundle": "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p1-guest-privacy-independent.7I8Rp3ru1n/Test.xcresult",
+  "revision": "d561181b7247762bc3a5e844199bc85d222659ef",
+  "role": "independent tester",
+  "runtime_warnings": [],
+  "scope": "Guest privacy availability and unavailable Meds preference regression. No live consent, authorization, or phase acceptance evidence.",
+  "setup_observation": "Owned boot ended with a Data Migration Failed message. The archived build and test runner launched successfully and both methods completed.",
+  "skipped": 0,
+  "tracked_frontend_paths_byte_identical": 103,
+  "verdict": "GREEN",
+  "xcode": "Xcode 27.2\nBuild version 27B52"
+}

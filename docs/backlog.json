@@ -5932,7 +5932,11 @@
       ],
       "evidence": [
         "evidence/P1-05-guest-welcome/independent-review.md",
-        "evidence/P1-05-guest-welcome/independent-test.md"
+        "evidence/P1-05-guest-welcome/independent-test.md",
+        "evidence/P1-05-guest-privacy-availability/implementation-checks.json",
+        "evidence/P1-05-guest-privacy-availability/independent-review.json",
+        "evidence/P1-05-guest-privacy-availability/independent-test.json",
+        "evidence/P1-05-guest-privacy-availability/independent-receipt.json"
       ],
       "handoff": null,
       "qa_case_ids": [
@@ -5941,7 +5945,7 @@
       ],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "Guest welcome passed bounded independent review and simulator tests. Complete onboarding, durable profile/consent, tracking and P1 prerequisites remain open.",
+      "blocker": "Guest welcome and read-only account and purpose availability passed bounded independent review and simulator tests. Complete onboarding, actual consent and profile state, tracking, and P0/P1 prerequisites remain open.",
       "component_reviews": [
         {
           "task_id": "P1-05-guest-welcome",
@@ -5949,6 +5953,14 @@
           "state": "verified",
           "review_evidence": "evidence/P1-05-guest-welcome/independent-review.md",
           "handoff": "docs/handoffs/P1-05-guest-welcome.md"
+        },
+        {
+          "task_id": "P1-05-guest-privacy-availability",
+          "scope": "Guest Account & privacy route and four separate unavailable purpose states. Paired GREEN on d561181; two independent simulator regressions passed.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-05-guest-privacy-availability/independent-review.json",
+          "test_evidence": "evidence/P1-05-guest-privacy-availability/independent-test.json",
+          "handoff": "docs/handoffs/P1-05-guest-privacy-availability.md"
         }
       ]
     },

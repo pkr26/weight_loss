@@ -1,0 +1,62 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "89332D49-8A66-4132-A81F-EE3F271B9FD2",
+      "deviceName" : "P1-05 Guest Privacy Independent p1-guest-privacy-independent.7I8Rp3ru1n",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "1m 7s",
+                  "durationInSeconds" : 67.33130598068237,
+                  "name" : "testGuestPrivacyReportsAccountAndPurposeAvailability()",
+                  "nodeIdentifier" : "FastingAppLaunchTests/testGuestPrivacyReportsAccountAndPurposeAvailability()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests/testGuestPrivacyReportsAccountAndPurposeAvailability",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "18s",
+                  "durationInSeconds" : 18.274112939834595,
+                  "name" : "testUnavailablePreferenceDisablesMedsAndOffersRetry()",
+                  "nodeIdentifier" : "FastingAppLaunchTests/testUnavailablePreferenceDisablesMedsAndOffersRetry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests/testUnavailablePreferenceDisablesMedsAndOffersRetry",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FastingAppLaunchTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "FastingAppUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "FastingApp",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}
