@@ -380,7 +380,21 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P0-06-large-display-routes",
+      "work_package_id": "P0-06",
+      "owner": "/root",
+      "paths": [
+        "docs/tasks/P0-06-large-display-routes.md",
+        "docs/handoffs/P0-06-large-display-routes.md",
+        "evidence/P0-06-large-display-routes",
+        "docs/status.json",
+        "docs/backlog.json",
+        "Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
@@ -815,9 +829,9 @@
   },
   "current_environment": {
     "as_of": "2026-12-03",
-    "native_build_available": false,
-    "reason": "The current Mac has Command Line Tools and Apple Swift 6.4.2, without full Xcode or an iOS Simulator SDK or runtime. The reference Mac evidence remains historical. The project hosted Apple qualification built the synthetic simulator target.",
-    "evidence": "evidence/P0-05-public-apple-ci/project-hosted-run-47099035302.json"
+    "native_build_available": true,
+    "reason": "The installed Xcode 27.2 build 27B52 and the two selected iOS 27.2 runtimes passed process-local command checks. The global developer selection remains Command Line Tools.",
+    "evidence": "evidence/P0-06-large-display-routes/toolchain.txt"
   },
   "navigation_alignment": {
     "as_of": "2026-11-14",

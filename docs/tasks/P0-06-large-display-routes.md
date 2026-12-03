@@ -1,0 +1,33 @@
+# P0-06 largest text on the large iPhone simulator
+
+LEAD owns `P0-06-large-display-routes` on baseline `b54b954`. It contributes
+to P0-NAV-12, Q-A11Y-01 and Q-A11Y-03. Separate independent IOS review and QA
+testing are required. The task applies to the synthetic navigation study.
+
+Use the installed exact Xcode 27.2 build 27B52 with process-local
+`DEVELOPER_DIR`. Export the exact navigation prototype tree to a fresh
+directory. Create and own a fresh iPhone 18 Pro Max simulator on iOS 27.2
+build 24B8117. Set the system to Light, normal contrast and the largest
+accessibility text category. Query each setting before and after execution.
+
+Run the four Release XCUITest methods for Food draft review cancellation,
+Meds draft cancellation and removal, and Data Status interpretation. Check
+the recorded app and UI test build, actual method roster, cancellation and
+retention behavior, safe End, and the missing, zero, queue and acknowledgment
+assertions. Preserve any failed method or incomplete environment attempt.
+Shutdown or delete only the simulator created for this check.
+
+The owned paths are this brief, matching handoff and evidence directory, and
+the status and backlog ledgers. If product code or fixtures need a correction,
+claim the exact affected files before editing and repeat all four methods
+on the corrected revision. No application data or deployment changes are due.
+Full Keyboard Access, remaining settings, and real moderated findings remain
+separate. Physical checks stay at P10-03.
+[Protocol](../reviews/P0-06-prototype-protocol.md)
+· [Earlier compact matrix](../handoffs/P0-06-system-dynamic-type.md)
+
+The initial Meds cancellation method exposed a zero-size scroll view as
+Settings opened. XCTest rejected its activation point when the shared helper
+queried hittability. The test file is now claimed for the helper correction.
+Continue using the existing viewport, keyboard and draft assertions. Preserve
+the initial failure and bind the next run to the corrected test source.

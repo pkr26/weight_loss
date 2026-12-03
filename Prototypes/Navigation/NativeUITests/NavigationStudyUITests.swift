@@ -1099,16 +1099,22 @@ final class NavigationStudyUITests: XCTestCase {
         }
         // The largest text setting can span more than twenty visible pages.
         for _ in 0 ..< 36 {
-            if !requireScrollInterior, minimumVisibleHeight == nil, element.isHittable { return }
-            guard let scroll = app.scrollViews.allElementsBoundByIndex.first(where: \.isHittable) else {
-                break
+            if !requireScrollInterior, minimumVisibleHeight == nil, !element.frame.isEmpty, element.isHittable {
+                return
+            }
+            // SwiftUI can expose a zero-size scroll view while navigation settles.
+            // Asking XCTest for its hit point fails before the view becomes visible.
+            guard let scroll = app.scrollViews.allElementsBoundByIndex.first(where: {
+                !$0.frame.isEmpty && $0.isHittable
+            }) else {
+                RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.1))
+                continue
             }
             // Keep both ends of the gesture in scrollable content.
-            let scrollFrame = scroll.frame
-            let viewport = scrollGestureViewport(scrollFrame, in: app)
+            let viewport = scrollGestureViewport(scroll.frame, in: app)
             guard !viewport.isEmpty else { break }
             let target = element.frame
-            if element.isHittable {
+            if !target.isEmpty, element.isHittable {
                 if let minimumVisibleHeight {
                     let visible = viewport.intersection(target)
                     if visible.width >= 44, visible.height >= minimumVisibleHeight { return }
