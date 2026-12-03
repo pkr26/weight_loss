@@ -8660,7 +8660,7 @@
         "P3-06",
         "P3-07"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [],
       "owned_areas": [
@@ -8680,12 +8680,27 @@
         "docs/quality-and-testing.md",
         "docs/product-roadmap.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P10-01-release-evidence-audit/implementation-checks.json",
+        "evidence/P10-01-release-evidence-audit/independent-review.json",
+        "evidence/P10-01-release-evidence-audit/independent-test.json"
+      ],
       "handoff": null,
       "entry_barrier": "All mandatory work packages in P0 through P9 must be verified; this barrier also applies transitively to every P10 package.",
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "The local release-evidence audit passed paired checks. Complete integrated product, all sequential phase checks, signed hardware, and required release reviews remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P10-01-release-evidence-audit",
+          "scope": "Read-only phase status and paired evidence consistency audit. Paired GREEN on 48621d5.",
+          "state": "verified",
+          "review_evidence": "evidence/P10-01-release-evidence-audit/independent-review.json",
+          "test_evidence": "evidence/P10-01-release-evidence-audit/independent-test.json",
+          "handoff": "docs/handoffs/P10-01-release-evidence-audit.md"
+        }
+      ]
     },
     {
       "id": "P10-02",

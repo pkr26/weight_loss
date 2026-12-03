@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P10",
-  "next_action": "Add the local release-evidence audit under D048. Keep every formal acceptance and physical check in its existing gate.",
+  "next_action": "Local development reached P10 under D048. Continue the earliest ready local integration gaps. Formal phase acceptance, signed hardware verification and qualified releases remain open.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -475,29 +475,15 @@
         "P10-04",
         "P10-05"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P10-01-release-evidence-audit/implementation-checks.json",
+        "evidence/P10-01-release-evidence-audit/independent-review.json",
+        "evidence/P10-01-release-evidence-audit/independent-test.json"
+      ],
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P10-01-release-evidence-audit",
-      "work_package_id": "P10-01",
-      "owner": "Codex lead (QA)",
-      "paths": [
-        "Makefile",
-        "README.md",
-        "scripts/report_release_evidence.py",
-        "scripts/tests/test_report_release_evidence.py",
-        "docs/tasks/P10-01-release-evidence-audit.md",
-        "docs/handoffs/P10-01-release-evidence-audit.md",
-        "evidence/P10-01-release-evidence-audit/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",
