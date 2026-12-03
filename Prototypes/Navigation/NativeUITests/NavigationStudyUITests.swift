@@ -539,6 +539,9 @@ final class NavigationStudyUITests: XCTestCase {
         let reopened = try openMedicationEditor(app)
         XCTAssertEqual(reopened.value as? String, sample)
         try tap(app.buttons["editor.keep"], in: app)
+        XCTAssertTrue(reopened.waitForNonExistence(timeout: 5), "Keeping the draft must dismiss its editor")
+        XCTAssertTrue(app.tabBars.buttons["Meds"].wait(for: \.isHittable, toEqual: true, timeout: 5),
+                      "The restored Meds tab must be usable after the editor closes")
         try expectTabOrder(["Today", "Explore", "Me", "Meds"], in: app)
     }
 

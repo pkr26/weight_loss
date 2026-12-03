@@ -52,3 +52,7 @@ The retest reached the Pending explanation and then missed the recovery
 button in scrollable content. Apply the same unobstructed viewport check
 used for the adjacent picker before tapping recovery. Keep the existing
 recovery and acknowledgment assertions.
+
+The saved Meds text matched on the retest. The tab count was queried before
+the editor dismissal completed. Wait for the editor to disappear and the
+restored Meds tab to become hittable before checking the same exact tab order.
