@@ -7196,7 +7196,7 @@
         "P1-02",
         "P0-04"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "food.photo",
@@ -7228,13 +7228,28 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P5-01-manual-meal-nutrient-totals/implementation-checks.json",
+        "evidence/P5-01-manual-meal-nutrient-totals/independent-review.json",
+        "evidence/P5-01-manual-meal-nutrient-totals/independent-test.json"
+      ],
       "handoff": null,
       "qa_case_ids": [
         "Q-FOOD-09"
       ],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Manual meal component and nutrient sums passed bounded checks. Durable storage, manual editing UI, correction, sourced foods and provider paths remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P5-01-manual-meal-nutrient-totals",
+          "scope": "Typed manual meal components and exact per-nutrient coverage and totals. Paired GREEN on 736702b.",
+          "state": "verified",
+          "review_evidence": "evidence/P5-01-manual-meal-nutrient-totals/independent-review.json",
+          "test_evidence": "evidence/P5-01-manual-meal-nutrient-totals/independent-test.json",
+          "handoff": "docs/handoffs/P5-01-manual-meal-nutrient-totals.md"
+        }
+      ]
     },
     {
       "id": "P5-02",

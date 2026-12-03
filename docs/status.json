@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P5",
-  "next_action": "Implement typed manual meal components and per-nutrient totals using the verified exact arithmetic. Keep durable entry and provider acceptance open under D048.",
+  "next_action": "Continue ready P6 historical projection work under D048. Manual food nutrient totals now have paired evidence; durable entry and provider gates remain open.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -390,7 +390,11 @@
         "P5-04",
         "P5-05"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P5-01-manual-meal-nutrient-totals/implementation-checks.json",
+        "evidence/P5-01-manual-meal-nutrient-totals/independent-review.json",
+        "evidence/P5-01-manual-meal-nutrient-totals/independent-test.json"
+      ],
       "reviewer": null
     },
     {
@@ -459,25 +463,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P5-01-manual-meal-nutrient-totals",
-      "work_package_id": "P5-01",
-      "owner": "Codex lead (DOMAIN)",
-      "paths": [
-        "frontend/Packages/ProductCore/Package.swift",
-        "frontend/Packages/ProductCore/Sources/NutritionDomain/",
-        "frontend/Packages/ProductCore/Tests/NutritionDomainTests/",
-        "docs/implementation-plan.md",
-        "docs/tasks/P5-01-manual-meal-nutrient-totals.md",
-        "docs/handoffs/P5-01-manual-meal-nutrient-totals.md",
-        "evidence/P5-01-manual-meal-nutrient-totals/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",
