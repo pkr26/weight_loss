@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
-  "active_phase": "P4",
-  "next_action": "P4 manual water-day totals passed paired checks. Continue typed manual nutrition work under D048.",
+  "active_phase": "P5",
+  "next_action": "Implement typed manual meal components and per-nutrient totals using the verified exact arithmetic. Keep durable entry and provider acceptance open under D048.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -459,7 +459,25 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P5-01-manual-meal-nutrient-totals",
+      "work_package_id": "P5-01",
+      "owner": "Codex lead (DOMAIN)",
+      "paths": [
+        "frontend/Packages/ProductCore/Package.swift",
+        "frontend/Packages/ProductCore/Sources/NutritionDomain/",
+        "frontend/Packages/ProductCore/Tests/NutritionDomainTests/",
+        "docs/implementation-plan.md",
+        "docs/tasks/P5-01-manual-meal-nutrient-totals.md",
+        "docs/handoffs/P5-01-manual-meal-nutrient-totals.md",
+        "evidence/P5-01-manual-meal-nutrient-totals/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",

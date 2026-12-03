@@ -233,7 +233,7 @@ P3-07 can contribute local evidence to existing QA cases. A case covering additi
 | P5-04 | IOS and CLINICAL | Implement reviewed protein targets and a transparent daily summary/score; recalculate after accepted edits and offer reviewed meal guidance. |
 | P5-05 | QA and CLINICAL | Benchmark representative cuisines, mixed dishes, package portions, oils/sauces, adversarial images/text, refusals, and unavailable-model fallbacks. |
 
-**Entry:** P4 has passed for the current execution. Local food records use P2 contracts. Live AI requires provider/privacy clearance and explicit consent. Live personalized targets require clinical review.
+**Entry:** D048 permits local food components as their implementation dependencies become ready. P5 acceptance requires P4 acceptance. Durable food records use P2 contracts. Live AI requires provider/privacy clearance and explicit consent. Live personalized targets require clinical review.
 
 **Exit evidence:** all entry methods have success, correction, cancellation, and unavailable states; accepted meal edits update totals/charts/awards exactly once; unconfirmed estimates are not written as confirmed HealthKit nutrition; validated performance/quality thresholds and costs are documented.
 
