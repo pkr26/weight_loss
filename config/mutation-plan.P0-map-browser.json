@@ -4,7 +4,7 @@
   "operator_set": "browser-map-v1",
   "source": "output/ios-implementation-map.html",
   "test": "scripts/tests/fixtures/implementation-map-browser.js",
-  "browser": "Google Chrome 158.0.8127.89",
+  "browser": "Google Chrome 158.0.8127.107",
   "mutations": [
     {"id": "state-labels", "original": "stateLabels[state] || state", "replacement": "stateLabels[state] && state"},
     {"id": "package-name-fallback", "original": "return record ? id + \" · \" + record.title : id;", "replacement": "return record ? id : id + \" · \" + record.title;"},

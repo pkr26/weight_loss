@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-12-03",
+  "baseline": "d01995c",
+  "browser_baseline_checks": 1140,
+  "browser_mutants": 20,
+  "browser_named_assertion_kills": 20,
+  "browser_origin": "Apple notarized Developer ID, Google LLC EQHXZ8M8AV, installed executable checked with --version",
+  "browser_version": "Google Chrome 158.0.8127.107",
+  "component_readers": "accepted two separately scoped reports on the frozen source and declared inputs",
+  "mixed_gate_regressions_passed": 39,
+  "phase_approved": false,
+  "projection": {
+    "active_phase": "P0",
+    "active_phase_state": "blocked",
+    "idempotent": true,
+    "packages": 63,
+    "phases": 11,
+    "registry_entries": 196,
+    "screen_surface_ids": 79,
+    "unchanged_bytes_outside_data_slot": true
+  },
+  "renderer_summary": {
+    "complete": true,
+    "infrastructure_error": 0,
+    "invalid": 0,
+    "kill_rate": 1.0,
+    "killed": 21,
+    "passed": true,
+    "survived": 0,
+    "timeout": 0,
+    "total": 21
+  },
+  "report_sha256": {
+    "browser-mutations.json": "3e1ca606da0ad9e891f0eae3ef438756b20e125192a2818782bbbeeaf57d097c",
+    "renderer-mutations.json": "5383ee098b0c38a12e923a397d31830374f876f79c17cda45f1969e051601f68"
+  }
+}
