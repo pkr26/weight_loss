@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P2",
-  "next_action": "Continue local development under D048. V3 creation now checks the current installation before any locator or workspace write. Finish the next ready P2 storage component and keep P0/P1 acceptance evidence open.",
+  "next_action": "Continue ready P3 work under D048. V3 now rejects inconsistent existing records before a live open. The intermittent recovery staging setup failure also reproduced on the unchanged parent and remains under investigation. Preserve sequential phase acceptance.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -328,7 +328,11 @@
       "evidence": [
         "evidence/P2-01-v3-installation-creation-preflight/implementation-checks.json",
         "evidence/P2-01-v3-installation-creation-preflight/independent-review.json",
-        "evidence/P2-01-v3-installation-creation-preflight/independent-test.json"
+        "evidence/P2-01-v3-installation-creation-preflight/independent-test.json",
+        "evidence/P2-01-v3-reopen-record-validation/implementation-checks.json",
+        "evidence/P2-01-v3-reopen-record-validation/independent-review.json",
+        "evidence/P2-01-v3-reopen-record-validation/independent-test.json",
+        "evidence/P2-01-v3-reopen-record-validation/lifecycle-replay.json"
       ],
       "reviewer": null
     },
@@ -441,24 +445,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P2-01-v3-reopen-record-validation",
-      "work_package_id": "P2-01",
-      "owner": "Codex lead (IOS)",
-      "paths": [
-        "frontend/Packages/ProductData/Sources/ProtectedLocalStore/GuestLocalRepository.swift",
-        "frontend/Packages/ProductData/Sources/ProtectedLocalStore/RecoveryAdmission.swift",
-        "frontend/Packages/ProductData/Tests/ProtectedLocalStoreTests/GuestLocalRepositoryTests.swift",
-        "docs/tasks/P2-01-v3-reopen-record-validation.md",
-        "docs/handoffs/P2-01-v3-reopen-record-validation.md",
-        "evidence/P2-01-v3-reopen-record-validation/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

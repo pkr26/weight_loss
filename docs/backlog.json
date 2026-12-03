@@ -6198,7 +6198,11 @@
         "evidence/P2-01-v3-reset-status/independent-test.md",
         "evidence/P2-01-v3-installation-creation-preflight/implementation-checks.json",
         "evidence/P2-01-v3-installation-creation-preflight/independent-review.json",
-        "evidence/P2-01-v3-installation-creation-preflight/independent-test.json"
+        "evidence/P2-01-v3-installation-creation-preflight/independent-test.json",
+        "evidence/P2-01-v3-reopen-record-validation/implementation-checks.json",
+        "evidence/P2-01-v3-reopen-record-validation/independent-review.json",
+        "evidence/P2-01-v3-reopen-record-validation/independent-test.json",
+        "evidence/P2-01-v3-reopen-record-validation/lifecycle-replay.json"
       ],
       "handoff": null,
       "qa_case_ids": [
@@ -6212,7 +6216,7 @@
         "SEC-004",
         "SEC-006"
       ],
-      "blocker": "Fresh-only V3 reset gate, workspace lifecycle and the initial installation preflight passed bounded synthetic checks. Existing-store recovery, V2 migration/fencing, actual reset/erasure, retention, device lifecycle, app integration and physical protection remain open.",
+      "blocker": "Fresh-only V3 reset gate, workspace lifecycle, installation preflight and protected reopen record validation passed bounded synthetic checks. Recovery staging intermittently refused setup on both the current and prior revision. V2 migration/fencing, actual reset/erasure, retention, app integration and physical protection remain open.",
       "component_reviews": [
         {
           "task_id": "P2-01-protected-store-bootstrap",
@@ -6298,6 +6302,14 @@
           "review_evidence": "evidence/P2-01-v3-installation-creation-preflight/independent-review.json",
           "test_evidence": "evidence/P2-01-v3-installation-creation-preflight/independent-test.json",
           "handoff": "docs/handoffs/P2-01-v3-installation-creation-preflight.md"
+        },
+        {
+          "task_id": "P2-01-v3-reopen-record-validation",
+          "scope": "V3 reopen validates records and receipts on a protected copy before the live store opens. Paired GREEN on 716d70d.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-v3-reopen-record-validation/independent-review.json",
+          "test_evidence": "evidence/P2-01-v3-reopen-record-validation/independent-test.json",
+          "handoff": "docs/handoffs/P2-01-v3-reopen-record-validation.md"
         }
       ]
     },

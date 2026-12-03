@@ -1,0 +1,21 @@
+{
+  "mode": "fault-bypass",
+  "healthy": {
+    "same_identity": true,
+    "seeded_payload_returned": true
+  },
+  "cases": {
+    "foreign-workspace": {
+      "sqlite_integrity": "ok",
+      "owner_identity_emitted": true,
+      "rejected_only_on_read": true,
+      "live_entries_changed": true
+    },
+    "mismatched-payload": {
+      "sqlite_integrity": "ok",
+      "owner_identity_emitted": true,
+      "rejected_only_on_read": true,
+      "live_entries_changed": true
+    }
+  }
+}

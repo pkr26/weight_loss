@@ -1,0 +1,29 @@
+{
+  "mode": "require",
+  "healthy": {
+    "same_identity": true,
+    "seeded_payload_returned": true
+  },
+  "cases": {
+    "foreign-workspace": {
+      "sqlite_integrity": "ok",
+      "both_attempts_denied": true,
+      "owner_identity_emitted": false,
+      "unchanged_live_entries": 15,
+      "unchanged_live_files": 11,
+      "errors": [
+        "ERROR|unavailable"
+      ]
+    },
+    "mismatched-payload": {
+      "sqlite_integrity": "ok",
+      "both_attempts_denied": true,
+      "owner_identity_emitted": false,
+      "unchanged_live_entries": 15,
+      "unchanged_live_files": 11,
+      "errors": [
+        "ERROR|unavailable"
+      ]
+    }
+  }
+}

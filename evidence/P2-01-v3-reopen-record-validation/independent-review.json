@@ -1,0 +1,14 @@
+{
+  "reviewer": "/root/backend_audit",
+  "role": "Independent code reviewer",
+  "revision": "716d70d49a1e37fa51dd983aeb820f7ef369456c",
+  "verdict": "GREEN",
+  "blocking_findings": [],
+  "checked": [
+    "V3-controlled reopen validates records on the protected copy while holding the existing leases.",
+    "Snapshot reads disable writes, autosave, app group and CloudKit.",
+    "Scratch sidecars are rechecked before a live container can be returned.",
+    "Direct V2 reads and replays retain their existing validation timing.",
+    "Recovery retains its existing configuration-error mapping and snapshot lifetime."
+  ]
+}
