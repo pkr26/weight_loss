@@ -4191,7 +4191,7 @@
         "BACKEND"
       ],
       "depends_on": [],
-      "state": "in_progress",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [],
       "owned_areas": [
@@ -4372,6 +4372,14 @@
       "security_control_ids": [],
       "blocker": "The hosted Apple guard and prototype build passed paired review. The complete mixed phase mutation report needs the remaining native retests, diagnostic-only scope decisions and final inventory admission. Development-image closure still needs the remaining license and SBOM triage, including PostgreSQL LZ4 and Linux-PAM exact owner notice links and applicable Edge static or runtime-loaded dependencies. Physical execution stays pending at P10-03. P1-06 owns production CI. Whole-phase approval is unset.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-refreshed-native-inventory",
+          "scope": "Paired GREEN on 0f1b16b for pinned MutantKit restoration and identical complete 67-point native inventory on the corrected XCTest tree. No stock, mutant, or phase outcome was counted.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-refreshed-native-inventory/independent-review.json",
+          "test_evidence": "evidence/P0-05-refreshed-native-inventory/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-refreshed-native-inventory.md"
+        },
         {
           "task_id": "P0-05-browser-projection-refresh",
           "scope": "Paired GREEN on 103f9c2 for idempotent current map, 1140 browser checks, 20 browser and 21 renderer kills. Renderer result is bound to the earlier status and backlog fingerprint.",

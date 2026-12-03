@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_0_blocked_after_reviewed_tools_and_synthetic_study_components",
   "active_phase": "P0",
-  "next_action": "Freeze the refreshed native mutation inputs and verify the current tool and inventory. P0 also needs the remaining simulator accessibility, including a Device Hub Full Keyboard Access session with supported keyboard input, and six consenting adult participants for moderated findings. Complete applicable development-image license and SBOM triage and the complete independently approved mixed mutation gate before starting P1.",
+  "next_action": "Qualify a focused native retest of the two known-zero picker candidates with exact current Debug input and one owned simulator. The fresh inventory preflight passed independently. Complete the full current native mutation inventory, the complete independently approved mixed P0 gate, remaining simulator Full Keyboard Access and display variants, six-adult moderated findings, and development-image license/SBOM triage before P1.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -244,7 +244,10 @@
         "evidence/P0-06-large-display-routes/implementation-checks.json",
         "evidence/P0-06-large-display-routes/independent-review.json",
         "evidence/P0-06-large-display-routes/independent-test.json",
-        "evidence/P0-06-large-display-routes/independent-summary.json"
+        "evidence/P0-06-large-display-routes/independent-summary.json",
+        "evidence/P0-05-refreshed-native-inventory/preflight.json",
+        "evidence/P0-05-refreshed-native-inventory/independent-review.json",
+        "evidence/P0-05-refreshed-native-inventory/independent-test.json"
       ],
       "reviewer": null
     },
@@ -384,20 +387,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P0-05-refreshed-native-inventory",
-      "work_package_id": "P0-05",
-      "owner": "/root",
-      "paths": [
-        "docs/tasks/P0-05-refreshed-native-inventory.md",
-        "docs/handoffs/P0-05-refreshed-native-inventory.md",
-        "evidence/P0-05-refreshed-native-inventory",
-        "docs/status.json",
-        "docs/backlog.json"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

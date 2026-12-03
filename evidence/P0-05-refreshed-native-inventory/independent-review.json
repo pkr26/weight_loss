@@ -1,0 +1,26 @@
+{
+  "agent": "/root/ci_reviewer",
+  "baseline_runs": 0,
+  "candidate_count": 67,
+  "checks": [
+    "Matched all packet hashes, pinned tool release and ARM64 executable bytes.",
+    "Reconciled all source and candidate anchors and the current test roster.",
+    "Verified boot-free owned seed cleanup. Changed source rejected by tool and changed worker count rejected by snapshot checksum. Fresh launch needs its own seed/config binding."
+  ],
+  "configured_operators": 6,
+  "date": "2026-12-03",
+  "declared_debug_methods": 29,
+  "discovery_skips": 0,
+  "mutant_runs": 0,
+  "mutated_source_files": 3,
+  "operators_producing_candidates": 5,
+  "phase_approved": false,
+  "recorded_by": "/root from the independent agent verdict",
+  "revision": "0f1b16b07e4476dd0c82d96b216e30c3e9c443ba",
+  "role": "independent code and evidence reviewer",
+  "scope": "D022 and D033 native inventory preflight only",
+  "task_id": "P0-05-refreshed-native-inventory",
+  "verdict": "GREEN",
+  "verified_source_files": 22,
+  "work_package_id": "P0-05"
+}

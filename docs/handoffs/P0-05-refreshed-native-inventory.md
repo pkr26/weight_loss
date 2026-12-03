@@ -8,8 +8,9 @@ owned iPhone 17e seed. That seed was deleted after verification.
 [Preflight receipt](../../evidence/P0-05-refreshed-native-inventory/preflight.json)
 
 The new plan contains all 67 ordered candidates across the same three Swift
-application source files and six operators, with zero discovery skips. Its
-point objects are identical to the archived prior plan. The freeze includes
+application source files, with zero discovery skips. Six operators are enabled
+and five produced candidates. The point objects match the archived prior plan.
+The freeze includes
 all 22 prototype files and the 29 named Debug methods, including the current
 large-display XCTest changes.
 [Plan](../../evidence/P0-05-refreshed-native-inventory/plan.json)
@@ -24,3 +25,9 @@ The earlier frozen reports retain their original scope and the whole-phase
 score remains unset.
 [Controls](../../evidence/P0-05-refreshed-native-inventory/negative-controls.json)
 · [Campaign runbook](../tasks/P0-05-native-campaign.md)
+
+Separate code review and testing were green on `0f1b16b`. The tester downloaded
+and verified the official tool again and reproduced all 67 points using a
+separate owned simulator seed that remained shut down.
+[Code review](../../evidence/P0-05-refreshed-native-inventory/independent-review.json)
+· [Independent test](../../evidence/P0-05-refreshed-native-inventory/independent-test.json)
