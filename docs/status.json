@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
-  "active_phase": "P2",
-  "next_action": "Continue ready P3 work under D048. V3 now rejects inconsistent existing records before a live open. The intermittent recovery staging setup failure also reproduced on the unchanged parent and remains under investigation. Preserve sequential phase acceptance.",
+  "active_phase": "P3",
+  "next_action": "Continue local P3 safety implementation under D048. Verify action availability when qualified fasting policy is absent. Earlier acceptance evidence remains in its owning phase.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -445,7 +445,23 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P3-01-missing-policy-action-gate",
+      "work_package_id": "P3-01",
+      "owner": "Codex lead (DOMAIN)",
+      "paths": [
+        "frontend/Packages/ProductCore/Sources/FastingDomain/FastingActionPolicy.swift",
+        "frontend/Packages/ProductCore/Tests/FastingDomainTests/FastingActionPolicyTests.swift",
+        "docs/tasks/P3-01-missing-policy-action-gate.md",
+        "docs/handoffs/P3-01-missing-policy-action-gate.md",
+        "evidence/P3-01-missing-policy-action-gate/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
