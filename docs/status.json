@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
-  "active_phase": "P2",
-  "next_action": "The P2 recovery lock fix has paired verification. Resume P3 local fasting stop preparation under D048. Earlier phase acceptance evidence remains open.",
+  "active_phase": "P3",
+  "next_action": "Prepare a typed End request for P3 using the saved session identity and bound clock evidence. Preserve time review without inventing a timestamp.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -452,7 +452,23 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P3-02-end-time-preparation",
+      "work_package_id": "P3-02",
+      "owner": "Codex lead (DOMAIN)",
+      "paths": [
+        "frontend/Packages/ProductCore/Sources/FastingDomain/FastingEndPreparation.swift",
+        "frontend/Packages/ProductCore/Tests/FastingDomainTests/FastingEndPreparationTests.swift",
+        "docs/tasks/P3-02-end-time-preparation.md",
+        "docs/handoffs/P3-02-end-time-preparation.md",
+        "evidence/P3-02-end-time-preparation/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
