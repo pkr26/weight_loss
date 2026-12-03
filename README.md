@@ -95,6 +95,11 @@ python3 -m unittest discover -s scripts/tests -v
 
 These commands check documentation, requirement and roadmap coverage, dependencies, state/evidence integrity, and the validator's rejection of invalid plans. They do not build or test an iOS application. Run `make foundation-check` for the available offline Swift, Python and Deno checks; its prerequisites and scope are documented in [foundation checks](scripts/README-foundation.md). ProductFeatures and rendered UI checks have separate component evidence. This does not pass a phase or release gate.
 
+Run `make release-evidence` for the current phase, requirement and physical
+check status and an audit of structured independent review and test pairs.
+The report records historical receipts that need manual review and returns
+an error for a conflicting structured pair. [Release sequence](docs/phase-execution.md)
+
 Run the available P0 component checks from the project root. Send new output to a fresh scratch directory and preserve the archived reports.
 
 ```sh

@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
-  "active_phase": "P9",
-  "next_action": "Continue P10 local release evidence reconciliation under D048. Widget Food draft source, binary and app receipt have paired checks.",
+  "active_phase": "P10",
+  "next_action": "Add the local release-evidence audit under D048. Keep every formal acceptance and physical check in its existing gate.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -479,7 +479,25 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P10-01-release-evidence-audit",
+      "work_package_id": "P10-01",
+      "owner": "Codex lead (QA)",
+      "paths": [
+        "Makefile",
+        "README.md",
+        "scripts/report_release_evidence.py",
+        "scripts/tests/test_report_release_evidence.py",
+        "docs/tasks/P10-01-release-evidence-audit.md",
+        "docs/handoffs/P10-01-release-evidence-audit.md",
+        "evidence/P10-01-release-evidence-audit/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
