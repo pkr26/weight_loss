@@ -48,7 +48,7 @@ Read these files in order before an implementation task:
 ## Execution and collaboration
 
 - Select a ready package or an actionable component within a blocked package in the current development phase. Claim its paths before editing. Work only on the assigned scope; coordinate shared files with the lead agent.
-- Complete phase acceptance sequentially under D045. D046 permits bounded local P1 development while P0 acceptance is open. Track every physical-device check as pending at P10-03 until it runs and passes.
+- Complete phase acceptance sequentially under D045. D048 permits local development through P10 in phase order as component implementation dependencies are ready. Track every physical-device check as pending at P10-03 until it runs and passes.
 - Complete one component at a time. Obtain separate independent code review and testing on the same final revision before implementing the next component. Each delegation needs a work-package ID, owned paths, dependencies, and expected evidence.
 - Use isolated branches or worktrees once Git exists. Inspect changes first; preserve unrelated user work. Do not reset, clean, force-push, or discard another agent's changes.
 - Advance routine reversible work within the user's scope without repeated permission requests. Do not purchase services, publish, deploy to production, send messages to others, or change production data without the appropriate authorization.
@@ -60,7 +60,7 @@ Read these files in order before an implementation task:
 - Run checks appropriate to the changed behavior and the package acceptance criteria. Prioritize invariants and failure cases over tests that repeat implementation details.
 - After changes to this playbook, run `python3 scripts/validate_plan.py`.
 - A task becomes `implemented` when code exists and its implementation checks pass. A separate independent code reviewer and independent tester must each approve the same final revision before the next component starts. Record both verdicts and the required acceptance evidence before marking a task `verified`.
-- Complete each phase's nonphysical acceptance, integration, security and test requirements and its complete mutation gate before verifying the next phase. Apply the development sequence and its D046 exception as recorded in [the execution plan](docs/phase-execution.md). Record every physical-device check as pending in the [P10-03 ledger](docs/deferred-device-verification.md) and run it at P10.
+- Complete each phase's nonphysical acceptance, integration, security and test requirements and its complete mutation gate before verifying the next phase. Apply the D048 development sequence in [the execution plan](docs/phase-execution.md). Record every physical-device check as pending in the [P10-03 ledger](docs/deferred-device-verification.md) and run it at P10.
 - A UI screenshot, mock server, simulator run, or cloud-provider feature description does not establish real-device, integration, clinical, or production security readiness.
 - If a tool, entitlement, credential, device, reviewer, or provider is unavailable, record the specific blocked acceptance criterion. Continue independent work and keep the blocked part visible.
 - Before handing off, include changed paths, requirement IDs, tests and results, unresolved risks, migration implications, and the next eligible task. Update the relevant phase evidence without marking the whole phase complete prematurely.

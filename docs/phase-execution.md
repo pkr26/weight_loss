@@ -2,19 +2,20 @@
 
 The November 29 implementation request covers all phases through P10. Continue
 testing after every phase and require a mutation kill rate **strictly greater
-than 95%** before advancing. Use this sequence with the canonical
+than 95%** for phase acceptance. Use this sequence with the canonical
 [implementation plan](implementation-plan.md) and [backlog](backlog.json).
 
 Under D045, complete phase acceptance and mutation gates in order. The user's
-December 3 direction (D046) permits bounded local P1 implementation while P0
-acceptance is open. Record the active P1 component and keep outstanding P0
-evidence visible. Simulator, integration, security, participant and qualified
-reviews retain their original acceptance gates. Defer all actual
+December 3 direction (D048) permits local implementation through P10 in phase
+order as each component's implementation dependencies become ready. Record
+the active component and keep pending evidence in its owning phase.
+Simulator, integration, security, participant and qualified reviews retain
+their original acceptance gates. Defer all actual
 physical-device checks, including the D037 VoiceOver walkthrough and signed Watch
 tests, to the [P10-03 verification ledger](deferred-device-verification.md).
 Retain existing later-phase components and their documented integration work.
 
-| Phase | Implementation and verification before advancement |
+| Phase | Implementation and evidence required for acceptance |
 | --- | --- |
 | P0 | Executable contract fixtures, security/data-flow review, policy/content preparation, pinned native/backend toolchain and reviewed native interaction evidence. Unit/contract tests and mutation tests cover executable P0 validation/tooling. |
 | P1 | Generated native targets, Foundation-only Swift 6 domains, design/accessibility baseline, local backend and CI entrypoints. Clean build, import/concurrency rules, local SQL/gateway tests and mutations. |
@@ -62,7 +63,7 @@ P0-06 retains the actual moderated findings required by Q-UX-01 and
 Q-UX-02, including at least six target participants, accessibility input, five
 of six completing each critical task unassisted and every participant
 finding End. The protocol records actual consent and reviewed findings for P0
-acceptance. D046 permits local P1 development while that study is pending.
+acceptance. D048 permits local development through P10 while that study is pending.
 D045 defers physical-device execution to P10-03.
 [Quality requirements](quality-and-testing.md) · [Study protocol](reviews/P0-06-prototype-protocol.md)
 
@@ -94,8 +95,8 @@ source files/hashes, test command and mutant counts; a passing score on tooling
 cannot establish application, clinical or device readiness.
 
 All mandatory packages must pass the acceptance due in their phase, including
-all nonphysical tests, reviews and the full mutation gate. No phase skips, fabricated tests, stub integration claims,
-reduced threshold or silent clinical/provider substitution are authorized. Keep
-unavailable acceptance criteria visible and finish independent work in the current
-phase. P9 and P10 now fall within implementation and readiness scope.
+all nonphysical tests, reviews and the full mutation gate. Keep unavailable
+acceptance criteria visible. Local implementation may continue in phase order
+with components whose actual implementation prerequisites are ready. Pending
+acceptance, release and qualified-review decisions follow their existing gates.
 Deployment and publication follow the repository's authorization process.

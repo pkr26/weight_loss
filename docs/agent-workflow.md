@@ -35,7 +35,7 @@ Local phone subtasks may establish durable correction and device behavior before
 2. Read its requirement IDs, acceptance criteria, specifications and tests. Identify dependencies that require a human qualification, external account, entitlement, provider approval or actual device.
 3. Split a large package into a small task with one main outcome, clear owned paths and an integration boundary. A package can take multiple tasks; it is not verified until their combined acceptance criteria pass.
 4. Write a task brief using [the task template](templates/task-brief.md). Include the exact contract version and baseline commit once Git exists.
-5. Claim the task and paths through the lead. Record a claim in `status.json` and change the work package to `in_progress` in `backlog.json` when its dependencies are verified. Under D046, a P1 component may be active while its parent package remains blocked on P0 acceptance. A shared package can have named subtasks, but each file has one current editor.
+5. Claim the task and paths through the lead. Record a claim in `status.json` and change the work package to `in_progress` in `backlog.json` when its dependencies are verified. Under D048, a local component may be active while its parent package awaits phase acceptance. The brief names the component's ready implementation dependencies and any outstanding acceptance criteria. Each file has one current editor.
 6. Confirm tools and safe test environment with the documented doctor checks. Do not use real health data to reproduce an issue.
 
 If no task is ready, inspect prerequisite evidence and help resolve a bounded dependency. Record a specific blocker rather than guessing a clinical formula, inserting a fake provider response, or calling a partial UI complete.

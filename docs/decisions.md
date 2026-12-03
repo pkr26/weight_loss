@@ -122,6 +122,20 @@ the complete mutation threshold remains strictly greater than 95%. Keep the P0
 package dependencies, remaining simulator and license work, and public release
 requirements. This decision changes scheduling and requires no data migration.
 
+**D048 · December 3, 2026 user direction: continue local development through P10.**
+Pick components in phase order as their implementation dependencies become
+ready. Local development can proceed while an earlier phase awaits acceptance
+evidence. This extends the D046 P1 exception through P10. Keep building one
+component at a time with implementation checks, separate code review and
+independent testing on the same revision. Record which dependencies are ready
+and keep pending acceptance work in its owning phase.
+
+Formal acceptance retains the D045 sequence and the complete mutation rate
+strictly greater than 95%. Record the actual participant, simulator,
+integration, security and qualified review evidence. Continue to defer physical
+checks to P10-03. Implementation still depends on applicable contracts, inputs
+and earlier behavior. This scheduling change requires no data migration.
+
 **D047 · December 3, 2026: use a development Food draft link.** The iPhone
 shell accepts `dev.local.fastingapp://open/food-draft` for local navigation.
 The exact URL has no inputs. It uses the same draft as Today and Add,

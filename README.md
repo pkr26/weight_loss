@@ -4,7 +4,7 @@ This project plans a free public iPhone app with the documented capabilities of 
 
 The repository contains research, interface concepts, implementation specifications, a work backlog, executable P0 contract/verification tools and an isolated synthetic SwiftUI navigation study. No verified product app, deployed backend or production accounts exist. The 91 researched feature requirements describe publicly documented capabilities.
 
-Implementation through P10 is requested, with separate code review and testing for each component and a mutation kill rate strictly greater than 95% before phase advancement. P0 work includes synthetic contract fixtures, security and policy preparation, and executable verification tooling. P0 is open for remaining toolchain and native interaction evidence. [Execution plan](docs/phase-execution.md)
+Local implementation through P10 follows component readiness, with separate code review and testing for each component. Phase acceptance stays sequential and requires a complete mutation kill rate strictly greater than 95%. P0 work includes synthetic contract fixtures, security and policy preparation, and executable verification tooling. P0 is open for remaining toolchain and native interaction evidence. [Execution plan](docs/phase-execution.md)
 
 The [navigation study source](Prototypes/Navigation/README.md) includes typed routes,
 draft/focus handling, local-only optional Meds controls and an explicitly provisional
@@ -120,6 +120,6 @@ usage depends on the command and timeout.
 
 ## Initial implementation sequence
 
-P1 local foundation development is underway under D046 while P0 acceptance remains open. P2 data lifecycle and P3 reliable fasting precede the feature branches. Complete one component at a time with separate green code-review and testing verdicts on the same revision. Phase acceptance follows the [execution sequence](docs/phase-execution.md). The [P10-03 verification ledger](docs/deferred-device-verification.md) tracks all deferred physical-device checks. Full public release requires all mandatory requirements and P10 gates.
+Under D048, local development proceeds through P10 as component implementation prerequisites become ready. P2 data lifecycle and P3 reliable fasting precede the feature branches. Complete one component at a time with separate green code-review and testing verdicts on the same revision. Phase acceptance follows the [execution sequence](docs/phase-execution.md). The [P10-03 verification ledger](docs/deferred-device-verification.md) tracks all deferred physical-device checks. Full public release requires all mandatory requirements and P10 gates.
 
 P3-06 and P3-07 isolate local history correction and local lifecycle verification from P3-03/P3-05 cross-device integration. The current execution sequence enters P3 after the P2 gate. The first priorities are dependable local tracking and recovery clarity, familiar-food convenience, and coordinated schedule adaptation. Candidate archive restoration and recipe features still need their documented promotion and contract gates before implementation.
