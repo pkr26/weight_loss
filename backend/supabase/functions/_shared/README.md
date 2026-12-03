@@ -91,3 +91,22 @@ not replace the required database-side check.
 ```sh
 deno test --cached-only --frozen --no-prompt supabase/functions/_shared/session_status_test.ts
 ```
+
+# Request authentication preflight
+
+`authenticateRequest` uses one bounded Bearer JWT from `Request.headers`.
+It verifies the existing signed identity profile and reads current session
+facts through the trusted repository. It checks the signed expiry at the same
+post-lookup instant as the live session expiry and denies a clock regression.
+The repository receives only subject and session IDs. Failure produces one
+generic error without request data, repository errors or a cause. The request
+body stays available for its endpoint reader.
+
+This preflight provides point-in-time evidence. The actual protected operation
+requires its own current-session, account-generation, ownership, consent and
+transaction checks. Provider token compatibility and a live session repository
+still need integration. [Bearer header](https://www.rfc-editor.org/rfc/rfc6750#section-2.1)
+
+```sh
+deno test --cached-only --frozen --no-prompt supabase/functions/_shared/authenticate_request_test.ts
+```

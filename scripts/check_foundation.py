@@ -258,7 +258,8 @@ def main(argv: list[str] | None = None) -> int:
                 "--lock", str(ROOT / "backend/deno.lock"),
                 str(shared / "raw_json_test.ts"), str(shared / "read_json_body_test.ts"),
                 str(shared / "verify_identity_test.ts"),
-                str(shared / "session_status_test.ts")], ROOT / "backend", True))
+                str(shared / "session_status_test.ts"),
+                str(shared / "authenticate_request_test.ts")], ROOT / "backend", True))
             for label, command, cwd, restrict_writes in checks:
                 if not run_suite(label, command, env=env, cwd=cwd, restrict_writes=restrict_writes):
                     print(f"FAIL: {label}; subsequent checks were not run.", file=sys.stderr)

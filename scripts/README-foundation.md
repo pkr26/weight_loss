@@ -6,7 +6,8 @@ planning structure and synthetic contract fixtures, runs their negative tests
 and the entrypoint guard tests, verifies that the five bundled FastEnd test
 resources exactly match the canonical contract fixture bytes,
 tests the ProductCore, ProductDesign and ProductData Swift packages, and runs the backend
-raw JSON, streaming JSON body, JWT identity, and session policy Deno tests. The Python command exits
+raw JSON, streaming JSON body, JWT identity, session policy, and request
+authentication Deno tests. The Python command exits
 1 for a failed check and 2 for a missing or mismatched prerequisite; `make`
 reports a nonzero status for either failure. It stops at the first failed
 group. No network, signing or real credentials are needed.

@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
-  "active_phase": "P10",
-  "next_action": "Local development reached P10 under D048. Continue the earliest ready local integration gaps. Formal phase acceptance, signed hardware verification and qualified releases remain open.",
+  "active_phase": "P1",
+  "next_action": "Continue the earliest ready backend integration gap with a bounded HTTP authentication preflight under D048.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -483,7 +483,28 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P1-04-request-authentication-preflight",
+      "work_package_id": "P1-04",
+      "owner": "Codex lead (BACKEND)",
+      "paths": [
+        "backend/supabase/functions/_shared/verify_identity.ts",
+        "backend/supabase/functions/_shared/authenticate_request.ts",
+        "backend/supabase/functions/_shared/authenticate_request_test.ts",
+        "backend/supabase/functions/_shared/README.md",
+        "scripts/check_foundation.py",
+        "scripts/tests/test_check_foundation.py",
+        "scripts/README-foundation.md",
+        "docs/tasks/P1-04-request-authentication-preflight.md",
+        "docs/handoffs/P1-04-request-authentication-preflight.md",
+        "evidence/P1-04-request-authentication-preflight/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",

@@ -126,7 +126,8 @@ class FoundationEntrypointTests(unittest.TestCase):
                 self.assertCountEqual(
                     [Path(argument) for argument in command if argument.endswith("_test.ts")],
                     [shared / filename for filename in (
-                        "raw_json_test.ts", "read_json_body_test.ts", "verify_identity_test.ts", "session_status_test.ts",
+                        "raw_json_test.ts", "read_json_body_test.ts", "verify_identity_test.ts",
+                        "session_status_test.ts", "authenticate_request_test.ts",
                     )],
                 )
             if "--package-path" in command and "test" in command:

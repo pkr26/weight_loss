@@ -2,7 +2,7 @@
 import { jwtVerify } from "jose";
 import { parseRawJson, RawJsonNumber, type RawJsonValue } from "./raw_json.ts";
 
-const MAX_TOKEN_CHARS = 16 * 1024;
+export const MAX_IDENTITY_TOKEN_CHARS = 16 * 1024;
 const MAX_PART_CHARS = 12 * 1024;
 const MAX_NUMERIC_DATE = 253_402_300_799;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -75,6 +75,14 @@ export async function verifyIdentity(
   token: string,
   configuration: IdentityVerificationConfiguration,
 ): Promise<VerifiedIdentity> {
+  return (await verifyIdentityAndExpiry(token, configuration)).identity;
+}
+
+/** Server-only verified token facts for a freshness check after an await. */
+export async function verifyIdentityAndExpiry(
+  token: string,
+  configuration: IdentityVerificationConfiguration,
+): Promise<Readonly<{ identity: VerifiedIdentity; expiresAtMs: number }>> {
   try {
     const key = configuration.publicKey;
     const issuer = configuration.issuer;
@@ -92,7 +100,7 @@ export async function verifyIdentity(
       !Number.isFinite(nowMillis) || nowMillis < 0 ||
       nowMillis > MAX_NUMERIC_DATE * 1000 ||
       typeof token !== "string" || token.length === 0 ||
-      token.length > MAX_TOKEN_CHARS
+      token.length > MAX_IDENTITY_TOKEN_CHARS
     ) fail();
 
     const parts = token.split(".");
@@ -111,7 +119,7 @@ export async function verifyIdentity(
     ) fail();
     const subject = identifier(claims.sub);
     const sessionId = identifier(claims.session_id);
-    numericDate(claims.exp);
+    const expiresAt = numericDate(claims.exp);
     if (claims.nbf !== undefined) numericDate(claims.nbf);
     if (
       claims.iat !== undefined &&
@@ -139,9 +147,13 @@ export async function verifyIdentity(
     });
     if (
       verified.payload.sub !== subject ||
-      verified.payload.session_id !== sessionId
+      verified.payload.session_id !== sessionId ||
+      verified.payload.exp !== expiresAt
     ) fail();
-    return Object.freeze({ subject, sessionId });
+    return Object.freeze({
+      identity: Object.freeze({ subject, sessionId }),
+      expiresAtMs: expiresAt * 1_000,
+    });
   } catch {
     throw new InvalidIdentityTokenError();
   }
