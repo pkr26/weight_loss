@@ -522,13 +522,15 @@ final class NavigationStudyUITests: XCTestCase {
     func testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft() throws {
         let app = try launchFreshStudy()
         let field = try openMedicationEditor(app)
-        field.typeText("original sample")
+        let original = "original sample 731"
+        field.typeText(original)
+        XCTAssertEqual(field.value as? String, original)
         let review = try requestMedicationRemoval(app)
         try tap(review.buttons["Cancel"].firstMatch, in: app)
         XCTAssertTrue(review.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
-        app.typeText(" continued")
-        XCTAssertEqual(field.value as? String, "original sample continued")
+        app.typeText(" 902")
+        XCTAssertEqual(field.value as? String, original + " 902")
         try tap(app.buttons["editor.keep"], in: app)
         XCTAssertTrue(app.tabBars.buttons["Meds"].exists)
     }
@@ -538,7 +540,9 @@ final class NavigationStudyUITests: XCTestCase {
         try expectTabOrder(["Today", "Explore", "Me"], in: app)
         XCTAssertFalse(app.tabBars.buttons["Meds"].exists)
         let field = try openMedicationEditor(app)
-        field.typeText("save synthetic sample")
+        let sample = "save synthetic sample 427"
+        field.typeText(sample)
+        XCTAssertEqual(field.value as? String, sample)
         let review = try requestMedicationRemoval(app)
         try tap(review.buttons["Save for study session only"].firstMatch, in: app)
         XCTAssertTrue(review.waitForNonExistence(timeout: 5))
@@ -546,7 +550,7 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
         XCTAssertTrue(app.buttons["today.endSample"].isHittable)
         let reopened = try openMedicationEditor(app)
-        XCTAssertEqual(reopened.value as? String, "save synthetic sample")
+        XCTAssertEqual(reopened.value as? String, sample)
         try tap(app.buttons["editor.keep"], in: app)
         try expectTabOrder(["Today", "Explore", "Me", "Meds"], in: app)
     }

@@ -1,0 +1,68 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "F4EFF683-8556-475F-9AF2-2476E1735FAD",
+        "deviceName" : "P0-06 Large Routes p0-large-accessibility.hGT3lZIEuf",
+        "modelName" : "iPhone 18 Pro Max",
+        "osBuildNumber" : "24B8117",
+        "osVersion" : "27.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 3,
+      "passedTests" : 1,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "NavigationStudy · Built with macOS 27.2.1",
+  "expectedFailures" : 0,
+  "failedTests" : 3,
+  "finishTime" : 1796301261.324,
+  "passedTests" : 1,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1796300494.998,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Failed to determine hittability of ScrollView at {{0.0, 0.0}, {0.0, 0.0}}: Activation point invalid and no suggested hit points based on element frame",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft",
+      "testName" : "testCancellingMedsRemovalReturnsKeyboardToTheExistingDraft()"
+    },
+    {
+      "failureText" : "Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type CollectionView`, given input App element pid: 43947",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 2,
+      "testIdentifierString" : "NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+      "testName" : "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+    },
+    {
+      "failureText" : "XCTAssertEqual failed: (\"Optional(\"save synthetic sampled \")\") is not equal to (\"Optional(\"save synthetic sample\")\")",
+      "targetName" : "NavigationStudyUITests",
+      "testIdentifier" : 4,
+      "testIdentifierString" : "NavigationStudyUITests/testSaveAndRemoveMedsPreservesDraftAndRestoresToday()",
+      "testIdentifierURL" : "test://com.apple.xcode/NavigationStudy/NavigationStudyUITests/NavigationStudyUITests/testSaveAndRemoveMedsPreservesDraftAndRestoresToday",
+      "testName" : "testSaveAndRemoveMedsPreservesDraftAndRestoresToday()"
+    }
+  ],
+  "title" : "Test - NavigationStudy",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 4
+}

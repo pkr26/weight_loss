@@ -36,3 +36,9 @@ The Data Status method also lost its native picker collection view during a
 drag. Calculate each gesture from the visible menu viewport with the window as
 its reference. If the menu closes, reopen it once and retry the same option.
 Retain all five state explanation assertions and the existing cleanup checks.
+
+The Meds Save method observed an altered final word after editing and keyboard
+dismissal. Use synthetic text ending in digits to avoid exercising system
+word completion. Assert the exact input before dismissal and again after
+reopening the saved draft. Use the same deliberate text fixture pattern for
+the Cancel and keyboard-return check.
