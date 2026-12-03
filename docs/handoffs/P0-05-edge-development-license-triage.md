@@ -27,3 +27,9 @@ Debian notice digest and ONNX notice digest. The check used retained evidence
 on a Mac without the reference Docker environment. Static linkage, runtime-loaded
 dependencies, other installed files and Postgres triage remain open under SEC-033.
 There is no schema, migration or deployment change.
+
+Separate code review and testing were green on `b09724b`. The tester also
+verified the locked library and notice digests from a fresh official NuGet
+archive and rejected six altered inputs.
+[Code review](../../evidence/P0-05-edge-development-license-triage/independent-review.json)
+· [Independent test](../../evidence/P0-05-edge-development-license-triage/independent-test.json)

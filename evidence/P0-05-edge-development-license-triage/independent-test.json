@@ -1,0 +1,38 @@
+{
+  "agent": "/root/ci_tester",
+  "date": "2026-12-03",
+  "debian_owners_matched": 3,
+  "fresh_container_or_loader_execution": false,
+  "fresh_upstream_archive": {
+    "architecture": "64-bit little-endian AArch64",
+    "bytes": 108611147,
+    "locked_sha512": "matched",
+    "notice_members": "matched",
+    "sha256": "9c32108e9a1c78b090a95c2a219f244dd5f067d4caf68fb0f967103f3f20839c"
+  },
+  "input_hashes_matched": 9,
+  "linked_libraries_matched": 8,
+  "negative_checks_rejected": [
+    "archive hash",
+    "owner version",
+    "missing linked file",
+    "Debian notice SHA",
+    "ONNX third-party notice SHA",
+    "enabled Edge configuration"
+  ],
+  "onnx_image_paths_matched": 3,
+  "phase_approved": false,
+  "planning_validation": "passed",
+  "recorded_by": "/root from the independent agent verdict",
+  "repository_checks": [
+    "python3 -B scripts/validate_plan.py",
+    "git diff --check",
+    "git diff-tree --check -r HEAD"
+  ],
+  "revision": "b09724bd47d5ef3515eea479ede096a0802614a0",
+  "role": "independent tester",
+  "scope": "SEC-033 archived declared ELF dependency and development license triage",
+  "task_id": "P0-05-edge-development-license-triage",
+  "verdict": "GREEN",
+  "work_package_id": "P0-05"
+}

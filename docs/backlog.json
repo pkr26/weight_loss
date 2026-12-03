@@ -4191,7 +4191,7 @@
         "BACKEND"
       ],
       "depends_on": [],
-      "state": "in_progress",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [],
       "owned_areas": [
@@ -4355,7 +4355,10 @@
         "evidence/P0-05-gate-scope-audit/README.md",
         "evidence/P0-05-public-apple-ci/project-hosted-run-47099035302.json",
         "evidence/P0-05-public-apple-ci/independent-review.json",
-        "evidence/P0-05-public-apple-ci/independent-test.json"
+        "evidence/P0-05-public-apple-ci/independent-test.json",
+        "evidence/P0-05-edge-development-license-triage/triage.json",
+        "evidence/P0-05-edge-development-license-triage/independent-review.json",
+        "evidence/P0-05-edge-development-license-triage/independent-test.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
@@ -4363,6 +4366,14 @@
       "security_control_ids": [],
       "blocker": "Complete native inventory qualification and fresh mixed phase evidence without infrastructure kills. Applicable development-image license and SBOM triage and transitive review remain open. The selected hosted environment and unsigned synthetic prototype build passed direct project CI and paired review. Simulator execution remains due for applicable cases. Minimum OS and Watch coverage retain their plan, with physical execution pending at P10-03. P1-06 owns production CI. Whole-phase mutation approval is unset.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-edge-development-license-triage",
+          "scope": "Paired GREEN on b09724b for 8 declared Edge and ONNX ELF files, 3 Debian owners and 3 upstream-matched ONNX copies. Static, runtime-loaded and remaining image triage stay open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-edge-development-license-triage/independent-review.json",
+          "test_evidence": "evidence/P0-05-edge-development-license-triage/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-edge-development-license-triage.md"
+        },
         {
           "task_id": "P0-05-public-apple-ci",
           "scope": "D022 hosted environment verified on 3b3b61f by separate independent review and testing. Project GitHub run 47099035302 observed the exact image and passed all eight Doctor probes, 46 host scenarios and the unsigned synthetic iOS Simulator app and UI test target build.",
