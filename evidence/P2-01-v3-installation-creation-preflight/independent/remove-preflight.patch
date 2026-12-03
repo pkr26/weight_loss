@@ -1,0 +1,10 @@
+--- /private/tmp/wl-v3-creation-independent.ZsU2HG6v/exact-V3WorkspaceLifecycle.swift	2026-12-03 14:33:55
++++ /private/tmp/wl-v3-creation-independent.ZsU2HG6v/probe/frontend/Packages/ProductData/Sources/ProtectedLocalStore/V3WorkspaceLifecycle.swift	2026-12-03 14:33:56
+@@ -148,7 +148,6 @@
+     private func create(failure: V3LifecycleFailure?) throws -> FencedGuestRepositoryV3 {
+         var createdRoot = false
+         do {
+-            try verifyCurrentInstallation()
+             try requireWorkspaceAbsent()
+             guard mkdir(root.path, 0o700) == 0 else { throw V3WorkspaceLifecycleError.invalidState }
+             createdRoot = true

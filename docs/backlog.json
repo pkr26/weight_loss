@@ -6195,7 +6195,10 @@
         "evidence/P2-01-v3-workspace-lifecycle/independent-review.md",
         "evidence/P2-01-v3-workspace-lifecycle/independent-test.md",
         "evidence/P2-01-v3-reset-status/independent-review.md",
-        "evidence/P2-01-v3-reset-status/independent-test.md"
+        "evidence/P2-01-v3-reset-status/independent-test.md",
+        "evidence/P2-01-v3-installation-creation-preflight/implementation-checks.json",
+        "evidence/P2-01-v3-installation-creation-preflight/independent-review.json",
+        "evidence/P2-01-v3-installation-creation-preflight/independent-test.json"
       ],
       "handoff": null,
       "qa_case_ids": [
@@ -6209,7 +6212,7 @@
         "SEC-004",
         "SEC-006"
       ],
-      "blocker": "Fresh-only V3 reset gate and workspace lifecycle passed bounded synthetic checks. V2 migration/fencing, actual reset/erasure, real-data cleanup and retention, device lifecycle, app integration, physical protection and full erasure remain open.",
+      "blocker": "Fresh-only V3 reset gate, workspace lifecycle and the initial installation preflight passed bounded synthetic checks. Existing-store recovery, V2 migration/fencing, actual reset/erasure, retention, device lifecycle, app integration and physical protection remain open.",
       "component_reviews": [
         {
           "task_id": "P2-01-protected-store-bootstrap",
@@ -6287,6 +6290,14 @@
           "state": "verified",
           "review_evidence": "evidence/P2-01-v3-reset-status/independent-review.md",
           "handoff": "docs/handoffs/P2-01-v3-reset-status.md"
+        },
+        {
+          "task_id": "P2-01-v3-installation-creation-preflight",
+          "scope": "V3 creation rejects a missing or stale installation before writing and preserves a late interruption. Paired GREEN on 6955b63.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-v3-installation-creation-preflight/independent-review.json",
+          "test_evidence": "evidence/P2-01-v3-installation-creation-preflight/independent-test.json",
+          "handoff": "docs/handoffs/P2-01-v3-installation-creation-preflight.md"
         }
       ]
     },

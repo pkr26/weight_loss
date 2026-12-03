@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P2",
-  "next_action": "Under D048, validate the current installation before creating the protected V3 guest workspace. P0 and P1 acceptance evidence remains open in those phases.",
+  "next_action": "Continue local development under D048. V3 creation now checks the current installation before any locator or workspace write. Finish the next ready P2 storage component and keep P0/P1 acceptance evidence open.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -325,7 +325,11 @@
         "P2-04",
         "P2-05"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P2-01-v3-installation-creation-preflight/implementation-checks.json",
+        "evidence/P2-01-v3-installation-creation-preflight/independent-review.json",
+        "evidence/P2-01-v3-installation-creation-preflight/independent-test.json"
+      ],
       "reviewer": null
     },
     {
@@ -437,24 +441,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P2-01-v3-installation-creation-preflight",
-      "work_package_id": "P2-01",
-      "owner": "Codex lead (IOS)",
-      "paths": [
-        "frontend/Packages/ProductData/Sources/ProtectedLocalStore/V3WorkspaceLifecycle.swift",
-        "frontend/Packages/ProductData/Tests/ProtectedLocalStoreTests/V3WorkspaceLifecycleTests.swift",
-        "docs/implementation-plan.md",
-        "docs/tasks/P2-01-v3-installation-creation-preflight.md",
-        "docs/handoffs/P2-01-v3-installation-creation-preflight.md",
-        "evidence/P2-01-v3-installation-creation-preflight/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",
