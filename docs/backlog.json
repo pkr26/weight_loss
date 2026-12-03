@@ -5519,13 +5519,17 @@
         "evidence/P1-01-watch-widget-target/independent-review.json",
         "evidence/P1-01-watch-widget-target/independent-test.txt",
         "evidence/P1-01-domain-integration/independent-review.json",
-        "evidence/P1-01-domain-integration/independent-test.txt"
+        "evidence/P1-01-domain-integration/independent-test.txt",
+        "evidence/P1-01-hosted-unit-tests/implementation-checks.json",
+        "evidence/P1-01-hosted-unit-tests/independent-review.json",
+        "evidence/P1-01-hosted-unit-tests/independent-test.json",
+        "evidence/P1-01-hosted-unit-tests/independent-summary.json"
       ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "Initial iPhone shell component independently reviewed and clean-built. Remaining app, Watch, extension and test targets are pending. P0 acceptance remains open.",
+      "blocker": "The generated iPhone, Watch, WidgetKit, UI-test and hosted unit-test targets have bounded local build or simulator evidence. Final package acceptance still requires the open P0-05 toolchain dependency and remaining reproducible-build and capability checks.",
       "component_reviews": [
         {
           "task_id": "P1-01-ios-app-shell",
@@ -5568,6 +5572,14 @@
           "state": "verified",
           "review_evidence": "evidence/P1-01-domain-integration/independent-review.json",
           "handoff": "docs/handoffs/P1-01-domain-integration.md"
+        },
+        {
+          "task_id": "P1-01-hosted-unit-tests",
+          "scope": "Generated hosted iPhone unit-test bundle and exact local Meds preference save checks. Paired GREEN on 36b74da, with two independent Debug tests and existing embedded products verified.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-01-hosted-unit-tests/independent-review.json",
+          "test_evidence": "evidence/P1-01-hosted-unit-tests/independent-test.json",
+          "handoff": "docs/handoffs/P1-01-hosted-unit-tests.md"
         }
       ]
     },

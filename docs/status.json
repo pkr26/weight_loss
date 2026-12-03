@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
   "active_phase": "P1",
-  "next_action": "Complete the generated P1 hosted iPhone unit-test target under D046. P0 acceptance is open for the actual moderated study, remaining simulator and license evidence, and the complete independently approved mutation result. P1 acceptance remains gated by P0.",
+  "next_action": "Implement the P1-02 raw fasting history and stable-ID read boundary under D046. The hosted native test-target component passed independent review and testing. P0 acceptance, the actual moderated study, and P1 phase acceptance remain open.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -265,7 +265,12 @@
         "P1-05",
         "P1-06"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P1-01-hosted-unit-tests/implementation-checks.json",
+        "evidence/P1-01-hosted-unit-tests/independent-review.json",
+        "evidence/P1-01-hosted-unit-tests/independent-test.json",
+        "evidence/P1-01-hosted-unit-tests/independent-summary.json"
+      ],
       "reviewer": null
     },
     {
@@ -390,24 +395,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P1-01-hosted-unit-tests",
-      "work_package_id": "P1-01",
-      "owner": "/root",
-      "paths": [
-        "frontend/project.yml",
-        "frontend/FastingApp.xcodeproj",
-        "frontend/Apps/iOS/FastingAppTests",
-        "docs/tasks/P1-01-hosted-unit-tests.md",
-        "docs/handoffs/P1-01-hosted-unit-tests.md",
-        "evidence/P1-01-hosted-unit-tests",
-        "docs/backlog.json",
-        "docs/status.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

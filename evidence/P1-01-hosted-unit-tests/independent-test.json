@@ -1,0 +1,41 @@
+{
+  "agent": "/root/p1_targets_audit",
+  "checks": [
+    "Both test targets in scheme. Generated TEST_HOST and BUNDLE_LOADER bind to FastingApp.",
+    "Embedded app-hosted XCTest, iPhone widget, Watch app and Watch complication all present."
+  ],
+  "configuration": "Debug",
+  "date": "2026-12-03",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "50F07392-F21C-4ADB-88A8-E1C62F6B6A25",
+    "deviceName": "P1 Hosted Unit Independent p1-hosted-unit-independent.OsBxaHTmpO",
+    "modelName": "iPhone 17e",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "failed": 0,
+  "owned_simulator_removed": true,
+  "passed": 2,
+  "phase_approved": false,
+  "raw_log_sha256": "7db495baedc643dfcfab30eb35e2ab492c6c48b02a9425b24f8cd85d1a49d81b",
+  "raw_xcresult": "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p1-hosted-unit-independent.OsBxaHTmpO/Test.xcresult",
+  "recorded_by": "/root from the independent agent verdict",
+  "regenerated_byte_identical": true,
+  "revision": "36b74da3f1fc90ca22226e680aadf88272bdd0d3",
+  "role": "independent tester",
+  "runtime_warnings": [],
+  "scope": "P1-01 generated hosted iPhone unit-test target only",
+  "scope_limits": [
+    "The targeted run executed the hosted unit tests. The existing UI suite, release build and physical-device cases retain their separate scope."
+  ],
+  "skipped": 0,
+  "summary_sha256": "45d14389441514d977a8b33ff5c450e63696a8f94f7b5f2564caa148a7db72bc",
+  "task_id": "P1-01-hosted-unit-tests",
+  "verdict": "GREEN",
+  "work_package_id": "P1-01",
+  "wrapped_process_exit": 0,
+  "xcode": "27.2 (27B52)",
+  "xcodegen": "2.46.0"
+}

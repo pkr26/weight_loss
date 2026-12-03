@@ -2,7 +2,7 @@
 
 The release target is a free public iPhone app with the documented Zero Core and Plus feature groups, original design and content, stronger personalization, and an Apple Watch companion. The work is divided into eleven phases with explicit contracts and exit evidence. Implement one component at a time. D046 permits local P1 development while P0 acceptance is open.
 
-P0 has executable contract fixtures, prerequisite verification tools, independently reviewed preparation artifacts and an isolated SwiftUI navigation prototype. The native study has bounded Simulator test evidence. Production application and backend implementation are still ahead. The November 29 request covers P0 through P10, with independent review and testing after every component and a mutation kill rate strictly greater than 95% before phase advancement. [Execution sequence](phase-execution.md)
+P0 has executable contract fixtures, prerequisite verification tools, independently reviewed preparation artifacts and an isolated SwiftUI navigation prototype. The native study has bounded Simulator test evidence. Local P1 development continues on the native and backend foundation under D046. The November 29 request covers P0 through P10, with independent review and testing after every component and a mutation kill rate strictly greater than 95% before phase acceptance. [Execution sequence](phase-execution.md)
 
 ## Scope and completion
 
