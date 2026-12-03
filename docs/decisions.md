@@ -122,6 +122,15 @@ the complete mutation threshold remains strictly greater than 95%. Keep the P0
 package dependencies, remaining simulator and license work, and public release
 requirements. This decision changes scheduling and requires no data migration.
 
+**D047 · December 3, 2026: use a development Food draft link.** The iPhone
+shell accepts `dev.local.fastingapp://open/food-draft` for local navigation.
+The exact URL has no inputs. It uses the same draft as Today and Add,
+preserves the initiating tab and stack, and waits for guest welcome to
+finish on first launch. An existing Food editor keeps its state. This
+development route needs no server association, authentication change or
+data migration. Public link association and additional destinations require
+their own review and tests.
+
 **D042 · Proposed November 29, 2026: version the timestamp contract clarification.** The earlier `0.1.0` timestamp schema could accept RFC 3339 leap seconds in conforming schema validators, while the existing Python fixture validator rejected them. The Swift domain implementation also rejects them. Profile `0.2.0` narrows the proposed wire subset to Gregorian years 0001–9999 and seconds 00–59, with UTC `Z` and exactly three fractional digits. The alternative of accepting leap seconds would require a distinct representation and cross-runtime semantics that the current POSIX-style timestamp does not provide. This affects timestamp fields in the proposed shared fixtures and future consumers; every consumer must validate date-time format and real calendar dates as well as the schema pattern, because the pattern alone is insufficient. There is no deployed API or product data to migrate. Existing valid fixtures remain unchanged; reverting to `0.1.0` would restore the earlier broader schema and require a compatibility review before any consumer adoption. D032 and its historical review remain intact. The narrowed profile and its cross-runtime tests require independent review and testing before they are verified.
 
 ## Open decisions and evidence

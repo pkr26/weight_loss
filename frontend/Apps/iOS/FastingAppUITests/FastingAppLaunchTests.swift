@@ -1,10 +1,97 @@
 import XCTest
 
 final class FastingAppLaunchTests: XCTestCase {
+    private let foodLink = "dev.local.fastingapp://open/food-draft"
+
     @MainActor
     private func launchShell(_ app: XCUIApplication) {
         app.launchArguments = ["-welcomeAcknowledged.v1", "YES"] + app.launchArguments.filter { $0 != "-welcomeAcknowledged.v1" && $0 != "YES" }
         app.launch()
+    }
+
+    @MainActor
+    func testColdFoodLinkPresentsDraftAfterGuestWelcome() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["FASTING_UI_TEST_RESET_WELCOME"] = "1"
+        app.launch()
+        let welcome = app.buttons["welcome.continueAsGuest"]
+        XCTAssertTrue(welcome.waitForExistence(timeout: 10))
+        app.terminate()
+        XCTAssertEqual(app.state, .notRunning)
+
+        XCUIDevice.shared.system.open(try XCTUnwrap(URL(string: foodLink)))
+        XCTAssertTrue(welcome.waitForExistence(timeout: 15))
+        let note = app.descendants(matching: .any)["logging.food.note"].firstMatch
+        XCTAssertFalse(note.exists)
+        welcome.tap()
+        XCTAssertTrue(note.waitForExistence(timeout: 10))
+        app.buttons["logging.food.keep"].tap()
+        XCTAssertTrue(app.navigationBars["Today"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testWarmFoodLinkKeepsDraftAndReturnsToSettings() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["FASTING_UI_TEST_PREFERENCE_STORE"] = "unavailable"
+        launchShell(app)
+        let me = app.tabBars.buttons["Me"]
+        XCTAssertTrue(me.waitForExistence(timeout: 10))
+        me.tap()
+        app.buttons["settings.open"].tap()
+        let settings = app.navigationBars["Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+
+        let url = try XCTUnwrap(URL(string: foodLink))
+        XCUIDevice.shared.system.open(url)
+        let note = app.descendants(matching: .any)["logging.food.note"].firstMatch
+        XCTAssertTrue(note.waitForExistence(timeout: 10))
+        note.tap()
+        note.typeText("Sample meal 618")
+        app.buttons["logging.food.keep"].tap()
+        XCTAssertTrue(note.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        XCTAssertTrue(me.isSelected)
+
+        XCUIDevice.shared.system.open(url)
+        XCTAssertTrue(note.waitForExistence(timeout: 10))
+        XCTAssertEqual(note.value as? String, "Sample meal 618")
+        app.buttons["logging.food.keep"].tap()
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testFoodLinkUsesOpenChooserAndRejectsQueryInput() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["FASTING_UI_TEST_PREFERENCE_STORE"] = "unavailable"
+        launchShell(app)
+        let add = app.buttons["logging.add"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 10))
+        let explore = app.tabBars.buttons["Explore"]
+        explore.tap()
+        add.tap()
+        let option = app.buttons["logging.food"]
+        XCTAssertTrue(option.waitForExistence(timeout: 5))
+
+        XCUIDevice.shared.system.open(try XCTUnwrap(URL(string: foodLink + "?note=synthetic")))
+        let note = app.descendants(matching: .any)["logging.food.note"].firstMatch
+        XCTAssertFalse(note.waitForExistence(timeout: 2))
+        XCTAssertTrue(option.isHittable)
+
+        let url = try XCTUnwrap(URL(string: foodLink))
+        XCUIDevice.shared.system.open(url)
+        XCTAssertTrue(note.waitForExistence(timeout: 10))
+        note.tap()
+        note.typeText("Synthetic draft")
+        app.buttons["logging.food.discard"].tap()
+        let discard = app.alerts["Discard draft?"]
+        XCTAssertTrue(discard.waitForExistence(timeout: 5))
+        XCUIDevice.shared.system.open(url)
+        XCTAssertTrue(discard.waitForExistence(timeout: 5))
+        discard.buttons["Cancel"].tap()
+        XCTAssertEqual(note.value as? String, "Synthetic draft")
+        app.buttons["logging.food.keep"].tap()
+        XCTAssertTrue(note.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(explore.isSelected)
     }
 
     @MainActor

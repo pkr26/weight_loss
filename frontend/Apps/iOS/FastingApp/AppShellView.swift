@@ -8,8 +8,16 @@ private enum AppTab: Hashable {
 private enum LoggingEntry: Hashable, Identifiable {
     case todayFood
     case globalAdd(AppTab)
+    case foodLink
 
     var id: Self { self }
+
+    var opensFoodDirectly: Bool {
+        switch self {
+        case .todayFood, .foodLink: true
+        case .globalAdd: false
+        }
+    }
 }
 
 private func makeMedsPreferenceStore() -> any MedsPreferenceStoring {
@@ -38,8 +46,10 @@ struct AppShellView: View {
     @State private var selectedTab: AppTab = .today
     @State private var loggingEntry: LoggingEntry?
     @State private var loggingReturnTarget: LoggingEntry?
+    @State private var loggingPath: [LoggingDestination] = []
     @State private var foodDraft = ""
     @AccessibilityFocusState(for: .voiceOver) private var loggingFocus: LoggingEntry?
+    @Binding var pendingLink: AppLink?
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -99,10 +109,11 @@ struct AppShellView: View {
         }
         .tint(DesignColor.accent.color(for: colorScheme))
         .sheet(item: $loggingEntry, onDismiss: restoreLoggingFocus) { entry in
-            SharedLoggingSheet(opensFoodDirectly: entry == .todayFood, foodDraft: $foodDraft) {
+            SharedLoggingSheet(opensFoodDirectly: entry.opensFoodDirectly, path: $loggingPath, foodDraft: $foodDraft) {
                 loggingEntry = nil
             }
         }
+        .onChange(of: pendingLink, initial: true) { _, _ in openPendingLink() }
         .task {
             // The former unprotected preference is discarded, never imported.
             removeUnprotectedLegacyPreference()
@@ -116,6 +127,7 @@ struct AppShellView: View {
     }
 
     private func openLogging(from entry: LoggingEntry) {
+        loggingPath = []
         loggingReturnTarget = entry
         loggingFocus = nil
         loggingEntry = entry
@@ -124,10 +136,25 @@ struct AppShellView: View {
     private func restoreLoggingFocus() {
         if loggingReturnTarget == .globalAdd(.meds) && !medsPreference.enabled {
             loggingFocus = .globalAdd(.today)
-        } else {
+        } else if loggingReturnTarget != .foodLink {
             loggingFocus = loggingReturnTarget
         }
         loggingReturnTarget = nil
+        openPendingLink()
+    }
+
+    private func openPendingLink() {
+        guard pendingLink == .foodDraft else { return }
+        // Wait for the old sheet's dismissal so it cannot clear the new presentation.
+        if loggingEntry == nil && loggingReturnTarget != nil { return }
+        pendingLink = nil
+        if let loggingEntry {
+            if case .globalAdd = loggingEntry {
+                loggingPath = [.foodDraft]
+            }
+        } else {
+            openLogging(from: .foodLink)
+        }
     }
 
     private func addAction(for tab: AppTab) -> some ToolbarContent {
@@ -295,5 +322,5 @@ private struct MedsPreferenceAccessibilityValue: ViewModifier {
 }
 
 #Preview {
-    AppShellView()
+    AppShellView(pendingLink: .constant(nil))
 }

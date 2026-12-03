@@ -1,22 +1,30 @@
 import SwiftUI
 
+enum LoggingDestination: Hashable {
+    case foodDraft
+}
+
 struct SharedLoggingSheet: View {
     let opensFoodDirectly: Bool
+    @Binding var path: [LoggingDestination]
     @Binding var foodDraft: String
     let close: () -> Void
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             if opensFoodDirectly {
                 FoodDraftEditor(draft: $foodDraft, close: close)
             } else {
                 List {
-                    NavigationLink {
-                        FoodDraftEditor(draft: $foodDraft, close: close)
-                    } label: {
+                    NavigationLink(value: LoggingDestination.foodDraft) {
                         Label("Food", systemImage: "fork.knife")
                     }
                     .accessibilityIdentifier("logging.food")
+                }
+                .navigationDestination(for: LoggingDestination.self) { destination in
+                    switch destination {
+                    case .foodDraft: FoodDraftEditor(draft: $foodDraft, close: close)
+                    }
                 }
                 .navigationTitle("Add")
                 .toolbar {

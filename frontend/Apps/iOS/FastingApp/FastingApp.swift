@@ -3,6 +3,8 @@ import SwiftUI
 
 @main
 struct FastingApp: App {
+    @State private var pendingLink: AppLink?
+
     init() {
         #if DEBUG
         if ProcessInfo.processInfo.environment["FASTING_UI_TEST_RESET_WELCOME"] == "1" {
@@ -13,8 +15,13 @@ struct FastingApp: App {
 
     var body: some Scene {
         WindowGroup {
-            WelcomeRootView()
+            WelcomeRootView(pendingLink: $pendingLink)
                 .environment(\.appClock, SystemClock())
+                .onOpenURL { url in
+                    if let link = AppLink(url: url) {
+                        pendingLink = link
+                    }
+                }
         }
     }
 }
@@ -22,10 +29,11 @@ struct FastingApp: App {
 private struct WelcomeRootView: View {
     @AppStorage("welcomeAcknowledged.v1") private var welcomeAcknowledged = false
     @Environment(\.colorScheme) private var colorScheme
+    @Binding var pendingLink: AppLink?
 
     var body: some View {
         if welcomeAcknowledged {
-            AppShellView()
+            AppShellView(pendingLink: $pendingLink)
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignSpacing.large) {
@@ -74,5 +82,5 @@ private struct WelcomeRootView: View {
 }
 
 #Preview {
-    WelcomeRootView()
+    WelcomeRootView(pendingLink: .constant(nil))
 }
