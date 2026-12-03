@@ -7991,7 +7991,7 @@
         "P4-01",
         "P5-02"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "enh.shared_context",
@@ -8015,14 +8015,29 @@
         "docs/quality-and-testing.md",
         "docs/product-roadmap.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P8-01-temporary-context-resolution/implementation-checks.json",
+        "evidence/P8-01-temporary-context-resolution/independent-review.json",
+        "evidence/P8-01-temporary-context-resolution/independent-test.json"
+      ],
       "handoff": null,
       "qa_case_ids": [
         "Q-PLAN-04",
         "Q-ONB-05"
       ],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Finite temporary context scope and timing passed bounded checks. Durable settings, open-ended reconfirmation, effective-key revision, provider consent and app integration remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P8-01-temporary-context-resolution",
+          "scope": "Finite context constraints with purpose-scoped values, minimized scope metadata and transition timing. Paired GREEN on 89efb79.",
+          "state": "verified",
+          "review_evidence": "evidence/P8-01-temporary-context-resolution/independent-review.json",
+          "test_evidence": "evidence/P8-01-temporary-context-resolution/independent-test.json",
+          "handoff": "docs/handoffs/P8-01-temporary-context-resolution.md"
+        }
+      ]
     },
     {
       "id": "P8-02",
