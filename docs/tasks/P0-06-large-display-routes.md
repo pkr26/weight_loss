@@ -31,3 +31,8 @@ Settings opened. XCTest rejected its activation point when the shared helper
 queried hittability. The test file is now claimed for the helper correction.
 Continue using the existing viewport, keyboard and draft assertions. Preserve
 the initial failure and bind the next run to the corrected test source.
+
+The Data Status method also lost its native picker collection view during a
+drag. Calculate each gesture from the visible menu viewport with the window as
+its reference. If the menu closes, reopen it once and retry the same option.
+Retain all five state explanation assertions and the existing cleanup checks.

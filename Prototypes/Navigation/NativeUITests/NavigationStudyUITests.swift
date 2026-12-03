@@ -1036,11 +1036,19 @@ final class NavigationStudyUITests: XCTestCase {
         control.tap()
         let label = NSPredicate(format: "label == %@", option)
         let menu = app.collectionViews.firstMatch
+        let options = app.descendants(matching: .any).matching(label)
         if menu.exists {
-            try selectScrollableMenuOption(menu.buttons.matching(label), in: menu, app: app)
+            let menuOptions = app.collectionViews.buttons.matching(label)
+            if selectScrollableMenuOption(menuOptions, in: menu, app: app) { return }
+            // A system menu can close during a drag. Reopen it once to retry the same choice.
+            if !menu.exists {
+                try tap(control, in: app, requireScrollInterior: true)
+                if menu.waitForExistence(timeout: 5),
+                   selectScrollableMenuOption(menuOptions, in: menu, app: app) { return }
+            }
+            try reportUnavailable(options.firstMatch, in: app)
             return
         }
-        let options = app.descendants(matching: .any).matching(label)
         guard options.firstMatch.waitForExistence(timeout: 5),
               let selected = options.allElementsBoundByIndex.reversed().first(where: \.isHittable)
         else {
@@ -1051,33 +1059,36 @@ final class NavigationStudyUITests: XCTestCase {
     }
 
     private func selectScrollableMenuOption(_ options: XCUIElementQuery, in menu: XCUIElement,
-                                            app: XCUIApplication) throws {
-        if let selected = options.allElementsBoundByIndex.first(where: \.isHittable) {
-            selected.tap()
-            return
-        }
+                                            app: XCUIApplication) -> Bool {
         // The system picker starts near the current choice and only exposes nearby rows.
         // Search toward the beginning first, then traverse toward the end.
-        let bounds = menu.frame
-        let viewport = bounds.intersection(app.windows.firstMatch.frame)
-        guard !viewport.isEmpty else {
-            try reportUnavailable(options.firstMatch, in: app)
-            return
-        }
-        let upper = menu.coordinate(withNormalizedOffset: CGVector(
-            dx: 0.5, dy: (viewport.minY + viewport.height * 0.28 - bounds.minY) / bounds.height))
-        let lower = menu.coordinate(withNormalizedOffset: CGVector(
-            dx: 0.5, dy: (viewport.minY + viewport.height * 0.68 - bounds.minY) / bounds.height))
-        for (start, end) in [(upper, lower), (lower, upper)] {
+        let window = app.windows.firstMatch
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        for (startFraction, endFraction) in [(0.28, 0.68), (0.68, 0.28)] {
             for _ in 0 ..< 6 {
-                start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0)
-                if let selected = options.allElementsBoundByIndex.first(where: \.isHittable) {
+                guard menu.exists else { return false }
+                if let selected = options.allElementsBoundByIndex.first(where: {
+                    !$0.frame.isEmpty && $0.isHittable
+                }) {
                     selected.tap()
-                    return
+                    return true
                 }
+                let windowFrame = window.frame
+                let viewport = menu.frame.intersection(windowFrame)
+                guard !viewport.isEmpty else { return false }
+                // Use the stable window as the gesture reference even if the menu closes.
+                let x = viewport.midX - windowFrame.minX
+                let y = viewport.minY - windowFrame.minY
+                let start = origin.withOffset(CGVector(dx: x, dy: y + viewport.height * startFraction))
+                let end = origin.withOffset(CGVector(dx: x, dy: y + viewport.height * endFraction))
+                start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0)
             }
         }
-        try reportUnavailable(options.firstMatch, in: app)
+        guard menu.exists, let selected = options.allElementsBoundByIndex.first(where: {
+            !$0.frame.isEmpty && $0.isHittable
+        }) else { return false }
+        selected.tap()
+        return true
     }
 
     private func menuControl(_ app: XCUIApplication, label: String) -> XCUIElement {
