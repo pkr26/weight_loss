@@ -28,6 +28,16 @@ def active_engine(pid, expected):
     return process.returncode == 0 and shlex.split(process.stdout.strip()) == expected
 
 
+def child_arguments(command, destination):
+    arguments = shlex.split(command)
+    if "-destination" in arguments:
+        start = arguments.index("-destination") + 1
+        # Darwin ps leaves the space inside the simulator destination unquoted.
+        if arguments[start:start + 2] == destination.split(" ", 1):
+            arguments[start:start + 2] = [destination]
+    return arguments
+
+
 def completed_stock_marker(pid, run, seed):
     worker = run / "Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf"
     destination = "platform=iOS Simulator,id=" + seed
@@ -41,7 +51,7 @@ def completed_stock_marker(pid, run, seed):
     for line in output.splitlines():
         fields = line.split(None, 2)
         if len(fields) == 3 and fields[1] == str(pid):
-            arguments = shlex.split(fields[2])
+            arguments = child_arguments(fields[2], destination)
             if arguments and arguments[0] in {
                 "/usr/bin/xcodebuild", "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
             } and arguments[1:] in (build[1:], test[1:]):
