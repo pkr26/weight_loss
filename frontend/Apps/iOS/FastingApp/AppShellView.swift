@@ -49,7 +49,7 @@ struct AppShellView: View {
     @State private var loggingPath: [LoggingDestination] = []
     @State private var foodDraft = ""
     @AccessibilityFocusState(for: .voiceOver) private var loggingFocus: LoggingEntry?
-    @Binding var pendingLink: AppLink?
+    @Binding var pendingLink: AppLinkDelivery?
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -144,12 +144,12 @@ struct AppShellView: View {
     }
 
     private func openPendingLink() {
-        guard pendingLink == .foodDraft else { return }
+        guard pendingLink?.link == .foodDraft else { return }
         // Wait for the old sheet's dismissal so it cannot clear the new presentation.
         if loggingEntry == nil && loggingReturnTarget != nil { return }
         pendingLink = nil
         if let loggingEntry {
-            if case .globalAdd = loggingEntry {
+            if case .globalAdd = loggingEntry, loggingPath.isEmpty {
                 loggingPath = [.foodDraft]
             }
         } else {

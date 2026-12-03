@@ -8,3 +8,9 @@ enum AppLink: Equatable {
         self = .foodDraft
     }
 }
+
+struct AppLinkDelivery: Equatable {
+    // Consecutive deliveries of one URL still represent different events.
+    let id = UUID()
+    let link: AppLink
+}

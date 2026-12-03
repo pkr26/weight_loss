@@ -3,7 +3,7 @@ import SwiftUI
 
 @main
 struct FastingApp: App {
-    @State private var pendingLink: AppLink?
+    @State private var pendingLink: AppLinkDelivery?
 
     init() {
         #if DEBUG
@@ -19,7 +19,7 @@ struct FastingApp: App {
                 .environment(\.appClock, SystemClock())
                 .onOpenURL { url in
                     if let link = AppLink(url: url) {
-                        pendingLink = link
+                        pendingLink = AppLinkDelivery(link: link)
                     }
                 }
         }
@@ -29,7 +29,7 @@ struct FastingApp: App {
 private struct WelcomeRootView: View {
     @AppStorage("welcomeAcknowledged.v1") private var welcomeAcknowledged = false
     @Environment(\.colorScheme) private var colorScheme
-    @Binding var pendingLink: AppLink?
+    @Binding var pendingLink: AppLinkDelivery?
 
     var body: some View {
         if welcomeAcknowledged {

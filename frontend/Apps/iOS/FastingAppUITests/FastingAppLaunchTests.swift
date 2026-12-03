@@ -86,11 +86,13 @@ final class FastingAppLaunchTests: XCTestCase {
         let discard = app.alerts["Discard draft?"]
         XCTAssertTrue(discard.waitForExistence(timeout: 5))
         XCUIDevice.shared.system.open(url)
+        XCUIDevice.shared.system.open(url)
         XCTAssertTrue(discard.waitForExistence(timeout: 5))
         discard.buttons["Cancel"].tap()
         XCTAssertEqual(note.value as? String, "Synthetic draft")
         app.buttons["logging.food.keep"].tap()
         XCTAssertTrue(note.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(note.waitForExistence(timeout: 2))
         XCTAssertTrue(explore.isSelected)
     }
 
