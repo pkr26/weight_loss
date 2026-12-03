@@ -1,0 +1,125 @@
+{
+  "archived_fallback": {
+    "plan_id": "plan_a4155cb1b0d67fc3",
+    "point_digest": "sha256:c9592470e94f370e44d15f5e1f5d3a017262747d313f5313932ee5f0337c8a5e",
+    "primary": {
+      "command": {
+        "arguments": [
+          "test-without-building",
+          "-xctestrun",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+          "-destination",
+          "platform=iOS Simulator,id=A9DE0DDD-88F6-48E7-AB28-143A7A341F22",
+          "-resultBundlePath",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/Results/mut_fb984bd31867ca39.xcresult",
+          "-collect-test-diagnostics",
+          "never"
+        ],
+        "durationSeconds": 1791.743260025978,
+        "environmentOverrides": {},
+        "executable": "/usr/bin/xcodebuild",
+        "exitCode": 65,
+        "workingDirectory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf"
+      },
+      "diagnosis": "2 of 29 tests failed, including NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack(), NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft().",
+      "isBatchAttributedTimeout": false,
+      "resultArtifactPath": "file:///Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/Results/mut_fb984bd31867ca39.xcresult",
+      "status": "failed",
+      "summary": {
+        "durationSeconds": 1776.2250001430511,
+        "failed": 2,
+        "failingTests": [
+          "NavigationStudyUITests/NavigationStudyUITests/testIdentityReviewCancelAndEndPreserveDraftModeAndPrivateStack()",
+          "NavigationStudyUITests/NavigationStudyUITests/testReturnRequiresVoluntarySmallStepBeforeOpeningFoodDraft()"
+        ],
+        "passed": 27,
+        "total": 29
+      }
+    },
+    "primary_inventory_file_count": 336,
+    "raw_outcome": "flaky",
+    "repeat": {
+      "command": {
+        "arguments": [
+          "test-without-building",
+          "-xctestrun",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/prd_d69d84537b1081328153/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+          "-destination",
+          "platform=iOS Simulator,id=A9DE0DDD-88F6-48E7-AB28-143A7A341F22",
+          "-resultBundlePath",
+          "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/prd_d69d84537b1081328153/.mutantkit/Results/mut_fb984bd31867ca39.xcresult",
+          "-collect-test-diagnostics",
+          "never"
+        ],
+        "durationSeconds": 1380.6695920228958,
+        "environmentOverrides": {},
+        "executable": "/usr/bin/xcodebuild",
+        "exitCode": 0,
+        "workingDirectory": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/prd_d69d84537b1081328153"
+      },
+      "diagnosis": "All 29 of 29 tests passed.",
+      "isBatchAttributedTimeout": false,
+      "resultArtifactPath": "file:///Users/tim/Library/Caches/weight-loss-dev-tools/p0-native-full-suite-fallback.UxcudKR1/Navigation/.mutantkit/sandboxes/prd_d69d84537b1081328153/.mutantkit/Results/mut_fb984bd31867ca39.xcresult",
+      "status": "passed",
+      "summary": {
+        "durationSeconds": 1371.4559998512268,
+        "failed": 0,
+        "failingTests": [],
+        "passed": 29,
+        "total": 29
+      }
+    },
+    "repeat_clone": "prd_d69d84537b1081328153",
+    "repeat_method": "retestOfBuiltMutant",
+    "run_id": "5d1a03f2-6ee8-400b-a4f1-8be9df862f8b",
+    "sealed_observation_member": "observations/0132f54a3d10eca5d9b904b11615613d.json",
+    "sealed_observation_sha256": "sha256:d638ea47c8907617794e726ca5f3e1c944a7a8b1c5156d6910016285a87d6ca1",
+    "stock_suite_passes": 29,
+    "work_unit_id": "a68c77bea88a9686"
+  },
+  "archived_previous_attempt": {
+    "outcome": "survived",
+    "plan_id": "plan_baa75f5fa5ec80a6",
+    "reported_diagnosis": "All 16 tests passed with the mutation active in the build product, so nothing in the suite distinguishes this change from the original.",
+    "selected_tests_passed": 16
+  },
+  "candidate_id": "mut_fb984bd31867ca39",
+  "frozen_prototype_git_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "frozen_revision": "20575840daedb99fd160d3f7749888261ead332a",
+  "inputs": {
+    "evidence/P0-05-native-confirmed-campaign/terminal/plan.json.gz": "sha256:c84ea109af80b93fd2a04cf566a6a549dd0f40452ec12270d73fede8dd5986d4",
+    "evidence/P0-05-native-confirmed-campaign/terminal/results.json.gz": "sha256:3d5308d9ca1d2b0eb0a8c5f1a433c737f8de8bd3a788fa34a8c51f4399bdac6f",
+    "evidence/P0-05-native-full-suite-fallback/terminal/baseline-binding.json": "sha256:796e88588c151eb64c001697935dac68539d53891deb7ba567899fd1b487181e",
+    "evidence/P0-05-native-full-suite-fallback/terminal/plan.json": "sha256:ecc12d2e9ea6d68456e8206f5abc797b218b3971af3b05dd99d958041ba20e5a",
+    "evidence/P0-05-native-full-suite-fallback/terminal/raw-xcresult-inventory.json.gz": "sha256:b819ab8802090353810425c1b14231336a197131e6a9478fd1b72aea52e6d824",
+    "evidence/P0-05-native-full-suite-fallback/terminal/results.json": "sha256:f1f2a9340530b9375a9e950396964426375d992ceb1ec0842257ac3ec7bd3822",
+    "evidence/P0-05-native-full-suite-fallback/terminal/sealed-observations.tar.gz": "sha256:0101ea26cf695e8abe63757198d7c382557a7a0d533c6b4b389cf03057ff5f55",
+    "evidence/P0-05-native-full-suite-fallback/terminal/terminal-observations.json": "sha256:b1bd1861dae5ae12e8100f48208c9bfb78ce2a2fd82f66393e6728b404032a3d"
+  },
+  "limits": [
+    "Replayed committed source and retained observations. No simulator ran during this qualification.",
+    "The primary raw file inventory is retained. The raw XCTest bundles from the reference Mac are absent from this checkout, and its temporary repeat bundle was removed during cleanup.",
+    "The repeat supplies bounded conservative survival only. The raw flaky verdict and failed primary are preserved. No equivalence, kill or whole-phase approval follows."
+  ],
+  "mutant_build_product_digest": "sha256:501a93b09c413d3101a8705e8efd6ddec42430b1a32bcf880c16ddf6b50a3552",
+  "mutated_source_sha256": "sha256:95e1e3a8f167156c8a62b23314fc5264e7f64b56f35387451f1c5f6e2359d35a",
+  "original": "!$0",
+  "outcome_proposal": {
+    "denominator_entries": 1,
+    "kill_credit": 0,
+    "normalized_state": "survived",
+    "phase_admissions": 0,
+    "phase_score": null
+  },
+  "replacement": "$0",
+  "schema_version": 1,
+  "source": "Prototypes/Navigation/Sources/NavigationUI/NavigationStudyView.swift",
+  "source_line": 221,
+  "source_utf8_range": {
+    "end": 8924,
+    "start": 8921
+  },
+  "stock_build_product_digest": "sha256:a05cb0dc533c1270d7063eb4e71820e37fe67e0249a700ddaf1dae1c72d5b807",
+  "stock_source_sha256": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+  "work_package_id": "P0-05"
+}
