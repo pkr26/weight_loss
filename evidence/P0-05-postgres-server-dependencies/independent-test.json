@@ -1,0 +1,43 @@
+{
+  "actual_notice_members_rehashed": 12,
+  "agent": "/root/ci_tester",
+  "cache_archive_bytes": 5635164,
+  "date": "2026-12-03",
+  "direct_dependencies_matched": 13,
+  "executable_bytes": 11220480,
+  "executable_image_match": true,
+  "executed_postgres_or_container": false,
+  "expanded_archive_bytes": 29325544,
+  "fresh_cache_download": true,
+  "frozen_input_hashes_verified": 15,
+  "negative_checks_rejected": [
+    "compressed body",
+    "signed references",
+    "expanded hash",
+    "ELF bytes",
+    "dependency order",
+    "search root order",
+    "exact package version",
+    "unsupported notice promotion"
+  ],
+  "notice_bindings": {
+    "image": 1,
+    "open": 2,
+    "source": 6
+  },
+  "ordered_search_roots_matched": 9,
+  "recorded_by": "/root from the independent agent verdict",
+  "repository_checks": [
+    "python3 -B scripts/validate_plan.py",
+    "git diff --check",
+    "git diff-tree --check -r HEAD"
+  ],
+  "revision": "1afcb47e29d180987ad7c060c5d8a54c8af034b7",
+  "role": "independent tester",
+  "runtime_or_full_image_approval": false,
+  "scope": "SEC-033 exact PostgreSQL 17.6 executable static dependency and notice checks",
+  "signed_nar_descriptor": "verified",
+  "task_id": "P0-05-postgres-server-dependencies",
+  "verdict": "GREEN",
+  "work_package_id": "P0-05"
+}

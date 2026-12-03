@@ -22,3 +22,9 @@ remaining development-image license triage remain open. BACKEND owns the pin
 and compatibility check. SECURITY owns review of any changed notice or source
 obligations. There is no schema or deployment change.
 [Synthetic compatibility](P0-05-supabase-image-compatibility.md)
+
+Separate code review and testing were green on `1afcb47`. Both independently
+verified the signed archive and parsed the ELF without executing it. The tester
+rejected eight altered inputs and confirmed the two open notice links.
+[Code review](../../evidence/P0-05-postgres-server-dependencies/independent-review.json)
+· [Independent test](../../evidence/P0-05-postgres-server-dependencies/independent-test.json)

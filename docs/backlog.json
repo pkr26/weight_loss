@@ -4191,7 +4191,7 @@
         "BACKEND"
       ],
       "depends_on": [],
-      "state": "in_progress",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [],
       "owned_areas": [
@@ -4361,7 +4361,10 @@
         "evidence/P0-05-edge-development-license-triage/independent-test.json",
         "evidence/P0-05-native-sheet-dismissal-survivor/reconciliation.json",
         "evidence/P0-05-native-sheet-dismissal-survivor/independent-review.json",
-        "evidence/P0-05-native-sheet-dismissal-survivor/independent-test.json"
+        "evidence/P0-05-native-sheet-dismissal-survivor/independent-test.json",
+        "evidence/P0-05-postgres-server-dependencies/dependencies.json",
+        "evidence/P0-05-postgres-server-dependencies/independent-review.json",
+        "evidence/P0-05-postgres-server-dependencies/independent-test.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
@@ -4369,6 +4372,14 @@
       "security_control_ids": [],
       "blocker": "Complete native inventory qualification and fresh mixed phase evidence without infrastructure kills. Applicable development-image license and SBOM triage and transitive review remain open. The selected hosted environment and unsigned synthetic prototype build passed direct project CI and paired review. Simulator execution remains due for applicable cases. Minimum OS and Watch coverage retain their plan, with physical execution pending at P10-03. P1-06 owns production CI. Whole-phase mutation approval is unset.",
       "component_reviews": [
+        {
+          "task_id": "P0-05-postgres-server-dependencies",
+          "scope": "Paired GREEN on 1afcb47 for exact locked PostgreSQL server byte match, 13 declared dependency names, 9 search roots, and 7 existing notice links. LZ4 and Linux-PAM notice links and further attribution remain open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-postgres-server-dependencies/independent-review.json",
+          "test_evidence": "evidence/P0-05-postgres-server-dependencies/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-postgres-server-dependencies.md"
+        },
         {
           "task_id": "P0-05-native-sheet-dismissal-survivor",
           "scope": "Paired GREEN on a53bbad. Replayed exact sheet dismissal candidate from archives and recorded one conservative survivor proposal with zero kill credit. Raw flaky primary and full passing repeat were preserved. No phase admission.",

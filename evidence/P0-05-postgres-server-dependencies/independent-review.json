@@ -1,0 +1,33 @@
+{
+  "agent": "/root/ci_reviewer",
+  "cache_archive_bytes": 5635164,
+  "checks": [
+    "Signed archive metadata and image ownership match. The full cache and image NAR digests remain distinct.",
+    "Independent ELF program-header parse confirmed ordered DT_NEEDED, DT_RUNPATH, AArch64 interpreter and absence of DT_RPATH.",
+    "Exact owner notice links preserve distinct evidence types and the LZ4 and Linux-PAM gaps.",
+    "Planning validator and git diff check passed."
+  ],
+  "date": "2026-12-03",
+  "direct_dependencies_matched": 13,
+  "executable_bytes": 11220480,
+  "executable_image_match": true,
+  "executed_postgres_or_container": false,
+  "expanded_archive_bytes": 29325544,
+  "findings": [],
+  "frozen_input_hashes_verified": 15,
+  "notice_bindings": {
+    "image": 1,
+    "open": 2,
+    "source": 6
+  },
+  "ordered_search_roots_matched": 9,
+  "recorded_by": "/root from the independent agent verdict",
+  "revision": "1afcb47e29d180987ad7c060c5d8a54c8af034b7",
+  "role": "independent code and evidence reviewer",
+  "runtime_or_full_image_approval": false,
+  "scope": "SEC-033 exact PostgreSQL 17.6 executable static dependency and notice checks",
+  "signed_nar_descriptor": "verified",
+  "task_id": "P0-05-postgres-server-dependencies",
+  "verdict": "GREEN",
+  "work_package_id": "P0-05"
+}
