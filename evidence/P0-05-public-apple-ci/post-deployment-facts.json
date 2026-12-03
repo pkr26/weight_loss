@@ -1,7 +1,7 @@
 {
   "agent": "/root/execution_review",
-  "cache": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-ci-post-rollout-discovery.d9edlnnc",
-  "image_identity_basis": "Inference from official fully-deployed label window bracketing both jobs, joined to exact immutable image inventory. No direct per-job ImageVersion output was obtained.",
+  "image_identity_basis": "Inference from the provider history for the xcode-27 label bracketing both jobs. The deployment badge reports the base label 20261123.0387. The exact commit-pinned and release-asset inventories associate that base label with image 20261123.0387.2. The per-job ImageVersion is unavailable through anonymous logs.",
+  "original_capture_cache": "/Users/tim/Library/Caches/weight-loss-dev-tools/p0-ci-post-rollout-discovery.d9edlnnc",
   "pairpane": {
     "app_plist_archive_member": "Pairpane.app/Contents/Info.plist",
     "app_plist_fields": {
@@ -192,6 +192,66 @@
         "role": "first_full"
       },
       {
+        "api_revision_verified_in_replay": true,
+        "api_revision_verified_in_this_capture": false,
+        "gist_revision": "aa5fdeef6d9b10dd08043089623a72df91e3799e",
+        "provider_timestamp_utc": "2026-11-28T18:03:03Z",
+        "raw_gist_revision": "d511bc7d2cae29f0f25c795dbbd124ff0573c48e",
+        "raw_sha256": "e7623bcbf0dcd381dbbf2fa01b20c4c0bf1064a8524e4ee427de46177238bdfe",
+        "record": {
+          "color": "#17781c",
+          "label": "20261123.0387",
+          "message": "Deployed",
+          "schemaVersion": 1
+        },
+        "role": "nov28_evening"
+      },
+      {
+        "api_revision_verified_in_replay": true,
+        "api_revision_verified_in_this_capture": false,
+        "gist_revision": "c6ff0c5163065d2701cdd7852af14dc7acca8772",
+        "provider_timestamp_utc": "2026-11-29T09:02:58Z",
+        "raw_gist_revision": "435eb85b6e94b02591f53fc1f257bbbb04e05cc4",
+        "raw_sha256": "e00e9a8eafb5a519a3205c366556f1dc4fa386bcb6b174114078071e5ea734aa",
+        "record": {
+          "color": "#17781c",
+          "label": "20261123.0387",
+          "message": "Deployed",
+          "schemaVersion": 1
+        },
+        "role": "nov29_morning"
+      },
+      {
+        "api_revision_verified_in_replay": true,
+        "api_revision_verified_in_this_capture": false,
+        "gist_revision": "21647c2424ed4761b41cdc352fe8a9cec43c1574",
+        "provider_timestamp_utc": "2026-11-29T18:03:13Z",
+        "raw_gist_revision": "d511bc7d2cae29f0f25c795dbbd124ff0573c48e",
+        "raw_sha256": "e7623bcbf0dcd381dbbf2fa01b20c4c0bf1064a8524e4ee427de46177238bdfe",
+        "record": {
+          "color": "#17781c",
+          "label": "20261123.0387",
+          "message": "Deployed",
+          "schemaVersion": 1
+        },
+        "role": "nov29_evening"
+      },
+      {
+        "api_revision_verified_in_replay": true,
+        "api_revision_verified_in_this_capture": false,
+        "gist_revision": "9da2ae2f65d8d32511f14ffaba709a2868810262",
+        "provider_timestamp_utc": "2026-11-30T09:04:32Z",
+        "raw_gist_revision": "435eb85b6e94b02591f53fc1f257bbbb04e05cc4",
+        "raw_sha256": "e00e9a8eafb5a519a3205c366556f1dc4fa386bcb6b174114078071e5ea734aa",
+        "record": {
+          "color": "#17781c",
+          "label": "20261123.0387",
+          "message": "Deployed",
+          "schemaVersion": 1
+        },
+        "role": "nov30_morning"
+      },
+      {
         "api_revision_verified_in_this_capture": true,
         "gist_revision": "de14d08f2f96c52074e547a61ef74201522966db",
         "provider_timestamp_utc": "2026-11-30T18:03:25Z",
@@ -257,7 +317,8 @@
     "xcode_build": "27B52",
     "xcode_version": "27.2"
   },
-  "request_receipts": "public-get-receipts.json",
+  "replay_receipts": "replay-2026-12-03.json",
+  "request_receipts": "post-deployment-retrieval.json",
   "scope": "P0 selected hosted environment availability and native compatibility. Third-party job execution only; this project hosted build is pending P1-06.",
   "scope_limits": [
     "Per-job raw setup console remains inaccessible without credentials. The published rollout state brackets both jobs, independently combined with source and exact executed guards or compiler-produced release metadata.",

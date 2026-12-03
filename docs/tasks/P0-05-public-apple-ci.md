@@ -1,6 +1,6 @@
 # P0-05 public hosted Apple environment qualification
 
-The lead owns this component on baseline `608458a`. Evaluate public
+The lead owns this component on workspace baseline `cc08117`. Evaluate public
 provider deployment, pinned image inventory and actual successful
 native CI jobs against D022 and the P0-05 environment requirement.
 
@@ -20,9 +20,12 @@ Watch runtime execution and physical checks retain their owning
 gates. Preserve known provider runtime limitations. Keep P0 blocked
 for its remaining package and mutation requirements.
 
-Obtain separate independent code review and testing on the same
-revision. Reproduce public source facts, source hashes, doctor guards
-and the remaining phase barrier. Make no remote repository changes,
-workflow dispatches, service purchases or credential changes.
+Obtain separate independent code review and testing on the same revision.
+Reproduce public source facts, pinned source hashes, doctor guards and the
+remaining phase barrier from a clean checkout. Use read-only retrieval for
+the public evidence. Project workflow dispatches and remote repository changes
+are outside this component. The prior reference-machine captures and the rejected
+candidate retain their original scope. There are no product requirement IDs
+or data migrations in this component.
 [Toolchain contract](../architecture.md#2-toolchain-and-dependency-lock-at-p0) ·
 [Scope reconciliation](../phase-execution.md#qualifying-the-whole-phase)

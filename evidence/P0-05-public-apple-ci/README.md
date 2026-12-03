@@ -1,8 +1,9 @@
 # Public Apple CI environment evidence
 
-The provider's immutable ARM64 inventory pins image `20261123.0387.2`,
+The provider's commit-pinned ARM64 inventory identifies image `20261123.0387.2`,
 macOS build `26A434`, Xcode `27.2` build `27B52`, the explicit developer
-directory and all four Apple SDK versions. The current inventory matches.
+directory and all four Apple SDK versions. The provider release inventory
+matches by SHA-256.
 [Provider facts](provider-facts.json) · [Original retrieval](retrieval.json)
 
 The first candidate failed independent testing. Its November 27 jobs ran
@@ -13,14 +14,14 @@ code review and RED test remain retained, with the original source records.
 [Independent RED](rejected-24a7cd6/prior-independent-test.json) ·
 [Original job facts](public-job-facts.json)
 
-The replacement uses official provider history recording full deployment
-before the successful November 30 native iOS job. The immutable workflow
-selects the required developer directory and rejects any Xcode build or iOS
-SDK mismatch. Its successful guard and archive steps bind actual native
-compilation to those versions. Official deployment observations bracket the
-job without a competing rollout. Exact image identity is inferred from
-that deployment window and the hosted runner label. The job's ImageVersion
-output is unavailable anonymously.
+The replacement uses all nine published rollout observations from full
+deployment on November 28 through December 2. Both successful native jobs ran
+during that window. The pinned iOS workflow selects the required developer
+directory and checks the exact Xcode build and iOS SDK outputs. The build also
+checks the archive and export command exits. The deployment badge reports
+`20261123.0387` and the provider inventory ties that label to image
+`20261123.0387.2`. The pinned image assignment is inferred from those records
+and the runner label. The setup log endpoint returned HTTP 403 anonymously.
 [Post-deployment facts](post-deployment-facts.json) ·
 [Additional retrieval](post-deployment-retrieval.json) ·
 [Successful iOS job](https://github.com/DruHustle/pasofi/actions/runs/46484286973/job/142081351430)
@@ -37,11 +38,17 @@ The assessment covers P0 environment availability and native compatibility.
 This project's hosted application build remains due at P1-06. Watch SDK
 availability is inventory evidence. Watch runtime execution, physical-device
 checks and known provider runtime limitations retain their owning gates.
-Future jobs use the exact image/Xcode guard to detect drift.
+Future project jobs use the exact image and Xcode guard to detect drift. On
+December 3, the project's manual qualification workflow was registered on
+GitHub with no run history.
 [Assessment and limits](assessment.json) ·
 [Existing guard](../../config/toolchain.P0-apple-ci.json) ·
 [Provider runtime issue](https://github.com/actions/runner-images/issues/14946)
 
-Source bytes remain in the local caches named in the records. Committed
-facts retain source URLs and hashes. P0 remains blocked for its remaining
+The original retrieval records describe scratch paths on the reference Mac.
+Those caches are absent from this checkout. Use the retained source URLs and
+digests to replay the pinned sources. GitHub REST and HTML responses can change
+between requests. Compare stable job, step, release and rollout fields in those
+responses. The [December 3 replay](replay-2026-12-03.json) records the checks and
+identifies the added rollout observations. P0 remains blocked for its remaining
 package acceptance and complete fresh mutation gate.

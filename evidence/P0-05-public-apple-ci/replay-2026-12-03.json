@@ -1,0 +1,88 @@
+{
+  "additional_rollout_observations": [
+    {
+      "gist_revision_url": "https://api.github.com/gists/79267492faab096d04cdd25ce7014cec/aa5fdeef6d9b10dd08043089623a72df91e3799e",
+      "role": "nov28_evening",
+      "rollout_json_sha256": "e7623bcbf0dcd381dbbf2fa01b20c4c0bf1064a8524e4ee427de46177238bdfe",
+      "rollout_json_url": "https://gist.githubusercontent.com/hosted-runners-images-bot/79267492faab096d04cdd25ce7014cec/raw/d511bc7d2cae29f0f25c795dbbd124ff0573c48e/xcode-27-arm64.json"
+    },
+    {
+      "gist_revision_url": "https://api.github.com/gists/79267492faab096d04cdd25ce7014cec/c6ff0c5163065d2701cdd7852af14dc7acca8772",
+      "role": "nov29_morning",
+      "rollout_json_sha256": "e00e9a8eafb5a519a3205c366556f1dc4fa386bcb6b174114078071e5ea734aa",
+      "rollout_json_url": "https://gist.githubusercontent.com/hosted-runners-images-bot/79267492faab096d04cdd25ce7014cec/raw/435eb85b6e94b02591f53fc1f257bbbb04e05cc4/xcode-27-arm64.json"
+    },
+    {
+      "gist_revision_url": "https://api.github.com/gists/79267492faab096d04cdd25ce7014cec/21647c2424ed4761b41cdc352fe8a9cec43c1574",
+      "role": "nov29_evening",
+      "rollout_json_sha256": "e7623bcbf0dcd381dbbf2fa01b20c4c0bf1064a8524e4ee427de46177238bdfe",
+      "rollout_json_url": "https://gist.githubusercontent.com/hosted-runners-images-bot/79267492faab096d04cdd25ce7014cec/raw/d511bc7d2cae29f0f25c795dbbd124ff0573c48e/xcode-27-arm64.json"
+    },
+    {
+      "gist_revision_url": "https://api.github.com/gists/79267492faab096d04cdd25ce7014cec/9da2ae2f65d8d32511f14ffaba709a2868810262",
+      "role": "nov30_morning",
+      "rollout_json_sha256": "e00e9a8eafb5a519a3205c366556f1dc4fa386bcb6b174114078071e5ea734aa",
+      "rollout_json_url": "https://gist.githubusercontent.com/hosted-runners-images-bot/79267492faab096d04cdd25ce7014cec/raw/435eb85b6e94b02591f53fc1f257bbbb04e05cc4/xcode-27-arm64.json"
+    }
+  ],
+  "as_of": "2026-12-03",
+  "baseline": "cc081172f5f42f53cc714714cb106737478b460a",
+  "current_badge": {
+    "record": {
+      "color": "#17781c",
+      "label": "20261123.0387",
+      "message": "Deployed",
+      "schemaVersion": 1
+    },
+    "revision": "784e9b68cb35c1eee4428b20c77cdf47a07a69a0",
+    "updated_at_utc": "2026-12-03T09:04:01Z",
+    "url": "https://api.github.com/gists/79267492faab096d04cdd25ce7014cec"
+  },
+  "deployment_history_window_observations": 9,
+  "jobs": {
+    "pairpane": {
+      "anonymous_job_logs_status": 403,
+      "conclusion": "success",
+      "head_sha": "40c79ea731cfebafb88ee9f39681f38f640feae3",
+      "id": 142980398198,
+      "run_id": 46741722181
+    },
+    "pasofi": {
+      "anonymous_job_logs_status": 403,
+      "conclusion": "success",
+      "head_sha": "f475834229d8f8f1f0767c54790f0f72db05a5f5",
+      "id": 142081351430,
+      "run_id": 46484286973
+    }
+  },
+  "limits": [
+    "Original reference-machine scratch caches are absent from this checkout.",
+    "Mutable GitHub REST and HTML documents are compared by stable fields. Pinned sources and release artifacts are checked by digest.",
+    "The visible deployment badge uses a base image label. The suffix is inferred using the pinned provider inventory. No per-job ImageVersion was observed."
+  ],
+  "pinned_source_digest_matches": [
+    "provider-manifest-exact.md",
+    "provider-release-inventory.json",
+    "provider-rollout-last_mixed.json",
+    "provider-rollout-first_full.json",
+    "provider-rollout-nov30_evening.json",
+    "provider-rollout-dec01_morning.json",
+    "provider-rollout-dec01_evening.json",
+    "provider-rollout-dec02_morning.json",
+    "pasofi-workflow.yml",
+    "pasofi-build.sh",
+    "pasofi-release.py",
+    "pairpane-workflow.yml",
+    "pairpane-script.sh",
+    "pairpane-app.zip",
+    "pairpane-sums.txt"
+  ],
+  "repository_workflow": {
+    "path": ".github/workflows/p0-apple-toolchain.yml",
+    "run_count": 0,
+    "state": "active",
+    "url": "https://github.com/pkr26/weight_loss/blob/main/.github/workflows/p0-apple-toolchain.yml",
+    "workflow_id": 438350457
+  },
+  "source_fetch": "Anonymous read-only GET requests. External source and application binaries were inspected without execution."
+}

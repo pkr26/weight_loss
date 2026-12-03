@@ -13,19 +13,18 @@ guard rejected the expected hosted image and developer-directory differences
 and matched the installed Xcode and four SDKs.
 [Independent local results](../../evidence/P0-05-hosted-apple-workflow/local-workflow-verification.json)
 
-The workflow is committed locally and its hosted execution remains
-pending. The separate public environment assessment binds the provider's
+The manual workflow is registered on public `main`. The December 3 read
+returned no run history. The separate public environment assessment binds the provider's
 deployment history, image inventory and successful native job records
 after full rollout. It preserves the rejected mixed-rollout candidate,
 exact-image inference and anonymous log-access limits. The P1
 production CI and app build retain their own scope.
 [Public environment assessment](../../evidence/P0-05-public-apple-ci/README.md)
 
-December 1 authenticated reads by the lead and `/root/p0_audit` confirmed
-that Actions is enabled, the remote has zero registered workflows, and
-the qualification path returns HTTP 404 on the default branch `main`.
-This proof method needs an authorized remote workflow and an actual job
-result. D022 requires evidence for the selected CI environment's exact
-image, toolchain availability and compatibility. Evidence from another
-verifiable execution of that exact environment can satisfy the same
-requirement. Missing push authentication leaves local P0 work available.
+On December 1, authenticated reads found zero registered workflows and the
+qualification path returned HTTP 404. The December 3 replay supersedes that
+registration observation. D022 requires evidence for the selected CI image,
+toolchain availability and compatibility. A run of the registered workflow
+would independently observe the exact image and SDKs. Equivalent evidence can
+also come from a verifiable execution of the selected environment.
+[Registration observation](../../evidence/P0-05-public-apple-ci/replay-2026-12-03.json)
