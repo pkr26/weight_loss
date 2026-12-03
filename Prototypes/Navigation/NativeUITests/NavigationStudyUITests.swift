@@ -538,7 +538,7 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertTrue(app.buttons["today.endSample"].isHittable)
         let reopened = try openMedicationEditor(app)
         XCTAssertEqual(reopened.value as? String, sample)
-        dismissEditorKeyboard(in: app)
+        try dismissEditorKeyboard(in: app)
         try tap(app.buttons["editor.keep"], in: app, requireScrollInterior: true)
         XCTAssertTrue(reopened.waitForNonExistence(timeout: 5), "Keeping the draft must dismiss its editor")
         XCTAssertTrue(app.tabBars.buttons["Meds"].wait(for: \.isHittable, toEqual: true, timeout: 5),
@@ -922,19 +922,36 @@ final class NavigationStudyUITests: XCTestCase {
     }
 
     private func requestMedicationRemoval(_ app: XCUIApplication) throws -> XCUIElement {
-        dismissEditorKeyboard(in: app)
+        try dismissEditorKeyboard(in: app)
         try tap(disclosure(app, id: "editor.modeSettings", title: "Settings · optional Meds mode"), in: app)
         try tapMedicationMode(in: app)
         return app.alerts["Resolve synthetic Meds draft"].firstMatch
     }
 
-    private func dismissEditorKeyboard(in app: XCUIApplication) {
+    private func dismissEditorKeyboard(in app: XCUIApplication) throws {
+        let keyboard = app.keyboards.firstMatch
+        guard keyboard.exists else { return }
+        let field = node(app, "editor.text")
         let editorScroll = app.scrollViews.containing(.any, identifier: "editor.text").firstMatch
-        XCTAssertTrue(editorScroll.exists)
-        let start = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.48))
-        let end = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.25))
+        guard editorScroll.exists else {
+            try reportUnavailable(editorScroll, in: app)
+            return
+        }
+        let frame = editorScroll.frame
+        let viewport = scrollGestureViewport(frame, in: app)
+        let margin = viewport.maxX - field.frame.maxX
+        guard !viewport.isEmpty, margin >= 8 else {
+            try reportUnavailable(editorScroll, in: app)
+            return
+        }
+        // Drag in the editor's margin. Starting on the field can open the text selection menu.
+        let x = (viewport.maxX - margin / 2 - frame.minX) / frame.width
+        let lower = (viewport.minY + viewport.height * 0.68 - frame.minY) / frame.height
+        let upper = (viewport.minY + viewport.height * 0.28 - frame.minY) / frame.height
+        let start = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: x, dy: lower))
+        let end = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: x, dy: upper))
         start.press(forDuration: 0.05, thenDragTo: end)
-        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(keyboard.waitForNonExistence(timeout: 5), "Scrolling the editor must dismiss its keyboard")
     }
 
     private func tapDraftReviewAction(_ label: String, in review: XCUIElement, app: XCUIApplication) throws {

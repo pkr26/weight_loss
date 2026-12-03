@@ -62,3 +62,8 @@ editor after tapping Keep with the keyboard open. Reuse the existing editor
 scroll gesture to dismiss the keyboard and require Keep to be inside the
 unobstructed viewport. Retain the editor disappearance and exact tab order
 checks.
+
+The screen recording revealed a native text-selection menu over Keep. The
+swipe began inside the widened draft field. Use the sheet's visible side
+margin for both drag endpoints so the outer editor scroll view receives the
+gesture. Keep keyboard dismissal as a required assertion.
