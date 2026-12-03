@@ -1,0 +1,157 @@
+{
+  "configurationHash": "sha256:87e6f1d8e30f137fc04d3324cd9354c1734e7822c89a9f9046e59cd8c2ed1098",
+  "createdAt": "2026-12-03T14:09:01Z",
+  "mutations": [
+    {
+      "column": 9,
+      "confidence": "high",
+      "enclosingDeclaration": {
+        "path": [
+          "extension StudyDataExample",
+          "studyTitle"
+        ]
+      },
+      "executionMode": "isolated",
+      "expectedSyntaxKind": "ternaryExpr",
+      "file": "Sources/NavigationUI/StudyFlowView.swift",
+      "id": "mut_3c3330c3b4cfe423",
+      "line": 270,
+      "occurrenceIndex": 0,
+      "operatorID": "swift.core.ternary-branch-swap",
+      "operatorVersion": 1,
+      "originalText": "self == .knownZero ? \"Explicit known zero\" : rawValue.capitalized",
+      "prefixTokenFingerprint": "e6659e96bfc1",
+      "replacementText": "self == .knownZero ? rawValue.capitalized : \"Explicit known zero\"",
+      "sourceFileHash": "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412",
+      "suffixTokenFingerprint": "352ba1fe6c36",
+      "utf8Range": {
+        "end": 15733,
+        "start": 15668
+      }
+    },
+    {
+      "column": 14,
+      "confidence": "high",
+      "enclosingDeclaration": {
+        "path": [
+          "extension StudyDataExample",
+          "studyTitle"
+        ]
+      },
+      "executionMode": "isolated",
+      "expectedSyntaxKind": "binaryOperatorExpr",
+      "file": "Sources/NavigationUI/StudyFlowView.swift",
+      "id": "mut_f3d452eac2dfb954",
+      "line": 270,
+      "occurrenceIndex": 0,
+      "operatorID": "swift.core.relational-operator-replacement",
+      "operatorVersion": 1,
+      "originalText": "==",
+      "prefixTokenFingerprint": "03028b4e164b",
+      "replacementText": "!=",
+      "sourceFileHash": "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412",
+      "suffixTokenFingerprint": "108bf4b16449",
+      "utf8Range": {
+        "end": 15675,
+        "start": 15673
+      }
+    }
+  ],
+  "operators": [
+    {
+      "category": "literal",
+      "confidence": "high",
+      "defaultEnabled": true,
+      "faultEvidence": [
+        "Inverted feature-flag and guard defaults are a recurring class of regression in Swift apps; a boolean default that no test pins down can be flipped without any test noticing."
+      ],
+      "id": "swift.core.bool-literal-inversion",
+      "requiresSymbolResolution": false,
+      "schemataEligible": true,
+      "summary": "Replaces a boolean literal with its opposite (true \u2194 false).",
+      "version": 1
+    },
+    {
+      "category": "conditional",
+      "confidence": "high",
+      "defaultEnabled": true,
+      "faultEvidence": [
+        "Muter ships Change Logical Connector as a core Swift mutation operator; Stryker and Mull likewise include logical AND/OR replacement in their standard operator catalogs. The mutation models a common weakening/strengthening error in compound guards and validation predicates."
+      ],
+      "id": "swift.core.logical-connector-replacement",
+      "requiresSymbolResolution": false,
+      "schemataEligible": true,
+      "summary": "Replaces short-circuit boolean connectors (`&&` \u2194 `||`).",
+      "version": 1
+    },
+    {
+      "category": "conditional",
+      "confidence": "high",
+      "defaultEnabled": true,
+      "faultEvidence": [
+        "Off-by-one boundary errors in index, count and date comparisons are among the most common defects reachable from unit tests; a suite that never exercises the boundary cannot distinguish `<` from `<=`."
+      ],
+      "id": "swift.core.relational-operator-replacement",
+      "requiresSymbolResolution": false,
+      "schemataEligible": true,
+      "summary": "Replaces a comparison with its boundary and negated forms (e.g. `<` \u2192 `<=`, `>=`).",
+      "version": 1
+    },
+    {
+      "category": "literal",
+      "confidence": "medium",
+      "defaultEnabled": true,
+      "faultEvidence": [
+        "A function that always returns its neutral default (`0`, `\"\"`, `[]`, `nil`) regardless of its actual logic is exactly the \"did the caller even check the result\" gap mutation testing exists to surface - a suite that only checks a value is non-nil or non-empty, not a specific expected value, will not notice."
+      ],
+      "id": "swift.core.return-value-replacement",
+      "requiresSymbolResolution": false,
+      "schemataEligible": true,
+      "summary": "Replaces an explicit return's literal value with a type-appropriate neutral default.",
+      "version": 1
+    },
+    {
+      "category": "conditional",
+      "confidence": "high",
+      "defaultEnabled": true,
+      "faultEvidence": [
+        "A ternary with its branches transposed (`isValid ? errorMessage : successMessage`) reads as plausible at a glance and type-checks identically to the correct form \u2014 a suite that checks only \"a string was returned\", not which specific string, will not catch it."
+      ],
+      "id": "swift.core.ternary-branch-swap",
+      "requiresSymbolResolution": false,
+      "schemataEligible": true,
+      "summary": "Swaps a ternary expression's true and false branches (`a ? b : c` \u2192 `a ? c : b`).",
+      "version": 1
+    },
+    {
+      "category": "conditional",
+      "confidence": "medium",
+      "defaultEnabled": true,
+      "faultEvidence": [
+        "A dropped `!` on a guard or early-return condition (`if !isValid` silently becoming `if isValid`) inverts exactly which branch runs \u2014 a one-character regression that type-checks identically and is easy to miss in review, which a suite that only exercises one polarity of the condition will not catch either."
+      ],
+      "id": "swift.core.unary-not-removal",
+      "requiresSymbolResolution": false,
+      "schemataEligible": true,
+      "summary": "Removes a boolean prefix negation (`!x` \u2192 `x`).",
+      "version": 1
+    }
+  ],
+  "planID": "plan_4f11b22007f70fcf",
+  "planningHash": "sha256:21aecf81a1cc30458fcf0aeff0285d96f5b66a7f3ffb9b47ac7fe65e782079df",
+  "projectRoot": "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation",
+  "schemaVersion": 1,
+  "skipped": [],
+  "sourceFileHashes": {
+    "PrototypeApp/NavigationStudyApp.swift": "sha256:6f64cc1a9bc44f9ef76d55559387fc71b8d73a0e203b56c382bcbe8f3a3e6846",
+    "Sources/NavigationUI/NavigationStudyView.swift": "sha256:126219eccf26d11a575a5240c85d4a1ccc98a03f1e2887d4f904341b4a5f8fe0",
+    "Sources/NavigationUI/StudyFlowView.swift": "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412"
+  },
+  "toolchain": {
+    "swiftSyntaxVersion": "604.0.0",
+    "swiftVersion": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "toolCommitSHA": "1e345263e36e1658adeed6ae919b7f5875a2601b",
+    "toolVersion": "1.3.2",
+    "xcodeVersion": "Xcode 27.2"
+  }
+}
