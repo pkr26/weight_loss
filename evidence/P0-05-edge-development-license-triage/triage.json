@@ -1,0 +1,185 @@
+{
+  "as_of": "2026-12-03",
+  "control_id": "SEC-033",
+  "image": {
+    "captured_archive_sha256": "3fa9dc440b40fa3bdad7bde841b64e8a56dbed37037ee9f9e4f80373ca423418",
+    "config": "sha256:4f0facc86dfcbba641b93f47fd5e6ce568c1a813013ad122cd7d3320e27659b7",
+    "dpkg_status_sha256": "7565b264a0db2fc752e62d662311c11698fcde42d1bd0b5ea72f79819afc641d",
+    "manifest": "sha256:3115aa7254d84e35704fad8abbcef7e759b645213ffb3b9238a7862659b704c2",
+    "platform": "linux/arm64",
+    "registry": "public.ecr.aws",
+    "repository": "supabase/edge-runtime",
+    "tag": "v1.76.2"
+  },
+  "inputs": {
+    "backend/supabase/config.toml": "2df1023918811e124bcd902e596723055d31fe6960dfd3ec033b7b499271bd42",
+    "config/toolchain.P0-image-license-inventory.json": "35ce22610ead3e18b8ddcb9a0d1e473b923352b67e1063ee62ad266697b93f89",
+    "config/toolchain.P0-supabase-images.json": "5cc4d0f46508d682729c50b356ba8c6061c0432864b5f7925d9ab7887fe316b3",
+    "evidence/P0-05-edge-debian-notices/legacy-notice-observations.json": "aaa4a073c43ebdfd5b9ccc42710cb1b689b2ac0eedf9f1aac1068adf01410040",
+    "evidence/P0-05-edge-debian-notices/notices.json": "45b47f4af881e44af9528a620b7029530f2da33e56807211f00befff712921c1",
+    "evidence/P0-05-edge-elf-dependencies/closure.json": "c4a9c8299cf1939ce703c0c037d09b03d57a785d1aa70c1ad302d4add7509e1e",
+    "evidence/P0-05-supabase-image-compatibility/independent-test.json": "f530830ef6181881099b62047613040338994ec105679a6e51ec830c540935b3",
+    "evidence/P0-05-supabase-image-license-inventory/edge-runtime-package-licenses.json": "8f458720b38b6cc1a20193e10bedbaec9cde6713bb6c17e9ad4e607f78bcbce5",
+    "evidence/P0-05-supabase-image-license-inventory/onnxruntime-provenance.json": "9c1eaf74511ee790f2444669abc3ee7ea20f2d2049cbd77341e223027f66d1ef"
+  },
+  "interpreter": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+  "libraries": {
+    "ld-linux-aarch64.so.1": {
+      "debian_owner": "libc6",
+      "declared_by_roots": [
+        "edge_runtime",
+        "onnx_runtime"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+      "sha256": "17538b8f9889a470c061f69a8fea8124da89627311cd16546c133a89f09056df"
+    },
+    "libc.so.6": {
+      "debian_owner": "libc6",
+      "declared_by_roots": [
+        "edge_runtime",
+        "onnx_runtime"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+      "sha256": "e4ac8ae1d81e4865e3aadedb962879cf9415903b3f2ba81ec75e9962b86ab8b0"
+    },
+    "libdl.so.2": {
+      "debian_owner": "libc6",
+      "declared_by_roots": [
+        "onnx_runtime"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libdl.so.2",
+      "sha256": "e5e9474a683596d59cc9e13246bc83878433e53c3befbabd73e3da9ccb5fe174"
+    },
+    "libgcc_s.so.1": {
+      "debian_owner": "libgcc-s1",
+      "declared_by_roots": [
+        "edge_runtime",
+        "onnx_runtime"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+      "sha256": "046856f95f4636f1fc7c3a12bf4f3cd5634c2fc5145c3fdf7395d4f349fa69c7"
+    },
+    "libm.so.6": {
+      "debian_owner": "libc6",
+      "declared_by_roots": [
+        "edge_runtime",
+        "onnx_runtime"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+      "sha256": "3c4cb3be0b974edf05f023f85ab15107fb5afc2687163593d0d4cf8e80c17b39"
+    },
+    "libpthread.so.0": {
+      "debian_owner": "libc6",
+      "declared_by_roots": [
+        "onnx_runtime"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libpthread.so.0",
+      "sha256": "434dcd27f22fc8bf236c0c00541a1e503d302aa796c333729a2cd15a4cfe4814"
+    },
+    "librt.so.1": {
+      "debian_owner": "libc6",
+      "declared_by_roots": [
+        "onnx_runtime"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/librt.so.1",
+      "sha256": "41d135537fba3875ebccccace6e4bb5e546941877376504b3921e663f83e42e7"
+    },
+    "libstdc++.so.6": {
+      "debian_owner": "libstdc++6",
+      "declared_by_roots": [
+        "onnx_runtime"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30",
+      "sha256": "532f3a12d7b8fef6cc7a064ea106b6c4ab2365674b73e743e4a385d4ffb6c8ab"
+    }
+  },
+  "limits": [
+    "Uses retained independently verified captures. No new image pull, container run or runtime linking check was performed.",
+    "The original scanner license declarations remain unchanged. License observations apply to the cited package notice wording and do not assert a package-wide license or blanket GCC exception.",
+    "Static linkage, runtime-loaded libraries, remaining installed image contents, Postgres and whole-phase approval remain open."
+  ],
+  "onnx": {
+    "archive_sha256": "9c32108e9a1c78b090a95c2a219f244dd5f067d4caf68fb0f967103f3f20839c",
+    "library_sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+    "license": "MIT",
+    "license_sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+    "matching_image_paths": [
+      "/usr/lib/libonnxruntime.so",
+      "/usr/lib/libonnxruntime.so.1",
+      "/usr/lib/libonnxruntime.so.1.20.1"
+    ],
+    "package": "Microsoft.ML.OnnxRuntime",
+    "third_party_notices_sha256": "fac5bb85f568b38fd8f3a6aea32737985841f23a1a43e9ce952f79474f883aa9",
+    "version": "1.20.1"
+  },
+  "other_scanner_noassertion_packages": [
+    "base-files",
+    "debian-archive-keyring",
+    "gcc-12-base",
+    "libc-bin",
+    "libcrypt1",
+    "libgcrypt20",
+    "libgfortran5",
+    "libgnutls30",
+    "libselinux1",
+    "libsemanage-common",
+    "libsemanage2",
+    "libtasn1-6"
+  ],
+  "owners": {
+    "dependency": "BACKEND",
+    "license_review": "SECURITY"
+  },
+  "packages": {
+    "libc6": {
+      "notice_excerpt_sha256": "cdb43464b9ab74a124a987c5638d08e1088eebe962a132bdb27a2261de0f5b79",
+      "notice_path": "/usr/share/doc/libc6/copyright",
+      "notice_sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987",
+      "observed_notice": "The notice states GNU LGPL version 2.1 or later for most library code and GNU GPL version 2 or later for associated utilities.",
+      "purl": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=arm64&distro=debian-12.15&upstream=glibc",
+      "source_package": "glibc",
+      "source_version": "2.36-9+deb12u14",
+      "spdx_license_declared": "NOASSERTION",
+      "version": "2.36-9+deb12u14"
+    },
+    "libgcc-s1": {
+      "notice_excerpt_sha256": "6bd16657b8401a8f2f325ff6ede72aef853e4bd0587c7e45fedd660200bf1c43",
+      "notice_path": "/usr/share/doc/gcc-12-base/copyright",
+      "notice_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3",
+      "observed_notice": "The notice gives GNU GPL version 3 or later for GCC and describes qualifying runtime files under the GCC Runtime Library Exception version 3.1.",
+      "purl": "pkg:deb/debian/libgcc-s1@12.2.0-14%2Bdeb12u1?arch=arm64&distro=debian-12.15&upstream=gcc-12",
+      "source_package": "gcc-12",
+      "source_version": "12.2.0-14+deb12u1",
+      "spdx_license_declared": "NOASSERTION",
+      "version": "12.2.0-14+deb12u1"
+    },
+    "libstdc++6": {
+      "notice_excerpt_sha256": "6bd16657b8401a8f2f325ff6ede72aef853e4bd0587c7e45fedd660200bf1c43",
+      "notice_path": "/usr/share/doc/gcc-12-base/copyright",
+      "notice_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3",
+      "observed_notice": "The notice gives GNU GPL version 3 or later for GCC and describes qualifying runtime files under the GCC Runtime Library Exception version 3.1.",
+      "purl": "pkg:deb/debian/libstdc%2B%2B6@12.2.0-14%2Bdeb12u1?arch=arm64&distro=debian-12.15&upstream=gcc-12",
+      "source_package": "gcc-12",
+      "source_version": "12.2.0-14+deb12u1",
+      "spdx_license_declared": "NOASSERTION",
+      "version": "12.2.0-14+deb12u1"
+    }
+  },
+  "schema_version": 1,
+  "update_path": "On a Supabase CLI, image, package, or linkage change, repin immutable artifacts and repeat image inventory, ELF and notice checks and synthetic compatibility. Review notice/source obligations and exact recipients with release owners before any use that distributes the image or bundled components.",
+  "use": "Previously observed isolated synthetic Edge smoke. Edge is disabled in the checked-in local Postgres-only configuration. The reviewed dependency use is local development.",
+  "verification": {
+    "joined_debian_owner_count": 3,
+    "joined_library_count": 8,
+    "local_configuration_edge_enabled": false,
+    "negative_controls_rejected": [
+      "image archive",
+      "owner version",
+      "linked files",
+      "notice SHA-256",
+      "ONNX notices"
+    ],
+    "onnx_matching_path_count": 3
+  },
+  "work_package_id": "P0-05"
+}
