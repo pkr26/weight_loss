@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
   "active_phase": "P1",
-  "next_action": "Continue remaining P0 qualification and bounded P1 foundation development under D046. Paired evidence covers known-zero mutation replays, Linux-PAM/LZ4 candidate notices and P1 reporting-day keys. P0 needs the complete mutation report, remaining simulator and dependency evidence and actual moderated findings. P1 acceptance remains gated.",
+  "next_action": "Continue P0 qualification and bounded P1 foundation development under D046. Paired evidence covers the known-zero replays, Linux-PAM/LZ4 candidate notices, bounded JSON ingress, reporting days and the Food draft development link. P0 still requires the complete mutation report, remaining simulator and dependency evidence and actual moderated findings. Phase advancement remains gated.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -304,7 +304,11 @@
         "evidence/P1-04-streaming-json-ingress/independent-test.json",
         "evidence/P1-02-reporting-day-key/implementation-checks.json",
         "evidence/P1-02-reporting-day-key/independent-review.json",
-        "evidence/P1-02-reporting-day-key/independent-test.json"
+        "evidence/P1-02-reporting-day-key/independent-test.json",
+        "evidence/P1-03-food-draft-deep-link/implementation-checks.json",
+        "evidence/P1-03-food-draft-deep-link/independent-review.json",
+        "evidence/P1-03-food-draft-deep-link/independent-test.json",
+        "evidence/P1-03-food-draft-deep-link/pilot.json"
       ],
       "reviewer": null
     },
@@ -430,26 +434,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "work_package_id": "P1-03",
-      "task_id": "P1-03-food-draft-deep-link",
-      "owner": "Codex lead (IOS)",
-      "paths": [
-        "frontend/Apps/iOS/FastingApp/",
-        "frontend/Apps/iOS/FastingAppUITests/FastingAppLaunchTests.swift",
-        "frontend/project.yml",
-        "frontend/FastingApp.xcodeproj/",
-        "docs/decisions.md",
-        "docs/tasks/P1-03-food-draft-deep-link.md",
-        "docs/handoffs/P1-03-food-draft-deep-link.md",
-        "evidence/P1-03-food-draft-deep-link/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

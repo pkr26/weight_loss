@@ -5784,7 +5784,11 @@
         "evidence/P1-03-shared-food-draft-entry/implementation-checks.json",
         "evidence/P1-03-shared-food-draft-entry/independent-review.json",
         "evidence/P1-03-shared-food-draft-entry/independent-test.json",
-        "evidence/P1-03-shared-food-draft-entry/independent-receipt.json"
+        "evidence/P1-03-shared-food-draft-entry/independent-receipt.json",
+        "evidence/P1-03-food-draft-deep-link/implementation-checks.json",
+        "evidence/P1-03-food-draft-deep-link/independent-review.json",
+        "evidence/P1-03-food-draft-deep-link/independent-test.json",
+        "evidence/P1-03-food-draft-deep-link/pilot.json"
       ],
       "handoff": null,
       "qa_case_ids": [
@@ -5799,7 +5803,7 @@
       "security_control_ids": [
         "SEC-007"
       ],
-      "blocker": "Base navigation, design tokens, shell integration and shared Add/Today Food draft routing passed bounded independent checks. Cold and warm links, remaining simulator accessibility and navigation, actual device protection and assistive input, and P0/P1 dependencies remain open.",
+      "blocker": "Base navigation, design tokens, shell integration, shared Food draft routing and cold and warm development Food deep links passed bounded independent checks. Remaining routes, simulator accessibility and navigation, actual device protection and assistive input, and P0/P1 prerequisites remain open.",
       "component_reviews": [
         {
           "task_id": "P1-03-root-navigation",
@@ -5829,6 +5833,14 @@
           "review_evidence": "evidence/P1-03-shared-food-draft-entry/independent-review.json",
           "test_evidence": "evidence/P1-03-shared-food-draft-entry/independent-test.json",
           "handoff": "docs/handoffs/P1-03-shared-food-draft-entry.md"
+        },
+        {
+          "task_id": "P1-03-food-draft-deep-link",
+          "scope": "Cold and warm development Food draft URL, repeated delivery, input rejection and preserved tab, stack and draft. Paired GREEN on 04172c6 with four independent simulator checks.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-03-food-draft-deep-link/independent-review.json",
+          "test_evidence": "evidence/P1-03-food-draft-deep-link/independent-test.json",
+          "handoff": "docs/handoffs/P1-03-food-draft-deep-link.md"
         }
       ]
     },

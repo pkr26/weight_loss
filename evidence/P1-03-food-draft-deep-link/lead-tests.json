@@ -1,0 +1,80 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "59F25D88-DF71-42C4-811F-8F9DC99A3903",
+      "deviceName" : "P1 Food Link final D1xRM7jZ",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "38s",
+                  "durationInSeconds" : 38.26381695270538,
+                  "name" : "testColdFoodLinkPresentsDraftAfterGuestWelcome()",
+                  "nodeIdentifier" : "FastingAppLaunchTests/testColdFoodLinkPresentsDraftAfterGuestWelcome()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests/testColdFoodLinkPresentsDraftAfterGuestWelcome",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "39s",
+                  "durationInSeconds" : 39.3073890209198,
+                  "name" : "testFoodLinkUsesOpenChooserAndRejectsQueryInput()",
+                  "nodeIdentifier" : "FastingAppLaunchTests/testFoodLinkUsesOpenChooserAndRejectsQueryInput()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests/testFoodLinkUsesOpenChooserAndRejectsQueryInput",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "41s",
+                  "durationInSeconds" : 41.79975402355194,
+                  "name" : "testSharedFoodDraftPreservesTabAndStackAcrossBothEntryPoints()",
+                  "nodeIdentifier" : "FastingAppLaunchTests/testSharedFoodDraftPreservesTabAndStackAcrossBothEntryPoints()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests/testSharedFoodDraftPreservesTabAndStackAcrossBothEntryPoints",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "22s",
+                  "durationInSeconds" : 22.658016085624695,
+                  "name" : "testWarmFoodLinkKeepsDraftAndReturnsToSettings()",
+                  "nodeIdentifier" : "FastingAppLaunchTests/testWarmFoodLinkKeepsDraftAndReturnsToSettings()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests/testWarmFoodLinkKeepsDraftAndReturnsToSettings",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FastingAppLaunchTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "FastingAppUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "FastingApp",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

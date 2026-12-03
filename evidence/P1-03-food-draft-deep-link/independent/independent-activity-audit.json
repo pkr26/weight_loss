@@ -1,0 +1,72 @@
+{
+  "testColdFoodLinkPresentsDraftAfterGuestWelcome": {
+    "result": "Passed",
+    "url_open_events": 1,
+    "matched_action_chain": [
+      "Terminate dev.local.FastingApp:",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft",
+      "\"welcome.continueAsGuest\" Button to exist",
+      "Tap \"welcome.continueAsGuest\" Button",
+      "\"logging.food.note\" Any to exist",
+      "Tap \"logging.food.keep\" Button",
+      "\"Today\" NavigationBar to exist"
+    ]
+  },
+  "testFoodLinkUsesOpenChooserAndRejectsQueryInput": {
+    "result": "Passed",
+    "url_open_events": 4,
+    "matched_action_chain": [
+      "Tap \"logging.add\" Button",
+      "\"logging.food\" Button to exist",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft?note=synthetic",
+      "Waiting 2.0s for \"logging.food.note\"",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft",
+      "Tap \"logging.food.note\"",
+      "Tap \"logging.food.discard\" Button",
+      "\"Discard draft?\" Alert to exist",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft",
+      "\"Discard draft?\" Alert to exist",
+      "Tap \"Cancel\" Button",
+      "Tap \"logging.food.keep\" Button",
+      "\"logging.food.note\" TextField to not exist",
+      "Waiting 2.0s for \"logging.food.note\""
+    ]
+  },
+  "testSharedFoodDraftPreservesTabAndStackAcrossBothEntryPoints": {
+    "result": "Passed",
+    "url_open_events": 0,
+    "matched_action_chain": [
+      "Tap \"settings.open\" Button",
+      "Tap \"Explore\" Button",
+      "Tap \"logging.add\" Button",
+      "Tap \"logging.food\" Button",
+      "Tap \"logging.food.keep\" Button",
+      "Tap \"Today\" Button",
+      "Tap \"logging.todayFood\" Button",
+      "Tap \"logging.food.discard\" Button",
+      "Tap \"Discard\" Button",
+      "Tap \"logging.todayFood\" Button",
+      "Tap \"logging.food.keep\" Button",
+      "Tap \"Me\" Button",
+      "\"Settings\" NavigationBar to exist"
+    ]
+  },
+  "testWarmFoodLinkKeepsDraftAndReturnsToSettings": {
+    "result": "Passed",
+    "url_open_events": 2,
+    "matched_action_chain": [
+      "Tap \"Me\" Button",
+      "Tap \"settings.open\" Button",
+      "\"Settings\" NavigationBar to exist",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft",
+      "Tap \"logging.food.note\"",
+      "Type ",
+      "Tap \"logging.food.keep\" Button",
+      "\"Settings\" NavigationBar to exist",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft",
+      "Tap \"logging.food.keep\" Button",
+      "\"Settings\" NavigationBar to exist"
+    ]
+  }
+}
