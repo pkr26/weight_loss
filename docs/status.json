@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P1",
-  "next_action": "Continue the earliest ready backend integration gap with a bounded HTTP authentication preflight under D048.",
+  "next_action": "Local development reached P10 under D048 and the request preflight has paired checks. Rerun the full foundation suite on an unlocked host. Continue ready provider/session and protected local integration work as their dependencies are available.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -311,7 +311,10 @@
         "evidence/P1-03-food-draft-deep-link/pilot.json",
         "evidence/P1-06-streaming-json-foundation-check/implementation-checks.json",
         "evidence/P1-06-streaming-json-foundation-check/independent-review.json",
-        "evidence/P1-06-streaming-json-foundation-check/independent-test.json"
+        "evidence/P1-06-streaming-json-foundation-check/independent-test.json",
+        "evidence/P1-04-request-authentication-preflight/implementation-checks.json",
+        "evidence/P1-04-request-authentication-preflight/independent-review.json",
+        "evidence/P1-04-request-authentication-preflight/independent-test.json"
       ],
       "reviewer": null
     },
@@ -483,28 +486,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P1-04-request-authentication-preflight",
-      "work_package_id": "P1-04",
-      "owner": "Codex lead (BACKEND)",
-      "paths": [
-        "backend/supabase/functions/_shared/verify_identity.ts",
-        "backend/supabase/functions/_shared/authenticate_request.ts",
-        "backend/supabase/functions/_shared/authenticate_request_test.ts",
-        "backend/supabase/functions/_shared/README.md",
-        "scripts/check_foundation.py",
-        "scripts/tests/test_check_foundation.py",
-        "scripts/README-foundation.md",
-        "docs/tasks/P1-04-request-authentication-preflight.md",
-        "docs/handoffs/P1-04-request-authentication-preflight.md",
-        "evidence/P1-04-request-authentication-preflight/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

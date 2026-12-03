@@ -5891,13 +5891,16 @@
         "evidence/P1-04-session-status-policy/independent-test.md",
         "evidence/P1-04-streaming-json-ingress/implementation-checks.json",
         "evidence/P1-04-streaming-json-ingress/independent-review.json",
-        "evidence/P1-04-streaming-json-ingress/independent-test.json"
+        "evidence/P1-04-streaming-json-ingress/independent-test.json",
+        "evidence/P1-04-request-authentication-preflight/implementation-checks.json",
+        "evidence/P1-04-request-authentication-preflight/independent-review.json",
+        "evidence/P1-04-request-authentication-preflight/independent-test.json"
       ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "Streaming and raw JSON, synthetic DB/schema, JWT and point-in-time session policy passed bounded checks. Real session adapter, transactional object/generation/consent authorization, table RLS, gateway and guest network isolation remain open.",
+      "blocker": "Bounded JSON ingress, synthetic DB/schema, JWT and request/session freshness passed paired checks. Live provider session adapter, transactional object/generation/consent authorization, table RLS, gateway integration and guest network isolation remain open.",
       "component_reviews": [
         {
           "task_id": "P1-04-backend-raw-json",
@@ -5948,6 +5951,14 @@
           "review_evidence": "evidence/P1-04-streaming-json-ingress/independent-review.json",
           "test_evidence": "evidence/P1-04-streaming-json-ingress/independent-test.json",
           "handoff": "docs/handoffs/P1-04-streaming-json-ingress.md"
+        },
+        {
+          "task_id": "P1-04-request-authentication-preflight",
+          "scope": "HTTP Bearer authentication preflight rejects expiry at the same live-session observation. Paired GREEN on 73c7724 for offline Deno and entrypoint guards.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-04-request-authentication-preflight/independent-review.json",
+          "test_evidence": "evidence/P1-04-request-authentication-preflight/independent-test.json",
+          "handoff": "docs/handoffs/P1-04-request-authentication-preflight.md"
         }
       ]
     },
