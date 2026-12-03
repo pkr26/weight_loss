@@ -99,11 +99,24 @@ for variant in stock mut_3c3330c3b4cfe423 mut_f3d452eac2dfb954; do
 
   for run in "${runs[@]}"; do
     bundle="$output/$run.xcresult"
-    exit_code=0
-    xcodebuild test-without-building -xctestrun "${xctestruns[0]}" -destination "$destination" \
-      -parallel-testing-enabled NO -resultBundlePath "$bundle" "${selection[@]}" \
-      > "$output/$run.log" 2>&1 || exit_code=$?
-    printf '%s\n' "$exit_code" > "$output/$run.exit"
+    for attempt in 1 2; do
+      exit_code=0
+      xcodebuild test-without-building -xctestrun "${xctestruns[0]}" -destination "$destination" \
+        -parallel-testing-enabled NO -resultBundlePath "$bundle" "${selection[@]}" \
+        > "$output/$run.log" 2>&1 || exit_code=$?
+      printf '%s\n' "$exit_code" > "$output/$run.exit"
+      if [[ $attempt == 1 && $exit_code == 65 ]] &&
+        rg -Fq 'NavigationStudyUITests-Runner' "$output/$run.log" &&
+        rg -Fq 'Timed out waiting for AX loaded notification' "$output/$run.log" &&
+        ! rg -Fq 'Test Case ' "$output/$run.log"; then
+        for extension in xcresult log exit; do
+          mv "$output/$run.$extension" "$output/$run.ax-init-timeout.$extension"
+        done
+        printf '%s\n' "Retrying $variant $run after a pre-test accessibility initialization timeout."
+      else
+        break
+      fi
+    done
     product_manifest "$products" > "$output/$run.products.jsonl"
     cmp "$output/products.jsonl" "$output/$run.products.jsonl"
     xcrun xcresulttool get test-results summary --path "$bundle" > "$output/$run.summary.json"
