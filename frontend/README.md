@@ -11,6 +11,12 @@ rules.
 - Product UI uses local repositories for guest workflows. Cloud requests go
   through the backend gateway when applicable consent permits them.
 
+From the repository root, run `make generate` to regenerate the app project.
+The command uses the XcodeGen archive pinned in
+[`prototype-tools.lock.json`](../config/prototype-tools.lock.json). It defaults
+to `~/Library/Caches/weight-loss-dev-tools/xcodegen/2.46.0/xcodegen.zip`.
+Set `FASTING_XCODEGEN_ARCHIVE` to use another local copy of the same archive.
+
 The [existing navigation study](../Prototypes/Navigation/README.md) remains a
 separate synthetic target. Its results are useful for native interaction design.
 See the [architecture](../docs/architecture.md#3-proposed-repository-layout),
