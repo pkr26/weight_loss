@@ -1126,7 +1126,8 @@ final class NavigationStudyUITests: XCTestCase {
                 continue
             }
             // Keep both ends of the gesture in scrollable content.
-            let viewport = scrollGestureViewport(scroll.frame, in: app)
+            let scrollFrame = scroll.frame
+            let viewport = scrollGestureViewport(scrollFrame, in: app)
             guard !viewport.isEmpty else { break }
             let target = element.frame
             if !target.isEmpty, element.isHittable {
