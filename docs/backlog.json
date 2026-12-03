@@ -7721,7 +7721,7 @@
         "P4-01",
         "P5-02"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "motivation.milestone_badges",
@@ -7746,11 +7746,26 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P7-01-award-collection-visibility/implementation-checks.json",
+        "evidence/P7-01-award-collection-visibility/independent-review.json",
+        "evidence/P7-01-award-collection-visibility/independent-test.json"
+      ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Award collection visibility and removed-support redaction passed bounded checks. Qualified catalog, committed events, durable awards, erasure and native integration remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P7-01-award-collection-visibility",
+          "scope": "Scoped supplied award facts, visibility changes and removed-support redaction. Paired GREEN on 7c0d092.",
+          "state": "verified",
+          "review_evidence": "evidence/P7-01-award-collection-visibility/independent-review.json",
+          "test_evidence": "evidence/P7-01-award-collection-visibility/independent-test.json",
+          "handoff": "docs/handoffs/P7-01-award-collection-visibility.md"
+        }
+      ]
     },
     {
       "id": "P7-02",

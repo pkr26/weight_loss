@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P7",
-  "next_action": "Implement local award collection visibility and retained-detail redaction under D048.",
+  "next_action": "Continue ready P8 temporary context work. Award visibility has paired local evidence under D048.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -423,7 +423,11 @@
         "P7-04",
         "P7-05"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P7-01-award-collection-visibility/implementation-checks.json",
+        "evidence/P7-01-award-collection-visibility/independent-review.json",
+        "evidence/P7-01-award-collection-visibility/independent-test.json"
+      ],
       "reviewer": null
     },
     {
@@ -467,24 +471,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P7-01-award-collection-visibility",
-      "work_package_id": "P7-01",
-      "owner": "Codex lead (DOMAIN)",
-      "paths": [
-        "frontend/Packages/ProductCore/Package.swift",
-        "frontend/Packages/ProductCore/Sources/MotivationDomain/",
-        "frontend/Packages/ProductCore/Tests/MotivationDomainTests/",
-        "docs/tasks/P7-01-award-collection-visibility.md",
-        "docs/handoffs/P7-01-award-collection-visibility.md",
-        "evidence/P7-01-award-collection-visibility/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",
