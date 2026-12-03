@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_0_blocked_after_reviewed_tools_and_synthetic_study_components",
   "active_phase": "P0",
-  "next_action": "Refresh the generated implementation map on the current status and backlog, and rerun its browser mutation component with the installed exact Chrome version. Complete remaining native mutation retests and simulator accessibility on a compatible Xcode host. The six-adult moderated study, remaining development-image license/SBOM review and full mixed P0 mutation approval remain open. Physical execution stays pending at P10-03.",
+  "next_action": "Run the remaining large-screen critical route checks on the newly installed exact Xcode and iOS Simulator. Other simulator accessibility, focused native mutation retests, six-adult moderated findings, remaining development-image license/SBOM review, and complete mixed mutation approval stay open.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -237,7 +237,10 @@
         "evidence/P0-05-native-sheet-dismissal-survivor/independent-test.json",
         "evidence/P0-05-postgres-server-dependencies/dependencies.json",
         "evidence/P0-05-postgres-server-dependencies/independent-review.json",
-        "evidence/P0-05-postgres-server-dependencies/independent-test.json"
+        "evidence/P0-05-postgres-server-dependencies/independent-test.json",
+        "evidence/P0-05-browser-projection-refresh/projection.json",
+        "evidence/P0-05-browser-projection-refresh/independent-review.json",
+        "evidence/P0-05-browser-projection-refresh/independent-test.json"
       ],
       "reviewer": null
     },
@@ -377,23 +380,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P0-05-browser-projection-refresh",
-      "work_package_id": "P0-05",
-      "owner": "/root",
-      "paths": [
-        "config/mutation-plan.P0-map-browser.json",
-        "output/ios-implementation-map.html",
-        "docs/implementation-map.md",
-        "docs/tasks/P0-05-browser-projection-refresh.md",
-        "docs/handoffs/P0-05-browser-projection-refresh.md",
-        "evidence/P0-05-browser-projection-refresh",
-        "docs/status.json",
-        "docs/backlog.json"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

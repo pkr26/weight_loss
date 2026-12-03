@@ -18,3 +18,9 @@ The browser version is an exact pin for the local test runner. Renderer
 mutation evidence depends on the specific status and backlog bytes. Later
 bookkeeping can require a fresh renderer run. The mixed phase score and
 approval remain open. There are no product or migration changes.
+
+Separate code review and testing were green on `103f9c2`. The independent
+browser run reproduced the report byte for byte. The independent renderer run
+matched all 21 behavioral outcomes.
+[Code review](../../evidence/P0-05-browser-projection-refresh/independent-review.json)
+· [Independent test](../../evidence/P0-05-browser-projection-refresh/independent-test.json)

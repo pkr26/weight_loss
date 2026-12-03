@@ -1,0 +1,34 @@
+{
+  "agent": "/root/ci_tester",
+  "browser_baseline_checks": 1140,
+  "browser_mutant_kills": 20,
+  "browser_report_reproduced_sha256": "3e1ca606da0ad9e891f0eae3ef438756b20e125192a2818782bbbeeaf57d097c",
+  "browser_version": "158.0.8127.107",
+  "date": "2026-12-03",
+  "fresh_browser_and_renderer_runs": true,
+  "mixed_gate_tests_passed": 39,
+  "negative_checks_rejected": [
+    "old Chrome pin",
+    "missing observation",
+    "no asserted failure",
+    "syntax error",
+    "stale HTML",
+    "missing renderer candidate",
+    "stale status"
+  ],
+  "recorded_by": "/root from the independent agent verdict",
+  "renderer_baseline_tests_passed": 7,
+  "renderer_mutant_kills": 21,
+  "repository_checks": [
+    "python3 -B scripts/validate_plan.py",
+    "git diff --check",
+    "git diff-tree --check -r HEAD"
+  ],
+  "revision": "103f9c2e43d6ffbb0b3347b28cb3debf16627bca",
+  "role": "independent tester",
+  "scope": "D033 browser map and renderer components only",
+  "task_id": "P0-05-browser-projection-refresh",
+  "verdict": "GREEN",
+  "whole_phase_approved": false,
+  "work_package_id": "P0-05"
+}
