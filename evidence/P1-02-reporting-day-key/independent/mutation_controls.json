@@ -1,0 +1,20 @@
+[
+  {
+    "variant": "current-zone-offset",
+    "exit": 1,
+    "failed_test_methods": [
+      "testDateLineShiftSkipsADayInThisZone",
+      "testHalfHourDaylightTransitionMovesTheNextLocalMidnight"
+    ]
+  },
+  {
+    "variant": "one-second-offset-error",
+    "exit": 1,
+    "failed_test_methods": [
+      "testDateLineShiftSkipsADayInThisZone",
+      "testGregorianCalendarWorksBefore1582AndAtTheEraLimits",
+      "testHalfHourDaylightTransitionMovesTheNextLocalMidnight",
+      "testQuarterHourReportingZoneFlipsExactlyAtLocalMidnight"
+    ]
+  }
+]

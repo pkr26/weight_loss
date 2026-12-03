@@ -5659,13 +5659,16 @@
         "evidence/P1-02-optional-end-reason/independent-test.md",
         "evidence/P1-02-fasting-history-read-port/implementation-checks.json",
         "evidence/P1-02-fasting-history-read-port/independent-review.json",
-        "evidence/P1-02-fasting-history-read-port/independent-test.json"
+        "evidence/P1-02-fasting-history-read-port/independent-test.json",
+        "evidence/P1-02-reporting-day-key/implementation-checks.json",
+        "evidence/P1-02-reporting-day-key/independent-review.json",
+        "evidence/P1-02-reporting-day-key/independent-test.json"
       ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "Identifiers, clocks, quantities, fast.end, local command metadata and raw fasting history lookup passed bounded independent checks. Remaining repository observation and domain interfaces and P1/P0 prerequisites are open.",
+      "blocker": "Identifiers, clocks, explicit-zone Gregorian reporting-day keys, quantities, fast.end, local command metadata and raw fasting history lookup passed bounded independent checks. Repository observation, profile reporting policy and other domain interfaces remain open along with P1/P0 prerequisites.",
       "component_reviews": [
         {
           "task_id": "P1-02-domain-identifiers",
@@ -5723,6 +5726,14 @@
           "review_evidence": "evidence/P1-02-fasting-history-read-port/independent-review.json",
           "test_evidence": "evidence/P1-02-fasting-history-read-port/independent-test.json",
           "handoff": "docs/handoffs/P1-02-fasting-history-read-port.md"
+        },
+        {
+          "task_id": "P1-02-reporting-day-key",
+          "scope": "Canonical DayKey coding, order and explicit reporting-zone projection. Paired GREEN on d449340 including 87 host tests and two detected offset faults.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-02-reporting-day-key/independent-review.json",
+          "test_evidence": "evidence/P1-02-reporting-day-key/independent-test.json",
+          "handoff": "docs/handoffs/P1-02-reporting-day-key.md"
         }
       ]
     },
