@@ -1,5 +1,12 @@
 import DesignSystem
+import Foundation
 import SwiftUI
+
+struct AppLinkDelivery: Equatable {
+    // Consecutive deliveries of one URL still represent different events.
+    let id = UUID()
+    let link: AppLink
+}
 
 @main
 struct FastingApp: App {

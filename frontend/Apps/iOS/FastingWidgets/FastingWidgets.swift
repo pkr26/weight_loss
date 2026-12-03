@@ -22,13 +22,14 @@ private struct WelcomeProvider: TimelineProvider {
 private struct WelcomeWidgetView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("Fasting & Food", systemImage: "leaf")
+            Label("Log food", systemImage: "fork.knife")
                 .font(.headline)
-            Text("Open the app to get started.")
+            Text("Fasting & Food")
                 .font(.subheadline)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .containerBackground(.fill.tertiary, for: .widget)
+        .widgetURL(AppLink.foodDraftURL)
     }
 }
 
@@ -38,8 +39,8 @@ struct FastingWidgets: Widget {
         StaticConfiguration(kind: "FastingWelcome", provider: WelcomeProvider()) { _ in
             WelcomeWidgetView()
         }
-        .configurationDisplayName("Fasting & Food")
-        .description("Open Fasting & Food from your Home Screen.")
+        .configurationDisplayName("Log Food")
+        .description("Open a Food draft from your Home Screen.")
         .supportedFamilies([.systemSmall])
     }
 }

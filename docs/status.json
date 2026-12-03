@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
-  "active_phase": "P8",
-  "next_action": "Continue ready P9 quick Food widget navigation under D048. Finite scoped context has paired local evidence.",
+  "active_phase": "P9",
+  "next_action": "Connect the small Home Screen widget to the verified Food draft route under D048.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -475,7 +475,26 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P9-01-food-draft-widget-link",
+      "work_package_id": "P9-01",
+      "owner": "Codex lead (IOS)",
+      "paths": [
+        "frontend/Apps/iOS/FastingApp/AppLink.swift",
+        "frontend/Apps/iOS/FastingApp/FastingApp.swift",
+        "frontend/Apps/iOS/FastingWidgets/FastingWidgets.swift",
+        "frontend/project.yml",
+        "frontend/FastingApp.xcodeproj/",
+        "docs/tasks/P9-01-food-draft-widget-link.md",
+        "docs/handoffs/P9-01-food-draft-widget-link.md",
+        "evidence/P9-01-food-draft-widget-link/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
