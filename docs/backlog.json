@@ -6073,7 +6073,10 @@
         "evidence/P1-06-plan-check-entrypoint/implementation-checks.json",
         "evidence/P1-06-plan-check-entrypoint/independent-review.json",
         "evidence/P1-06-plan-check-entrypoint/independent-test.json",
-        "evidence/P1-06-plan-check-entrypoint/independent-receipt.json"
+        "evidence/P1-06-plan-check-entrypoint/independent-receipt.json",
+        "evidence/P1-06-streaming-json-foundation-check/implementation-checks.json",
+        "evidence/P1-06-streaming-json-foundation-check/independent-review.json",
+        "evidence/P1-06-streaming-json-foundation-check/independent-test.json"
       ],
       "handoff": null,
       "qa_case_ids": [],
@@ -6094,7 +6097,7 @@
         "SEC-033",
         "SEC-034"
       ],
-      "blocker": "Offline foundation checks, pinned native project generation and the plan-check entrypoint passed bounded independent checks. Remaining entrypoints, full CI, database integration, complete P1 mutation qualification and package dependencies remain open.",
+      "blocker": "Offline foundation checks including streaming JSON, pinned native project generation and the plan-check entrypoint passed bounded independent checks. Remaining entrypoints, full CI, database integration, complete P1 mutation qualification and package dependencies remain open.",
       "component_reviews": [
         {
           "task_id": "P1-06-foundation-check-entrypoint",
@@ -6125,6 +6128,14 @@
           "review_evidence": "evidence/P1-06-plan-check-entrypoint/independent-review.json",
           "test_evidence": "evidence/P1-06-plan-check-entrypoint/independent-test.json",
           "handoff": "docs/handoffs/P1-06-plan-check-entrypoint.md"
+        },
+        {
+          "task_id": "P1-06-streaming-json-foundation-check",
+          "scope": "Ordinary offline foundation invocation includes streaming JSON tests and reports their failures. Paired GREEN on 59c753b.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-06-streaming-json-foundation-check/independent-review.json",
+          "test_evidence": "evidence/P1-06-streaming-json-foundation-check/independent-test.json",
+          "handoff": "docs/handoffs/P1-06-streaming-json-foundation-check.md"
         }
       ]
     },
