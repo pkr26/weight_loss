@@ -1,0 +1,14 @@
+{
+  "reviewer": "/root/backend_audit",
+  "role": "Independent code reviewer",
+  "revision": "c3b267a323461add3a1b0c701fb4a0c5709bfde9",
+  "verdict": "GREEN",
+  "blocking_findings": [],
+  "checked": [
+    "The six actions that require qualified review are unavailable.",
+    "Manual non-fasting tools stay available under the policy fallback.",
+    "End selects the unique active record in a validated workspace history.",
+    "Unavailable history and an available history without an active session stay distinct."
+  ],
+  "integration_note": "Native callers must supply a current workspace history covering the active session and recheck identity when executing commands."
+}

@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P3",
-  "next_action": "Continue local P3 safety implementation under D048. Verify action availability when qualified fasting policy is absent. Earlier acceptance evidence remains in its owning phase.",
+  "next_action": "The P3 action fallback has paired verification. Correct the diagnosed P2 recovery lock issue, then continue ready fasting implementation under D048. Formal acceptance stays sequential.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -348,7 +348,11 @@
         "P3-06",
         "P3-07"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P3-01-missing-policy-action-gate/implementation-checks.json",
+        "evidence/P3-01-missing-policy-action-gate/independent-review.json",
+        "evidence/P3-01-missing-policy-action-gate/independent-test.json"
+      ],
       "reviewer": null
     },
     {
@@ -445,23 +449,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P3-01-missing-policy-action-gate",
-      "work_package_id": "P3-01",
-      "owner": "Codex lead (DOMAIN)",
-      "paths": [
-        "frontend/Packages/ProductCore/Sources/FastingDomain/FastingActionPolicy.swift",
-        "frontend/Packages/ProductCore/Tests/FastingDomainTests/FastingActionPolicyTests.swift",
-        "docs/tasks/P3-01-missing-policy-action-gate.md",
-        "docs/handoffs/P3-01-missing-policy-action-gate.md",
-        "evidence/P3-01-missing-policy-action-gate/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

@@ -6559,7 +6559,7 @@
         "P1-05",
         "P0-04"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "safety.eligibility",
@@ -6583,14 +6583,29 @@
         "docs/quality-and-testing.md",
         "docs/product-roadmap.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P3-01-missing-policy-action-gate/implementation-checks.json",
+        "evidence/P3-01-missing-policy-action-gate/independent-review.json",
+        "evidence/P3-01-missing-policy-action-gate/independent-test.json"
+      ],
       "handoff": null,
       "qa_case_ids": [
         "Q-PLAN-04",
         "Q-ONB-05"
       ],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "The missing-policy action fallback passed paired checks. Qualified O002 policy, safe target/plan configuration, native routing and earlier acceptance dependencies remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P3-01-missing-policy-action-gate",
+          "scope": "Absent-policy action gate keeps manual tools and identified active-session End available and distinguishes unavailable history. Paired GREEN on c3b267a.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-01-missing-policy-action-gate/independent-review.json",
+          "test_evidence": "evidence/P3-01-missing-policy-action-gate/independent-test.json",
+          "handoff": "docs/handoffs/P3-01-missing-policy-action-gate.md"
+        }
+      ]
     },
     {
       "id": "P3-02",
