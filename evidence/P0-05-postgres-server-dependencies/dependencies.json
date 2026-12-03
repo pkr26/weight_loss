@@ -1,0 +1,225 @@
+{
+  "as_of": "2026-12-03",
+  "cache_archive": {
+    "compressed_bytes": 5635164,
+    "compressed_sha256": "674265cb53c21c0a1e7e804728d07284c4a6ae39c51abff53c48531011494376",
+    "expanded_bytes": 29325544,
+    "expanded_sha256": "eacc9611396aea31f124995df257b0230144d246a61262d19c2a3d41c67fe3c1",
+    "prior_signature_evidence": {
+      "evidence": "evidence/P0-05-postgres-nix-closure/signature-verification.json",
+      "fingerprint_sha256": "4f0d90f6f8d28b68e2be351f01b14234429930fcc0a2cccdfd4ce1b474080947",
+      "key": "nix-postgres-artifacts"
+    },
+    "url": "https://nix-postgres-artifacts.s3.amazonaws.com/nar/0xj3948i0ls87ksvy6n576padi44fb82hiw0gqg0l762ag5nahk7.nar.xz"
+  },
+  "control_id": "SEC-033",
+  "elf": {
+    "format": "ELF64 little-endian AArch64",
+    "interpreter": "/nix/store/wjxpaix0cdpww0bldvzsq2d1bjc6g62b-glibc-2.40-66/lib/ld-linux-aarch64.so.1",
+    "needed": [
+      "libzstd.so.1",
+      "liblz4.so.1",
+      "libxml2.so.16",
+      "libpam.so.0",
+      "libssl.so.3",
+      "libcrypto.so.3",
+      "libgssapi_krb5.so.2",
+      "libz.so.1",
+      "libm.so.6",
+      "libicui18n.so.75",
+      "libicuuc.so.75",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ],
+    "reader": "Apple LLVM version 21.0.0",
+    "runpath": [
+      {
+        "directory": "/nix/store/wfk1mrpj1r5f7iyihjnh0jjixr900z7y-libxml2-2.15.1/lib",
+        "notice": {
+          "entry": "41f7ddbb2b9c0fb1",
+          "evidence": "evidence/P0-05-postgres-libxml2-source-exception/verification.json",
+          "state": "upstream_source",
+          "table": "owners"
+        },
+        "scanner_owner": {
+          "id": "41f7ddbb2b9c0fb1",
+          "name": "libxml2",
+          "version": "2.15.1"
+        },
+        "store_path": "/nix/store/wfk1mrpj1r5f7iyihjnh0jjixr900z7y-libxml2-2.15.1"
+      },
+      {
+        "directory": "/nix/store/62b24z1igfh6ws654fhsgnm3fm7j1z3c-lz4-1.10.0-lib/lib",
+        "notice": {
+          "entry": "8ae522a13a2d824f",
+          "evidence": "evidence/P0-05-postgres-refreshed-owner-index/verification.json",
+          "state": "exact_owner_notice_pending",
+          "table": "owners"
+        },
+        "scanner_owner": {
+          "id": "8ae522a13a2d824f",
+          "name": "lz4",
+          "version": "1.10.0"
+        },
+        "store_path": "/nix/store/62b24z1igfh6ws654fhsgnm3fm7j1z3c-lz4-1.10.0-lib"
+      },
+      {
+        "directory": "/nix/store/fqy9nkaahib56gcy0r77qjk7n03cvnfs-zstd-1.5.7/lib",
+        "notice": {
+          "entry": "/nix/store/w0fyq7vdpja3yawg943an3zr644cqx1v-source",
+          "evidence": "evidence/P0-05-postgres-recovered-recursive-notices/verification.json",
+          "state": "upstream_source",
+          "table": "sources"
+        },
+        "scanner_owner": {
+          "id": "61829aa4a6099c24",
+          "name": "zstd",
+          "version": "1.5.7"
+        },
+        "store_path": "/nix/store/fqy9nkaahib56gcy0r77qjk7n03cvnfs-zstd-1.5.7"
+      },
+      {
+        "directory": "/nix/store/hfvij74k1g635qrgqajdsfb2krn8fj2f-icu4c-75.1/lib",
+        "notice": {
+          "entry": "nix/store/hfvij74k1g635qrgqajdsfb2krn8fj2f-icu4c-75.1/share/icu/75.1/LICENSE",
+          "evidence": "evidence/P0-05-postgres-shipped-notices/verification.json",
+          "state": "shipped_image_notice",
+          "table": "files"
+        },
+        "scanner_owner": {
+          "id": "d5fb734613fb6819",
+          "name": "icu4c",
+          "version": "75.1"
+        },
+        "store_path": "/nix/store/hfvij74k1g635qrgqajdsfb2krn8fj2f-icu4c-75.1"
+      },
+      {
+        "directory": "/nix/store/l6i35y2hlmdz0hvz690h3k4ilq9ahhzy-zlib-1.3.1/lib",
+        "notice": {
+          "entry": "/nix/store/gyks6vvl7x0gq214ldjhi3w4rg37nh8i-zlib-1.3.1.tar.gz.drv",
+          "evidence": "evidence/P0-05-postgres-flat-source-notices/verification.json",
+          "state": "upstream_source",
+          "table": "sources"
+        },
+        "scanner_owner": {
+          "id": "49fc4d6cf717c90e",
+          "name": "zlib",
+          "version": "1.3.1"
+        },
+        "store_path": "/nix/store/l6i35y2hlmdz0hvz690h3k4ilq9ahhzy-zlib-1.3.1"
+      },
+      {
+        "directory": "/nix/store/k0wfscy8mjfzkhrzm4r6yy8bxs3v4s5w-openssl-3.6.0/lib",
+        "notice": {
+          "entry": "/nix/store/98fxsarvjnk51yyglijwv1f10q9nckya-openssl-3.6.0.tar.gz",
+          "evidence": "evidence/P0-05-postgres-recovered-flat-notices/verification.json",
+          "state": "upstream_source",
+          "table": "sources"
+        },
+        "scanner_owner": {
+          "id": "05e14c7efac80a7c",
+          "name": "openssl",
+          "version": "3.6.0"
+        },
+        "store_path": "/nix/store/k0wfscy8mjfzkhrzm4r6yy8bxs3v4s5w-openssl-3.6.0"
+      },
+      {
+        "directory": "/nix/store/jjlds4xk8r6d79gq19pma3f2d0l7c07b-krb5-1.22.1-lib/lib",
+        "notice": {
+          "entry": "/nix/store/3y6wrd1c4xfjld9xjr6dyb8zi4v192p2-krb5-1.22.1.tar.gz",
+          "evidence": "evidence/P0-05-postgres-recovered-flat-notices/verification.json",
+          "state": "upstream_source",
+          "table": "sources"
+        },
+        "scanner_owner": {
+          "id": "ffbf8502d2907349",
+          "name": "krb5",
+          "version": "1.22.1"
+        },
+        "store_path": "/nix/store/jjlds4xk8r6d79gq19pma3f2d0l7c07b-krb5-1.22.1-lib"
+      },
+      {
+        "directory": "/nix/store/p711vqjvd78jz7q6ryzdp5jnnnb48s6j-linux-pam-1.7.1/lib",
+        "notice": {
+          "entry": "0a7770b9f1e3267d",
+          "evidence": "evidence/P0-05-postgres-refreshed-owner-index/verification.json",
+          "state": "exact_owner_notice_pending",
+          "table": "owners"
+        },
+        "scanner_owner": {
+          "id": "0a7770b9f1e3267d",
+          "name": "linux-pam",
+          "version": "1.7.1"
+        },
+        "store_path": "/nix/store/p711vqjvd78jz7q6ryzdp5jnnnb48s6j-linux-pam-1.7.1"
+      },
+      {
+        "directory": "/nix/store/wjxpaix0cdpww0bldvzsq2d1bjc6g62b-glibc-2.40-66/lib",
+        "notice": {
+          "entry": "/nix/store/5fia0s7sl13hsqbhcmgmjpq84i0rqczs-glibc-2.40.tar.xz.drv",
+          "evidence": "evidence/P0-05-postgres-flat-source-notices/verification.json",
+          "state": "upstream_source",
+          "table": "sources"
+        },
+        "scanner_owner": {
+          "id": "44fa5f04dbb4c4d1",
+          "name": "glibc",
+          "version": "2.40-66"
+        },
+        "store_path": "/nix/store/wjxpaix0cdpww0bldvzsq2d1bjc6g62b-glibc-2.40-66"
+      }
+    ]
+  },
+  "file": {
+    "bytes": 11220480,
+    "cache_tree_hash": "sha256:eacc9611396aea31f124995df257b0230144d246a61262d19c2a3d41c67fe3c1",
+    "image_path": "/nix/store/axzw4y8zm4i1q6kay5rgkqavn2p1lzll-postgresql-17.6/bin/postgres",
+    "image_tree_hash": "sha256:76faaab7bfa4902f3cf9c21847b126e99f763b1f6dea9efd3c1a2332694baeaa",
+    "nix_owner_row": "8e02e7ffd67ba6a9",
+    "sha256": "c6f1950a6ba2c4079fb7ffdd3d2ffaaf71540007c52de28167fd248a561117ab",
+    "syft_binary_row": "09120b7695d97765"
+  },
+  "image": {
+    "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+    "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+    "repository": "supabase/postgres",
+    "tag": "17.6.1.171"
+  },
+  "input_sha256": {
+    "backend/supabase/config.toml": "2df1023918811e124bcd902e596723055d31fe6960dfd3ec033b7b499271bd42",
+    "config/toolchain.P0-supabase-images.json": "5cc4d0f46508d682729c50b356ba8c6061c0432864b5f7925d9ab7887fe316b3",
+    "evidence/P0-05-postgres-binary-ownership/verification.json": "075f029e68b37a0adb5c19a398508391b5a951f8a6a4d2bd6e587b99cfec4b67",
+    "evidence/P0-05-postgres-flat-source-notices/verification.json": "ef47ecb0b062158bcc6d7f6754d05efd3c655703db8b17480e1521825c4b6693",
+    "evidence/P0-05-postgres-libxml2-source-exception/verification.json": "222c8db6d724d2f51a454edfa28c97670d78e924239fa555a28e9ac47cd1bb9f",
+    "evidence/P0-05-postgres-nix-closure/postgresql-17.6.narinfo": "899ad007e5fdd8ad49fdec36d2ba1917bd201aff2c4e2ed08574ec5d10ca15b3",
+    "evidence/P0-05-postgres-nix-closure/signature-verification.json": "c1d72327ad12062e25ea0202184d9649ee9e33d3d5b291f9588207417d6e3447",
+    "evidence/P0-05-postgres-nix-closure/store-index.json": "b48023d27d91b28f8995720940acdb138f71c7f2dee517b76d3d12733f37d9db",
+    "evidence/P0-05-postgres-recovered-flat-notices/verification.json": "d0356073e13c9fe6ebe18a0e6871d98a076d56298b02cd803806f830be3eb65b",
+    "evidence/P0-05-postgres-recovered-recursive-notices/verification.json": "33bc0bbbf0b71db2c112e29c310f3c4cba65b8237b9964af403f027be99f780b",
+    "evidence/P0-05-postgres-recursive-source-notices/verify.py": "74b1f324e3a6df8bb91ebd4ba9ee6365d312c9ec5228495f58e74733235e9409",
+    "evidence/P0-05-postgres-refreshed-owner-index/verification.json": "25cd22fcda09c901c8584a11d94fd4e9368d9341df9033e555118d8a9a890670",
+    "evidence/P0-05-postgres-server-source-notice/notices/COPYRIGHT.txt": "5ed3ce5c9373dff7f98b1fae7a6c7ccd98df7d734d46d24c1bcebf1240be8307",
+    "evidence/P0-05-postgres-server-source-notice/verification.json": "0fbe1c42eeb1d3b784a27cbca4b39d5b12f39383ce4c1b6107dbdaaa9c4ba212",
+    "evidence/P0-05-postgres-shipped-notices/verification.json": "1112b9f63732e4552bcd4510c1f016bb25962762835c1fda22595e6df2740d10"
+  },
+  "limits": [
+    "The cache tree and final image tree have different digests. The executable is matched byte-for-byte.",
+    "The executable was inspected without running it. Declared dependencies and search roots leave actual loader resolution and full transitive attribution open.",
+    "Exact LZ4 and Linux-PAM notice links and the rest of the image-wide triage remain pending."
+  ],
+  "owners": {
+    "license_review": "SECURITY",
+    "pin": "BACKEND"
+  },
+  "platform": "linux/arm64",
+  "postgres_notice": {
+    "license": "PostgreSQL",
+    "notice_path": "evidence/P0-05-postgres-server-source-notice/notices/COPYRIGHT.txt",
+    "notice_sha256": "5ed3ce5c9373dff7f98b1fae7a6c7ccd98df7d734d46d24c1bcebf1240be8307",
+    "source_archive_sha256": "e0630a3600aea27511715563259ec2111cd5f4353a4b040e0be827f94cd7a8b0"
+  },
+  "schema_version": 1,
+  "update_path": "Repin the development image and repeat artifact, linkage, license and smoke checks after CLI, image or dependency updates. Review distribution obligations before distributing the image or its components.",
+  "use": "The checked-in local configuration selects PostgreSQL 17 for synthetic development. Previous compatibility evidence exercises the exact pinned development image.",
+  "work_package_id": "P0-05"
+}
