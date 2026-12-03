@@ -31,3 +31,10 @@ inputs and original failure remain recorded.
 The next evidence for these two points needs retained, unambiguous repeat
 assertion details. The remaining native inventory and complete mixed P0 gate
 remain open. There are no product data, schema or deployment changes.
+
+Separate code review and testing were green on `29706c7` for the evidence
+reconciliation. The tester independently reproduced the 19 archive checks,
+the stock product digest and the two raw primary failures. Both candidates
+remain unresolved under the same-site repeat criterion.
+[Code review](../../evidence/P0-05-native-known-zero-retest/independent-review.json)
+· [Independent test](../../evidence/P0-05-native-known-zero-retest/independent-test.json)

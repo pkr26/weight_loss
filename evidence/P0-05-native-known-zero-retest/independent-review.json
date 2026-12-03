@@ -1,0 +1,23 @@
+{
+  "agent": "/root/ci_reviewer",
+  "baseline_passed": 1,
+  "checks": [
+    "Rehashed all 33 launch inputs and bound the exact recovered stock, its digest and both primary XCTResults.",
+    "Verified the recovery used only the known /var alias, direct parent and exact argv. The original capture and frozen inputs were preserved.",
+    "Identified the exact known-zero and later Pending failures, same-method repeats with missing raw bundles and passing pristine controls. Reconciled all exit and cleanup statuses."
+  ],
+  "date": "2026-12-03",
+  "engine_archive_checks_passed": 19,
+  "engine_reported_assertion_kills": 2,
+  "phase_kills_admitted": 0,
+  "phase_score": null,
+  "precise_primary_assertions_matched": 2,
+  "recorded_by": "/root from the independent agent verdict",
+  "revision": "29706c7d111b0a9490fca69ae30ba1b1edb40f1c",
+  "role": "independent code and evidence reviewer",
+  "scope": "Focused actual-run evidence integrity only. Both candidates remain unresolved for phase admission.",
+  "source_revision": "e8af672ac1e4bc13747e77c816a83b32c887d7c8",
+  "task_id": "P0-05-native-known-zero-retest",
+  "verdict": "GREEN",
+  "work_package_id": "P0-05"
+}
