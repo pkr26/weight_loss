@@ -1,0 +1,24 @@
+{
+  "tester": "/root/json_ingress_tester",
+  "role": "Independent tester",
+  "revision": "b6f4f14350825f6b808095023c40146beca58f38",
+  "verdict": "GREEN",
+  "checkout": "clean detached worktree",
+  "runtime": "Deno 2.9.8 (aarch64-apple-darwin)",
+  "runtime_binary_sha256": "d1e99265e5e6ee096c5780d88ff7d3e6cfdf33b1953a118b4889cab8ca6980ba",
+  "documented_typecheck": "passed",
+  "documented_tests_passed": 13,
+  "probe_sha256": "311cff5450306eb6460d6b336072a95ee89568bc777a4be765a0ac1ab24e7e87",
+  "probe_typecheck": "passed",
+  "probe_tests_passed": 5,
+  "probe_cases": [
+    "Pending cancel cannot delay a generic 413 result or preserve a lock after the limit is exceeded.",
+    "A valid prefix followed by a read failure returns generic 422 and releases the lock.",
+    "Multibyte input and offset views reach the exact byte limit despite a mismatching Content-Length. Another byte yields 413.",
+    "A previously consumed prefix prevents reading the remaining valid suffix.",
+    "Reused stream buffers preserve numeric lexemes exactly."
+  ],
+  "tests_failed": 0,
+  "plan_check": "passed",
+  "git_diff_check": "passed"
+}

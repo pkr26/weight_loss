@@ -5839,13 +5839,16 @@
         "evidence/P1-04-jwt-identity-verification/independent-review.md",
         "evidence/P1-04-jwt-identity-verification/independent-test.md",
         "evidence/P1-04-session-status-policy/independent-review.md",
-        "evidence/P1-04-session-status-policy/independent-test.md"
+        "evidence/P1-04-session-status-policy/independent-test.md",
+        "evidence/P1-04-streaming-json-ingress/implementation-checks.json",
+        "evidence/P1-04-streaming-json-ingress/independent-review.json",
+        "evidence/P1-04-streaming-json-ingress/independent-test.json"
       ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "Raw JSON, synthetic DB/schema, JWT and point-in-time session policy passed bounded checks. Real session adapter, transactional object/generation/consent authorization, table RLS, gateway and guest network isolation remain open.",
+      "blocker": "Streaming and raw JSON, synthetic DB/schema, JWT and point-in-time session policy passed bounded checks. Real session adapter, transactional object/generation/consent authorization, table RLS, gateway and guest network isolation remain open.",
       "component_reviews": [
         {
           "task_id": "P1-04-backend-raw-json",
@@ -5888,6 +5891,14 @@
           "state": "verified",
           "review_evidence": "evidence/P1-04-session-status-policy/independent-review.md",
           "handoff": "docs/handoffs/P1-04-session-status-policy.md"
+        },
+        {
+          "task_id": "P1-04-streaming-json-ingress",
+          "scope": "Bounded Request streams, raw parser handoff and data-free failure statuses. Paired GREEN on b6f4f14.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-04-streaming-json-ingress/independent-review.json",
+          "test_evidence": "evidence/P1-04-streaming-json-ingress/independent-test.json",
+          "handoff": "docs/handoffs/P1-04-streaming-json-ingress.md"
         }
       ]
     },
