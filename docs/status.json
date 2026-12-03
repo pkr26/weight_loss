@@ -434,7 +434,24 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P1-06-streaming-json-foundation-check",
+      "work_package_id": "P1-06",
+      "owner": "Codex lead (QA)",
+      "paths": [
+        "scripts/check_foundation.py",
+        "scripts/tests/test_check_foundation.py",
+        "scripts/README-foundation.md",
+        "docs/tasks/P1-06-streaming-json-foundation-check.md",
+        "docs/handoffs/P1-06-streaming-json-foundation-check.md",
+        "evidence/P1-06-streaming-json-foundation-check/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",

@@ -119,9 +119,16 @@ class FoundationEntrypointTests(unittest.TestCase):
                 self.assertEqual(Path(env[variable]).parent, fixture_parent)
                 self.assertFalse(Path(env[variable]).exists(), "scratch must be removed after the suites return")
             self.assertFalse(fixture_parent.exists())
-            if "test" in command and "--cached-only" in command:
+            if label == "Deno backend unit tests":
                 self.assertTrue({"--cached-only", "--frozen-lockfile", "--deny-net", "--deny-env",
                                  "--deny-run", "--deny-write", "--no-prompt"}.issubset(command))
+                shared = foundation.ROOT / "backend/supabase/functions/_shared"
+                self.assertCountEqual(
+                    [Path(argument) for argument in command if argument.endswith("_test.ts")],
+                    [shared / filename for filename in (
+                        "raw_json_test.ts", "read_json_body_test.ts", "verify_identity_test.ts", "session_status_test.ts",
+                    )],
+                )
             if "--package-path" in command and "test" in command:
                 self.assertTrue({"--disable-automatic-resolution", "--disable-prefetching", "--skip-update",
                                  "--disable-sandbox", "--cache-path", "--config-path", "--security-path"}.issubset(command))

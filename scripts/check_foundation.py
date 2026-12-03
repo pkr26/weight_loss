@@ -256,7 +256,8 @@ def main(argv: list[str] | None = None) -> int:
                 "--frozen-lockfile", "--no-prompt", "--deny-net", "--deny-env", "--deny-run", "--deny-write",
                 f"--allow-read={fixture}", "--config", str(ROOT / "backend/deno.json"),
                 "--lock", str(ROOT / "backend/deno.lock"),
-                str(shared / "raw_json_test.ts"), str(shared / "verify_identity_test.ts"),
+                str(shared / "raw_json_test.ts"), str(shared / "read_json_body_test.ts"),
+                str(shared / "verify_identity_test.ts"),
                 str(shared / "session_status_test.ts")], ROOT / "backend", True))
             for label, command, cwd, restrict_writes in checks:
                 if not run_suite(label, command, env=env, cwd=cwd, restrict_writes=restrict_writes):
