@@ -4370,13 +4370,17 @@
         "evidence/P0-05-known-zero-assertion-replay/independent-test.json",
         "evidence/P0-05-known-zero-assertion-replay/raw-bundle-digests.json",
         "evidence/P0-05-known-zero-assertion-replay/pilot.json",
-        "evidence/P0-05-known-zero-assertion-replay/ax-init-attempt.json"
+        "evidence/P0-05-known-zero-assertion-replay/ax-init-attempt.json",
+        "evidence/P0-05-postgres-pam-lz4-notices/verification.json",
+        "evidence/P0-05-postgres-pam-lz4-notices/independent-review.json",
+        "evidence/P0-05-postgres-pam-lz4-notices/independent-test.json",
+        "evidence/P0-05-postgres-pam-lz4-notices/initial-findings.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The hosted Apple guard and prototype build passed paired review. Both known-zero candidates now have paired standalone assertion replay evidence. The complete mixed phase mutation report needs remaining native retests, diagnostic-only scope decisions and final inventory admission. Development-image closure still needs remaining license and SBOM triage, including PostgreSQL LZ4 and Linux-PAM exact owner notice links and applicable Edge static or runtime-loaded dependencies. Physical execution stays pending at P10-03. P1-06 owns production CI. Whole-phase approval is unset.",
+      "blocker": "The hosted Apple guard and prototype build passed paired review. Both known-zero candidates have paired standalone assertion replay evidence. The mixed phase mutation report needs remaining native retests, scope decisions and final inventory admission. Candidate Linux-PAM and LZ4 source notices are verified. Exact registered-build attribution, linked-dependency review and applicable Edge static or runtime-loaded dependency triage remain open. Physical execution stays pending at P10-03. P1-06 owns production CI. Whole-phase approval is unset.",
       "component_reviews": [
         {
           "task_id": "P0-05-native-known-zero-retest",
@@ -5173,6 +5177,14 @@
           "review_evidence": "evidence/P0-05-known-zero-assertion-replay/independent-review.json",
           "test_evidence": "evidence/P0-05-known-zero-assertion-replay/independent-test.json",
           "handoff": "docs/handoffs/P0-05-known-zero-assertion-replay.md"
+        },
+        {
+          "task_id": "P0-05-postgres-pam-lz4-notices",
+          "scope": "Verified candidate Linux-PAM and LZ4 source notice bindings for exact selected Postgres outputs, with paired GREEN on 5765d45. Exact registered-build attribution remains open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-postgres-pam-lz4-notices/independent-review.json",
+          "test_evidence": "evidence/P0-05-postgres-pam-lz4-notices/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-postgres-pam-lz4-notices.md"
         }
       ]
     },

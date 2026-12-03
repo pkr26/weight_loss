@@ -1,0 +1,20 @@
+{
+  "revision": "2df5dc61134c291626c2778c455faf8046ada279",
+  "review": {
+    "role": "Independent security code reviewer",
+    "verdict": "RED",
+    "findings": [
+      "Optimized Python can disable validation assertions.",
+      "The reconstructed archive digest was checked but the acquired archive identity and release root needed explicit binding."
+    ]
+  },
+  "test": {
+    "role": "Independent tester",
+    "verdict": "RED",
+    "findings": [
+      "An altered ELF directory could retain the same labeled store output.",
+      "An altered scanner name or an inconsistent owner row ID could be accepted."
+    ]
+  },
+  "correction_revision": "5765d450ac9b60737417bdfd1af24f287482ce5b"
+}

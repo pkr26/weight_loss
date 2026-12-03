@@ -1,0 +1,38 @@
+{
+  "object_signatures": 10,
+  "recorded_cache_misses": 4,
+  "owners": {
+    "PAM": {
+      "candidate": "/nix/store/d82aiwv9lqc0k1a6swdwp43ql4z4d8dm-linux-pam-1.7.1.drv",
+      "registered": "/nix/store/hcypv1sqx31j5akfl2bbdssvmfl1ypd8-linux-pam-1.7.1.drv",
+      "expected_soname": "libpam.so.0",
+      "source": {
+        "members": 856,
+        "archive_sha256": "ef4ff7be2b158a06b2961eea610c81bb6fff6b0a9c0826f880bd1a632e876b55",
+        "normalized_bytes": 4128296,
+        "normalized_sha256": "90035cc3189f433dad60f4ab4814858983539b9d46af5d0bff3ae80aa9bc6474",
+        "notice_count": 3
+      },
+      "patches": []
+    },
+    "LZ4": {
+      "candidate": "/nix/store/n6wi1j7anf92syf2mc3fpx4a7j83sg7y-lz4-1.10.0.drv",
+      "registered": "/nix/store/48snzi6d18mldyl01xd1jr2z5y6h27yy-lz4-1.10.0.drv",
+      "expected_soname": "liblz4.so.1",
+      "source": {
+        "members": 251,
+        "archive_sha256": "eb1a93e934d4fd29df6e2061ba0bf447568561764d758f4a5662c0e29370ffa9",
+        "normalized_bytes": 1723512,
+        "normalized_sha256": "fdd1b59f9f52281684060ef6a405a5b40b55989d9c5f19451613fe925ae44e8b",
+        "notice_count": 7
+      },
+      "patches": [
+        {
+          "source": "/nix/store/0ywypnhhnlr3pmchp50pqvqq6qi7wf78-CVE-2025-62813.patch",
+          "bytes": 2044,
+          "sha256": "a8ebcad00dcc197d7859d853855ee6e06eacf9930fe9e03fd3b036058e677ac6"
+        }
+      ]
+    }
+  }
+}

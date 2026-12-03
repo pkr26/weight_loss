@@ -1,0 +1,89 @@
+{
+  "rejected": [
+    [
+      "omitted PAM signed source object",
+      "FileNotFoundError"
+    ],
+    [
+      "omitted LZ4 signed patch object",
+      "FileNotFoundError"
+    ],
+    [
+      "omitted upstream PAM source archive",
+      "FileNotFoundError"
+    ],
+    [
+      "PAM normalized source archive corrupted",
+      "AssertionError"
+    ],
+    [
+      "LZ4 signed compressed patch corrupted",
+      "AssertionError"
+    ],
+    [
+      "PAM output signed NarSize altered",
+      "InvalidSignature"
+    ],
+    [
+      "LZ4 source signed references altered",
+      "InvalidSignature"
+    ],
+    [
+      "PAM libpamc retained notice altered",
+      "AssertionError"
+    ],
+    [
+      "missing LZ4 DT_NEEDED",
+      "AssertionError"
+    ],
+    [
+      "misassigned indexed runpath store path",
+      "AssertionError"
+    ],
+    [
+      "false candidate package output",
+      "AssertionError"
+    ],
+    [
+      "false indexed registered NAR hash",
+      "AssertionError"
+    ],
+    [
+      "raw ELF search directory contradicts derived store owner path",
+      "AssertionError"
+    ],
+    [
+      "forged scanner owner name with unchanged ID",
+      "AssertionError"
+    ],
+    [
+      "wrong indexed record ID under trusted-looking map key",
+      "AssertionError"
+    ],
+    [
+      "wrong scanner version on selected LZ4 directory",
+      "AssertionError"
+    ],
+    [
+      "equivalent source tar with changed locked gzip bytes",
+      "AssertionError"
+    ],
+    [
+      "modified prior ELF image identity",
+      "AssertionError"
+    ],
+    [
+      "modified prior owner index identity",
+      "AssertionError"
+    ],
+    [
+      "python -O",
+      "RuntimeError"
+    ],
+    [
+      "PYTHONOPTIMIZE=1",
+      "RuntimeError"
+    ]
+  ],
+  "accepted": []
+}
