@@ -5,11 +5,11 @@ testing after every phase and require a mutation kill rate **strictly greater
 than 95%** before advancing. Use this sequence with the canonical
 [implementation plan](implementation-plan.md) and [backlog](backlog.json).
 
-Implement work in phase order. Under the user's November 30 clarification
-(D045), finish the earliest unfinished phase's required evidence and mutation
-gate before starting new implementation in the next phase. Pending evidence
-does not authorize skipping ahead. Execute simulator, integration, security,
-participant and qualified reviews in their original phases. Defer all actual
+Under D045, complete phase acceptance and mutation gates in order. The user's
+December 3 direction (D046) permits bounded local P1 implementation while P0
+acceptance is open. Record the active P1 component and keep outstanding P0
+evidence visible. Simulator, integration, security, participant and qualified
+reviews retain their original acceptance gates. Defer all actual
 physical-device checks, including the D037 VoiceOver walkthrough and signed Watch
 tests, to the [P10-03 verification ledger](deferred-device-verification.md).
 Retain existing later-phase components and their documented integration work.
@@ -61,8 +61,9 @@ exploitable critical/high findings required before release.
 P0-06 retains the actual moderated findings required by Q-UX-01 and
 Q-UX-02, including at least six target participants, accessibility input, five
 of six completing each critical task unassisted and every participant
-finding End. The protocol records consent and reviewed findings before
-phase advancement. D045 defers physical-device execution to P10-03.
+finding End. The protocol records actual consent and reviewed findings for P0
+acceptance. D046 permits local P1 development while that study is pending.
+D045 defers physical-device execution to P10-03.
 [Quality requirements](quality-and-testing.md) · [Study protocol](reviews/P0-06-prototype-protocol.md)
 
 The gate supports Python AST component reports and the mixed-v1 phase report.

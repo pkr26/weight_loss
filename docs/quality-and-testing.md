@@ -372,6 +372,11 @@ For P0–P9, these gates require all nonphysical steps of the applicable cases.
 Cases with pending hardware steps retain their pending full-case status until
 P10-03 executes and verifies those steps.
 
+D046 permits local P1 development with synthetic fixtures while Q-UX-01 and
+Q-UX-02 are pending. Actual moderated results remain due for acceptance.
+Dangerous misunderstandings still require resolution before coding the affected
+flow.
+
 | Gate | Phase | Required evidence and pass criteria |
 | --- | --- | --- |
 | QG0 Contract/evidence | P0 | All 91 IDs mapped to owners/flows/tests; safety/formula/estimate decisions assigned; actual partner access and API availability recorded; no fabricated clinical or provider approval; original-content plan exists |

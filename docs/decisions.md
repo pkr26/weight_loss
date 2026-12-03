@@ -110,6 +110,18 @@ its original criteria and pending status. Existing P1–P3 work and bounded
 evidence stay available for their scheduled phases. Release readiness requires
 the actual device results. There is no data migration.
 
+**D046 · December 3, 2026 user direction: begin P1 development while P0 evidence is open.**
+Use the planned six-adult cohort as a planning assumption and proceed with
+bounded local P1 development using synthetic fixtures. Record actual consent,
+accessibility input, task outcomes and independent review when the moderated
+study takes place. P0 acceptance and Q-UX-01/Q-UX-02 remain pending until the
+study evidence is available. The exception allows P1 implementation under
+accepted contracts. Phase acceptance still follows D045 in sequence, each
+component still requires separate review and testing on the same revision, and
+the complete mutation threshold remains strictly greater than 95%. Keep the P0
+package dependencies, remaining simulator and license work, and public release
+requirements. This decision changes scheduling and requires no data migration.
+
 **D042 · Proposed November 29, 2026: version the timestamp contract clarification.** The earlier `0.1.0` timestamp schema could accept RFC 3339 leap seconds in conforming schema validators, while the existing Python fixture validator rejected them. The Swift domain implementation also rejects them. Profile `0.2.0` narrows the proposed wire subset to Gregorian years 0001–9999 and seconds 00–59, with UTC `Z` and exactly three fractional digits. The alternative of accepting leap seconds would require a distinct representation and cross-runtime semantics that the current POSIX-style timestamp does not provide. This affects timestamp fields in the proposed shared fixtures and future consumers; every consumer must validate date-time format and real calendar dates as well as the schema pattern, because the pattern alone is insufficient. There is no deployed API or product data to migrate. Existing valid fixtures remain unchanged; reverting to `0.1.0` would restore the earlier broader schema and require a compatibility review before any consumer adoption. D032 and its historical review remain intact. The narrowed profile and its cross-runtime tests require independent review and testing before they are verified.
 
 ## Open decisions and evidence
@@ -125,7 +137,7 @@ the actual device results. There is no data migration.
 | O007 | IOS and BACKEND | Verify current Fitbit and Oura developer access, OAuth scopes, terms, rate limits, retention, and reviewer credentials. | P4/P9 partner integration completion. |
 | O008 | LEAD | Obtain Apple Developer organization/team configuration, identifiers, entitlements, signing resources, and TestFlight ownership. | Device integration testing and P10 release. |
 | O009 | CONTENT and CLINICAL | Approve original launch library inventory, authorship, reviewer names, licensing, accessibility transcripts, and review dates. | P8 library and P10 editorial gate. |
-| O010 | DESIGN and QA | Validate the Zero-aligned navigation, screen hierarchy, original styling and achievement artwork against representative users and accessibility cases; record current tab-order evidence. | P0 for moderated tasks and simulator accessibility. D039 defers exact competitor ordering to parity review. D045 moves physical checks to P10-03. |
+| O010 | DESIGN and QA | Validate the Zero-aligned navigation, screen hierarchy, original styling and achievement artwork against representative users and accessibility cases; record current tab-order evidence. | P0 acceptance requires moderated tasks and simulator accessibility. D046 permits P1 development while this evidence is open. D039 defers exact competitor ordering to parity review. D045 moves physical checks to P10-03. |
 | O011 | IOS and QA | Obtain minimum-OS, small-screen, Apple Intelligence unsupported/supported, and Watch test devices or equivalent supported coverage. | Simulator and availability evidence in the owning phases. Physical verification at P10-03. |
 | O012 | SECURITY and LEAD | Approve final retention matrix, privacy policy, consumer-health disclosures, processor terms, incident contacts, and external legal review for actual territories. | Before real-user external beta; P10. |
 | O013 | LEAD and QA | Perform authorized hands-on Plus walkthrough for uncertain presets, badge/challenge catalog, onboarding, and conflicting public help. Update evidence without copying private assets. | P0 baseline freeze or explicit open coverage gate at P10. |

@@ -90,6 +90,17 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         APPLICATION_EXTENSION_API_ONLY: YES
         GENERATE_INFOPLIST_FILE: NO
+  FastingAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Apps/iOS/FastingAppTests
+    dependencies:
+      - target: FastingApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.FastingAppTests
+        GENERATE_INFOPLIST_FILE: YES
   FastingAppUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -106,9 +117,11 @@ schemes:
     build:
       targets:
         FastingApp: all
+        FastingAppTests: [test]
         FastingAppUITests: [test]
     test:
       targets:
+        - FastingAppTests
         - FastingAppUITests
   FastingWatch:
     build:

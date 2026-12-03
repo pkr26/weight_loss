@@ -1,6 +1,6 @@
 # Phased Implementation Plan
 
-The release target is a free public iPhone app with the documented Zero Core and Plus feature groups, original design and content, stronger personalization, and an Apple Watch companion. The work is divided into eleven phases with explicit contracts and exit evidence. Implement one component at a time in the earliest unfinished phase.
+The release target is a free public iPhone app with the documented Zero Core and Plus feature groups, original design and content, stronger personalization, and an Apple Watch companion. The work is divided into eleven phases with explicit contracts and exit evidence. Implement one component at a time. D046 permits local P1 development while P0 acceptance is open.
 
 P0 has executable contract fixtures, prerequisite verification tools, independently reviewed preparation artifacts and an isolated SwiftUI navigation prototype. The native study has bounded Simulator test evidence. Production application and backend implementation are still ahead. The November 29 request covers P0 through P10, with independent review and testing after every component and a mutation kill rate strictly greater than 95% before phase advancement. [Execution sequence](phase-execution.md)
 
@@ -148,7 +148,9 @@ Content planning, clinical review, partner-access investigation, and device proc
 
 **Outcome:** a running native shell and local backend test environment support feature work safely.
 
-**Entry:** relevant P0 contracts and toolchain choices are accepted.
+**Entry:** use the reviewed P0 contracts and pinned toolchain. D046 permits
+bounded local P1 development before P0 acceptance. P1 verification requires
+P0 acceptance and all P1 checks.
 
 | Work package | Owner | Concrete work |
 | --- | --- | --- |

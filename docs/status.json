@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
-  "project_state": "phase_0_blocked_after_reviewed_tools_and_synthetic_study_components",
-  "active_phase": "P0",
-  "next_action": "P0 remains blocked. The known-zero follow-up needs repeat XCTest results that retain the exact assertion location, then a complete current 67-point native result and independently approved mixed phase gate. Full Keyboard Access requires supported Device Hub input. The user has no moderated study participants yet. Remaining development-image license/SBOM triage and simulator variants stay open. Physical verification remains at P10-03.",
+  "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
+  "active_phase": "P1",
+  "next_action": "Complete the generated P1 hosted iPhone unit-test target under D046. P0 acceptance is open for the actual moderated study, remaining simulator and license evidence, and the complete independently approved mutation result. P1 acceptance remains gated by P0.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -390,7 +390,24 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P1-01-hosted-unit-tests",
+      "work_package_id": "P1-01",
+      "owner": "/root",
+      "paths": [
+        "frontend/project.yml",
+        "frontend/FastingApp.xcodeproj",
+        "frontend/Apps/iOS/FastingAppTests",
+        "docs/tasks/P1-01-hosted-unit-tests.md",
+        "docs/handoffs/P1-01-hosted-unit-tests.md",
+        "evidence/P1-01-hosted-unit-tests",
+        "docs/backlog.json",
+        "docs/status.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
