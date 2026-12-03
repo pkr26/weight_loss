@@ -1,0 +1,32 @@
+{
+  "testColdFoodLinkPresentsDraftAfterGuestWelcome": {
+    "result": "Passed",
+    "url_open_events": 1,
+    "matched_action_chain": [
+      "Terminate dev.local.FastingApp:",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft",
+      "\"welcome.continueAsGuest\" Button to exist",
+      "Tap \"welcome.continueAsGuest\" Button",
+      "\"logging.food.note\" Any to exist",
+      "Tap \"logging.food.keep\" Button",
+      "\"Today\" NavigationBar to exist"
+    ]
+  },
+  "testWarmFoodLinkKeepsDraftAndReturnsToSettings": {
+    "result": "Passed",
+    "url_open_events": 2,
+    "matched_action_chain": [
+      "Tap \"Me\" Button",
+      "Tap \"settings.open\" Button",
+      "\"Settings\" NavigationBar to exist",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft",
+      "Tap \"logging.food.note\"",
+      "Type ",
+      "Tap \"logging.food.keep\" Button",
+      "\"Settings\" NavigationBar to exist",
+      "Opening default application for URL dev.local.fastingapp://open/food-draft",
+      "Tap \"logging.food.keep\" Button",
+      "\"Settings\" NavigationBar to exist"
+    ]
+  }
+}

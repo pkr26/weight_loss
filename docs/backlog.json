@@ -8350,7 +8350,7 @@
         "P3-04",
         "P1-03"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "ios.home_widgets",
@@ -8372,11 +8372,26 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P9-01-food-draft-widget-link/implementation-checks.json",
+        "evidence/P9-01-food-draft-widget-link/independent-review.json",
+        "evidence/P9-01-food-draft-widget-link/independent-test.json"
+      ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Food draft widget route and app URL reception passed bounded checks. Widget tap execution, committed snapshots, redaction availability, other families, signing and physical coverage remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P9-01-food-draft-widget-link",
+          "scope": "Small widget shares exact Food draft link, native app receiver passes on separate simulators. Paired GREEN on f24b9fa.",
+          "state": "verified",
+          "review_evidence": "evidence/P9-01-food-draft-widget-link/independent-review.json",
+          "test_evidence": "evidence/P9-01-food-draft-widget-link/independent-test.json",
+          "handoff": "docs/handoffs/P9-01-food-draft-widget-link.md"
+        }
+      ]
     },
     {
       "id": "P9-02",

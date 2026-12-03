@@ -1,0 +1,62 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "5838A1FA-07C0-4FDF-8FC2-F1FF734C1182",
+      "deviceName" : "P9 Widget route independent native",
+      "modelName" : "iPhone 17e",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "50s",
+                  "durationInSeconds" : 50.599380016326904,
+                  "name" : "testColdFoodLinkPresentsDraftAfterGuestWelcome()",
+                  "nodeIdentifier" : "FastingAppLaunchTests/testColdFoodLinkPresentsDraftAfterGuestWelcome()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests/testColdFoodLinkPresentsDraftAfterGuestWelcome",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "24s",
+                  "durationInSeconds" : 24.51803195476532,
+                  "name" : "testWarmFoodLinkKeepsDraftAndReturnsToSettings()",
+                  "nodeIdentifier" : "FastingAppLaunchTests/testWarmFoodLinkKeepsDraftAndReturnsToSettings()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests/testWarmFoodLinkKeepsDraftAndReturnsToSettings",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FastingAppLaunchTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests/FastingAppLaunchTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "FastingAppUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/FastingApp/FastingAppUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "FastingApp",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}
