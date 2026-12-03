@@ -1,0 +1,10 @@
+{
+  "reviewer": "/root/backend_audit",
+  "revision": "0f1ca279e461c6b3828f9c5ee7e863d6a8e5db4b",
+  "verdict": "RED",
+  "findings": [
+    "A raw latch could be attached to an unrelated session with the same start and target.",
+    "A backward clock warning detected during preparation was not returned to the caller."
+  ],
+  "correction_revision": "cdc2acf7192ad2d2abde5b83a47c25333c9215ad"
+}

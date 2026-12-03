@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P3",
-  "next_action": "Prepare a typed End request for P3 using the saved session identity and bound clock evidence. Preserve time review without inventing a timestamp.",
+  "next_action": "P3 End preparation passed paired checks. Continue ready P4 local measurement work under D048 while durable session and earlier acceptance evidence stays open.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -354,7 +354,10 @@
       "evidence": [
         "evidence/P3-01-missing-policy-action-gate/implementation-checks.json",
         "evidence/P3-01-missing-policy-action-gate/independent-review.json",
-        "evidence/P3-01-missing-policy-action-gate/independent-test.json"
+        "evidence/P3-01-missing-policy-action-gate/independent-test.json",
+        "evidence/P3-02-end-time-preparation/implementation-checks.json",
+        "evidence/P3-02-end-time-preparation/independent-review.json",
+        "evidence/P3-02-end-time-preparation/independent-test.json"
       ],
       "reviewer": null
     },
@@ -452,23 +455,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P3-02-end-time-preparation",
-      "work_package_id": "P3-02",
-      "owner": "Codex lead (DOMAIN)",
-      "paths": [
-        "frontend/Packages/ProductCore/Sources/FastingDomain/FastingEndPreparation.swift",
-        "frontend/Packages/ProductCore/Tests/FastingDomainTests/FastingEndPreparationTests.swift",
-        "docs/tasks/P3-02-end-time-preparation.md",
-        "docs/handoffs/P3-02-end-time-preparation.md",
-        "evidence/P3-02-end-time-preparation/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

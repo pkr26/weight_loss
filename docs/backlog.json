@@ -6672,13 +6672,16 @@
         "evidence/P3-02-clock-review-latch/independent-review.md",
         "evidence/P3-02-clock-review-latch/independent-test.md",
         "evidence/P3-02-running-timer-view/independent-review.md",
-        "evidence/P3-02-running-timer-view/independent-test.md"
+        "evidence/P3-02-running-timer-view/independent-test.md",
+        "evidence/P3-02-end-time-preparation/implementation-checks.json",
+        "evidence/P3-02-end-time-preparation/independent-review.json",
+        "evidence/P3-02-end-time-preparation/independent-test.json"
       ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "Pure domain and standalone timer view passed bounded checks. Real-data storage/recovery, persisted latch and safe-stop integration, eligibility, app wiring and P2/P3 gates remain open.",
+      "blocker": "Pure fasting domain, standalone timer, and session-bound End preparation passed bounded checks. Native wiring, durable stop and review state, commit-time revisions, qualified eligibility and P2/P3 acceptance remain open.",
       "component_reviews": [
         {
           "task_id": "P3-02-timer-projection",
@@ -6721,6 +6724,14 @@
           "state": "verified",
           "review_evidence": "evidence/P3-02-running-timer-view/independent-review.md",
           "handoff": "docs/handoffs/P3-02-running-timer-view.md"
+        },
+        {
+          "task_id": "P3-02-end-time-preparation",
+          "scope": "Exact session-bound End preparation with retained clock warning and optional reason. Paired GREEN on cdc2acf.",
+          "state": "verified",
+          "review_evidence": "evidence/P3-02-end-time-preparation/independent-review.json",
+          "test_evidence": "evidence/P3-02-end-time-preparation/independent-test.json",
+          "handoff": "docs/handoffs/P3-02-end-time-preparation.md"
         }
       ]
     },
