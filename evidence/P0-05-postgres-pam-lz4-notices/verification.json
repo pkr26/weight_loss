@@ -1,0 +1,81 @@
+{
+  "exact_registered_build_attribution_verified": false,
+  "image": {
+    "config": "sha256:75ccfdac79f49f35dd22228f76f5c39140bc985afc8c4913cdc0e9858cb27c98",
+    "manifest": "sha256:2163c5dca3899d27b2020a08844e6c5386d8ea954c5a2259e78cc0c7945bc33c",
+    "repository": "supabase/postgres",
+    "tag": "17.6.1.171"
+  },
+  "owners": {
+    "LZ4": {
+      "candidate_inputs": [
+        {
+          "archive_sha256": "eb1a93e934d4fd29df6e2061ba0bf447568561764d758f4a5662c0e29370ffa9",
+          "declared_urls": [
+            "https://github.com/lz4/lz4/archive/v1.10.0.tar.gz"
+          ],
+          "notices": {
+            "LICENSE": "4bc9c403f6b679cc076dee210e0e21c27b4e8f6d3fb43d85364c76657bfaaac5",
+            "contrib/debian/copyright": "4f6ef9d0e844bf432d6a0abb2623f5a61175ae40f7f0e3665490311d89e3af87",
+            "contrib/djgpp/LICENSE": "d011d1e02cb32b71c1ce2922ab41a2e2ad30f4ecf8de22c078d53618205abc05",
+            "examples/COPYING": "609b910ef05c9c855ecc1da155a36ed0f57514eac452cf93446530b5ea4b3bc3",
+            "lib/LICENSE": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c",
+            "programs/COPYING": "609b910ef05c9c855ecc1da155a36ed0f57514eac452cf93446530b5ea4b3bc3",
+            "tests/COPYING": "609b910ef05c9c855ecc1da155a36ed0f57514eac452cf93446530b5ea4b3bc3"
+          },
+          "recipe": "/nix/store/9d795iz1agsbdl0w9b20qbpw2305cbms-source.drv",
+          "recipe_sha256": "2a8c9a8a229e0c6a6c45caff1e39044ec95e3ffc09bd56bd9fbe380efcf84887",
+          "source": "/nix/store/xng82y87ix0dp9hzv64wjf44nff4ah4i-source",
+          "source_sha256": "fdd1b59f9f52281684060ef6a405a5b40b55989d9c5f19451613fe925ae44e8b",
+          "upstream": "lz4/lz4",
+          "upstream_revision": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0"
+        },
+        {
+          "declared_urls": [
+            "https://github.com/lz4/lz4/commit/f64efec011c058bd70348576438abac222fe6c82.patch"
+          ],
+          "recipe": "/nix/store/lahvh9js9bq7r6jg1aaj8irwqsn9hdki-CVE-2025-62813.patch.drv",
+          "recipe_sha256": "66a8e9bf742657a13257b77c2625eb35f36834ec270c5936e30202aec26c7b15",
+          "source": "/nix/store/0ywypnhhnlr3pmchp50pqvqq6qi7wf78-CVE-2025-62813.patch",
+          "source_sha256": "a8ebcad00dcc197d7859d853855ee6e06eacf9930fe9e03fd3b036058e677ac6"
+        }
+      ],
+      "candidate_recipe": "/nix/store/n6wi1j7anf92syf2mc3fpx4a7j83sg7y-lz4-1.10.0.drv",
+      "candidate_recipe_sha256": "135e81f0d606a1a4e2c03c3c290b897e889fa5acc3c66c7e926233e1a3402804",
+      "library": "liblz4.so.1",
+      "owner": "8ae522a13a2d824f",
+      "registered_deriver": "/nix/store/48snzi6d18mldyl01xd1jr2z5y6h27yy-lz4-1.10.0.drv",
+      "registered_nar_hash": "sha256:8e08daee5564e42af4b283dfb54f8b8e6b24415796e37237094c23069660ce6b",
+      "store_output": "/nix/store/62b24z1igfh6ws654fhsgnm3fm7j1z3c-lz4-1.10.0-lib"
+    },
+    "PAM": {
+      "candidate_inputs": [
+        {
+          "archive_sha256": "ef4ff7be2b158a06b2961eea610c81bb6fff6b0a9c0826f880bd1a632e876b55",
+          "declared_urls": [
+            "https://github.com/linux-pam/linux-pam/archive/refs/tags/v1.7.1.tar.gz"
+          ],
+          "notices": {
+            "COPYING": "133d98e7a2ab3ffd330b4debb0bfc10fea21e4b2b5a5b09de2e924293be5ff08",
+            "Copyright": "133d98e7a2ab3ffd330b4debb0bfc10fea21e4b2b5a5b09de2e924293be5ff08",
+            "libpamc/License": "127056435e3a1686ef7366f117da9fdca48fdfe4191a97777b44a5bcbabef34d"
+          },
+          "recipe": "/nix/store/02lyfg8p7gbns44m1cwiz8jfzy3ywwiw-source.drv",
+          "recipe_sha256": "b211f5a332520ab845a834c70fd9d372558034d4eed710e2598361e5207248d9",
+          "source": "/nix/store/zhd9pj32qc8ayji7fk52jixmir385jqj-source",
+          "source_sha256": "90035cc3189f433dad60f4ab4814858983539b9d46af5d0bff3ae80aa9bc6474",
+          "upstream": "linux-pam/linux-pam",
+          "upstream_revision": "693c4f75b10b25e09f70fe0b22f41bdcf9a48968"
+        }
+      ],
+      "candidate_recipe": "/nix/store/d82aiwv9lqc0k1a6swdwp43ql4z4d8dm-linux-pam-1.7.1.drv",
+      "candidate_recipe_sha256": "67c26aba3b941d4b8ca46bbe0c56ff70673479306f3b3c0c7b0720ae0b9e18d0",
+      "library": "libpam.so.0",
+      "owner": "0a7770b9f1e3267d",
+      "registered_deriver": "/nix/store/hcypv1sqx31j5akfl2bbdssvmfl1ypd8-linux-pam-1.7.1.drv",
+      "registered_nar_hash": "sha256:108f39de82866cdc31ceefa5c325b4df099462d32f63100c1bf9a4e96e59226d",
+      "store_output": "/nix/store/p711vqjvd78jz7q6ryzdp5jnnnb48s6j-linux-pam-1.7.1"
+    }
+  },
+  "scope": "candidate source and notice associations"
+}
