@@ -711,6 +711,18 @@ final class NavigationStudyUITests: XCTestCase {
         try tap(app.buttons["editor.endSample"], in: app)
     }
 
+    func testKnownZeroPickerShowsRecordedValue() throws {
+        let app = try launchFreshStudy()
+        defer { finishStudy(app) }
+        try resetStudy(app)
+        let choiceID = "study.status.choice"
+        try openSection(app, id: "study.dataStatus", title: "Understand sample data status", anchor: choiceID)
+        let explanation = node(app, "study.status.explanation")
+        try expectLabel(explanation, contains: "Missing is not measured zero or proof of denied permission", in: app)
+        try selectMenu(app, control: node(app, choiceID), option: "Explicit known zero")
+        try expectLabel(explanation, contains: "explicitly recorded synthetic count of 0", in: app)
+    }
+
     func testDataStatusSeparatesMissingZeroQueueAndAcknowledgment() throws {
         let app = try launchFreshStudy()
         defer { finishStudy(app) }
