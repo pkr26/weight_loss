@@ -12,6 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = re.compile(r"[0-9a-f]{40}")
 
 
+def unique_members(pairs: list[tuple[str, object]]) -> dict:
+    result = {}
+    for name, value in pairs:
+        if name in result:
+            raise ValueError("Duplicate JSON member.")
+        result[name] = value
+    return result
+
+
+def read_json(path: Path) -> object:
+    return json.loads(path.read_text(), object_pairs_hook=unique_members)
+
+
 def read_receipt(root: Path, reference: str) -> dict | None:
     try:
         path = (root / reference).resolve()
@@ -20,8 +33,8 @@ def read_receipt(root: Path, reference: str) -> dict | None:
     if not path.is_relative_to(root):
         raise ValueError("Receipt path leaves the repository.")
     try:
-        receipt = json.loads(path.read_text())
-    except (OSError, ValueError):
+        receipt = read_json(path)
+    except (OSError, UnicodeError, json.JSONDecodeError):
         raise ValueError("Structured receipt cannot be read.") from None
     return receipt if isinstance(receipt, dict) else None
 
@@ -33,9 +46,11 @@ def read_pair(root: Path, component: dict) -> tuple[dict, dict] | None:
         return None
     review = read_receipt(root, review_path)
     test = read_receipt(root, test_path)
+    if not any(receipt and {"reviewer", "tester"}.intersection(receipt) for receipt in (review, test)):
+        return None
     if (review is None or test is None or not {"reviewer", "revision", "verdict"} <= review.keys()
             or not {"tester", "revision", "verdict"} <= test.keys()):
-        return None
+        raise ValueError("Structured review and test receipts are incomplete.")
     return review, test
 
 
@@ -55,12 +70,12 @@ def verify_pair(review: dict, test: dict) -> None:
 
 def build_report(root: Path) -> dict:
     root = root.resolve()
-    status = json.loads((root / "docs/status.json").read_text())
-    backlog = json.loads((root / "docs/backlog.json").read_text())
+    status = read_json(root / "docs/status.json")
+    backlog = read_json(root / "docs/backlog.json")
     packages = backlog["work_packages"]
     mandatory = [item for item in backlog["requirements"] if item["priority"] == "must"]
     matched = 0
-    manual = 0
+    manual = []
     inconsistencies = []
     for package in packages:
         for component in package.get("component_reviews", []):
@@ -69,7 +84,7 @@ def build_report(root: Path) -> dict:
             try:
                 pair = read_pair(root, component)
                 if pair is None:
-                    manual += 1
+                    manual.append({"package": package["id"], "component": component["task_id"]})
                     continue
                 verify_pair(*pair)
                 matched += 1
@@ -84,7 +99,8 @@ def build_report(root: Path) -> dict:
             "verified": sum(item["verification"]["state"] == "verified" for item in mandatory),
         },
         "physical_device_verification": {"package": devices["id"], "state": devices["state"]},
-        "component_receipts": {"matched": matched, "manual_review": manual, "inconsistencies": inconsistencies},
+        "component_receipts": {"matched": matched, "manual_review": len(manual), "manual_components": manual,
+                               "inconsistencies": inconsistencies},
     }
 
 

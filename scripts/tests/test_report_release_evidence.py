@@ -41,7 +41,10 @@ class ReleaseEvidenceTests(unittest.TestCase):
         self.assertEqual(report["phase_acceptance_pending"], ["P10"])
         self.assertEqual(report["mandatory_requirements"], {"total": 2, "verified": 1})
         self.assertEqual(report["physical_device_verification"], {"package": "P10-03", "state": "planned"})
-        self.assertEqual(report["component_receipts"], {"matched": 1, "manual_review": 1, "inconsistencies": []})
+        self.assertEqual(report["component_receipts"], {
+            "matched": 1, "manual_review": 1, "inconsistencies": [],
+            "manual_components": [{"package": "P10-01", "component": "written"}],
+        })
 
     def test_inconsistent_revision_verdict_and_actor_are_reported(self):
         candidates = [
@@ -63,3 +66,26 @@ class ReleaseEvidenceTests(unittest.TestCase):
         result = self.report()["component_receipts"]
         self.assertEqual(result["matched"], 0)
         self.assertEqual(result["inconsistencies"][0]["reason"], "Receipt path leaves the repository.")
+
+    def test_incomplete_structured_pair_is_an_error_but_legacy_pair_is_manual(self):
+        self.write("evidence/test.json", {"tester": "test agent", "revision": "a" * 40})
+        result = self.report()["component_receipts"]
+        self.assertEqual(result["manual_review"], 0)
+        self.assertEqual(result["inconsistencies"][0]["reason"], "Structured review and test receipts are incomplete.")
+        self.write("evidence/test.json", ["invalid structured test"])
+        self.assertEqual(len(self.report()["component_receipts"]["inconsistencies"]), 1)
+
+        self.write("evidence/review.json", {"check": "legacy review"})
+        self.write("evidence/test.json", {"check": "legacy test"})
+        result = self.report()["component_receipts"]
+        self.assertEqual(result["manual_review"], 1)
+        self.assertEqual(result["inconsistencies"], [])
+
+    def test_duplicate_decoded_members_cannot_override_a_verdict(self):
+        exact_revision = "a" * 40
+        (self.root / "evidence/review.json").write_text(
+            '{"reviewer":"review agent","verdict":"RED","ver\\u0064ict":"GREEN","revision":"' + exact_revision + '"}'
+        )
+        result = self.report()["component_receipts"]
+        self.assertEqual(result["matched"], 0)
+        self.assertEqual(result["inconsistencies"][0]["reason"], "Duplicate JSON member.")
