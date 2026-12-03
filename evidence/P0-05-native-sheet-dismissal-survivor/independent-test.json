@@ -1,0 +1,55 @@
+{
+  "agent": "/root/ci_tester",
+  "all_fallback_primary_inventory_hash_rows": 2346,
+  "date": "2026-12-03",
+  "earlier_selected_tests": {
+    "passed": 16,
+    "total": 16
+  },
+  "fresh_simulator_execution": false,
+  "frozen_source_file_digests_matched": 22,
+  "kill_credit": 0,
+  "limitations": "Historical raw XCResults and products were not reacquired. The repeat is evidenced by its sealed observation and original source, product and command receipts.",
+  "negative_checks_rejected": [
+    "source splice",
+    "stock source hash",
+    "point digest",
+    "equal stock and mutant product",
+    "incomplete repeat",
+    "selected repeat",
+    "wrong simulator",
+    "phase admission"
+  ],
+  "phase_admissions": 0,
+  "phase_score": null,
+  "primary_inventory_hash_rows": 336,
+  "primary_tests": {
+    "exit_code": 65,
+    "passed": 27,
+    "total": 29
+  },
+  "raw_outcome": "flaky",
+  "recorded_by": "/root from the independent agent verdict",
+  "repeat_tests": {
+    "exit_code": 0,
+    "passed": 29,
+    "total": 29
+  },
+  "repository_checks": [
+    "python3 -B scripts/validate_plan.py",
+    "git diff --check",
+    "git diff-tree --check -r HEAD"
+  ],
+  "revision": "a53bbad20ce8044d266c35b98a6e6025acc25191",
+  "role": "independent tester",
+  "scope": "D033 conservative survivor proposal for mut_fb984bd31867ca39 only",
+  "sealed_observations_matched": 75,
+  "stock_tests": {
+    "passed": 29,
+    "total": 29
+  },
+  "survivor_proposals": 1,
+  "task_id": "P0-05-native-sheet-dismissal-survivor",
+  "verdict": "GREEN",
+  "work_package_id": "P0-05"
+}

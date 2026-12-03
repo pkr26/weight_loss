@@ -25,3 +25,8 @@ and did not perform a new simulator run.
 No product, migration or runtime change was made. Whole-phase admission
 remains open. The known-zero picker, reopened editor focus, review host and
 identity-Cancel candidates still need focused retests on a suitable simulator.
+
+Separate code review and testing were green on `a53bbad`. The tester replayed
+both sealed inventories and rejected eight altered inputs or claims.
+[Code review](../../evidence/P0-05-native-sheet-dismissal-survivor/independent-review.json)
+· [Independent test](../../evidence/P0-05-native-sheet-dismissal-survivor/independent-test.json)
