@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P6",
-  "next_action": "Project completed fasts by reporting end day using verified local history under D048.",
+  "next_action": "Continue ready P7 award collection behavior under D048. The P6 completed-fast calendar has paired evidence.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -406,7 +406,11 @@
         "P6-03",
         "P6-04"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P6-01-completed-fast-calendar/implementation-checks.json",
+        "evidence/P6-01-completed-fast-calendar/independent-review.json",
+        "evidence/P6-01-completed-fast-calendar/independent-test.json"
+      ],
       "reviewer": null
     },
     {
@@ -463,24 +467,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P6-01-completed-fast-calendar",
-      "work_package_id": "P6-01",
-      "owner": "Codex lead (DOMAIN)",
-      "paths": [
-        "frontend/Packages/ProductCore/Package.swift",
-        "frontend/Packages/ProductCore/Sources/ProgressDomain/",
-        "frontend/Packages/ProductCore/Tests/ProgressDomainTests/",
-        "docs/tasks/P6-01-completed-fast-calendar.md",
-        "docs/handoffs/P6-01-completed-fast-calendar.md",
-        "evidence/P6-01-completed-fast-calendar/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

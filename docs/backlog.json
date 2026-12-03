@@ -7522,7 +7522,7 @@
         "P4-02",
         "P5-02"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "progress.calendar",
@@ -7544,11 +7544,26 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P6-01-completed-fast-calendar/implementation-checks.json",
+        "evidence/P6-01-completed-fast-calendar/independent-review.json",
+        "evidence/P6-01-completed-fast-calendar/independent-test.json"
+      ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Completed fasting calendar projection passed bounded checks. Durable history and remote corrections, native history routes and calendar UI remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P6-01-completed-fast-calendar",
+          "scope": "Exact timestamp totals and completed-fast end-day attribution. Paired GREEN on ad2e088.",
+          "state": "verified",
+          "review_evidence": "evidence/P6-01-completed-fast-calendar/independent-review.json",
+          "test_evidence": "evidence/P6-01-completed-fast-calendar/independent-test.json",
+          "handoff": "docs/handoffs/P6-01-completed-fast-calendar.md"
+        }
+      ]
     },
     {
       "id": "P6-02",
