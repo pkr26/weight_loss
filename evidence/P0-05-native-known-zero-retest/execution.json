@@ -1,0 +1,82 @@
+{
+  "candidate_observations": [
+    {
+      "additional_primary_failures": [
+        "failed - Expected visible study control was unavailable: Any (First Match)",
+        "failed: caught error: \"unavailable\""
+      ],
+      "engine_outcome": "killedByAssertion",
+      "id": "mut_3c3330c3b4cfe423",
+      "primary_assertion_helper_line": 1226,
+      "primary_known_zero_actions": [
+        "Tap \"Explicit known zero\" Button",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`"
+      ],
+      "primary_known_zero_assertion_line": 726,
+      "primary_named_semantic_assertion": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+      "pristine_control_passed": true,
+      "qualified_phase_kill": false,
+      "repeat_failed_method_ids": [
+        "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+      ],
+      "retained_raw_repeat_bundle": false,
+      "source_application_bound": true
+    },
+    {
+      "additional_primary_failures": [
+        "failed - Expected visible study control was unavailable: Any (First Match)",
+        "failed: caught error: \"unavailable\""
+      ],
+      "engine_outcome": "killedByAssertion",
+      "id": "mut_f3d452eac2dfb954",
+      "primary_assertion_helper_line": 1226,
+      "primary_known_zero_actions": [
+        "Tap \"Explicit known zero\" Button",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+        "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`"
+      ],
+      "primary_known_zero_assertion_line": 726,
+      "primary_named_semantic_assertion": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+      "pristine_control_passed": true,
+      "qualified_phase_kill": false,
+      "repeat_failed_method_ids": [
+        "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+      ],
+      "retained_raw_repeat_bundle": false,
+      "source_application_bound": true
+    }
+  ],
+  "engine_reported_assertion_kills": 2,
+  "engine_run_id": "1bcaf2a6-8a5f-48a6-9228-fa733cf09440",
+  "exit_records": {
+    "capture-exit": 1,
+    "capture-recovery-exit": 0,
+    "cleanup-exit": 0,
+    "exit": 0
+  },
+  "limits": [
+    "Both tested mutations failed the known-zero assertion in the primary bundle and subsequently encountered an unavailable picker option. The repeat is recorded at method level, and its raw bundle was removed. It cannot verify the same assertion site in the repeat.",
+    "The original automatic stock capture missed the engine child result path because Darwin used /var and /private/var aliases. A same-run capture recovered the completed stock bundle using exact path normalization while the verified mutant test was still active. No frozen launch input changed.",
+    "The focused result does not complete the native or mixed P0 inventory."
+  ],
+  "owned_seed_removed": true,
+  "phase_kills_admitted": 0,
+  "phase_score": null,
+  "plan_id": "plan_4f11b22007f70fcf",
+  "preflight_revision": "079970c3099fd9113893af895397b07d42d3116b",
+  "prototype_tree": "227f545dea504690ba97633d1869c6a61d63736f",
+  "raw_engine_wrapper_exit": 1,
+  "raw_stock_product_match": true,
+  "source_revision": "e8af672ac1e4bc13747e77c816a83b32c887d7c8",
+  "stock_tests_passed": 1,
+  "verify_run_checks_passed": 19,
+  "verify_run_exit": 0,
+  "xctest_source_sha256": "7c39b36eb37f990e1f619814c243c8bfab75d03c07cc9b34f74046d3c4243ca3"
+}

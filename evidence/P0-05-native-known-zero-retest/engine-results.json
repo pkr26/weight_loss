@@ -1,0 +1,408 @@
+{
+  "baseline" : {
+    "buildCommand" : {
+      "arguments" : [
+        "-project",
+        "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/NavigationStudy.xcodeproj",
+        "build-for-testing",
+        "-scheme",
+        "NavigationStudy",
+        "-destination",
+        "platform=iOS Simulator,id=65B5EEAB-1EBE-4209-8B8B-17F41E95FD2A",
+        "-derivedDataPath",
+        "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/DerivedData"
+      ],
+      "durationSeconds" : 41.98416495323181,
+      "environmentOverrides" : {
+
+      },
+      "executable" : "/usr/bin/xcodebuild",
+      "exitCode" : 0,
+      "workingDirectory" : "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd"
+    },
+    "buildDurationSeconds" : 42.026105999946594,
+    "buildProductHash" : "sha256:e718ddf4f42b01df6cca2fea5bf94ce80ecf5899bb68a30ac649a3ec1443d759",
+    "durationSeconds" : 285.57197701931,
+    "passed" : true,
+    "testCommand" : {
+      "arguments" : [
+        "test-without-building",
+        "-xctestrun",
+        "/private/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+        "-destination",
+        "platform=iOS Simulator,id=65B5EEAB-1EBE-4209-8B8B-17F41E95FD2A",
+        "-resultBundlePath",
+        "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd/.mutantkit/Results/baseline.xcresult",
+        "-collect-test-diagnostics",
+        "never",
+        "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment"
+      ],
+      "durationSeconds" : 226.50271999835968,
+      "environmentOverrides" : {
+
+      },
+      "executable" : "/usr/bin/xcodebuild",
+      "exitCode" : 0,
+      "workingDirectory" : "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_8ba8496a2525ae171ffd"
+    },
+    "testDurationSeconds" : 243.5458710193634,
+    "testSummary" : {
+      "durationSeconds" : 212.43300008773804,
+      "failed" : 0,
+      "failingTests" : [
+
+      ],
+      "passed" : 1,
+      "total" : 1
+    }
+  },
+  "evidenceArchive" : {
+    "entryCount" : 2,
+    "manifestHash" : "sha256:4dc4fe4c2aed543f723498e357e4113e14e924126f5dab7b46c3e91613971583",
+    "runID" : "1bcaf2a6-8a5f-48a6-9228-fa733cf09440"
+  },
+  "finishedAt" : "2026-12-03T14:32:48Z",
+  "integrity" : {
+    "buildFailures" : 0,
+    "buildObserved" : 2,
+    "classified" : 2,
+    "discovered" : 2,
+    "executed" : 2,
+    "explicitlySkipped" : 0,
+    "planned" : 2,
+    "reported" : 2,
+    "skippedByReason" : [
+
+    ],
+    "sourceApplied" : 2,
+    "violations" : [
+
+    ]
+  },
+  "operationalIssues" : [
+
+  ],
+  "planID" : "plan_4f11b22007f70fcf",
+  "projectRoot" : "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation",
+  "results" : [
+    {
+      "buildDurationSeconds" : 13.508064985275269,
+      "confirmationDurationSeconds" : 196.13693499565125,
+      "diagnosis" : "1 of 1 tests failed on this mutant, caught by NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment(). Confirmed by a second run of the identical mutant, failing the same test(s). The unmutated build passed the same test(s).",
+      "durationSeconds" : 322.0435310602188,
+      "evidence" : {
+        "applicationEvidence" : {
+          "isolated" : {
+            "_0" : {
+              "buildProductDiffersFromBaseline" : {
+                "baselineHash" : "sha256:e718ddf4f42b01df6cca2fea5bf94ce80ecf5899bb68a30ac649a3ec1443d759",
+                "mutantHash" : "sha256:6e445038564c33ed5a95e21ab632bf8e9ae976f7a32bbc61b73a00ec7dd942de"
+              }
+            }
+          }
+        },
+        "assertionKillAttribution" : {
+          "attribution" : "standalone",
+          "disposition" : "wholeSuiteRan",
+          "failingTests" : [
+            "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          ],
+          "unmatchedFailingTests" : [
+
+          ]
+        },
+        "assertionKillConfirmation" : {
+          "confirmingFailingTests" : [
+            "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          ],
+          "confirmingStatus" : "failed",
+          "control" : {
+            "failingTests" : [
+
+            ],
+            "method" : "unmutatedBuildProducts",
+            "runStatus" : "passed",
+            "status" : "passedOnBaseline"
+          },
+          "disposition" : "confirmed",
+          "method" : "retestOfBuiltMutant",
+          "primaryFailingTests" : [
+            "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          ]
+        },
+        "buildCommand" : {
+          "arguments" : [
+            "-project",
+            "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/NavigationStudy.xcodeproj",
+            "build-for-testing",
+            "-scheme",
+            "NavigationStudy",
+            "-destination",
+            "platform=iOS Simulator,id=65B5EEAB-1EBE-4209-8B8B-17F41E95FD2A",
+            "-derivedDataPath",
+            "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/DerivedData"
+          ],
+          "durationSeconds" : 13.495705008506775,
+          "environmentOverrides" : {
+
+          },
+          "executable" : "/usr/bin/xcodebuild",
+          "exitCode" : 0,
+          "workingDirectory" : "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf"
+        },
+        "buildProductHash" : "sha256:6e445038564c33ed5a95e21ab632bf8e9ae976f7a32bbc61b73a00ec7dd942de",
+        "confirmationChain" : [
+          {
+            "confirmingStatus" : "failed",
+            "kind" : "kill",
+            "outcomeAfter" : "killedByAssertion",
+            "outcomeBefore" : "killedByAssertion"
+          }
+        ],
+        "resultArtifact" : "mut_3c3330c3b4cfe423/mut_3c3330c3b4cfe423.xcresult",
+        "sourceAfterHash" : "sha256:f06489280420f25fc31713fc6d8bbe2fee16742870aa993b7911b053694e362f",
+        "sourceBeforeHash" : "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412",
+        "sourceDiff" : "--- a/Sources/NavigationUI/StudyFlowView.swift\n+++ b/Sources/NavigationUI/StudyFlowView.swift\n@@ -267,7 +267,7 @@\n \n private extension StudyDataExample {\n     var studyTitle: String {\n-        self == .knownZero ? \"Explicit known zero\" : rawValue.capitalized\n+        self == .knownZero ? rawValue.capitalized : \"Explicit known zero\"\n     }\n \n     var studyExplanation: String {\n",
+        "testAttempts" : [
+
+        ],
+        "testCommand" : {
+          "arguments" : [
+            "test-without-building",
+            "-xctestrun",
+            "/private/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+            "-destination",
+            "platform=iOS Simulator,id=65B5EEAB-1EBE-4209-8B8B-17F41E95FD2A",
+            "-resultBundlePath",
+            "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/Results/mut_3c3330c3b4cfe423.xcresult",
+            "-collect-test-diagnostics",
+            "never",
+            "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment"
+          ],
+          "durationSeconds" : 111.28647899627686,
+          "environmentOverrides" : {
+
+          },
+          "executable" : "/usr/bin/xcodebuild",
+          "exitCode" : 65,
+          "workingDirectory" : "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf"
+        }
+      },
+      "mutationRef" : {
+        "mutationID" : "mut_3c3330c3b4cfe423",
+        "planID" : "plan_4f11b22007f70fcf",
+        "pointDigest" : "sha256:b3b1f77820c627ebedcf327b0fddfc105cf858f2e29d38bf2a66ce921f1b030f",
+        "workUnitID" : "ddae7e37d5835bad"
+      },
+      "origin" : "fresh",
+      "outcome" : "killedByAssertion",
+      "point" : {
+        "column" : 9,
+        "confidence" : "high",
+        "enclosingDeclaration" : {
+          "path" : [
+            "extension StudyDataExample",
+            "studyTitle"
+          ]
+        },
+        "executionMode" : "isolated",
+        "expectedSyntaxKind" : "ternaryExpr",
+        "file" : "Sources/NavigationUI/StudyFlowView.swift",
+        "id" : "mut_3c3330c3b4cfe423",
+        "line" : 270,
+        "occurrenceIndex" : 0,
+        "operatorID" : "swift.core.ternary-branch-swap",
+        "operatorVersion" : 1,
+        "originalText" : "self == .knownZero ? \"Explicit known zero\" : rawValue.capitalized",
+        "prefixTokenFingerprint" : "e6659e96bfc1",
+        "replacementText" : "self == .knownZero ? rawValue.capitalized : \"Explicit known zero\"",
+        "sourceFileHash" : "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412",
+        "suffixTokenFingerprint" : "352ba1fe6c36",
+        "utf8Range" : {
+          "end" : 15733,
+          "start" : 15668
+        }
+      },
+      "testDurationSeconds" : 112.35295903682709,
+      "testSummary" : {
+        "durationSeconds" : 93.48300004005432,
+        "failed" : 1,
+        "failingTests" : [
+          "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+        ],
+        "passed" : 0,
+        "total" : 1
+      },
+      "verificationVersion" : 19
+    },
+    {
+      "buildDurationSeconds" : 4.751794099807739,
+      "confirmationDurationSeconds" : 100.66421103477478,
+      "diagnosis" : "1 of 1 tests failed on this mutant, caught by NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment(). Confirmed by a second run of the identical mutant, failing the same test(s). The unmutated build passed the same test(s).",
+      "durationSeconds" : 211.50632107257843,
+      "evidence" : {
+        "applicationEvidence" : {
+          "isolated" : {
+            "_0" : {
+              "buildProductDiffersFromBaseline" : {
+                "baselineHash" : "sha256:e718ddf4f42b01df6cca2fea5bf94ce80ecf5899bb68a30ac649a3ec1443d759",
+                "mutantHash" : "sha256:38489a59f3ef884bd1778fa12f326ca4bbedb6e511f0e7c17ca183ac7c8ef8a8"
+              }
+            }
+          }
+        },
+        "assertionKillAttribution" : {
+          "attribution" : "standalone",
+          "disposition" : "wholeSuiteRan",
+          "failingTests" : [
+            "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          ],
+          "unmatchedFailingTests" : [
+
+          ]
+        },
+        "assertionKillConfirmation" : {
+          "confirmingFailingTests" : [
+            "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          ],
+          "confirmingStatus" : "failed",
+          "control" : {
+            "failingTests" : [
+
+            ],
+            "method" : "unmutatedBuildProducts",
+            "runStatus" : "passed",
+            "status" : "passedOnBaseline"
+          },
+          "disposition" : "confirmed",
+          "method" : "retestOfBuiltMutant",
+          "primaryFailingTests" : [
+            "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+          ]
+        },
+        "buildCommand" : {
+          "arguments" : [
+            "-project",
+            "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/NavigationStudy.xcodeproj",
+            "build-for-testing",
+            "-scheme",
+            "NavigationStudy",
+            "-destination",
+            "platform=iOS Simulator,id=65B5EEAB-1EBE-4209-8B8B-17F41E95FD2A",
+            "-derivedDataPath",
+            "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/DerivedData"
+          ],
+          "durationSeconds" : 4.74673593044281,
+          "environmentOverrides" : {
+
+          },
+          "executable" : "/usr/bin/xcodebuild",
+          "exitCode" : 0,
+          "workingDirectory" : "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf"
+        },
+        "buildProductHash" : "sha256:38489a59f3ef884bd1778fa12f326ca4bbedb6e511f0e7c17ca183ac7c8ef8a8",
+        "confirmationChain" : [
+          {
+            "confirmingStatus" : "failed",
+            "kind" : "kill",
+            "outcomeAfter" : "killedByAssertion",
+            "outcomeBefore" : "killedByAssertion"
+          }
+        ],
+        "resultArtifact" : "mut_f3d452eac2dfb954/mut_f3d452eac2dfb954.xcresult",
+        "sourceAfterHash" : "sha256:d65bf48dc31930ceb9b519a8092d8c25edd2698958556f4fafd8d58cf632021f",
+        "sourceBeforeHash" : "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412",
+        "sourceDiff" : "--- a/Sources/NavigationUI/StudyFlowView.swift\n+++ b/Sources/NavigationUI/StudyFlowView.swift\n@@ -267,7 +267,7 @@\n \n private extension StudyDataExample {\n     var studyTitle: String {\n-        self == .knownZero ? \"Explicit known zero\" : rawValue.capitalized\n+        self != .knownZero ? \"Explicit known zero\" : rawValue.capitalized\n     }\n \n     var studyExplanation: String {\n",
+        "testAttempts" : [
+
+        ],
+        "testCommand" : {
+          "arguments" : [
+            "test-without-building",
+            "-xctestrun",
+            "/private/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/DerivedData/Build/Products/NavigationStudy_iphonesimulator27.2-arm64.xctestrun",
+            "-destination",
+            "platform=iOS Simulator,id=65B5EEAB-1EBE-4209-8B8B-17F41E95FD2A",
+            "-resultBundlePath",
+            "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf/.mutantkit/Results/mut_f3d452eac2dfb954.xcresult",
+            "-collect-test-diagnostics",
+            "never",
+            "-only-testing:NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment"
+          ],
+          "durationSeconds" : 105.22873401641846,
+          "environmentOverrides" : {
+
+          },
+          "executable" : "/usr/bin/xcodebuild",
+          "exitCode" : 65,
+          "workingDirectory" : "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-known-zero-focus.qUJ665GBm8/Navigation/.mutantkit/sandboxes/sbx_5329196f1d5602f82faf"
+        }
+      },
+      "mutationRef" : {
+        "mutationID" : "mut_f3d452eac2dfb954",
+        "planID" : "plan_4f11b22007f70fcf",
+        "pointDigest" : "sha256:97a8d12a4d3176089533a145a4433ca4382f2ce32b54b79621ae1290ab19c6c9",
+        "workUnitID" : "ddae7e37d5835bad"
+      },
+      "origin" : "fresh",
+      "outcome" : "killedByAssertion",
+      "point" : {
+        "column" : 14,
+        "confidence" : "high",
+        "enclosingDeclaration" : {
+          "path" : [
+            "extension StudyDataExample",
+            "studyTitle"
+          ]
+        },
+        "executionMode" : "isolated",
+        "expectedSyntaxKind" : "binaryOperatorExpr",
+        "file" : "Sources/NavigationUI/StudyFlowView.swift",
+        "id" : "mut_f3d452eac2dfb954",
+        "line" : 270,
+        "occurrenceIndex" : 0,
+        "operatorID" : "swift.core.relational-operator-replacement",
+        "operatorVersion" : 1,
+        "originalText" : "==",
+        "prefixTokenFingerprint" : "03028b4e164b",
+        "replacementText" : "!=",
+        "sourceFileHash" : "sha256:562cf4f63b4bab4a60699205fbf8b2318ce6bdf8141f1366e158b350fbb25412",
+        "suffixTokenFingerprint" : "108bf4b16449",
+        "utf8Range" : {
+          "end" : 15675,
+          "start" : 15673
+        }
+      },
+      "testDurationSeconds" : 106.06770503520966,
+      "testSummary" : {
+        "durationSeconds" : 91.98699998855591,
+        "failed" : 1,
+        "failingTests" : [
+          "NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment()"
+        ],
+        "passed" : 0,
+        "total" : 1
+      },
+      "verificationVersion" : 19
+    }
+  ],
+  "schemaVersion" : 2,
+  "score" : {
+    "excluded" : {
+
+    },
+    "killed" : 2,
+    "noCoverage" : 0,
+    "survived" : 0
+  },
+  "startedAt" : "2026-12-03T14:19:09Z",
+  "toolchain" : {
+    "buildSDKIdentity" : "sdk:iphonesimulator:27.2(24B8118)",
+    "destinationRuntimeIdentity" : "simulator:com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "swiftSyntaxVersion" : "604.0.0",
+    "swiftVersion" : "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "toolCommitSHA" : "1e345263e36e1658adeed6ae919b7f5875a2601b",
+    "toolVersion" : "1.3.2",
+    "xcodeVersion" : "Xcode 27.2"
+  }
+}
