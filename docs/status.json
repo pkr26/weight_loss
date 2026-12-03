@@ -414,7 +414,24 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "work_package_id": "P1-04",
+      "task_id": "P1-04-streaming-json-ingress",
+      "owner": "Codex lead (BACKEND)",
+      "paths": [
+        "backend/supabase/functions/_shared/read_json_body.ts",
+        "backend/supabase/functions/_shared/read_json_body_test.ts",
+        "backend/supabase/functions/_shared/README.md",
+        "docs/tasks/P1-04-streaming-json-ingress.md",
+        "docs/handoffs/P1-04-streaming-json-ingress.md",
+        "evidence/P1-04-streaming-json-ingress/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",

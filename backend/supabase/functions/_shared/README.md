@@ -18,15 +18,19 @@ would lose precision. This parser implements no endpoint or authorization.
 
 The current maximum of 512 KiB applies to the supplied byte array; root depth is
 zero and each object value or array element adds one, with a maximum of 64.
-These are provisional parser limits, not a newly approved endpoint contract. A
-future HTTP adapter must enforce its own limit while reading the stream before
-buffering it; this function cannot undo a caller's earlier allocation.
+These limits are provisional. `readJsonBody` enforces the same byte limit while
+consuming a fresh `Request.body` and then passes the bytes to `parseRawJson`.
+It counts delivered bytes without relying on `Content-Length`. Overflow returns
+413 and cancels the reader. Invalid or unreadable input returns 422. Failures
+contain only `ok` and `status`. Callers supply the safe HTTP error envelope,
+endpoint validation, authorization and request deadlines. Invoke this reader
+before any middleware consumes or buffers the body.
 
 Offline local checks, using the pinned Deno version in the repository lock:
 
 ```sh
-deno check --no-config --cached-only supabase/functions/_shared/raw_json.ts supabase/functions/_shared/raw_json_test.ts
-deno test --no-config --cached-only --no-prompt --allow-read=../Contracts/v1/fixtures/fast-end.json supabase/functions/_shared/raw_json_test.ts
+deno check --no-config --cached-only supabase/functions/_shared/{raw_json,read_json_body}{,_test}.ts
+deno test --no-config --cached-only --no-prompt --allow-read=../Contracts/v1/fixtures/fast-end.json supabase/functions/_shared/{raw_json,read_json_body}_test.ts
 ```
 
 # Verified JWT identity primitive
