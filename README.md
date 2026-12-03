@@ -89,7 +89,7 @@ Deployment targets are iOS 18 and watchOS 11. Newer AI features require runtime 
 Run from the project root:
 
 ```sh
-python3 scripts/validate_plan.py
+make plan-check
 python3 -m unittest discover -s scripts/tests -v
 ```
 
