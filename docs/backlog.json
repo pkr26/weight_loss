@@ -5156,7 +5156,7 @@
         "IOS"
       ],
       "depends_on": [],
-      "state": "in_progress",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [],
       "owned_areas": [
@@ -5253,6 +5253,14 @@
       ],
       "blocker": "O010: The frozen 26-case simulator baseline passed. Independent Release checks cover compact and large displays, contrast, End at all 12 system text sizes, key routes at standard and largest text, and End with Bold Text, Differentiate Without Color and Reduce Motion. Global Add opened a fresh chooser for all 64 directional taps in the four standard and largest simulator configurations. End, Food draft correction and History also passed with verified zero simulator volume, effective Reduce Motion and unavailable haptic playback. Owned keyboard diagnostics verify printable input and Settings restoration. Full Keyboard Access traversal still needs a Device Hub keyboard session. The remaining simulator variants and actual findings from six consenting adults, including accessibility input, are pending. D045 assigns physical checks to P10-03 and D039 assigns exact competitor order to parity review.",
       "component_reviews": [
+        {
+          "task_id": "P0-06-large-display-routes",
+          "scope": "Paired GREEN on a81fd14 for Food cancellation, Meds cancellation and keyboard return, Meds save/removal, and Data Status on a fresh iPhone 18 Pro Max iOS Simulator 27.2 in system Light, normal contrast and largest text. Other accessibility and participant criteria are open.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-06-large-display-routes/independent-review.json",
+          "test_evidence": "evidence/P0-06-large-display-routes/independent-test.json",
+          "handoff": "docs/handoffs/P0-06-large-display-routes.md"
+        },
         {
           "task_id": "P0-06-physical-assistive-input",
           "scope": "Verified the documented platform split and pending Voice and Switch Control ledger. Simulator keyboard testing and the moderated study remain open in P0-06.",

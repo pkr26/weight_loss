@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_0_blocked_after_reviewed_tools_and_synthetic_study_components",
   "active_phase": "P0",
-  "next_action": "Complete the independent four-method Release test on the corrected P0-NAV-12 large-display source. The two affected Meds methods passed local implementation checks. The user confirmed that moderated study participants are not yet available. P0 still needs the remaining simulator accessibility, native and mixed mutation qualification, and development-image license/SBOM triage.",
+  "next_action": "Freeze the refreshed native mutation inputs and verify the current tool and inventory. P0 also needs the remaining simulator accessibility, including a Device Hub Full Keyboard Access session with supported keyboard input, and six consenting adult participants for moderated findings. Complete applicable development-image license and SBOM triage and the complete independently approved mixed mutation gate before starting P1.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -240,7 +240,11 @@
         "evidence/P0-05-postgres-server-dependencies/independent-test.json",
         "evidence/P0-05-browser-projection-refresh/projection.json",
         "evidence/P0-05-browser-projection-refresh/independent-review.json",
-        "evidence/P0-05-browser-projection-refresh/independent-test.json"
+        "evidence/P0-05-browser-projection-refresh/independent-test.json",
+        "evidence/P0-06-large-display-routes/implementation-checks.json",
+        "evidence/P0-06-large-display-routes/independent-review.json",
+        "evidence/P0-06-large-display-routes/independent-test.json",
+        "evidence/P0-06-large-display-routes/independent-summary.json"
       ],
       "reviewer": null
     },
@@ -380,21 +384,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P0-06-large-display-routes",
-      "work_package_id": "P0-06",
-      "owner": "/root",
-      "paths": [
-        "docs/tasks/P0-06-large-display-routes.md",
-        "docs/handoffs/P0-06-large-display-routes.md",
-        "evidence/P0-06-large-display-routes",
-        "docs/status.json",
-        "docs/backlog.json",
-        "Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",
@@ -783,7 +773,8 @@
     "After the frozen planning-validator checkpoint, completed task claims were released and evidence metadata finalized. The exact tested113-input snapshot is archived; no phase gate was passed and complete-phase verification must be refreshed before advancement.",
     "Early continuation2 checkpoint adds fixed study flows and only a three-field UI dismissal receipt. Host43-scenario checks pass; no native process/protection/a11y/participant or production persistence acceptance. P0 OS/Watch requirement is a concrete plan, not prematurely required P9 physical execution.",
     "Current46-scenario host freeze and all136 defaultoperator points pass independent bounded review. Five model/persistence source files unchanged; initial100/136 failed report retained. This cannot pass UI/iOS/participant/source-order/completephase gates.",
-    "The archived Continuation 2 checkpoint predates Xcode restoration and the native simulator execution. Its 134 script tests and 136 host mutation results record that earlier snapshot."
+    "The archived Continuation 2 checkpoint predates Xcode restoration and the native simulator execution. Its 134 script tests and 136 host mutation results record that earlier snapshot.",
+    "December 3 user confirmed that the P0 moderated study has no participants yet. The paired four-route Release result covers large-display synthetic behavior only. The local host cannot post Device Hub keyboard events without separate accessibility access or user-operated keyboard input."
   ],
   "review_summary": {
     "state": "completed_for_documentation",

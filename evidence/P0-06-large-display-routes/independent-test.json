@@ -1,0 +1,50 @@
+{
+  "agent": "/root/ci_tester",
+  "boot_log_sha256": "b8eaaeae4693aff96920d1d1631629f68f5dcc1f438c70ae046aa9c6130a267f",
+  "configuration": "Release",
+  "date": "2026-12-03",
+  "delete_exit": 0,
+  "device": "iPhone 18 Pro Max",
+  "exports": {
+    "evidence/P0-06-large-display-routes/independent-summary.json": "0b018a375723dcd5e0f598e86125494d939e838862fb7b5f18aae595b0eca144",
+    "evidence/P0-06-large-display-routes/independent-tests.json": "73e7e1275a56a3011c356eb3181857d9da3744ad30e90742e1d68f6693f02f2b"
+  },
+  "failed": 0,
+  "methods": {
+    "Data Status interpretation": 270.826,
+    "Food draft cancellation": 166.547,
+    "Meds Cancel and keyboard return": 73.895,
+    "Meds Save and removal": 86.108
+  },
+  "owned_simulator": "B1E78E32-EE25-4198-AD07-D1642A492122",
+  "owned_simulator_removed": true,
+  "passed": 4,
+  "phase_approved": false,
+  "prototype_tree": "227f545dea504690ba97633d1869c6a61d63736f",
+  "raw_result_bundle": "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p0-06-large-display-independent-test.Ijo2pD/large-routes.xcresult",
+  "recorded_by": "/root from the independent agent verdict",
+  "role": "independent tester",
+  "runtime": "iOS 27.2 (24B8117)",
+  "scope": "P0-NAV-12 four synthetic large-display Release routes on iOS Simulator",
+  "settings_after": [
+    "light",
+    "disabled",
+    "accessibility-extra-extra-extra-large"
+  ],
+  "settings_before": [
+    "light",
+    "disabled",
+    "accessibility-extra-extra-extra-large"
+  ],
+  "setup_observation": "Fresh setup reported Data Migration Failed. Effective settings matched before and after. Both app and runner launched and all methods completed without launch retry.",
+  "shutdown_exit": 0,
+  "skipped": 0,
+  "task_id": "P0-06-large-display-routes",
+  "tested_revision": "a81fd14b9b9c82d434495e1e8aa34c6b972bd59c",
+  "verdict": "GREEN",
+  "work_package_id": "P0-06",
+  "xcode_build": "27B52",
+  "xcodebuild_exit": 0,
+  "xcodebuild_log_sha256": "9d420d197c93ef8316191162254ca1a88a1d83cf59d028def82e67f76729fb1e",
+  "xctest_source_sha256": "7c39b36eb37f990e1f619814c243c8bfab75d03c07cc9b34f74046d3c4243ca3"
+}

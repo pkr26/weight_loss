@@ -29,6 +29,16 @@ preceding run before the Meds keyboard gesture was refined.
 · [Save settings](../../evidence/P0-06-large-display-routes/save-run.json)
 · [Cancel settings](../../evidence/P0-06-large-display-routes/cancel-run.json)
 
+Separate code review and testing were green on tested source `a81fd14`. The
+tester ran all four Release methods on a fresh owned simulator with the same
+only-tested configuration. All four passed with zero failures or skips. The
+simulator reported a migration warning during setup. The app and runner
+launched, the configured settings matched before and after, and the tester
+shut down and deleted that simulator.
+[Code review](../../evidence/P0-06-large-display-routes/independent-review.json)
+· [Independent test](../../evidence/P0-06-large-display-routes/independent-test.json)
+· [Independent result](../../evidence/P0-06-large-display-routes/independent-summary.json)
+
 This component changes the native test input fingerprint. Earlier mutation
 runs retain their frozen scope. Current phase admission requires fresh
 qualification on the corrected native test tree. Full Keyboard Access,
