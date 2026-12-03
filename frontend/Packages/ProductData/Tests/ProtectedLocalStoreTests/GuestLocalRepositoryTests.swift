@@ -290,6 +290,48 @@ final class GuestLocalRepositoryTests: XCTestCase {
         }
         withExtendedLifetime(repo) {}
     }
+    func testControlledOwnerReopenRejectsInconsistentRecordsBeforeOpeningLiveStore() async throws {
+        let owner = identity()
+        let source = try location()
+        let repo = try repository(source, owner)
+        let record = try XCTUnwrap(RecordID(rawValue: UUID()))
+        let original = mutation(owner, record: record)
+        _ = try await repo.apply(original)
+        let latestPayload = Data("later synthetic value".utf8)
+        _ = try await repo.apply(mutation(owner, record: record, payload: latestPayload))
+        let database = source.appendingPathComponent("GuestRepository.sqlite")
+
+        let sound = try detachedCopy(from: database, markerSource: source)
+        let opened = try GuestLocalRepository(controlledDirectory: sound, identity: owner,
+                                              mode: .openExisting, protection: .synthetic({ _ in }))
+        let latest = try await opened.read(record)
+        let replay = try await opened.apply(original)
+        XCTAssertEqual(latest?.payload, latestPayload)
+        XCTAssertEqual(replay.status, .alreadyApplied)
+        XCTAssertEqual(replay.revision, 1)
+
+        for sql in ["UPDATE ZREVISIONCLOCK SET ZVALUE = 1", "UPDATE ZRECORD SET ZUPDATEDAT = ZUPDATEDAT + 1",
+                    "DELETE FROM ZRECEIPT WHERE ZRESULTREVISION = 2"] {
+            let candidate = try detachedCopy(from: database, markerSource: source)
+            try tamper(candidate, sql: sql)
+            try RepositoryStorage.integrity(candidate.appendingPathComponent("GuestRepository.sqlite"))
+            let before = try storeFiles(in: candidate)
+            XCTAssertThrowsError(try GuestLocalRepository(controlledDirectory: candidate, identity: owner,
+                                                           mode: .openExisting, protection: .synthetic({ _ in })), sql) {
+                XCTAssertEqual($0 as? GuestRepositoryError, .invalidState)
+            }
+            XCTAssertEqual(try storeFiles(in: candidate), before, sql)
+        }
+    }
+
+    private func storeFiles(in directory: URL) throws -> [String: Data] {
+        var files: [String: Data] = [:]
+        for name in try FileManager.default.contentsOfDirectory(atPath: directory.path) {
+            files[name] = try Data(contentsOf: directory.appendingPathComponent(name))
+        }
+        return files
+    }
+
     func testV2ReceiptSchemaHasNoHistoricalPayloadOrTime() async throws {
         let owner = identity(); let source = try location(); let repo = try repository(source, owner)
         let record = RecordID(rawValue: UUID())!

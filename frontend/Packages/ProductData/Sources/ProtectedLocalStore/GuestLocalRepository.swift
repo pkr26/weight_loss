@@ -106,7 +106,8 @@ public actor GuestLocalRepository {
     init(controlledDirectory folder: URL, identity: GuestWorkspaceIdentity,
          mode: GuestRepositoryOpenMode, protection: RepositoryProtection) throws {
         container = try RepositoryStorage.open(folder: folder, identity: identity, mode: mode,
-                                               protection: protection, allowsSave: true)
+                                               protection: protection, allowsSave: true,
+                                               validateRecordsBeforeOpen: true)
         self.identity = identity; directory = folder; self.protection = protection
     }
 
@@ -362,7 +363,8 @@ enum RepositoryStorage {
         Data("guest-local-repository:2\nworkspace:\(identity.workspaceID.rawValue.uuidString.lowercased())\ndevice:\(identity.deviceID.rawValue.uuidString.lowercased())\n".utf8)
     }
     static func open(folder: URL, identity: GuestWorkspaceIdentity, mode: GuestRepositoryOpenMode,
-                     protection: RepositoryProtection, allowsSave: Bool) throws -> ModelContainer {
+                     protection: RepositoryProtection, allowsSave: Bool,
+                     validateRecordsBeforeOpen: Bool = false) throws -> ModelContainer {
         var lock: Int32 = -1
         var retained = false
         defer { if lock >= 0 && !retained { _ = flock(lock, LOCK_UN); _ = Darwin.close(lock) } }
@@ -402,7 +404,8 @@ enum RepositoryStorage {
                 guard (try FileManager.default.attributesOfItem(atPath: store.path)[.size] as? NSNumber)?.uint64Value ?? 0 > 0 else {
                     throw GuestRepositoryError.invalidState
                 }
-                try preflight(folder: folder, protection: protection)
+                try preflight(folder: folder, protection: protection,
+                              validateRecordsFor: validateRecordsBeforeOpen ? identity : nil)
             }
             let before = try names(folder)
             let schema = Schema(versionedSchema: GuestRepositorySchemaV2.self)
@@ -524,7 +527,8 @@ enum RepositoryStorage {
         guard current.isSubset(of: allowed) else { throw GuestRepositoryError.invalidState }
         if let failure { throw failure }
     }
-    static func preflight(folder: URL, protection: RepositoryProtection) throws {
+    private static func preflight(folder: URL, protection: RepositoryProtection,
+                                  validateRecordsFor identity: GuestWorkspaceIdentity?) throws {
         let parent = folder.deletingLastPathComponent()
         let stagingRoot = parent.appendingPathComponent("GuestRepositoryPreflightV2", isDirectory: true)
         var info = stat()
@@ -567,11 +571,30 @@ enum RepositoryStorage {
                 throw GuestRepositoryError.unsupportedVersion
             }
             try integrity(copyURL)
+            if let identity {
+                try checkScratch(scratch, allowed: copyNames, before: copiedBefore, protection: protection)
+                let context = try readOnlySnapshotContext(at: copyURL, schema: schema)
+                try GuestLocalRepository.validateRecoveryCandidate(context, identity: identity)
+            }
             outcome = .success(())
         } catch { outcome = .failure(error) }
         try checkScratch(reference, allowed: referenceNames, before: refBefore, protection: protection)
         try checkScratch(scratch, allowed: copyNames, before: copiedBefore, protection: protection)
         try outcome.get()
+    }
+    static func readOnlySnapshotContext(at url: URL, schema: Schema,
+                                        invalidConfiguration: any Error = GuestRepositoryError.invalidState) throws -> ModelContext {
+        let config = ModelConfiguration("GuestLocalRepositoryV2", schema: schema, url: url,
+                                        allowsSave: false, cloudKitDatabase: .none)
+        guard config.url.standardizedFileURL == url.standardizedFileURL,
+              config.groupAppContainerIdentifier == nil, config.cloudKitContainerIdentifier == nil else {
+            throw invalidConfiguration
+        }
+        let container = try ModelContainer(for: schema, configurations: [config])
+        RepositoryLifetime.retain(container)
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        return context
     }
     static func copyProtected(_ source: URL, to destination: URL, protection: RepositoryProtection) throws {
         try verifyItem(source, directory: false, protection: protection)

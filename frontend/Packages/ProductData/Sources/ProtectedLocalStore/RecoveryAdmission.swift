@@ -397,19 +397,12 @@ public struct RecoveryAdmission: Sendable {
             }
             try RepositoryStorage.integrity(copy.appendingPathComponent("snapshot.sqlite"))
             try RepositoryStorage.checkScratch(copy, allowed: RepositoryStorage.copyNames, before: beforeCopy, protection: protection)
-            let snapshotURL = copy.appendingPathComponent("snapshot.sqlite")
-            let snapshotConfig = ModelConfiguration("GuestLocalRepositoryV2", schema: schema, url: snapshotURL,
-                                                    allowsSave: false, cloudKitDatabase: .none)
-            guard snapshotConfig.url.standardizedFileURL == snapshotURL.standardizedFileURL,
-                  snapshotConfig.groupAppContainerIdentifier == nil, snapshotConfig.cloudKitContainerIdentifier == nil else {
-                throw RecoveryAdmissionError.invalidState
-            }
             // Only the protected copy is opened. Keep its framework resources
             // and the stage lease alive together until this process exits.
-            let snapshotContainer = try ModelContainer(for: schema, configurations: [snapshotConfig])
-            RepositoryLifetime.retain(snapshotContainer)
-            let context = ModelContext(snapshotContainer)
-            context.autosaveEnabled = false
+            let context = try RepositoryStorage.readOnlySnapshotContext(
+                at: copy.appendingPathComponent("snapshot.sqlite"), schema: schema,
+                invalidConfiguration: RecoveryAdmissionError.invalidState
+            )
             do { try GuestLocalRepository.validateRecoveryCandidate(context, identity: identity) }
             catch {
                 #if DEBUG
