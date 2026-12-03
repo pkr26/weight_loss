@@ -1,0 +1,25 @@
+{
+  "commands": [
+    "/usr/bin/make -n",
+    "/usr/bin/make plan-check",
+    "/usr/bin/make plan-check after incrementing verified requirement count in the disposable archive"
+  ],
+  "default_target": "foundation-check",
+  "diagnostic": "Status verified requirement count differs from backlog",
+  "disposable_field_changed": "implementation_verified_requirements",
+  "fresh_git_archive": true,
+  "logs": {
+    "default-make.log": "364a6b9fb4374ef604d0159415ee110768afada93af9b557b7eceaa2bcae0455",
+    "negative.log": "6e507e84bff597781fcd85288e1abed0aee02774329a5fc08b8365d5c35bbf76",
+    "positive.log": "135157500f72c004f95ecf692686371ca1a527db1051674c300c23037c500ce2",
+    "workspace-after.sha256": "d72839545ddf53d1ba11239f23faceb4a8ae1f518c88b06e64dc8d7c60d31234",
+    "workspace-before.sha256": "d72839545ddf53d1ba11239f23faceb4a8ae1f518c88b06e64dc8d7c60d31234"
+  },
+  "negative_exit": 2,
+  "phase_flags_unchanged": true,
+  "positive_exit": 0,
+  "revision": "59cad2f7fc167adafb811ba198f0948555bd8792",
+  "role": "independent tester",
+  "verdict": "GREEN",
+  "workspace_status_backlog_and_mutation_approval_unchanged": true
+}

@@ -6009,7 +6009,11 @@
         "evidence/P1-06-generate-entrypoint/implementation-checks.json",
         "evidence/P1-06-generate-entrypoint/independent-review.json",
         "evidence/P1-06-generate-entrypoint/independent-test.json",
-        "evidence/P1-06-generate-entrypoint/independent-receipt.json"
+        "evidence/P1-06-generate-entrypoint/independent-receipt.json",
+        "evidence/P1-06-plan-check-entrypoint/implementation-checks.json",
+        "evidence/P1-06-plan-check-entrypoint/independent-review.json",
+        "evidence/P1-06-plan-check-entrypoint/independent-test.json",
+        "evidence/P1-06-plan-check-entrypoint/independent-receipt.json"
       ],
       "handoff": null,
       "qa_case_ids": [],
@@ -6030,7 +6034,7 @@
         "SEC-033",
         "SEC-034"
       ],
-      "blocker": "Offline foundation checks and pinned native project generation have passed bounded independent review and testing. Remaining entrypoints, full CI, database integration and P1 mutation qualification remain open, along with package dependencies.",
+      "blocker": "Offline foundation checks, pinned native project generation and the plan-check entrypoint passed bounded independent checks. Remaining entrypoints, full CI, database integration, complete P1 mutation qualification and package dependencies remain open.",
       "component_reviews": [
         {
           "task_id": "P1-06-foundation-check-entrypoint",
@@ -6053,6 +6057,14 @@
           "review_evidence": "evidence/P1-06-generate-entrypoint/independent-review.json",
           "test_evidence": "evidence/P1-06-generate-entrypoint/independent-test.json",
           "handoff": "docs/handoffs/P1-06-generate-entrypoint.md"
+        },
+        {
+          "task_id": "P1-06-plan-check-entrypoint",
+          "scope": "Local structural plan-check Make entrypoint, paired GREEN on 59cad2f. Exact fresh archive validated and a synthetic count mismatch failed as intended.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-06-plan-check-entrypoint/independent-review.json",
+          "test_evidence": "evidence/P1-06-plan-check-entrypoint/independent-test.json",
+          "handoff": "docs/handoffs/P1-06-plan-check-entrypoint.md"
         }
       ]
     },

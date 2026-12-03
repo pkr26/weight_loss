@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
   "active_phase": "P1",
-  "next_action": "Add the standard P1-06 plan-check entrypoint. The P1-05 guest privacy availability screen passed paired review and simulator testing. Full P0 and P1 acceptance remain open.",
+  "next_action": "Continue bounded P1 foundation development under D046. Shared Food draft routing, guest privacy availability and the Make plan-check entrypoint passed paired review and testing. Actual moderated findings, remaining P0 simulator and license evidence and the complete mutation report are still required for P0 acceptance. P1 acceptance remains gated.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -284,7 +284,11 @@
         "evidence/P1-05-guest-privacy-availability/implementation-checks.json",
         "evidence/P1-05-guest-privacy-availability/independent-review.json",
         "evidence/P1-05-guest-privacy-availability/independent-test.json",
-        "evidence/P1-05-guest-privacy-availability/independent-receipt.json"
+        "evidence/P1-05-guest-privacy-availability/independent-receipt.json",
+        "evidence/P1-06-plan-check-entrypoint/implementation-checks.json",
+        "evidence/P1-06-plan-check-entrypoint/independent-review.json",
+        "evidence/P1-06-plan-check-entrypoint/independent-test.json",
+        "evidence/P1-06-plan-check-entrypoint/independent-receipt.json"
       ],
       "reviewer": null
     },
@@ -410,23 +414,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P1-06-plan-check-entrypoint",
-      "work_package_id": "P1-06",
-      "owner": "/root",
-      "paths": [
-        "Makefile",
-        "README.md",
-        "docs/tasks/P1-06-plan-check-entrypoint.md",
-        "docs/handoffs/P1-06-plan-check-entrypoint.md",
-        "evidence/P1-06-plan-check-entrypoint",
-        "docs/backlog.json",
-        "docs/status.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",
