@@ -1,0 +1,220 @@
+{
+  "doctor_report": {
+    "passed": true,
+    "schema_version": 1,
+    "scope": "toolchain_only",
+    "tools": [
+      {
+        "command": [
+          "/usr/bin/printenv",
+          "ImageVersion"
+        ],
+        "exit_code": 0,
+        "expected": "20261123.0387.2",
+        "id": "runner_image",
+        "output": "20261123.0387.2",
+        "state": "passed"
+      },
+      {
+        "command": [
+          "/usr/bin/uname",
+          "-m"
+        ],
+        "exit_code": 0,
+        "expected": "arm64",
+        "id": "architecture",
+        "output": "arm64",
+        "state": "passed"
+      },
+      {
+        "command": [
+          "/usr/bin/printenv",
+          "DEVELOPER_DIR"
+        ],
+        "exit_code": 0,
+        "expected": "/Applications/Xcode_27.2.app/Contents/Developer",
+        "id": "developer_directory",
+        "output": "/Applications/Xcode_27.2.app/Contents/Developer",
+        "state": "passed"
+      },
+      {
+        "command": [
+          "/usr/bin/xcodebuild",
+          "-version"
+        ],
+        "exit_code": 0,
+        "expected": "Xcode 27.2\nBuild version 27B52",
+        "id": "xcode",
+        "output": "Xcode 27.2\nBuild version 27B52",
+        "state": "passed"
+      },
+      {
+        "command": [
+          "/usr/bin/xcrun",
+          "--sdk",
+          "iphoneos",
+          "--show-sdk-version"
+        ],
+        "exit_code": 0,
+        "expected": "27.2",
+        "id": "iphoneos_sdk",
+        "output": "27.2",
+        "state": "passed"
+      },
+      {
+        "command": [
+          "/usr/bin/xcrun",
+          "--sdk",
+          "iphonesimulator",
+          "--show-sdk-version"
+        ],
+        "exit_code": 0,
+        "expected": "27.2",
+        "id": "iphonesimulator_sdk",
+        "output": "27.2",
+        "state": "passed"
+      },
+      {
+        "command": [
+          "/usr/bin/xcrun",
+          "--sdk",
+          "watchos",
+          "--show-sdk-version"
+        ],
+        "exit_code": 0,
+        "expected": "27.2",
+        "id": "watchos_sdk",
+        "output": "27.2",
+        "state": "passed"
+      },
+      {
+        "command": [
+          "/usr/bin/xcrun",
+          "--sdk",
+          "watchsimulator",
+          "--show-sdk-version"
+        ],
+        "exit_code": 0,
+        "expected": "27.2",
+        "id": "watchsimulator_sdk",
+        "output": "27.2",
+        "state": "passed"
+      }
+    ],
+    "unresolved_locks": []
+  },
+  "host_scenarios": {
+    "assertions": 80644,
+    "failures": 0,
+    "passed": 46
+  },
+  "job": {
+    "completed_at": "2026-12-03T11:48:26Z",
+    "conclusion": "success",
+    "head_sha": "cc081172f5f42f53cc714714cb106737478b460a",
+    "html_url": "https://github.com/pkr26/weight_loss/actions/runs/47099035302/job/144227618840",
+    "id": 144227618840,
+    "labels": [
+      "xcode-27"
+    ],
+    "run_id": 47099035302,
+    "runner_group_name": "GitHub Actions",
+    "started_at": "2026-12-03T11:45:51Z",
+    "status": "completed",
+    "steps": [
+      {
+        "completed_at": "2026-12-03T11:45:52Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-12-03T11:45:52Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T11:46:01Z",
+        "conclusion": "success",
+        "name": "Check out the selected revision",
+        "number": 2,
+        "started_at": "2026-12-03T11:45:52Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T11:46:25Z",
+        "conclusion": "success",
+        "name": "Verify the image, Xcode and SDKs",
+        "number": 3,
+        "started_at": "2026-12-03T11:46:01Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T11:47:15Z",
+        "conclusion": "success",
+        "name": "Run the synthetic Swift host checks",
+        "number": 4,
+        "started_at": "2026-12-03T11:46:25Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T11:48:14Z",
+        "conclusion": "success",
+        "name": "Build synthetic iOS study and test target",
+        "number": 5,
+        "started_at": "2026-12-03T11:47:15Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T11:48:17Z",
+        "conclusion": "success",
+        "name": "Post Check out the selected revision",
+        "number": 10,
+        "started_at": "2026-12-03T11:48:14Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-12-03T11:48:23Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 11,
+        "started_at": "2026-12-03T11:48:17Z",
+        "status": "completed"
+      }
+    ]
+  },
+  "job_api_url": "https://api.github.com/repos/pkr26/weight_loss/actions/jobs/144227618840",
+  "log_retrieval": "gh run view 47099035302 --repo pkr26/weight_loss --job 144227618840 --log",
+  "log_sha256": "ee4a3178957b5e6d4409c169f31f2d50ac4def7a6d38eb1c04b1028f5bf55f4c",
+  "native_build": {
+    "command": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -project Prototypes/Navigation/NavigationStudy.xcodeproj -scheme NavigationStudy -destination \"generic/platform=iOS Simulator\" -derivedDataPath /Users/runner/work/_temp/p0-navigation-native CODE_SIGNING_ALLOWED=NO build-for-testing",
+    "products": [
+      "NavigationStudy.app",
+      "NavigationStudyUITests.xctest"
+    ],
+    "result": "** TEST BUILD SUCCEEDED **",
+    "simulator_ui_tests_executed": false
+  },
+  "observed_setup_image": "20261123.0387.2",
+  "observed_setup_macos_build": "26A434",
+  "phase_advanced": false,
+  "phase_score": null,
+  "pinned_guard_sha256": "610b3b02abc723ca62a8e386cefc2ff67f225958ba8a2fc28eaafb09d3002e44",
+  "pinned_workflow_sha256": "d51310ad30b7f9467afe502ac23a26cd904604bf5219d8b3565ddfec9ef7e1ad",
+  "prototype_git_tree": "7c6791f3429e0479864e9ceeef2e2b0abd66302d",
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-03T11:45:44Z",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "head_sha": "cc081172f5f42f53cc714714cb106737478b460a",
+    "html_url": "https://github.com/pkr26/weight_loss/actions/runs/47099035302",
+    "id": 47099035302,
+    "path": ".github/workflows/p0-apple-toolchain.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-03T11:48:27Z",
+    "workflow_id": 438350457
+  },
+  "run_api_url": "https://api.github.com/repos/pkr26/weight_loss/actions/runs/47099035302",
+  "schema_version": 1,
+  "scope": "D022 selected hosted Apple environment, synthetic Swift checks and unsigned app and test-target compilation",
+  "verified_product_requirements": 0
+}

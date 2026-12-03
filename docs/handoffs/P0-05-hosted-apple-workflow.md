@@ -13,8 +13,14 @@ guard rejected the expected hosted image and developer-directory differences
 and matched the installed Xcode and four SDKs.
 [Independent local results](../../evidence/P0-05-hosted-apple-workflow/local-workflow-verification.json)
 
-The manual workflow is registered on public `main`. The December 3 read
-returned no run history. The separate public environment assessment binds the provider's
+The December 3 authorized workflow run on public `main` passed. The runner
+setup and Doctor both reported image `20261123.0387.2`. All eight Doctor probes
+and 46 synthetic host scenarios passed. The job built the unsigned iOS
+Simulator app and UI test target with `build-for-testing` on `cc08117`.
+[Hosted job](https://github.com/pkr26/weight_loss/actions/runs/47099035302/job/144227618840)
+· [Run receipt](../../evidence/P0-05-public-apple-ci/project-hosted-run-47099035302.json)
+
+The separate public environment assessment binds the provider's
 deployment history, image inventory and successful native job records
 after full rollout. It preserves the rejected mixed-rollout candidate,
 exact-image inference and anonymous log-access limits. The P1
@@ -22,9 +28,8 @@ production CI and app build retain their own scope.
 [Public environment assessment](../../evidence/P0-05-public-apple-ci/README.md)
 
 On December 1, authenticated reads found zero registered workflows and the
-qualification path returned HTTP 404. The December 3 replay supersedes that
-registration observation. D022 requires evidence for the selected CI image,
-toolchain availability and compatibility. A run of the registered workflow
-would independently observe the exact image and SDKs. Equivalent evidence can
-also come from a verifiable execution of the selected environment.
+qualification path returned HTTP 404. A December 3 read found the registered
+workflow before its first execution. The qualification run covers the P0
+development environment and build. Simulator UI execution, mutation acceptance
+and the P1-06 production CI checks remain in their owning packages.
 [Registration observation](../../evidence/P0-05-public-apple-ci/replay-2026-12-03.json)

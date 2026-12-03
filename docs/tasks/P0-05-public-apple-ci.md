@@ -23,9 +23,10 @@ for its remaining package and mutation requirements.
 Obtain separate independent code review and testing on the same revision.
 Reproduce public source facts, pinned source hashes, doctor guards and the
 remaining phase barrier from a clean checkout. Use read-only retrieval for
-the public evidence. Project workflow dispatches and remote repository changes
-are outside this component. The prior reference-machine captures and the rejected
-candidate retain their original scope. There are no product requirement IDs
-or data migrations in this component.
+the public evidence. The user authorized one run of the registered project
+qualification workflow on public `main` on December 3. Bind that job and
+its checks to the tracked workflow and guard revision. The prior reference
+captures and rejected candidate retain their original scope. There are no
+product requirement IDs or data migrations in this component.
 [Toolchain contract](../architecture.md#2-toolchain-and-dependency-lock-at-p0) ·
 [Scope reconciliation](../phase-execution.md#qualifying-the-whole-phase)

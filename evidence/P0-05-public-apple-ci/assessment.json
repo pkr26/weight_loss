@@ -3,13 +3,14 @@
     "The commit-pinned inventory and digest-checked provider release asset identify the exact image, Xcode build, developer path and four SDK versions.",
     "All nine published deployed observations in the November 28 to December 2 window report the same base label, covering both native jobs. The provider inventory associates that base label with the exact image suffix.",
     "The successful official PasoFi iOS job verifies exact Xcode 27.2 build 27B52 and both iOS SDK versions before a checked native archive and export.",
-    "Successful official Pairpane native job selects Xcode27.2; a same-run public release artifact corroborates Xcode27B52 and host26A434."
+    "Successful official Pairpane native job selects Xcode27.2; a same-run public release artifact corroborates Xcode27B52 and host26A434.",
+    "The project qualification run on public main directly reports the pinned ImageVersion in setup and Doctor, passes eight hosted toolchain probes and builds the unsigned synthetic app and UI test target."
   ],
   "future_environment_guard": "config/toolchain.P0-apple-ci.json",
   "independent_attribution_limits": [
     "Exact per-job ImageVersion is inferred from official deployment chronology and hosted runner label. The badge reports only the base version and anonymous setup log requests returned HTTP 403.",
     "Anonymous raw job logs were unavailable; the old mixed-rollout candidate is insufficient and retained with its independent RED.",
-    "Third-party native jobs verify environment compatibility. This project hosted application build remains pending at P1-06.",
+    "Third-party jobs provide supporting evidence. The project qualification run directly verifies the selected hosted environment and builds the synthetic study. The P1-06 production CI is still due.",
     "PasoFi verifies the iOS simulator SDK but does not execute a simulator test. Watch SDK inventory does not prove Watch runtime execution.",
     "Pairpane artifact digest matches advertised metadata; it is not an independently verified publisher signature and build metadata alone does not uniquely identify an image.",
     "All physical-device execution remains pending at P10-03."
@@ -28,6 +29,7 @@
   "phase_advanced": false,
   "phase_scope_complete": false,
   "phase_score": null,
+  "project_hosted_run": "project-hosted-run-47099035302.json",
   "proposed_result": "environment_availability_and_native_compatibility_sufficient",
   "rejected_candidate_test": {
     "reason": "Mixed rollout at job execution leaves exact job image unverified.",

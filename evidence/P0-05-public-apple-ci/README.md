@@ -1,5 +1,13 @@
 # Public Apple CI environment evidence
 
+The project's manual qualification run on December 3 directly observed image
+`20261123.0387.2` and passed all eight hosted Doctor probes. It passed 46
+synthetic Swift host scenarios with 80,644 assertions and built the unsigned
+iOS Simulator app and UI test target. The run used `main` at `cc08117` and
+did not execute UI tests. The public-source replay below remains supporting
+evidence. [Project run](https://github.com/pkr26/weight_loss/actions/runs/47099035302)
+· [Run receipt](project-hosted-run-47099035302.json)
+
 The provider's commit-pinned ARM64 inventory identifies image `20261123.0387.2`,
 macOS build `26A434`, Xcode `27.2` build `27B52`, the explicit developer
 directory and all four Apple SDK versions. The provider release inventory
@@ -38,9 +46,9 @@ The assessment covers P0 environment availability and native compatibility.
 This project's hosted application build remains due at P1-06. Watch SDK
 availability is inventory evidence. Watch runtime execution, physical-device
 checks and known provider runtime limitations retain their owning gates.
-Future project jobs use the exact image and Xcode guard to detect drift. On
-December 3, the project's manual qualification workflow was registered on
-GitHub with no run history.
+Future project jobs use the exact image and Xcode guard to detect drift. The
+December 3 replay observed the registration before the project run. The
+original [December 2 verification](verification.json) also predates that run.
 [Assessment and limits](assessment.json) ·
 [Existing guard](../../config/toolchain.P0-apple-ci.json) ·
 [Provider runtime issue](https://github.com/actions/runner-images/issues/14946)
