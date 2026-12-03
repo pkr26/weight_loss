@@ -29,7 +29,7 @@ public struct Instant: Hashable, Comparable, Sendable, Codable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let text = try container.decode(String.self)
-        guard let milliseconds = Self.parse(text),
+        guard let milliseconds = Self.parseWireValue(text),
               let value = Instant(millisecondsSince1970: milliseconds) else {
             throw DecodingError.dataCorruptedError(
                 in: container,
@@ -44,7 +44,7 @@ public struct Instant: Hashable, Comparable, Sendable, Codable {
         try container.encode(wireValue)
     }
 
-    private var wireValue: String {
+    var wireValue: String {
         let dayMilliseconds: Int64 = 86_400_000
         // Swift division truncates toward zero, so adjust negative remainders.
         var days = millisecondsSince1970 / dayMilliseconds
@@ -62,7 +62,7 @@ public struct Instant: Hashable, Comparable, Sendable, Codable {
             + "\(Self.pad(hour, 2)):\(Self.pad(minute, 2)):\(Self.pad(second, 2)).\(Self.pad(millisecond, 3))Z"
     }
 
-    private static func parse(_ text: String) -> Int64? {
+    static func parseWireValue(_ text: String) -> Int64? {
         let bytes = Array(text.utf8)
         guard bytes.count == 24,
               bytes[4] == 45, bytes[7] == 45, bytes[10] == 84,
