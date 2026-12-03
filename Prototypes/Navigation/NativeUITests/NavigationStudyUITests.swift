@@ -483,20 +483,7 @@ final class NavigationStudyUITests: XCTestCase {
         let wrong = "Choose what happens to the retained synthetic Meds draft before mode removal. Nothing is saved to a health record or disk."
         XCTAssertTrue(review.staticTexts[expected].waitForExistence(timeout: 5), "Food draft review must explain the food draft and storage boundary")
         XCTAssertFalse(review.staticTexts[wrong].exists, "Food draft review must not present Meds-specific copy")
-        let cancel = review.buttons["Cancel"]
-        let actions = review.scrollViews.containing(.button, identifier: "Cancel").firstMatch
-        // At the largest size, the system alert scrolls its text and actions separately.
-        if actions.exists {
-            for _ in 0 ..< 8 {
-                if cancel.isHittable { break }
-                actions.swipeUp()
-            }
-        }
-        guard cancel.isHittable else {
-            try reportUnavailable(cancel, in: app)
-            return
-        }
-        cancel.tap()
+        try tapDraftReviewAction("Cancel", in: review, app: app)
         XCTAssertTrue(review.waitForNonExistence(timeout: 5), "Cancel must close the Food draft review")
         XCTAssertEqual(field.value as? String, "synthetic food draft")
         try tap(app.buttons["editor.endSample"], in: app)
@@ -526,7 +513,7 @@ final class NavigationStudyUITests: XCTestCase {
         field.typeText(original)
         XCTAssertEqual(field.value as? String, original)
         let review = try requestMedicationRemoval(app)
-        try tap(review.buttons["Cancel"].firstMatch, in: app)
+        try tapDraftReviewAction("Cancel", in: review, app: app)
         XCTAssertTrue(review.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
         app.typeText(" 902")
@@ -544,7 +531,7 @@ final class NavigationStudyUITests: XCTestCase {
         field.typeText(sample)
         XCTAssertEqual(field.value as? String, sample)
         let review = try requestMedicationRemoval(app)
-        try tap(review.buttons["Save for study session only"].firstMatch, in: app)
+        try tapDraftReviewAction("Save for study session only", in: review, app: app)
         XCTAssertTrue(review.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["Meds"].waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
@@ -940,6 +927,27 @@ final class NavigationStudyUITests: XCTestCase {
         try tap(disclosure(app, id: "editor.modeSettings", title: "Settings · optional Meds mode"), in: app)
         try tapMedicationMode(in: app)
         return app.alerts["Resolve synthetic Meds draft"].firstMatch
+    }
+
+    private func tapDraftReviewAction(_ label: String, in review: XCUIElement, app: XCUIApplication) throws {
+        let action = review.buttons[label].firstMatch
+        guard action.waitForExistence(timeout: 5) else {
+            try reportUnavailable(action, in: app)
+            return
+        }
+        // At the largest size, the system alert scrolls its text and actions separately.
+        let actions = review.scrollViews.containing(.button, identifier: label).firstMatch
+        if actions.exists {
+            for _ in 0 ..< 8 {
+                if !action.frame.isEmpty, action.isHittable { break }
+                actions.swipeUp()
+            }
+        }
+        guard !action.frame.isEmpty, action.isHittable else {
+            try reportUnavailable(action, in: app)
+            return
+        }
+        action.tap()
     }
 
     private func tapMedicationMode(in app: XCUIApplication) throws {

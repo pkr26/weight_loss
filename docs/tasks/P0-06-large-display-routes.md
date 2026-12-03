@@ -42,3 +42,8 @@ dismissal. Use synthetic text ending in digits to avoid exercising system
 word completion. Assert the exact input before dismissal and again after
 reopening the saved draft. Use the same deliberate text fixture pattern for
 the Cancel and keyboard-return check.
+
+On the corrected build the Meds Cancel case reached the alert. The generic
+gesture scrolled the message instead of the separately scrollable actions.
+Reuse the existing Food alert action selection for both draft types and still
+require the named action to be hittable before tapping.
