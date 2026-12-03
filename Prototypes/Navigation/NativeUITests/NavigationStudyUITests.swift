@@ -722,7 +722,7 @@ final class NavigationStudyUITests: XCTestCase {
         try expectLabel(explanation, contains: "explicitly recorded synthetic count of 0", in: app)
         try selectMenu(app, control: choice, option: "Pending")
         try expectLabel(explanation, contains: "Queued does not mean acknowledged", in: app)
-        try tap(app.buttons["Explain this example's recovery route"], in: app)
+        try tap(app.buttons["Explain this example's recovery route"], in: app, requireScrollInterior: true)
         try expectLabel(node(app, "study.status.recovery"), contains: "does not deliver it or manufacture acknowledgment", in: app)
         try expectLabel(explanation, contains: "Queued does not mean acknowledged", in: app)
         try selectMenu(app, control: choice, option: "Acknowledged")

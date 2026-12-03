@@ -47,3 +47,8 @@ On the corrected build the Meds Cancel case reached the alert. The generic
 gesture scrolled the message instead of the separately scrollable actions.
 Reuse the existing Food alert action selection for both draft types and still
 require the named action to be hittable before tapping.
+
+The retest reached the Pending explanation and then missed the recovery
+button in scrollable content. Apply the same unobstructed viewport check
+used for the adjacent picker before tapping recovery. Keep the existing
+recovery and acknowledgment assertions.
