@@ -10,6 +10,8 @@
     "LZ4": {
       "candidate_inputs": [
         {
+          "archive_acquisition_url": "https://codeload.github.com/lz4/lz4/tar.gz/ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+          "archive_root": "lz4-ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
           "archive_sha256": "eb1a93e934d4fd29df6e2061ba0bf447568561764d758f4a5662c0e29370ffa9",
           "declared_urls": [
             "https://github.com/lz4/lz4/archive/v1.10.0.tar.gz"
@@ -26,9 +28,7 @@
           "recipe": "/nix/store/9d795iz1agsbdl0w9b20qbpw2305cbms-source.drv",
           "recipe_sha256": "2a8c9a8a229e0c6a6c45caff1e39044ec95e3ffc09bd56bd9fbe380efcf84887",
           "source": "/nix/store/xng82y87ix0dp9hzv64wjf44nff4ah4i-source",
-          "source_sha256": "fdd1b59f9f52281684060ef6a405a5b40b55989d9c5f19451613fe925ae44e8b",
-          "upstream": "lz4/lz4",
-          "upstream_revision": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0"
+          "source_sha256": "fdd1b59f9f52281684060ef6a405a5b40b55989d9c5f19451613fe925ae44e8b"
         },
         {
           "declared_urls": [
@@ -51,6 +51,8 @@
     "PAM": {
       "candidate_inputs": [
         {
+          "archive_acquisition_url": "https://codeload.github.com/linux-pam/linux-pam/tar.gz/693c4f75b10b25e09f70fe0b22f41bdcf9a48968",
+          "archive_root": "linux-pam-693c4f75b10b25e09f70fe0b22f41bdcf9a48968",
           "archive_sha256": "ef4ff7be2b158a06b2961eea610c81bb6fff6b0a9c0826f880bd1a632e876b55",
           "declared_urls": [
             "https://github.com/linux-pam/linux-pam/archive/refs/tags/v1.7.1.tar.gz"
@@ -63,9 +65,7 @@
           "recipe": "/nix/store/02lyfg8p7gbns44m1cwiz8jfzy3ywwiw-source.drv",
           "recipe_sha256": "b211f5a332520ab845a834c70fd9d372558034d4eed710e2598361e5207248d9",
           "source": "/nix/store/zhd9pj32qc8ayji7fk52jixmir385jqj-source",
-          "source_sha256": "90035cc3189f433dad60f4ab4814858983539b9d46af5d0bff3ae80aa9bc6474",
-          "upstream": "linux-pam/linux-pam",
-          "upstream_revision": "693c4f75b10b25e09f70fe0b22f41bdcf9a48968"
+          "source_sha256": "90035cc3189f433dad60f4ab4814858983539b9d46af5d0bff3ae80aa9bc6474"
         }
       ],
       "candidate_recipe": "/nix/store/d82aiwv9lqc0k1a6swdwp43ql4z4d8dm-linux-pam-1.7.1.drv",
@@ -76,6 +76,10 @@
       "registered_nar_hash": "sha256:108f39de82866cdc31ceefa5c325b4df099462d32f63100c1bf9a4e96e59226d",
       "store_output": "/nix/store/p711vqjvd78jz7q6ryzdp5jnnnb48s6j-linux-pam-1.7.1"
     }
+  },
+  "prior_receipts": {
+    "P0-05-postgres-refreshed-owner-index/verification.json": "25cd22fcda09c901c8584a11d94fd4e9368d9341df9033e555118d8a9a890670",
+    "P0-05-postgres-server-dependencies/dependencies.json": "5434d79aeccb194e283eadd106326e9672c141e563bb8dc5c6bbfaf8c6f20296"
   },
   "scope": "candidate source and notice associations"
 }

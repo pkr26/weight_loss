@@ -14,10 +14,16 @@ import tarfile
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
+if not __debug__:
+    raise RuntimeError("Run notice verification without Python optimization.")
+
 SCOPE = Path(__file__).resolve().parent
 EVIDENCE = SCOPE.parent
 RAW = SCOPE / "raw"
 STORE = "/nix/store/"
+SERVER_RECEIPT = "P0-05-postgres-server-dependencies/dependencies.json"
+SERVER_RECEIPT_SHA256 = "5434d79aeccb194e283eadd106326e9672c141e563bb8dc5c6bbfaf8c6f20296"
+OWNER_RECEIPT = "P0-05-postgres-refreshed-owner-index/verification.json"
 CACHE = runpy.run_path(str(EVIDENCE / "P0-05-postgres-cached-recipes/verify.py"))
 RECURSIVE = runpy.run_path(str(EVIDENCE / "P0-05-postgres-recursive-source-notices/verify.py"))
 NAR_TOOLS = runpy.run_path(str(EVIDENCE / "P0-05-postgres-nar-content/verify.py"))
@@ -25,8 +31,18 @@ ATTRIBUTES = runpy.run_path(str(EVIDENCE / "P0-05-postgres-nix-source-coordinate
 PUBLIC_KEY = Ed25519PublicKey.from_public_bytes(base64.b64decode(CACHE["CACHE_PUBLIC_KEY"]))
 
 OWNERS = {
-    "PAM": ("0a7770b9f1e3267d", "linux-pam/linux-pam", "693c4f75b10b25e09f70fe0b22f41bdcf9a48968", "libpam.so.0"),
-    "LZ4": ("8ae522a13a2d824f", "lz4/lz4", "ebb370ca83af193212df4dcbadcc5d87bc0de2f0", "liblz4.so.1"),
+    "PAM": ("0a7770b9f1e3267d", "libpam.so.0"),
+    "LZ4": ("8ae522a13a2d824f", "liblz4.so.1"),
+}
+SOURCE_ARCHIVES = {
+    "PAM": (
+        "linux-pam/linux-pam", "693c4f75b10b25e09f70fe0b22f41bdcf9a48968",
+        "ef4ff7be2b158a06b2961eea610c81bb6fff6b0a9c0826f880bd1a632e876b55",
+    ),
+    "LZ4": (
+        "lz4/lz4", "ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+        "eb1a93e934d4fd29df6e2061ba0bf447568561764d758f4a5662c0e29370ffa9",
+    ),
 }
 
 
@@ -98,7 +114,7 @@ def notices(label, nar):
     return selected
 
 
-def verify_inputs(label, repo, revision, source, patches, dependencies):
+def verify_inputs(label, source, patches, dependencies):
     pending = {source, *patches}
     records = []
     for recipe, labels in dependencies:
@@ -114,14 +130,17 @@ def verify_inputs(label, repo, revision, source, patches, dependencies):
                    "source_sha256": digest, "declared_urls": environment.get("urls", environment.get("url"))}
             if store_path == source:
                 assert hash_type == "r:sha256" and sha256(nar).hexdigest() == digest
+                repo, revision, archive_digest = SOURCE_ARCHIVES[label]
                 archive = RAW / f"{revision}.tar.gz"
                 assert archive.stat().st_size <= 4_000_000
                 compressed = archive.read_bytes()
+                assert sha256(compressed).hexdigest() == archive_digest
                 with tarfile.open(fileobj=BytesIO(compressed), mode="r:gz") as tree:
-                    _, _, tree_receipt = RECURSIVE["source_tree"](tree, NAR_TOOLS)
+                    _, root, tree_receipt = RECURSIVE["source_tree"](tree, NAR_TOOLS)
+                assert root == f"{repo.split('/')[-1]}-{revision}"
                 assert tree_receipt == {"hash": "sha256:" + digest, "size": len(nar)}
-                row.update(upstream=repo, upstream_revision=revision,
-                           archive_sha256=sha256(compressed).hexdigest(), notices=notices(label, nar))
+                row.update(archive_acquisition_url=f"https://codeload.github.com/{repo}/tar.gz/{revision}",
+                           archive_sha256=archive_digest, archive_root=root, notices=notices(label, nar))
             else:
                 assert hash_type == "sha256" and sha256(flat_content(nar)).hexdigest() == digest
             records.append(row)
@@ -130,11 +149,14 @@ def verify_inputs(label, repo, revision, source, patches, dependencies):
 
 
 def verify_owner(label, coordinates, owner_index, elf):
-    owner_id, repo, revision, library = coordinates
+    owner_id, library = coordinates
     owner = owner_index[owner_id]
     store_path = owner["store_path"]
     runpath, = [entry for entry in elf["runpath"] if entry["scanner_owner"]["id"] == owner_id]
-    assert runpath["store_path"] == store_path and library in elf["needed"]
+    assert owner["id"] == owner_id
+    assert runpath["scanner_owner"] == {key: owner[key] for key in ("id", "name", "version")}
+    assert runpath["store_path"] == store_path and runpath["directory"] == f"{store_path}/lib"
+    assert library in elf["needed"]
     info, nar, _ = load_nar(store_path)
     assert "sha256:" + sha256(nar).hexdigest() == owner["registered_nar_hash"]
     assert STORE + info["Deriver"] == owner["deriver"]
@@ -151,15 +173,23 @@ def verify_owner(label, coordinates, owner_index, elf):
     return {"owner": owner_id, "library": library, "store_output": store_path,
             "registered_deriver": owner["deriver"], "registered_nar_hash": owner["registered_nar_hash"],
             "candidate_recipe": recipe, "candidate_recipe_sha256": digest,
-            "candidate_inputs": verify_inputs(label, repo, revision, environment["src"], patches, dependencies)}
+            "candidate_inputs": verify_inputs(label, environment["src"], patches, dependencies)}
+
+
+def read_receipt(path, digest):
+    data = (EVIDENCE / path).read_bytes()
+    assert sha256(data).hexdigest() == digest, f"Changed input receipt: {path}"
+    return json.loads(data)
 
 
 def main():
-    server = json.loads((EVIDENCE / "P0-05-postgres-server-dependencies/dependencies.json").read_bytes())
-    index = json.loads((EVIDENCE / "P0-05-postgres-refreshed-owner-index/verification.json").read_bytes())
+    server = read_receipt(SERVER_RECEIPT, SERVER_RECEIPT_SHA256)
+    owner_digest = server["input_sha256"][f"evidence/{OWNER_RECEIPT}"]
+    index = read_receipt(OWNER_RECEIPT, owner_digest)
     results = {label: verify_owner(label, coordinates, index["owners"], server["elf"])
                for label, coordinates in OWNERS.items()}
     print(json.dumps({"image": server["image"], "scope": "candidate source and notice associations",
+                      "prior_receipts": {SERVER_RECEIPT: SERVER_RECEIPT_SHA256, OWNER_RECEIPT: owner_digest},
                       "exact_registered_build_attribution_verified": False, "owners": results}, indent=2, sort_keys=True))
 
 
