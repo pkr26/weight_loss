@@ -268,6 +268,13 @@ private struct SettingsView: View {
             } footer: {
                 Text("Show the Meds tab. Records and reminders are not available yet.")
             }
+
+            Section {
+                NavigationLink("Account & privacy") {
+                    GuestPrivacyView()
+                }
+                .accessibilityIdentifier("settings.accountPrivacy")
+            }
         }
         .navigationTitle("Settings")
     }

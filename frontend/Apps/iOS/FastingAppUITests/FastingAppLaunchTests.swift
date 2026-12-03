@@ -219,6 +219,36 @@ final class FastingAppLaunchTests: XCTestCase {
     }
 
     @MainActor
+    func testGuestPrivacyReportsAccountAndPurposeAvailability() {
+        let app = XCUIApplication()
+        app.launchEnvironment["FASTING_UI_TEST_PREFERENCE_STORE"] = "unavailable"
+        launchShell(app)
+        let me = app.tabBars.buttons["Me"]
+        XCTAssertTrue(me.waitForExistence(timeout: 10))
+        me.tap()
+        app.buttons["settings.open"].tap()
+        let privacy = app.buttons["settings.accountPrivacy"]
+        XCTAssertTrue(privacy.waitForExistence(timeout: 5))
+        privacy.tap()
+
+        let bar = app.navigationBars["Account & privacy"]
+        XCTAssertTrue(bar.waitForExistence(timeout: 5))
+        let account = app.descendants(matching: .any)["privacy.account"].firstMatch
+        XCTAssertTrue(account.exists)
+        XCTAssertEqual(account.value as? String, "Guest")
+
+        for id in ["privacy.cloudSync", "privacy.cloudAI", "privacy.cloudPhotos", "privacy.privateSharing"] {
+            let service = app.descendants(matching: .any)[id].firstMatch
+            XCTAssertTrue(service.exists, "Missing service status \(id)")
+            XCTAssertEqual(service.value as? String, "Unavailable")
+        }
+
+        bar.buttons.firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        XCTAssertTrue(me.isSelected)
+    }
+
+    @MainActor
     func testShellAdaptsToLargestText() {
         let app = XCUIApplication()
         app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]

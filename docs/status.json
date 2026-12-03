@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
   "active_phase": "P1",
-  "next_action": "Add a truthful P1-05 guest account and privacy availability screen under D046. Shared Global Add and Today Food draft routing passed paired review and simulator tests. P0 and P1 acceptance remain open.",
+  "next_action": "Implement and verify the P1-05 guest account and privacy availability screen. P0 and P1 acceptance remain open under D046.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -406,7 +406,25 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P1-05-guest-privacy-availability",
+      "work_package_id": "P1-05",
+      "owner": "/root",
+      "paths": [
+        "frontend/Apps/iOS/FastingApp/AppShellView.swift",
+        "frontend/Apps/iOS/FastingApp/GuestPrivacyView.swift",
+        "frontend/Apps/iOS/FastingAppUITests/FastingAppLaunchTests.swift",
+        "frontend/FastingApp.xcodeproj",
+        "docs/tasks/P1-05-guest-privacy-availability.md",
+        "docs/handoffs/P1-05-guest-privacy-availability.md",
+        "evidence/P1-05-guest-privacy-availability",
+        "docs/backlog.json",
+        "docs/status.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
