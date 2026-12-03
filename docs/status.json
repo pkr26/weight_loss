@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
   "active_phase": "P1",
-  "next_action": "Implement and verify the P1-03 shared Global Add and Today Food draft routes under D046. P0 and P1 acceptance remain open.",
+  "next_action": "Add a truthful P1-05 guest account and privacy availability screen under D046. Shared Global Add and Today Food draft routing passed paired review and simulator tests. P0 and P1 acceptance remain open.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -276,7 +276,11 @@
         "evidence/P1-06-generate-entrypoint/implementation-checks.json",
         "evidence/P1-06-generate-entrypoint/independent-review.json",
         "evidence/P1-06-generate-entrypoint/independent-test.json",
-        "evidence/P1-06-generate-entrypoint/independent-receipt.json"
+        "evidence/P1-06-generate-entrypoint/independent-receipt.json",
+        "evidence/P1-03-shared-food-draft-entry/implementation-checks.json",
+        "evidence/P1-03-shared-food-draft-entry/independent-review.json",
+        "evidence/P1-03-shared-food-draft-entry/independent-test.json",
+        "evidence/P1-03-shared-food-draft-entry/independent-receipt.json"
       ],
       "reviewer": null
     },
@@ -402,26 +406,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P1-03-shared-food-draft-entry",
-      "work_package_id": "P1-03",
-      "owner": "/root",
-      "paths": [
-        "frontend/Apps/iOS/FastingApp/AppShellView.swift",
-        "frontend/Apps/iOS/FastingApp/SharedLoggingSheet.swift",
-        "frontend/Apps/iOS/FastingAppUITests/FastingAppLaunchTests.swift",
-        "frontend/FastingApp.xcodeproj",
-        "docs/tasks/P1-03-shared-food-draft-entry.md",
-        "docs/handoffs/P1-03-shared-food-draft-entry.md",
-        "evidence/P1-03-shared-food-draft-entry",
-        "docs/backlog.json",
-        "docs/status.json",
-        "output/ios-implementation-map.html",
-        "docs/deferred-device-verification.md"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

@@ -1,0 +1,55 @@
+{
+  "checked_artifact_sha256": {
+    "generate.log": "a5a74847685eb23fc930d3ce1a1b3a28b991e15e9b3a996bc201a939b354531a",
+    "summary.json": "6c8b853349aa39905d3ce434dc75e9a0d29f59cf298922f92fee96c1ab72f751",
+    "test-command.sh": "284018f52b562a2776d0d71e8df9f6eb712592a8d5171304bb8086d146594868",
+    "tests.json": "2fa17ef09137e4f8f4b3dc0f3b57a23a047a15760b7c71784207a8549f88b117",
+    "xcodebuild.log": "ae0b484ae98074d8288aa7b72c850ed6d83fdbcbb841f4feb6319a5da688cf0b"
+  },
+  "configuration": "Debug",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "686D1B5D-A2E5-4EDE-B905-9F263584162A",
+    "deviceName": "P1-03 Food Draft Independent p1-shared-food-independent.FvevIW18Ef",
+    "modelName": "iPhone 17e",
+    "osBuildNumber": "24B8117",
+    "osVersion": "27.2",
+    "platform": "iOS Simulator"
+  },
+  "exit_records": {
+    "delete": 0,
+    "registry_check": 0,
+    "shutdown": 0,
+    "xcodebuild": 0
+  },
+  "failed": 0,
+  "methods": [
+    {
+      "duration": "1m 20s",
+      "name": "testSharedFoodDraftPreservesTabAndStackAcrossBothEntryPoints()",
+      "result": "Passed"
+    },
+    {
+      "duration": "23s",
+      "name": "testShellAdaptsToLargestText()",
+      "result": "Passed"
+    },
+    {
+      "duration": "49s",
+      "name": "testTabOrderAndMedsPreferenceSurvivesRelaunchAndRemoval()",
+      "result": "Passed"
+    }
+  ],
+  "owned_device_deleted": true,
+  "passed": 3,
+  "project_byte_identical": true,
+  "result_bundle": "/var/folders/bl/yxt5dmhs1pzgzg5w8jhbddn00000gn/T/p1-shared-food-independent.FvevIW18Ef/Test.xcresult",
+  "revision": "1e3ee0970da4e02351550f9178ab32c103f2bb29",
+  "role": "independent tester",
+  "runtime_warnings": [],
+  "scope": "Current synthetic Food draft route and two shell/UI regressions. Physical VoiceOver and app-switcher capture remain open.",
+  "skipped": 0,
+  "tracked_frontend_paths_byte_identical": 102,
+  "verdict": "GREEN",
+  "xcode": "Xcode 27.2\nBuild version 27B52"
+}
