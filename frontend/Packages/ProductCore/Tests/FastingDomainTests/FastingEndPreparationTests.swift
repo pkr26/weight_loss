@@ -13,6 +13,7 @@ final class FastingEndPreparationTests: XCTestCase {
         XCTAssertEqual(request.expectedSession, session)
         XCTAssertEqual(request.observedAt, end)
         XCTAssertEqual(request.proposal, .ready(FastEndPayload(endAt: end)))
+        XCTAssertEqual(request.clockReviewAfterObservation, try review.observing(end))
         XCTAssertEqual(session.state, .active)
     }
 
@@ -24,10 +25,13 @@ final class FastingEndPreparationTests: XCTestCase {
                                                 clockReview: review)
         XCTAssertEqual(request.proposal, .needsTimeReview(reason: .wellbeing))
 
-        let latched = try XCTUnwrap(FastingSessionClockReview(session: session, latch: review.latch.observing(backwards)))
+        let latched = try XCTUnwrap(request.clockReviewAfterObservation)
+        XCTAssertEqual(latched.session, session)
+        XCTAssertEqual(latched.state, .reviewRequired(.backwardClockChange))
         let future = try instant(3_000)
-        XCTAssertEqual(try FastingEndPreparation(session: session, observedAt: future, clockReview: latched).proposal,
-                       .needsTimeReview(reason: nil))
+        let retry = try FastingEndPreparation(session: session, observedAt: future, clockReview: latched)
+        XCTAssertEqual(retry.proposal, .needsTimeReview(reason: nil))
+        XCTAssertEqual(retry.clockReviewAfterObservation, latched)
     }
 
     func testMissingAndForeignClockEvidenceCannotSupplyAnEndTime() throws {
@@ -40,8 +44,9 @@ final class FastingEndPreparationTests: XCTestCase {
 
         XCTAssertEqual(try FastingEndPreparation(session: session, observedAt: observed, clockReview: nil).proposal,
                        .needsTimeReview(reason: nil))
-        XCTAssertEqual(try FastingEndPreparation(session: session, observedAt: observed, clockReview: foreign).proposal,
-                       .needsTimeReview(reason: nil))
+        let foreignRequest = try FastingEndPreparation(session: session, observedAt: observed, clockReview: foreign)
+        XCTAssertEqual(foreignRequest.proposal, .needsTimeReview(reason: nil))
+        XCTAssertNil(foreignRequest.clockReviewAfterObservation)
         XCTAssertEqual(try FastingEndPreparation(session: laterTarget, observedAt: observed, clockReview: prior).proposal,
                        .needsTimeReview(reason: nil))
     }
@@ -53,7 +58,9 @@ final class FastingEndPreparationTests: XCTestCase {
                                                 clockReview: review).proposal, .needsTimeReview(reason: nil))
         let end = try instant(3_000)
         let completed = try session.ending(at: end, observed: end)
-        XCTAssertNil(FastingSessionClockReview(session: completed, latch: review.latch))
+        XCTAssertThrowsError(try FastingSessionClockReview(session: completed, observedAt: end)) {
+            XCTAssertEqual($0 as? FastingSessionError, .alreadyCompleted)
+        }
         XCTAssertThrowsError(try FastingEndPreparation(session: completed, observedAt: end, clockReview: review)) {
             XCTAssertEqual($0 as? FastingSessionError, .alreadyCompleted)
         }
@@ -67,9 +74,7 @@ final class FastingEndPreparationTests: XCTestCase {
     }
 
     private func clockReview(for session: FastingSession, lastSample: Instant) throws -> FastingSessionClockReview {
-        let latch = try FastingClockReviewLatch(startedAt: session.startedAt, observed: lastSample,
-                                                targetSeconds: session.targetSeconds)
-        return try XCTUnwrap(FastingSessionClockReview(session: session, latch: latch))
+        try FastingSessionClockReview(session: session, observedAt: lastSample)
     }
 
     private func instant(_ milliseconds: Int64) throws -> Instant {

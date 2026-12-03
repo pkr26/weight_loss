@@ -8,7 +8,9 @@ Prepare an End request for the exact active session supplied by the caller.
 Use the existing clock latch and end rules. A current and valid observation
 can form the canonical end payload. A missing, mismatched, backward, latched
 or unusable observation leaves the stop request available for time review
-without assigning an end time. Preserve the supplied optional reason.
+without assigning an end time. Build clock evidence for the specific session
+and return any newly latched warning so the caller can retain it. Preserve the
+supplied optional reason and the original request across retries.
 [Fasting contract](../architecture.md#61-fasting)
 · [Missing-policy action gate](../handoffs/P3-01-missing-policy-action-gate.md)
 
