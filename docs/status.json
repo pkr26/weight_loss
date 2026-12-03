@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
   "active_phase": "P1",
-  "next_action": "Add P1-06 reproducible native project generation using the reviewed XcodeGen pin. The P1-02 raw fasting history read boundary passed independent review and testing. P0 acceptance remains open under D046.",
+  "next_action": "Continue bounded P1 foundation development under D046. Hosted app unit tests, raw fasting history reads, and pinned native project generation passed paired review and testing. Actual P0 moderated findings, simulator accessibility, dependency triage and the complete mutation report remain due for P0 acceptance. P1 acceptance remains gated.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -272,7 +272,11 @@
         "evidence/P1-01-hosted-unit-tests/independent-summary.json",
         "evidence/P1-02-fasting-history-read-port/implementation-checks.json",
         "evidence/P1-02-fasting-history-read-port/independent-review.json",
-        "evidence/P1-02-fasting-history-read-port/independent-test.json"
+        "evidence/P1-02-fasting-history-read-port/independent-test.json",
+        "evidence/P1-06-generate-entrypoint/implementation-checks.json",
+        "evidence/P1-06-generate-entrypoint/independent-review.json",
+        "evidence/P1-06-generate-entrypoint/independent-test.json",
+        "evidence/P1-06-generate-entrypoint/independent-receipt.json"
       ],
       "reviewer": null
     },
@@ -398,24 +402,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P1-06-generate-entrypoint",
-      "work_package_id": "P1-06",
-      "owner": "/root",
-      "paths": [
-        "Makefile",
-        "scripts/generate_native_project.py",
-        "frontend/README.md",
-        "docs/tasks/P1-06-generate-entrypoint.md",
-        "docs/handoffs/P1-06-generate-entrypoint.md",
-        "evidence/P1-06-generate-entrypoint",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

@@ -1,0 +1,22 @@
+{
+  "agent": "/root/p1_targets_audit",
+  "date": "2026-12-03",
+  "default_archive_exit": 0,
+  "frontend_paths_reproduced": 101,
+  "negative_cases": {
+    "corrupt_archive_exit": 2,
+    "missing_archive_exit": 2,
+    "wrong_binary_hash_exit": 2
+  },
+  "negative_cases_preserve_output_bytes_and_times": true,
+  "override_archive_with_spaces_exit": 0,
+  "phase_approved": false,
+  "receipt_sha256": "1ad51120f364e8e5bfc5c86926e8572f11c1880ecaba77a840543fd3dfeb55dc",
+  "recorded_by": "/root from the independent agent verdict",
+  "revision": "47ebbd4211f5d810d5207ba81d51162eb341338d",
+  "role": "independent tester",
+  "scope": "Checksum-pinned local XcodeGen entrypoint",
+  "task_id": "P1-06-generate-entrypoint",
+  "verdict": "GREEN",
+  "work_package_id": "P1-06"
+}

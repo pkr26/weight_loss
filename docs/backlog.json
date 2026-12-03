@@ -5981,7 +5981,11 @@
         "evidence/P1-06-foundation-check-entrypoint/independent-review.md",
         "evidence/P1-06-foundation-check-entrypoint/independent-test.md",
         "evidence/P1-06-productdata-check-integration/independent-review.md",
-        "evidence/P1-06-productdata-check-integration/independent-test.md"
+        "evidence/P1-06-productdata-check-integration/independent-test.md",
+        "evidence/P1-06-generate-entrypoint/implementation-checks.json",
+        "evidence/P1-06-generate-entrypoint/independent-review.json",
+        "evidence/P1-06-generate-entrypoint/independent-test.json",
+        "evidence/P1-06-generate-entrypoint/independent-receipt.json"
       ],
       "handoff": null,
       "qa_case_ids": [],
@@ -6002,7 +6006,7 @@
         "SEC-033",
         "SEC-034"
       ],
-      "blocker": "Offline foundation check passed bounded independent review and testing. Full CI, UI/device, database integration and P1 mutation qualification remain open.",
+      "blocker": "Offline foundation checks and pinned native project generation have passed bounded independent review and testing. Remaining entrypoints, full CI, database integration and P1 mutation qualification remain open, along with package dependencies.",
       "component_reviews": [
         {
           "task_id": "P1-06-foundation-check-entrypoint",
@@ -6017,6 +6021,14 @@
           "state": "verified",
           "review_evidence": "evidence/P1-06-productdata-check-integration/independent-review.md",
           "handoff": "docs/handoffs/P1-06-productdata-check-integration.md"
+        },
+        {
+          "task_id": "P1-06-generate-entrypoint",
+          "scope": "Checksum-pinned make generate entrypoint. Paired GREEN on 47ebbd4 for byte-identical native project generation and controlled archive failure paths.",
+          "state": "verified",
+          "review_evidence": "evidence/P1-06-generate-entrypoint/independent-review.json",
+          "test_evidence": "evidence/P1-06-generate-entrypoint/independent-test.json",
+          "handoff": "docs/handoffs/P1-06-generate-entrypoint.md"
         }
       ]
     },
