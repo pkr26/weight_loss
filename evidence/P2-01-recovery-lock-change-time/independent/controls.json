@@ -1,0 +1,12 @@
+[
+  {
+    "control": "require-lock-ctime",
+    "exit": 1,
+    "failed_test": "testActualRecoveryLockStatAcceptsCtimeDriftAndRejectsMetadataAndIdentityChanges"
+  },
+  {
+    "control": "ignore-source-ctime",
+    "exit": 1,
+    "failed_test": "testChangedDatabaseCtimeAloneStillPreventsCompletingRecoveryCopy"
+  }
+]

@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
   "active_phase": "P2",
-  "next_action": "Fix the reproduced recovery lock false rejection, then resume ready P3 work under D048.",
+  "next_action": "The P2 recovery lock fix has paired verification. Resume P3 local fasting stop preparation under D048. Earlier phase acceptance evidence remains open.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -332,7 +332,10 @@
         "evidence/P2-01-v3-reopen-record-validation/implementation-checks.json",
         "evidence/P2-01-v3-reopen-record-validation/independent-review.json",
         "evidence/P2-01-v3-reopen-record-validation/independent-test.json",
-        "evidence/P2-01-v3-reopen-record-validation/lifecycle-replay.json"
+        "evidence/P2-01-v3-reopen-record-validation/lifecycle-replay.json",
+        "evidence/P2-01-recovery-lock-change-time/implementation-checks.json",
+        "evidence/P2-01-recovery-lock-change-time/independent-review.json",
+        "evidence/P2-01-recovery-lock-change-time/independent-test.json"
       ],
       "reviewer": null
     },
@@ -449,23 +452,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "task_id": "P2-01-recovery-lock-change-time",
-      "work_package_id": "P2-01",
-      "owner": "Codex lead (IOS)",
-      "paths": [
-        "frontend/Packages/ProductData/Sources/ProtectedLocalStore/RecoveryAdmission.swift",
-        "frontend/Packages/ProductData/Tests/ProtectedLocalStoreTests/RecoveryAdmissionTests.swift",
-        "docs/tasks/P2-01-recovery-lock-change-time.md",
-        "docs/handoffs/P2-01-recovery-lock-change-time.md",
-        "evidence/P2-01-recovery-lock-change-time/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",
