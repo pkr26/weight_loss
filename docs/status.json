@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
-  "active_phase": "P3",
-  "next_action": "P3 End preparation passed paired checks. Continue ready P4 local measurement work under D048 while durable session and earlier acceptance evidence stays open.",
+  "active_phase": "P4",
+  "next_action": "Implement and verify manual water addition totals in the reporting zone under D048. Independent source, storage and clinical checks remain in their owning tasks.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -455,7 +455,25 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P4-01-manual-water-day-total",
+      "work_package_id": "P4-01",
+      "owner": "Codex lead (DOMAIN)",
+      "paths": [
+        "frontend/Packages/ProductCore/Package.swift",
+        "frontend/Packages/ProductCore/Sources/DomainTypes/Quantity.swift",
+        "frontend/Packages/ProductCore/Sources/HabitsDomain/",
+        "frontend/Packages/ProductCore/Tests/HabitsDomainTests/",
+        "docs/tasks/P4-01-manual-water-day-total.md",
+        "docs/handoffs/P4-01-manual-water-day-total.md",
+        "evidence/P4-01-manual-water-day-total/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",

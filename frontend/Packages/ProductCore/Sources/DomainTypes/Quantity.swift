@@ -49,6 +49,15 @@ public struct Quantity<Dimension: QuantityDimension>: Equatable, Sendable, Codab
         canonicalValue = canonical
     }
 
+    /// Adds canonical quantities exactly, returning nil if the sum is out of range.
+    public func adding(_ other: Self) -> Self? {
+        var lhs = value
+        var rhs = other.value
+        var sum = Decimal()
+        guard NSDecimalAdd(&sum, &lhs, &rhs, .bankers) == .noError else { return nil }
+        return Self(decimalString: NSDecimalString(&sum, Locale(identifier: "en_US_POSIX")))
+    }
+
     private enum CodingKeys: String, CodingKey { case value, unit }
 
     public init(from decoder: Decoder) throws {
