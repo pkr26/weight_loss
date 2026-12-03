@@ -3,7 +3,7 @@
   "as_of": "2026-12-03",
   "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
   "active_phase": "P1",
-  "next_action": "Continue bounded P1 foundation development under D046 and address remaining P0 engineering checks. P1 now has paired evidence for streaming JSON body limits. Actual moderated findings, remaining P0 simulator and license evidence and the complete mutation report are still required for P0 acceptance. P1 acceptance remains gated.",
+  "next_action": "Continue P0 dependency and simulator checks and bounded P1 foundation development under D046. The two known-zero candidates now have paired same-site replay evidence. The complete mutation report, remaining simulator and dependency evidence and actual moderated findings are required for P0 acceptance. P1 acceptance remains gated.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -250,7 +250,13 @@
         "evidence/P0-05-refreshed-native-inventory/independent-test.json",
         "evidence/P0-05-native-known-zero-retest/execution.json",
         "evidence/P0-05-native-known-zero-retest/independent-review.json",
-        "evidence/P0-05-native-known-zero-retest/independent-test.json"
+        "evidence/P0-05-native-known-zero-retest/independent-test.json",
+        "evidence/P0-05-known-zero-assertion-replay/implementation-checks.json",
+        "evidence/P0-05-known-zero-assertion-replay/independent-review.json",
+        "evidence/P0-05-known-zero-assertion-replay/independent-test.json",
+        "evidence/P0-05-known-zero-assertion-replay/raw-bundle-digests.json",
+        "evidence/P0-05-known-zero-assertion-replay/pilot.json",
+        "evidence/P0-05-known-zero-assertion-replay/ax-init-attempt.json"
       ],
       "reviewer": null
     },
@@ -417,22 +423,7 @@
       "reviewer": null
     }
   ],
-  "active_claims": [
-    {
-      "work_package_id": "P0-05",
-      "task_id": "P0-05-known-zero-assertion-replay",
-      "owner": "Codex lead (IOS/QA)",
-      "paths": [
-        "Prototypes/Navigation/NativeUITests/NavigationStudyUITests.swift",
-        "docs/tasks/P0-05-known-zero-assertion-replay.md",
-        "docs/handoffs/P0-05-known-zero-assertion-replay.md",
-        "evidence/P0-05-known-zero-assertion-replay/",
-        "docs/status.json",
-        "docs/backlog.json",
-        "output/ios-implementation-map.html"
-      ]
-    }
-  ],
+  "active_claims": [],
   "external_dependencies": [
     {
       "decision_id": "O001",

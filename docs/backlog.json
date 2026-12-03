@@ -4364,13 +4364,19 @@
         "evidence/P0-05-native-sheet-dismissal-survivor/independent-test.json",
         "evidence/P0-05-postgres-server-dependencies/dependencies.json",
         "evidence/P0-05-postgres-server-dependencies/independent-review.json",
-        "evidence/P0-05-postgres-server-dependencies/independent-test.json"
+        "evidence/P0-05-postgres-server-dependencies/independent-test.json",
+        "evidence/P0-05-known-zero-assertion-replay/implementation-checks.json",
+        "evidence/P0-05-known-zero-assertion-replay/independent-review.json",
+        "evidence/P0-05-known-zero-assertion-replay/independent-test.json",
+        "evidence/P0-05-known-zero-assertion-replay/raw-bundle-digests.json",
+        "evidence/P0-05-known-zero-assertion-replay/pilot.json",
+        "evidence/P0-05-known-zero-assertion-replay/ax-init-attempt.json"
       ],
       "handoff": "docs/handoffs/P0-05-toolchain.md",
       "qa_case_ids": [],
       "security_case_ids": [],
       "security_control_ids": [],
-      "blocker": "The hosted Apple guard and prototype build passed paired review. The complete mixed phase mutation report needs the remaining native retests, diagnostic-only scope decisions and final inventory admission. Development-image closure still needs the remaining license and SBOM triage, including PostgreSQL LZ4 and Linux-PAM exact owner notice links and applicable Edge static or runtime-loaded dependencies. Physical execution stays pending at P10-03. P1-06 owns production CI. Whole-phase approval is unset.",
+      "blocker": "The hosted Apple guard and prototype build passed paired review. Both known-zero candidates now have paired standalone assertion replay evidence. The complete mixed phase mutation report needs remaining native retests, diagnostic-only scope decisions and final inventory admission. Development-image closure still needs remaining license and SBOM triage, including PostgreSQL LZ4 and Linux-PAM exact owner notice links and applicable Edge static or runtime-loaded dependencies. Physical execution stays pending at P10-03. P1-06 owns production CI. Whole-phase approval is unset.",
       "component_reviews": [
         {
           "task_id": "P0-05-native-known-zero-retest",
@@ -5159,6 +5165,14 @@
           "state": "verified",
           "review_evidence": "evidence/P0-05-editor-title-condition/independent-review.md",
           "handoff": "docs/handoffs/P0-05-editor-title-condition.md"
+        },
+        {
+          "task_id": "P0-05-known-zero-assertion-replay",
+          "scope": "Two exact native candidates fail the specific known-zero assertion in both retained attempts. Stock passes. Paired GREEN on 347dadf for standalone replay; phase admission pending.",
+          "state": "verified",
+          "review_evidence": "evidence/P0-05-known-zero-assertion-replay/independent-review.json",
+          "test_evidence": "evidence/P0-05-known-zero-assertion-replay/independent-test.json",
+          "handoff": "docs/handoffs/P0-05-known-zero-assertion-replay.md"
         }
       ]
     },

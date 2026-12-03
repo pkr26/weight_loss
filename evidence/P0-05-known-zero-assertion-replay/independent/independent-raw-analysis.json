@@ -1,0 +1,248 @@
+{
+  "revision": "347dadf89470b6d859da4bbea51583b31f4bef03",
+  "inventory_count": 67,
+  "assertion_lines": {
+    "caller": 723,
+    "helper": 1238
+  },
+  "stock_files_checked": 22,
+  "variants": [
+    {
+      "variant": "stock",
+      "splice": null,
+      "product_entries": 29,
+      "product_digest": "ef404fa296a1cf33c5cc58d5e25665ca0df35a77b222cb74eac50f77b69fcfd6",
+      "runs": [
+        {
+          "run": "primary",
+          "tests": [
+            "testDataStatusSeparatesMissingZeroQueueAndAcknowledgment",
+            "testKnownZeroPickerShowsRecordedValue"
+          ],
+          "status": "Passed",
+          "raw_bundle_digest": "d460f24562d82da32bda6a9c8cc5b22822205cf6d92b995ed80ee8bd3f8a4bb1",
+          "picker_activities": [
+            "Tap \"Explicit known zero\" Button"
+          ],
+          "expected_label_activities": [
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`"
+          ],
+          "failures": []
+        }
+      ]
+    },
+    {
+      "variant": "mut_3c3330c3b4cfe423",
+      "splice": {
+        "file": "Sources/NavigationUI/StudyFlowView.swift",
+        "line": 270,
+        "range": [
+          15668,
+          15733
+        ],
+        "before": "self == .knownZero ? \"Explicit known zero\" : rawValue.capitalized",
+        "after": "self == .knownZero ? rawValue.capitalized : \"Explicit known zero\""
+      },
+      "product_entries": 29,
+      "product_digest": "a8871fc2ea498355548c89b8969ad49ae3a828e373f655a1994715cf5a07bbe0",
+      "runs": [
+        {
+          "run": "primary",
+          "tests": [
+            "testKnownZeroPickerShowsRecordedValue"
+          ],
+          "status": "Failed",
+          "raw_bundle_digest": "8f1f67c1b673d96ee016e1c90842aa674d837b7a2067bab48123c5669e5a7d89",
+          "picker_activities": [
+            "Tap \"Explicit known zero\" Button"
+          ],
+          "expected_label_activities": [
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`"
+          ],
+          "failures": [
+            {
+              "assertion": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+              "frames": [
+                {
+                  "name": "NavigationStudyUITests.expectLabel(_:contains:in:)",
+                  "nodeType": "Source Code Reference",
+                  "sourceLocation": {
+                    "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_c77c0e375a9628a4bea1/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber": 1238
+                  }
+                },
+                {
+                  "name": "NavigationStudyUITests.testKnownZeroPickerShowsRecordedValue()",
+                  "nodeType": "Source Code Reference",
+                  "sourceLocation": {
+                    "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_c77c0e375a9628a4bea1/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber": 723
+                  }
+                }
+              ],
+              "source": {
+                "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_c77c0e375a9628a4bea1/NativeUITests/NavigationStudyUITests.swift",
+                "lineNumber": 1238
+              }
+            }
+          ]
+        },
+        {
+          "run": "repeat",
+          "tests": [
+            "testKnownZeroPickerShowsRecordedValue"
+          ],
+          "status": "Failed",
+          "raw_bundle_digest": "80b24d232261e34b763c744053a9ccb63464b2d8466925b7001b5ed52b8f1e25",
+          "picker_activities": [
+            "Tap \"Explicit known zero\" Button"
+          ],
+          "expected_label_activities": [
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`"
+          ],
+          "failures": [
+            {
+              "assertion": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+              "frames": [
+                {
+                  "name": "NavigationStudyUITests.expectLabel(_:contains:in:)",
+                  "nodeType": "Source Code Reference",
+                  "sourceLocation": {
+                    "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_c77c0e375a9628a4bea1/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber": 1238
+                  }
+                },
+                {
+                  "name": "NavigationStudyUITests.testKnownZeroPickerShowsRecordedValue()",
+                  "nodeType": "Source Code Reference",
+                  "sourceLocation": {
+                    "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_c77c0e375a9628a4bea1/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber": 723
+                  }
+                }
+              ],
+              "source": {
+                "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_c77c0e375a9628a4bea1/NativeUITests/NavigationStudyUITests.swift",
+                "lineNumber": 1238
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "mut_f3d452eac2dfb954",
+      "splice": {
+        "file": "Sources/NavigationUI/StudyFlowView.swift",
+        "line": 270,
+        "range": [
+          15673,
+          15675
+        ],
+        "before": "==",
+        "after": "!="
+      },
+      "product_entries": 29,
+      "product_digest": "bcecb9c7e07cde4789acf1e56a503f7a96dc3226f3c81f05df230d01a7f4d968",
+      "runs": [
+        {
+          "run": "primary",
+          "tests": [
+            "testKnownZeroPickerShowsRecordedValue"
+          ],
+          "status": "Failed",
+          "raw_bundle_digest": "887260d67cf9f8f0221c8a82f1a7a56a83d18a7be7096e454b2669314c30fc0c",
+          "picker_activities": [
+            "Tap \"Explicit known zero\" Button"
+          ],
+          "expected_label_activities": [
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`"
+          ],
+          "failures": [
+            {
+              "assertion": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+              "frames": [
+                {
+                  "name": "NavigationStudyUITests.expectLabel(_:contains:in:)",
+                  "nodeType": "Source Code Reference",
+                  "sourceLocation": {
+                    "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_f76d85e67aa080e29783/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber": 1238
+                  }
+                },
+                {
+                  "name": "NavigationStudyUITests.testKnownZeroPickerShowsRecordedValue()",
+                  "nodeType": "Source Code Reference",
+                  "sourceLocation": {
+                    "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_f76d85e67aa080e29783/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber": 723
+                  }
+                }
+              ],
+              "source": {
+                "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_f76d85e67aa080e29783/NativeUITests/NavigationStudyUITests.swift",
+                "lineNumber": 1238
+              }
+            }
+          ]
+        },
+        {
+          "run": "repeat",
+          "tests": [
+            "testKnownZeroPickerShowsRecordedValue"
+          ],
+          "status": "Failed",
+          "raw_bundle_digest": "3070a91a90c9a886750ac0b0516cb807f20c7ab293d99391a34792ef3bf7e89b",
+          "picker_activities": [
+            "Tap \"Explicit known zero\" Button"
+          ],
+          "expected_label_activities": [
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`",
+            "Checking `Expect predicate `label CONTAINS \"explicitly recorded synthetic count of 0\"` for object \"study.status.explanation\" StaticText`"
+          ],
+          "failures": [
+            {
+              "assertion": "XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\")",
+              "frames": [
+                {
+                  "name": "NavigationStudyUITests.expectLabel(_:contains:in:)",
+                  "nodeType": "Source Code Reference",
+                  "sourceLocation": {
+                    "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_f76d85e67aa080e29783/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber": 1238
+                  }
+                },
+                {
+                  "name": "NavigationStudyUITests.testKnownZeroPickerShowsRecordedValue()",
+                  "nodeType": "Source Code Reference",
+                  "sourceLocation": {
+                    "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_f76d85e67aa080e29783/NativeUITests/NavigationStudyUITests.swift",
+                    "lineNumber": 723
+                  }
+                }
+              ],
+              "source": {
+                "filePath": "/tmp/wl-known-zero-replay.qCkGTmlz/Navigation/.mutantkit/reproduce/sbx_f76d85e67aa080e29783/NativeUITests/NavigationStudyUITests.swift",
+                "lineNumber": 1238
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

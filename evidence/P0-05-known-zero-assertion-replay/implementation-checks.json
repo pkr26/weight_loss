@@ -1,0 +1,51 @@
+{
+  "revision": "347dadf89470b6d859da4bbea51583b31f4bef03",
+  "scope": "standalone native assertion replay",
+  "phase_score": null,
+  "inventory_matched": 67,
+  "stock_tests_passed": 2,
+  "same_assertion_primary_and_repeat": [
+    {
+      "id": "mut_3c3330c3b4cfe423",
+      "mutant_source_sha256": "f06489280420f25fc31713fc6d8bbe2fee16742870aa993b7911b053694e362f",
+      "products_manifest_sha256": "43b47a2d67220db7bbe150c92b101644f76f532d920d048ae649d5ed15a0626d",
+      "observations": [
+        {
+          "run": "primary",
+          "failed_assertion_line": 723,
+          "summary_sha256": "c48f5a7d9bdac5712b42ed1cc4cc72ad71f7e8ea64addb00896cdd309defa23e",
+          "detail_sha256": "3b21dae608b3c93b014e2e26aa79220b357aaae90bf18d11bd48edcb5f8ecae6",
+          "activities_sha256": "0ee226faddaadb721b511efd1c4720ed60c61635ddc1d2731fc60ab7d7a6f260"
+        },
+        {
+          "run": "repeat",
+          "failed_assertion_line": 723,
+          "summary_sha256": "32a5ab9e05fad918f587c12981cd99823c347d1035cbf70630012dba863e14e9",
+          "detail_sha256": "8e574a2b2a3b87da9c1e728b264fc1dd959defdeabf06e50eafcf0b6f0aa81d1",
+          "activities_sha256": "f8d16f31ab2117e344c694ea5f7397687e333c8721db81383a4feba976580e44"
+        }
+      ]
+    },
+    {
+      "id": "mut_f3d452eac2dfb954",
+      "mutant_source_sha256": "d65bf48dc31930ceb9b519a8092d8c25edd2698958556f4fafd8d58cf632021f",
+      "products_manifest_sha256": "365bc0f001489be6584c34a2241e1a2f7eb61fa752d818c0f9fd1a0182a7c0f1",
+      "observations": [
+        {
+          "run": "primary",
+          "failed_assertion_line": 723,
+          "summary_sha256": "ee9cf2fc7044c736b491c75ee5bbd766806086fbad586244eccefd7bc16615f3",
+          "detail_sha256": "40f76b38692dd22467ffaa5e14156617d8e42e0783e57084d70ba316ca9d8c70",
+          "activities_sha256": "208a731e799ab71dba5140d78442a0ef74857a6975b29f1440f7f621a1286493"
+        },
+        {
+          "run": "repeat",
+          "failed_assertion_line": 723,
+          "summary_sha256": "7ac26c54a8e8bdbd6088223d07e9dabd296d403027fea03c2f781fd00cde4aee",
+          "detail_sha256": "a7ea7a29283a00094a55627d92c1c2fbcf71ba349d018bb039b69bdc4a9bc7a9",
+          "activities_sha256": "14a80b98835818fb57f360ba038beb07fa19c272918cd9439432045dca73c8fc"
+        }
+      ]
+    }
+  ]
+}
