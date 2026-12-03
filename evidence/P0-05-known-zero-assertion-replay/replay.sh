@@ -56,6 +56,7 @@ print("Matches all 67 reviewed candidates.")
 PY
 
 test_case=NavigationStudyUITests/NavigationStudyUITests/testKnownZeroPickerShowsRecordedValue
+result_test_id="test://com.apple.xcode/NavigationStudy/$test_case"
 regression=NavigationStudyUITests/NavigationStudyUITests/testDataStatusSeparatesMissingZeroQueueAndAcknowledgment
 destination="platform=iOS Simulator,id=$device"
 
@@ -103,9 +104,10 @@ for variant in stock mut_3c3330c3b4cfe423 mut_f3d452eac2dfb954; do
       -parallel-testing-enabled NO -resultBundlePath "$bundle" "${selection[@]}" \
       > "$output/$run.log" 2>&1 || exit_code=$?
     printf '%s\n' "$exit_code" > "$output/$run.exit"
-    product_manifest "$products" | cmp "$output/products.jsonl" -
+    product_manifest "$products" > "$output/$run.products.jsonl"
+    cmp "$output/products.jsonl" "$output/$run.products.jsonl"
     xcrun xcresulttool get test-results summary --path "$bundle" > "$output/$run.summary.json"
-    xcrun xcresulttool get test-results test-details --path "$bundle" --test-id "$test_case" > "$output/$run.detail.json"
-    xcrun xcresulttool get test-results activities --path "$bundle" --test-id "$test_case" > "$output/$run.activities.json"
+    xcrun xcresulttool get test-results test-details --path "$bundle" --test-id "$result_test_id" > "$output/$run.detail.json"
+    xcrun xcresulttool get test-results activities --path "$bundle" --test-id "$result_test_id" > "$output/$run.activities.json"
   done
 done
