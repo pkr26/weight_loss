@@ -395,7 +395,24 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P1-02-fasting-history-read-port",
+      "work_package_id": "P1-02",
+      "owner": "/root",
+      "paths": [
+        "frontend/Packages/ProductCore/Sources/FastingDomain/FastingRepository.swift",
+        "frontend/Packages/ProductCore/Sources/FastingDomain/FastingSessionHistory.swift",
+        "frontend/Packages/ProductCore/Tests/FastingDomainTests/FastingSessionHistoryTests.swift",
+        "docs/tasks/P1-02-fasting-history-read-port.md",
+        "docs/handoffs/P1-02-fasting-history-read-port.md",
+        "evidence/P1-02-fasting-history-read-port",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",

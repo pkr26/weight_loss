@@ -19,8 +19,32 @@ public struct FastingSessionHistory: Equatable, Sendable {
 
     public init(workspaceID: WorkspaceID, sessions: [FastingSession] = []) throws {
         try Self.validate(workspaceID: workspaceID, sessions: sessions)
+        self.init(workspaceID: workspaceID, validatedSessions: sessions)
+    }
+
+    private init(workspaceID: WorkspaceID, validatedSessions: [FastingSession]) {
         self.workspaceID = workspaceID
-        self.sessions = sessions
+        self.sessions = validatedSessions
+    }
+
+    public func session(id: RecordID) -> FastingSession? {
+        sessions.first { $0.id == id }
+    }
+
+    /// Filters by raw instants while preserving this history's workspace and order.
+    public func overlapping(_ interval: Range<Instant>) -> Self {
+        guard !interval.isEmpty else { return Self(workspaceID: workspaceID, validatedSessions: []) }
+        let matching = sessions.filter { session in
+            guard session.startedAt < interval.upperBound else { return false }
+            switch session.state {
+            case .active:
+                return true
+            case .completed(let end, _):
+                return interval.lowerBound < end
+            }
+        }
+        // A subset of the validated history retains all workspace and interval invariants.
+        return Self(workspaceID: workspaceID, validatedSessions: matching)
     }
 
     public func adding(_ session: FastingSession) throws -> Self {

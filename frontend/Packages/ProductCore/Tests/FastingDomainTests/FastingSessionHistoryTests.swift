@@ -24,6 +24,34 @@ final class FastingSessionHistoryTests: XCTestCase {
         XCTAssertEqual(history.sessions, original)
         XCTAssertEqual(history.sessions.map(\.startedAt), [instant(2_000), instant(0), instant(1_000)])
     }
+
+    func testReadByStableIDReturnsOnlyAnExistingSession() throws {
+        let recorded = try completed(0, 1_000)
+        let current = try active(1_000)
+        let history = try FastingSessionHistory(workspaceID: workspace, sessions: [current, recorded])
+
+        XCTAssertEqual(history.session(id: recorded.id), recorded)
+        XCTAssertEqual(history.session(id: current.id), current)
+        XCTAssertNil(history.session(id: id()))
+    }
+
+    func testRawHistoryQueryUsesHalfOpenIntervalsAndPreservesOrder() throws {
+        let first = try completed(0, 1_000)
+        let second = try completed(1_000, 2_000)
+        let current = try active(2_000)
+        let history = try FastingSessionHistory(workspaceID: workspace, sessions: [current, first, second])
+
+        XCTAssertEqual(history.overlapping(instant(1_000)..<instant(2_000)).sessions, [second])
+        XCTAssertEqual(history.overlapping(instant(3_000)..<instant(4_000)).sessions, [current])
+
+        let overlapping = history.overlapping(instant(500)..<instant(2_500))
+        XCTAssertEqual(overlapping.workspaceID, workspace)
+        XCTAssertEqual(overlapping.sessions, [current, first, second])
+        let empty = history.overlapping(instant(1_500)..<instant(1_500))
+        XCTAssertEqual(empty.workspaceID, workspace)
+        XCTAssertTrue(empty.sessions.isEmpty)
+    }
+
     func testNestedEqualAndPartialIntervalsRejectInBothOrders() throws {
         let intervals: [(Int64, Int64, Int64, Int64)] = [
             (0, 10, 2, 4), (0, 10, 0, 10), (0, 10, 9, 20), (0, 10, 0, 1), (0, 10, -1, 1)
