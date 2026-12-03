@@ -27,6 +27,7 @@ public struct V3WorkspaceLifecycle: Sendable {
     private let workspaceRoot: URL
     private let deviceID: DeviceID
     private let protection: RepositoryProtection
+    private let readInstallationDeviceID: @Sendable () throws -> DeviceID
     #if DEBUG
     private let boundary: (@Sendable (V3WorkspaceLifecycleBoundary) -> Void)?
     private let operationBarrier: (@Sendable (FencedGuestOperationBoundary) async -> Void)?
@@ -53,6 +54,7 @@ public struct V3WorkspaceLifecycle: Sendable {
         root = support.appendingPathComponent("V3WorkspaceLocatorV1", isDirectory: true)
         workspaceRoot = support.appendingPathComponent("FencedGuestWorkspaceV3", isDirectory: true)
         deviceID = installation.deviceID; protection = .platform
+        readInstallationDeviceID = { try GuestWorkspaceIdentityStore().loadExisting().deviceID }
         #if DEBUG
         boundary = nil; operationBarrier = nil; intentBoundary = nil; statusBoundary = nil
         #endif
@@ -61,14 +63,15 @@ public struct V3WorkspaceLifecycle: Sendable {
         #endif
     }
     #if DEBUG
-    /// Synthetic temp roots only; the injection replaces protection inspection,
-    /// not file type/link or backup-exclusion verification.
+    /// Synthetic temp roots with injectable protection and installation readers.
+    /// File type, link and backup-exclusion checks still run.
     public init(syntheticRoot: URL, syntheticWorkspaceRoot: URL, deviceID: DeviceID,
                 protectionCheck: @escaping @Sendable (URL) throws -> Void,
                 boundary: (@Sendable (V3WorkspaceLifecycleBoundary) -> Void)? = nil,
                 operationBarrier: (@Sendable (FencedGuestOperationBoundary) async -> Void)? = nil,
                 intentBoundary: (@Sendable (FencedGuestIntentBoundary) -> Void)? = nil,
-                statusBoundary: (@Sendable (V3ResetStatusBoundary) -> Void)? = nil) throws {
+                statusBoundary: (@Sendable (V3ResetStatusBoundary) -> Void)? = nil,
+                readInstallationDeviceID: (@Sendable () throws -> DeviceID)? = nil) throws {
         let base = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true).standardizedFileURL
         func checked(_ value: URL) throws -> URL {
             let url = value.standardizedFileURL
@@ -90,6 +93,7 @@ public struct V3WorkspaceLifecycle: Sendable {
         guard !root.pathComponents.starts(with: workspaceRoot.pathComponents),
               !workspaceRoot.pathComponents.starts(with: root.pathComponents) else { throw V3WorkspaceLifecycleError.invalidState }
         self.deviceID = deviceID; protection = .synthetic(protectionCheck)
+        self.readInstallationDeviceID = readInstallationDeviceID ?? { deviceID }
         self.boundary = boundary; self.operationBarrier = operationBarrier; self.intentBoundary = intentBoundary
         self.statusBoundary = statusBoundary
     }
@@ -144,6 +148,7 @@ public struct V3WorkspaceLifecycle: Sendable {
     private func create(failure: V3LifecycleFailure?) throws -> FencedGuestRepositoryV3 {
         var createdRoot = false
         do {
+            try verifyCurrentInstallation()
             try requireWorkspaceAbsent()
             guard mkdir(root.path, 0o700) == 0 else { throw V3WorkspaceLifecycleError.invalidState }
             createdRoot = true
@@ -247,26 +252,17 @@ public struct V3WorkspaceLifecycle: Sendable {
             return try FencedGuestRepositoryV3(mode: mode)
         #if DEBUG
         case .synthetic(let check):
+            try verifyCurrentInstallation()
             return try FencedGuestRepositoryV3(syntheticRoot: workspaceRoot, mode: mode, protectionCheck: check,
                                                barrier: operationBarrier, intentBoundary: intentBoundary)
         #endif
         }
     }
     private func verifyCurrentInstallation() throws {
-        switch protection {
-        case .platform:
-            #if os(iOS)
-            let current: GuestWorkspaceIdentity
-            do { current = try GuestWorkspaceIdentityStore().loadExisting() }
-            catch { throw V3WorkspaceLifecycleError.unavailable }
-            guard current.deviceID == deviceID else { throw V3WorkspaceLifecycleError.invalidState }
-            #else
-            throw V3WorkspaceLifecycleError.unavailable
-            #endif
-        #if DEBUG
-        case .synthetic: break
-        #endif
-        }
+        let current: DeviceID
+        do { current = try readInstallationDeviceID() }
+        catch { throw V3WorkspaceLifecycleError.unavailable }
+        guard current == deviceID else { throw V3WorkspaceLifecycleError.invalidState }
     }
     private func requireWorkspaceAbsent() throws {
         var info = stat()

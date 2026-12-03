@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
-  "project_state": "phase_1_local_development_with_phase_0_acceptance_open",
-  "active_phase": "P1",
-  "next_action": "Apply the approved local development sequence through P10 based on component dependencies. The offline foundation command now includes paired coverage for all six streaming JSON tests. P0 still requires the complete mutation report, remaining simulator and dependency evidence and actual moderated findings.",
+  "project_state": "local_development_through_p10_with_sequential_acceptance",
+  "active_phase": "P2",
+  "next_action": "Under D048, validate the current installation before creating the protected V3 guest workspace. P0 and P1 acceptance evidence remains open in those phases.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -437,7 +437,24 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P2-01-v3-installation-creation-preflight",
+      "work_package_id": "P2-01",
+      "owner": "Codex lead (IOS)",
+      "paths": [
+        "frontend/Packages/ProductData/Sources/ProtectedLocalStore/V3WorkspaceLifecycle.swift",
+        "frontend/Packages/ProductData/Tests/ProtectedLocalStoreTests/V3WorkspaceLifecycleTests.swift",
+        "docs/implementation-plan.md",
+        "docs/tasks/P2-01-v3-installation-creation-preflight.md",
+        "docs/handoffs/P2-01-v3-installation-creation-preflight.md",
+        "evidence/P2-01-v3-installation-creation-preflight/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",

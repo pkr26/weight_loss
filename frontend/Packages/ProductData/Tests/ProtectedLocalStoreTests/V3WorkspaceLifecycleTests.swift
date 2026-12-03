@@ -23,6 +23,61 @@ final class V3WorkspaceLifecycleTests: XCTestCase {
                                                           deviceID: identity.deviceID, occurredAt: Instant(millisecondsSince1970: 1_700_000_000_000)!,
                                                           deliveryScope: .localOnly), recordID: RecordID(rawValue: UUID())!, payload: Data("synthetic".utf8))
     }
+    func testStaleOrUnavailableInstallationLeavesCreationPathsUnused() throws {
+        let (root, workspace, device) = try fixture()
+        let otherDevice = try XCTUnwrap(DeviceID(rawValue: UUID()))
+        let current = Mutex(Result<DeviceID, GuestIdentityError>.failure(.unavailable))
+        let lifecycle = try V3WorkspaceLifecycle(
+            syntheticRoot: root, syntheticWorkspaceRoot: workspace, deviceID: device, protectionCheck: { _ in },
+            readInstallationDeviceID: { try current.withLock { try $0.get() } }
+        )
+
+        let failures: [(Result<DeviceID, GuestIdentityError>, V3WorkspaceLifecycleError)] = [
+            (.failure(.unavailable), .unavailable),
+            (.failure(.busy), .unavailable),
+            (.success(otherDevice), .invalidState),
+        ]
+        for (identity, expected) in failures {
+            current.withLock { $0 = identity }
+            XCTAssertThrowsError(try lifecycle.createFreshWorkspace()) {
+                XCTAssertEqual($0 as? V3WorkspaceLifecycleError, expected)
+            }
+            XCTAssertFalse(FileManager.default.fileExists(atPath: root.path))
+            XCTAssertFalse(FileManager.default.fileExists(atPath: workspace.path))
+        }
+
+        current.withLock { $0 = .success(device) }
+        let owner = try lifecycle.createFreshWorkspace()
+        XCTAssertEqual(owner.identity.deviceID, device)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("locator.active").path))
+    }
+
+    func testInstallationChangeAfterCreationMarkerPreservesInterruption() throws {
+        let (root, workspace, device) = try fixture()
+        let otherDevice = try XCTUnwrap(DeviceID(rawValue: UUID()))
+        let current = Mutex(device)
+        let lifecycle = try V3WorkspaceLifecycle(
+            syntheticRoot: root, syntheticWorkspaceRoot: workspace, deviceID: device, protectionCheck: { _ in },
+            boundary: { point in
+                if point == .beforeWorkspaceCreation { current.withLock { $0 = otherDevice } }
+            },
+            readInstallationDeviceID: { current.withLock { $0 } }
+        )
+        XCTAssertThrowsError(try lifecycle.createFreshWorkspace()) {
+            XCTAssertEqual($0 as? V3WorkspaceLifecycleError, .indeterminate)
+        }
+        let marker = root.appendingPathComponent("creation.started")
+        let before = try Data(contentsOf: marker)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: workspace.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("locator.active").path))
+
+        current.withLock { $0 = device }
+        XCTAssertThrowsError(try lifecycle.createFreshWorkspace()) {
+            XCTAssertEqual($0 as? V3WorkspaceLifecycleError, .invalidState)
+        }
+        XCTAssertEqual(try Data(contentsOf: marker), before)
+    }
+
     func testFreshCreationPublishesExactBindingAndPreservesLegacy() async throws {
         let (root, workspace, device) = try fixture()
         let legacy = root.deletingLastPathComponent().appendingPathComponent("GuestLocalRepositoryV2", isDirectory: true)

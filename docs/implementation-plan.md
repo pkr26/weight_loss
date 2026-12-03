@@ -197,7 +197,7 @@ Before a P2 client or gateway consumes a new record type or endpoint, P1-02/P1-0
 
 **Entry:** P2 local command and lifecycle contracts pass. Live automatic targets require the clinical policy gate; manually exercising synthetic policy fixtures does not constitute clinical approval.
 
-P3-06 depends on P3-02 and P2-01. P3-07 depends on P3-06 and P3-04. These package dependencies let the local suite run independently of the sync service after entry into P3. Under D033, entry still requires P2 to pass, including P2-03. The local backend test harness remains part of P1-06. P3-03 depends on P3-06 and P2-03. P3-05 requires P3-03, P3-04 and P3-07 and owns the complete timer/planning integration check. Use the same local commands and domain models in both tracks.
+P3-06 depends on P3-02 and P2-01. P3-07 depends on P3-06 and P3-04. Under D048 the local suite can run when its implementation dependencies are ready. P3 acceptance requires P2 acceptance, including P2-03. The local backend test harness remains part of P1-06. P3-03 depends on P3-06 and P2-03. P3-05 requires P3-03, P3-04 and P3-07 and owns the complete timer/planning integration check. Use the same local commands and domain models in both tracks.
 
 P3-07 can contribute local evidence to existing QA cases. A case covering additional cross-device behavior stays `not_run` until its full scenario passes. Requirements shared with P3-03/P3-05 remain unverified, and P3 stays open, even after the local milestone passes.
 
@@ -217,7 +217,7 @@ P3-07 can contribute local evidence to existing QA cases. A case covering additi
 | P4-07 | QA and SECURITY | Verify medication units, gaps, cancellation, privacy/consent, exports and deletion; no dose advice or inferred adherence. |
 | P4-05 | QA | Verify no-data/denied/locked-device behavior, duplicate sources, midnight-spanning sleep/workouts, units, retrospective corrections, and journal privacy. |
 
-**Entry:** P3 record/event interfaces are stable. Partner approval directly gates P4-04 and its dependents. Independent P4 work can proceed, and D033 still requires full P4 closure before entering P5.
+**Entry:** P3 record/event interfaces are stable. Partner approval directly gates P4-04 and its dependents. D048 allows independent local components as their implementation dependencies become ready. P5 acceptance requires P4 acceptance.
 
 **Exit evidence:** quantities round-trip correctly; imported and local data remain distinguishable; reconnection does not double-count; deletions are reconciled; confirmed exports do not create import loops; no sensitive data appears in logs.
 
