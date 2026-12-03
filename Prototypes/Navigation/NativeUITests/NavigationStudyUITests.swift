@@ -538,7 +538,8 @@ final class NavigationStudyUITests: XCTestCase {
         XCTAssertTrue(app.buttons["today.endSample"].isHittable)
         let reopened = try openMedicationEditor(app)
         XCTAssertEqual(reopened.value as? String, sample)
-        try tap(app.buttons["editor.keep"], in: app)
+        dismissEditorKeyboard(in: app)
+        try tap(app.buttons["editor.keep"], in: app, requireScrollInterior: true)
         XCTAssertTrue(reopened.waitForNonExistence(timeout: 5), "Keeping the draft must dismiss its editor")
         XCTAssertTrue(app.tabBars.buttons["Meds"].wait(for: \.isHittable, toEqual: true, timeout: 5),
                       "The restored Meds tab must be usable after the editor closes")
@@ -921,15 +922,19 @@ final class NavigationStudyUITests: XCTestCase {
     }
 
     private func requestMedicationRemoval(_ app: XCUIApplication) throws -> XCUIElement {
+        dismissEditorKeyboard(in: app)
+        try tap(disclosure(app, id: "editor.modeSettings", title: "Settings · optional Meds mode"), in: app)
+        try tapMedicationMode(in: app)
+        return app.alerts["Resolve synthetic Meds draft"].firstMatch
+    }
+
+    private func dismissEditorKeyboard(in app: XCUIApplication) {
         let editorScroll = app.scrollViews.containing(.any, identifier: "editor.text").firstMatch
         XCTAssertTrue(editorScroll.exists)
         let start = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.48))
         let end = editorScroll.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.25))
         start.press(forDuration: 0.05, thenDragTo: end)
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
-        try tap(disclosure(app, id: "editor.modeSettings", title: "Settings · optional Meds mode"), in: app)
-        try tapMedicationMode(in: app)
-        return app.alerts["Resolve synthetic Meds draft"].firstMatch
     }
 
     private func tapDraftReviewAction(_ label: String, in review: XCUIElement, app: XCUIApplication) throws {

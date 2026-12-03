@@ -56,3 +56,9 @@ recovery and acknowledgment assertions.
 The saved Meds text matched on the retest. The tab count was queried before
 the editor dismissal completed. Wait for the editor to disappear and the
 restored Meds tab to become hittable before checking the same exact tab order.
+
+The subsequent run passed three routes. The Save method still retained the
+editor after tapping Keep with the keyboard open. Reuse the existing editor
+scroll gesture to dismiss the keyboard and require Keep to be inside the
+unobstructed viewport. Retain the editor disappearance and exact tab order
+checks.
