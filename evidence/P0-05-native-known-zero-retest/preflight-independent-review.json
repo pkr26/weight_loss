@@ -1,0 +1,24 @@
+{
+  "agent": "/root/ci_reviewer",
+  "checks": [
+    "Matched exact scratch, repository and manifest source bytes.",
+    "Verified live Darwin process argument spacing and exact expected argv matching with incorrect parent, executable, destination and extra-argument controls.",
+    "Reconciled exact 2 known-zero IDs with the 67-point order and verified the isolated simulator, cleanup and runtime qualifiers."
+  ],
+  "date": "2026-12-03",
+  "exact_candidates": [
+    "mut_3c3330c3b4cfe423",
+    "mut_f3d452eac2dfb954"
+  ],
+  "focused_plan_id": "plan_4f11b22007f70fcf",
+  "input_files_checked": 33,
+  "input_manifest_sha256": "f0acec0be684b84f79ffdf2d5fc6845eaee2280e71fa49e6ea473d588b744f50",
+  "launch_executed": false,
+  "recorded_by": "/root from the independent agent verdict",
+  "revision": "079970c3099fd9113893af895397b07d42d3116b",
+  "role": "independent code reviewer",
+  "scope": "D033 focused known-zero pre-launch checks only",
+  "task_id": "P0-05-native-known-zero-retest",
+  "verdict": "GREEN",
+  "work_package_id": "P0-05"
+}
