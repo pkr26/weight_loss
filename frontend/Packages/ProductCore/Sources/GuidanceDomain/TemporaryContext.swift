@@ -22,7 +22,7 @@ public struct TemporaryContextConstraint: Equatable, Sendable {
     public let eventTimeZoneID: String
     public let source: ContextPreferenceSource
     public let lastConfirmedAt: Instant
-    fileprivate let purposeScopes: Set<ContextPurpose>
+    fileprivate private(set) var purposeScopes: Set<ContextPurpose>
 
     public init?(id: RecordID, workspaceID: WorkspaceID, kind: ContextConstraintKind,
                  startsAt: Instant, endsAt: Instant, eventTimeZone: TimeZone,
@@ -37,6 +37,12 @@ public struct TemporaryContextConstraint: Equatable, Sendable {
         self.source = source
         self.lastConfirmedAt = lastConfirmedAt
         self.purposeScopes = purposeScopes
+    }
+
+    fileprivate func scoped(to purpose: ContextPurpose) -> Self {
+        var result = self
+        result.purposeScopes = [purpose]
+        return result
     }
 }
 
@@ -73,7 +79,7 @@ public struct TemporaryContext: Sendable {
         for constraint in constraints where constraint.purposeScopes.contains(purpose) && instant < constraint.endsAt {
             let boundary: Instant
             if constraint.startsAt <= instant {
-                active.append(constraint)
+                active.append(constraint.scoped(to: purpose))
                 boundary = constraint.endsAt
             } else {
                 boundary = constraint.startsAt

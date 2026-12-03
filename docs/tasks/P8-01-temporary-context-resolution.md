@@ -9,6 +9,7 @@ Use the inclusive start and exclusive end from the shared-context contract.
 Return currently active scoped facts and the next scoped transition. Preserve
 source, confirmation time, captured zone and stable identity. Facts outside
 the requested purpose contribute neither content nor transition timing.
+Return only the requested scope in each active fact.
 [Shared context data contract](../data-and-sync.md#shared-context-values-and-effective-revision)
 
 Own the ProductCore manifest, GuidanceDomain, tests, this brief and handoff,

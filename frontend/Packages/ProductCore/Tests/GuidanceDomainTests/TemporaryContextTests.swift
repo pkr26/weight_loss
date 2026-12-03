@@ -51,6 +51,23 @@ final class TemporaryContextTests: XCTestCase {
         XCTAssertEqual(result.nextTransitionAt, next.startsAt)
     }
 
+    func testOtherScopesDoNotChangeTheRequestedPurposeProjection() throws {
+        let workspace = try workspaceID()
+        let planning = try constraint(workspace, start: 1_000, end: 2_000, scopes: [.planning])
+        let zone = try XCTUnwrap(TimeZone(identifier: planning.eventTimeZoneID))
+        let expanded = try XCTUnwrap(TemporaryContextConstraint(id: planning.id, workspaceID: workspace, kind: planning.kind,
+                                                                 startsAt: planning.startsAt, endsAt: planning.endsAt,
+                                                                 eventTimeZone: zone, source: planning.source,
+                                                                 lastConfirmedAt: planning.lastConfirmedAt, purposeScopes: [.planning, .coach]))
+        let base = try TemporaryContext(workspaceID: workspace, constraints: [planning])
+        let alsoCoach = try TemporaryContext(workspaceID: workspace, constraints: [expanded])
+        let observation = try instant(1_200)
+
+        XCTAssertEqual(base.resolve(for: .planning, at: observation), alsoCoach.resolve(for: .planning, at: observation))
+        XCTAssertTrue(base.resolve(for: .coach, at: observation).active.isEmpty)
+        XCTAssertEqual(alsoCoach.resolve(for: .coach, at: observation).active.map(\.id), [planning.id])
+    }
+
     func testInvalidIntervalsDuplicatesAndForeignWorkspacesAreRefused() throws {
         let workspace = try workspaceID()
         let valid = try constraint(workspace, start: 1_000, end: 2_000, scopes: [.planning])
