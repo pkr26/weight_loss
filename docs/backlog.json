@@ -6934,7 +6934,7 @@
         "P3-02",
         "P2-01"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "habits.select_pillars",
@@ -6962,11 +6962,26 @@
         "docs/product-and-design.md",
         "docs/quality-and-testing.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P4-01-manual-water-day-total/implementation-checks.json",
+        "evidence/P4-01-manual-water-day-total/independent-review.json",
+        "evidence/P4-01-manual-water-day-total/independent-test.json"
+      ],
       "handoff": null,
       "qa_case_ids": [],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Manual water-addition values and daily projection passed bounded paired checks. Durable operations, replacement/undo, source integration, UI and reviewed targets remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P4-01-manual-water-day-total",
+          "scope": "Exact manual water totals by explicit reporting day with duplicate, workspace and range checks. Paired GREEN on 9a6532a.",
+          "state": "verified",
+          "review_evidence": "evidence/P4-01-manual-water-day-total/independent-review.json",
+          "test_evidence": "evidence/P4-01-manual-water-day-total/independent-test.json",
+          "handoff": "docs/handoffs/P4-01-manual-water-day-total.md"
+        }
+      ]
     },
     {
       "id": "P4-02",

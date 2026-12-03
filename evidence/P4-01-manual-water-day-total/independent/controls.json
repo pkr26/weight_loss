@@ -1,0 +1,17 @@
+[
+  {
+    "control": "round-decimal",
+    "exit": 1,
+    "failed_methods": [
+      "testExactSignedDecimalAdditionAtCanonicalBoundsAndCancellation",
+      "testFractionalReportingOffsetAndSkippedDayUseTheSuppliedZone"
+    ]
+  },
+  {
+    "control": "ignore-reporting-zone",
+    "exit": 1,
+    "failed_methods": [
+      "testFractionalReportingOffsetAndSkippedDayUseTheSuppliedZone"
+    ]
+  }
+]
