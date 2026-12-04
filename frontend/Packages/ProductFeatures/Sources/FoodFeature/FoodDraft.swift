@@ -84,13 +84,4 @@ enum FoodDraftError: Error, Equatable {
     case missingName(Int)
     case invalidAmount(FoodDraftField, Int)
     case totalOutOfRange
-
-    var message: String {
-        switch self {
-        case .missingName(let item): "Enter a name for food item \(item)."
-        case .invalidAmount(.servings, let item): "Enter a positive serving amount for food item \(item)."
-        case .invalidAmount(let field, let item): "Enter a valid \(field.rawValue) amount for food item \(item)."
-        case .totalOutOfRange: "The nutrient totals are outside the supported range. Check the amounts."
-        }
-    }
 }

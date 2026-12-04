@@ -15,7 +15,7 @@ let package = Package(
         .target(name: "FoodFeature", dependencies: [
             .product(name: "DomainTypes", package: "ProductCore"),
             .product(name: "NutritionDomain", package: "ProductCore")
-        ]),
+        ], resources: [.process("Resources")]),
         .testTarget(name: "FoodFeatureTests", dependencies: [
             "FoodFeature", .product(name: "NutritionDomain", package: "ProductCore"),
             .product(name: "DomainTypes", package: "ProductCore")
