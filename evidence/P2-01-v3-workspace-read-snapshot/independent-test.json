@@ -1,0 +1,17 @@
+{
+  "tester": "/root/native_plan",
+  "role": "Independent tester",
+  "revision": "325ad7da552023037d21a69ee10b0dcb51fdffce",
+  "verdict": "GREEN",
+  "xcode_build": "27B52",
+  "product_data_tests_passed": 90,
+  "fresh_process_scenarios_passed": 8,
+  "checked": [
+    "Empty workspace reopens without a revision.",
+    "Latest rows, identity, and order survive process exit.",
+    "Replay does not change the snapshot and conflicting replay is rejected.",
+    "Rolled-back writes are absent and uncertain writes refuse a current snapshot.",
+    "The persisted reset fence refuses reopen and preserves the original SQLite files."
+  ],
+  "scope": "Synthetic host lifecycle"
+}

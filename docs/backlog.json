@@ -6216,7 +6216,10 @@
         "evidence/P2-01-v3-reopen-record-validation/lifecycle-replay.json",
         "evidence/P2-01-recovery-lock-change-time/implementation-checks.json",
         "evidence/P2-01-recovery-lock-change-time/independent-review.json",
-        "evidence/P2-01-recovery-lock-change-time/independent-test.json"
+        "evidence/P2-01-recovery-lock-change-time/independent-test.json",
+        "evidence/P2-01-v3-workspace-read-snapshot/implementation-checks.json",
+        "evidence/P2-01-v3-workspace-read-snapshot/independent-review.json",
+        "evidence/P2-01-v3-workspace-read-snapshot/independent-test.json"
       ],
       "handoff": null,
       "qa_case_ids": [
@@ -6230,7 +6233,7 @@
         "SEC-004",
         "SEC-006"
       ],
-      "blocker": "Fresh-only V3 creation, fencing and semantic reopen validation passed bounded synthetic checks. The recovery lock change-time issue is corrected with paired evidence. V2 migration/fencing, actual reset/erasure, retention, app integration and physical protection remain open.",
+      "blocker": "Fresh-only V3 creation, fencing, semantic reopen validation and committed snapshots passed bounded synthetic checks. V2 migration/fencing, protected recovery retention, app integration, erasure and device checks remain open.",
       "component_reviews": [
         {
           "task_id": "P2-01-protected-store-bootstrap",
@@ -6332,6 +6335,14 @@
           "review_evidence": "evidence/P2-01-recovery-lock-change-time/independent-review.json",
           "test_evidence": "evidence/P2-01-recovery-lock-change-time/independent-test.json",
           "handoff": "docs/handoffs/P2-01-recovery-lock-change-time.md"
+        },
+        {
+          "task_id": "P2-01-v3-workspace-read-snapshot",
+          "scope": "Workspace-scoped snapshot of current committed V3 synthetic records, ordered by latest revision and protected by the existing read fences. Paired GREEN on 325ad7d.",
+          "state": "verified",
+          "review_evidence": "evidence/P2-01-v3-workspace-read-snapshot/independent-review.json",
+          "test_evidence": "evidence/P2-01-v3-workspace-read-snapshot/independent-test.json",
+          "handoff": "docs/handoffs/P2-01-v3-workspace-read-snapshot.md"
         }
       ]
     },

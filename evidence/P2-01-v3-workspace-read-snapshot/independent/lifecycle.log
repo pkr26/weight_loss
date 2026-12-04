@@ -1,0 +1,9 @@
+PASS create workspace=BA918CF7-1548-4BC2-A094-128F3E573458
+PASS reopen-empty workspace=BA918CF7-1548-4BC2-A094-128F3E573458
+PASS populate workspace=BA918CF7-1548-4BC2-A094-128F3E573458
+PASS reopen-replay workspace=BA918CF7-1548-4BC2-A094-128F3E573458
+PASS indeterminate workspace=BA918CF7-1548-4BC2-A094-128F3E573458
+PASS recover workspace=BA918CF7-1548-4BC2-A094-128F3E573458
+PASS fence workspace=BA918CF7-1548-4BC2-A094-128F3E573458
+PASS fenced-reopen
+PASS 8 separate processes retained one workspace binding and fenced reopen preserved the original store
