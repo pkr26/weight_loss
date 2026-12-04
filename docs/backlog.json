@@ -7286,7 +7286,7 @@
         "P5-01",
         "P3-02"
       ],
-      "state": "planned",
+      "state": "blocked",
       "mandatory": true,
       "requirement_ids": [
         "food.photo",
@@ -7322,7 +7322,11 @@
         "docs/quality-and-testing.md",
         "docs/product-roadmap.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "evidence/P5-02-offline-manual-food-draft/implementation-checks.json",
+        "evidence/P5-02-offline-manual-food-draft/independent-review.json",
+        "evidence/P5-02-offline-manual-food-draft/independent-test.json"
+      ],
       "handoff": null,
       "qa_case_ids": [
         "Q-ONB-05",
@@ -7330,7 +7334,18 @@
         "Q-FOOD-09"
       ],
       "security_case_ids": [],
-      "security_control_ids": []
+      "security_control_ids": [],
+      "blocker": "Manual Food draft entry and preview passed paired host and simulator checks. Durable confirmation and history, provider flows, saved meals, corrections and sharing remain open.",
+      "component_reviews": [
+        {
+          "task_id": "P5-02-offline-manual-food-draft",
+          "scope": "Shared session Food draft with locale-aware manual items and exact typed nutrient preview. Paired GREEN on 44209f3.",
+          "state": "verified",
+          "review_evidence": "evidence/P5-02-offline-manual-food-draft/independent-review.json",
+          "test_evidence": "evidence/P5-02-offline-manual-food-draft/independent-test.json",
+          "handoff": "docs/handoffs/P5-02-offline-manual-food-draft.md"
+        }
+      ]
     },
     {
       "id": "P5-03",
