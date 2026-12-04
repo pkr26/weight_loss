@@ -22,6 +22,14 @@ public struct GuestLocalRecord: Equatable, Sendable {
     public let payload: Data
     public let updatedAt: Instant
 }
+
+/// Current committed records, ordered by their latest revision.
+public struct GuestWorkspaceReadSnapshot: Equatable, Sendable {
+    public let workspaceID: WorkspaceID
+    public let revision: Int64?
+    public let records: [GuestLocalRecord]
+}
+
 public struct GuestLocalMutation: Sendable {
     public let metadata: LocalCommandMetadata
     public let recordID: RecordID
@@ -156,6 +164,22 @@ public actor GuestLocalRepository {
     #endif
 
     public func read(_ recordID: RecordID) throws -> GuestLocalRecord? {
+        try readValidated { state in
+            try state.records.first { $0.recordID == Self.text(recordID.rawValue) }
+                .map { try Self.record($0, workspaceID: identity.workspaceID) }
+        }
+    }
+
+    func readSnapshot() throws -> GuestWorkspaceReadSnapshot {
+        try readValidated { state in
+            let records = try state.records.sorted { $0.revision < $1.revision }
+                .map { try Self.record($0, workspaceID: identity.workspaceID) }
+            return GuestWorkspaceReadSnapshot(workspaceID: identity.workspaceID,
+                                              revision: state.clock?.value, records: records)
+        }
+    }
+
+    private func readValidated<Result>(_ project: (ValidatedState) throws -> Result) throws -> Result {
         try verify()
         let before: Set<String>
         do { before = try RepositoryStorage.names(directory) }
@@ -163,8 +187,7 @@ public actor GuestLocalRepository {
         do {
             let context = ModelContext(container); context.autosaveEnabled = false
             let state = try Self.validatedState(context, identity: identity)
-            let result = try state.records.first(where: { $0.recordID == Self.text(recordID.rawValue) })
-                .map { try Self.record($0, workspaceID: identity.workspaceID) }
+            let result = try project(state)
             try RepositoryStorage.excludeNewFiles(directory, before: before)
             try RepositoryStorage.verifyStore(directory, identity: identity, protection: protection)
             return result

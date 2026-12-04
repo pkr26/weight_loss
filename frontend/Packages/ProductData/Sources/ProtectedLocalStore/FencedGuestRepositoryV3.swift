@@ -113,12 +113,22 @@ public actor FencedGuestRepositoryV3 {
     #endif
 
     public func read(_ recordID: RecordID) async throws -> GuestLocalRecord? {
+        try await readWhileReady { try await $0.read(recordID) }
+    }
+
+    public func readSnapshot() async throws -> GuestWorkspaceReadSnapshot {
+        try await readWhileReady { try await $0.readSnapshot() }
+    }
+
+    private func readWhileReady<Result: Sendable>(
+        _ read: @Sendable (GuestLocalRepository) async throws -> Result
+    ) async throws -> Result {
         try begin()
         defer { operationInFlight = false }
         #if DEBUG
         await barrier?(.beforeRead)
         #endif
-        let value = try await repository.read(recordID)
+        let value = try await read(repository)
         #if DEBUG
         await barrier?(.afterRead)
         #endif

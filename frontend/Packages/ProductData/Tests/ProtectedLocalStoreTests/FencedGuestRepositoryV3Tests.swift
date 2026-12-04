@@ -17,11 +17,53 @@ final class FencedGuestRepositoryV3Tests: XCTestCase {
                         barrier: (@Sendable (FencedGuestOperationBoundary) async -> Void)? = nil) throws -> FencedGuestRepositoryV3 {
         try FencedGuestRepositoryV3(syntheticRoot: root, mode: .createFreshWorkspace(deviceID: device), protectionCheck: { _ in }, barrier: barrier)
     }
-    private func mutation(_ identity: GuestWorkspaceIdentity, record: RecordID = RecordID(rawValue: UUID())!) -> GuestLocalMutation {
+    private func mutation(_ identity: GuestWorkspaceIdentity, record: RecordID = RecordID(rawValue: UUID())!,
+                          payload: Data = Data("synthetic".utf8)) -> GuestLocalMutation {
         GuestLocalMutation(metadata: LocalCommandMetadata(workspaceID: identity.workspaceID, commandID: CommandID(rawValue: UUID())!,
                                                           deviceID: identity.deviceID, occurredAt: Instant(millisecondsSince1970: 1_700_000_000_000)!,
-                                                          deliveryScope: .localOnly), recordID: record, payload: Data("synthetic".utf8))
+                                                          deliveryScope: .localOnly), recordID: record, payload: payload)
     }
+    func testSnapshotReturnsOnlyCurrentRecordsAndReplayPreservesRevision() async throws {
+        let (root, device) = try fixture()
+        let owner = try create(root, device)
+        let empty = try await owner.readSnapshot()
+        XCTAssertEqual(empty.workspaceID, owner.identity.workspaceID)
+        XCTAssertNil(empty.revision)
+        XCTAssertTrue(empty.records.isEmpty)
+
+        let first = mutation(owner.identity)
+        let second = mutation(owner.identity)
+        _ = try await owner.apply(first)
+        _ = try await owner.apply(second)
+        let revised = mutation(owner.identity, record: first.recordID, payload: Data("revised".utf8))
+        _ = try await owner.apply(revised)
+        let snapshot = try await owner.readSnapshot()
+        XCTAssertEqual(snapshot.revision, 3)
+        XCTAssertEqual(snapshot.records.map(\.recordID), [second.recordID, first.recordID])
+        XCTAssertEqual(snapshot.records.map(\.revision), [2, 3])
+        XCTAssertEqual(snapshot.records.map(\.payload), [second.payload, revised.payload])
+        let replay = try await owner.apply(first)
+        XCTAssertEqual(replay.status, .alreadyApplied)
+        let afterReplay = try await owner.readSnapshot()
+        XCTAssertEqual(afterReplay, snapshot)
+
+        try await owner.recordResetIntent(operationID: UUID())
+        do { _ = try await owner.readSnapshot(); XCTFail("A fenced workspace returned a snapshot.") }
+        catch { XCTAssertEqual(error as? FencedGuestRepositoryError, .fenced) }
+    }
+
+    func testSnapshotRejectsOwnerChangesAfterReading() async throws {
+        let (root, device) = try fixture()
+        let unexpected = root.appendingPathComponent("unexpected-synthetic-file")
+        let owner = try create(root, device, barrier: { point in
+            if point == .afterRead { try? Data("synthetic".utf8).write(to: unexpected) }
+        })
+        _ = try await owner.apply(mutation(owner.identity))
+        do { _ = try await owner.readSnapshot(); XCTFail("The snapshot escaped the post-read owner check.") }
+        catch { XCTAssertEqual(error as? FencedGuestRepositoryError, .unavailable) }
+        XCTAssertEqual(try Data(contentsOf: unexpected), Data("synthetic".utf8))
+    }
+
     func testFreshWorkspaceReadWriteAndFenceNeverTouchV2() async throws {
         let (root, device) = try fixture()
         let legacy = root.deletingLastPathComponent().appendingPathComponent("GuestLocalRepositoryV2", isDirectory: true)
