@@ -23,6 +23,7 @@
 		934D0E326E8654C0EC13A6C6 /* DomainTypes in Frameworks */ = {isa = PBXBuildFile; productRef = F853D27A1ECF456D2013B3D1 /* DomainTypes */; };
 		96C3377CBAD81C2BFEFE6BF8 /* AppClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6525F30AA9DC6A7D4F22862 /* AppClock.swift */; };
 		999ABDAC7178E69368B31DE2 /* FastingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882158A4058373D535946AC1 /* FastingApp.swift */; };
+		A47C5F15F4A46065DD5786AC /* FoodFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 1D3987567306E488EFFF9B25 /* FoodFeature */; };
 		AD323EFEB1911A6C8C9E0CE5 /* FastingComplications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49900AD83204EF60A08DAF16 /* FastingComplications.swift */; };
 		B69451BF44FC94BF925A625A /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 99C0047BE4B1B3D12E45526B /* DesignSystem */; };
 		D043CB6DF858C2A3D0A08265 /* MedsPreferenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9064C6C31449781F676351C9 /* MedsPreferenceStore.swift */; };
@@ -129,6 +130,7 @@
 		D0F056C0CF52CD8189DD1A18 /* FastingAppLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingAppLaunchTests.swift; sourceTree = "<group>"; };
 		E6525F30AA9DC6A7D4F22862 /* AppClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppClock.swift; sourceTree = "<group>"; };
 		ECF0AB70C3B73083033325E9 /* FastingWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingWatchApp.swift; sourceTree = "<group>"; };
+		F484A4597851201FAAAE1B74 /* ProductFeatures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ProductFeatures; path = Packages/ProductFeatures; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -138,6 +140,7 @@
 			files = (
 				934D0E326E8654C0EC13A6C6 /* DomainTypes in Frameworks */,
 				B69451BF44FC94BF925A625A /* DesignSystem in Frameworks */,
+				A47C5F15F4A46065DD5786AC /* FoodFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -210,6 +213,7 @@
 			children = (
 				47CC819456BB636959FBCF87 /* ProductCore */,
 				05C8BD96FDCCB27405B1A72B /* ProductDesign */,
+				F484A4597851201FAAAE1B74 /* ProductFeatures */,
 			);
 			path = Packages;
 			sourceTree = "<group>";
@@ -267,6 +271,7 @@
 			packageProductDependencies = (
 				F853D27A1ECF456D2013B3D1 /* DomainTypes */,
 				99C0047BE4B1B3D12E45526B /* DesignSystem */,
+				1D3987567306E488EFFF9B25 /* FoodFeature */,
 			);
 			productName = FastingApp;
 			productReference = BA9744941DB07DF6648562E9 /* FastingApp.app */;
@@ -387,6 +392,7 @@
 			packageReferences = (
 				A16C19A120FDBD9D8CE4DBD4 /* XCLocalSwiftPackageReference "Packages/ProductCore" */,
 				248DEC8AA31D174F5FBF8EA5 /* XCLocalSwiftPackageReference "Packages/ProductDesign" */,
+				8A9121B536F3C8DD177477BE /* XCLocalSwiftPackageReference "Packages/ProductFeatures" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D1424C9BB3086D1280D8DDC9 /* Products */;
@@ -912,6 +918,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/ProductDesign;
 		};
+		8A9121B536F3C8DD177477BE /* XCLocalSwiftPackageReference "Packages/ProductFeatures" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ProductFeatures;
+		};
 		A16C19A120FDBD9D8CE4DBD4 /* XCLocalSwiftPackageReference "Packages/ProductCore" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/ProductCore;
@@ -919,6 +929,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		1D3987567306E488EFFF9B25 /* FoodFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FoodFeature;
+		};
 		99C0047BE4B1B3D12E45526B /* DesignSystem */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DesignSystem;

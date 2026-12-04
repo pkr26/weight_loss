@@ -1,4 +1,5 @@
 import DesignSystem
+import FoodFeature
 import SwiftUI
 
 private enum AppTab: Hashable {
@@ -47,7 +48,7 @@ struct AppShellView: View {
     @State private var loggingEntry: LoggingEntry?
     @State private var loggingReturnTarget: LoggingEntry?
     @State private var loggingPath: [LoggingDestination] = []
-    @State private var foodDraft = ""
+    @State private var foodDraft = FoodDraft()
     @AccessibilityFocusState(for: .voiceOver) private var loggingFocus: LoggingEntry?
     @Binding var pendingLink: AppLinkDelivery?
 

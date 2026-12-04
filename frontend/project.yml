@@ -9,6 +9,8 @@ packages:
     path: Packages/ProductCore
   ProductDesign:
     path: Packages/ProductDesign
+  ProductFeatures:
+    path: Packages/ProductFeatures
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -35,6 +37,8 @@ targets:
         product: DomainTypes
       - package: ProductDesign
         product: DesignSystem
+      - package: ProductFeatures
+        product: FoodFeature
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.local.FastingApp

@@ -8,9 +8,18 @@ let package = Package(
     platforms: [.iOS(.v18), .macOS(.v15)],
     products: [.library(name: "RunningTimerFeature", targets: ["RunningTimerFeature"]),
                .library(name: "FastingCorrectionFeature", targets: ["FastingCorrectionFeature"]),
-               .library(name: "FastingHistoryFeature", targets: ["FastingHistoryFeature"])],
+               .library(name: "FastingHistoryFeature", targets: ["FastingHistoryFeature"]),
+               .library(name: "FoodFeature", targets: ["FoodFeature"])],
     dependencies: [.package(path: "../ProductCore"), .package(path: "../ProductDesign")],
     targets: [
+        .target(name: "FoodFeature", dependencies: [
+            .product(name: "DomainTypes", package: "ProductCore"),
+            .product(name: "NutritionDomain", package: "ProductCore")
+        ]),
+        .testTarget(name: "FoodFeatureTests", dependencies: [
+            "FoodFeature", .product(name: "NutritionDomain", package: "ProductCore"),
+            .product(name: "DomainTypes", package: "ProductCore")
+        ]),
         .target(name: "RunningTimerFeature", dependencies: [
             .product(name: "FastingDomain", package: "ProductCore"),
             .product(name: "DomainTypes", package: "ProductCore"),

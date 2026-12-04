@@ -10,6 +10,64 @@ final class FastingAppLaunchTests: XCTestCase {
     }
 
     @MainActor
+    func testManualFoodDraftPreviewsAndKeepsAmountsAcrossEntryPoints() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLocale", "en_US"]
+        app.launchEnvironment["FASTING_UI_TEST_PREFERENCE_STORE"] = "unavailable"
+        launchShell(app)
+
+        let todayFood = app.buttons["logging.todayFood"]
+        XCTAssertTrue(todayFood.waitForExistence(timeout: 10))
+        todayFood.tap()
+        let addItem = app.buttons["logging.food.addItem"]
+        XCTAssertTrue(addItem.waitForExistence(timeout: 5))
+        addItem.tap()
+        let name = app.textFields["logging.food.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap()
+        name.typeText("Synthetic oats")
+        let energy = app.textFields["logging.food.energy"]
+        revealFoodField(energy, in: app)
+        energy.tap()
+        energy.typeText("0")
+
+        let preview = app.buttons["logging.food.preview"]
+        revealFoodField(preview, in: app)
+        preview.tap()
+        let total = app.descendants(matching: .any)["logging.food.total.energy"].firstMatch
+        let protein = app.descendants(matching: .any)["logging.food.total.protein"].firstMatch
+        revealFoodField(protein, in: app)
+        XCTAssertEqual(total.value as? String, "0 kcal")
+        XCTAssertEqual(protein.value as? String, "Unknown")
+
+        app.buttons["logging.food.keep"].tap()
+        XCTAssertTrue(name.waitForNonExistence(timeout: 5))
+        app.buttons["logging.add"].firstMatch.tap()
+        let option = app.buttons["logging.food"]
+        XCTAssertTrue(option.waitForExistence(timeout: 5))
+        option.tap()
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertEqual(name.value as? String, "Synthetic oats")
+        XCTAssertEqual(energy.value as? String, "0")
+
+        let discard = app.buttons["logging.food.discard"]
+        revealFoodField(discard, in: app)
+        discard.tap()
+        app.alerts["Discard draft?"].buttons["Discard"].tap()
+        XCTAssertTrue(name.waitForNonExistence(timeout: 5))
+        todayFood.tap()
+        XCTAssertTrue(addItem.waitForExistence(timeout: 5))
+        XCTAssertFalse(name.exists)
+        XCTAssertFalse(preview.exists)
+    }
+
+    @MainActor
+    private func revealFoodField(_ element: XCUIElement, in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        for _ in 0..<5 where !element.isHittable { app.swipeUp() }
+        XCTAssertTrue(element.isHittable, file: file, line: line)
+    }
+
+    @MainActor
     func testColdFoodLinkPresentsDraftAfterGuestWelcome() throws {
         let app = XCUIApplication()
         app.launchEnvironment["FASTING_UI_TEST_RESET_WELCOME"] = "1"

@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "as_of": "2026-12-03",
   "project_state": "local_development_through_p10_with_sequential_acceptance",
-  "active_phase": "P2",
-  "next_action": "Continue the ready P5 offline Food draft interface. The P2 V3 snapshot has paired host and fresh-process evidence. Formal phase acceptance remains sequential.",
+  "active_phase": "P5",
+  "next_action": "Connect the native Food draft to typed manual meal entry and exact nutrient preview under D048.",
   "native_application_exists": true,
   "backend_deployed": false,
   "implementation_verified_requirements": 0,
@@ -489,7 +489,29 @@
       "reviewer": null
     }
   ],
-  "active_claims": [],
+  "active_claims": [
+    {
+      "task_id": "P5-02-offline-manual-food-draft",
+      "work_package_id": "P5-02",
+      "owner": "Codex lead (IOS)",
+      "paths": [
+        "frontend/Packages/ProductFeatures/Package.swift",
+        "frontend/Packages/ProductFeatures/Sources/FoodFeature/",
+        "frontend/Packages/ProductFeatures/Tests/FoodFeatureTests/",
+        "frontend/Apps/iOS/FastingApp/AppShellView.swift",
+        "frontend/Apps/iOS/FastingApp/SharedLoggingSheet.swift",
+        "frontend/Apps/iOS/FastingAppUITests/FastingAppLaunchTests.swift",
+        "frontend/project.yml",
+        "frontend/FastingApp.xcodeproj/",
+        "docs/tasks/P5-02-offline-manual-food-draft.md",
+        "docs/handoffs/P5-02-offline-manual-food-draft.md",
+        "evidence/P5-02-offline-manual-food-draft/",
+        "docs/status.json",
+        "docs/backlog.json",
+        "output/ios-implementation-map.html"
+      ]
+    }
+  ],
   "external_dependencies": [
     {
       "decision_id": "O001",
